@@ -19,7 +19,7 @@ import { TermsConditionPopupComponent } from '../terms-condition-popup/terms-con
 export class CreateProjectComponent implements OnInit {
   @Output() fileDropped = new EventEmitter<any>();
 
-  @ViewChild('stepper') private myStepper: MatStepper;
+  @ViewChild('stepper') public myStepper: MatStepper;
 
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
@@ -43,10 +43,11 @@ export class CreateProjectComponent implements OnInit {
   addMoreButtonClicked:any = false;
   screenshots: any[] = [null, null, null];
   screenshotUrls: SafeUrl[] = [null, null, null];
+  tab: any = this.editPageOpen ? 'Edit Project' : 'Create Project';
   contentOptions = {
     createBtn: 'Next',
     cancleBtn: 'Cancel',
-    tab: ['Create Project'],
+    tab: [this.tab],
     onCreateClicked: this.saveProject.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };
@@ -98,8 +99,6 @@ export class CreateProjectComponent implements OnInit {
       (data: any) => {
         this.currentProject = data;
         const project: AllProjectDataDTO = data;
-
-        console.log("data is coming from get project All detaill ", data);
         const heroImage: ScreenshotDetailsDTO = project.screenshotDetails[0];
 
         this.firstFormGroup.controls['applicationName'].setValue(project.name);
@@ -129,12 +128,10 @@ export class CreateProjectComponent implements OnInit {
         responseType: 'blob'
       }).subscribe(
         (blob: Blob) => {
-          console.log("binary file is coming from cloud", blob);
           const file = new File([blob], project.binaryFile[0].binaryFileName, {type: blob.type, lastModified: Date.now()});
           this.file = file;
         },
         (error => {
-          console.log('Error: ', error);
         })
       );
     }) 
@@ -156,25 +153,17 @@ export class CreateProjectComponent implements OnInit {
             responseType: 'blob'
           }).subscribe(
             (blob: Blob) => {
-              console.log("Screenshot is coming from cloud", blob);
-              // let screenshotUrl = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/project-storage/Maruti Application-v.2.1/Screenshot from 2024-01-11 16-21-31.png";
-
               let url = new URL(screenshotDetail.screenshotUrl);
-              // let imageName = url.pathname.split('/').pop();
               let fileName = decodeURIComponent(url.pathname.split('/').pop());
-
-              console.log(fileName);
               this.screenshots[i - 1] = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;
               this.screenshotUrls[i - 1] = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
             },
             (error => {
-              console.log('Error fetching screenshot: ', error);
             })
           );
         });
       }
     } else {
-      console.log('No additional screenshots available to load.');
     }
   }
 
@@ -185,16 +174,12 @@ export class CreateProjectComponent implements OnInit {
           responseType: 'blob'
         }).subscribe(
           (blob: Blob) => {
-            console.log("hero image is coming from cloud", blob);
             let url = new URL(project.screenshotDetails[0].screenshotUrl);
-            // let imageName = url.pathname.split('/').pop();
             let fileName = decodeURIComponent(url.pathname.split('/').pop());
-            console.log(fileName);
             this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
             this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
           },
           (error => {
-            console.log('Error: ', error);
           })
         );
       }) 
@@ -202,7 +187,7 @@ export class CreateProjectComponent implements OnInit {
 
   selectionChange(event) {
     if(event.selectedIndex == 2) {
-      this.contentOptions.createBtn = 'Submit';
+      this.contentOptions.createBtn = this.editPageOpen ? 'Update': 'Submit';
     } else {
       this.contentOptions.createBtn = 'Next';
     }
@@ -250,7 +235,6 @@ export class CreateProjectComponent implements OnInit {
         this.uploadScreenshots();
         this.uploadBinaryFile();
       } else {
-      console.log("failure");
       }
     });
   }
@@ -267,7 +251,6 @@ export class CreateProjectComponent implements OnInit {
       filename: this.heroImage.name,
       signingAgent: 'CLIENT_SIGNED'
     };
-    console.log("request dto before api call", uploadReq);
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: this.heroImage.name,
@@ -276,7 +259,6 @@ export class CreateProjectComponent implements OnInit {
         showLoading: true,
       }
     });
-    console.log("upload re before api call 2344", uploadReq);
     this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
@@ -292,7 +274,6 @@ export class CreateProjectComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              console.log("response data is coming from cloud....",data);
               uploadingPopup.close();
               this.storeHeroImageUrl = x.fileStorageUrl;
               this.screenshotMetadata.push({
@@ -308,7 +289,6 @@ export class CreateProjectComponent implements OnInit {
             (error => {
               uploadingPopup.close();
               this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-              console.log('Error: ', error);
             })
           );
         } else if (x.status == 208) {
@@ -322,7 +302,6 @@ export class CreateProjectComponent implements OnInit {
       (error => {
         uploadingPopup.close();
         this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading store hero image request.', TOASTER_TYPES.ERROR);
-        console.log('Error: ', error);
       })
     );
   }
@@ -330,7 +309,6 @@ export class CreateProjectComponent implements OnInit {
   uploadScreenshots() {
     this.screenshots.forEach((screenshot, index) => {
       if (!screenshot) {
-        console.log('No file selected for screenshot ' + (index + 1) + ', skipping upload.');
         return;
       }
     const fileType:any = 'SCREENSHOT_FILE';
@@ -340,7 +318,6 @@ export class CreateProjectComponent implements OnInit {
       filename: screenshot.name,
       signingAgent: 'CLIENT_SIGNED'
     };
-    console.log("request of sreenshots dto before api call", uploadReq);
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: screenshot.name,
@@ -365,7 +342,6 @@ export class CreateProjectComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              console.log("response data is coming from cloud....for screenshot",data);
               uploadingPopup.close();
               this.screenshotMetadata.push({
                 screenshotUrl: x.fileStorageUrl,
@@ -380,7 +356,6 @@ export class CreateProjectComponent implements OnInit {
             (error => {
               uploadingPopup.close();
               this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-              console.log('Error: ', error);
             })
           );
         } else if (x.status == 208) {
@@ -394,7 +369,6 @@ export class CreateProjectComponent implements OnInit {
       (error => {
         uploadingPopup.close();
         this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading screenshot request.', TOASTER_TYPES.ERROR);
-        console.log('Error: ', error);
       })
     );
     });
@@ -413,13 +387,10 @@ export class CreateProjectComponent implements OnInit {
       dialogRef.componentInstance.accept.subscribe(() => {
         this.termsConditionsFlag = true;
         this.myStepper.next();
-        console.log('User accepted the terms');
       });
 
       dialogRef.componentInstance.decline.subscribe(() => {
         this.termsConditionsFlag = false;
-        //this.myStepper.next();
-        console.log('User declined the terms');
       });
     } else {
       this.myStepper.next();
@@ -444,7 +415,6 @@ export class CreateProjectComponent implements OnInit {
   }
 
   addButtonClicked(event: Event){
-    console.log("add more button clicked", this.addMoreButtonClicked);
     this.addMoreButtonClicked = true;
     if (this.screenshots.length < 4) {
       this.screenshots.push(null);
@@ -515,7 +485,6 @@ export class CreateProjectComponent implements OnInit {
         this.uploadScreenshots();
         this.uploadBinaryFile();
       } else {
-      console.log("failure");
       }
     });
   }
@@ -524,7 +493,6 @@ export class CreateProjectComponent implements OnInit {
   handleHeroImageUpload(event: any) {
     if (event.target.files && event.target.files.length > 0) {
       this.heroImage = event.target.files[0];
-      console.log('Selected image:', this.heroImage);
       this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.heroImage));
     }
   }
@@ -538,7 +506,6 @@ export class CreateProjectComponent implements OnInit {
   }
 
   handleFileSelect(event: any) {
-    console.log("files selected in handle", event.target.files);
     this.file = event.target.files[0];
     if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
       this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
@@ -551,16 +518,10 @@ export class CreateProjectComponent implements OnInit {
           showLoading: true,
         }
       });
-      dialogRef.disableClose = true;
-      this.fileName = this.file.name;
-      this.fileSize = (this.file.size / (1024*1024)).toFixed(2);
-      this.fileData = true;
-      //this.contentOptions.isDisabled = false ;
       dialogRef.close();
     }
     if (event.target.files && event.target.files.length > 0) {
       this.uploadedFileName = event.target.files[0].name;
-      console.log("file selected ", this.uploadedFileName);
     }
   }
 
@@ -576,7 +537,6 @@ export class CreateProjectComponent implements OnInit {
       filename: this.file.name,
       signingAgent: 'CLIENT_SIGNED'
     };
-    console.log("request dto before api call", uploadReq);
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: this.file.name,
@@ -601,7 +561,6 @@ export class CreateProjectComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              console.log("response data is coming from cloud....for binary file",data);
               uploadingPopup.close();
               if(this.editPageOpen) {
                 let binaryFileDetails: BinaryFileUpdateRequestDTO | any;
@@ -641,7 +600,6 @@ export class CreateProjectComponent implements OnInit {
             (error => {
               uploadingPopup.close();
               this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-              console.log('Error: ', error);
             })
           );
         } else if (x.status == 208) {
@@ -655,7 +613,6 @@ export class CreateProjectComponent implements OnInit {
       (error => {
         uploadingPopup.close();
         this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
-        console.log('Error: ', error);
       })
     );
   }
@@ -674,8 +631,6 @@ export class CreateProjectComponent implements OnInit {
       status: 'ACTIVE',
       screenshotDetails: this.screenshotMetadata
     }
-
-    console.log("upload request before api call 21212321313", uploadReq);
 
     this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
         let successMessage = 'Project created successfully !';

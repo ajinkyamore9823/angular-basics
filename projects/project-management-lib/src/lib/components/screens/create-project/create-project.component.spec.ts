@@ -11,6 +11,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DomSanitizer } from '@angular/platform-browser';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 
 describe('CreateProjectComponent', () => {
   let component: CreateProjectComponent;
@@ -22,6 +23,8 @@ describe('CreateProjectComponent', () => {
   let matDialog: MatDialog;
   let sanitizer: DomSanitizer;
   let intercom: IntercomService;
+  let fb: FormBuilder;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
@@ -35,6 +38,8 @@ describe('CreateProjectComponent', () => {
       providers: [ProjectDataResourceService]
     }).compileComponents();
 
+
+    fb = TestBed.inject(FormBuilder);
     fixture = TestBed.createComponent(CreateProjectComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
@@ -67,6 +72,177 @@ describe('CreateProjectComponent', () => {
     fixture.detectChanges();
     expect(component.checkEditPageOpen()).toBeFalsy();
   });
+
+  it('should set edit project details correctly', fakeAsync(() => {
+    const mockedProjectData: any = {
+        id: 123,
+        name: 'Test Project',
+        email: 'test@example.com',
+        description: 'This is a test project',
+        locals: ['en_US', 'fr_FR'],
+        screenshotDetails: [
+            { screenshotUrl: 'https://example.com/screenshot1.png', uploadSecurityData: 'data1' }
+        ],
+        binaryFile: [
+            { binaryFileName: 'testfile.bin', version: '1.0.0', description: 'Test file' }
+        ]
+    };
+
+    const mockHttpResponse: any = ({
+      token: 'mock-token',
+      url: 'https://example.com/file',
+    });
+    // Mock the service call to return the mocked project data
+    spyOn(projectDataResourceService, 'getAllProgramByIdUsingGET').and.returnValue(of(mockedProjectData));
+    spyOn(projectDataResourceService, 'getSASTokenUsingGET').and.returnValue(of(mockHttpResponse));
+    // Call the method under test
+    component.setEditProjectDetails(123); // Pass in the mocked project ID
+
+    // Simulate asynchronous passage of time
+    tick();
+
+    // Debugging statements
+    console.log('Form Value:', component.firstFormGroup.value);
+    console.log('Uploaded File Name:', component.uploadedFileName);
+    console.log('Third Form Group Value:', component.thirdFormGroup.value);
+
+    // Assertions
+    expect(projectDataResourceService.getAllProgramByIdUsingGET).toHaveBeenCalledWith(123);
+    expect(projectDataResourceService.getSASTokenUsingGET).toHaveBeenCalledWith(123, 'BINARY_FILE');
+    expect(component.firstFormGroup.controls['applicationName'].value).toEqual(mockedProjectData.name);
+    expect(component.firstFormGroup.controls['supportEmail'].value).toEqual(mockedProjectData.email);
+    expect(component.firstFormGroup.controls['description'].value).toEqual(mockedProjectData.description);
+    expect(component.firstFormGroup.controls['locals'].value).toEqual(mockedProjectData.locals);
+    expect(component.uploadedFileName).toEqual(mockedProjectData.binaryFile[0].binaryFileName);
+    expect(component.thirdFormGroup.controls['version'].value).toEqual(mockedProjectData.binaryFile[0].version);
+    expect(component.thirdFormGroup.controls['package_description'].value).toEqual(mockedProjectData.binaryFile[0].description);
+}));
+
+
+it('should call projectDetailsFormValidation when stepper index is 0', () => {
+  spyOn(component, 'projectDetailsFormValidation');
+  component.myStepper.selectedIndex = 0;
+
+  component.saveProject();
+
+  expect(component.projectDetailsFormValidation).toHaveBeenCalled();
+});
+
+it('should call projectMediavalidation when stepper index is 1 and heroImage is not set', () => {
+  spyOn(component, 'projectMediavalidation');
+
+  component.myStepper.selectedIndex = 1;
+
+  component.saveProject();
+
+  expect(component.projectMediavalidation).toHaveBeenCalled();
+});
+
+it('should call projectBinariesValidation when stepper index is 2 and thirdFormGroup is invalid', () => {
+  spyOn(component, 'projectBinariesValidation');
+
+  component.myStepper.selectedIndex = 2;
+  let inValid: any = 'invalid';
+  spyOn(component.thirdFormGroup, inValid).and.returnValue(true);
+
+  component.saveProject();
+
+  expect(component.projectBinariesValidation).toHaveBeenCalled();
+});
+
+it('should add a null to screenshots and screenshotUrls arrays when addButtonClicked is called, without exceeding 4 items', () => {
+  // Reset the arrays to test the functionality from a known state
+  component.screenshots = [];
+  component.screenshotUrls = [];
+
+  // Simulate clicking the add button up to 5 times
+  for (let i = 0; i < 5; i++) {
+    component.addButtonClicked(new Event('click'));
+  }
+
+  // Expect arrays to have been updated correctly, but not to exceed 4 items
+  expect(component.screenshots.length).toBeLessThanOrEqual(4);
+  expect(component.screenshotUrls.length).toBeLessThanOrEqual(4);
+  expect(component.addMoreButtonClicked).toBeTruthy();
+
+  // Additionally, check if the last push attempt (5th time) did not increase the array size beyond 4
+  expect(component.screenshots.length).toEqual(4);
+  expect(component.screenshotUrls.length).toEqual(4);
+});
+
+it('should handle hero image upload and set heroImageUrl', () => {
+  const file = new File([''], 'hero-image.png', { type: 'image/png' });
+  const event = { target: { files: [file] } };
+
+  spyOn(component.sanitizer, 'bypassSecurityTrustUrl').and.callThrough();
+  component.handleHeroImageUpload(event);
+
+  expect(component.heroImage).toEqual(file);
+  expect(component.sanitizer.bypassSecurityTrustUrl).toHaveBeenCalled();
+  expect(component.heroImageUrl).toBeDefined();
+});
+
+it('should handle screenshot upload and set screenshotUrls for the given index', () => {
+  const file = new File([''], 'screenshot.png', { type: 'image/png' });
+  const event = { target: { files: [file] } };
+  const index = 0;
+
+  spyOn(component.sanitizer, 'bypassSecurityTrustUrl').and.callThrough();
+  component.handleImageUpload(event, index);
+
+  expect(component.screenshots[index]).toEqual(file);
+  expect(component.screenshotUrls[index]).toBeDefined();
+  expect(component.sanitizer.bypassSecurityTrustUrl).toHaveBeenCalled();
+});
+
+it('should show error toaster for zip files and not open dialog', () => {
+  const file = new File([''], 'archive.zip', { type: 'application/zip' });
+  const event = { target: { files: [file] } };
+
+  spyOn(component.intercom, 'showToaster');
+  spyOn(component.dialog, 'open').and.callThrough();
+  component.handleFileSelect(event);
+
+  expect(component.uploadedFileName).toBeUndefined();
+  expect(component.intercom.showToaster).toHaveBeenCalledWith('Invalid File Format', 'Please upload RPM file.', 'ERROR');
+  expect(component.dialog.open).not.toHaveBeenCalled();
+});
+
+it('should open dialog for non-zip files', () => {
+  const file = new File([''], 'file.rpm', { type: 'application/octet-stream' });
+  const event = { target: { files: [file] } };
+
+  spyOn(component.dialog, 'open').and.callThrough();
+  component.handleFileSelect(event);
+
+  expect(component.dialog.open).toHaveBeenCalled();
+  expect(component.uploadedFileName).toEqual('file.rpm');
+});
+it('should update contentOptions when selectedIndex is 2', () => {
+  const event = { selectedIndex: 2 };
+  component.contentOptions = { createBtn: 'Next', cancleBtn: 'Cancel',
+  tab: ['Create Project'],
+  onCreateClicked: 'saveProject.bind(this)',
+  onCancleClicked: 'this.cancelClicked.bind(this)' };
+
+  component.selectionChange(event);
+
+  expect(component.contentOptions.createBtn).toEqual('Submit');
+  expect(component.contentOptions.cancleBtn).toEqual('Cancel');
+});
+
+it('should update contentOptions when selectedIndex is not 2', () => {
+  const event = { selectedIndex: 0 };
+  component.contentOptions = { createBtn: 'Submit', cancleBtn: 'Back' ,
+  tab: ['Create Project'],
+  onCreateClicked: 'saveProject.bind(this)',
+  onCancleClicked: 'this.cancelClicked.bind(this)' };
+
+  component.selectionChange(event);
+
+  expect(component.contentOptions.createBtn).toEqual('Next');
+  expect(component.contentOptions.cancleBtn).toEqual('Cancel');
+});
 
   it('should load binary file for project', async () => {
     const project = { id: 1, binaryFile: [{ fileUrl: 'https://example.com/file', binaryFileName: 'example.txt' }] };

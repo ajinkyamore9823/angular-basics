@@ -45,11 +45,11 @@ export class DashboardComponent implements OnInit {
   rows1 = [];
   PAGES: number; 
   paginatedRows: any[] = [];
-  selectedPageSize: number = 2; 
+  selectedPageSize: number = 10; 
   CURR_PAGE: number = 1; 
 
   constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     public programResourceService : ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient
 
@@ -121,10 +121,9 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET().subscribe(
+    this.projectResourceService.getAllProjectUsingGET(0, 100).subscribe(
       (pageOfProjects: PageOfGetProjectDTO) => {
         this.totalProjects = pageOfProjects.numberOfElements;
-        console.log("total projects", this.totalProjects);
       },
       (error) => {
         console.error('Error fetching total projects:', error);
@@ -136,13 +135,13 @@ export class DashboardComponent implements OnInit {
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];
-    this.projectResourceService.getAllProjectDataUsingGET().subscribe(
+    this.projectResourceService.getAllProjectDataUsingGET(0, 100).subscribe(
       (data: any) => {
+        data.content.sort((a, b) => new Date(b.updatedOn).getTime() - new Date(a.updatedOn).getTime());
         // Assuming the data contains an array of projects under the 'content' property
         data.content.forEach((element) => {
           // Set default status and selectedTabIndex
           element.selectedTabIndex = 0;
-          console.log("data in fetch ...", element);
           // Check project status and update selectedTabIndex accordingly
           if (element.status === 'SUBMITTED') {
             element.selectedTabIndex = 1; // Index of "Submitted" step
@@ -151,14 +150,11 @@ export class DashboardComponent implements OnInit {
           }
         });
   
-        console.log('Projects after update:', data.content);
-  
         this.projects = data.content || [];
-        this.rows = data.content || [];
+                this.rows = data.content || [];
         this.rows = [...this.rows];
         this.rows1 = [...this.rows];
         this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
-        console.log("selected page ", this.paginatedRows);
         this.PAGES = this.paginatedRows.length;
         this.CURR_PAGE = 1;
       },
@@ -180,7 +176,6 @@ export class DashboardComponent implements OnInit {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.programs = pageOfPrograms.content;
-        console.log('Fetched Programs:', this.programs); // Add this line for debugging
       },
       (error) => {
         console.error('Error fetching programs:', error);
@@ -212,15 +207,15 @@ export class DashboardComponent implements OnInit {
   
 
   submitProject(project: GetAllProjectDataDTO): void {
-    const dialogRef = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Submitting...',
-        description: 'Please wait while the project is being submitted.',
-        showLoading: true,
-      },
-    });
-  
     // Simulate API call (replace this with your actual submission logic)
+    if(this.hasPrograms(project)) {
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'Submitting...',
+          description: 'Please wait while the project is being submitted.',
+          showLoading: true,
+        },
+      });
     this.projectResourceService.updateProjectStatusUsingPUT(project.id).subscribe(
       (response) => {
         // Successful submission
@@ -255,6 +250,9 @@ export class DashboardComponent implements OnInit {
         });
       }
     );
+    } else {
+      this.intercom.showToaster('Please Add', `program before submit!`, TOASTER_TYPES.ERROR);
+    }
   }
   
   
@@ -288,18 +286,21 @@ export class DashboardComponent implements OnInit {
             //     'Access-Control-Allow-Origin': '*'
             //   }
             // }).subscribe(
-            //   (data:any) => {
-            //     console.log("response data is coming from cloud....for delete.... file",data);
-                
+            //   (data:any) => {                
             //   },
             //   (error => {
             //     this.intercom.showToaster('Failed to delete project files', 'It was not possible to delete this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
             //   })
             // );
+            
             let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
             this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
             this.fetchProjects();
+            this.fetchData();
+            this.fetchTotalProjects;
           } (err) => {
+            successPopup.close;
+            this.intercom.showToaster('Success', 'Project Deletion failed due to', TOASTER_TYPES.ERROR);
             let title = 'Project Deletion Failed';
             let desc = `Project deletion failed due to "${err?.error?.detail}"`;
             if (err.status === 403) {
@@ -310,7 +311,6 @@ export class DashboardComponent implements OnInit {
           }
         })
       } else {
-        console.log("failure");
       }
     });
 
