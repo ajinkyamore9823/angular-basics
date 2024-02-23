@@ -82,15 +82,15 @@ export class ProjectsComponent implements OnInit {
     // this.fetchData();
     // this.fetchProjects();
     this.route.params.subscribe((params) => {
-      const programId = params['programId'];
-      console.log('Program ID from route parameters:', programId);
+      this.programId = params['programId'];
+      console.log('Program ID from route parameters:', this.programId);
   
-      if (programId) {
+      if (this.programId) {
         // Fetch projects based on the selected program's ID
-        this.fetchProjectsByProgram(programId);
+        this.fetchProjectsByProgram(this.programId);
         this.fetchTotalProjects();
     this.fetchPrograms() ;
-    this.fetchData(programId);
+    this.fetchData(this.programId);
       } else {
         // Fetch all projects if no specific program ID is provided
         this.fetchProjects();

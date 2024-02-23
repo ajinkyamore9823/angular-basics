@@ -160,10 +160,10 @@ export class DashboardComponent implements OnInit {
       if (result) {
         // Handle the result here, e.g., update UI or perform additional actions
         console.log('Confirmed program:', result);
-  
-        // You can close the dialog here if needed
-        dialogRef.close();
-        this.router.navigateByUrl('/screens/program-management/dashboard');
+
+        // to get updated my programs
+        this.fetchMyPrograms();
+        this.fetchPrograms();
       }
     });
   }
