@@ -130,7 +130,7 @@ export class ViewAllComponent implements OnInit {
         // You can close the dialog here if needed
         dialogRef.close();
         this.fetchPrograms();
-        this.router.navigateByUrl('/screens/program-management/dashboard');
+        // this.router.navigateByUrl('/screens/program-management/dashboard');
       }
     });
   }

@@ -100,6 +100,12 @@ export class DashboardComponent implements OnInit {
           // Take only the top 4 programs
           this.myPrograms = this.myPrograms.slice(0, 4);
           this.originalPrograms = pageOfPrograms.content;
+          if (this.myPrograms.length === 0) {
+            console.warn('Result not found');
+          }
+  
+          // Set the flag to true after the API call is complete
+          this.apiCompleted = true;
         },
         (error) => {
           console.error('Error fetching my programs:', error);

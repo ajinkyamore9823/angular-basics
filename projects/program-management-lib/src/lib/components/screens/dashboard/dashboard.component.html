@@ -35,7 +35,7 @@
                     <p
                     style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
                      Total Programs </p>
-                     <div style="font-size: 40px;">{{ totalPrograms }}</div>
+                     <div style="font-size: 40px;margin-top: 35px;font-weight:400;">{{ totalPrograms }}</div>
                   </div>
                 </div>
               </div>
@@ -55,22 +55,22 @@
       </div> -->
       <!-- <div class="py-3"> -->
         <div class="style">
-
           <div class="row-vc1">
-              <div class="join">
-                <div class="flex">
-                  <div class="row-sb p-3  vcenter">
-                    <div class="row">
+            <div class="join">
+              <div class="flex">
+                <div class="row-sb p-3  vcenter">
+                  <div class="row">
                     <div class="join-text">
                       My Programs
                     </div>
                   </div>
+                </div>
         
-                  </div>
-                  
-                  <div class="row-sb p-3">
-                    <div class="cards-wrapper">
-                      <div class="cards" *ngIf="myPrograms.length > 0">
+                <div class="row-sb p-3">
+                  <div class="cards-wrapper">
+                    <!-- Check if there are programs -->
+                    <ng-container *ngIf="myPrograms.length > 0; else noPrograms">
+                      <div class="cards">
                         <mat-card *ngFor="let program of myPrograms" (click)="onProgramClick(program)">
                           <mat-card-content>
                             {{ program.description }}
@@ -80,23 +80,23 @@
                           </mat-card-footer>
                         </mat-card>
                       </div>
-                      <div *ngIf="myPrograms.length === 0 && apiCompleted">
-                        <div class="result-not-found">Result not found</div>
-                      </div>
-                    </div>
-                    
-                    
-                      <div class="view-all-btn">
-                        <button mat-raised-button  (click)="onViewMyProgramsClick()">VIEW ALL</button>
-                      </div>
-                    </div>
-                    
-                    <!-- </div> -->
-                 
+                    </ng-container>
+                    <!-- Display message if no programs are found -->
+                    <ng-template #noPrograms>
+                      <div class="result-not-found">Result not found</div>
+                    </ng-template>
+                  </div>
+        
+                  <!-- View All button should only be visible when there are programs -->
+                  <div class="view-all-btn" *ngIf="myPrograms.length > 0">
+                    <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
+                  </div>
                 </div>
               </div>
+            </div>
           </div>
         </div>
+        
         <div class="style">
 
           <div class="row-vc1">

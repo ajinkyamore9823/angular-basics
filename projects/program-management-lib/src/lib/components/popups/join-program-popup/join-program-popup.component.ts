@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { CreateProgramUserDTO, ProgramDataResourceService } from 'api-lib';
 import { LocalStorageService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-join-program-popup',
@@ -17,6 +18,7 @@ export class JoinProgramPopupComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: { programId: number; userId: number },
     private localStorageService: LocalStorageService,
     public dialogRef: MatDialogRef<JoinProgramPopupComponent>,
+    public intercom: IntercomService,
   ) {
   }
 
@@ -42,7 +44,7 @@ export class JoinProgramPopupComponent implements OnInit {
   }
 
   onCancleClicked(){
-    this.router.navigateByUrl('/screens/program-management/view-all-programs');
+    // this.router.navigateByUrl('/screens/program-management/view-all-programs');
     this.dialogRef.close();
   }
 
@@ -67,6 +69,7 @@ export class JoinProgramPopupComponent implements OnInit {
               // Handle success response
               console.log('Program User Mapping Created:', response);
               // Perform any additional actions, e.g., close the dialog
+              this.intercom.showToaster('Success', 'Program Mapped to user successfully', TOASTER_TYPES.SUCCESS);
               this.dialogRef.close(response);
 
             },

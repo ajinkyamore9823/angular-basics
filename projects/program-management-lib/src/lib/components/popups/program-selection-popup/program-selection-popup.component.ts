@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { GetAllProjectDataDTO, GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService, ProgramRespDTO, ProjectProgramMappingDTO } from 'api-lib';
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-program-selection-popup',
@@ -14,6 +15,7 @@ export class ProgramSelectionPopupComponent implements OnInit {
     public dialogRef: MatDialogRef<ProgramSelectionPopupComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { selectedProject: GetProjectDTO, projects: GetAllProjectDataDTO[] },
     public programResourceService : ProgramDataResourceService,
+    public intercom: IntercomService,
   ) { }
 
   programs: Array<GetProgramDTO> = []; 
@@ -78,7 +80,7 @@ export class ProgramSelectionPopupComponent implements OnInit {
             updatedProject.programs = [this.selectedProgram]; // Update the programs array
           }
   
-          // Close the dialog with a result
+          this.intercom.showToaster('Success', 'Program Mapped successfully', TOASTER_TYPES.SUCCESS);
           this.dialogRef.close({ success: true });
         },
         (error) => {
