@@ -29,15 +29,21 @@
                                         <span class="span-cursor">View All</span>
                                     </div>
 
-                                    <ngx-datatable #innerTable class="bootstrap" [rows]="row.vins"
+                                    <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
                                         [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
                                         [footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
 
-                                        <ngx-datatable-column prop="make" name="Make" [draggable]="false"
+                                        <ngx-datatable-column prop="make" name="Make and model" [draggable]="false"
                                             [resizeable]="false" [sortable]="false">
+
+                                            <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                                {{value}} {{row.model}}
+                                            </ng-template>
+
+
                                         </ngx-datatable-column>
 
-                                        <ngx-datatable-column prop="registration" name="Registration"
+                                        <ngx-datatable-column prop="registrationNo" name="Registration No"
                                             [draggable]="false" [resizeable]="false" [sortable]="false">
                                         </ngx-datatable-column>
 
@@ -45,12 +51,12 @@
                                             [resizeable]="false" [sortable]="false">
                                         </ngx-datatable-column>
 
-                                        <ngx-datatable-column prop="driver" name="Driver" [draggable]="false"
+                                        <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false"
                                             [resizeable]="false" [sortable]="false">
                                             <ng-template let-value="value" ngx-datatable-cell-template>
-                                                <div class="col-12">
+                                                <div class="col-12 driver-div">
                                                     <span class="col-4 driver-span"> {{value}} </span>
-                                                    <span class="driver-spanv"> | </span>
+                                                    <span class="driver-span"> | </span>
                                                     <span class="change-driver-btn" (click)="onDriverChange(row)">
                                                         Change Driver </span>
                                                 </div>
@@ -82,7 +88,7 @@
                             [sortable]="false">
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="noOfVehicles" name="Vehicles" [draggable]="false"
+                        <ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                         </ngx-datatable-column>
 
@@ -98,6 +104,7 @@
 
                         <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
+
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
@@ -106,6 +113,12 @@
 
                         <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
+
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                <div *ngIf="value">{{ value | date : "medium"}}</div>
+                                <div *ngIf="!value">-</div>
+                            </ng-template>
+
                         </ngx-datatable-column>
 
                         <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"

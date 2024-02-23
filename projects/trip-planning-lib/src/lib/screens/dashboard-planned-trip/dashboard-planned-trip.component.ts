@@ -1,8 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { PlanTripControllerService } from 'api-lib';
-import { PaginationComponent } from 'common-lib';
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-dashboard-planned-trip',
@@ -18,202 +19,7 @@ export class DashboardPlannedTripComponent implements OnInit {
   };
   activeSlide = 'Trip Overview'
   paginatedRows = [];
-  rows = [{
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'TV Delivery', noOfVehicles: 3, tripStatus: 'In-Progress', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom1' },
-      { make: 'Honda', registration: 'MH26', vin: '12121212', driver: 'Tom2' }]
-  },
-  {
-    tripName: 'Box Delivery', noOfVehicles: 3, tripStatus: 'Planned', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'Cement Delivery', noOfVehicles: 3, tripStatus: 'Completed', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda2', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },
-  {
-    tripName: 'ABC Delivery', noOfVehicles: 3, tripStatus: 'Cancelled', tripStartTime: 'Aug 06,2022 ,14:30', srcPlace: { location: 'Pune' }, destPlaces: [{ location: 'Nashik' }, { location: 'Mumbai' }],
-    vins:
-      [{ make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' },
-      { make: 'Honda1', registration: 'sdsd', vin: 'sdsd', driver: 'sasd' }]
-  },];
+  rows = [];
 
 
 
@@ -236,7 +42,12 @@ export class DashboardPlannedTripComponent implements OnInit {
     },
   ];
 
-  constructor(private planTripControllerService: PlanTripControllerService, private route: Router) { }
+  constructor(
+    private planTripControllerService: PlanTripControllerService,
+    private route: Router,
+    private dialog: MatDialog,
+    private intercom: IntercomService
+  ) { }
 
   ngOnInit(): void {
     this.getAllTrips();
@@ -255,12 +66,13 @@ export class DashboardPlannedTripComponent implements OnInit {
   }
 
   getAllTrips() {
-    // this.planTripControllerService.getAllPlannedTripsUsingGET().subscribe(res => {
-    //   console.log(res);
-    //   // this.rows = res;
-    // })
-    this.createArrayForTable();
-    this.createPagination();
+    this.planTripControllerService.getAllPlannedTripsUsingGET().subscribe(res => {
+      console.log(res);
+      this.rows = res;
+      this.createArrayForTable();
+      this.createPagination();
+    })
+
 
   }
 
@@ -315,6 +127,43 @@ export class DashboardPlannedTripComponent implements OnInit {
   onDeleteClick(row) {
     console.log(row);
 
+
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Cancel Trip",
+        description: 'Do you really want to cancel this trip?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Trip cancellation in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
+          let successMessage = 'Trip cancelled successfully !';
+          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.getAllTrips();
+        }, (err) => {
+          let title = 'Trip cancellation Failed';
+          let desc = `Trip cancellation failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+        console.log("failure");
+      }
+    });
+
+
+    this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe(res => {
+      console.log(res);
+    })
   }
 
 }

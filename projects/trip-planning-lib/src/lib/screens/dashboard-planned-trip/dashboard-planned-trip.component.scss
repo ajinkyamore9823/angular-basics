@@ -159,8 +159,16 @@
   cursor: pointer;
 }
 
+.driver-div{
+  display: flex;
+  align-items: center;
+}
+
 .driver-span {
   display: inline-block;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  margin: 0 10px 0 0;
 }
 
 .change-driver-btn {
@@ -185,8 +193,14 @@
 
 
 ::ng-deep .table-wrapper-trip-dashboard {
-
+  font-family: 'Work Sans';
   margin-top: 1.5rem;
+
+  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
+    font-family: 'Work Sans';
+    font-size: 14px;
+    opacity: 50%;
+  }
 
   .ngx-datatable.bootstrap .datatable-header {
     background: rgb(0, 67, 115) !important;
