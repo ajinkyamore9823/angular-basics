@@ -24,7 +24,7 @@ describe('DashboardComponent', () => {
   let sanitizer: DomSanitizer;
   let router: Router;
   let intercom: IntercomService;
-  let fb: FormBuilder;  
+  let fb: FormBuilder;
   let projects: any;
 
   beforeEach(async () => {
@@ -36,10 +36,10 @@ describe('DashboardComponent', () => {
         ReactiveFormsModule,
         BrowserAnimationsModule
       ],
-      declarations: [ DashboardComponent ],
+      declarations: [DashboardComponent],
       providers: [ProjectDataResourceService, ProgramDataResourceService]
     })
-    .compileComponents();
+      .compileComponents();
 
     fb = TestBed.inject(FormBuilder);
     httpClient = TestBed.inject(HttpClient);
@@ -75,11 +75,11 @@ describe('DashboardComponent', () => {
   });
 
   it('should fetch data for pie charts', () => {
-    const mockData:any = { approvedProject: 10, rejectedProject: 5, submittedProject: 15, totalProject: 30 };
+    const mockData: any = { approvedProject: 10, rejectedProject: 5, submittedProject: 15, totalProject: 30 };
     spyOn(component.projectResourceService, 'getProjectStatusUsingGET').and.returnValue(of(mockData));
-  
+
     component.fetchData();
-  
+
     expect(component.single1).toEqual([{ name: '', value: 10 }]);
     expect(component.single2).toEqual([{ name: '', value: 5 }]);
     expect(component.single3).toEqual([{ name: '', value: 15 }]);
@@ -87,16 +87,16 @@ describe('DashboardComponent', () => {
   });
 
   it('should fetch total number of projects', () => {
-    const mockPageOfProjects:any = { numberOfElements: 25 }; // Assuming 25 projects
+    const mockPageOfProjects: any = { numberOfElements: 25 }; // Assuming 25 projects
     spyOn(component.projectResourceService, 'getAllProjectUsingGET').and.returnValue(of(mockPageOfProjects));
-  
+
     component.fetchTotalProjects();
-  
+
     expect(component.totalProjects).toEqual(25);
   });
 
   it('should fetch projects and process the data correctly', () => {
-    const mockData:any = {
+    const mockData: any = {
       content: [
         { status: 'SUBMITTED', updatedOn: '2023-12-15T10:00:00' },
         { status: 'REVIEWED', updatedOn: '2023-12-14T08:00:00' },
@@ -104,9 +104,9 @@ describe('DashboardComponent', () => {
       ]
     };
     spyOn(component.projectResourceService, 'getAllProjectDataUsingGET').and.returnValue(of(mockData));
-  
+
     component.fetchProjects();
-  
+
     expect(component.projects.length).toEqual(3);
   });
 
@@ -119,9 +119,9 @@ describe('DashboardComponent', () => {
       ]
     };
     spyOn(component.programResourceService, 'getAllProgramUsingGET').and.returnValue(of(mockPageOfPrograms));
-  
+
     component.fetchPrograms();
-  
+
     expect(component.programs).toEqual(mockPageOfPrograms.content);
   });
 
@@ -141,98 +141,99 @@ describe('DashboardComponent', () => {
     // Expect the delete method to be called with the correct parameter
     // Expect the success toaster to be shown
     expect(component.intercom.showToaster).toHaveBeenCalledWith('Please wait', 'Project deletion in progress !', TOASTER_TYPES.LOADING, 20);
-    
-}));
 
-it('should open program selection popup onAddProgramClick', () => {
-  const project:any = { id: 1, name: 'Test Project' };
+  }));
 
-  // Create a spy object for the dialog open method
-  const openDialogSpy = spyOn(matDialog, 'open').and.returnValue({
-    afterClosed: () => of(true) // Simulate dialog closed with a truthy result
-  } as any);
+  it('should open program selection popup onAddProgramClick', () => {
+    const project: any = { id: 1, name: 'Test Project' };
 
-  component.onAddProgramClick(project);
+    // Create a spy object for the dialog open method
+    const openDialogSpy = spyOn(matDialog, 'open').and.returnValue({
+      afterClosed: () => of(true) // Simulate dialog closed with a truthy result
+    } as any);
 
-  // Expect dialog open to have been called with the correct parameters
-  expect(openDialogSpy).toHaveBeenCalledWith(ProgramSelectionPopupComponent, {
-    data: { selectedProject: project, projects: component.projects }
+    component.onAddProgramClick(project);
+
+    // Expect dialog open to have been called with the correct parameters
+    expect(openDialogSpy).toHaveBeenCalledWith(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: component.projects }
+    });
   });
-});
 
-it('should navigate to edit project with correct id', () => {
-  const projectId = 1;
+  it('should navigate to edit project with correct id', () => {
+    const projectId = 1;
 
-  // Call the method to be tested
-  component.redirectToEditProject(projectId);
+    // Call the method to be tested
+    component.redirectToEditProject(projectId);
 
-  // Expect the router to navigate to the correct route with the correct state
-  expect(router.navigate).toHaveBeenCalledWith(['/screens/project-management/edit-project'], { state: { id: projectId } });
-});
+    // Expect the router to navigate to the correct route with the correct state
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/project-management/edit-project'], { state: { id: projectId } });
+  });
 
-it('should update current page on afterPageSelected', () => {
-  component.afterPageSelected(2);
-  expect(component.CURR_PAGE).toEqual(2);
-});
+  it('should update current page on afterPageSelected', () => {
+    component.afterPageSelected(2);
+    expect(component.CURR_PAGE).toEqual(2);
+  });
 
-it('should calculate total pages correctly on calculatePages', () => {
-  component.rows1 = Array(10).fill(null); // Set rows1 with 10 items
-  component.selectedPageSize = 5; // Set selected page size to 5
-  component.calculatePages();
-  expect(component.PAGES).toEqual(2); // Expecting 2 pages (10 items / 5 items per page)
-});
+  it('should calculate total pages correctly on calculatePages', () => {
+    component.rows1 = Array(10).fill(null); // Set rows1 with 10 items
+    component.selectedPageSize = 5; // Set selected page size to 5
+    component.calculatePages();
+    expect(component.PAGES).toEqual(2); // Expecting 2 pages (10 items / 5 items per page)
+  });
 
-it('should fetch programs and set programs property', () => {
-  const mockPageOfPrograms: any = { content: [{ name: 'Program 1' }] };
-  spyOn(programDataResourceService, 'getAllProgramUsingGET').and.returnValue(of(mockPageOfPrograms));
+  it('should fetch programs and set programs property', () => {
+    const mockPageOfPrograms: any = { content: [{ name: 'Program 1' }] };
+    spyOn(programDataResourceService, 'getAllProgramUsingGET').and.returnValue(of(mockPageOfPrograms));
 
-  component.fetchPrograms();
+    component.fetchPrograms();
 
-  expect(programDataResourceService.getAllProgramUsingGET).toHaveBeenCalled();
-  expect(component.programs).toEqual(mockPageOfPrograms.content);
-});
+    expect(programDataResourceService.getAllProgramUsingGET).toHaveBeenCalled();
+    expect(component.programs).toEqual(mockPageOfPrograms.content);
+  });
 
-it('should return correct version from getVersion', () => {
-  const version = component.getVersion();
-  expect(version).toEqual('1.0.0');
-});
+  it('should return correct version from getVersion', () => {
+    const version = component.getVersion();
+    expect(version).toEqual('1.0.0');
+  });
 
-it('should return true if project has programs', () => {
-  const hasPrograms = component.hasPrograms(projects[0]);
-  expect(hasPrograms).toBeTruthy();
-});
+  it('should return true if project has programs', () => {
+    const hasPrograms = component.hasPrograms(projects[0]);
+    expect(hasPrograms).toBeTruthy();
+  });
 
-it('should return false if project does not have programs', () => {
-  const projectWithoutPrograms: any = { id: 2, binaryFile: [], programs: [] };
-  const hasPrograms = component.hasPrograms(projectWithoutPrograms);
-  expect(hasPrograms).toBeFalsy();
-});
+  it('should return false if project does not have programs', () => {
+    const projectWithoutPrograms: any = { id: 2, binaryFile: [], programs: [] };
+    const hasPrograms = component.hasPrograms(projectWithoutPrograms);
+    expect(hasPrograms).toBeFalsy();
+  });
 
-it('should return program name if project has programs', () => {
-  const programName = component.getProgramName(projects[0]);
-  expect(programName).toEqual('Test Program');
-});
+  it('should return program name if project has programs', () => {
+    const programName = component.getProgramName(projects[0]);
+    expect(programName).toEqual('Test Program');
+  });
 
-it('should return empty string if project does not have programs', () => {
-  const projectWithoutPrograms: any = { id: 2, binaryFile: [], programs: [] };
-  const programName = component.getProgramName(projectWithoutPrograms);
-  expect(programName).toEqual('');
-});
-it('should submit project successfully with programs', fakeAsync(() => {
-  const project: any = { id: 1, programs: [{ name: 'Test Program' }] };
-  const dialogRefSpyObj = jasmine.createSpyObj({ close: null });
-  const successMessage: any = 'Project Submitted Successfully!' ;
-  spyOn(projectDataResourceService, 'updateProjectStatusUsingPUT').and.returnValue(of(successMessage));
-  spyOn(dialogRefSpyObj, 'close');
-  spyOn(intercom, 'showToaster');
+  it('should return empty string if project does not have programs', () => {
+    const projectWithoutPrograms: any = { id: 2, binaryFile: [], programs: [] };
+    const programName = component.getProgramName(projectWithoutPrograms);
+    expect(programName).toEqual('');
+  });
 
-  component.submitProject(project);
+  it('should submit project successfully with programs', fakeAsync(() => {
+    const project: any = { id: 1, programs: [{ name: 'Test Program' }] };
+    const dialogRefSpyObj = jasmine.createSpyObj({ close: null });
+    const successMessage: any = 'Project Submitted Successfully!';
+    spyOn(projectDataResourceService, 'updateProjectStatusUsingPUT').and.returnValue(of(successMessage));
+    spyOn(dialogRefSpyObj, 'close');
+    spyOn(intercom, 'showToaster');
 
-  tick(); // Simulate passage of time for async operations
+    component.submitProject(project);
 
-  expect(projectDataResourceService.updateProjectStatusUsingPUT).toHaveBeenCalledWith(1);
-  expect(matDialog.open).toHaveBeenCalledTimes(2); // Expect dialog to be opened twice (loading and success)
-  expect(dialogRefSpyObj.close).toHaveBeenCalledTimes(2); // Expect dialogRef.close to be called twice
-  expect(intercom.showToaster).toHaveBeenCalledWith('Success', 'Project Submitted Successfully!', TOASTER_TYPES.SUCCESS);
-}));
+    tick(); // Simulate passage of time for async operations
+
+    expect(projectDataResourceService.updateProjectStatusUsingPUT).toHaveBeenCalledWith(1);
+    expect(matDialog.open).toHaveBeenCalledTimes(2); // Expect dialog to be opened twice (loading and success)
+    expect(dialogRefSpyObj.close).toHaveBeenCalledTimes(2); // Expect dialogRef.close to be called twice
+    expect(intercom.showToaster).toHaveBeenCalledWith('Success', 'Project Submitted Successfully!', TOASTER_TYPES.SUCCESS);
+  }));
 });
