@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent } from 'common-lib';
+import { IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin } from 'rxjs';
 declare var bigInt;
@@ -66,6 +66,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   selectedCustomer: any;
   activeSlide: any;
@@ -96,8 +97,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   authorities: any;
 
   ngOnInit(): void {
-    const createAuthority = 'campaigns:create-campaign';
-    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'New Campaign' : null;
     this.intercom.setSelectedModule("software-mgmt")
 
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -108,13 +107,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     console.log("Data Source Length:", this.campaignDataSource.data?.length);
 
   }
-
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
-
+  
   onNewCampaignClicked() {
     this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
   }

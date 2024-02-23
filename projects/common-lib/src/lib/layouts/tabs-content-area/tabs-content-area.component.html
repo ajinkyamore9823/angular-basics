@@ -3,12 +3,16 @@
    <div style="position: sticky;top: 0px;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
     <div *ngIf="!mainContentOptions.refreshBtn; else showRefresh;" class="commonStyle"  >
       <!-- style="position: absolute;top: 8px;right: 0;z-index: 10000;"> -->
-      <app-button *ngIf="mainContentOptions.createBtn" class="mrgnRyt" style="margin-top: 10px; margin-bottom: 10px;"
+      <ng-container *hasPermission="mainContentOptions.permissions[0]">
+        <app-button *ngIf="mainContentOptions.createBtn" class="mrgnRyt" style="margin-top: 10px; margin-bottom: 10px;"
         [ngStyle]="{'margin-right': mainContentOptions.cancleBtn ? '10px' : '0px' }"
         (click)="onCreateClicked()">
         {{ mainContentOptions.createBtn }}</app-button>
+      </ng-container>
+      <ng-container *hasPermission="mainContentOptions.permissions[1]">
       <app-button *ngIf="mainContentOptions.cancleBtn" class="forOverRideStyle" (click)="onEditClicked()" style="margin-top: 10px; margin-bottom: 10px;">{{ mainContentOptions.cancleBtn }}
       </app-button>
+      </ng-container>
     </div>
 
     <ng-template #showRefresh>

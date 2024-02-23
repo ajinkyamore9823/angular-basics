@@ -64,4 +64,17 @@ export class DropdownComponent implements OnInit {
       this.value = option;
     }
   } 
+
+  convertDate(data){
+      return new Date(data)
+  }
+
+  convertDateForLabel(data){
+    if(this.label === 'Select'){
+      return 'Select'
+    }else{
+      return new Date(data)
+    }
+  }
+  
 }

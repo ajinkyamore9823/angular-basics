@@ -15,7 +15,8 @@ export class TabsContentAreaComponent implements OnInit {
     onCreateClicked: () => {},
     onEditClicked: () => {},
     afterTabSelected: (label) => {},
-    onRefreshBtn: () => {}
+    onRefreshBtn: () => {},
+    permissions:[]
   };
   tabs = [];
   breadHeight = 0;

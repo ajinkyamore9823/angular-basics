@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild } from '@ang
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -111,7 +111,7 @@ export class PackagesScreenComponent implements OnInit {
   displayDisableBtn: any;
   showNewVersion = false;
   authorities: any;
- 
+  newVersionPermission:string = UserAuthority.FILE_MANAGEMENT.CREATE_PACKAGE_VERSION;
 
   // createCampaign() {
   //   if (this.activeTab === 'Packages') {

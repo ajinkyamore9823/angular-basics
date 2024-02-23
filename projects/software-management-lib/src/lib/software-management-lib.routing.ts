@@ -4,9 +4,10 @@ import { NewPackagesScreenComponent } from './components/screens/new-packages-sc
 import { PackagesDetailsComponent } from './components/screens/packages-details/packages-details.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { BinaryScreenComponent } from './components/screens/binary-screen/binary-screen.component';
+import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes = [
-    { path: 'packages', component: PackagesScreenComponent },
+    { path: 'packages', component: PackagesScreenComponent, canActivate:[CheckPermissionGuard]},
     { path: 'new', component: NewPackagesScreenComponent },
     { path: 'details/:id', component: PackagesDetailsComponent },
     { path: 'binary', component:BinaryScreenComponent},

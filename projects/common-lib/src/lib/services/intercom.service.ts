@@ -30,7 +30,7 @@ export class IntercomService {
   }
 
   updateModelState(model) {
-    console.log('Update model state');
+    // console.log('Update model state');
     this.model = { ...model, ...this.model };
   }
 
@@ -57,7 +57,7 @@ export class IntercomService {
     } else {
       console.warn('No change in', key);
     }
-    console.log(key, val, this.model);
+    // console.log(key, val, this.model);
   }
 
   private assertMap(key) {
@@ -113,7 +113,7 @@ export class IntercomService {
   }
 
   persistState() {
-    console.log('persist state', this.componentState);
+    // console.log('persist state', this.componentState);
     this.localStorage.setItem('componentState', JSON.stringify(this.componentState));
   }
 

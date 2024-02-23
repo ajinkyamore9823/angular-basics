@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { FileUploadRequestResourceService, DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
   selector: 'lib-new-customer-packages-screen',
@@ -43,7 +43,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     tab: ['New Facilities List'],
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
-    // isDisabled : this.isDisabled
+    // isDisabled : this.isDisabled,
+    permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
   };
   ngOnInit(): void {
     console.log('datasource', this.dataSource);

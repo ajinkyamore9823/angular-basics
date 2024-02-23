@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef} from '@angular/core';
-import { IntercomService, PaginationComponent, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PaginationComponent, ErrorHandlingService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 // import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -536,7 +536,7 @@ showFaults=false;
     createBtn: 'Enable Tracking',
     tabs: ['Status', 'Trips','Data'],
     onEditClicked: this.onEditClicked.bind(this),
-
+    permissions:[UserAuthority.USER.CREATE_USER],
   };
   subContentOptions = {
     createBtn: 'Enable Tracking',
@@ -660,7 +660,8 @@ showFaults=false;
   isPaccarCard: boolean = false;
   paccarVehicleMarker: any;
   faultCount: number ;
-
+  enableTrackingPermission:string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
+  
   constructor(private intercom: IntercomService,
     private deviceController: DeviceControllerService,
     public packageService: PackageVersionResourceService,

@@ -824,6 +824,37 @@
         }
       }
     },
+    "trip-planning-lib": {
+      "projectType": "library",
+      "root": "projects/trip-planning-lib",
+      "sourceRoot": "projects/trip-planning-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/trip-planning-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/trip-planning-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/trip-planning-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/trip-planning-lib/src/test.ts",
+            "tsConfig": "projects/trip-planning-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/trip-planning-lib/karma.conf.js"
+          }
+        }
+      }
+    },
     "program-management-lib": {
       "projectType": "library",
       "root": "projects/program-management-lib",

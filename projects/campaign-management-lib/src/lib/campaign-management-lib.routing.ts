@@ -10,6 +10,7 @@ import { SoftwareCampaignDetailsScreenComponent } from "./components/screens/sof
 import { SoftwareNewCampaignScreenComponent } from "./components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component";
 import { ConfigTableDetailsComponent } from "./components/screens/config-table/config-table-details/config-table-details.component";
 import { CreateSoftwareCampaignComponent } from "./components/screens/software-campaign/create-software-campaign/create-software-campaign.component";
+import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes = [
    
@@ -21,9 +22,9 @@ const routes = [
     { path: 'config-table-view', component: ConfigTableViewComponent },
     { path: 'config-table-details', component: ConfigTableDetailsComponent },
     { path: 'upload-table-package', component: UploadTablePackagesComponent },
-    {path : 'software-list', component : SoftwareCampaignListScreenComponent},
+    {path : 'software-list', component : SoftwareCampaignListScreenComponent, data:{requiredPermission:UserAuthority.CAMPAIGNS.VIEW_ALL_CAMPAIGNS }, canActivate:[CheckPermissionGuard]},
     { path: 'software-details/:id', component: SoftwareCampaignDetailsScreenComponent },
-    { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent },
+    { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent,  data:{requiredPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN }, canActivate:[CheckPermissionGuard] },
     { path: '**', redirectTo: '/screens/campaign-management/list', pathMath: 'full' },
 ];
 
