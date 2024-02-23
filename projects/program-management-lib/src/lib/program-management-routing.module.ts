@@ -5,6 +5,7 @@ import { DashboardComponent } from './components/screens/dashboard/dashboard.com
 import { CreateProgramComponent } from './components/screens/create-program/create-program.component';
 import { ViewAllComponent } from './components/screens/view-all/view-all.component';
 import { ProjectsComponent } from './components/screens/projects/projects.component';
+import { ViewMyProgramsComponent } from './components/screens/view-my-programs/view-my-programs.component';
 
 
 const routes = [
@@ -12,6 +13,7 @@ const routes = [
 	{ path: 'create-program', component: CreateProgramComponent },
 	{ path: 'view-all-programs', component: ViewAllComponent },
 	{ path: 'projects', component: ProjectsComponent },
+	{ path: 'view-my-programs', component: ViewMyProgramsComponent },
 	{ path: '**', redirectTo: '/screens/program-management/programs', pathMath: 'full' },
 ];
 

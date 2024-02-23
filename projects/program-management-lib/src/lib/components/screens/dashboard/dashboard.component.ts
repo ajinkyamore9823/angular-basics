@@ -6,6 +6,9 @@ import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
+import { LocalStorageService } from 'common-lib';
+import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-dashboard',
@@ -19,8 +22,11 @@ export class DashboardComponent implements OnInit {
     private intercom: IntercomService,
     private renderer: Renderer2,
    public projectResourceService : ProjectDataResourceService,
-   public programResourceService : ProgramDataResourceService
-   
+   public programResourceService : ProgramDataResourceService,
+   private localStorageService: LocalStorageService,
+   private dialog: MatDialog
+
+
   ) { }
   @ViewChild('dgnPagination') elPagination: any
   moment: any = moment_;
@@ -31,52 +37,75 @@ export class DashboardComponent implements OnInit {
   programs: Array<GetProgramDTO> = []; 
   originalPrograms: Array<GetProgramDTO> = [];
   apiCompleted: boolean = false;
-  
+  loggedUser;
+  myPrograms: Array<GetProgramDTO> = [];
+
 
 
   ngOnInit(): void {
-    // this.intercom.setSelectedModule('binary-mgmt');
-    // this.breadHeight = this.intercom.getPersist('breadHeight');
-    this.fetchTotalProjects();
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
+    this.fetchTotalPrograms();
     this.fetchPrograms();
-
+    this.fetchMyPrograms();
   }
 
-  fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET().subscribe(
-      (pageOfProjects: PageOfGetProjectDTO) => {
-        this.totalProjects = pageOfProjects.numberOfElements;
-        console.log("total projects",this.totalProjects);
-      },
-      (error) => {
-        console.error('Error fetching total projects:', error);
-      }
-    );
-  }
-
-  fetchPrograms() {
-    const pageSize = 4;
-  
+  fetchTotalPrograms() {
     this.programResourceService.getAllProgramUsingGET(0, this.totalPrograms).subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.totalPrograms = pageOfPrograms.totalElements;
-  
-        // Sort all programs by the 'createdOn' property in descending order
-        const sortedPrograms = pageOfPrograms.content.sort((a, b) => {
-          return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
-        });
-  
-        // Take the top N programs to display
-        this.programs = sortedPrograms.slice(0, pageSize);
-  
-        this.originalPrograms = pageOfPrograms.content;
       },
       (error) => {
         console.error('Error fetching programs:', error);
       }
     );
   }
+
+  fetchPrograms() {
+    const userId = this.loggedUser.id;
+    const page = 0;
+    const size = 1000; 
   
+    this.programResourceService
+      .getAllProgramByUserMappingUsingGET(false, userId, page, size)
+      .subscribe(
+        (pageOfPrograms: PageOfGetProgramDTO) => {
+            this.programs = pageOfPrograms.content.sort((a, b) => {
+            return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+          });
+
+          this.programs = this.programs.slice(0, 4);
+          this.originalPrograms = pageOfPrograms.content;
+        },
+        (error) => {
+          console.error('Error fetching programs:', error);
+        }
+      );
+  }
+  
+  fetchMyPrograms() {
+    const userId = this.loggedUser.id;
+    const page = 0;
+    const size = 1000;
+
+    this.programResourceService
+      .getAllProgramByUserMappingUsingGET(true, userId, page, size)
+      .subscribe(
+        (pageOfPrograms: PageOfGetProgramDTO) => {
+          this.myPrograms = pageOfPrograms.content.sort((a, b) => {
+            return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+          });
+
+          // Take only the top 4 programs
+          this.myPrograms = this.myPrograms.slice(0, 4);
+          this.originalPrograms = pageOfPrograms.content;
+        },
+        (error) => {
+          console.error('Error fetching my programs:', error);
+        }
+      );
+  }
   
   
   applySearch() {
@@ -118,25 +147,43 @@ export class DashboardComponent implements OnInit {
       );
   }
   
-  
-  
-  
-  
-  
-  
-  
 
-  handleCardClick(programName: string) {
-    this.router.navigateByUrl('/screens/program-management/projects');
 
+  handleCardClick(program: GetProgramDTO): void {
+    const dialogRef = this.dialog.open(JoinProgramPopupComponent, {
+      data: {
+        programId: program.id,
+      },
+    });
+  
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Handle the result here, e.g., update UI or perform additional actions
+        console.log('Confirmed program:', result);
+  
+        // You can close the dialog here if needed
+        dialogRef.close();
+        this.router.navigateByUrl('/screens/program-management/dashboard');
+      }
+    });
   }
+  
 
   onViewAllClick(){
     this.router.navigateByUrl('/screens/program-management/view-all-programs');
   }
 
+  onViewMyProgramsClick(){
+    this.router.navigateByUrl('/screens/program-management/view-my-programs');
+  }
+
   createProgram() {
     this.router.navigateByUrl('/screens/program-management/create-program');
+  }
+
+  onProgramClick(program: GetProgramDTO) {
+    // Assuming program has an 'id' property
+    this.router.navigate(['/screens/program-management/projects', { programId: program.id }]);
   }
  
 }

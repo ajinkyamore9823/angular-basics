@@ -73,7 +73,7 @@
 													style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
 													Total Projects
 												</p>
-												<div style="font-size: 40px;">{{ totalProjects }}</div>
+												<div style="font-size: 40px;">{{ projects.length  }}</div>
 											</div>
 										</div>
 
@@ -161,9 +161,9 @@
 										<div>
 											<div class="row-sb p-3 vcenter ">
 												<div style="width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-													<p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
+													<p style="gap: 16px; font-size: 18px;text-wrap: wrap;">{{ project.name }}</p>
 												</div>
-												<p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{ getVersion() }}</p>
+												<p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{getVersion(project) }}</p>
 												<mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper
 													[selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
 													style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
@@ -210,11 +210,11 @@
 
                                                   <ng-template #addToProgramButton>
                                                     <div class="button-container2">
-                                                      <button mat-raised-button
+                                                      <!-- <button mat-raised-button
                                                         style="background-color: transparent; color: white; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white;"
                                                         (click)="onAddProgramClick(project)">
                                                         {{ mappedProgramName || 'ADD TO PROGRAM' }}
-                                                      </button>
+                                                      </button> -->
                                                       <button mat-raised-button 
                                                         style="background-color: transparent; color: white; border-radius: 5px; height: 40px; width: 193px; border: 1px solid white; margin-left: 20px;"
                                                         >

@@ -19,6 +19,8 @@ export class ProgramSelectionPopupComponent implements OnInit {
   programs: Array<GetProgramDTO> = []; 
   selectedProgram: GetProgramDTO | null = null;
   mappedProgramName: string = '';
+  loading = true;
+
   
 
 
@@ -27,16 +29,32 @@ export class ProgramSelectionPopupComponent implements OnInit {
   }
 
   fetchPrograms() {
+    const fetchProgramsRecursively = (page = 0) => {
+      this.programResourceService.getAllProgramUsingGET(page).subscribe(
+        (pageOfPrograms: PageOfGetProgramDTO) => {
+          this.programs = this.programs.concat(pageOfPrograms.content);
   
-    this.programResourceService.getAllProgramUsingGET().subscribe(
-      (pageOfPrograms: PageOfGetProgramDTO) => {
-        this.programs = pageOfPrograms.content;
-      },
-      (error) => {
-        console.error('Error fetching programs:', error);
-      }
-    );
+          // Check if the current page is less than the total number of pages
+          if (page < pageOfPrograms.totalPages - 1) {
+            // Fetch the next page
+            fetchProgramsRecursively(page + 1);
+          } else {
+            // Set loading to false when all programs are fetched
+            this.loading = false;
+          }
+        },
+        (error) => {
+          console.error('Error fetching programs:', error);
+          // Set loading to false in case of an error
+          this.loading = false;
+        }
+      );
+    };
+  
+    fetchProgramsRecursively();
   }
+  
+  
   
  
   onProgramSelected(selectedProgram: GetProgramDTO) {

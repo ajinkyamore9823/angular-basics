@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ProgramSelectionPopupComponent } from './program-selection-popup.component';
-import { GetProgramDTO, ProgramDataResourceService } from 'api-lib';
+import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { HttpClientModule } from '@angular/common/http';
+import { of } from 'rxjs';
 
 
 describe('ProgramSelectionPopupComponent', () => {
@@ -21,10 +22,10 @@ describe('ProgramSelectionPopupComponent', () => {
       declarations: [ProgramSelectionPopupComponent],
       imports: [HttpClientModule], 
       providers: [
-        { provide: MatDialogRef, useValue: {} },
-        { provide: MAT_DIALOG_DATA, useValue: {} },
-        ProgramDataResourceService
-      ]
+        { provide: MatDialogRef, useValue: mockMatDialogRef  },
+        { provide: MAT_DIALOG_DATA, useValue: { selectedProject: { id: 1 }, projects: [] } },
+        { provide: ProgramDataResourceService, useValue: mockProgramResourceService },
+      ],
     }).compileComponents();
   });
 
@@ -95,4 +96,39 @@ describe('ProgramSelectionPopupComponent', () => {
   //   // Check if dialogRef.close was called with the expected result
   //   expect(mockMatDialogRef.close).toHaveBeenCalledWith({ success: true });
   // }));
+
+
+  const mockPageOfPrograms: GetProgramDTO = {
+    id: 1,
+    name: 'Program 1',
+    createdBy: 'John Doe',
+    createdOn: new Date(),
+    description: 'Description of Program 1',
+    documentationUrl: 'https://example.com/docs/program-1',
+    email: 'john.doe@example.com',
+    // Add other necessary properties
+  };
+
+  // it('should fetch programs successfully', () => {
+  //   // Set up the spy to return an observable with the mockPageOfPrograms
+  //   mockProgramResourceService.getAllProgramUsingGET.and.returnValue(
+  //     of({
+  //       type: HttpEventType.Response,
+  //       body: mockPageOfPrograms,  // Assuming mockPageOfPrograms is of type PageOfGetProgramDTO
+  //     } as HttpEvent<PageOfGetProgramDTO>)
+  //   );
+  
+  //   // Trigger the fetchPrograms method
+  //   component.fetchPrograms();
+  
+  //   // Use fakeAsync and tick to simulate the asynchronous nature of the subscribe callback
+  //   tick();
+  
+  //   // Check if component.programs is correctly populated with the mockPageOfPrograms content
+  //   expect(component.programs).toEqual(mockPageOfPrograms.content);
+  // });
+  
+  
+  
+
 });

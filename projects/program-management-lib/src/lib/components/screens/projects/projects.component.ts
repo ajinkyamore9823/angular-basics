@@ -1,4 +1,4 @@
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
@@ -10,12 +10,14 @@ import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
 import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
+import { BinaryFileDetailsDTO } from 'api-lib/model/binaryFileDetailsDTO';
 
 @Component({
   selector: 'lib-projects',
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss']
 })
+
 export class ProjectsComponent implements OnInit {
 
   totalProjects: number;
@@ -24,7 +26,9 @@ export class ProjectsComponent implements OnInit {
   constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
     private intercom: IntercomService,
     public programResourceService : ProgramDataResourceService, private router: Router,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private route: ActivatedRoute  // Add ActivatedRoute
+
 
     ) { }
 
@@ -74,24 +78,40 @@ export class ProjectsComponent implements OnInit {
   selectedStepIndex = -1;
 
   ngOnInit(): void {
-    this.fetchTotalProjects();
+    // this.fetchTotalProjects();
+    // this.fetchPrograms() ;
+    // this.fetchData();
+    // this.fetchProjects();
+    this.route.params.subscribe((params) => {
+      const programId = params['programId'];
+      console.log('Program ID from route parameters:', programId);
+  
+      if (programId) {
+        // Fetch projects based on the selected program's ID
+        this.fetchProjectsByProgram(programId);
+        this.fetchTotalProjects();
     this.fetchPrograms() ;
-    this.fetchData();
-    this.fetchProjects();
+    this.fetchData(programId);
+      } else {
+        // Fetch all projects if no specific program ID is provided
+        this.fetchProjects();
+      }
+    });
     }
 
-  fetchData() {
-    // Make API calls to your backend to get data for the pie charts
-    this.projectResourceService.getProjectStatusUsingGET().subscribe(data => {
-      // Update your chart data based on the response from the backend
-      this.single1 = [{ name: '', value: data.approvedProject }];
-      this.single2 = [{ name: '', value: data.rejectedProject }];
-      this.single3 = [{ name: '', value: data.submittedProject }];
-
-      // Update other properties if needed
-      this.designatedTotal = data.totalProject;
-    });
-  }
+    fetchData(programId: number) {
+      // Make API call to your backend with the program ID to get data for the pie charts
+      this.projectResourceService.getProjectStatusByProgramIdUsingGET(programId).subscribe(data => {
+        // Update your chart data based on the response from the backend
+        this.single1 = [{ name: '', value: data.approvedProject }];
+        this.single2 = [{ name: '', value: data.rejectedProject }];
+        this.single3 = [{ name: '', value: data.submittedProject }];
+    
+        // Update other properties if needed
+        this.designatedTotal = data.totalProject;
+      });
+    }
+    
 
   fetchTotalProjects() {
     this.projectResourceService.getAllProjectUsingGET().subscribe(
@@ -131,11 +151,40 @@ export class ProjectsComponent implements OnInit {
     );
   }
   
+  fetchProjectsByProgram(programId: number): void {
+    console.log('Fetching projects for Program ID:', programId);
+    this.projectResourceService.getAllProjectByProgramIdUsingGET(programId).subscribe(
+      (data: any) => {
+        // Assuming the data contains an array of projects under the 'content' property
+        data.content.forEach((element) => {
+          // Set default status and selectedTabIndex
+          element.selectedTabIndex = 0;
+  
+          // Check project status and update selectedTabIndex accordingly
+          if (element.status === 'SUBMITTED') {
+            element.selectedTabIndex = 1; // Index of "Submitted" step
+          } else if (element.status === 'REVIEWED') {
+            element.selectedTabIndex = 2; // Index of "Reviewed" step
+          }
+        });
+  
+        console.log('Projects for Program ID:', programId, data.content);
+  
+        // Update the projects array
+        this.projects = data.content || [];
+      },
+      (error: any) => {
+        console.error('Error fetching projects:', error);
+      }
+    );
+  }
+  
+
   fetchPrograms() {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.programs = pageOfPrograms.content;
-        console.log('Fetched Programs:', this.programs); // Add this line for debugging
+        console.log('Fetched Programs:', this.programs); 
       },
       (error) => {
         console.error('Error fetching programs:', error);
@@ -144,13 +193,10 @@ export class ProjectsComponent implements OnInit {
   }
   
 
-  getVersion(): string | undefined {
-    if (this.projects.length > 0 && this.projects[0].binaryFile.length > 0) {
-      return this.projects[0].binaryFile[0].version;
-    }
-    return undefined;
+  getVersion(project: BinaryFileDetailsDTO): string | undefined {
+    return project.version;
   }
-
+  
   hasPrograms(project: GetAllProjectDataDTO): boolean {
     return project.programs && project.programs.length > 0;
   }
@@ -237,7 +283,7 @@ export class ProjectsComponent implements OnInit {
             // const url = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/binary-storage/delete_test-2.4.1/binaryFileForDeleteTesting_01.rpm" + '?' +
             // "sv=2019-07-07&st=2024-02-06T07%3A43%3A52Z&se=2024-02-07T07%3A43%3A52Z&sr=b&sp=rw&sig=qvhkHuuZRMG2%2B%2BsRVIbJ9WO3jTTSz3kH8iXzrR8sRL8%3D&rsce=UTF-8"
             // this.httpClient.delete(url, {
-            //   headers: {
+            //   headers: {number
             //     'x-ms-blob-type': 'BlockBlob',
             //     'x-ms-version': '2021-02-12',
             //     'Access-Control-Allow-Origin': '*'

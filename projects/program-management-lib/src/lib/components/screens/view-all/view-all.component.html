@@ -26,22 +26,37 @@
                   </div>
                   
                   <div class="cards-wrapper">
-                      <div class="cards">
-                        <mat-card *ngFor="let program of programs"  (click)="handleCardClick(program.name)">
-                          <mat-card-content >
-                            {{ program.description }}
-                          </mat-card-content>
-                          <mat-card-footer>
-                            {{ program.name }}
-                          </mat-card-footer>
-                        </mat-card>
-                      </div>
+                    <div class="cards">
+                      <mat-card *ngFor="let program of programs" (click)="handleCardClick(program)">
+                        <mat-card-content>
+                          {{ program.description }}
+                        </mat-card-content>
+                        <mat-card-footer>
+                          {{ program.name }}
+                        </mat-card-footer>
+                      </mat-card>
+                  
+                      <!-- "Back" card always present at the end -->
+                      <mat-card *ngIf="showBackCard" (click)="handleBackCardClick()">
+                        <mat-card-footer style="margin-top: 30px;">
+                          Back
+                        </mat-card-footer>
+                      </mat-card>
                     </div>
+                  
+                    <div *ngIf="programs.length === 0 && apiCompleted">
+                      <div class="result-not-found">Result not found</div>
+                    </div>
+                  
+                    <div class="px-3" style="margin-top: 60px;" *ngIf="PAGES > 1">
+                      <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="onPageChange($event)">
+                      </pagination>
+                    </div>
+                  </div>
+                  
+                  
 
-                    <div class="px-3" *ngIf="PAGES > 1">
-                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="onPageChange($event)">
-                        </pagination>
-                      </div>
+                    
                 </div>
               </div>
           </div>
