@@ -243,7 +243,7 @@
 													<button mat-raised-button [disabled]="project.status === 'SUBMITTED'"
 														[ngClass]="{'disabled-button': project.status === 'SUBMITTED'}"
 														style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"
-														(click)="submitProject(project)">
+														(click)="submitProject(project, programId)">
 														SUBMIT
 													</button>
 												</div>

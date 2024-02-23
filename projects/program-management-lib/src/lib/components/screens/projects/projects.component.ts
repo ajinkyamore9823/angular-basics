@@ -69,8 +69,7 @@ export class ProjectsComponent implements OnInit {
   };
  
   programs: Array<GetProgramDTO> = []; 
-
-
+  programId: number; 
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;
   mappedProgramName: string = '';
@@ -208,11 +207,11 @@ export class ProjectsComponent implements OnInit {
   applySearch() {}
 
   createProject() {
-    this.router.navigateByUrl('/screens/dashboard-programm/project-create');
+    this.router.navigateByUrl('/screens/project-management/create-project');
   }
   
 
-  submitProject(project: GetAllProjectDataDTO): void {
+  submitProject(project: GetAllProjectDataDTO,programId: number): void {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: 'Submitting...',
@@ -240,7 +239,7 @@ export class ProjectsComponent implements OnInit {
           successDialogRef.close();
         }, 3000); 
 
-      this.fetchProjects();
+        this.fetchProjectsByProgram(programId); 
       },
       (error) => {
         // Handle error
@@ -331,7 +330,7 @@ export class ProjectsComponent implements OnInit {
   }
 
   redirectToEditProject(id) {
-    this.router.navigate(['/screens/dashboard-programm/project-edit'], { state: { id: id } });
+    this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
   }
 }
 

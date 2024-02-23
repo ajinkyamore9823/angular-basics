@@ -24,6 +24,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTableModule } from '@angular/material/table';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { CommonLibModule } from 'common-lib';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 
@@ -57,7 +58,8 @@ import { CommonLibModule } from 'common-lib';
     FlexLayoutModule,
     MatDialogModule,
     MatCheckboxModule,
-    MatRadioModule
+    MatRadioModule,
+    MatProgressSpinnerModule
   ],
   exports: [
     ProjectManagementLibComponent
