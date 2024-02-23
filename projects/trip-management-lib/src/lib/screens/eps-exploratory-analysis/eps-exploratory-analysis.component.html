@@ -1,0 +1,62 @@
+<section class="chart-section">
+	<div class="status-dropdown-section">
+		<h3>Status</h3>
+		<div class="custom-dropdown align-btn-right">
+			<app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" >
+			</app-dropdown>
+		</div>
+	</div>
+
+	<div class="two-graph-section">
+		<div class="graph1-area">
+			<div class="graph1-label-area">
+				<span class="label1">Scatter Plots</span>
+				<span class="label2">Steer.WhlAng</span>
+			</div>
+			<div #graphDiv>
+				<div class="background-card">
+					<div class="graphcontainer">
+						<div id="graph1"></div>
+					</div>
+				</div>
+			</div>
+		</div><!-- graph1-area -->
+		<div class="graph2-area">
+			<div class="graph1-label-area">
+				<span class="label1">WheelAngle vs Torque at Different Life Conditions</span>
+				<span class="label2"></span>
+			</div>
+			<div #graphDiv>
+				<div class="background-card">
+					<div class="graphcontainer">
+						<div id="graph2"></div>
+					</div>
+				</div>
+			</div>
+		</div><!-- graph2-area -->
+	</div>
+
+	<div class="single-graph-section">
+		<div class="graph1-label-area">
+			<span class="label1">Wheel Speed at Different Driving Conditions and Life Conditions</span>
+			<span class="label2">(Steer.WhlVel/Car.Distance)</span>
+		</div>
+		<div #graphDiv1>
+			<div class="background-card">
+				<div class="graphcontainer">
+					<div id="graph3"></div>
+				</div>
+			</div>
+			<div class="background-card">
+				<div class="graphcontainer">
+					<div id="graph4"></div>
+				</div>
+			</div>
+			<div class="background-card">
+				<div class="graphcontainer">
+					<div id="graph5"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
