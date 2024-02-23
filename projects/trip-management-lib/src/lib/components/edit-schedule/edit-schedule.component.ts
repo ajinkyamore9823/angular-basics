@@ -4,7 +4,7 @@ import { MatSidenav } from '@angular/material/sidenav';
 import { ActivatedRoute, Router } from '@angular/router';
 import { id } from '@swimlane/ngx-datatable';
 import { ScheduleDetailDTO, TblScheduleControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 // import moment from 'moment-timezone';
 
 declare var require: any
@@ -42,7 +42,8 @@ export class EditScheduleComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Edit Schedule'],
     onCreateClicked: this.updateSchedule.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE,UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE],
   };
   @Input('show') showCal = false;
   @ViewChild('toDateTime') toDateTimeEl: any;

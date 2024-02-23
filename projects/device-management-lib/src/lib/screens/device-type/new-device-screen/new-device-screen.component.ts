@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService, ProtocolResourceService } from 'api-lib';
@@ -30,7 +30,8 @@ export class NewDeviceScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['New Device Type'],
     onCreateClicked: this.createNewDeviceType.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION,UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION],
   };
 
   newDeviceForm: FormGroup;

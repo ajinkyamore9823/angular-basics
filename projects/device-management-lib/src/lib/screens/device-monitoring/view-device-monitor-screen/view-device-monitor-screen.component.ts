@@ -1,7 +1,7 @@
 import { Component, OnInit, Output, EventEmitter, OnDestroy, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceResourceService, FilterCriteriaReqDTO, ManifestContentDTO, ManifestVersionResourceService, TblActionStatusHistoryResourceService, PackageVersionResourceService, ContentDataMappingResourceService } from 'api-lib';
-import { IntercomService, PaginationComponent } from 'common-lib';
+import { IntercomService, PaginationComponent, UserAuthority } from 'common-lib';
 import * as JSONEditor from 'jsoneditor';
 import { SelectCommandPopupComponent } from '../../../components/select-command-popup/select-command-popup.component';
 import * as Atlas from 'azure-maps-control';
@@ -225,7 +225,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       value: 'title'
     }
   ];
-
+  viewPermission:string = UserAuthority.DEVICE.VIEW_ALL_DEVICES;
+  
   onEditClicked() {
 
   }

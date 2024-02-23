@@ -93,6 +93,8 @@ import { ConfigListingSidebarComponent } from './config-listing-sidebar/config-l
 import { DataTableLibComponent } from './data-table/data-table.component';
 import { MultiSelectTableVehicleComponent } from './multi-select-table-vehicle/multi-select-table-vehicle.component';
 import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.component';
+import { DirectivesModule } from './directives/directives.module';
+import { HasPermissionDirective } from './directives/has-permission.directive';
 
 
 @NgModule({
@@ -169,7 +171,8 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
     ConfigListingSidebarComponent,
     DataTableLibComponent,
     MultiSelectTableVehicleComponent,
-    CardListSidebarComponent
+    CardListSidebarComponent,
+    HasPermissionDirective
   ],
   imports: [
     ModalModule.forRoot(),
@@ -192,7 +195,8 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
     NgxMaterialTimepickerModule,
     MatDividerModule,
     NgbModule,
-    NgxDatatableModule
+    NgxDatatableModule,
+    DirectivesModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -260,7 +264,8 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
     ConfigListingSidebarComponent,
     DataTableLibComponent,
     MultiSelectTableComponent,
-    MultiSelectTableVehicleComponent
+    MultiSelectTableVehicleComponent,
+    HasPermissionDirective
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -270,7 +275,7 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective
   ],
   providers: [
     BsModalRef,
