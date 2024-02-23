@@ -7,6 +7,7 @@ import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
+import { Router } from "@angular/router";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -98,7 +99,8 @@ export class TripPlanningComponent implements OnInit {
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
-    private planTripControllerService: PlanTripControllerService
+    private planTripControllerService: PlanTripControllerService,
+    private route : Router
   ) { }
 
   ngOnInit(): void {
@@ -394,6 +396,7 @@ export class TripPlanningComponent implements OnInit {
       let successMessage = "Trip planned and Vehicles assigned successfully";
       let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
       this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+      this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
     })
 
