@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+</head>
+<body>
+  <base-layout pageTitle="Program Management" breadcrumb="Program Management >  View My Programs">
+    <div class="container-fluid py-4 px-5" >
+      <div class="py-3" >
+        <div class="style">
+
+          <div class="row-vc1">
+              <div class="join">
+                <div class="flex">
+                  <div class="row-sb p-3  vcenter">
+                    <div class="row">
+                    <div class="join-text">
+                      My Programs
+                    </div>
+                  </div>
+        
+                  <div class="search-wrapper mt-3" >
+                    <input class="search-input" placeholder="Search" type="search"
+                        [(ngModel)]="searchQuery"
+                        (ngModelChange)="applySearch()">
+                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                  </div>
+                  </div>
+                  
+                  <div class="cards-wrapper">
+                      <div class="cards">
+                        <mat-card *ngFor="let program of programs" (click)="onProgramClick(program)">
+                          <mat-card-content >
+                            {{ program.description }}
+                          </mat-card-content>
+                          <mat-card-footer>
+                            {{ program.name }}
+                          </mat-card-footer>
+                        </mat-card>
+
+                        <mat-card *ngIf="showBackCard" (click)="handleBackCardClick()">
+                          <mat-card-footer style="margin-top: 30px;">
+                            Back
+                          </mat-card-footer>
+                        </mat-card>
+                      </div>
+                      <div *ngIf="programs.length === 0 && apiCompleted">
+                        <div class="result-not-found">Result not found</div>
+                      </div>
+
+                      <div class="px-3" style="margin-top: 60px;" *ngIf="PAGES > 1" >
+                        <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="onPageChange($event)">
+                        </pagination>
+                      </div>
+                      
+                    </div>
+
+                    
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</base-layout>
+</body>
+</html>
