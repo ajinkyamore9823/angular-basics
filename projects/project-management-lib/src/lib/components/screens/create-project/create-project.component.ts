@@ -39,6 +39,7 @@ export class CreateProjectComponent implements OnInit {
   uploadedFileName:any = null;
   projectName:any;
   version:any;
+  previousVersion: any;
   heroImageUrl:any;
   storeHeroImageUrl:any;
   projectId:any;
@@ -114,7 +115,7 @@ export class CreateProjectComponent implements OnInit {
         this.firstFormGroup.controls['supportEmail'].setValue(project.email);
         this.firstFormGroup.controls['description'].setValue(project.description);
         this.firstFormGroup.controls['locals'].setValue(project.locals);
-
+        this.previousVersion = project.binaryFile[0].version;
         this.loadHeroImage(project);
         this.loadScreenshots(project);
       },
@@ -183,7 +184,7 @@ export class CreateProjectComponent implements OnInit {
       for (let i = 1; i < project.screenshotDetails.length; i++) {
         let screenshotDetail = project.screenshotDetails[i];
         this.projectDataResourceService.getSASTokenUsingGET(screenshotDetail.id, 'SCREENSHOT_FILE').subscribe((x: any) => {
-          const url = screenshotDetail.screenshotUrl + '?' + x.token;
+          const url = screenshotDetail.screenshotsaveUrl + '?' + x.token;
           this.httpClient.get(url, {
             responseType: 'blob'
           }).subscribe(
@@ -495,6 +496,12 @@ export class CreateProjectComponent implements OnInit {
     } else {
       if (this.editPageOpen) {
         this.updateProject();
+      } else if(this.newVersionPageOpen) {
+        if(this.previousVersion == this.thirdFormGroup.controls['version'].value) {
+          this.intercom.showToaster('Please change the version', `This version already present`, TOASTER_TYPES.ERROR);
+        } else {
+          this.saveNewProject();
+        }
       } else {
         this.saveNewProject();
       }
