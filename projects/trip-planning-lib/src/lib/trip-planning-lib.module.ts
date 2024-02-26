@@ -26,12 +26,14 @@ import { TripPlanningComponent } from './screens/trip-planning/trip-planning.com
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
+import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/dashboard-planned-trip.component';
+import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 
 
 
 @NgModule({
   declarations: [
-    TripPlanningLibComponent,TripPlanningComponent
+    TripPlanningLibComponent,TripPlanningComponent, DashboardPlannedTripComponent, TripAssignDriverComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,

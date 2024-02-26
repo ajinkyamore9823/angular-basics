@@ -230,3 +230,41 @@ body {
   border-radius: 4px;
 }
 
+.tab-outer-div {
+  position: sticky;
+  right: 0px;
+  background-color: #1f2327;
+  z-index: 10000;
+  margin-left: 20px;
+
+  .tab-inner-div {
+      display: flex;
+      position: absolute;
+      right: 16px;
+      top: 8px;
+      z-index: 10;
+    }
+}
+
+.page-container-top {
+  border-top: 1px solid #636465;
+
+  .page-size-container {
+    display: inline-flex;
+    align-items: center;
+
+    .page-size-title {
+      font-size: 14px;
+      font-family: 'Helvetica Neue';
+      color: #DADDE0;
+      margin-right: 10px;
+
+      .drop-class {
+          font-size: 16px;
+          margin-right: 5px;
+          min-width: auto !important;
+        }
+    }
+  }
+}
+

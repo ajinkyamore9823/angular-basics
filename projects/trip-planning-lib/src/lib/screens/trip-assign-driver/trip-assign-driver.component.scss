@@ -1,0 +1,192 @@
+.assign-trip {
+	padding: 0 20px;
+
+	.tab-outer-area {
+		position: sticky;
+		right: 0px;
+		background-color: #1f2327;
+		z-index: 10000;
+
+		.tab-inner-area {
+			display: flex;
+			position: absolute;
+			right: 16px;
+			top: 8px;
+			z-index: 10;
+		}
+	}
+
+	.submit-button {
+		color: #ffffff;
+		background-color: #42A5F5;
+		border: 1px solid #42A5F5;
+		letter-spacing: 1px;
+		width: 140px;
+		height: 38px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+
+	.cancel-button {
+		color: #ffffff;
+		background-color: transparent;
+		border: 1px solid #fff;
+		letter-spacing: 1px;
+		width: 140px;
+		height: 38px;
+		border-radius: 4px;
+		text-transform: uppercase;
+	}
+
+	.mr-15 {
+		margin-right: 15px;
+	}
+
+	.border-div {
+		padding: 20px 20px 40px 20px;
+		border: 1.2px solid #F7A700;
+		border-radius: 8px;
+		background-color: rgba(41, 61, 74, 0.46);
+	}
+
+	.choose-car-area {
+		display: inline-block;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	// table styling starts
+
+	::ng-deep {
+		.snakebar-wrapper {
+			border-bottom: none !important;	
+		}
+
+		.ngx-datatable.bootstrap .datatable-header {
+			background: rgb(0, 67, 115) !important;
+			border-radius: 8px !important;
+			padding-left: 0 !important;
+			padding-right: 0 !important;
+		}
+
+		.ngx-datatable .datatable-body {
+			max-height: 80vh !important;
+			overflow: hidden auto;
+		}
+
+		.ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+			border-bottom: 0px;
+		}
+
+		.ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
+			border-bottom: 0;
+			border-top: 0;
+		}
+
+		.ngx-datatable .datatable-body .datatable-row-wrapper {
+			border-bottom: 0;
+			border-top: 1px solid #7B7B7B;
+		}
+
+		.ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+			border-top: 0;
+			padding-top: 5px;
+			padding-bottom: 5px;
+			background-color: #252d3700;
+		}
+
+		.datatable-row-wrapper {
+			padding-left: 0px !important;
+			padding-right: 0px !important;
+		}
+
+		.datatable-body-cell {
+			border-right: 0px;
+			padding-left: 1rem;
+		}
+
+		.ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+			padding-left: 1rem;
+			display: flex;
+			align-items: center;
+
+		}
+
+		.datatable-body-cell:first-child {
+			padding-left: 1px !important;
+		}
+
+		input[type=checkbox]:checked {
+			border-color: #FFAD09 !important;
+			background-color: #FFAD09 !important;
+		}
+
+		.ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
+			background-color: #252d3700;
+		}
+
+		.datatable-body-row.active .datatable-row-group {
+			background-color: #252d3700 !important;
+		}
+
+		datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.ngx-datatable.bootstrap .datatable-footer {
+			display: none;
+		}
+
+		
+	}
+
+	.pageDropdown {
+		font-size: 16px; 
+		margin-right: 5px; 
+		min-width: auto !important;
+	}
+
+	.footer-section {
+		border-top: 1px solid #636465;
+	}
+
+	.page-size-container {
+		display: inline-flex;
+		align-items: center;
+	
+		.page-size-title {
+			font-size: 14px;
+			font-family: 'Helvetica Neue';
+			color: #DADDE0;
+			margin-right: 10px;
+		}
+	}
+	// table styling ends
+}
+
+
+//mat-radio-css-start
+
+::ng-deep .mat-radio-outer-circle{
+    border: 1px solid var(--border) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
+    border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
+    background-color: var(--yellow) !important;
+}
+
+//mat-radio-css-end
