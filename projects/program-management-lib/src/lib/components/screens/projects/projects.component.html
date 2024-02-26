@@ -88,7 +88,7 @@
 													  <ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
 														[scheme]="colorScheme2" [results]="single2">
 													  </ngx-charts-pie-grid> 
-													  <div class="chart-label">Rejacted</div>
+													  <div class="chart-label">Rejected</div>
 													</a>
 												  </div>
 												  <hr class="divider">
@@ -108,7 +108,7 @@
 					</div>
 					<!-- </div> -->
 				</div>
-				<div style="height: 60px; gap: 16px;">
+				<div *ngIf ="projects.length > 0" style="height: 60px; gap: 16px;">
 					<p style="margin-left: 20px;gap: 16px;">MY PROJECTS</p>
 					<div class="row-sb p-3 vcenter" style="margin-left: 70px;">
 						<div class="text-container"
@@ -129,7 +129,7 @@
 					</div>
 				</div>
 
-				<div *ngFor="let project of projects">
+				<div *ngFor="let project of paginatedRows[CURR_PAGE - 1]">
 					<div *ngIf="project">
 						<div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
 							<div class="" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
@@ -234,7 +234,16 @@
 						</div>
 					</div>
 				</div>
-
+				<div *ngIf="rows1.length == 0"> No data available.</div>
+				<div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+					<div>
+					</div>
+					<div class="px-3" *ngIf="PAGES > 1">
+						<pagination   #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+							(afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+						</pagination>
+					</div>
+				</div>
 				<!-- <div class="py-3"> -->
 				<div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
 

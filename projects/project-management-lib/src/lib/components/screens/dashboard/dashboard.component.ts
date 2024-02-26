@@ -111,12 +111,12 @@ export class DashboardComponent implements OnInit {
     // Make API calls to your backend to get data for the pie charts
     this.projectResourceService.getProjectStatusUsingGET().subscribe(data => {
       // Update your chart data based on the response from the backend
-      this.single1 = [{ name: '', value: data.approvedProject }];
-      this.single2 = [{ name: '', value: data.rejectedProject }];
-      this.single3 = [{ name: '', value: data.submittedProject }];
+      this.single1 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.approvedProject }];
+      this.single2 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.rejectedProject }];
+      this.single3 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.submittedProject }];
 
       // Update other properties if needed
-      this.designatedTotal = data.totalProject;
+      this.designatedTotal = data === null ? 1 : data.totalProject;
     });
   }
 
@@ -151,7 +151,7 @@ export class DashboardComponent implements OnInit {
         });
   
         this.projects = data.content || [];
-                this.rows = data.content || [];
+        this.rows = data.content || [];
         this.rows = [...this.rows];
         this.rows1 = [...this.rows];
         this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);

@@ -105,7 +105,7 @@
 									<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
 									  [scheme]="colorScheme2" [results]="single2">
 									</ngx-charts-pie-grid> 
-									<div class="chart-label">Rejacted</div>
+									<div class="chart-label">Rejected</div>
 								  </a>
 								</div>
 								<hr class="divider">
@@ -125,7 +125,7 @@
 					  </div>
 					</div>
 				</div>
-				<div style="height: 60px; gap: 16px;">
+				<div *ngIf ="projects.length > 0" style="height: 60px; gap: 16px;">
 					<p style="margin-left: 20px;gap: 16px;">MY PROJECTS</p>
 					<div class="row-sb p-3 vcenter" style="margin-left: 70px;">
 						<div class="text-container"
@@ -235,7 +235,7 @@
 
 				<div *ngIf="rows1.length == 0"> No data available.</div>
             <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
-                <div>
+<div>
                 </div>
                 <div class="px-3" *ngIf="PAGES > 1">
                     <pagination   #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
