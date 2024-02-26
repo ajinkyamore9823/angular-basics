@@ -6,7 +6,7 @@ import * as Highcharts from 'highcharts';
   templateUrl: './model-list.component.html',
   styleUrls: ['./model-list.component.scss']
 })
-export class ModelListComponent implements OnInit,OnChanges {
+export class ModelListComponent implements OnInit, OnChanges {
 
   rows = [];
   @Input() selectedAlgorithm;
@@ -15,7 +15,7 @@ export class ModelListComponent implements OnInit,OnChanges {
   @Input() selectedBatteryTitle: any;
   @ViewChild('selectedBattery') selectedBattery: any;
   @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
-  selectedDate : any
+  selectedDate: any
   options: any;
   chartDataSOH: any
   selectedBatteryName: any;
@@ -34,17 +34,17 @@ export class ModelListComponent implements OnInit,OnChanges {
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('trainedModel') trainModelDropdown: any;
 
-  constructor(private batteryRangeControllerService:BatteryRangeControllerService) { }
+  constructor(private batteryRangeControllerService: BatteryRangeControllerService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if(this.selectedBatteryTitle && this.selectedBattery){
+    if (this.selectedBatteryTitle && this.selectedBattery) {
       this.selectedBattery.setValue(this.selectedBatteryTitle);
     }
-    
-    if(this.datasetId){
+
+    if (this.datasetId) {
       this.getModelsList();
-    } 
+    }
   }
 
   ngOnInit(): void {
@@ -80,10 +80,10 @@ export class ModelListComponent implements OnInit,OnChanges {
       this.createChartForSOH();
       this.createChartForRUL();
     }
-    if(this.sohScore.length){
+    if (this.sohScore.length) {
       this.chartForSOHFeatureImportance();
     }
-    if(this.rulScore.length){
+    if (this.rulScore.length) {
       this.chartForRULFeatureImportance();
     }
   }
@@ -432,12 +432,12 @@ export class ModelListComponent implements OnInit,OnChanges {
         },
         gridLineColor: 'grey',
         plotLines: [{
-            color: 'orange',
-            width: 2,
-            value: this.sohBaselineScore,
-            zIndex: 5,
-            dashStyle: 'dash',
-          }],
+          color: 'orange',
+          width: 2,
+          value: this.sohBaselineScore,
+          zIndex: 5,
+          dashStyle: 'dash',
+        }],
       },
 
       xAxis: {
@@ -463,13 +463,34 @@ export class ModelListComponent implements OnInit,OnChanges {
           borderColor: '#a9adb2'
         }
       },
-
-      series: [{
-        name: 'Feature Relevance Score (MAE)',
-        data: this.sohScore,
-        showInLegend: false,
+      legend: {
+        align: 'middle',
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px",
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+        marker: {
+          symbol: 'square',
+          width: 10
+        }
       },
-    ],
+      series: [
+        {
+          name: 'Feature Relevance Score (MAE)',
+          data: this.sohScore,
+          showInLegend: false,
+        },
+        {
+          color: 'orange',
+          name: 'Baseline',
+          marker: {
+            symbol: 'square',
+            width: 10
+          }
+        }],
 
       tooltip: {
         formatter: function () {
@@ -529,7 +550,7 @@ export class ModelListComponent implements OnInit,OnChanges {
           }
         },
         gridLineColor: 'grey',
-        plotLines:[{
+        plotLines: [{
           name: 'Baseline',
           color: 'orange',
           width: 2,
@@ -558,7 +579,18 @@ export class ModelListComponent implements OnInit,OnChanges {
       },
 
       legend: {
-        enabled: false
+        align: 'middle',
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px",
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+        marker: {
+          symbol: 'square',
+          width: 10
+        }
       },
 
       plotOptions: {
@@ -570,8 +602,16 @@ export class ModelListComponent implements OnInit,OnChanges {
       series: [{
         name: 'Feature Relevance Score (MAE)',
         data: this.rulScore,
+        showInLegend: false,
       },
-    ],
+      {
+        color: 'orange',
+        name: 'Baseline',
+        marker: {
+          symbol: 'square',
+          width: 10
+        }
+      }],
 
       tooltip: {
         formatter: function () {
