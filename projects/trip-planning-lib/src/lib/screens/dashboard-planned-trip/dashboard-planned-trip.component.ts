@@ -27,19 +27,11 @@ export class DashboardPlannedTripComponent implements OnInit {
   PAGES = 0;
   selectedPageSize = 10;
   pageSizeOptions = [
-    { value: "5" },
-    {
-      value: "10",
-    },
-    {
-      value: "15",
-    },
-    {
-      value: "20",
-    },
-    {
-      value: "25",
-    },
+    { value: "5"  },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
   ];
 
   constructor(
@@ -67,7 +59,6 @@ export class DashboardPlannedTripComponent implements OnInit {
 
   getAllTrips() {
     this.planTripControllerService.getAllPlannedTripsUsingGET().subscribe(res => {
-      console.log(res);
       this.rows = res;
       this.createArrayForTable();
       this.createPagination();
@@ -87,20 +78,27 @@ export class DashboardPlannedTripComponent implements OnInit {
 
 
   toggleExpandRow(row) {
-    console.log('Toggled Expand Row!', row);
     this.table.rowDetail.toggleExpandRow(row);
   }
 
   onDetailToggle(event) {
-    console.log('Detail Toggled', event);
   }
 
   onCreateTripClick() {
     this.route.navigateByUrl('/screens/trip-planning/assign-trip');
   }
 
-  onDriverChange(row) {
-    this.route.navigateByUrl('/screens/trip-planning/assign-driver');
+  // when user clicks on change driver link in perticular row
+  onDriverChange(row, innerRow) {
+    const reqData = {
+      vin: innerRow.vin,
+      makeAndModel: innerRow.make + ' ' + innerRow.model,
+      tripId: row.tripId
+    };
+    this.route.navigate(
+      ['/screens/trip-planning/assign-driver'],
+      { queryParams: reqData }
+    );
   }
 
   getColorClass(value) {
@@ -121,13 +119,9 @@ export class DashboardPlannedTripComponent implements OnInit {
   }
 
   onEditClick(row) {
-    console.log(row);
   }
 
   onDeleteClick(row) {
-    console.log(row);
-
-
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Cancel Trip",
@@ -156,14 +150,8 @@ export class DashboardPlannedTripComponent implements OnInit {
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
       } else {
-        console.log("failure");
       }
     });
-
-
-    this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe(res => {
-      console.log(res);
-    })
   }
 
 }
