@@ -1,7 +1,7 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { MatHorizontalStepper, MatStepper } from '@angular/material/stepper';
 import * as moment from 'moment';
 import { HttpClient } from '@angular/common/http';
@@ -39,7 +39,12 @@ export class ProjectsComponent implements OnInit {
   single1: any[] = [];
   single2: any[] = [];
   single3: any[] = [];
-
+  rows = [];
+  rows1 = [];
+  PAGES: number; 
+  paginatedRows: any[] = [];
+  selectedPageSize: number = 10; 
+  CURR_PAGE: number = 1; 
   designatedTotal: number;
   Connlabel = 'Approved';
   Faultlabel = 'Rejected';
@@ -102,12 +107,12 @@ export class ProjectsComponent implements OnInit {
     // Make API call to your backend with the program ID to get data for the pie charts
     this.projectResourceService.getProjectStatusByProgramIdUsingGET(programId).subscribe(data => {
       // Update your chart data based on the response from the backend
-      this.single1 = [{ name: '', value: data.approvedProject }];
-      this.single2 = [{ name: '', value: data.rejectedProject }];
-      this.single3 = [{ name: '', value: data.submittedProject }];
+      this.single1 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.approvedProject }];
+      this.single2 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.rejectedProject }];
+      this.single3 = data === null ? [{ name: '', value: 0 }] : [{ name: '', value: data.submittedProject }];
 
       // Update other properties if needed
-      this.designatedTotal = data.totalProject;
+      this.designatedTotal = data === null ? 1 : data.totalProject;
     });
   }
 
@@ -151,6 +156,9 @@ export class ProjectsComponent implements OnInit {
   }
 
   fetchProjectsByProgram(programId: number): void {
+    this.rows = [];
+    this.paginatedRows = [];
+    this.rows1 = [];
     console.log('Fetching projects for Program ID:', programId);
     this.projectResourceService.getAllProjectByProgramIdUsingGET(programId).subscribe(
       (data: any) => {
@@ -171,11 +179,25 @@ export class ProjectsComponent implements OnInit {
 
         // Update the projects array
         this.projects = data.content || [];
+        this.rows = data.content || [];
+        this.rows = [...this.rows];
+        this.rows1 = [...this.rows];
+        this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
+        this.PAGES = this.paginatedRows.length;
+        this.CURR_PAGE = 1;
       },
       (error: any) => {
         console.error('Error fetching projects:', error);
       }
     );
+  }
+
+  afterPageSelected(page) {
+    this.CURR_PAGE = page;
+  }
+
+  calculatePages() {
+    this.PAGES = Math.ceil(this.rows1.length / this.selectedPageSize);
   }
 
   getVersion(project: any): string {
