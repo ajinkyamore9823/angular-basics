@@ -24,6 +24,13 @@ export class ModelListComponent implements OnInit,OnChanges {
   rulPredictedResult: any = []
   sohActualResult: any = []
   sohPredictedResult: any = []
+  sohFeature: any = []
+  sohScore: any = []
+  rulFeature: any = []
+  rulScore: any = []
+  sohBaselineScore: any = []
+  rulBaselineScore: any = []
+  parameterImportance: any
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('trainedModel') trainModelDropdown: any;
 
@@ -41,8 +48,6 @@ export class ModelListComponent implements OnInit,OnChanges {
   }
 
   ngOnInit(): void {
-    this.chartForSOHFeatureImportance();
-    this.chartForRULFeatureImportance();
   }
 
   onDatasetChange(event) {
@@ -56,6 +61,8 @@ export class ModelListComponent implements OnInit,OnChanges {
     this.refreshArray();
     this.createChartForSOH();
     this.createChartForRUL();
+    this.chartForSOHFeatureImportance();
+    this.chartForRULFeatureImportance();
   }
 
   getModelsList() {
@@ -73,6 +80,12 @@ export class ModelListComponent implements OnInit,OnChanges {
       this.createChartForSOH();
       this.createChartForRUL();
     }
+    if(this.sohScore.length){
+      this.chartForSOHFeatureImportance();
+    }
+    if(this.rulScore.length){
+      this.chartForRULFeatureImportance();
+    }
   }
 
   refreshArray() {
@@ -81,11 +94,18 @@ export class ModelListComponent implements OnInit,OnChanges {
 
     this.sohActualResult = []
     this.sohPredictedResult = []
+
+    this.sohFeature = [];
+    this.sohScore = [];
+
+    this.rulFeature = [];
+    this.rulScore = [];
   }
 
   getGraphData(row) {
     this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, row.modelId, this.selectedDate).subscribe((res) => {
       const trainingResult = JSON.parse(res.trainingResult);
+      this.parameterImportance = JSON.parse(res.parameterImportance);
       this.refreshArray();
       if (trainingResult && trainingResult.rul_data) {
         this.rulActualResult = trainingResult.rul_data.Actual_RUL;
@@ -95,7 +115,39 @@ export class ModelListComponent implements OnInit,OnChanges {
         this.createChartForSOH();
         this.createChartForRUL();
       }
+      if (this.parameterImportance && this.parameterImportance.results_df_rul) {
+        this.sohFeatureData();
+        this.rulFeatureData();
+        this.chartForSOHFeatureImportance();
+        this.chartForRULFeatureImportance();
+      }
     })
+  }
+
+  sohFeatureData() {
+    const sohFeatureImportance = this.parameterImportance.results_df_soh;
+    this.sohFeature = sohFeatureImportance.map((item) => item.Feature);
+    this.sohScore = sohFeatureImportance.map((item) => item.MAE);
+    const baselineIndex = this.sohFeature.indexOf('Baseline');
+    if (baselineIndex !== -1) {
+      this.sohFeature.splice(baselineIndex, 1);
+      this.sohScore.splice(baselineIndex, 1);
+    }
+    const sohBaselineData = sohFeatureImportance.find((item) => item.Feature === 'Baseline');
+    this.sohBaselineScore = sohBaselineData ? [sohBaselineData.MAE] : [];
+  }
+
+  rulFeatureData() {
+    const rulFeatureImportance = this.parameterImportance.results_df_rul;
+    this.rulFeature = rulFeatureImportance.map((item) => item.Feature);
+    this.rulScore = rulFeatureImportance.map((item) => item.MAE);
+    const rulBaselineIndex = this.rulFeature.indexOf('Baseline');
+    if (rulBaselineIndex !== -1) {
+      this.rulFeature.splice(rulBaselineIndex, 1);
+      this.rulScore.splice(rulBaselineIndex, 1);
+    }
+    const rulBaselineData = rulFeatureImportance.find((item) => item.Feature === 'Baseline');
+    this.rulBaselineScore = rulBaselineData ? [rulBaselineData.MAE] : [];
   }
 
   createChartForSOH() {
@@ -337,7 +389,7 @@ export class ModelListComponent implements OnInit,OnChanges {
   }
 
   chartForSOHFeatureImportance() {
-    // const headElement = this.graphDiv.nativeElement as HTMLElement
+    const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
@@ -345,7 +397,7 @@ export class ModelListComponent implements OnInit,OnChanges {
       chart: {
         type: 'bar',
         zoomType: 'xy',
-        // width: headElement.scrollWidth - 80 - 90 - 30,
+        width: headElement.scrollWidth - 80 - 90 - 30,
         height: height + margin.top + margin.bottom,
         backgroundColor: '#202B37',
       },
@@ -379,17 +431,17 @@ export class ModelListComponent implements OnInit,OnChanges {
           }
         },
         gridLineColor: 'grey',
-        plotLines:[{
-          color: 'orange',
-          width: 2,
-          value: 0.018568623,
-          zIndex: 5,
-          dashStyle: 'dash',
-        }],
+        plotLines: [{
+            color: 'orange',
+            width: 2,
+            value: this.sohBaselineScore,
+            zIndex: 5,
+            dashStyle: 'dash',
+          }],
       },
 
       xAxis: {
-        categories: ['Voltage', 'Current', 'Temperature', 'Cycle number'],
+        categories: this.sohFeature,
         title: {
           text: 'Feature',
           margin: 15,
@@ -414,23 +466,9 @@ export class ModelListComponent implements OnInit,OnChanges {
 
       series: [{
         name: 'Feature Relevance Score (MAE)',
-        data: [0.017541974, 0.018453941, 0.018725988, 0.084179683],
+        data: this.sohScore,
         showInLegend: false,
       },
-      // {
-      //   name: 'Baseline',
-      //   type: 'line',
-      //   data: [0.018568623], 
-      //   legend: {
-      //     align: 'left',
-      //     itemStyle: {
-      //       color: 'white',
-      //       lineHeight: "20px",
-      //     },
-      //   },
-      //   showInLegend: true,
-      //   enableMouseTracking: false
-      // }
     ],
 
       tooltip: {
@@ -449,7 +487,7 @@ export class ModelListComponent implements OnInit,OnChanges {
   }
 
   chartForRULFeatureImportance() {
-    // const headElement = this.graphDiv.nativeElement as HTMLElement
+    const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
@@ -457,7 +495,7 @@ export class ModelListComponent implements OnInit,OnChanges {
       chart: {
         type: 'bar',
         zoomType: 'xy',
-        // width: headElement.scrollWidth - 80 - 90 - 30,
+        width: headElement.scrollWidth - 80 - 90 - 30,
         height: height + margin.top + margin.bottom,
         backgroundColor: '#202B37',
       },
@@ -492,16 +530,17 @@ export class ModelListComponent implements OnInit,OnChanges {
         },
         gridLineColor: 'grey',
         plotLines:[{
+          name: 'Baseline',
           color: 'orange',
           width: 2,
-          value: 29.07920237,
+          value: this.rulBaselineScore,
           zIndex: 5,
           dashStyle: 'dash'
         }]
       },
 
       xAxis: {
-        categories: ['Voltage', 'Current', 'Temperature','Capacity','Cycle number'],
+        categories: this.rulFeature,
         title: {
           text: 'Feature',
           margin: 15,
@@ -530,7 +569,7 @@ export class ModelListComponent implements OnInit,OnChanges {
 
       series: [{
         name: 'Feature Relevance Score (MAE)',
-        data: [29.70215319, 30.1010603, 29.34149746, 38.75133352, 59.86469562],
+        data: this.rulScore,
       },
     ],
 
