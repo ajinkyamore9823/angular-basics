@@ -121,9 +121,9 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET(0, 100).subscribe(
+    this.projectResourceService.getAllProjectUsingGET(0, 500).subscribe(
       (pageOfProjects: PageOfGetProjectDTO) => {
-        this.totalProjects = pageOfProjects.numberOfElements;
+        this.totalProjects = pageOfProjects.totalElements;
       },
       (error) => {
         console.error('Error fetching total projects:', error);
@@ -135,7 +135,7 @@ export class DashboardComponent implements OnInit {
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];
-    this.projectResourceService.getAllProjectDataUsingGET(0, 100).subscribe(
+    this.projectResourceService.getAllProjectDataUsingGET(0, 500).subscribe(
       (data: any) => {
         data.content.sort((a, b) => new Date(b.updatedOn).getTime() - new Date(a.updatedOn).getTime());
         // Assuming the data contains an array of projects under the 'content' property
