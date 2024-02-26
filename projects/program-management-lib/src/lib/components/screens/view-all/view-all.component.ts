@@ -55,7 +55,6 @@ export class ViewAllComponent implements OnInit {
       },
     });
     const userId = this.loggedUser.id;
-    console.log("userid",userId);
 
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
@@ -70,10 +69,7 @@ export class ViewAllComponent implements OnInit {
   
           // Check if the current page is the last page
           const isLastPage = this.currentPage === this.PAGES;
-  
-          // Log the received data for debugging
-          console.log('Received data:', pageOfPrograms);
-          
+            
           // Set the visibility of the "Back" card based on the last page
           this.showBackCard = isLastPage && this.programs.length > 0;
           dialogRef.close(); 
@@ -133,10 +129,7 @@ export class ViewAllComponent implements OnInit {
   
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        // Handle the result here, e.g., update UI or perform additional actions
-        console.log('Confirmed program:', result);
-  
-        // You can close the dialog here if needed
+       
         dialogRef.close();
         this.fetchPrograms();
         // this.router.navigateByUrl('/screens/program-management/dashboard');

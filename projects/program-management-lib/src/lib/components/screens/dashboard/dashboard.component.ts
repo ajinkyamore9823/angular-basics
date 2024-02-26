@@ -170,9 +170,6 @@ export class DashboardComponent implements OnInit {
   
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        // Handle the result here, e.g., update UI or perform additional actions
-        console.log('Confirmed program:', result);
-
         // to get updated my programs
         this.fetchMyPrograms();
         this.fetchPrograms();

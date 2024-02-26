@@ -52,7 +52,6 @@ export class ViewMyProgramsComponent implements OnInit {
       },
     });
     const userId = this.loggedUser.id;
-    console.log("userid",userId);
 
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(true, userId, this.currentPage - 1, this.pageSize)
@@ -65,9 +64,6 @@ export class ViewMyProgramsComponent implements OnInit {
           // Calculate the total number of pages dynamically
           this.PAGES = Math.ceil(this.totalPrograms / this.pageSize);
           const isLastPage = this.currentPage === this.PAGES;
-
-          // Log the received data for debugging
-          console.log('Received data:', pageOfPrograms);
           this.showBackCard = isLastPage && this.programs.length > 0;
           dialogRef.close(); 
 

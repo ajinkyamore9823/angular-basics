@@ -123,7 +123,7 @@ export class CreateProgramComponent implements OnInit {
   }
 
   selectionChange(event) {
-    if(event.selectedIndex == 0) {
+    if(event.selectedIndex === 0) {
       this.contentOptions.createBtn = 'Submit';
     } 
   }
