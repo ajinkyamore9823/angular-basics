@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { LocalStorageService } from 'common-lib';
+import { LocalStorageService, PopupComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-view-all',
@@ -36,6 +36,7 @@ export class ViewAllComponent implements OnInit {
   PER_PAGE: number = 15;
   showBackCard: boolean = false;
   loggedUser: any;
+  loadingDialogOpen: boolean = false;
 
 
   ngOnInit(): void {
@@ -46,7 +47,13 @@ export class ViewAllComponent implements OnInit {
   }
 
   fetchPrograms() {
-    
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Loading...',
+        description: 'Please wait while program data is being fetched.',
+        showLoading: true,
+      },
+    });
     const userId = this.loggedUser.id;
     console.log("userid",userId);
 
@@ -69,6 +76,8 @@ export class ViewAllComponent implements OnInit {
           
           // Set the visibility of the "Back" card based on the last page
           this.showBackCard = isLastPage && this.programs.length > 0;
+          dialogRef.close(); 
+
         },
         (error) => {
           console.error('Error fetching programs:', error);

@@ -54,7 +54,7 @@
         </div>
       </div> -->
       <!-- <div class="py-3"> -->
-        <div class="style">
+        <div class="style" *ngIf="myPrograms.length > 0;">
           <div class="row-vc1">
             <div class="join">
               <div class="flex">
@@ -69,7 +69,7 @@
                 <div class="row-sb p-3">
                   <div class="cards-wrapper">
                     <!-- Check if there are programs -->
-                    <ng-container *ngIf="myPrograms.length > 0; else noPrograms">
+                    <ng-container *ngIf="myPrograms.length > 0;">
                       <div class="cards">
                         <mat-card *ngFor="let program of myPrograms" (click)="onProgramClick(program)">
                           <mat-card-content>
@@ -82,22 +82,23 @@
                       </div>
                     </ng-container>
                     <!-- Display message if no programs are found -->
-                    <ng-template #noPrograms>
+                    <!-- <ng-template #noPrograms>
                       <div class="result-not-found">Result not found</div>
-                    </ng-template>
+                    </ng-template> -->
                   </div>
         
                   <!-- View All button should only be visible when there are programs -->
-                  <div class="view-all-btn" *ngIf="myPrograms.length > 0 && apiCompleted">
+                  <div class="view-all-btn" *ngIf="myPrograms.length >= 4 && apiCompleted">
                     <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
                   </div>
+                  
                 </div>
               </div>
             </div>
           </div>
         </div>
         
-        <div class="style">
+        <div class="style" *ngIf="programs.length > 0;">
 
           <div class="row-vc1">
               <div class="join">

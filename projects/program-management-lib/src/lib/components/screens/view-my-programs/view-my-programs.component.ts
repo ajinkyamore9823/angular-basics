@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { LocalStorageService } from 'common-lib';
+import { LocalStorageService, PopupComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-view-my-programs',
@@ -44,7 +44,13 @@ export class ViewMyProgramsComponent implements OnInit {
   }
 
   fetchPrograms() {
-    
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Loading...',
+        description: 'Please wait while data is being fetched.',
+        showLoading: true,
+      },
+    });
     const userId = this.loggedUser.id;
     console.log("userid",userId);
 
@@ -63,6 +69,7 @@ export class ViewMyProgramsComponent implements OnInit {
           // Log the received data for debugging
           console.log('Received data:', pageOfPrograms);
           this.showBackCard = isLastPage && this.programs.length > 0;
+          dialogRef.close(); 
 
         },
         (error) => {

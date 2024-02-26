@@ -39,6 +39,7 @@ export class DashboardComponent implements OnInit {
   apiCompleted: boolean = false;
   loggedUser;
   myPrograms: Array<GetProgramDTO> = [];
+  showViewAllButton: boolean = true;
 
 
 
@@ -88,7 +89,7 @@ export class DashboardComponent implements OnInit {
     const userId = this.loggedUser.id;
     const page = 0;
     const size = 1000;
-
+  
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(true, userId, page, size)
       .subscribe(
@@ -96,22 +97,27 @@ export class DashboardComponent implements OnInit {
           this.myPrograms = pageOfPrograms.content.sort((a, b) => {
             return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
           });
-
+  
           // Take only the top 4 programs
           this.myPrograms = this.myPrograms.slice(0, 4);
           this.originalPrograms = pageOfPrograms.content;
+  
           if (this.myPrograms.length === 0) {
             console.warn('Result not found');
           }
   
           // Set the flag to true after the API call is complete
           this.apiCompleted = true;
+  
+          // Check if the VIEW ALL button should be shown
+          this.showViewAllButton = this.myPrograms.length > 4;
         },
         (error) => {
           console.error('Error fetching my programs:', error);
         }
       );
   }
+  
   
   
   applySearch() {
