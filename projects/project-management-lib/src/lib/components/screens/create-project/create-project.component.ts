@@ -32,6 +32,8 @@ export class CreateProjectComponent implements OnInit {
   fileData:any;
   screenshotMetadata = [];
   editPageOpen: boolean = false;
+  newVersionPageOpen: boolean = false;
+  breadcrumb: any = 'New Project';
   termsConditionsFlag;
   currentProject: any;
   uploadedFileName:any = null;
@@ -64,7 +66,7 @@ export class CreateProjectComponent implements OnInit {
 
     const navigation = this.router.getCurrentNavigation();
     this.projectId = navigation?.extras.state?.id;
-
+    
     this.firstFormGroup = this._formBuilder.group({
       applicationName: ['', Validators.required],
       supportEmail: ['', [Validators.required, Validators.email]],
@@ -85,8 +87,41 @@ export class CreateProjectComponent implements OnInit {
   ngOnInit(): void {
     this.editPageOpen = this.checkEditPageOpen();
     if(this.editPageOpen) {
+      this.breadcrumb = 'Edit Project';
       this.setEditProjectDetails(this.projectId);
     }
+
+    this.newVersionPageOpen = this.checkNewVersionPageOpen();
+    if(this.newVersionPageOpen) {
+      this.breadcrumb = 'New Version';
+      this.setNewVersionDetails(this.projectId);
+    }
+  }
+
+  checkNewVersionPageOpen() {
+    let routeDetails = this.router.url.split('/');
+    return routeDetails[routeDetails.length - 1] === 'new-version' ? true : false;
+  }
+
+  setNewVersionDetails(id: any) {
+    console.log("current id 2121", id);
+    this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
+      (data: any) => {
+        this.currentProject = data;
+        const project: AllProjectDataDTO = data;
+        console.log("project in new version", project);
+        this.firstFormGroup.controls['applicationName'].setValue(project.name);
+        this.firstFormGroup.controls['supportEmail'].setValue(project.email);
+        this.firstFormGroup.controls['description'].setValue(project.description);
+        this.firstFormGroup.controls['locals'].setValue(project.locals);
+
+        this.loadHeroImage(project);
+        this.loadScreenshots(project);
+      },
+      (error: any) => {
+        console.error('Error fetching project data:', error);
+      }
+    );
   }
 
   checkEditPageOpen() {
@@ -168,6 +203,7 @@ export class CreateProjectComponent implements OnInit {
   }
 
   loadHeroImage(project) {
+    console.log("inside load hero image", project)
     this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMAGE_FILE').subscribe((x: any) => {
         const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
         this.httpClient.get(url, {
