@@ -23,23 +23,23 @@ export class ProjectsComponent implements OnInit {
   totalProjects: number;
   projects: GetAllProjectDataDTO[] = [];
 
-  constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
+  constructor(private dialog: MatDialog, public projectResourceService: ProjectDataResourceService,
     private intercom: IntercomService,
-    public programResourceService : ProgramDataResourceService, private router: Router,
+    public programResourceService: ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient,
     private route: ActivatedRoute  // Add ActivatedRoute
 
 
-    ) { }
+  ) { }
 
   @ViewChild('stepper') stepper: MatHorizontalStepper;
 
   searchQuery: string = '';
-  view: any[] = [450,200];
+  view: any[] = [450, 200];
   single1: any[] = [];
   single2: any[] = [];
   single3: any[] = [];
-  
+
   designatedTotal: number;
   Connlabel = 'Approved';
   Faultlabel = 'Rejected';
@@ -67,9 +67,9 @@ export class ProjectsComponent implements OnInit {
       "version": "V2.3"
     }
   };
- 
-  programs: Array<GetProgramDTO> = []; 
-  programId: number; 
+
+  programs: Array<GetProgramDTO> = [];
+  programId: number;
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;
   mappedProgramName: string = '';
@@ -84,33 +84,33 @@ export class ProjectsComponent implements OnInit {
     this.route.params.subscribe((params) => {
       this.programId = params['programId'];
       console.log('Program ID from route parameters:', this.programId);
-  
+
       if (this.programId) {
         // Fetch projects based on the selected program's ID
         this.fetchProjectsByProgram(this.programId);
         this.fetchTotalProjects();
-    this.fetchPrograms() ;
-    this.fetchData(this.programId);
+        this.fetchPrograms();
+        this.fetchData(this.programId);
       } else {
         // Fetch all projects if no specific program ID is provided
         this.fetchProjects();
       }
     });
-    }
+  }
 
-    fetchData(programId: number) {
-      // Make API call to your backend with the program ID to get data for the pie charts
-      this.projectResourceService.getProjectStatusByProgramIdUsingGET(programId).subscribe(data => {
-        // Update your chart data based on the response from the backend
-        this.single1 = [{ name: '', value: data.approvedProject }];
-        this.single2 = [{ name: '', value: data.rejectedProject }];
-        this.single3 = [{ name: '', value: data.submittedProject }];
-    
-        // Update other properties if needed
-        this.designatedTotal = data.totalProject;
-      });
-    }
-    
+  fetchData(programId: number) {
+    // Make API call to your backend with the program ID to get data for the pie charts
+    this.projectResourceService.getProjectStatusByProgramIdUsingGET(programId).subscribe(data => {
+      // Update your chart data based on the response from the backend
+      this.single1 = [{ name: '', value: data.approvedProject }];
+      this.single2 = [{ name: '', value: data.rejectedProject }];
+      this.single3 = [{ name: '', value: data.submittedProject }];
+
+      // Update other properties if needed
+      this.designatedTotal = data.totalProject;
+    });
+  }
+
 
   fetchTotalProjects() {
     this.projectResourceService.getAllProjectUsingGET().subscribe(
@@ -131,7 +131,7 @@ export class ProjectsComponent implements OnInit {
         data.content.forEach((element) => {
           // Set default status and selectedTabIndex
           element.selectedTabIndex = 0;
-  
+
           // Check project status and update selectedTabIndex accordingly
           if (element.status === 'SUBMITTED') {
             element.selectedTabIndex = 1; // Index of "Submitted" step
@@ -139,9 +139,9 @@ export class ProjectsComponent implements OnInit {
             element.selectedTabIndex = 2; // Index of "Reviewed" step
           }
         });
-  
+
         console.log('Projects after update:', data.content);
-  
+
         this.projects = data.content || [];
       },
       (error: any) => {
@@ -149,7 +149,7 @@ export class ProjectsComponent implements OnInit {
       }
     );
   }
-  
+
   fetchProjectsByProgram(programId: number): void {
     console.log('Fetching projects for Program ID:', programId);
     this.projectResourceService.getAllProjectByProgramIdUsingGET(programId).subscribe(
@@ -158,7 +158,7 @@ export class ProjectsComponent implements OnInit {
         data.content.forEach((element) => {
           // Set default status and selectedTabIndex
           element.selectedTabIndex = 0;
-  
+
           // Check project status and update selectedTabIndex accordingly
           if (element.status === 'SUBMITTED') {
             element.selectedTabIndex = 1; // Index of "Submitted" step
@@ -166,9 +166,9 @@ export class ProjectsComponent implements OnInit {
             element.selectedTabIndex = 2; // Index of "Reviewed" step
           }
         });
-  
+
         console.log('Projects for Program ID:', programId, data.content);
-  
+
         // Update the projects array
         this.projects = data.content || [];
       },
@@ -177,25 +177,31 @@ export class ProjectsComponent implements OnInit {
       }
     );
   }
-  
+
+  getVersion(project: any): string {
+    // Assuming there is at least one binary file in the array
+    const firstBinaryFile = project.binaryFile[0];
+    return firstBinaryFile ? firstBinaryFile.version : 'Version not available';
+  }
+
 
   fetchPrograms() {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.programs = pageOfPrograms.content;
-        console.log('Fetched Programs:', this.programs); 
+        console.log('Fetched Programs:', this.programs);
       },
       (error) => {
         console.error('Error fetching programs:', error);
       }
     );
   }
-  
 
-  getVersion(project: BinaryFileDetailsDTO): string | undefined {
-    return project.version;
-  }
-  
+
+  // getVersion(project: BinaryFileDetailsDTO): string | undefined {
+  //   return project.version;
+  // }
+
   hasPrograms(project: GetAllProjectDataDTO): boolean {
     return project.programs && project.programs.length > 0;
   }
@@ -203,15 +209,15 @@ export class ProjectsComponent implements OnInit {
   getProgramName(project: GetAllProjectDataDTO): string {
     return this.hasPrograms(project) ? project.programs[0].name : '';
   }
-  
-  applySearch() {}
+
+  applySearch() { }
 
   createProject() {
     this.router.navigateByUrl('/screens/project-management/create-project');
   }
-  
 
-  submitProject(project: GetAllProjectDataDTO,programId: number): void {
+
+  submitProject(project: GetAllProjectDataDTO, programId: number): void {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: 'Submitting...',
@@ -219,13 +225,13 @@ export class ProjectsComponent implements OnInit {
         showLoading: true,
       },
     });
-  
+
     // Simulate API call (replace this with your actual submission logic)
     this.projectResourceService.updateProjectStatusUsingPUT(project.id).subscribe(
       (response) => {
         // Successful submission
         dialogRef.close();
-  
+
         const successDialogRef = this.dialog.open(SubmitPopupComponent, {
           data: {
             title: 'Success',
@@ -234,17 +240,17 @@ export class ProjectsComponent implements OnInit {
             showLoading: false,
           },
         });
-  
+
         setTimeout(() => {
           successDialogRef.close();
-        }, 3000); 
+        }, 3000);
 
-        this.fetchProjectsByProgram(programId); 
+        this.fetchProjectsByProgram(programId);
       },
       (error) => {
         // Handle error
         dialogRef.close();
-  
+
         const errorDialogRef = this.dialog.open(PopupComponent, {
           data: {
             title: 'Error',
@@ -256,12 +262,12 @@ export class ProjectsComponent implements OnInit {
       }
     );
   }
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
   onDeleteClick(project: any) {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -277,7 +283,7 @@ export class ProjectsComponent implements OnInit {
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.intercom.showToaster('Please wait', `Project deletion in progress !`, TOASTER_TYPES.LOADING, 20);
-        this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe((resp:any)=> {
+        this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe((resp: any) => {
           if (resp) {
             // const url = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/binary-storage/delete_test-2.4.1/binaryFileForDeleteTesting_01.rpm" + '?' +
             // "sv=2019-07-07&st=2024-02-06T07%3A43%3A52Z&se=2024-02-07T07%3A43%3A52Z&sr=b&sp=rw&sig=qvhkHuuZRMG2%2B%2BsRVIbJ9WO3jTTSz3kH8iXzrR8sRL8%3D&rsce=UTF-8"
@@ -290,7 +296,7 @@ export class ProjectsComponent implements OnInit {
             // }).subscribe(
             //   (data:any) => {
             //     console.log("response data is coming from cloud....for delete.... file",data);
-                
+
             //   },
             //   (error => {
             //     this.intercom.showToaster('Failed to delete project files', 'It was not possible to delete this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
@@ -314,7 +320,7 @@ export class ProjectsComponent implements OnInit {
       }
     });
 
-    
+
   }
 
   onAddProgramClick(project: GetProjectDTO): void {

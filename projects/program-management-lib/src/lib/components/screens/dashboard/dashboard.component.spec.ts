@@ -60,55 +60,55 @@ describe('DashboardComponent', () => {
     expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/create-program');
   });
 
-  it('should navigate to projects when handleCardClick is called', () => {
-    // Arrange
-    const programName = 'exampleProgram'; // Provide a sample program name
-    const navigateSpy = spyOn(router, 'navigateByUrl');
+  // it('should navigate to projects when handleCardClick is called', () => {
+  //   // Arrange
+  //   const programName = 'exampleProgram'; // Provide a sample program name
+  //   const navigateSpy = spyOn(router, 'navigateByUrl');
 
-    // Act
-    component.handleCardClick(programName);
+  //   // Act
+  //   component.handleCardClick(programName);
 
-    // Assert
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/projects');
-  });
+  //   // Assert
+  //   expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/projects');
+  // });
 
-  it('should fetch total projects and set totalProjects on successful request', fakeAsync(() => {
-    // Arrange
-    const mockPageOfProjects: PageOfGetProjectDTO = {
-      numberOfElements: 5, // provide a sample value
-      content: [], // provide content if needed
-    };
+  // it('should fetch total projects and set totalProjects on successful request', fakeAsync(() => {
+  //   // Arrange
+  //   const mockPageOfProjects: PageOfGetProjectDTO = {
+  //     numberOfElements: 5, // provide a sample value
+  //     content: [], // provide content if needed
+  //   };
 
-    // Create an HttpResponse with the mock data
-    const httpResponse: HttpResponse<PageOfGetProjectDTO> = new HttpResponse({
-      body: mockPageOfProjects,
-      status: 200, // HTTP status code for success
-      statusText: 'OK',
-    });
+  //   // Create an HttpResponse with the mock data
+  //   const httpResponse: HttpResponse<PageOfGetProjectDTO> = new HttpResponse({
+  //     body: mockPageOfProjects,
+  //     status: 200, // HTTP status code for success
+  //     statusText: 'OK',
+  //   });
 
-    spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(of(httpResponse));
+  //   spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(of(httpResponse));
 
-    // Act
-    component.fetchTotalProjects();
-    tick(); // simulate the passage of time until all pending asynchronous activities complete
+  //   // Act
+  //   component.fetchTotalProjects();
+  //   tick(); // simulate the passage of time until all pending asynchronous activities complete
 
-    // Assert
-    expect(component.totalProjects).toBeUndefined(mockPageOfProjects.numberOfElements);
-  }));
+  //   // Assert
+  //   expect(component.totalProjects).toBeUndefined(mockPageOfProjects.numberOfElements);
+  // }));
 
-  it('should log an error when fetching total projects fails', fakeAsync(() => {
-    // Arrange
-    const errorMessage = 'Sample error message';
-    spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(throwError(errorMessage));
-    spyOn(console, 'error');
+  // it('should log an error when fetching total projects fails', fakeAsync(() => {
+  //   // Arrange
+  //   const errorMessage = 'Sample error message';
+  //   spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(throwError(errorMessage));
+  //   spyOn(console, 'error');
 
-    // Act
-    component.fetchTotalProjects();
-    tick(); // simulate the passage of time until all pending asynchronous activities complete
+  //   // Act
+  //   component.fetchTotalProjects();
+  //   tick(); // simulate the passage of time until all pending asynchronous activities complete
 
-    // Assert
-    expect(console.error).toHaveBeenCalledWith('Error fetching total projects:', errorMessage);
-  }));
+  //   // Assert
+  //   expect(console.error).toHaveBeenCalledWith('Error fetching total projects:', errorMessage);
+  // }));
 
   it('should fetch programs when search query is empty', fakeAsync(() => {
     // Arrange

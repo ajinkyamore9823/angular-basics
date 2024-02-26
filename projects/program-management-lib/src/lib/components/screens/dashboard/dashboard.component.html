@@ -88,7 +88,7 @@
                   </div>
         
                   <!-- View All button should only be visible when there are programs -->
-                  <div class="view-all-btn" *ngIf="myPrograms.length > 0">
+                  <div class="view-all-btn" *ngIf="myPrograms.length > 0 && apiCompleted">
                     <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
                   </div>
                 </div>

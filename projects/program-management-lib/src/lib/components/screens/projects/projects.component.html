@@ -58,74 +58,52 @@
                     <div style="font-size: 40px;">42</div>
                   </div>  -->
 					<!-- <div class="py-3"> -->
-					<div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
+					<div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;display: flex;
+					flex-direction: column;">
 
-						<div class="row-vc"
-							style="background-color: rgba(41, 61, 74, 0.46); border-radius: 10px; padding: 10px; height: 190px;">
-							<div style="flex: 9;">
-								<div class="row" style="position:relative ;">
+						<div class="row-vc status-row">
+							<div class="status-block">
+								<div class="row">
 									<div style="display: flex; align-items: center;">
 										<!-- <div class="row-sb p-3 vcenter"> -->
-										<div style="border-right: 2px solid #6D6E70;height: 185px;">
-											<div
-												style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em;padding-right: 1em; height: 150px;margin-bottom: 35px;margin-top: 30px;">
-												<p
-													style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
-													Total Projects
-												</p>
-												<div style="font-size: 40px;">{{ projects.length  }}</div>
-											</div>
-										</div>
-
-										<div class="row-vc" style="position: relative;margin-top: 20px;">
-											<div style="text-align: -webkit-right;flex: 4;">
-												<a style="cursor:pointer">
-													<ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
+											<div class="total-projects-div">
+												<div class="total-projects">
+												  <p class="total-projects-title">Total Projects</p>
+												  <div class="total-projects-value">{{  projects.length  }}</div>
+												</div>
+											  </div>
+											  <hr class="divider">
+											  <div class="charts-container">
+												<div class="chart approved">
+													<a>
+													  <ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
 														[scheme]="colorScheme1" [results]="single1">
-													</ngx-charts-pie-grid>
-												</a>
-											</div>
-											<hr class="vertical-line">
-											<div style="text-align: -webkit-center;flex: 4;">
-												<a style="cursor:pointer">
-													<ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
+													  </ngx-charts-pie-grid> 
+													  <div class="chart-label">Approved</div>
+													</a>
+												  </div>
+												  <hr class="divider">
+												  <div class="chart rejected">
+													<a>
+													  <ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
 														[scheme]="colorScheme2" [results]="single2">
-													</ngx-charts-pie-grid>
-												</a>
-											</div>
-											<hr class="vertical-line">
-											<div style=" text-align: -webkit-left;flex: 4;">
-												<a style="cursor:pointer">
-													<ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
+													  </ngx-charts-pie-grid> 
+													  <div class="chart-label">Rejacted</div>
+													</a>
+												  </div>
+												  <hr class="divider">
+												  <div class="chart submitted">
+													<a>
+													  <ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
 														[scheme]="colorScheme3" [results]="single3">
-													</ngx-charts-pie-grid>
-												</a>
-											</div>
-											<div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-												<div style="color: white; margin-right: 980px; margin-top: 70px; font-size: 24px;">Approved
-												</div>
-											</div>
-											<div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-												<div style="color: white; margin-right: 550px; font-size: 24px; margin-top: 70px;">Rejected
-												</div>
-											</div>
-											<div class="chart-labels" style="position: absolute; top: 0; right: -50px;">
-												<div style="color: white; margin-right: 70px; font-size: 24px; margin-top: 70px;">Submitted
-												</div>
-											</div>
-
+													  </ngx-charts-pie-grid>
+													  <div class="chart-label">Submitted</div>
+													</a>
+												  </div>
 										</div>
-
-
-
-
 									</div>
-
 								</div>
 							</div>
-
-
-
 						</div>
 					</div>
 					<!-- </div> -->
