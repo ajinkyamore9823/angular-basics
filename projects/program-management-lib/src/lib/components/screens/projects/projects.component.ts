@@ -88,7 +88,6 @@ export class ProjectsComponent implements OnInit {
     // this.fetchProjects();
     this.route.params.subscribe((params) => {
       this.programId = params['programId'];
-      console.log('Program ID from route parameters:', this.programId);
 
       if (this.programId) {
         // Fetch projects based on the selected program's ID
@@ -121,7 +120,6 @@ export class ProjectsComponent implements OnInit {
     this.projectResourceService.getAllProjectUsingGET().subscribe(
       (pageOfProjects: PageOfGetProjectDTO) => {
         this.totalProjects = pageOfProjects.numberOfElements;
-        console.log("total projects", this.totalProjects);
       },
       (error) => {
         console.error('Error fetching total projects:', error);
@@ -145,8 +143,6 @@ export class ProjectsComponent implements OnInit {
           }
         });
 
-        console.log('Projects after update:', data.content);
-
         this.projects = data.content || [];
       },
       (error: any) => {
@@ -159,7 +155,6 @@ export class ProjectsComponent implements OnInit {
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];
-    console.log('Fetching projects for Program ID:', programId);
     this.projectResourceService.getAllProjectByProgramIdUsingGET(programId).subscribe(
       (data: any) => {
         // Assuming the data contains an array of projects under the 'content' property
@@ -175,7 +170,6 @@ export class ProjectsComponent implements OnInit {
           }
         });
 
-        console.log('Projects for Program ID:', programId, data.content);
 
         // Update the projects array
         this.projects = data.content || [];
@@ -211,7 +205,6 @@ export class ProjectsComponent implements OnInit {
     this.programResourceService.getAllProgramUsingGET().subscribe(
       (pageOfPrograms: PageOfGetProgramDTO) => {
         this.programs = pageOfPrograms.content;
-        console.log('Fetched Programs:', this.programs);
       },
       (error) => {
         console.error('Error fetching programs:', error);
