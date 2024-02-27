@@ -3,6 +3,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { COMPONENT_STATE, IntercomService, MenuService } from 'common-lib';
 import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
+import { UserAuthority } from 'common-lib';
 
 
 @Component({
@@ -40,16 +41,10 @@ export class UserDetailsScreenComponent implements OnInit {
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
 
   ngOnInit(): void {
-    const createAuthority = 'users:create-user';
-    const updateAuthority = 'users:update-user';
-    this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'New User' : null;
-    this.mainContentOptions.cancleBtn = this.hasAuthority(updateAuthority) ? 'Edit User' : null;
-    console.log('Create Button:', this.mainContentOptions.createBtn);
-    console.log('Edit Button:', this.mainContentOptions.cancleBtn);
-
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -77,11 +72,11 @@ export class UserDetailsScreenComponent implements OnInit {
     }
   }
  
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
+  // hasAuthority(authority: string): boolean {
+  //   const authorities = this.menuService.getClickedMenuItemAuthorities();
+  //   console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+  //   return authorities.includes(authority);
+  // }
   
 
   afterTabSelected(label) {

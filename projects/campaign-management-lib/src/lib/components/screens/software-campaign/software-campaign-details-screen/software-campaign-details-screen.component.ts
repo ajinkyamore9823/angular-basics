@@ -8,7 +8,7 @@ import {
   KdmServerResourceService,
   ManifestVersionResourceService, PauseCampaignRequestResourceService
 } from 'api-lib';
-import { IntercomService, PopupComponent } from 'common-lib';
+import { IntercomService, PopupComponent, UserAuthority } from 'common-lib';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 import { event, queue } from 'jquery';
 import { element } from 'protractor';
@@ -62,6 +62,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   isConfirmationDialogConfirmed: boolean = false;
   clickedBatchIndex: number;

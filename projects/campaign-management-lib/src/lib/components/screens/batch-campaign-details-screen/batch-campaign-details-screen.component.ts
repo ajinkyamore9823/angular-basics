@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignRequestResourceService, DeviceUpdateResourceService, ManifestVersionResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, UserAuthority } from 'common-lib';
 declare var bigInt;
 
 @Component({
@@ -31,6 +31,7 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   selectedCustomer: any;
   activeSlide: any;

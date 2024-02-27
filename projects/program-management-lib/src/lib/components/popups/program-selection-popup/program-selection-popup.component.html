@@ -1,0 +1,33 @@
+<div class="block-with-scroll">
+    <div class="block">
+                <h2 class="h2">Add program</h2>
+                <div *ngIf="loading; else programList">
+                    <mat-spinner></mat-spinner>
+                    <p style="font-size: 18px;font-weight: 500;">Please wait while loading programs...</p>
+                  </div>
+                  
+                  <ng-template #programList>
+                    <div *ngFor="let program of programs" class="program-container">
+                      <mat-radio-button class="checkbox" (click)="onProgramSelected(program)"></mat-radio-button>
+                      <div class="program-info">
+                        <span class="program-name">{{ program.name }}</span>
+                      </div>
+                    </div>
+                  </ng-template>
+                
+            <div class="buttons">
+                <div class="display">
+                    <button class="Add" mat-raised-button
+                    (click)="onDone()">
+                        ADD
+                       </button>
+                    <button class="cancel" mat-raised-button 
+                    (click)="onCancleClicked()">
+                       CANCEL
+                      </button>
+                </div>
+            </div>
+    </div>
+    </div>
+    
+    

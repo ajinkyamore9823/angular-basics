@@ -1,0 +1,528 @@
+<base-layout [pageTitle]="'Trip Planning'" [breadcrumb]="'Trip Management > Trip Planning'">
+
+    <div style="margin-left: 20px;margin-right: 20px; ">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)"></tabs>
+        <div class="border-div">
+            <form [formGroup]="vehicleForm">
+                <div class="form-wrapper">
+                    <div class="button-div">
+                        <div class="col-3">
+                            <mat-button-toggle-group formControlName="vehicleType" appearance="default"
+                                name="vehicleType" class="mat-buttons-group" aria-label="Font Style">
+                                <mat-button-toggle class="mat-buttons" [value]="typeCar">
+                                    <div class="toggle-btn-label">
+                                        <span class="height-100">
+                                            <img src="assets/img/trip-planning-car.png" alt="">
+                                        </span>
+                                        <span class="height-100 button-text-class">
+                                            Car
+                                        </span>
+                                    </div>
+
+                                </mat-button-toggle>
+                                <mat-button-toggle class="mat-buttons" [value]="typeTruck">
+                                    <div class="toggle-btn-label">
+                                        <span class="height-100">
+                                            <img src="assets/img/trip-planning-truck.png" alt="">
+                                        </span>
+                                        <span class="height-100 button-text-class">
+                                            Truck/Van
+                                        </span>
+                                    </div>
+                                </mat-button-toggle>
+                            </mat-button-toggle-group>
+                        </div>
+
+                        <div class="col-3">
+                            <mat-button-toggle-group (change)="onJourneyTypeChange($event)" appearance="default"
+                                formControlName="journeyType" name="journeyType" class="mat-buttons-group"
+                                aria-label="Font Style">
+                                <mat-button-toggle class="mat-buttons" [value]="typeOneWay">
+                                    <div class="toggle-btn-label">
+                                        <span class="height-100">
+                                            <img src="assets/img/trip-planning-one-way.png" alt="">
+                                        </span>
+                                        <span class="height-100 button-text-class">
+                                            One way
+                                        </span>
+                                    </div>
+                                </mat-button-toggle>
+                                <mat-button-toggle class="mat-buttons" [value]="typeReturn">
+                                    <div class="toggle-btn-label">
+                                        <span class="height-100">
+                                            <img src="assets/img/trip-planning-return.png" alt="">
+                                        </span>
+                                        <span class="height-100 button-text-class">
+                                            Return
+                                        </span>
+                                    </div>
+                                </mat-button-toggle>
+                            </mat-button-toggle-group>
+                        </div>
+
+                        <div class="col-3">
+                            <label for="trip_name">Trip Name</label>
+                            <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control"
+                                type="text" autocomplete="off">
+                            &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <div class="trip-inp-div-no-center">
+
+                        <div class="map-search-input col-3">
+                            <label for="mapSearchInputPickUp">Start location</label>
+                            <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName"
+                                #mapSearchInputPickUp class="location-input-container" />
+                            <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
+                            </small>
+                            <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
+                                <div *ngFor="let item of mapSearchResultsPickUp" (click)="onPickUpSelect(item)"
+                                    class="search-item">
+                                    {{item.name}}
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="map-search-input col-3">
+                            <label for="mapSearchInputDrop">Destination</label>
+                            <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                                class="location-input-container" />
+                            <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg }}
+                            </small>
+                            <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
+                                <div *ngFor="let item of mapSearchResultsDrop" (click)="onDropSelect(item)"
+                                    class="search-item">
+                                    {{item.name}}
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-3" style="align-self: flex-start;">
+                            <div class="flex-row">
+                                <label class="row-title">Trip date & time</label>
+
+                                <div class="input-group " (click)="showFromCalendar()" style="
+                                    display: flex;
+                                    flex-direction: row;
+                                    align-items: center;
+                                    justify-content: space-between;
+                                    border: 1px solid #6d6e70;
+                                    padding: 0.5em 1em;
+                                    border-radius: 8px;
+                                    height: 45px;
+                                  ">
+                                    <div>
+
+                                        <span *ngIf="fromDate" style="
+                                        color: #fff;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
+                                        </span>
+
+                                        <span *ngIf="!fromDate" style="
+                                        color: #6d6e70;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            Add trip date & time
+                                        </span>
+
+                                    </div>
+                                    <img src="assets/img/calender.svg" alt="" />
+                                </div>
+
+                                <calender #fromDateTime [(show)]="showCal"
+                                    (afterDateSelected)="afterDateSelected($event)" [isCompValid]="isCompValid"
+                                    description="Are you sure for selecting the trip date & time for trip?" style="
+                                    display: block;
+                                    position: absolute;
+                                    left: 43vw;
+                                    top: 32vh;
+                                    z-index: 10000;
+                                  ">
+                                </calender>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="trip-inp-div-no-center" *ngIf="vehicleForm.controls.journeyType.value === typeReturn ">
+
+                        <div class="map-search-input col-3">
+                            <label for="mapSearchInputReturnPickUp">Start location</label>
+                            <input type="text" (input)="mapSearchPickUp()" formControlName="returnPickUpName"
+                                #mapSearchInputReturnPickUp class="location-input-container" />
+                            <small style="font-size: 12px; line-height: 41ppx;"
+                                class="form-text text-dangereturnDropName"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('returnPickUpName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('returnPickUpName')).getErrorMsg
+                                }}
+                            </small>
+
+                        </div>
+
+                        <div class="map-search-input col-3">
+                            <label for="mapSearchInputReturnDrop">Destination</label>
+                            <input type="text" (input)="mapSearchDrop()" formControlName="returnDropName"
+                                #mapSearchInputReturnDrop class="location-input-container" />
+                            <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                                *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('returnDropName')).hasError">
+                                {{
+                                errorHandlingService.getErrorMsgsForFields(vehicleForm.get('returnDropName')).getErrorMsg
+                                }}
+                            </small>
+
+                        </div>
+
+
+
+
+                        <div class="col-3" style="align-self: flex-start;">
+                            <div class="flex-row">
+                                <label class="row-title">Return trip date & time</label>
+
+                                <div class="input-group " (click)="showFromCalendarForReturn()" style="
+                                    display: flex;
+                                    flex-direction: row;
+                                    align-items: center;
+                                    justify-content: space-between;
+                                    border: 1px solid #6d6e70;
+                                    padding: 0.5em 1em;
+                                    border-radius: 8px;
+                                    height: 45px;
+                                  ">
+                                    <div>
+
+                                        <span *ngIf="fromDateReturn" style="
+                                        color: #fff;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            {{ fromDateReturn | date : "MMM d, y, h:mm:ss a" }}
+                                        </span>
+
+                                        <span *ngIf="!fromDateReturn" style="
+                                        color: #6d6e70;
+                                        font-size: 14px;
+                                        font-family: 'Helvetica Neue ';
+                                        line-height: 19px;">
+                                            Add Return trip date & time
+                                        </span>
+
+                                    </div>
+                                    <img src="assets/img/calender.svg" alt="" />
+                                </div>
+
+                                <calender #fromDateTimeReturn [(show)]="showCalReturn"
+                                    (afterDateSelected)="afterDateSelectedForReturn($event)"
+                                    [isCompValid]="isCompValidReturn"
+                                    description="Are you sure for selecting the return trip date & time for trip?"
+                                    style="
+                                    display: block;
+                                    position: absolute;
+                                    left: 43vw;
+                                    top: 32vh;
+                                    z-index: 10000;
+                                  ">
+                                </calender>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="button-div" style="margin-top: 20px;">
+                        <div class="col-3">
+                            <button mat-flat-button class="btn-find-car" color="primary" (click)="onFindCarBtnClick()">
+                                Find Vehicle
+                            </button>
+                        </div>
+
+                        <div class="col-3" *ngIf="selectedPickupData?.position?.lat && selectedDropData?.position?.lat">
+                            <button mat-flat-button class="btn-view-car" (click)="loadAllGeofenceMap(); snav4.toggle()">
+                                View on map
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="body-wrap" *ngIf="isFindBtnClick">
+
+            <div class="filter-div">
+                <div class="filter-heading">
+                    <span>
+                        <img src="assets/img/trip_planning_filter.png" alt="">
+                    </span>
+                    <span>
+                        FILTERS
+                    </span>
+                </div>
+
+                <div class="filter-car-type" *ngFor="let item of filterApiRes ; let ind = index">
+                    <div *ngIf="item.filterName !== 'vehicle_type'">
+                        <div class="filter-car-type-heading">
+                            <span> {{item.filterDisplayName}} </span>
+                        </div>
+
+                        <div class="filter-car-type-content" *ngFor=" let check of item.filterParameters">
+
+                            <div class="checkbox-line" *ngIf="check.isActive">
+                                <div class="checkbox-div">
+                                    <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                                        [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
+                                        (change)="toggleSelection($event,check,item,ind)">
+                                        {{check.paramDisplayName}}
+                                    </mat-checkbox>
+                                </div>
+                                <!-- <div>
+                                    <span> (16) </span>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="filter-btn-div">
+                    <button (click)="onRestClick()"
+                        style="color: #ffffff;background-color: transparent;border: 1px solid #fff;letter-spacing: 1px;width: 140px;height: 40px; border-radius: 8px; ">
+                        RESET
+                    </button>
+                    <button (click)="onApplyFilterClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
+            margin-left: 5px; border-radius: 8px;">
+                        APPLY
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="table-div" >
+                <div class="option-container">
+
+                    <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search registration number .." type="search" (ngModelChange)="onInputChange($event)" [(ngModel)]="searchText">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                    </div>
+
+                    <div>
+                        <button (click)="searchBtnClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 48px; 
+            margin-left: 5px; border-radius: 8px; margin-right: 2rem;">
+                            SEARCH 
+                        </button>
+                    </div>
+
+                    <div>
+                        <span class="toggle-btn">
+                            <img [ngClass]="isListView ? 'inactive-btn' : ''" class="toggle-btn-map" width="48px" src="{{
+                              isListView
+                                ? 'assets/img/grid-deselected.png'
+                                : 'assets/img/grid-selected.png'
+                            }}" (click)="isListView ? toggleView() : ''" />
+                        </span>
+                        <span class="toggle-btn">
+                            <img [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn-list" width="48px" src="{{
+                              isListView
+                                ? 'assets/img/list-selected.png'
+                                : 'assets/img/list-deselected.png'
+                            }}" (click)="!isListView ? toggleView() : ''" />
+                        </span>
+
+                    </div>
+                </div>
+
+                <div class="selected-text-div">
+                    <div *ngIf="selectedVins.length && totalDataSize">
+                        <span class="selected-span-text">
+                            Selected Vehicles ({{selectedVins.length}}/{{totalDataSize}})
+                        </span>
+                    </div>
+
+                    <div *ngIf="selectedVins.length">
+                        <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 6.7rem; height: 2.5rem; 
+                                margin-left: 5px; border-radius: .25rem;" (click)="onAssignClick()">
+                            ASSIGN
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+
+                    <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
+                        [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        columnWidth="30px">
+
+                        <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                <mat-checkbox (change)="onRowCheckboxClick(row)"
+                                    [checked]="selectedVins.includes(row.vin)">
+                                    {{row.make}} {{value}}
+                                </mat-checkbox>
+
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="registrationNumber" name="registration Number" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="vin" name="vin" [draggable]="false" [resizeable]="false"
+                            [sortable]="true">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="driverName" name="driverName" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="" name="" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+
+
+                            <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                <span class="height-100">
+                                    <img src="assets/img/Info.png" alt="info">
+                                </span>
+                            </ng-template>
+
+                        </ngx-datatable-column>
+
+
+
+                    </ngx-datatable>
+                </div>
+
+                <div class="card-view-container" *ngIf="!isListView">
+
+                    <div class="card-box" *ngFor="let item of rows">
+
+                        <div class="card-top-row" (click)="onRowCheckboxClick(item)">
+                            <span class="model-name"> {{item.make}} {{item.model}}</span>
+                            <span>
+                                <mat-checkbox [disabled]="true" class="card-view-checkbox"
+                                    [checked]="selectedVins.includes(item.vin)">
+
+                                </mat-checkbox>
+                            </span>
+                        </div>
+
+                        <mat-divider class="card-divider"> </mat-divider>
+
+                        <div class="card-second-row">
+                            <div class="card-vertical-div">
+                                <span class="label-class">
+                                    Registration Number :
+                                </span>
+                                <span class="value-class">
+                                    {{item.registrationNumber}}
+                                </span>
+                            </div>
+                            <div class="card-vertical-div">
+                                <span class="label-class">
+                                    Driver :
+                                </span>
+                                <span class="value-class">
+                                    {{item.driverName}}
+                                </span>
+                            </div>
+
+                            <div class="card-vertical-div">
+                                <span>
+                                    <img src="assets/img/Info.png" alt="info">
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                    <div class="page-size-container">
+                        <span class="page-size-title">Row per page</span>
+                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
+                            style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                            [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
+                            [value]="selectedPageSize">
+                        </app-dropdown>
+                    </div>
+                    <div class="px-3" *ngIf="PAGES > 1">
+                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                            (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+                        </pagination>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+</base-layout>
+
+
+<div class="col-md-12">
+    <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+        <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
+            position="end" class="row" style="width: 1322px;">
+            <mat-nav-list>
+                <div id="test2">
+                    <div class="devices-count" style="display: flex;justify-content: space-between;">
+                        <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
+                            Trip Location Details</h2>
+                        <button mat-icon-button (click)="closeMap(); snav4.toggle()"
+                            class="mat-icon-button sidenav-toggle-button" [hidden]="!snav4.opened"
+                            style="float: right; top: 0;margin-bottom: 6px; ">
+                            <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                        </button>
+                    </div>
+                    <div id="geofenceMap" class="py-2 mt-4"
+                        style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
+                        <div
+                            style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
+                            <div id="allgeofenceMap"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </mat-nav-list>
+        </mat-sidenav>
+    </mat-sidenav-container>
+</div>

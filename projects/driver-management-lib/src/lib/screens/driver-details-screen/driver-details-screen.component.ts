@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IntercomService, COMPONENT_STATE, TOASTER_TYPES,} from 'common-lib';
+import { IntercomService, COMPONENT_STATE, TOASTER_TYPES, UserAuthority,} from 'common-lib';
 import { Utility } from '../../utility';
 import { DriverDetailsOptions } from '../../enums/driver-details.enum';
 import { DriverDetailsDTO, DriverScoreControllerService } from 'api-lib';
@@ -45,6 +45,7 @@ export class DriverDetailsScreenComponent implements OnInit {
     tabs: ['Driver History','Driver Details'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
+    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
 
   onNewUserClicked() {
@@ -151,7 +152,7 @@ export class DriverDetailsScreenComponent implements OnInit {
           let lastName = driver.driverName.split(' ')[1] ? driver.driverName.split(' ')[1] : ''; 
           driverDisplayList.push({
             ...driver,
-            firstName: firstName,
+            firstName: firstName + " " + lastName,
             lastName : lastName,
             displayText: `${driver.driverName}`,
             userRoles: driver.role,

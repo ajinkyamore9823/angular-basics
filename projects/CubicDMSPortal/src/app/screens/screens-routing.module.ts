@@ -135,6 +135,33 @@ const routes: Routes = [
           subTitle: 'Trip Management'
         },
       },
+      {
+        path: 'trip-planning',
+        loadChildren: () => import('../trip-planning/trip-planning.module').then(m => m.TripPlanningModule),
+        data: {
+          breadcrumb: 'Trip Planning',
+          subTitle: 'Trip Planning'
+        },
+      },
+
+      {
+        path: 'program-management',
+        loadChildren: () => import('../program-management/program-management.module').then(m => m.ProgramManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+
+      {
+        path: 'project-management',
+        loadChildren: () => import('../project-management/project-management.module').then(m => m.ProjectManagementModule),
+        data: {
+          breadcrumb: 'Trip Management',
+          subTitle: 'Trip Management'
+        },
+      },
+
 
       {
         path: '',

@@ -74,7 +74,7 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   }
 
   changeTab() {
-    console.log('tabs from scroll', this.selectedIndex);
+    // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
       this.contentOptions.createBtn = 'Next'
       this.contentOptions.isDisabled = false;
@@ -90,7 +90,7 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   }
 
   changeSaveTab() {
-    console.log('tabs from scroll', this.selectedIndex);
+    // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
       this.contentOptions.createBtn = 'Next'
       this.contentOptions.isDisabled = false;
@@ -105,7 +105,7 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
     }
   }
   changeSftCampBtn() {
-    console.log('tabs from scroll', this.selectedIndex);
+    // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
       this.contentOptions.createBtn = 'Next'
       this.contentOptions.isDisabled = false;

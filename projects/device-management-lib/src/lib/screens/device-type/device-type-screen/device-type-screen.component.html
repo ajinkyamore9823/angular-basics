@@ -36,7 +36,9 @@
       <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
         <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">Protocol</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.protocolSupport?.protocolName}}</p>
+       <ng-container *hasPermission="viewPermission">
         <h3 class="col-md-2" style="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices</h3>
+       </ng-container>
      
       </div>
       <!-- <div class="col-xs-12 col" style="height: 64px;">
