@@ -1,159 +1,160 @@
 <base-layout pageTitle="Program Management" breadcrumb="Dashboard">
-  <div class="container-fluid py-4 " >
-      <!-- <div class="py-3"> -->
-        <div class="style">
-          <div class="row-vc1">
-              <div class="info">
-                <div class="flex">
-                  <div class="row">
-                    <div>
-                      Getting Started
-                    </div>
-                    
-                  </div>
-                  <div class="row-1-1">
-                    <div>
-                      Welcome to the Developer Portal. One stop shop for developers to: 
-                    
-                     <br> <p>Access tool and documentation  
+  <div class="container-fluid py-4 ">
+    <!-- <div class="py-3"> -->
+    <div class="style blue-background">
+      <div class="row-vc1">
+        <div class="info">
+          <div class="flex">
+            <div class="row">
+              <div>
+                Getting Started
+              </div>
+
+            </div>
+            <div class="row-1-1">
+              <div>
+                Welcome to the Developer Portal. One stop shop for developers to:
+
+                <br>
+                <p>Access tool and documentation
                   manage their software deliverables (projects) across multiple vehicle and system (programs)
                   check status,
-                  submit software binaries, applications, config files, …</p></div>
-                  </div>
-                </div>
-              </div>
-          </div>
-        </div>
-      <!-- </div> -->
-      <p style="margin-left: 20px;">OVERALL STATUS</p>
-      <!-- <div class="py-3"> -->
-        <div class="style">
-          <div class="row-vc1">
-              <div class="row-vc" style="position:relative ; height: 130px;">
-                <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div class="divider" >
-                    <p class="total-programs-text">Total Programs </p>
-                     <div class="total-program-count" >{{ totalPrograms }}</div>
-                  </div>
-                </div>
-              </div>
-          </div>
-        </div>
-      <!-- </div> -->
-     
-      <!-- <div class="py-3"> -->
-        <div class="style" *ngIf="myPrograms.length > 0;">
-          <div class="row-vc1">
-            <div class="join">
-              <div class="flex">
-                <div class="row-sb p-3  vcenter">
-                  <div class="row">
-                    <div class="join-text">
-                      My Programs
-                    </div>
-                  </div>
-                </div>
-        
-                <div class="row-sb p-3">
-                  <div class="cards-wrapper">
-                    <!-- Check if there are programs -->
-                    <ng-container *ngIf="myPrograms.length > 0;">
-                      <div class="cards">
-                        <mat-card *ngFor="let program of myPrograms" (click)="onProgramClick(program)">
-                          <mat-card-content>
-                            {{ program.description }}
-                          </mat-card-content>
-                          <mat-card-footer>
-                            {{ program.name }}
-                          </mat-card-footer>
-                        </mat-card>
-                      </div>
-                    </ng-container>
-                  </div>
-        
-                  <!-- View All button should only be visible when there are programs -->
-                  <div class="view-all-btn" *ngIf="myPrograms.length >= 4 && apiCompleted">
-                    <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
-                  </div>
-                  
-                </div>
+                  submit software binaries, applications, config files, …</p>
               </div>
             </div>
           </div>
         </div>
-        
-        <div class="style" *ngIf="programs.length > 0;">
-
-          <div class="row-vc1">
-              <div class="join">
-                <div class="flex">
-                  <div class="row-sb p-3  vcenter">
-                    <div class="row">
-                    <div class="join-text">
-                      Join a Program
-                    </div>
-                  </div>
-                  </div>
-                  
-                  <div class="row-sb p-3">
-                    <div class="cards-wrapper">
-                      <div class="cards" *ngIf="programs.length > 0">
-                        <mat-card *ngFor="let program of programs" (click)="handleCardClick(program)">
-                          <mat-card-content>
-                            {{ program.description }}
-                          </mat-card-content>
-                          <mat-card-footer>
-                            {{ program.name }}
-                          </mat-card-footer>
-                        </mat-card>
-                      </div>
-                      <div *ngIf="programs.length === 0 && apiCompleted">
-                        <div class="result-not-found">Result not found</div>
-                      </div>
-                    </div>
-                    
-                    
-                      <div class="view-all-btn">
-                        <button mat-raised-button  (click)="onViewAllClick()">VIEW ALL</button>
-                      </div>
-                    </div>
-                    
-                    <!-- </div> -->
-                 
-                </div>
-              </div>
+      </div>
+    </div>
+    <!-- </div> -->
+    <p style="margin-left: 20px;">OVERALL STATUS</p>
+    <!-- <div class="py-3"> -->
+    <div class="style blue-background">
+      <div class="row-vc1">
+        <div class="row-vc" style="position:relative ; height: 130px;">
+          <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
+            <div class="divider">
+              <p class="total-programs-text">Total Programs </p>
+              <div class="total-program-count">{{ totalPrograms }}</div>
+            </div>
           </div>
         </div>
-      <!-- </div> -->
-      <!-- <div class="py-3"> -->
-        <div class="style">
+      </div>
+    </div>
+    <!-- </div> -->
 
-          <div class="row-vc1" >
-              <div class="my-program" >
-                <div class="flex">
-                  <div class="row-sb p-3  vcenter">
-                    <div class="row" class="create-program">
-                    <div>
-                     Create program
-                    </div>
+    <!-- <div class="py-3"> -->
+    <div class="style blue-background" *ngIf="myPrograms.length > 0;">
+      <div class="row-vc1">
+        <div class="join">
+          <div class="flex">
+            <div class="row-sb p-3  vcenter">
+              <div class="row">
+                <div class="join-text">
+                  My Programs
+                </div>
+              </div>
+            </div>
+
+            <div class="row-sb p-3 remove-padding-top">
+              <div class="cards-wrapper  card-wrapper-blue-bg">
+                <!-- Check if there are programs -->
+                <ng-container *ngIf="myPrograms.length > 0;">
+                  <div class="cards">
+                    <mat-card *ngFor="let program of myPrograms" (click)="onProgramClick(program)">
+                      <mat-card-content>
+                        {{ program.name }}
+                      </mat-card-content>
+                      <mat-card-footer>
+                        {{ program.description }}
+                      </mat-card-footer>
+                    </mat-card>
                   </div>
-                  </div>
-                  <mat-card class="mat-card1" >
-                    <mat-card-content class="mat-content1">
-                      <img src="/assets/img/Group 5899.svg" alt="" (click)="createProgram()" style="cursor: pointer; filter: brightness(90%);">                    
-                    </mat-card-content>                    
-                    <mat-card-footer class="mat-footer1">
-                      New Program
+                </ng-container>
+              </div>
+
+              <!-- View All button should only be visible when there are programs -->
+              <div class="view-all-btn" *ngIf="myPrograms.length >= 4 && apiCompleted">
+                <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="style blue-background" *ngIf="programs.length > 0;">
+
+      <div class="row-vc1">
+        <div class="join">
+          <div class="flex">
+            <div class="row-sb p-3  vcenter">
+              <div class="row">
+                <div class="join-text">
+                  Join a Program
+                </div>
+              </div>
+            </div>
+
+            <div class="row-sb p-3">
+              <div class="cards-wrapper card-wrapper-blue-bg">
+                <div class="cards" *ngIf="programs.length > 0">
+                  <mat-card *ngFor="let program of programs" (click)="handleCardClick(program)">
+                    <mat-card-content>
+                      {{ program.name }}
+                    </mat-card-content>
+                    <mat-card-footer>
+                      {{ program.description }}
                     </mat-card-footer>
                   </mat-card>
-                  
-                  
+                </div>
+                <div *ngIf="programs.length === 0 && apiCompleted">
+                  <div class="result-not-found">Result not found</div>
                 </div>
               </div>
+
+
+              <div class="view-all-btn">
+                <button mat-raised-button (click)="onViewAllClick()">VIEW ALL</button>
+              </div>
+            </div>
+
+            <!-- </div> -->
+
           </div>
         </div>
-      <!-- </div> -->
+      </div>
+    </div>
+    <!-- </div> -->
+    <!-- <div class="py-3"> -->
+    <div class="style blue-background">
+
+      <div class="row-vc1">
+        <div class="my-program">
+          <div class="flex">
+            <div class="row-sb p-3  vcenter">
+              <div class="row" class="create-program">
+                <div>
+                  Create program
+                </div>
+              </div>
+            </div>
+            <mat-card class="mat-card1 card-wrapper-blue-bg1">
+              <mat-card-content class="mat-content1">
+                <img class="plus-icon" src="/assets/img/Group 5899.svg" alt="" (click)="createProgram()"
+                  style="cursor: pointer; filter: brightness(90%);">
+              </mat-card-content>
+              <mat-card-footer class="mat-footer1">
+                New Program
+              </mat-card-footer>
+            </mat-card>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- </div> -->
   </div>
 </base-layout>
-
-

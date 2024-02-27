@@ -112,22 +112,27 @@ body {
   
     ::ng-deep .mat-step-header .mat-step-icon {
       color: rgba(202, 197, 197, 0.54);
-      background-color: grey !important;
+      background-color: transparent !important;
     }
   
     ::ng-deep .mat-step-header .mat-step-icon-state-done,
     .mat-step-header .mat-step-icon-state-edit {
-      background-color: #C1D82F !important;
-      color: black;
+      // background-color: #C1D82F !important;
+      background-color: transparent !important;
+      color: #2695DF;
     }
   
     ::ng-deep .mat-step-header .mat-step-icon-selected {
-      background-color: grey !important;
-      color: white;
+      background-color: transparent !important;
+      color: grey;
     }
   
     ::ng-deep .mat-horizontal-stepper-header {
       pointer-events: none !important;
+    }
+
+    .fa-dot-circle-o {
+      font-size: 25px;
     }
   }
   
@@ -138,6 +143,7 @@ body {
     ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
     ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
       top: 10px !important;
+      width: calc(50% - 12px);
     }
   }
   

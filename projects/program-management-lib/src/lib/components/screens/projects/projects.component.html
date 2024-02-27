@@ -149,13 +149,16 @@
 														[state]="project.status === 'Published' ? 'done' : 'number' "></mat-step>
 
 													<ng-template matStepperIcon="edit" let-index="index">
-														<mat-icon>edit</mat-icon>
+														<!-- <mat-icon>edit</mat-icon> -->
+														<i class="fa fa-dot-circle-o"></i>
 													</ng-template>
 													<ng-template matStepperIcon="done" let-index="index">
-														<mat-icon class="stepper-checked">checked</mat-icon>
+														<!-- <mat-icon class="stepper-checked">checked</mat-icon> -->
+														<i class="fa fa-dot-circle-o"></i>
 													</ng-template>
 													<ng-template matStepperIcon="number" let-index="index">
-														{{index + 1}}
+														<i class="fa fa-dot-circle-o"></i>
+														<!-- {{index + 1}} -->
 													</ng-template>
 												</mat-horizontal-stepper>
 											</div>
