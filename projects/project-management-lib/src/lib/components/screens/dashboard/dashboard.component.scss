@@ -255,3 +255,60 @@ body {
     flex-direction: row;
   }
 }
+
+
+.create-project-title {
+  font-family: 'Helvetica Neue Medium';
+  font-size: 30px;
+  color: #FFFFFF;
+  letter-spacing: 0.77px;
+  line-height: 30px;
+}
+
+.new-application-button {
+  background-color: #127ACA;
+  color: white;
+  margin-right: 10px;
+  height: 40px;
+  width: 194px;
+}
+
+
+.edit-button {
+  background-color: transparent;
+  color: white;
+  margin-right: auto;
+  border-radius: 5px;
+  height: 40px;
+  width: 111px;
+  border: 1px solid white;
+  gap: 10px;
+}
+
+.delete-button {
+  background-color: transparent;
+  color: #F67570;
+  margin-right: auto;
+  border-radius: 5px;
+  height: 40px;
+  width: 136px;
+  border: 1px solid #F67570;
+  gap: 10px;
+}
+
+.create-new-version-button {
+  background-color: #127ACA;
+  color: white;
+  margin-right: 50px;
+  border-radius: 5px;
+  height: 40px;
+  width: 194px;
+  border: none;
+}
+
+.add-program-button {
+  background-color: #127ACA;
+  color: white;
+  height: 40px;
+  width: 194px;
+}
