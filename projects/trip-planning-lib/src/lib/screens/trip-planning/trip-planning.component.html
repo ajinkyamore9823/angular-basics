@@ -327,7 +327,7 @@
                 <div class="option-container">
 
                     <div class="col search-wrapper">
-                        <input class="search-input" placeholder="Search registration number .." type="search" (ngModelChange)="onInputChange($event)" [(ngModel)]="searchText">
+                        <input class="search-input" placeholder="Search registration number .." type="search" (keydown.enter)="getVinList()" (ngModelChange)="onInputChange($event)" [(ngModel)]="searchText">
                         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
 
