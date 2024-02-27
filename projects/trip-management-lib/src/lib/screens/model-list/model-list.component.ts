@@ -473,8 +473,7 @@ export class ModelListComponent implements OnInit, OnChanges {
           color: 'white'
         },
         marker: {
-          symbol: 'square',
-          width: 10
+          enabled: false,
         }
       },
       series: [
@@ -484,11 +483,12 @@ export class ModelListComponent implements OnInit, OnChanges {
           showInLegend: false,
         },
         {
+          type: 'line',
           color: 'orange',
-          name: 'Baseline',
+          name: 'Baseline = ' + this.sohBaselineScore,
+          dashStyle: 'dash',
           marker: {
-            symbol: 'square',
-            width: 10
+            enabled: false,
           }
         }],
 
@@ -588,8 +588,7 @@ export class ModelListComponent implements OnInit, OnChanges {
           color: 'white'
         },
         marker: {
-          symbol: 'square',
-          width: 10
+          enabled: false,
         }
       },
 
@@ -605,11 +604,12 @@ export class ModelListComponent implements OnInit, OnChanges {
         showInLegend: false,
       },
       {
+        type: 'line',
         color: 'orange',
-        name: 'Baseline',
+        name: 'Baseline = '+ this.rulBaselineScore,
+        dashStyle: 'dash',
         marker: {
-          symbol: 'square',
-          width: 10
+          enabled: false,
         }
       }],
 
