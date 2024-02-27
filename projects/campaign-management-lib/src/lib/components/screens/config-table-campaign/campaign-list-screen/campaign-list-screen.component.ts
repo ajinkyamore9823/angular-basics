@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { CampaignRequestResourceService, PackageVersionResourceService } from 'api-lib';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService } from 'common-lib';
+import { IntercomService, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 
 @Component({
@@ -54,6 +54,7 @@ export class CampaignListScreenComponent implements OnInit {
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
+    permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   selectedCustomer: any;
   activeSlide: any;

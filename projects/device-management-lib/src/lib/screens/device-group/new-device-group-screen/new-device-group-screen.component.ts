@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -372,7 +372,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     tab: ['New Group'],
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
-    isDisabled: this.isDisabled
+    isDisabled: this.isDisabled,
+    permissions:[UserAuthority.DEVICE.CREATE_DEVICE_GROUP,UserAuthority.DEVICE.CREATE_DEVICE_GROUP],
   };
 
   newDeviceForm: FormGroup;

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
@@ -33,7 +33,8 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Edit Device Type'],
     onCreateClicked: this.saveDevice.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.DEVICE.UPDATE_DEVICE_TYPE,UserAuthority.DEVICE.UPDATE_DEVICE_TYPE],
   };
   editDeviceForm: FormGroup;
   selectedDeviceTypeId: any;

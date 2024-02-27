@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TrackVehicleControllerService } from 'api-lib';
 import { VehicleAdtnlDetailsReqDTO } from 'api-lib/model/vehicleAdtnlDetailsReqDTO';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
   selector: 'lib-edit-vehicle-monitoring',
@@ -28,7 +28,8 @@ export class EditVehicleMonitoringComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Edit Vehicle'],
     onCreateClicked: this.saveDevice.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG,UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   newVehicleForm: FormGroup;
   selectedVehicle: any={};

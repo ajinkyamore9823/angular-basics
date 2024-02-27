@@ -2,7 +2,7 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
-import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService } from 'common-lib';
+import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -92,7 +92,8 @@ export class BinaryScreenComponent implements OnInit {
     tab: ['Create Bundled Package'],
     onCreateClicked: this.binaryMappingSubmit.bind(this),
     onCancleClicked: this.goBack.bind(this),
-    // isDisabled : this.isDisabled
+    // isDisabled : this.isDisabled,
+    permissions:[UserAuthority.FILE_MANAGEMENT.CREATE_PACKAGE_VERSION,UserAuthority.FILE_MANAGEMENT.CREATE_PACKAGE_VERSION],
   };
 
   deviceType;
@@ -212,11 +213,11 @@ handleDateSelection(selectedDate: Date) {
     this.showC = false;
   }
 
-  hasAuthority(authority: string): boolean {
-    const authorities = this.menuService.getClickedMenuItemAuthorities();
-    console.log('Checking Authority:', authority, 'User Authorities:', authorities);
-    return authorities.includes(authority);
-  }
+  // hasAuthority(authority: string): boolean {
+  //   const authorities = this.menuService.getClickedMenuItemAuthorities();
+  //   console.log('Checking Authority:', authority, 'User Authorities:', authorities);
+  //   return authorities.includes(authority);
+  // }
 
   getAllSoftwareVersions() {
     this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((resp: any) => {

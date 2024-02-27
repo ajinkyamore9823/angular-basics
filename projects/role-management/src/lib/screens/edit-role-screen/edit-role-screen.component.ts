@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UpdateRoleRequestDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
@@ -37,7 +37,8 @@ export class EditRoleScreenComponent implements OnInit {
     cancleBtn: 'Cancel',
     tab: ['Edit Role'],
     onCreateClicked: this.createRole.bind(this),
-    onCancleClicked: this.cancleClicked.bind(this)
+    onCancleClicked: this.cancleClicked.bind(this),
+    permissions:[UserAuthority.ROLE.UPDATE_ROLE,UserAuthority.ROLE.UPDATE_ROLE],
   };
 
   cancleClicked() {
@@ -122,9 +123,7 @@ else if(err.status === 409){
       roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
       selectedRoleInput: new FormControl(null)
     });
-    console.log('newRoleEdit',this.selectedRole);
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
-      console.log('Master Roles: ', masterRoles);
       this.allRolesPrivilages = masterRoles;
       this.rolesPrivilages = this.allRolesPrivilages;
 
@@ -135,10 +134,23 @@ else if(err.status === 409){
         userAuthorityGroups.authorities.forEach(roleGroup => {
           if (roleGroup.authorities) { this.roleAuthorities[roleGroup.name] = roleGroup.authorities; }
         });
-        this.privilegesOptions = _.merge(this.privilegesOptions, this.roleAuthorities);
+        this.privilegesOptions = this.merge(this.privilegesOptions, this.roleAuthorities);
         if (this.rolesPrivilages.authorities) { this.processOnData(this.rolesPrivilages.authorities); }
       });
     });
+  }
+
+  merge(privilegesOptions,roleAuthorities){
+    this.allRolesPrivilages.authorityGroups?.forEach(roleGroup =>{
+      roleAuthorities[roleGroup.name]?.forEach((eachAuthority)=>{
+        privilegesOptions[roleGroup.name]?.forEach(data=>{
+          if(eachAuthority?.authorityId == data?.authorityId){
+            data.enabled = eachAuthority.enabled;
+          }
+        })
+      })
+    })
+    return this.privilegesOptions;
   }
 
   processOnData(authoritiesList: any) {

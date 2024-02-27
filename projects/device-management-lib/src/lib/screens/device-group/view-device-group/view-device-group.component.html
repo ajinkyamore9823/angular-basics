@@ -8,10 +8,13 @@
   ">
   <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
-
+    <ng-container *hasPermission="createPermission">
     <app-button *ngIf = "showNewGroup" [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
+  </ng-container>
+  <ng-container *hasPermission="editPermission">
     <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup" (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
     </app-button>
+  </ng-container>
   </div>
     </div>
   </div>

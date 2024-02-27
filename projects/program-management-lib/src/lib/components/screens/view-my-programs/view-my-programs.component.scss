@@ -1,0 +1,123 @@
+//@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+body {
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+
+  .container-fluid py-4 px-5{
+    position: relative;
+    width: 93vw;
+    padding-top: 0px !important;
+  }
+
+  .style{
+    background-color: rgba(41,61,74,0.46);
+    border-radius: 8px; 
+    margin: 1em;
+    gap: 16px;
+  }
+
+
+  .row-vc1{
+    background-color:rgba(41,61,74,0.46) ;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .row-vc{
+    background-color: rgba(41, 61, 74, 0.46); 
+    border-radius: 10px; 
+    padding: 10px; 
+    height: auto;
+    margin: 1em;
+  }
+
+  .flex{
+    padding-left: 3em; 
+    padding-top: 1.5em; 
+    padding-bottom: 1.5em;
+  }
+
+  .row{
+    font-family:'Helvetica Neue Medium'; 
+    font-size: 36px; 
+    color:#FFFFFF; 
+    letter-spacing: 0.77px; 
+    line-height: 22px;
+  }
+
+  .join-text {
+    margin-right: 40px; /* Adjust the margin as needed to reduce space */
+  }
+
+  .join {
+    display: flex;
+    flex-direction: column;
+    height: auto; /* Allow the container to grow based on its content */
+  }
+
+  
+  .cards-wrapper {
+    flex-grow: 1; /* Allow the cards to take up the available space within .join */
+  }
+  
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Adjust gap as needed */
+    flex-grow: 1; /* Allow the cards to take up the available space within .cards-wrapper */
+  }
+
+  .mat-card{
+    width: 280px;     
+    background-color: #6684FF; 
+    height: 120px; 
+    margin-top: 30px; 
+    margin-right: 20px; 
+    border-radius: 10px;
+  }
+
+  .mat-card-content{
+    text-align: center; 
+    font-size: 18px;
+  }
+
+  .mat-card-footer{
+    text-align: center; 
+    // margin-top: 40px; 
+    font-size: 18px; 
+    font-weight: 700;
+  }
+  
+  .search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    width: 70%; /* Adjust the width as needed, this is just an example */
+    max-width: 400px; /* You can set a max-width if necessary */
+    height: 48px;
+    margin-right: auto;
+  }
+  
+  .search-icon {
+      height: 16px;
+      width: 16px;
+      margin-right: 4px;
+  }
+  
+  .search-input {
+      background: transparent;
+      outline: none;
+      border: none;
+      color: var(--text);
+      width: 100%;
+  }
+
+  .result-not-found{
+    margin-top: 30px;
+    font-size: 18px;
+  }
+
+ 
