@@ -9,6 +9,7 @@ import { TermsConditionPopupComponent } from './components/screens/terms-conditi
 const routes = [
 	{ path: 'create-project', component: CreateProjectComponent },
 	{ path: 'edit-project', component: CreateProjectComponent },
+	{ path: 'new-version', component: CreateProjectComponent },
 	{ path: 'terms-condition', component: TermsConditionPopupComponent },
 	{ path: 'projects', component: DashboardComponent },
 	{ path: '**', redirectTo: '/screens/project-management/projects', pathMath: 'full' },

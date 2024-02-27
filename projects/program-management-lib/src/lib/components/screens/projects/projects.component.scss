@@ -257,4 +257,36 @@ body {
         }
     }
   }
+
+  .create-project-title {
+    font-family: 'Helvetica Neue Medium';
+    font-size: 30px;
+    color: #FFFFFF;
+    letter-spacing: 0.77px;
+    line-height: 30px;
+  }
   
+  .new-application-button {
+    background-color: #127ACA;
+    color: white;
+    margin-right: 10px;
+    height: 40px;
+    width: 194px;
+  }
+
+  .create-new-version-button {
+    background-color: #127ACA;
+    color: white;
+    margin-right: 50px;
+    border-radius: 5px;
+    height: 40px;
+    width: 194px;
+    border: none;
+  }
+  
+  .add-program-button {
+    background-color: #127ACA;
+    color: white;
+    height: 40px;
+    width: 194px;
+  }

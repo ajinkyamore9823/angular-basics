@@ -152,7 +152,7 @@ export class DriverDetailsScreenComponent implements OnInit {
           let lastName = driver.driverName.split(' ')[1] ? driver.driverName.split(' ')[1] : ''; 
           driverDisplayList.push({
             ...driver,
-            firstName: firstName,
+            firstName: firstName + " " + lastName,
             lastName : lastName,
             displayText: `${driver.driverName}`,
             userRoles: driver.role,

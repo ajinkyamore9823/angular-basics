@@ -353,5 +353,9 @@ export class ProjectsComponent implements OnInit {
   redirectToEditProject(id) {
     this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
   }
+
+  onCreateNewVersionClicked(id) {
+    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+  }
 }
 
