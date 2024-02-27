@@ -53,11 +53,11 @@
 
                                         <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false"
                                             [resizeable]="false" [sortable]="false">
-                                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                            <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
                                                 <div class="col-12 driver-div">
                                                     <span class="col-4 driver-span"> {{value}} </span>
                                                     <span class="driver-span"> | </span>
-                                                    <span class="change-driver-btn" (click)="onDriverChange(row)">
+                                                    <span class="change-driver-btn" (click)="onDriverChange(row,row1)">
                                                         Change Driver </span>
                                                 </div>
                                             </ng-template>

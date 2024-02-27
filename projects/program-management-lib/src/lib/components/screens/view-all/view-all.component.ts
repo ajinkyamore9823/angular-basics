@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { LocalStorageService } from 'common-lib';
+import { LocalStorageService, PopupComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-view-all',
@@ -36,6 +36,7 @@ export class ViewAllComponent implements OnInit {
   PER_PAGE: number = 15;
   showBackCard: boolean = false;
   loggedUser: any;
+  loadingDialogOpen: boolean = false;
 
 
   ngOnInit(): void {
@@ -46,9 +47,14 @@ export class ViewAllComponent implements OnInit {
   }
 
   fetchPrograms() {
-    
+    const dialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Loading...',
+        description: 'Please wait while program data is being fetched.',
+        showLoading: true,
+      },
+    });
     const userId = this.loggedUser.id;
-    console.log("userid",userId);
 
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
@@ -63,12 +69,11 @@ export class ViewAllComponent implements OnInit {
   
           // Check if the current page is the last page
           const isLastPage = this.currentPage === this.PAGES;
-  
-          // Log the received data for debugging
-          console.log('Received data:', pageOfPrograms);
-          
+            
           // Set the visibility of the "Back" card based on the last page
           this.showBackCard = isLastPage && this.programs.length > 0;
+          dialogRef.close(); 
+
         },
         (error) => {
           console.error('Error fetching programs:', error);
@@ -124,10 +129,7 @@ export class ViewAllComponent implements OnInit {
   
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        // Handle the result here, e.g., update UI or perform additional actions
-        console.log('Confirmed program:', result);
-  
-        // You can close the dialog here if needed
+       
         dialogRef.close();
         this.fetchPrograms();
         // this.router.navigateByUrl('/screens/program-management/dashboard');

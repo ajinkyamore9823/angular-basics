@@ -31,30 +31,18 @@
           <div class="row-vc1">
               <div class="row-vc" style="position:relative ; height: 130px;">
                 <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
-                  <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;border-right: solid 1px #e4e7e9; padding-right: 1em;height: 100px;">
-                    <p
-                    style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
-                     Total Programs </p>
-                     <div style="font-size: 40px;margin-top: 35px;font-weight:400;">{{ totalPrograms }}</div>
+                  <div class="divider" >
+                    <p class="total-programs-text">Total Programs </p>
+                     <div class="total-program-count" >{{ totalPrograms }}</div>
                   </div>
                 </div>
               </div>
           </div>
         </div>
       <!-- </div> -->
-      <!-- <div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 5px;">
-        <div style="flex: 9;">
-          <div class="row-vc" style="position:relative ; height: 130px;">
-            <div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;border-right: solid 1px #e4e7e9; padding-right: 1em;height: 100px;">
-              <p
-              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
-               Total Projects </p>
-            </div>
-          </div>
-        </div>
-      </div> -->
+     
       <!-- <div class="py-3"> -->
-        <div class="style">
+        <div class="style" *ngIf="myPrograms.length > 0;">
           <div class="row-vc1">
             <div class="join">
               <div class="flex">
@@ -69,7 +57,7 @@
                 <div class="row-sb p-3">
                   <div class="cards-wrapper">
                     <!-- Check if there are programs -->
-                    <ng-container *ngIf="myPrograms.length > 0; else noPrograms">
+                    <ng-container *ngIf="myPrograms.length > 0;">
                       <div class="cards">
                         <mat-card *ngFor="let program of myPrograms" (click)="onProgramClick(program)">
                           <mat-card-content>
@@ -81,23 +69,20 @@
                         </mat-card>
                       </div>
                     </ng-container>
-                    <!-- Display message if no programs are found -->
-                    <ng-template #noPrograms>
-                      <div class="result-not-found">Result not found</div>
-                    </ng-template>
                   </div>
         
                   <!-- View All button should only be visible when there are programs -->
-                  <div class="view-all-btn" *ngIf="myPrograms.length > 0 && apiCompleted">
+                  <div class="view-all-btn" *ngIf="myPrograms.length >= 4 && apiCompleted">
                     <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
                   </div>
+                  
                 </div>
               </div>
             </div>
           </div>
         </div>
         
-        <div class="style">
+        <div class="style" *ngIf="programs.length > 0;">
 
           <div class="row-vc1">
               <div class="join">
@@ -108,13 +93,6 @@
                       Join a Program
                     </div>
                   </div>
-        
-                  <!-- <div class="search-wrapper mt-3" >
-                    <input class="search-input" placeholder="Search" type="search"
-                        [(ngModel)]="searchQuery"
-                        (ngModelChange)="applySearch()">
-                    <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-                  </div> -->
                   </div>
                   
                   <div class="row-sb p-3">

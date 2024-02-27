@@ -64,11 +64,7 @@ export class JoinProgramPopupComponent implements OnInit {
         this.programResourceService.createProgramUserMappingUsingPOST(createProgramUserDTO)
           .subscribe(
             (response) => {
-              console.log("UserId of user",userId);
-              console.log("selected program Id",this.selectedProgramId);
-              // Handle success response
-              console.log('Program User Mapping Created:', response);
-              // Perform any additional actions, e.g., close the dialog
+            
               this.intercom.showToaster('Success', 'Program Mapped to user successfully', TOASTER_TYPES.SUCCESS);
               this.dialogRef.close(response);
 

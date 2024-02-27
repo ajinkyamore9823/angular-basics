@@ -60,7 +60,6 @@ export class ProgramSelectionPopupComponent implements OnInit {
   
  
   onProgramSelected(selectedProgram: GetProgramDTO) {
-    console.log("Program selected:", selectedProgram);
     this.selectedProgram = selectedProgram;
   }
   

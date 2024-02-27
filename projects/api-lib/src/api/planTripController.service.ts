@@ -27,6 +27,9 @@ import { UserPlanTripResponseDTO } from '../model/userPlanTripResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { AvailableDriverResponseDTO } from '../model/availableDriverResponseDTO';
+import { UpdateDriverResponseDTO } from '../model/updateDriverResponseDTO';
+import { UpdateDriverRequestDTO } from '../model/updateDriverRequestDTO';
 
 
 @Injectable()
@@ -145,6 +148,53 @@ export class PlanTripControllerService {
             }
         );
     }
+
+		/**
+     * Get All available drivers
+     * 
+     * @param tripId trip-id
+     * @param vin vin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllAvailableDriversUsingGET(tripId: number, vin: string, observe?: 'body', reportProgress?: boolean): Observable<AvailableDriverResponseDTO>;
+    public getAllAvailableDriversUsingGET(tripId: number, vin: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AvailableDriverResponseDTO>>;
+    public getAllAvailableDriversUsingGET(tripId: number, vin: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AvailableDriverResponseDTO>>;
+    public getAllAvailableDriversUsingGET(tripId: number, vin: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (tripId === null || tripId === undefined) {
+            throw new Error('Required parameter tripId was null or undefined when calling getAllAvailableDriversUsingGET.');
+        }
+
+        if (vin === null || vin === undefined) {
+            throw new Error('Required parameter vin was null or undefined when calling getAllAvailableDriversUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<AvailableDriverResponseDTO>(`${this.basePath}/api/v1/plan/trip/${encodeURIComponent(String(tripId))}/${encodeURIComponent(String(vin))}/drivers/all`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
 
     /**
      * Get All plan trips by userId
@@ -343,6 +393,53 @@ export class PlanTripControllerService {
         ];
 
         return this.httpClient.get<PlanTripDTO>(`${this.basePath}/api/v1/plan/trip/${encodeURIComponent(String(tripId))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * update driver for vehicle
+     * 
+     * @param updateDriverRequestDTO updateDriverRequestDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateDriverToVehicleUsingPOST(updateDriverRequestDTO: UpdateDriverRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<UpdateDriverResponseDTO>;
+    public updateDriverToVehicleUsingPOST(updateDriverRequestDTO: UpdateDriverRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<UpdateDriverResponseDTO>>;
+    public updateDriverToVehicleUsingPOST(updateDriverRequestDTO: UpdateDriverRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<UpdateDriverResponseDTO>>;
+    public updateDriverToVehicleUsingPOST(updateDriverRequestDTO: UpdateDriverRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (updateDriverRequestDTO === null || updateDriverRequestDTO === undefined) {
+            throw new Error('Required parameter updateDriverRequestDTO was null or undefined when calling updateDriverToVehicleUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<UpdateDriverResponseDTO>(`${this.basePath}/api/v1/plan/trip/driver/vehicle`,
+            updateDriverRequestDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
