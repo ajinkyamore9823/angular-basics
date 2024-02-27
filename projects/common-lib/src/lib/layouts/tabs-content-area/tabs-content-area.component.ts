@@ -41,4 +41,20 @@ export class TabsContentAreaComponent implements OnInit {
   onRefreshBtn(){
     this.mainContentOptions.onRefreshBtn();
   }
+
+  getCreatePermissionAuthority(){
+    if(this.mainContentOptions.permissions.length>=1){
+      return this.mainContentOptions.permissions[0];
+    }
+
+    return true;
+  }
+
+  getCancelPermissionAuthority(){
+    if(this.mainContentOptions.permissions.length>=2){
+      return this.mainContentOptions.permissions[1];
+    }
+
+    return true;
+  }
 }
