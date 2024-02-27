@@ -87,13 +87,23 @@ export class CreateProjectComponent implements OnInit {
 
   ngOnInit(): void {
     this.editPageOpen = this.checkEditPageOpen();
-    if(this.editPageOpen) {
+    // change tab name based on current route
+    this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
+    this.contentOptions = {
+      createBtn: 'Next',
+      cancleBtn: 'Cancel',
+      tab: [this.tab],
+      onCreateClicked: this.saveProject.bind(this),
+      onCancleClicked: this.cancelClicked.bind(this)
+    };
+    
+    if (this.editPageOpen) {
       this.breadcrumb = 'Edit Project';
       this.setEditProjectDetails(this.projectId);
     }
 
     this.newVersionPageOpen = this.checkNewVersionPageOpen();
-    if(this.newVersionPageOpen) {
+    if (this.newVersionPageOpen) {
       this.breadcrumb = 'New Version';
       this.setNewVersionDetails(this.projectId);
     }
@@ -105,12 +115,10 @@ export class CreateProjectComponent implements OnInit {
   }
 
   setNewVersionDetails(id: any) {
-    console.log("current id 2121", id);
     this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
       (data: any) => {
         this.currentProject = data;
         const project: AllProjectDataDTO = data;
-        console.log("project in new version", project);
         this.firstFormGroup.controls['applicationName'].setValue(project.name);
         this.firstFormGroup.controls['supportEmail'].setValue(project.email);
         this.firstFormGroup.controls['description'].setValue(project.description);
@@ -204,22 +212,21 @@ export class CreateProjectComponent implements OnInit {
   }
 
   loadHeroImage(project) {
-    console.log("inside load hero image", project)
     this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMAGE_FILE').subscribe((x: any) => {
-        const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
-        this.httpClient.get(url, {
-          responseType: 'blob'
-        }).subscribe(
-          (blob: Blob) => {
-            let url = new URL(project.screenshotDetails[0].screenshotUrl);
-            let fileName = decodeURIComponent(url.pathname.split('/').pop());
-            this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
-            this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
-          },
-          (error => {
-          })
-        );
-      }) 
+      const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
+      this.httpClient.get(url, {
+        responseType: 'blob'
+      }).subscribe(
+        (blob: Blob) => {
+          let url = new URL(project.screenshotDetails[0].screenshotUrl);
+          let fileName = decodeURIComponent(url.pathname.split('/').pop());
+          this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
+          this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
+        },
+        (error => {
+        })
+      );
+    })
   }
 
   selectionChange(event) {
