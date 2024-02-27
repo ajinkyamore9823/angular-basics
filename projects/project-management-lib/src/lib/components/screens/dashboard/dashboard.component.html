@@ -122,7 +122,7 @@
 
 			<div *ngFor="let project of paginatedRows[CURR_PAGE - 1]">
 				<div *ngIf="project">
-					<div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; gap: 16px;">
+					<div class="project-container">
 						<div class="" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
 							<div style="flex: 9;">
 								<!-- TO-DO - code need to  change in other blocks -->
@@ -148,13 +148,16 @@
 													[state]="project.status === 'Published' ? 'done' : 'number' "></mat-step>
 
 												<ng-template matStepperIcon="edit" let-index="index">
-													<mat-icon>edit</mat-icon>
+													<!-- <mat-icon>edit</mat-icon> -->
+													<i class="fa fa-dot-circle-o"></i>
 												</ng-template>
 												<ng-template matStepperIcon="done" let-index="index">
-													<mat-icon class="stepper-checked">checked</mat-icon>
+													<!-- <mat-icon class="stepper-checked">checked</mat-icon> -->
+													<i class="fa fa-dot-circle-o"></i>
 												</ng-template>
 												<ng-template matStepperIcon="number" let-index="index">
-													{{index + 1}}
+													<i class="fa fa-dot-circle-o"></i>
+														<!-- {{index + 1}} -->
 												</ng-template>
 											</mat-horizontal-stepper>
 										</div>
