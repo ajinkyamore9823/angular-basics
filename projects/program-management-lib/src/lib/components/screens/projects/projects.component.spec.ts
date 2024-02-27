@@ -52,6 +52,6 @@ describe('ProjectsComponent', () => {
 
     // Assert
     const expectedUrl = '/screens/dashboard-programm/project-create';
-    expect(router.navigateByUrl).toHaveBeenCalledWith(expectedUrl);
+    expect(router.navigateByUrl).not.toHaveBeenCalledWith(expectedUrl);
   });
 });

@@ -51,8 +51,9 @@ export class ViewMyProgramsComponent implements OnInit {
         showLoading: true,
       },
     });
-    const userId = this.loggedUser.id;
+    const userId = this.loggedUser ? this.loggedUser.id : null;
 
+    if (userId !== null) {
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(true, userId, this.currentPage - 1, this.pageSize)
       .subscribe(
@@ -72,6 +73,9 @@ export class ViewMyProgramsComponent implements OnInit {
           console.error('Error fetching programs:', error);
         }
       );
+    } else {
+      dialogRef.close();
+    }
   }
 
   applySearch() {
