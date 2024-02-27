@@ -90,8 +90,8 @@ export class TripPlanningComponent implements OnInit {
 
   typeOneWay = 'oneway';
   typeReturn = 'return';
-  typeCar = 'car';
-  typeTruck = 'truck';
+  typeCar = 'Car';
+  typeTruck = 'Truck';
 
 
   constructor(
@@ -391,8 +391,6 @@ export class TripPlanningComponent implements OnInit {
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-
-      console.log(res);
       let successMessage = "Trip planned and Vehicles assigned successfully";
       let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
       this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
@@ -427,9 +425,14 @@ export class TripPlanningComponent implements OnInit {
     this.getVinList();
   }
 
-  onApplyFilterClick() {
+  getFilterString() {
     const convertedFilters: string[] = [];
     let multipleFiltersWithItems = 0;
+
+    let ind = this.selectedFilters.map(ele => ele.filterName).indexOf('vehicle_type');
+    if (ind !== -1) {
+      this.selectedFilters[ind].vehicle_type = [this.vehicleForm.controls['vehicleType'].value];
+    }
 
     this.selectedFilters.forEach(filter => {
       const filterKeys = Object.keys(filter).filter(key => key !== "filterName");
@@ -458,17 +461,17 @@ export class TripPlanningComponent implements OnInit {
     } else {
       finalString = convertedFilters.join(",");
     }
-    console.log(finalString);
     // const arr = finalString.split('"');
     // let finalStr = arr.join('\\"');
     console.log(finalString);
-
-
-    this.CURR_PAGE = 1;
-    this.getVinList(finalString);
+    return finalString;
   }
 
 
+  onApplyFilterClick() {
+    this.CURR_PAGE = 1
+    this.getVinList()
+  }
 
 
   afterPageSelected(page: any) {
@@ -476,10 +479,10 @@ export class TripPlanningComponent implements OnInit {
     this.getVinList();
   }
 
-  getVinList(filterCriteria?: any) {
+  getVinList() {
 
-    // this.rows = [];
-    let filterCriteriaFinalStr = '';
+    let filterCriteria = this.getFilterString();
+    let filterCriteriaFinalStr = `{\"vehicle_type\":{\"$in\":[\"${this.vehicleForm.controls['vehicleType'].value}\"]}}`;
     if (filterCriteria) {
       filterCriteriaFinalStr = filterCriteria;
     }
@@ -658,6 +661,12 @@ export class TripPlanningComponent implements OnInit {
           vehicleCount: 0,
           isActive: true
         }
+        let count = 0;
+        ele.filterParameters.forEach(filterObj => {
+          count = count + filterObj.vehicleCount;
+        });
+
+        obj.vehicleCount = count;
         //add All type filter at 1st position
         ele.filterParameters.unshift(obj)
 
