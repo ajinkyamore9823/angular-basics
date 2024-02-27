@@ -101,7 +101,7 @@
 
 				<div *ngFor="let project of paginatedRows[CURR_PAGE - 1]">
 					<div *ngIf="project">
-						<div class="project-container">
+						<div class="style blue-background">
 							<div class="" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
 								<div style="flex: 9;">
 									<!-- TO-DO - code need to  change in other blocks -->
@@ -200,7 +200,7 @@
 					</div>
 				</div>
 				<!-- <div class="py-3"> -->
-				<div class="program-container">
+				<div class="style blue-background">
 
 					<div class="row-vc" style="background-color: rgba(41, 61, 74, 0.46); border-radius: 10px; padding: 10px;">
 						<div class="row-vc" style="position: relative; height: 240px;">
@@ -213,20 +213,22 @@
 										</div>
 									</div>
 								</div>
-								<div class="row-sb p-3  vcenter">
-									<div class="cards" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
-										<ng-container *ngFor="let program of programs.slice(0, 2)">
-											<mat-card *ngIf="program"
-												style="flex: 0 0 calc(50% - 50px); background-color: #6684FF; height: 102px; margin-top: 30px; margin-right: 50px;width: 500px;">
-												<mat-card-content style="display: flex; justify-content: center; align-items: center;">
-													<p
-														style="font-size: 18px; font-weight: 700; margin-top: 24px; margin-right: 80px; align:center">
-														{{ program.name }}</p>
-												</mat-card-content>
-											</mat-card>
-										</ng-container>
+								<div class="row-sb p-3 ">
+									<div class="cards-wrapper  card-wrapper-blue-bg">
+									  <!-- Check if there are programs -->
+									  <ng-container *ngFor="let program of programs.slice(0, 2)">
+										<div class="cards">
+										  <mat-card *ngIf="program" >
+											<mat-card-content>
+											  {{ program.name }}
+											</mat-card-content>
+											
+										  </mat-card>
+										</div>
+									  </ng-container>
 									</div>
-								</div>
+					  
+								  </div>
 							</div>
 						</div>
 					</div>
