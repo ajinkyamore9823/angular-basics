@@ -330,7 +330,13 @@ export class DashboardComponent implements OnInit {
   }
 
   redirectToEditProject(id) {
-    this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
+    const reqData = {
+      'id': id,
+      'previousUrl': 'project'
+    };
+
+    this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
+    // this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
   }
 
   onCreateNewVersionClicked(id) {

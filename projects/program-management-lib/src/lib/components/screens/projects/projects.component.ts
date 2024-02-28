@@ -351,7 +351,13 @@ export class ProjectsComponent implements OnInit {
   }
 
   redirectToEditProject(id) {
-    this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
+    const reqData = {
+      'id': id,
+      'previousUrl': 'program',
+      'programId': this.programId
+    };
+
+    this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
   }
 
   onCreateNewVersionClicked(id) {
