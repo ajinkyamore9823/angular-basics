@@ -28,7 +28,7 @@ export class ProjectsComponent implements OnInit {
     public programResourceService: ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient,
     private route: ActivatedRoute  // Add ActivatedRoute
-
+    
 
   ) { }
 

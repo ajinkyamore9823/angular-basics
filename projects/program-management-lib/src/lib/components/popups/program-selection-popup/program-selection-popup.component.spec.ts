@@ -1,33 +1,40 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProgramSelectionPopupComponent } from './program-selection-popup.component';
-import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
-import { HttpClientModule } from '@angular/common/http';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { GetProgramDTO, ProgramDataResourceService } from 'api-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { of } from 'rxjs';
-import { IntercomService } from 'common-lib';
-import { RouterTestingModule } from '@angular/router/testing';
-import { Router } from '@angular/router';
 
+class MockProgramDataResourceService {
+  getAllProgramUsingGET(page: number) {
+    // Assuming you're returning an observable similar to the actual service
+    return of({
+      content: [], // Sample content
+      totalPages: 1,
+      // Other properties as needed
+    });
+  }}
+class MockIntercomService {
+  // Implement methods or properties as needed for testing
+}
 
 describe('ProgramSelectionPopupComponent', () => {
   let component: ProgramSelectionPopupComponent;
   let fixture: ComponentFixture<ProgramSelectionPopupComponent>;
-  let mockProgramResourceService: jasmine.SpyObj<ProgramDataResourceService>;
-  let mockMatDialogRef: jasmine.SpyObj<MatDialogRef<ProgramSelectionPopupComponent>>;
+  let mockDialogRef: jasmine.SpyObj<MatDialogRef<ProgramSelectionPopupComponent>>;
+
 
   beforeEach(async () => {
-    mockMatDialogRef = jasmine.createSpyObj('MatDialogRef', ['close']);
-    mockProgramResourceService = jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramUsingGET', 'createProgramProjectMappingDataUsingPOST']);
-  
+    mockDialogRef = jasmine.createSpyObj(['close']);
+   
     await TestBed.configureTestingModule({
       declarations: [ProgramSelectionPopupComponent],
-      imports: [HttpClientModule, RouterTestingModule],
       providers: [
-        { provide: MatDialogRef, useValue: mockMatDialogRef },
-        { provide: MAT_DIALOG_DATA, useValue: { selectedProject: { id: 1 }, projects: [] } },
-        { provide: ProgramDataResourceService, useValue: mockProgramResourceService },
-        { provide: MatDialog, useValue: { open: () => {} } },
-        { provide: IntercomService, useClass: IntercomService },
+        { provide: MatDialogRef, useValue: mockDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: ProgramDataResourceService, useClass: MockProgramDataResourceService } , // Provide a mock or stub if needed
+        { provide: IntercomService, useClass: MockIntercomService }  // Provide a mock or stub if needed
+
       ],
     }).compileComponents();
   });
@@ -39,7 +46,7 @@ describe('ProgramSelectionPopupComponent', () => {
   });
 
   it('should create', () => {
-    expect(component).toBeUndefined();
+    expect(component).toBeDefined();
   });
 
 //  it('should fetch programs successfully', fakeAsync(() => {
@@ -154,7 +161,28 @@ describe('ProgramSelectionPopupComponent', () => {
   //   expect(component.programs).toEqual(mockPageOfPrograms.content);
   // });
   
+  it('should set selectedProgram when onProgramSelected is called', () => {
+    const mockProgram: GetProgramDTO = { id: 1, 
+        name: 'Program 1',
+        createdBy: 'John Doe',
+        createdOn: new Date(),
+        description: 'Description of Program 1',
+        documentationUrl: 'https://example.com/docs/program-1',
+        email: 'john.doe@example.com', };
+
+    // Call the method
+    component.onProgramSelected(mockProgram);
+
+    // Assert that selectedProgram is set
+    expect(component.selectedProgram).toEqual(mockProgram);
+  });
   
-  
+  it('should call dialogRef.close with null when onCancleClicked is called', () => {
+    // Call the method
+    component.onCancleClicked();
+
+    // Assert that dialogRef.close was called with null
+    expect(mockDialogRef.close).toHaveBeenCalledWith(null);
+  });
 
 });

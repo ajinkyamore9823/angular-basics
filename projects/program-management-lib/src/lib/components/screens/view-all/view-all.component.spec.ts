@@ -1,25 +1,28 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 
 import { ViewAllComponent } from './view-all.component';
-import { GetProgramDTO, ProgramDataResourceService } from 'api-lib';
+import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { of, throwError } from 'rxjs';
 
 describe('ViewAllComponent', () => {
   let component: ViewAllComponent;
   let fixture: ComponentFixture<ViewAllComponent>;
   let router: Router;
+  let programService: jasmine.SpyObj<ProgramDataResourceService>;
 
 
   beforeEach(async () => {
+
     await TestBed.configureTestingModule({
       declarations: [ ViewAllComponent ],
       providers: [
         // Provide a mock or stub for ProgramDataResourceService
-        { provide: ProgramDataResourceService, useValue: {} },
-        { provide: Router, useValue: {} }
+        { provide: ProgramDataResourceService, useValue: jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramUsingGET']) },
+        { provide: Router, useValue: { navigateByUrl: jasmine.createSpy('navigateByUrl') } },
       ],
       imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule], // Import RouterTestingModule for testing
 
@@ -31,75 +34,67 @@ describe('ViewAllComponent', () => {
     fixture = TestBed.createComponent(ViewAllComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    programService = TestBed.inject(ProgramDataResourceService) as jasmine.SpyObj<ProgramDataResourceService>;
+    router = TestBed.inject(Router);
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  // it('should navigate to "/screens/dashboard-programm/join" when handleCardClick is called', fakeAsync(() => {
-  //   const programName = 'Test Program'; // replace with an actual program name
-  
-  //   // Call the method
-  //   // component.handleCardClick(programName);
-  
-  //   // Use tick to simulate the passage of time
-  //   tick();
-  
-  //   // Get the current navigation
-  //   const navigation = router.getCurrentNavigation();
-  
-  //   // Convert the UrlTree to a string
-  //   const urlAsString = navigation.finalUrl.toString();
-  
-  //   // Expect the navigation to be to the correct route
-  //   expect(navigation.extras.state.programName).toBe(programName);
-  //   expect(urlAsString).toBe('/screens/dashboard-programm/join');
-  // }));
-  
-  // it('should reset programs to originalPrograms when searchQuery is empty', () => {
-  //   // Set up initial data using GetProgramDTO type
-  //   const mockProgram: GetProgramDTO = {
-  //     id: 1,
-  //     name: 'Program 1',
-  //     description: 'Description 1',
-  //     createdBy: 'John Doe',
-  //     createdOn: new Date(),
-  //     documentationUrl: 'https://example.com/docs',
-  //     email: 'john@example.com',
-  //   };
-  
-  //   component.originalPrograms = [mockProgram];
-  //   component.programs = [mockProgram];
-  //   component.searchQuery = '';
-  
-  //   // Call applySearch
-  //   component.applySearch();
-  
-  //   // Expect programs to be reset to originalPrograms
-  //   expect(component.programs).toEqual(component.originalPrograms);
-  // });
+  it('should call fetchPrograms if searchQuery is empty', () => {
+    spyOn(component, 'fetchPrograms');
+    component.searchQuery = '';
+    component.applySearch();
+    expect(component.fetchPrograms).toHaveBeenCalled();
+  });
 
-  // it('should filter programs based on searchQuery', () => {
-  //   // Set up initial data using GetProgramDTO type
-  //   const mockProgram: GetProgramDTO = {
-  //     id: 1,
-  //     name: 'Program 1',
-  //     description: 'Description 1',
-  //     createdBy: 'John Doe',
-  //     createdOn: new Date(),
-  //     documentationUrl: 'https://example.com/docs',
-  //     email: 'john@example.com',
-  //   };
+  it('should call getAllProgramUsingGET and update programs on successful search', () => {
+    const dummyPageOfPrograms: PageOfGetProgramDTO = {
+      totalElements: 2,
+      content: [
+        { 
+          id: 1,
+          createdBy: 'user1',
+          createdOn: new Date('2022-01-01'),
+          description: 'Description 1',
+          documentationUrl: 'https://example.com/documentation1',
+          email: 'email1@example.com',
+          name: 'Program 1',
+        },
+        { 
+          id: 2,
+          createdBy: 'user2',
+          createdOn: new Date('2022-01-02'),
+          description: 'Description 2',
+          documentationUrl: 'https://example.com/documentation2',
+          email: 'email2@example.com',
+          name: 'Program 2',
+        }
+      ],
+    };
+    programService.getAllProgramUsingGET = jasmine.createSpy().and.returnValue(of(dummyPageOfPrograms));
+    component.searchQuery = 'program';
+    component.applySearch();
+    expect(programService.getAllProgramUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
+    expect(component.programs.length).toBe(2);
+    expect(component.apiCompleted).toBeTruthy();
+  });
+
+  it('should handle error during search', () => {
+    const errorMessage = 'Error fetching programs';
+    programService.getAllProgramUsingGET.and.returnValue(throwError(errorMessage));
+    component.searchQuery = 'program';
+    spyOn(console, 'error'); // Spy on console.error to check if it's called
+    component.applySearch();
+    expect(programService.getAllProgramUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
+    expect(console.error).toHaveBeenCalledWith('Error fetching programs:', errorMessage);
+  });
+
+  it('should navigate to /screens/program-management/dashboard on handleBackCardClick', () => {
+    component.handleBackCardClick();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/program-management/dashboard');
+  });
+ 
   
-  //   component.originalPrograms = [mockProgram];
-  //   component.programs = [mockProgram];
-  //   component.searchQuery = 'Program 1'; // searching for Program 1
-  
-  //   // Call applySearch
-  //   component.applySearch();
-  
-  //   // Expect programs to be filtered based on searchQuery
-  //   expect(component.programs).toEqual([mockProgram]);
-  // });
 });

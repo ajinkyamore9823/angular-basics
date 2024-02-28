@@ -64,6 +64,9 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchPrograms() {
+    if (!this.loggedUser || !this.loggedUser.id) {
+      return;
+  }
     const userId = this.loggedUser.id;
     const page = 0;
     const size = 1000; 
@@ -86,6 +89,9 @@ export class DashboardComponent implements OnInit {
   }
   
   fetchMyPrograms() {
+    if (!this.loggedUser || !this.loggedUser.id) {
+      return;
+  }
     const userId = this.loggedUser.id;
     const page = 0;
     const size = 1000;
