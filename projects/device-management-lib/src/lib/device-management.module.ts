@@ -72,6 +72,7 @@ import { RemoveConfirmPopupComponent } from './components/shared-json-editor/rem
 import { AddPopupComponent } from './components/shared-json-editor/add-popup/add-popup.component';
 import { Configuration, OtaTypeResourceService, ProtocolResourceService } from 'api-lib';
 import { DeviceManagementLibService } from './device-management-lib.service';
+import { FaultResolutionPopupComponent } from './components/fault-resolution-popup/fault-resolution-popup.component';
 @NgModule({
   declarations: [
     DeviceManagementLibComponent,
@@ -111,6 +112,7 @@ import { DeviceManagementLibService } from './device-management-lib.service';
     NodePopupComponent,
     RemoveConfirmPopupComponent,
     AddPopupComponent,
+    FaultResolutionPopupComponent,
   ],
   imports: [
     NgxDatatableModule.forRoot({

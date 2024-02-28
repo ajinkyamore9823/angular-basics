@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import { FaultControllerService  } from 'api-lib';
 import { MatTableDataSource } from '@angular/material/table';
+import { MatDialog } from '@angular/material/dialog';
+import { FaultResolutionPopupComponent } from './../../../../components/fault-resolution-popup/fault-resolution-popup.component';
+import { DtcMasterControllerService } from 'api-lib';
 
 @Component({
   selector: 'lib-device-active-faults-hist',
@@ -10,7 +13,7 @@ import { MatTableDataSource } from '@angular/material/table';
 })
 export class DeviceActiveFaultsHistComponent implements OnInit {
 
-  displayedColumns: string[] = [ 'reportedOn','description', 'reasonCode', 'hardwareId' ];
+  displayedColumns: string[] = ['reportedOn', 'description', 'reasonCode', 'hardwareId', 'actionCol'];
   // ELEMENT_DATA = [
   //   {
   //     'dateTime': '2022-04-13T16:57',
@@ -21,7 +24,7 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
   //     'hardwarePosition': 1
   //   }
   // ];
-  dataSource:any = [];
+  dataSource: any = [];
   content;
   selectedDevice;
   isDesc: boolean = false;
@@ -29,7 +32,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
-    private faultControllerService: FaultControllerService
+    private faultControllerService: FaultControllerService,
+    private dialog: MatDialog,
+    private dtcMasterControllerService:DtcMasterControllerService
   ) { }
 
   ngOnInit(): void {
@@ -93,5 +98,15 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
           console.log('EERS: ', err);
         });
     }
+
+  onViewClick(element) {
+    console.log(element);
+    this.dtcMasterControllerService.getResolutionDetailsByResonCodeUsingGET(element.reasonCode).subscribe(res => {
+      const dialogRef = this.dialog.open(FaultResolutionPopupComponent, {
+        data: res.content
+      });
+    })
+
+  }
 
 }
