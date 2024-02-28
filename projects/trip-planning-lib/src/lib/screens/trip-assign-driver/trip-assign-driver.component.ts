@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -12,15 +12,17 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
   styleUrls: ['./trip-assign-driver.component.scss']
 })
 export class TripAssignDriverComponent implements OnInit, AfterViewInit {
-
+  searchSelectedModel: any;
   public ColumnMode = ColumnMode;
   public mainContentOptions = {
     tabs: ['Assign Driver']
   };
   public activeSlide = 'Assign Driver';
   public rows = [];
+  rows1 = [];
   public data;
   public selectedDriver: any = {};
+  @ViewChild('ndgFPg') elPagination: any
 
   // table config
   // To-Do need to import from Const file
@@ -61,10 +63,16 @@ export class TripAssignDriverComponent implements OnInit, AfterViewInit {
 
   // get all driver list
   public getAllDriverList(data) {
+    this.rows = [];
+    this.paginatedRows = [];
+    this.rows1 = [];
+
     this.planTripControllerService.getAllAvailableDriversUsingGET(data.tripId, data.vin).pipe(take(1))
       .subscribe(res => {
         res.availableDrivers.map(item => item['timeWindow'] = `${item.dutyStartTime} - ${item.dutyEndTime}`);
         this.rows = res.availableDrivers;
+        this.rows1 = res.availableDrivers;
+
         this.createPagination();
 
       });
@@ -132,6 +140,26 @@ export class TripAssignDriverComponent implements OnInit, AfterViewInit {
 
   public afterPageSelected(page: any) {
     this.CURR_PAGE = page;
+  }
+
+  updateSearchModel($event: string) {
+    const text = $event.toLowerCase();
+
+    if (text) {
+      this.rows1 = this.rows.filter((x: any) => x.driverName.toLowerCase().includes(text));
+      this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+
+    } else {
+      this.rows1 = this.rows
+      this.createPagination();
+    }
+
+    if (this.elPagination) {
+      this.elPagination.resetPage();
+    }
+
   }
 
 }
