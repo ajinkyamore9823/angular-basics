@@ -338,4 +338,8 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
     // this.router.navigate(['/screens/project-management/edit-project'], { state: { id: id } });
   }
+
+  onCreateNewVersionClicked(id) {
+    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+  }
 }

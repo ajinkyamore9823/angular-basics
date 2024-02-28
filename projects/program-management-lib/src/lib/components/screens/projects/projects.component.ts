@@ -359,5 +359,9 @@ export class ProjectsComponent implements OnInit {
 
     this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
   }
+
+  onCreateNewVersionClicked(id) {
+    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+  }
 }
 

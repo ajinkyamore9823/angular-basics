@@ -32,11 +32,14 @@ export class CreateProjectComponent implements OnInit {
   fileData:any;
   screenshotMetadata = [];
   editPageOpen: boolean = false;
+  newVersionPageOpen: boolean = false;
+  breadcrumb: any = 'New Project';
   termsConditionsFlag;
   currentProject: any;
   uploadedFileName:any = null;
   projectName:any;
   version:any;
+  previousVersion: any;
   heroImageUrl:any;
   storeHeroImageUrl:any;
   projectId:any;
@@ -92,9 +95,50 @@ export class CreateProjectComponent implements OnInit {
   ngOnInit(): void {
     this.projectId = this.data.id
     this.editPageOpen = this.checkEditPageOpen();
-    if(this.editPageOpen) {
+    // change tab name based on current route
+    this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
+    this.contentOptions = {
+      createBtn: 'Next',
+      cancleBtn: 'Cancel',
+      tab: [this.tab],
+      onCreateClicked: this.saveProject.bind(this),
+      onCancleClicked: this.cancelClicked.bind(this)
+    };
+    
+    if (this.editPageOpen) {
+      this.breadcrumb = 'Edit Project';
       this.setEditProjectDetails(this.projectId);
     }
+
+    this.newVersionPageOpen = this.checkNewVersionPageOpen();
+    if (this.newVersionPageOpen) {
+      this.breadcrumb = 'New Version';
+      this.setNewVersionDetails(this.projectId);
+    }
+  }
+
+  checkNewVersionPageOpen() {
+    let routeDetails = this.router.url.split('/');
+    return routeDetails[routeDetails.length - 1] === 'new-version' ? true : false;
+  }
+
+  setNewVersionDetails(id: any) {
+    this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
+      (data: any) => {
+        this.currentProject = data;
+        const project: AllProjectDataDTO = data;
+        this.firstFormGroup.controls['applicationName'].setValue(project.name);
+        this.firstFormGroup.controls['supportEmail'].setValue(project.email);
+        this.firstFormGroup.controls['description'].setValue(project.description);
+        this.firstFormGroup.controls['locals'].setValue(project.locals);
+        this.previousVersion = project.binaryFile[0].version;
+        this.loadHeroImage(project);
+        this.loadScreenshots(project);
+      },
+      (error: any) => {
+        console.error('Error fetching project data:', error);
+      }
+    );
   }
 
   checkEditPageOpen() {
@@ -155,7 +199,7 @@ export class CreateProjectComponent implements OnInit {
       for (let i = 1; i < project.screenshotDetails.length; i++) {
         let screenshotDetail = project.screenshotDetails[i];
         this.projectDataResourceService.getSASTokenUsingGET(screenshotDetail.id, 'SCREENSHOT_FILE').subscribe((x: any) => {
-          const url = screenshotDetail.screenshotUrl + '?' + x.token;
+          const url = screenshotDetail.screenshotsaveUrl + '?' + x.token;
           this.httpClient.get(url, {
             responseType: 'blob'
           }).subscribe(
@@ -176,20 +220,20 @@ export class CreateProjectComponent implements OnInit {
 
   loadHeroImage(project) {
     this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMAGE_FILE').subscribe((x: any) => {
-        const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
-        this.httpClient.get(url, {
-          responseType: 'blob'
-        }).subscribe(
-          (blob: Blob) => {
-            let url = new URL(project.screenshotDetails[0].screenshotUrl);
-            let fileName = decodeURIComponent(url.pathname.split('/').pop());
-            this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
-            this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
-          },
-          (error => {
-          })
-        );
-      }) 
+      const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
+      this.httpClient.get(url, {
+        responseType: 'blob'
+      }).subscribe(
+        (blob: Blob) => {
+          let url = new URL(project.screenshotDetails[0].screenshotUrl);
+          let fileName = decodeURIComponent(url.pathname.split('/').pop());
+          this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
+          this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
+        },
+        (error => {
+        })
+      );
+    })
   }
 
   selectionChange(event) {
@@ -470,6 +514,12 @@ export class CreateProjectComponent implements OnInit {
     } else {
       if (this.editPageOpen) {
         this.updateProject();
+      } else if(this.newVersionPageOpen) {
+        if(this.previousVersion == this.thirdFormGroup.controls['version'].value) {
+          this.intercom.showToaster('Please change the version', `This version already present`, TOASTER_TYPES.ERROR);
+        } else {
+          this.saveNewProject();
+        }
       } else {
         this.saveNewProject();
       }
