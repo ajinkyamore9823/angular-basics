@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, OnInit, Output, ViewChild } from
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { HttpClient } from '@angular/common/http';
@@ -51,6 +51,7 @@ export class CreateProjectComponent implements OnInit {
     onCreateClicked: this.saveProject.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };
+  public data: any;
 
   constructor(
     public router: Router,
@@ -59,12 +60,18 @@ export class CreateProjectComponent implements OnInit {
     public _formBuilder: FormBuilder,
     public intercom: IntercomService,
     public projectDataResourceService: ProjectDataResourceService,
-    public sanitizer: DomSanitizer
-    ) {
+    public sanitizer: DomSanitizer,
+    private route: ActivatedRoute,
+  ) {
+    // check query param
+    this.route.queryParams
+      .subscribe(params => {
+        if (params) {
+          this.data = { ...params };
+        }
+      });
 
-    const navigation = this.router.getCurrentNavigation();
-    this.projectId = navigation?.extras.state?.id;
-
+    // set form group
     this.firstFormGroup = this._formBuilder.group({
       applicationName: ['', Validators.required],
       supportEmail: ['', [Validators.required, Validators.email]],
@@ -73,16 +80,17 @@ export class CreateProjectComponent implements OnInit {
     });
 
     this.secondFormGroup = this._formBuilder.group({
-      
+
     });
 
     this.thirdFormGroup = this._formBuilder.group({
       version: ['', Validators.required],
       package_description: ['', Validators.required]
     });
-   }
+  }
 
   ngOnInit(): void {
+    this.projectId = this.data.id
     this.editPageOpen = this.checkEditPageOpen();
     if(this.editPageOpen) {
       this.setEditProjectDetails(this.projectId);
@@ -90,8 +98,7 @@ export class CreateProjectComponent implements OnInit {
   }
 
   checkEditPageOpen() {
-    let routeDetails = this.router.url.split('/');
-    return routeDetails[routeDetails.length - 1] === 'edit-project' ? true : false;
+    return this.data.id ? true : false;
   }
 
   setEditProjectDetails(id) {
@@ -399,17 +406,21 @@ export class CreateProjectComponent implements OnInit {
   }
 
   cancelClicked() {
-    if (this.editPageOpen) {
-      if (this.myStepper.selectedIndex === 1) {
-        this.myStepper.previous();
-      } else {
-        this.router.navigate(['/screens/project-management/projects']);
-      }
+    if (this.data.id && this.data.previousUrl === 'program') {
+      this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
     } else {
-      if (this.myStepper.selectedIndex === 1) {
-        this.myStepper.previous();
+      if (this.editPageOpen) {
+        if (this.myStepper.selectedIndex === 1) {
+          this.myStepper.previous();
+        } else {
+          this.router.navigate(['/screens/project-management/projects']);
+        }
       } else {
-        this.router.navigate(['/screens/project-management/projects']);
+        if (this.myStepper.selectedIndex === 1) {
+          this.myStepper.previous();
+        } else {
+          this.router.navigate(['/screens/project-management/projects']);
+        }
       }
     }
   }
@@ -667,7 +678,14 @@ export class CreateProjectComponent implements OnInit {
     this.projectDataResourceService.updateProjectDataUsingPUT(uploadReq).subscribe((resp) => {
       let successMessage = 'Project Updated successfully !';
       this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['/screens/project-management/projects']);
+
+      // if user is coming from program flow - 
+      if (this.data.id && this.data.previousUrl === 'program') {
+        this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+      } else {
+        this.router.navigate(['/screens/project-management/projects']);
+      }
+
     }, (err) => {
       let title = 'Project Updation Failed';
       let desc = `Project Updation failed due to "${err?.error?.detail}"`;
