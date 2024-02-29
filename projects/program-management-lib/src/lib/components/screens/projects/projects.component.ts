@@ -11,6 +11,7 @@ import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
 import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
 import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
 import { BinaryFileDetailsDTO } from 'api-lib/model/binaryFileDetailsDTO';
+import { LocalStorageService } from 'common-lib';
 
 @Component({
   selector: 'lib-projects',
@@ -27,7 +28,8 @@ export class ProjectsComponent implements OnInit {
     private intercom: IntercomService,
     public programResourceService: ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient,
-    private route: ActivatedRoute  // Add ActivatedRoute
+    private route: ActivatedRoute , // Add ActivatedRoute
+    private localStorageService: LocalStorageService,
 
 
   ) { }
@@ -41,7 +43,6 @@ export class ProjectsComponent implements OnInit {
   single3: any[] = [];
   rows = [];
   rows1 = [];
-  PAGES: number; 
   paginatedRows: any[] = [];
   selectedPageSize: number = 10; 
   CURR_PAGE: number = 1; 
@@ -80,12 +81,20 @@ export class ProjectsComponent implements OnInit {
   mappedProgramName: string = '';
   // projectStepCompletedMap: Map<number, boolean> = new Map<number, boolean>();
   selectedStepIndex = -1;
+  loggedUser: any;
+  originalPrograms: Array<GetProgramDTO> = [];
+  currentPage: number = 1;
+  pageSize: number = 15;
+  PAGES: number;
+  PER_PAGE: number = 15;
+  totalPrograms: number;
+
+
 
   ngOnInit(): void {
-    // this.fetchTotalProjects();
-    // this.fetchPrograms() ;
-    // this.fetchData();
-    // this.fetchProjects();
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+    }
     this.route.params.subscribe((params) => {
       this.programId = params['programId'];
 
@@ -202,15 +211,30 @@ export class ProjectsComponent implements OnInit {
 
 
   fetchPrograms() {
-    this.programResourceService.getAllProgramUsingGET().subscribe(
-      (pageOfPrograms: PageOfGetProgramDTO) => {
-        this.programs = pageOfPrograms.content;
-      },
-      (error) => {
-        console.error('Error fetching programs:', error);
-      }
-    );
+   
+    const userId = this.loggedUser.id;
+
+    this.programResourceService
+      .getAllProgramByUserMappingUsingGET(true, userId, this.currentPage - 1, this.pageSize)
+      .subscribe(
+        (pageOfPrograms: PageOfGetProgramDTO) => {
+          this.totalPrograms = pageOfPrograms.totalElements;
+          this.programs = pageOfPrograms.content;
+          console.log("programs",this.programs);
+          this.originalPrograms = pageOfPrograms.content;
+
+          // Calculate the total number of pages dynamically
+          this.PAGES = Math.ceil(this.totalPrograms / this.pageSize);
+          // const isLastPage = this.currentPage === this.PAGES;
+          // this.showBackCard = this.programs.length > 0;
+
+        },
+        (error) => {
+          console.error('Error fetching programs:', error);
+        }
+      );
   }
+
 
 
   // getVersion(project: BinaryFileDetailsDTO): string | undefined {

@@ -213,19 +213,18 @@
 										</div>
 									</div>
 								</div>
-								<div class="row-sb p-3 ">
+								<div >
 									<div class="cards-wrapper  card-wrapper-blue-bg">
-									  <!-- Check if there are programs -->
-									  <ng-container *ngFor="let program of programs.slice(0, 2)">
 										<div class="cards">
-										  <mat-card *ngIf="program" >
-											<mat-card-content>
-											  {{ program.name }}
-											</mat-card-content>
-											
-										  </mat-card>
-										</div>
-									  </ng-container>
+											<mat-card *ngFor="let program of programs" >
+											  <mat-card-content>
+												{{ program.name }}
+											  </mat-card-content>
+											  <mat-card-footer>
+												{{ program.description }}
+											  </mat-card-footer>
+											</mat-card>
+										  </div>
 									</div>
 					  
 								  </div>
