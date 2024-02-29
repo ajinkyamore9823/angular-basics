@@ -94,6 +94,7 @@ export class CreateProjectComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    
     this.projectId = this.data.id ? this.data.id : this.data.pid;
     this.editPageOpen = this.checkEditPageOpen();
     // change tab name based on current route
@@ -457,7 +458,8 @@ export class CreateProjectComponent implements OnInit {
       if (this.myStepper.selectedIndex === 1 || this.myStepper.selectedIndex === 2) {
         this.myStepper.previous();
       } else {
-        this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+        const reqData = { programId: this.data.programId, programName: this.data.programName };
+        this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
       }
     } else {
       if (this.myStepper.selectedIndex === 1 || this.myStepper.selectedIndex === 2) {
@@ -705,13 +707,14 @@ export class CreateProjectComponent implements OnInit {
     }
 
     this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
-        let successMessage = 'Project created successfully !';
-        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-        if (this.data.pid && this.data.previousUrl === 'program') {
-          this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
-        } else {
-          this.router.navigate(['/screens/project-management/projects']);
-        }
+      let successMessage = 'Project created successfully !';
+      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      if (this.data.pid && this.data.previousUrl === 'program') {
+        const reqData = { programId: this.data.programId, programName: this.data.programName };
+        this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
+      } else {
+        this.router.navigate(['/screens/project-management/projects']);
+      }
     }, (err) => {
       let title = 'Project Creation Failed';
       let desc = `Project creation failed due to "${err?.error?.detail}"`;
@@ -746,7 +749,8 @@ export class CreateProjectComponent implements OnInit {
 
       // if user is coming from program flow - 
       if (this.data.id && this.data.previousUrl === 'program') {
-        this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+        const reqData = { programId: this.data.programId, programName: this.data.programName };
+        this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
       } else {
         this.router.navigate(['/screens/project-management/projects']);
       }

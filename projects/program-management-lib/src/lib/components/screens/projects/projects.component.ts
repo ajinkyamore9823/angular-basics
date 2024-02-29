@@ -86,6 +86,7 @@ export class ProjectsComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.data = { ...params };
+      
       this.programId = this.data.programId;
       this.programName = this.data.programName;
 
@@ -317,7 +318,8 @@ export class ProjectsComponent implements OnInit {
     const reqData = {
       'id': id,
       'previousUrl': 'program',
-      'programId': this.programId
+      'programId': this.programId,
+      'programName': this.programName
     };
 
     this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
@@ -327,7 +329,8 @@ export class ProjectsComponent implements OnInit {
       const reqData = {
         'pid': id,
         'previousUrl': 'program',
-        'programId': this.programId
+        'programId': this.programId,
+        'programName': this.programName
       };
     this.router.navigate(['/screens/project-management/new-version'], { queryParams: reqData });
   }
