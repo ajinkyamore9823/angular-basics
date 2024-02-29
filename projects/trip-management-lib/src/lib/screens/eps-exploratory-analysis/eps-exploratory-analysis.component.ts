@@ -19,6 +19,8 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
+    this.carDistanceVsDeviationChart();
+    this.carDistanceVsDeviationTorqueChart();
     this.showStatusChart();
     this.getWheelSpeedNewChart();
     this.getWheelSpeedMidChart();
@@ -27,10 +29,302 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
+    this.carDistanceVsDeviationChart();
+    this.carDistanceVsDeviationTorqueChart();
     this.showStatusChart();
     this.getWheelSpeedNewChart();
     this.getWheelSpeedMidChart();
     this.getWheelSpeedOldChart();
+  }
+
+  public carDistanceVsDeviationTorqueChart() {
+    const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 10, bottom: 40, left: 20 };
+    const width = 1350 - margin.left - margin.right;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'spline',
+        zoomType: 'xy',
+        backgroundColor: '#202B37',
+        plotBorderColor: 'gray',
+        plotBorderWidth: 0.5,
+        width: headElement.scrollWidth - 60 - 70 - 40,
+        height: height + margin.top + margin.bottom,
+      },
+      credits: {
+        enabled: false
+      },
+      accessibility: {
+        description: '',
+      },
+      title: {
+        text: '',
+        style: {
+          color: 'white'
+        }
+      },
+      subtitle: {
+        text: '',
+        style: {
+          color: 'white'
+        }
+      },
+      xAxis: {
+        title: {
+          enabled: true,
+          text: 'Car distance',
+          style: {
+            color: 'white',
+            border: '0.5px solid gray',
+          }
+        },
+        labels: {
+          style: {
+            color: '#fff'
+          }
+        },
+        startOnTick: true,
+        endOnTick: true,
+        showLastLabel: true,
+        gridLineColor: 'transparent'
+      },
+      yAxis: {
+        title: {
+          text: 'Deviation Torque',
+          style: {
+            color: 'white',
+            order: '0.5px solid gray',
+          }
+        },
+        labels: {
+          style: {
+            color: '#fff'
+          }
+        },
+        gridLineColor: 'transparent'
+      },
+      legend: {
+        align: 'right',
+        verticalAlign: 'top',
+        margin: 5,
+        itemMarginTop: 20,
+        itemStyle: {
+          fontWeight: 'normal',
+          color: '#ffffff',
+        },
+        style: {
+          color: 'white',
+        },
+        symbol: "circle",
+        symbolHeight: 30,
+        symbolWidth: 12,
+        symbolRadius: 8,
+      },
+      plotOptions: {
+        scatter: {
+          marker: {
+            radius: 5,
+            states: {
+              hover: {
+                enabled: true,
+                lineColor: 'transparent'
+              }
+            }
+          },
+          states: {
+            hover: {
+              marker: {
+                enabled: false
+              }
+            }
+          },
+          tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            pointFormat: '{point.x} cm, {point.y} kg'
+          }
+        }
+      },
+      series: [{
+        name: 'NEW',
+        marker: {
+          symbol: 'circle',
+          radius: 8,
+          enabled: false
+        },
+        color: '#008000',
+        dashStyle: 'dash',
+        data: [43934, 48656, 65165, 81827, 112143, 142383,
+          171533, 165174, 155157, 161454, 154610]
+      }, {
+        name: 'MID',
+        marker: {
+          symbol: 'circle',
+          enabled: false
+        },
+        color: '#FFD600',
+        dashStyle: 'dash',
+        data: [24916, 37941, 29742, 29851, 32490, 30282,
+          38121, 36885, 33726, 34243, 31050]
+      }, {
+        name: 'OLD',
+        marker: {
+          symbol: 'circle',
+          enabled: false
+        },
+        color: '#F77171',
+        dashStyle: 'dash',
+        data: [11744, 30000, 16005, 19771, 20185, 24377,
+          32147, 30912, 29243, 29213, 25663]
+      }]
+    }
+
+    Highcharts.chart('graph1', this.options);
+  }
+
+  public carDistanceVsDeviationChart() {
+    const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 10, bottom: 40, left: 20 };
+    const width = 1350 - margin.left - margin.right;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'spline',
+        zoomType: 'xy',
+        backgroundColor: '#202B37',
+        plotBorderColor: 'gray',
+        plotBorderWidth: 0.5,
+        width: headElement.scrollWidth - 60 - 70 - 40,
+        height: height + margin.top + margin.bottom,
+      },
+      credits: {
+        enabled: false
+      },
+      accessibility: {
+        description: '',
+      },
+      title: {
+        text: '',
+        style: {
+          color: 'white'
+        }
+      },
+      subtitle: {
+        text: '',
+        style: {
+          color: 'white'
+        }
+      },
+      xAxis: {
+        title: {
+          enabled: true,
+          text: 'Car distance',
+          style: {
+            color: 'white',
+            border: '0.5px solid gray',
+          }
+        },
+        labels: {
+          style: {
+            color: '#fff'
+          }
+        },
+        startOnTick: true,
+        endOnTick: true,
+        showLastLabel: true,
+        gridLineColor: 'transparent'
+      },
+      yAxis: {
+        title: {
+          text: 'Deviation.Vel',
+          style: {
+            color: 'white',
+            order: '0.5px solid gray',
+          }
+        },
+        labels: {
+          style: {
+            color: '#fff'
+          }
+        },
+        gridLineColor: 'transparent'
+      },
+      legend: {
+        align: 'right',
+        verticalAlign: 'top',
+        margin: 5,
+        itemMarginTop: 20,
+        itemStyle: {
+          fontWeight: 'normal',
+          color: '#ffffff',
+        },
+        style: {
+          color: 'white',
+        },
+        symbol: "circle",
+        symbolHeight: 30,
+        symbolWidth: 12,
+        symbolRadius: 8,
+      },
+      plotOptions: {
+        scatter: {
+          marker: {
+            radius: 5,
+            states: {
+              hover: {
+                enabled: true,
+                lineColor: 'transparent'
+              }
+            }
+          },
+          states: {
+            hover: {
+              marker: {
+                enabled: false
+              }
+            }
+          },
+          tooltip: {
+            headerFormat: '<b>{series.name}</b><br>',
+            pointFormat: '{point.x} cm, {point.y} kg'
+          }
+        }
+      },
+      series: [{
+        name: 'NEW',
+        marker: {
+          symbol: 'circle',
+          radius: 8,
+          enabled: false
+        },
+        color: '#008000',
+        dashStyle: 'dash',
+        data: [43934, 48656, 65165, 81827, 112143, 142383,
+          171533, 165174, 155157, 161454, 154610]
+      }, {
+        name: 'MID',
+        marker: {
+          symbol: 'circle',
+          enabled: false
+        },
+        color: '#FFD600',
+        dashStyle: 'dash',
+        data: [24916, 37941, 29742, 29851, 32490, 30282,
+          38121, 36885, 33726, 34243, 31050]
+      }, {
+        name: 'OLD',
+        marker: {
+          symbol: 'circle',
+          enabled: false
+        },
+        color: '#F77171',
+        dashStyle: 'dash',
+        data: [11744, 30000, 16005, 19771, 20185, 24377,
+          32147, 30912, 29243, 29213, 25663]
+      }]
+    }
+
+    Highcharts.chart('graph2', this.options);
   }
 
   public showStatusChart() {
@@ -45,7 +339,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         backgroundColor: '#202B37',
         plotBorderColor: 'gray',
         plotBorderWidth: 0.5,
-        width: headElement.scrollWidth - 40 - 50 - 30,
+        width: headElement.scrollWidth - 60 - 70 - 40,
         height: height + margin.top + margin.bottom,
       },
       credits: {
@@ -101,6 +395,10 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         gridLineColor: 'transparent'
       },
       legend: {
+        align: 'right',
+        verticalAlign: 'top',
+        margin: 5,
+
         itemMarginTop: 20,
         itemStyle: {
           fontWeight: 'normal',
@@ -135,7 +433,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         }
       },
       series: [{
-        name: 'Steer.WhlTrq',
+        name: 'NEW',
         marker: {
           symbol: 'circle'
         },
@@ -194,11 +492,11 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         [176.5, 71.8], [164.4, 55.5], [160.7, 48.6], [174.0, 66.4], [163.8, 67.3]]
 
       }, {
-        name: 'Steer.WhlVel',
+        name: 'MID',
         marker: {
           symbol: 'circle'
         },
-        color: '#288BFF',
+        color: '#FFD600',
         data: [[174.0, 65.6], [175.3, 71.8], [193.5, 80.7], [186.5, 72.6], [187.2, 78.8],
         [181.5, 74.8], [184.0, 86.4], [184.5, 78.4], [175.0, 62.0], [184.0, 81.6],
         [180.0, 76.6], [177.8, 83.6], [192.0, 90.0], [176.0, 74.6], [174.0, 71.0],
@@ -250,7 +548,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         [170.2, 62.3], [177.8, 82.7], [179.1, 79.1], [190.5, 98.2], [177.8, 84.1],
         [180.3, 83.2], [180.3, 83.2]]
       }, {
-        name: 'Car.YawRate',
+        name: 'OLD',
         marker: {
           symbol: 'circle'
         },
@@ -261,8 +559,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
       }]
     }
 
-    Highcharts.chart('graph1', this.options);
-    Highcharts.chart('graph2', this.options);
+    Highcharts.chart('graph3', this.options);
   }
 
   public getWheelSpeedNewChart() {
@@ -432,7 +729,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
       }]
     }
-    Highcharts.chart('graph3', this.options);
+    Highcharts.chart('graph4', this.options);
 
   }
 
@@ -603,7 +900,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
       }]
     }
-    Highcharts.chart('graph4', this.options);
+    Highcharts.chart('graph5', this.options);
 
   }
 
@@ -770,11 +1067,11 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         [174.0, 73.6], [162.6, 61.4], [174.0, 55.5], [162.6, 63.6], [161.3, 60.9],
         [156.2, 60.0], [149.9, 46.8], [169.5, 57.3], [160.0, 64.1], [175.3, 63.6],
         [169.5, 67.3], [160.0, 75.5], [172.7, 68.2], [162.6, 61.4], [157.5, 76.8],
-        [176.5, 71.8], [164.4, 55.5], [160.7, 48.6], [174.0, 66.4], [163.8, 67.3],[163.8, 67.3]]
+        [176.5, 71.8], [164.4, 55.5], [160.7, 48.6], [174.0, 66.4], [163.8, 67.3], [163.8, 67.3]]
 
       }]
     }
-    Highcharts.chart('graph5', this.options);
+    Highcharts.chart('graph6', this.options);
 
   }
 
