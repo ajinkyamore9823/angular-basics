@@ -12,7 +12,7 @@ import { CreateProgramDTO, ProgramDataResourceService } from 'api-lib';
 })
 export class CreateProgramComponent implements OnInit {
 
-  @ViewChild('stepper') private myStepper: MatStepper;
+  @ViewChild('stepper')  myStepper: MatStepper;
 
   firstFormGroup: FormGroup;
 

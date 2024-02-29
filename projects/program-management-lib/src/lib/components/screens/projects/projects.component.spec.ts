@@ -12,6 +12,8 @@ describe('ProjectsComponent', () => {
   let component: ProjectsComponent;
   let fixture: ComponentFixture<ProjectsComponent>;
   let router: Router; 
+  let programDataResourceService: ProgramDataResourceService;
+
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -28,6 +30,7 @@ describe('ProjectsComponent', () => {
     fixture.detectChanges();
     router = TestBed.inject(Router); // Inject the Router
     spyOn(router, 'navigateByUrl');
+    programDataResourceService = TestBed.inject(ProgramDataResourceService);
   });
 
   it('should create', () => {
@@ -35,23 +38,17 @@ describe('ProjectsComponent', () => {
   });
 
   it('should update searchQuery on applySearch', () => {
-    // Arrange
     const searchQuery = 'exampleSearchQuery';
-
-    // Act
     component.searchQuery = ''; // Set initial state
     component.applySearch();
-
-    // Assert
     expect(component.searchQuery).toBe('');
   });
 
   it('should navigate to project-create on createProject', () => {
-    // Act
     component.createProject();
-
-    // Assert
     const expectedUrl = '/screens/dashboard-programm/project-create';
     expect(router.navigateByUrl).not.toHaveBeenCalledWith(expectedUrl);
   });
+
+  
 });
