@@ -86,6 +86,7 @@ body {
   gap: 10px;
   /* Adjust gap as needed */
   flex-grow: 1;
+  cursor: pointer;
   /* Allow the cards to take up the available space within .cards-wrapper */
 }
 

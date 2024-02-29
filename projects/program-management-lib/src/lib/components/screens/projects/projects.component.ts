@@ -76,6 +76,8 @@ export class ProjectsComponent implements OnInit {
 
   programs: Array<GetProgramDTO> = [];
   programId: number;
+  programName: String;
+  public data: any;
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;
   mappedProgramName: string = '';
@@ -95,18 +97,18 @@ export class ProjectsComponent implements OnInit {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
-    this.route.params.subscribe((params) => {
-      this.programId = params['programId'];
+    this.route.queryParams.subscribe(params => {
+      this.data = { ...params };
+      this.programId = this.data.programId;
+      this.programName = this.data.programName;
 
       if (this.programId) {
         // Fetch projects based on the selected program's ID
         this.fetchProjectsByProgram(this.programId);
-        this.fetchTotalProjects();
         this.fetchPrograms();
         this.fetchData(this.programId);
       } else {
-        // Fetch all projects if no specific program ID is provided
-        this.fetchProjects();
+        
       }
     });
   }
@@ -122,42 +124,6 @@ export class ProjectsComponent implements OnInit {
       // Update other properties if needed
       this.designatedTotal = data === null ? 1 : data.totalProject;
     });
-  }
-
-
-  fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET().subscribe(
-      (pageOfProjects: PageOfGetProjectDTO) => {
-        this.totalProjects = pageOfProjects.numberOfElements;
-      },
-      (error) => {
-        console.error('Error fetching total projects:', error);
-      }
-    );
-  }
-
-  fetchProjects(): void {
-    this.projectResourceService.getAllProjectDataUsingGET().subscribe(
-      (data: any) => {
-        // Assuming the data contains an array of projects under the 'content' property
-        data.content.forEach((element) => {
-          // Set default status and selectedTabIndex
-          element.selectedTabIndex = 0;
-
-          // Check project status and update selectedTabIndex accordingly
-          if (element.status === 'SUBMITTED') {
-            element.selectedTabIndex = 1; // Index of "Submitted" step
-          } else if (element.status === 'REVIEWED') {
-            element.selectedTabIndex = 2; // Index of "Reviewed" step
-          }
-        });
-
-        this.projects = data.content || [];
-      },
-      (error: any) => {
-        console.error('Error fetching projects:', error);
-      }
-    );
   }
 
   fetchProjectsByProgram(programId: number): void {
@@ -179,7 +145,7 @@ export class ProjectsComponent implements OnInit {
           }
         });
 
-
+        this.totalProjects = data.totalElements;
         // Update the projects array
         this.projects = data.content || [];
         this.rows = data.content || [];
@@ -191,6 +157,7 @@ export class ProjectsComponent implements OnInit {
       },
       (error: any) => {
         console.error('Error fetching projects:', error);
+        this.totalProjects = 0;
       }
     );
   }
@@ -323,28 +290,29 @@ export class ProjectsComponent implements OnInit {
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.intercom.showToaster('Please wait', `Project deletion in progress !`, TOASTER_TYPES.LOADING, 20);
-  
-        this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe(
-          (resp: any) => {
-            if (resp) {
-              // Project deleted successfully
-              let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-  
-              // Remove the deleted project from the array
-              const index = this.projects.findIndex(p => p.id === project.id);
-              if (index !== -1) {
-                this.projects.splice(index, 1);
-              }
-  
-              // Update pagination
-              this.rows = [...this.projects];
-              this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
-              this.PAGES = this.paginatedRows.length;
-              this.CURR_PAGE = 1;
-            }
-          },
-          (err) => {
+        this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe((resp: any) => {
+          if (resp) {
+            // const url = "https://sakampdemocentindia01.blob.core.windows.net/infotainment-storage/binary-storage/delete_test-2.4.1/binaryFileForDeleteTesting_01.rpm" + '?' +
+            // "sv=2019-07-07&st=2024-02-06T07%3A43%3A52Z&se=2024-02-07T07%3A43%3A52Z&sr=b&sp=rw&sig=qvhkHuuZRMG2%2B%2BsRVIbJ9WO3jTTSz3kH8iXzrR8sRL8%3D&rsce=UTF-8"
+            // this.httpClient.delete(url, {
+            //   headers: {number
+            //     'x-ms-blob-type': 'BlockBlob',
+            //     'x-ms-version': '2021-02-12',
+            //     'Access-Control-Allow-Origin': '*'
+            //   }
+            // }).subscribe(
+            //   (data:any) => {
+            //     console.log("response data is coming from cloud....for delete.... file",data);
+
+            //   },
+            //   (error => {
+            //     this.intercom.showToaster('Failed to delete project files', 'It was not possible to delete this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+            //   })
+            // );
+            let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.fetchProjectsByProgram;
+          } (err) => {
             let title = 'Project Deletion Failed';
             let desc = `Project deletion failed due to "${err?.error?.detail}"`;
             if (err.status === 403) {
@@ -353,7 +321,7 @@ export class ProjectsComponent implements OnInit {
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           }
-        );
+      });
       } else {
         console.log("Deletion canceled");
       }
@@ -384,7 +352,25 @@ export class ProjectsComponent implements OnInit {
   }
 
   onCreateNewVersionClicked(id) {
-    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+      const reqData = {
+        'pid': id,
+        'previousUrl': 'program',
+        'programId': this.programId
+      };
+    this.router.navigate(['/screens/project-management/new-version'], { queryParams: reqData });
+  }
+
+  updateProgramMapping(project) {
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: this.projects, update: true},
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.fetchData(this.programId);
+        this.fetchProjectsByProgram(this.programId);
+      }
+    });
   }
 }
 

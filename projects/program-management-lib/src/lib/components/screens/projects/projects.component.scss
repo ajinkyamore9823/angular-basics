@@ -212,6 +212,7 @@ body {
   
   .total-projects-value {
     font-size: 40px;
+    padding-top: 10px;
   }
 
   .divider {
@@ -294,7 +295,7 @@ right: -50px;
     background-color: #127ACA;
     color: white;
     height: 40px;
-    width: 194px;
+    min-width: 194px;
   }
 
   .style {
@@ -320,6 +321,7 @@ right: -50px;
   
   .cards {
     gap: 10px;
+    cursor: pointer;
   }
 
   .mat-card {
