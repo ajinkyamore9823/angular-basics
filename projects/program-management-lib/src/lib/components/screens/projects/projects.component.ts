@@ -75,6 +75,8 @@ export class ProjectsComponent implements OnInit {
 
   programs: Array<GetProgramDTO> = [];
   programId: number;
+  programName: String;
+  public data: any;
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;
   mappedProgramName: string = '';
@@ -82,22 +84,18 @@ export class ProjectsComponent implements OnInit {
   selectedStepIndex = -1;
 
   ngOnInit(): void {
-    // this.fetchTotalProjects();
-    // this.fetchPrograms() ;
-    // this.fetchData();
-    // this.fetchProjects();
-    this.route.params.subscribe((params) => {
-      this.programId = params['programId'];
+    this.route.queryParams.subscribe(params => {
+      this.data = { ...params };
+      this.programId = this.data.programId;
+      this.programName = this.data.programName;
 
       if (this.programId) {
         // Fetch projects based on the selected program's ID
         this.fetchProjectsByProgram(this.programId);
-        this.fetchTotalProjects();
         this.fetchPrograms();
         this.fetchData(this.programId);
       } else {
-        // Fetch all projects if no specific program ID is provided
-        this.fetchProjects();
+        
       }
     });
   }
@@ -113,42 +111,6 @@ export class ProjectsComponent implements OnInit {
       // Update other properties if needed
       this.designatedTotal = data === null ? 1 : data.totalProject;
     });
-  }
-
-
-  fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET().subscribe(
-      (pageOfProjects: PageOfGetProjectDTO) => {
-        this.totalProjects = pageOfProjects.numberOfElements;
-      },
-      (error) => {
-        console.error('Error fetching total projects:', error);
-      }
-    );
-  }
-
-  fetchProjects(): void {
-    this.projectResourceService.getAllProjectDataUsingGET().subscribe(
-      (data: any) => {
-        // Assuming the data contains an array of projects under the 'content' property
-        data.content.forEach((element) => {
-          // Set default status and selectedTabIndex
-          element.selectedTabIndex = 0;
-
-          // Check project status and update selectedTabIndex accordingly
-          if (element.status === 'SUBMITTED') {
-            element.selectedTabIndex = 1; // Index of "Submitted" step
-          } else if (element.status === 'REVIEWED') {
-            element.selectedTabIndex = 2; // Index of "Reviewed" step
-          }
-        });
-
-        this.projects = data.content || [];
-      },
-      (error: any) => {
-        console.error('Error fetching projects:', error);
-      }
-    );
   }
 
   fetchProjectsByProgram(programId: number): void {
@@ -170,7 +132,7 @@ export class ProjectsComponent implements OnInit {
           }
         });
 
-
+        this.totalProjects = data.totalElements;
         // Update the projects array
         this.projects = data.content || [];
         this.rows = data.content || [];
@@ -182,6 +144,7 @@ export class ProjectsComponent implements OnInit {
       },
       (error: any) => {
         console.error('Error fetching projects:', error);
+        this.totalProjects = 0;
       }
     );
   }
@@ -319,7 +282,7 @@ export class ProjectsComponent implements OnInit {
             // );
             let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
             this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-            this.fetchProjects();
+            this.fetchProjectsByProgram;
           } (err) => {
             let title = 'Project Deletion Failed';
             let desc = `Project deletion failed due to "${err?.error?.detail}"`;
@@ -361,7 +324,25 @@ export class ProjectsComponent implements OnInit {
   }
 
   onCreateNewVersionClicked(id) {
-    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+      const reqData = {
+        'pid': id,
+        'previousUrl': 'program',
+        'programId': this.programId
+      };
+    this.router.navigate(['/screens/project-management/new-version'], { queryParams: reqData });
+  }
+
+  updateProgramMapping(project) {
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: this.projects, update: true},
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.fetchData(this.programId);
+        this.fetchProjectsByProgram(this.programId);
+      }
+    });
   }
 }
 

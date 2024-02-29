@@ -39,7 +39,7 @@
 											<div class="total-projects-div">
 												<div class="total-projects">
 												  <p class="total-projects-title">Total Projects</p>
-												  <div class="total-projects-value">{{  projects.length  }}</div>
+												  <div class="total-projects-value">{{  totalProjects  }}</div>
 												</div>
 											  </div>
 											  <hr class="divider">
@@ -108,10 +108,10 @@
 									<div class="project-blocks content-wrapper">
 										<div>
 											<div class="row-sb p-3 vcenter ">
-												<div style="width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+												<div style="width: 160px; text-overflow: ellipsis; text-wrap: wrap;">
 													<p style="gap: 16px; font-size: 18px;text-wrap: wrap;">{{ project.name }}</p>
 												</div>
-												<p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{getVersion(project) }}</p>
+												<p style="margin-left: 40px; gap: 16px; font-size: 18px; text-wrap: wrap;">{{getVersion(project) }}</p>
 												<mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper
 													[selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
 													style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
@@ -141,19 +141,15 @@
 											</div>
 											<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
 												<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
-													<button mat-raised-button *ngIf="hasPrograms(project)" class="add-program-button">
-														{{ getProgramName(project) }}
+													<button mat-raised-button class="add-program-button" (click)="updateProgramMapping(project)">
+														{{ programName }}
 													</button>
 													<!-- <ng-template #otherStyles>
 														<p style="margin-right: 10px; font-size: 18px; color: white;">
 														{{ getProgramName(project) }}
 														</p>
 													</ng-template> -->
-												
-													<button mat-raised-button *ngIf="!hasPrograms(project)" class="add-program-button"
-														(click)="onAddProgramClick(project)">
-														{{ mappedProgramName || 'ADD TO PROGRAM' }}
-													</button>
+
 													<button class="create-new-version-button" (click)="onCreateNewVersionClicked(project.id)">
 														CREATE NEW VERSION
 													</button>
