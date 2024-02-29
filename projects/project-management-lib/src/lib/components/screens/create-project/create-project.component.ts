@@ -2,7 +2,7 @@ import { Component, EventEmitter, HostListener, OnInit, Output, ViewChild } from
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { HttpClient } from '@angular/common/http';
@@ -32,11 +32,14 @@ export class CreateProjectComponent implements OnInit {
   fileData:any;
   screenshotMetadata = [];
   editPageOpen: boolean = false;
+  newVersionPageOpen: boolean = false;
+  breadcrumb: any = 'New Project';
   termsConditionsFlag;
   currentProject: any;
   uploadedFileName:any = null;
   projectName:any;
   version:any;
+  previousVersion: any;
   heroImageUrl:any;
   storeHeroImageUrl:any;
   projectId:any;
@@ -51,6 +54,7 @@ export class CreateProjectComponent implements OnInit {
     onCreateClicked: this.saveProject.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };
+  public data: any;
 
   constructor(
     public router: Router,
@@ -59,12 +63,18 @@ export class CreateProjectComponent implements OnInit {
     public _formBuilder: FormBuilder,
     public intercom: IntercomService,
     public projectDataResourceService: ProjectDataResourceService,
-    public sanitizer: DomSanitizer
-    ) {
+    public sanitizer: DomSanitizer,
+    private route: ActivatedRoute,
+  ) {
+    // check query param
+    this.route.queryParams
+      .subscribe(params => {
+        if (params) {
+          this.data = { ...params };
+        }
+      });
 
-    const navigation = this.router.getCurrentNavigation();
-    this.projectId = navigation?.extras.state?.id;
-
+    // set form group
     this.firstFormGroup = this._formBuilder.group({
       applicationName: ['', Validators.required],
       supportEmail: ['', [Validators.required, Validators.email]],
@@ -73,25 +83,66 @@ export class CreateProjectComponent implements OnInit {
     });
 
     this.secondFormGroup = this._formBuilder.group({
-      
+
     });
 
     this.thirdFormGroup = this._formBuilder.group({
       version: ['', Validators.required],
       package_description: ['', Validators.required]
     });
-   }
+  }
 
   ngOnInit(): void {
+    this.projectId = this.data.id
     this.editPageOpen = this.checkEditPageOpen();
-    if(this.editPageOpen) {
+    // change tab name based on current route
+    this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
+    this.contentOptions = {
+      createBtn: 'Next',
+      cancleBtn: 'Cancel',
+      tab: [this.tab],
+      onCreateClicked: this.saveProject.bind(this),
+      onCancleClicked: this.cancelClicked.bind(this)
+    };
+    
+    if (this.editPageOpen) {
+      this.breadcrumb = 'Edit Project';
       this.setEditProjectDetails(this.projectId);
+    }
+
+    this.newVersionPageOpen = this.checkNewVersionPageOpen();
+    if (this.newVersionPageOpen) {
+      this.breadcrumb = 'New Version';
+      this.setNewVersionDetails(this.projectId);
     }
   }
 
-  checkEditPageOpen() {
+  checkNewVersionPageOpen() {
     let routeDetails = this.router.url.split('/');
-    return routeDetails[routeDetails.length - 1] === 'edit-project' ? true : false;
+    return routeDetails[routeDetails.length - 1] === 'new-version' ? true : false;
+  }
+
+  setNewVersionDetails(id: any) {
+    this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
+      (data: any) => {
+        this.currentProject = data;
+        const project: AllProjectDataDTO = data;
+        this.firstFormGroup.controls['applicationName'].setValue(project.name);
+        this.firstFormGroup.controls['supportEmail'].setValue(project.email);
+        this.firstFormGroup.controls['description'].setValue(project.description);
+        this.firstFormGroup.controls['locals'].setValue(project.locals);
+        this.previousVersion = project.binaryFile[0].version;
+        this.loadHeroImage(project);
+        this.loadScreenshots(project);
+      },
+      (error: any) => {
+        console.error('Error fetching project data:', error);
+      }
+    );
+  }
+
+  checkEditPageOpen() {
+    return this.data.id ? true : false;
   }
 
   setEditProjectDetails(id) {
@@ -148,7 +199,7 @@ export class CreateProjectComponent implements OnInit {
       for (let i = 1; i < project.screenshotDetails.length; i++) {
         let screenshotDetail = project.screenshotDetails[i];
         this.projectDataResourceService.getSASTokenUsingGET(screenshotDetail.id, 'SCREENSHOT_FILE').subscribe((x: any) => {
-          const url = screenshotDetail.screenshotUrl + '?' + x.token;
+          const url = screenshotDetail.screenshotsaveUrl + '?' + x.token;
           this.httpClient.get(url, {
             responseType: 'blob'
           }).subscribe(
@@ -169,20 +220,20 @@ export class CreateProjectComponent implements OnInit {
 
   loadHeroImage(project) {
     this.projectDataResourceService.getSASTokenUsingGET(project.screenshotDetails[0].id, 'HERO_IMAGE_FILE').subscribe((x: any) => {
-        const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
-        this.httpClient.get(url, {
-          responseType: 'blob'
-        }).subscribe(
-          (blob: Blob) => {
-            let url = new URL(project.screenshotDetails[0].screenshotUrl);
-            let fileName = decodeURIComponent(url.pathname.split('/').pop());
-            this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
-            this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
-          },
-          (error => {
-          })
-        );
-      }) 
+      const url = project.screenshotDetails[0].screenshotUrl + '?' + x.token;
+      this.httpClient.get(url, {
+        responseType: 'blob'
+      }).subscribe(
+        (blob: Blob) => {
+          let url = new URL(project.screenshotDetails[0].screenshotUrl);
+          let fileName = decodeURIComponent(url.pathname.split('/').pop());
+          this.heroImage = new File([blob], fileName, { type: blob.type, lastModified: Date.now() });;;
+          this.heroImageUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
+        },
+        (error => {
+        })
+      );
+    })
   }
 
   selectionChange(event) {
@@ -399,17 +450,21 @@ export class CreateProjectComponent implements OnInit {
   }
 
   cancelClicked() {
-    if (this.editPageOpen) {
-      if (this.myStepper.selectedIndex === 1) {
-        this.myStepper.previous();
-      } else {
-        this.router.navigate(['/screens/project-management/projects']);
-      }
+    if (this.data.id && this.data.previousUrl === 'program') {
+      this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
     } else {
-      if (this.myStepper.selectedIndex === 1) {
-        this.myStepper.previous();
+      if (this.editPageOpen) {
+        if (this.myStepper.selectedIndex === 1) {
+          this.myStepper.previous();
+        } else {
+          this.router.navigate(['/screens/project-management/projects']);
+        }
       } else {
-        this.router.navigate(['/screens/project-management/projects']);
+        if (this.myStepper.selectedIndex === 1) {
+          this.myStepper.previous();
+        } else {
+          this.router.navigate(['/screens/project-management/projects']);
+        }
       }
     }
   }
@@ -459,6 +514,12 @@ export class CreateProjectComponent implements OnInit {
     } else {
       if (this.editPageOpen) {
         this.updateProject();
+      } else if(this.newVersionPageOpen) {
+        if(this.previousVersion == this.thirdFormGroup.controls['version'].value) {
+          this.intercom.showToaster('Please change the version', `This version already present`, TOASTER_TYPES.ERROR);
+        } else {
+          this.saveNewProject();
+        }
       } else {
         this.saveNewProject();
       }
@@ -667,7 +728,14 @@ export class CreateProjectComponent implements OnInit {
     this.projectDataResourceService.updateProjectDataUsingPUT(uploadReq).subscribe((resp) => {
       let successMessage = 'Project Updated successfully !';
       this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['/screens/project-management/projects']);
+
+      // if user is coming from program flow - 
+      if (this.data.id && this.data.previousUrl === 'program') {
+        this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+      } else {
+        this.router.navigate(['/screens/project-management/projects']);
+      }
+
     }, (err) => {
       let title = 'Project Updation Failed';
       let desc = `Project Updation failed due to "${err?.error?.detail}"`;
