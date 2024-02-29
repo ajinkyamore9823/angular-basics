@@ -88,9 +88,10 @@ export class ViewAllComponent implements OnInit {
     }
   
     const lowercaseQuery = this.searchQuery.toLowerCase();
+    const userId = this.loggedUser.id;
   
     // Use the entire list of programs for searching
-    this.programResourceService.getAllProgramUsingGET(0, /* Set a suitable large value for pageSize */)
+    this.programResourceService.getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
       .subscribe(
         (pageOfPrograms: PageOfGetProgramDTO) => {
           this.totalPrograms = pageOfPrograms.totalElements;
