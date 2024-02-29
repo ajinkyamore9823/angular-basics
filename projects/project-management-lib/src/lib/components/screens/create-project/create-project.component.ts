@@ -42,6 +42,7 @@ export class CreateProjectComponent implements OnInit {
   previousVersion: any;
   heroImageUrl:any;
   storeHeroImageUrl:any;
+  isVersionMatch: boolean = false;
   projectId:any;
   addMoreButtonClicked:any = false;
   screenshots: any[] = [null, null, null];
@@ -93,7 +94,7 @@ export class CreateProjectComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.projectId = this.data.id
+    this.projectId = this.data.id ? this.data.id : this.data.pid;
     this.editPageOpen = this.checkEditPageOpen();
     // change tab name based on current route
     this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
@@ -118,8 +119,7 @@ export class CreateProjectComponent implements OnInit {
   }
 
   checkNewVersionPageOpen() {
-    let routeDetails = this.router.url.split('/');
-    return routeDetails[routeDetails.length - 1] === 'new-version' ? true : false;
+    return this.data.pid ? true : false;
   }
 
   setNewVersionDetails(id: any) {
@@ -195,11 +195,11 @@ export class CreateProjectComponent implements OnInit {
         this.screenshots.push(null);
         this.screenshotUrls.push(null);
       }
-
+      
       for (let i = 1; i < project.screenshotDetails.length; i++) {
         let screenshotDetail = project.screenshotDetails[i];
         this.projectDataResourceService.getSASTokenUsingGET(screenshotDetail.id, 'SCREENSHOT_FILE').subscribe((x: any) => {
-          const url = screenshotDetail.screenshotsaveUrl + '?' + x.token;
+          const url = screenshotDetail.screenshotUrl + '?' + x.token;
           this.httpClient.get(url, {
             responseType: 'blob'
           }).subscribe(
@@ -242,9 +242,8 @@ export class CreateProjectComponent implements OnInit {
     } else {
       this.contentOptions.createBtn = 'Next';
     }
-    if(event.selectedIndex == 1) {
+    if(event.selectedIndex == 1 || event.selectedIndex == 2) {
       this.contentOptions.cancleBtn = 'Back';
-      this.contentOptions.createBtn = 'Next';
     } else {
       this.contentOptions.cancleBtn = 'Cancel';
     }
@@ -381,7 +380,7 @@ export class CreateProjectComponent implements OnInit {
     this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
       (x: any) => {
         if(x.fileStorageUrl && x.uploadSecurityData) {
-          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+                    const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
           const formData: FormData = new FormData();
           formData.append('file', screenshot);
     
@@ -430,19 +429,23 @@ export class CreateProjectComponent implements OnInit {
       this.intercom.showToaster('Please fill missing details', `Please uplaod hero image`, TOASTER_TYPES.ERROR);
       return;
     } else if (!this.editPageOpen) {
-      const dialogRef = this.dialog.open(TermsConditionPopupComponent, {
-        width: '65%',
-        height: '60%',
-      });
+      if (!this.termsConditionsFlag) {
+        const dialogRef = this.dialog.open(TermsConditionPopupComponent, {
+          width: '65%',
+          height: '60%',
+        });
 
-      dialogRef.componentInstance.accept.subscribe(() => {
-        this.termsConditionsFlag = true;
+        dialogRef.componentInstance.accept.subscribe(() => {
+          this.termsConditionsFlag = true;
+          this.myStepper.next();
+        });
+
+        dialogRef.componentInstance.decline.subscribe(() => {
+          this.termsConditionsFlag = false;
+        });
+      } else {
         this.myStepper.next();
-      });
-
-      dialogRef.componentInstance.decline.subscribe(() => {
-        this.termsConditionsFlag = false;
-      });
+      }
     } else {
       this.myStepper.next();
     }
@@ -450,21 +453,17 @@ export class CreateProjectComponent implements OnInit {
   }
 
   cancelClicked() {
-    if (this.data.id && this.data.previousUrl === 'program') {
-      this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
-    } else {
-      if (this.editPageOpen) {
-        if (this.myStepper.selectedIndex === 1) {
-          this.myStepper.previous();
-        } else {
-          this.router.navigate(['/screens/project-management/projects']);
-        }
+    if (this.data.previousUrl === 'program') {
+      if (this.myStepper.selectedIndex === 1 || this.myStepper.selectedIndex === 2) {
+        this.myStepper.previous();
       } else {
-        if (this.myStepper.selectedIndex === 1) {
-          this.myStepper.previous();
-        } else {
-          this.router.navigate(['/screens/project-management/projects']);
-        }
+        this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+      }
+    } else {
+      if (this.myStepper.selectedIndex === 1 || this.myStepper.selectedIndex === 2) {
+        this.myStepper.previous();
+      } else {
+        this.router.navigate(['/screens/project-management/projects']);
       }
     }
   }
@@ -515,11 +514,23 @@ export class CreateProjectComponent implements OnInit {
       if (this.editPageOpen) {
         this.updateProject();
       } else if(this.newVersionPageOpen) {
-        if(this.previousVersion == this.thirdFormGroup.controls['version'].value) {
-          this.intercom.showToaster('Please change the version', `This version already present`, TOASTER_TYPES.ERROR);
-        } else {
-          this.saveNewProject();
-        }
+        this.projectName = this.firstFormGroup.controls['applicationName'].value;
+        this.version = this.thirdFormGroup.controls['version'].value;
+        this.isVersionMatch = false;
+        this.projectDataResourceService.getProjectVersionsByNameUsingGET(this.projectName).subscribe(
+          (data: any) => {
+            data.binaryFileVersion.forEach((versionInfo) => {
+              if (versionInfo.version === this.version) {
+                this.isVersionMatch = true;
+              }
+            });
+            if(this.isVersionMatch) {
+              this.intercom.showToaster('Please change the version', `This version already present with same project name.`, TOASTER_TYPES.ERROR);
+            } else {
+              this.saveNewProject();
+            }
+          }
+        );
       } else {
         this.saveNewProject();
       }
@@ -696,7 +707,11 @@ export class CreateProjectComponent implements OnInit {
     this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
         let successMessage = 'Project created successfully !';
         this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-        this.router.navigate(['/screens/project-management/projects']);
+        if (this.data.pid && this.data.previousUrl === 'program') {
+          this.router.navigate(['/screens/program-management/projects', { programId: this.data.programId }]);
+        } else {
+          this.router.navigate(['/screens/project-management/projects']);
+        }
     }, (err) => {
       let title = 'Project Creation Failed';
       let desc = `Project creation failed due to "${err?.error?.detail}"`;
