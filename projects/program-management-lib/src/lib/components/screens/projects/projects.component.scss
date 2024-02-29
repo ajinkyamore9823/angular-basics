@@ -310,27 +310,23 @@ right: -50px;
     margin-bottom: 25px;
   }
 
-  .cards-wrapper {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto; /* Add this to enable horizontal scrolling if needed */
+  .cards-wrapper {// display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 1.5rem;
+    margin-top: 1.5rem;
   }
   
-  // .cards {
-  //   // display: flex;
-  //   gap: 10px;
-  // }
-  // .view-all-btn {
-  //   margin-top: 10px; /* Adjust margin-top as needed */
-  // }
-  
+  .cards {
+    gap: 10px;
+  }
 
   .mat-card {
-    width: 300px;
+    // width: 300px;
     background-color: #6684FF;
     height: 120px;
     margin-top: 30px;
-    margin-right: 20px;
     border-radius: 10px;
   }
   
