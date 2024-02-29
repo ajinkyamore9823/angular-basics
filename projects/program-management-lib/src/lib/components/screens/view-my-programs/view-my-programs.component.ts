@@ -64,7 +64,7 @@ export class ViewMyProgramsComponent implements OnInit {
           // Calculate the total number of pages dynamically
           this.PAGES = Math.ceil(this.totalPrograms / this.pageSize);
           const isLastPage = this.currentPage === this.PAGES;
-          this.showBackCard = isLastPage && this.programs.length > 0;
+          this.showBackCard = this.programs.length > 0;
           dialogRef.close(); 
 
         },

@@ -71,7 +71,7 @@ export class ViewAllComponent implements OnInit {
           const isLastPage = this.currentPage === this.PAGES;
             
           // Set the visibility of the "Back" card based on the last page
-          this.showBackCard = isLastPage && this.programs.length > 0;
+          this.showBackCard =  this.programs.length > 0;
           dialogRef.close(); 
 
         },
@@ -133,7 +133,7 @@ export class ViewAllComponent implements OnInit {
        
         dialogRef.close();
         this.fetchPrograms();
-        // this.router.navigateByUrl('/screens/program-management/dashboard');
+        this.router.navigateByUrl('/screens/program-management/view-my-programs');
       }
     });
   }
