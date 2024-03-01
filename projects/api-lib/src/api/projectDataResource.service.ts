@@ -23,6 +23,7 @@ import { BinaryFileUploadRespDTO } from '../model/binaryFileUploadRespDTO';
 import { CreateProjectDTO } from '../model/createProjectDTO';
 import { GetProjectDTO } from '../model/getProjectDTO';
 import { GetProjectStatusDTO } from '../model/getProjectStatusDTO';
+import { GetProjectVersionDTO } from '../model/getProjectVersionDTO';
 import { PageOfGetAllProjectDataDTO } from '../model/pageOfGetAllProjectDataDTO';
 import { PageOfGetProjectDTO } from '../model/pageOfGetProjectDTO';
 import { ProjectRespDTO } from '../model/projectRespDTO';
@@ -460,6 +461,50 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
     }
 
     /**
+     * This api endpoint will return project data.
+     * 
+     * @param name name
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getProjectVersionsByNameUsingGET(name?: string, observe?: 'body', reportProgress?: boolean): Observable<GetProjectVersionDTO>;
+    public getProjectVersionsByNameUsingGET(name?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<GetProjectVersionDTO>>;
+    public getProjectVersionsByNameUsingGET(name?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<GetProjectVersionDTO>>;
+    public getProjectVersionsByNameUsingGET(name?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (name !== undefined && name !== null) {
+            queryParameters = queryParameters.set('name', <any>name);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<GetProjectVersionDTO>(`${this.basePath}/api/project/version`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * get valid Sas token
      * This API endpoint will token to access files from cloud
      * @param fileId fileId
@@ -568,48 +613,48 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-     public updateProjectStatusUsingPUT(id: number, observe?: 'body', reportProgress?: boolean): Observable<ProjectRespDTO>;
-     public updateProjectStatusUsingPUT(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProjectRespDTO>>;
-     public updateProjectStatusUsingPUT(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProjectRespDTO>>;
-     public updateProjectStatusUsingPUT(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
- 
-         if (id === null || id === undefined) {
-             throw new Error('Required parameter id was null or undefined when calling updateProjectStatusUsingPUT.');
-         }
- 
-         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-         if (id !== undefined && id !== null) {
-             queryParameters = queryParameters.set('id', <any>id);
-         }
- 
-         let headers = this.defaultHeaders;
- 
-         // to determine the Accept header
-         let httpHeaderAccepts: string[] = [
-             '*/*'
-         ];
-         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-         if (httpHeaderAcceptSelected != undefined) {
-             headers = headers.set('Accept', httpHeaderAcceptSelected);
-         }
- 
-         // to determine the Content-Type header
-         const consumes: string[] = [
-             'application/json'
-         ];
- 
-         return this.httpClient.put<ProjectRespDTO>(`${this.basePath}/api/project/submit`,
-             null,
-             {
-                 params: queryParameters,
-                 withCredentials: this.configuration.withCredentials,
-                 headers: headers,
-                 observe: observe,
-                 reportProgress: reportProgress
-             }
-         );
-     }
- 
+    public updateProjectStatusUsingPUT(id: number, observe?: 'body', reportProgress?: boolean): Observable<ProjectRespDTO>;
+    public updateProjectStatusUsingPUT(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProjectRespDTO>>;
+    public updateProjectStatusUsingPUT(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProjectRespDTO>>;
+    public updateProjectStatusUsingPUT(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling updateProjectStatusUsingPUT.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (id !== undefined && id !== null) {
+            queryParameters = queryParameters.set('id', <any>id);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+
+        return this.httpClient.put<ProjectRespDTO>(`${this.basePath}/api/project/submit`,
+            null,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
 
       /**
      * This api endpoint will return program data assosiated with the name.

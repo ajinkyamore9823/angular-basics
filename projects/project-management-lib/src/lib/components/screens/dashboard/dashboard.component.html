@@ -132,7 +132,7 @@
 											<div style="width: 160px; text-overflow: ellipsis; text-wrap: wrap;">
 												<p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
 											</div>
-											<p style="margin-left: 40px; gap: 16px; font-size: 18px;">{{
+											<p style="margin-left: 40px; gap: 16px; font-size: 18px; text-wrap: wrap;">{{
 												project.binaryFile[0].version }}</p>
 											<mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper
 												[selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
@@ -163,7 +163,7 @@
 										</div>
 										<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
 											<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
-												<button mat-raised-button *ngIf="hasPrograms(project)" class="add-program-button">
+												<button mat-raised-button *ngIf="hasPrograms(project)" (click)="updateProgramMapping(project)" class="add-program-button">
 														{{ getProgramName(project) }}
 													</button>
 													<!-- <ng-template #otherStyles>

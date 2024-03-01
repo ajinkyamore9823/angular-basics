@@ -76,6 +76,8 @@ export class ProjectsComponent implements OnInit {
 
   programs: Array<GetProgramDTO> = [];
   programId: number;
+  programName: String;
+  public data: any;
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;
   mappedProgramName: string = '';
@@ -95,18 +97,19 @@ export class ProjectsComponent implements OnInit {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
     }
-    this.route.params.subscribe((params) => {
-      this.programId = params['programId'];
+    this.route.queryParams.subscribe(params => {
+      this.data = { ...params };
+      
+      this.programId = this.data.programId;
+      this.programName = this.data.programName;
 
       if (this.programId) {
         // Fetch projects based on the selected program's ID
         this.fetchProjectsByProgram(this.programId);
-        this.fetchTotalProjects();
         this.fetchPrograms();
         this.fetchData(this.programId);
       } else {
-        // Fetch all projects if no specific program ID is provided
-        this.fetchProjects();
+        
       }
     });
   }
@@ -122,42 +125,6 @@ export class ProjectsComponent implements OnInit {
       // Update other properties if needed
       this.designatedTotal = data === null ? 1 : data.totalProject;
     });
-  }
-
-
-  fetchTotalProjects() {
-    this.projectResourceService.getAllProjectUsingGET().subscribe(
-      (pageOfProjects: PageOfGetProjectDTO) => {
-        this.totalProjects = pageOfProjects.numberOfElements;
-      },
-      (error) => {
-        console.error('Error fetching total projects:', error);
-      }
-    );
-  }
-
-  fetchProjects(): void {
-    this.projectResourceService.getAllProjectDataUsingGET().subscribe(
-      (data: any) => {
-        // Assuming the data contains an array of projects under the 'content' property
-        data.content.forEach((element) => {
-          // Set default status and selectedTabIndex
-          element.selectedTabIndex = 0;
-
-          // Check project status and update selectedTabIndex accordingly
-          if (element.status === 'SUBMITTED') {
-            element.selectedTabIndex = 1; // Index of "Submitted" step
-          } else if (element.status === 'REVIEWED') {
-            element.selectedTabIndex = 2; // Index of "Reviewed" step
-          }
-        });
-
-        this.projects = data.content || [];
-      },
-      (error: any) => {
-        console.error('Error fetching projects:', error);
-      }
-    );
   }
 
   fetchProjectsByProgram(programId: number): void {
@@ -179,7 +146,7 @@ export class ProjectsComponent implements OnInit {
           }
         });
 
-
+        this.totalProjects = data.totalElements;
         // Update the projects array
         this.projects = data.content || [];
         this.rows = data.content || [];
@@ -191,6 +158,7 @@ export class ProjectsComponent implements OnInit {
       },
       (error: any) => {
         console.error('Error fetching projects:', error);
+        this.totalProjects = 0;
       }
     );
   }
@@ -377,14 +345,34 @@ export class ProjectsComponent implements OnInit {
     const reqData = {
       'id': id,
       'previousUrl': 'program',
-      'programId': this.programId
+      'programId': this.programId,
+      'programName': this.programName
     };
 
     this.router.navigate(['/screens/project-management/edit-project'], { queryParams: reqData });
   }
 
   onCreateNewVersionClicked(id) {
-    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+      const reqData = {
+        'pid': id,
+        'previousUrl': 'program',
+        'programId': this.programId,
+        'programName': this.programName
+      };
+    this.router.navigate(['/screens/project-management/new-version'], { queryParams: reqData });
+  }
+
+  updateProgramMapping(project) {
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: this.projects, update: true},
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.fetchData(this.programId);
+        this.fetchProjectsByProgram(this.programId);
+      }
+    });
   }
 }
 

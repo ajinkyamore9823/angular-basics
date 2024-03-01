@@ -191,8 +191,11 @@ export class DashboardComponent implements OnInit {
   }
 
   onProgramClick(program: GetProgramDTO) {
-    // Assuming program has an 'id' property
-    this.router.navigate(['/screens/program-management/projects', { programId: program.id }]);
+    const reqData = {
+      'programId': program.id,
+      'programName': program.name
+    };
+    this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
   }
  
 }
