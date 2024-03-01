@@ -14,146 +14,154 @@
     <div class="page-container">
 
         <div class="table-container-top">
-            <div class="table-container">
-                <div class="table-wrapper-trip-dashboard" #wrapper>
+					<div class="search-section">
+						<div class="search-inner-section">
+							<div class="col search-wrapper">
+								<input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
+									(ngModelChange)="updateSearchModel($event)">
+								<img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+							</div>
+						</div>
+					</div>
+					<div class="table-container">
+							<div class="table-wrapper-trip-dashboard" #wrapper>
 
-                    <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]"
-                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
-                        [footerHeight]="50" rowHeight="auto" columnWidth="30px">
+									<ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]"
+											[limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
+											[footerHeight]="50" rowHeight="auto" columnWidth="30px">
 
-                        <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
-                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
-                                <div class="inner-table">
+											<ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
+													<ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+															<div class="inner-table">
 
-                                    <div class="view-all-btn">
-                                        <span class="span-cursor">View All</span>
-                                    </div>
+																	<div class="view-all-btn">
+																			<span class="span-cursor">View All</span>
+																	</div>
 
-                                    <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
-                                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
-                                        [footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
+																	<ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
+																			[limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
+																			[footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
 
-                                        <ngx-datatable-column prop="make" name="Make and model" [draggable]="false"
-                                            [resizeable]="false" [sortable]="false">
+																			<ngx-datatable-column prop="make" name="Make and model" [draggable]="false"
+																					[resizeable]="false" [sortable]="false">
 
-                                            <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                                                {{value}} {{row.model}}
-                                            </ng-template>
-
-
-                                        </ngx-datatable-column>
-
-                                        <ngx-datatable-column prop="registrationNo" name="Registration No"
-                                            [draggable]="false" [resizeable]="false" [sortable]="false">
-                                        </ngx-datatable-column>
-
-                                        <ngx-datatable-column prop="vin" name="Vin" [draggable]="false"
-                                            [resizeable]="false" [sortable]="false">
-                                        </ngx-datatable-column>
-
-                                        <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false"
-                                            [resizeable]="false" [sortable]="false">
-                                            <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
-                                                <div class="col-12 driver-div">
-                                                    <span class="col-4 driver-span"> {{value}} </span>
-                                                    <span class="driver-span"> | </span>
-                                                    <span class="change-driver-btn" (click)="onDriverChange(row,row1)">
-                                                        Change Driver </span>
-                                                </div>
-                                            </ng-template>
-                                        </ngx-datatable-column>
+																					<ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+																							{{value}} {{row.model}}
+																					</ng-template>
 
 
-                                    </ngx-datatable>
+																			</ngx-datatable-column>
 
-                                </div>
-                            </ng-template>
-                        </ngx-datatable-row-detail>
+																			<ngx-datatable-column prop="registrationNo" name="Registration No"
+																					[draggable]="false" [resizeable]="false" [sortable]="false">
+																			</ngx-datatable-column>
 
-                        <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
-                            [canAutoResize]="false">
-                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                                <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row"
-                                    class="table-icon">
-                                    <img src="assets/img/icon/Add-icon.png" alt="">
-                                </span>
-                                <span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row"
-                                    class="table-icon">
-                                    <img src="assets/img/icon/Minus.png" alt="">
-                                </span>
-                            </ng-template>
-                        </ngx-datatable-column>
+																			<ngx-datatable-column prop="vin" name="Vin" [draggable]="false"
+																					[resizeable]="false" [sortable]="false">
+																			</ngx-datatable-column>
 
-                        <ngx-datatable-column prop="tripName" name="Trip Name" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
-                            [resizeable]="false" [sortable]="false">
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false"
-                            [resizeable]="false" [sortable]="false">
-                            <ng-template let-value="value" ngx-datatable-cell-template>
-                                <div class="col-12 dot-status">
-                                    <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
-                                    <span class=""> {{value}} </span>
-                                </div>
-                            </ng-template>
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
-                            [resizeable]="false" [sortable]="false">
-
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
-                            [resizeable]="false" [sortable]="false">
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
-                            [resizeable]="false" [sortable]="false">
-
-                            <ng-template let-value="value" ngx-datatable-cell-template>
-                                <div *ngIf="value">{{ value | date : "medium"}}</div>
-                                <div *ngIf="!value">-</div>
-                            </ng-template>
-
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
-                            [sortable]="false">
-                            <ng-template let-row="row" ngx-datatable-cell-template>
-                                <span class="action-btn-row">
-                                    <img (click)="onEditClick(row)" class="span-cursor edit-btn"
-                                        src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
-                                    <img (click)="onDeleteClick(row)" class="span-cursor"
-                                        src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
-                                </span>
-                            </ng-template>
-
-                        </ngx-datatable-column>
+																			<ngx-datatable-column prop="driverName" name="Driver" [draggable]="false"
+																					[resizeable]="false" [sortable]="false">
+																					<ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
+																							<div class="col-12 driver-div">
+																									<span class="col-4 driver-span"> {{value}} </span>
+																									<span class="driver-span"> | </span>
+																									<span class="change-driver-btn" (click)="onDriverChange(row,row1)">
+																											Change Driver </span>
+																							</div>
+																					</ng-template>
+																			</ngx-datatable-column>
 
 
-                    </ngx-datatable>
-                </div>
+																	</ngx-datatable>
 
-                <div class="row-sb p-3 mt-3 vcenter page-container-top">
-                    <div class="page-size-container">
-                        <span class="page-size-title">Row per page</span>
-                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
-                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-                        </app-dropdown>
-                    </div>
-                    <div class="px-3" *ngIf="PAGES > 1">
-                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
-                            (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
-                        </pagination>
-                    </div>
-                </div>
+															</div>
+													</ng-template>
+											</ngx-datatable-row-detail>
 
-            </div>
+											<ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+													[canAutoResize]="false">
+													<ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
+															<span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row"
+																	class="table-icon">
+																	<img src="assets/img/icon/Add-icon.png" alt="">
+															</span>
+															<span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row"
+																	class="table-icon">
+																	<img src="assets/img/icon/Minus.png" alt="">
+															</span>
+													</ng-template>
+											</ngx-datatable-column>
 
+											<ngx-datatable-column prop="tripName" name="Trip Name" [draggable]="false" [resizeable]="false"
+													[sortable]="false">
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
+													[resizeable]="false" [sortable]="false">
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false"
+													[resizeable]="false" [sortable]="false">
+													<ng-template let-value="value" ngx-datatable-cell-template>
+															<div class="col-12 dot-status">
+																	<span class="draw-circle" [ngClass]="getColorClass(value)"></span>
+																	<span class=""> {{value}} </span>
+															</div>
+													</ng-template>
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
+													[resizeable]="false" [sortable]="false">
+
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
+													[resizeable]="false" [sortable]="false">
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
+													[resizeable]="false" [sortable]="false">
+
+													<ng-template let-value="value" ngx-datatable-cell-template>
+															<div *ngIf="value">{{ value | date : "medium"}}</div>
+															<div *ngIf="!value">-</div>
+													</ng-template>
+
+											</ngx-datatable-column>
+
+											<ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
+													[sortable]="false">
+													<ng-template let-row="row" ngx-datatable-cell-template>
+															<span class="action-btn-row">
+																	<img (click)="onEditClick(row)" class="span-cursor edit-btn"
+																			src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+																	<img (click)="onDeleteClick(row)" class="span-cursor"
+																			src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+															</span>
+													</ng-template>
+
+											</ngx-datatable-column>
+
+
+									</ngx-datatable>
+							</div>
+
+							<div class="row-sb p-3 mt-3 vcenter page-container-top">
+									<div class="page-size-container">
+											<span class="page-size-title">Row per page</span>
+											<app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+													[key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+											</app-dropdown>
+									</div>
+									<div class="px-3" *ngIf="PAGES > 1">
+											<pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+													(afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+											</pagination>
+									</div>
+							</div>
+
+					</div>
         </div>
 
         <div class="trip-dashboard-bottom-container col-12">
