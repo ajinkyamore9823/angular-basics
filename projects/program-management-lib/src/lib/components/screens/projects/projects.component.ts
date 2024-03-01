@@ -321,7 +321,7 @@ export class ProjectsComponent implements OnInit {
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           }
-        );
+      );
       } else {
         console.log("Deletion canceled");
       }
