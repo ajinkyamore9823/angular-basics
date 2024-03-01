@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { BatteryRangeControllerService } from 'api-lib';
 
 @Component({
   selector: 'lib-electric-power-steering',
@@ -9,6 +10,7 @@ import { Subscription } from 'rxjs';
 })
 export class ElectricPowerSteeringComponent implements OnInit {
 
+  selectedAlgorithm: any = 'LI_ION_BATTERY';
 
   dataSetList: any = [];
   datasetId: any;
@@ -17,11 +19,11 @@ export class ElectricPowerSteeringComponent implements OnInit {
   tabDataManagement = 'Data Management';
   tabExploratoryAnalysis = 'Exploratory Analysis'
   tabModelTraining = 'Model Training';
-  tabModelList = 'Predictions'
+  tabPrediction = 'Predictions'
   tabStatus = 'Status';
 
   mainContentOptions = {
-    tabs: [this.tabDataManagement,this.tabExploratoryAnalysis, this.tabModelTraining, this.tabModelList, this.tabStatus]
+    tabs: [this.tabDataManagement,this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
   activeSlide = 'Data Management';
   breadcrumb = 'Vehicle Management > Electric Power Steering > Data Management';
@@ -31,10 +33,11 @@ export class ElectricPowerSteeringComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
+    private batteryRangeControllerService: BatteryRangeControllerService
   ) { }
 
   ngOnInit(): void {
-
+    this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
@@ -54,6 +57,21 @@ export class ElectricPowerSteeringComponent implements OnInit {
   }
 
   getDataSets() {
+    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
+      if (response.content.length > 0) {
+        response.content.sort((a, b) => {
+          return b.dateCreated > a.dateCreated ? 1 : -1;
+        });
+      }
+      this.dataSetList = response.content;
+
+      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
+      if (cachedSelectedDataset) {
+        this.datasetId = cachedSelectedDataset;
+        const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
+        this.selectedBatteryTitle = obj.title
+      }
+    });
   }
 
   datasetChange(event) {
