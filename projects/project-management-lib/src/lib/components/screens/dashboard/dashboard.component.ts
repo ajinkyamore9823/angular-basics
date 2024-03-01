@@ -233,7 +233,8 @@ export class DashboardComponent implements OnInit {
         setTimeout(() => {
           successDialogRef.close();
         }, 3000); 
-
+      this.fetchTotalProjects();
+      this.fetchData();
       this.fetchProjects();
       },
       (error) => {
@@ -251,14 +252,9 @@ export class DashboardComponent implements OnInit {
       }
     );
     } else {
-      this.intercom.showToaster('Please Add', `program before submit!`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Please Add', `Program before submit!`, TOASTER_TYPES.ERROR);
     }
   }
-  
-  
-  
-  
-  
   
   onDeleteClick(project: any) {
     const successPopup = this.dialog.open(PopupComponent, {
@@ -295,9 +291,9 @@ export class DashboardComponent implements OnInit {
             
             let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
             this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.fetchTotalProjects();
             this.fetchProjects();
             this.fetchData();
-            this.fetchTotalProjects;
           } (err) => {
             successPopup.close;
             this.intercom.showToaster('Success', 'Project Deletion failed due to', TOASTER_TYPES.ERROR);
@@ -319,7 +315,7 @@ export class DashboardComponent implements OnInit {
 
   onAddProgramClick(project: GetProjectDTO): void {
     const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
-      data: { selectedProject: project, projects: this.projects }, // Pass the projects array to the dialog
+      data: { selectedProject: project, projects: this.projects, update: false }, // Pass the projects array to the dialog
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -340,6 +336,22 @@ export class DashboardComponent implements OnInit {
   }
 
   onCreateNewVersionClicked(id) {
-    this.router.navigate(['/screens/project-management/new-version'], { state: { id: id } });
+    const reqData = {
+      'pid': id,
+      'previousUrl': 'project'
+    };
+    this.router.navigate(['/screens/project-management/new-version'], { queryParams: reqData });
+  }
+
+  updateProgramMapping(project) {
+    const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
+      data: { selectedProject: project, projects: this.projects, update: true}, // Pass the projects array to the dialog
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // If the result is truthy, you may want to update or perform some action
+      }
+    });
   }
 }
