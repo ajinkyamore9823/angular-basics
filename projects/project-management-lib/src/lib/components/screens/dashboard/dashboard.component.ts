@@ -48,7 +48,7 @@ export class DashboardComponent implements OnInit {
   selectedPageSize: number = 10; 
   CURR_PAGE: number = 1; 
 
-  constructor(private dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
+  constructor(public dialog: MatDialog,   public projectResourceService : ProjectDataResourceService, 
     public intercom: IntercomService,
     public programResourceService : ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient

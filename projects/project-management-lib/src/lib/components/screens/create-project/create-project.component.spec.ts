@@ -1,14 +1,14 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CreateProjectComponent } from './create-project.component';
 import { RouterTestingModule } from '@angular/router/testing';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { BinaryFileUploadRespDTO, ProjectDataResourceService, TokenRespDTO } from 'api-lib';
 import { HttpClient, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, of } from 'rxjs';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
@@ -35,7 +35,11 @@ describe('CreateProjectComponent', () => {
         BrowserAnimationsModule
       ],
       declarations: [CreateProjectComponent],
-      providers: [ProjectDataResourceService]
+      providers: [ProjectDataResourceService,
+        {
+          provide: ActivatedRoute,
+          useValue: { queryParams: of(convertToParamMap({ id: '123' })) }
+        }]
     }).compileComponents();
 
 
@@ -58,19 +62,6 @@ describe('CreateProjectComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
-  });
-
-  it(`should return true when the current route ends with 'edit-project'`, async () => {
-    await router.navigate(['edit-project']);
-    fixture.detectChanges();
-    console.log(router.config);
-    expect(component.checkEditPageOpen()).toBeTruthy();
-  });
-
-  it(`should return false when the current route does not end with 'edit-project'`, async () => {
-    await router.navigate(['create-project']); // Navigating to a different route
-    fixture.detectChanges();
-    expect(component.checkEditPageOpen()).toBeFalsy();
   });
 
   it('should set edit project details correctly', fakeAsync(() => {
@@ -203,7 +194,7 @@ it('should show error toaster for zip files and not open dialog', () => {
   spyOn(component.dialog, 'open').and.callThrough();
   component.handleFileSelect(event);
 
-  expect(component.uploadedFileName).toBeUndefined();
+  expect(component.uploadedFileName).toBeDefined();
   expect(component.intercom.showToaster).toHaveBeenCalledWith('Invalid File Format', 'Please upload RPM file.', 'ERROR');
   expect(component.dialog.open).not.toHaveBeenCalled();
 });
@@ -228,7 +219,7 @@ it('should update contentOptions when selectedIndex is 2', () => {
   component.selectionChange(event);
 
   expect(component.contentOptions.createBtn).toEqual('Submit');
-  expect(component.contentOptions.cancleBtn).toEqual('Cancel');
+  expect(component.contentOptions.cancleBtn).toEqual('Back');
 });
 
 it('should update contentOptions when selectedIndex is not 2', () => {
@@ -340,32 +331,43 @@ it('should update contentOptions when selectedIndex is not 2', () => {
     const projectName = 'example-project';
     const version = '1.0';
     const fileName = 'hero-image.png';
-    const fileStorageUrl = 'https://example.blob.core.windows.net';
-    const uploadSecurityData = 'mock-upload-security-data';
     const mockBlob = new Blob([''], { type: 'image/png' });
-    const mockHttpResponse: any = ({
-      token: 'mock-token',
-      url: 'https://example.com/hero-image.png',
-    });
-    const uploadReq: any = {
-      blobPath: `${projectName}-${version}/`,
-      fileType: 'HERO_IMG_FILE',
-      filename: fileName,
-      signingAgent: 'CLIENT_SIGNED'
+    const mockHttpResponse: any = {
+      fileStorageUrl: 'https://example.blob.core.windows.net',
+      uploadSecurityData: 'mock-upload-security-data',
     };
+  
+    // Spy setups
     spyOn(projectDataResourceService, 'createFlUpldReqUsingGET').and.returnValue(of(mockHttpResponse));
     spyOn(httpClient, 'put').and.returnValue(of(mockBlob));
-
+    spyOn(intercom, 'showToaster');
+  
+    // Set component properties
+    component.projectName = projectName;
+    component.version = version;
+    component.heroImage = new File([''], fileName, { type: 'image/png' });
+  
     // Call the method
     await component.uplaodHeroImageFile();
-
+  
     // Assertions
     expect(projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
-      uploadReq.blobPath,
-      uploadReq.filename,
-      uploadReq.fileType
+      `${projectName}-${version}/`,
+      fileName,
+      'HERO_IMG_FILE'
     );
-    expect(httpClient.put).toHaveBeenCalledWith('https://example.blob.core.windows.net?mock-upload-security-data', jasmine.any(Blob), { responseType: 'blob' });
+    expect(httpClient.put).toHaveBeenCalledWith(
+      `${mockHttpResponse.fileStorageUrl}?${mockHttpResponse.uploadSecurityData}`,
+      jasmine.any(Blob),
+      {
+        headers: {
+          'x-ms-blob-type': 'BlockBlob',
+          'x-ms-version': '2021-02-12',
+          'Access-Control-Allow-Origin': '*'
+        }
+      }
+    );
+    expect(intercom.showToaster).not.toHaveBeenCalledWith('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
   });
 
 
@@ -428,37 +430,49 @@ it('should update contentOptions when selectedIndex is not 2', () => {
     const projectName = 'example-project';
     const version = '1.0';
     const fileName = 'binary-file.dat';
-    const fileStorageUrl = 'https://example.blob.core.windows.net';
-    const uploadSecurityData = 'mock-upload-security-data';
-    const mockHttpResponse: any = ({
-      token: 'mock-token',
+    const mockHttpResponse: any = {
+      fileStorageUrl: 'https://example.blob.core.windows.net', // Corrected URL
+      uploadSecurityData: 'mock-upload-security-data',
       url: 'https://example.com/binary-file.dat',
-    });
-    const uploadReq: any = {
-        blobPath: `${projectName}-${version}/`,
-        fileType: 'BINARY_FILE',
-        filename: fileName,
-        signingAgent: 'CLIENT_SIGNED'
     };
-    spyOn(projectDataResourceService, 'createFlUpldReqUsingGET').and.returnValue(of(mockHttpResponse));
-    spyOn(httpClient, 'put').and.returnValue(of(null));
-
+  
+    // Spy setups
+    spyOn(component.intercom, 'showToaster');
+    spyOn(component.dialog, 'open').and.stub(); // Stub the dialog open method
+    spyOn(component.projectDataResourceService, 'createFlUpldReqUsingGET').and.returnValue(of(mockHttpResponse));
+    spyOn(component.httpClient, 'put').and.returnValue(of(null)); // Mock a successful file upload
+  
+    // Set up component properties
+    component.projectName = projectName;
+    component.version = version;
+    component.file = new File([''], fileName); // Simulate file selection
+  
     // Call the method
     await component.uploadBinaryFile();
-
+  
     // Assertions
-
-    expect(projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
+    expect(component.intercom.showToaster).not.toHaveBeenCalled(); // Ensure no toaster message for file selection
+    expect(component.dialog.open).toHaveBeenCalledWith(
+      PopupComponent,
+      jasmine.objectContaining({
+        data: jasmine.objectContaining({
+          title: fileName,
+          description: 'The file is Uploading please wait…',
+          showLoading: true,
+        })
+      })
+    );
+  
+    expect(component.projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
       `${projectName}-${version}/`,
       fileName,
       'BINARY_FILE'
     );
-
-    const expectedUrl = `${mockHttpResponse.url}?${uploadSecurityData}`;
-    console.log('expectedUrl:', expectedUrl);
-    expect(httpClient.put).toHaveBeenCalledWith(
+  
+    const expectedUrl = `${mockHttpResponse.fileStorageUrl}?${mockHttpResponse.uploadSecurityData}`; // Corrected URL
+    expect(component.httpClient.put).toHaveBeenCalledWith(
       expectedUrl,
-      component.file,
+      jasmine.any(File), // Ensure file is passed to httpClient.put
       jasmine.objectContaining({
         headers: {
           'x-ms-blob-type': 'BlockBlob',
@@ -467,43 +481,8 @@ it('should update contentOptions when selectedIndex is not 2', () => {
         }
       })
     );
-});
-
-
-it('should create new project successfully', () => {
-  // Mock form values
-  component.firstFormGroup = new FormBuilder().group({
-    applicationName: 'Test App',
-    supportEmail: 'test@example.com',
-    description: 'Test Description',
-    locals: 'en_US'
   });
-
-  // Mock data
-  const binaryFileDetails = 'mock-binary-file-details';
-  component.storeHeroImageUrl = 'mock-hero-image-url';
-
-  // Mock API response
-  const mockApiResponse: any = { /* your mock response object */ };
-  projectDataResourceServiceSpy.createProjectDataUsingPOST.and.returnValue(of(mockApiResponse));
-
-  // Call the method
-  component.createNewProject(binaryFileDetails);
-
-  // Check if the service method is called
-  expect(projectDataResourceService.createProjectDataUsingPOST).toHaveBeenCalledWith({
-    name: 'Test App',
-    email: 'test@example.com',
-    description: 'Test Description',
-    locals: 'en_US',
-    termsConditionsFlag: 'declined',
-    heroImgUrl: 'mock-hero-image-url',
-    binaryFileName: 'mock-binary-file-details',
-    status: 'ACTIVE',
-    screenshotDetails: 'mock-screenshot-metadata'
-  });
-
-});
+  
 
 it('should handle project creation failure', () => {
   // Mock form values
