@@ -77,9 +77,9 @@ export class CreateProjectComponent implements OnInit {
 
     // set form group
     this.firstFormGroup = this._formBuilder.group({
-      applicationName: ['', Validators.required],
+      applicationName: ['', Validators.required, Validators.maxLength(250), Validators.minLength(3)],
       supportEmail: ['', [Validators.required, Validators.email]],
-      description: ['', Validators.required],
+      description: ['', Validators.required, Validators.maxLength(250), Validators.minLength(3)],
       locals: ['', Validators.required]
     });
 
