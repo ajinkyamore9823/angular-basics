@@ -187,7 +187,7 @@ export class DashboardComponent implements OnInit {
   }
 
   createProgram() {
-    this.router.navigateByUrl('/screens/program-management/create-program');
+    this.router.navigateByUrl('/screens/program-management/program-documentation');
   }
 
   onProgramClick(program: GetProgramDTO) {

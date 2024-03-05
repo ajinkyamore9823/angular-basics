@@ -30,6 +30,9 @@ import { JoinProgramPopupComponent } from './components/popups/join-program-popu
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { ViewMyProgramsComponent } from './components/screens/view-my-programs/view-my-programs.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NewProgramDocumentationComponent } from './components/screens/new-program-documentation/new-program-documentation.component';
+import { UploadPopupComponent } from './components/popups/upload-popup/upload-popup.component';
+import { UploadSuccessComponent } from './components/popups/upload-success/upload-success.component';
 
 
 
@@ -45,7 +48,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     ProgramSelectionPopupComponent,
     SubmitPopupComponent,
     JoinProgramPopupComponent,
-    ViewMyProgramsComponent
+    ViewMyProgramsComponent,
+    NewProgramDocumentationComponent,
+    UploadPopupComponent,
+    UploadSuccessComponent
   ],
   imports: [
     ProgramManagementRoutingModule,
