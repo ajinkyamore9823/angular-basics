@@ -37,11 +37,11 @@
                     autocomplete="off"
                     (change)="checkMultipleSpace($event.target)"
                   />
-                  <mat-error *ngIf="firstFormGroup.controls['programName'].hasError('minlength') || firstFormGroup.controls['programName'].hasError('maxlength')"
-                   [style.color]="'red'">
-                    Program Name must be between 3 and 250 characters.                  
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['programName'].hasError('minlength') || firstFormGroup.controls['programName'].hasError('maxlength')"
+                    class="error-message">
+                    Program Name must be between 3 and 250 characters.
                   </mat-error>
-                 
                 </div>
               </div>
               <div class="form-group form-flat">
@@ -72,7 +72,7 @@
                   >
                   </textarea>
                   <mat-error *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')"
-                  [style.color]="'red'">
+                  class="error-message">
                    Description must be between 3 and 500 characters.                  
                  </mat-error>
                 </div>
