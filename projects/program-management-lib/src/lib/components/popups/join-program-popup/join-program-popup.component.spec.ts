@@ -57,9 +57,8 @@ describe('JoinProgramPopupComponent', () => {
   });
   
   it('should handle error during program mapping and log the error', () => {
-    // Arrange
     const mockUserId = 123;
-    component.selectedProgramId = 456;  // Set selectedProgramId
+    component.selectedProgramId = 456;  
     component.loggedUser = { id: mockUserId };
     const mockError = new Error('Some error message');
     programResourceService.createProgramUserMappingUsingPOST.and.returnValue(throwError(mockError));
@@ -73,7 +72,7 @@ describe('JoinProgramPopupComponent', () => {
   });
 
   it('should handle scenario where user ID is not available', () => {
-    component.selectedProgramId = 456;  // Set selectedProgramId
+    component.selectedProgramId = 456;  
     component.loggedUser = null;
     const consoleErrorSpy = spyOn(console, 'error');
     component.onConfirmClicked();

@@ -85,7 +85,7 @@ export class ViewMyProgramsComponent implements OnInit {
     }
   
     const lowercaseQuery = this.searchQuery.toLowerCase();
-    const userId = this.loggedUser.id;
+    const userId = this.loggedUser ? this.loggedUser.id : null;
 
     // Use the entire list of programs for searching
     this.programResourceService.getAllProgramByUserMappingUsingGET(true, userId, this.currentPage - 1, this.pageSize)

@@ -20,8 +20,7 @@ describe('ViewAllComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ ViewAllComponent ],
       providers: [
-        // Provide a mock or stub for ProgramDataResourceService
-        { provide: ProgramDataResourceService, useValue: jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramUsingGET']) },
+        { provide: ProgramDataResourceService, useValue: jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramByUserMappingUsingGET']) },
         { provide: Router, useValue: { navigateByUrl: jasmine.createSpy('navigateByUrl') } },
       ],
       imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule], // Import RouterTestingModule for testing
@@ -49,7 +48,7 @@ describe('ViewAllComponent', () => {
     expect(component.fetchPrograms).toHaveBeenCalled();
   });
 
-  it('should call getAllProgramUsingGET and update programs on successful search', () => {
+  it('should call getAllProgramByUserMappingUsingGET and update programs on successful search', () => {
     const dummyPageOfPrograms: PageOfGetProgramDTO = {
       totalElements: 2,
       content: [
@@ -73,21 +72,21 @@ describe('ViewAllComponent', () => {
         }
       ],
     };
-    programService.getAllProgramUsingGET = jasmine.createSpy().and.returnValue(of(dummyPageOfPrograms));
+    programService.getAllProgramByUserMappingUsingGET = jasmine.createSpy().and.returnValue(of(dummyPageOfPrograms));
     component.searchQuery = 'program';
     component.applySearch();
-    expect(programService.getAllProgramUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
+    expect(programService.getAllProgramByUserMappingUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
     expect(component.programs.length).toBe(2);
     expect(component.apiCompleted).toBeTruthy();
   });
 
   it('should handle error during search', () => {
     const errorMessage = 'Error fetching programs';
-    programService.getAllProgramUsingGET.and.returnValue(throwError(errorMessage));
+    programService.getAllProgramByUserMappingUsingGET.and.returnValue(throwError(errorMessage));
     component.searchQuery = 'program';
-    spyOn(console, 'error'); // Spy on console.error to check if it's called
+    spyOn(console, 'error'); 
     component.applySearch();
-    expect(programService.getAllProgramUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
+    expect(programService.getAllProgramByUserMappingUsingGET).not.toHaveBeenCalledWith(0, jasmine.any(Number));
     expect(console.error).toHaveBeenCalledWith('Error fetching programs:', errorMessage);
   });
 
