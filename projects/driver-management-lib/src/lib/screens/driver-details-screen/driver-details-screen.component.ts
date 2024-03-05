@@ -63,6 +63,7 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.intercom.setSelectedModule('driver-mgmt');
     this.intercom.getPersist('selectedTripDetails');
     // console.log("sss", this.intercom.getPersist('selectedTripDetails') )
     this.intercom.setSelectedModule('driver-mgmt');
@@ -119,6 +120,9 @@ export class DriverDetailsScreenComponent implements OnInit {
 
   selectSidebarItem(user) {
     // console.log("ddd", user.driverId)
+    if (Array.isArray(user)) {
+      return
+    }
     if (user.driverId) {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;

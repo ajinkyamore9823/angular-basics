@@ -32,11 +32,14 @@
                   </mat-card>
 
                   <!-- "Back" card always present at the end -->
-                  <mat-card *ngIf="showBackCard" (click)="handleBackCardClick()">
+                  <!-- <mat-card *ngIf="showBackCard" (click)="handleBackCardClick()">
                     <mat-card-footer style="margin-top: 30px;">
                       Back
                     </mat-card-footer>
-                  </mat-card>
+                  </mat-card> -->
+                  <div class="view-all-btn blue-btn" *ngIf="showBackCard" >
+                    <button mat-raised-button  (click)="handleBackCardClick()">BACK</button>
+                  </div>
                 </div>
 
                 <div *ngIf="programs.length === 0 && apiCompleted">
