@@ -26,4 +26,23 @@
 		border-radius: 4px;
 		cursor: pointer;
 	}
+
+	.reset-btn {
+		color: #ffffff;
+		background-color: #464545;
+		border: 1px solid #111111;
+		letter-spacing: 1px;
+		width: 140px;
+		height: 40px;
+	}
+
+	.save-btn {
+		color: #ffffff; 
+		background-color: #42A5F5;
+		border: 1px solid #42A5F5;
+		letter-spacing: 1px ;
+		width: 140px; 
+		height: 38px; 
+		margin-left: 5px;
+	}
 }

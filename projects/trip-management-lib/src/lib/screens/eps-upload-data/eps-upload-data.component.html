@@ -12,10 +12,6 @@
 
     <div class="header-row-last">
         <form class="upload-form">
-            <label class="forLabel">Data Type</label>
-            <app-dropdown class="data-dropdown" style="margin-bottom: 10px;" [options]="dataTypeOptions" [key]="'dataType'"
-                (afterSelected)="afterDataTypeSelect($event)" [value]="selectedDataType">
-            </app-dropdown>
 
             <label class="forLabel">Title</label>
             <mat-form-field appearance="outline">
@@ -25,11 +21,6 @@
             <label class="forLabel">Vehicle ID</label>
             <mat-form-field appearance="outline">
                 <input matInput type="text" placeholder="Enter Vehicle ID here" name="VehicleId" autocomplete="off">
-            </mat-form-field>
-
-            <label class="forLabel">Description (Optional)</label>
-            <mat-form-field appearance="outline">
-                <input matInput type="text" placeholder="Add description" name="description" autocomplete="off">
             </mat-form-field>
 
             <div style="margin-bottom: 20px;">

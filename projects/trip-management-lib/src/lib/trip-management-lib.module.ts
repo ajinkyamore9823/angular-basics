@@ -52,6 +52,7 @@ import { ElectricPowerSteeringComponent } from './screens/electric-power-steerin
 import { EpsDataManagementComponent } from './screens/eps-data-management/eps-data-management.component';
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 import { EpsExploratoryAnalysisComponent } from './screens/eps-exploratory-analysis/eps-exploratory-analysis.component';
+import { EpsPredictionGraphsComponent } from './screens/eps-prediction-graphs/eps-prediction-graphs.component';
 
 
 @NgModule({
@@ -82,7 +83,8 @@ import { EpsExploratoryAnalysisComponent } from './screens/eps-exploratory-analy
     ElectricPowerSteeringComponent,
     EpsDataManagementComponent,
     EpsUploadDataComponent,
-    EpsExploratoryAnalysisComponent
+    EpsExploratoryAnalysisComponent,
+    EpsPredictionGraphsComponent
   ],
   imports: [
     CommonModule,

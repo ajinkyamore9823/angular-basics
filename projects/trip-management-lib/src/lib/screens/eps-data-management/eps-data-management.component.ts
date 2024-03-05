@@ -24,7 +24,21 @@ export class EpsDataManagementComponent implements OnInit {
   dRef: any = null;
   CURR_PAGE: 1;
   PAGES = 0;
-  pageSizeOptions = [];
+  pageSizeOptions = [
+    { value: "5" },
+    {
+      value: "10",
+    },
+    {
+      value: "15",
+    },
+    {
+      value: "20",
+    },
+    {
+      value: "25",
+    },
+  ];  
   selectedPageSize = 5;
   @Input() selectedAlgorithm: any;
   paginatedRows: any[] = [];
@@ -38,11 +52,21 @@ export class EpsDataManagementComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt")
-    this.getEVDataSets();
-
+    this.getDataSets();
   }
 
-  getEVDataSets() {
+  getDataSets() {
+    this.rows = [];
+    this.paginatedRows = [];
+    this.rows1 = [];
+    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
+      this.rows = response.content;
+      this.rows = [...this.rows];
+      this.rows1 = [...this.rows];
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+  });
   }
 
   /**
@@ -60,6 +84,20 @@ export class EpsDataManagementComponent implements OnInit {
   }
 
   updateSearchModel($event: string) { 
+    const text = $event.toLowerCase();
+    
+    if (text) {
+      this.rows1 = this.rows.filter((x: any) => x.title.toLowerCase().includes(text));
+      this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
+    } else {
+      this.rows1 = this.rows
+      this.paginatedRows = PaginationComponent.processPages(this.rows, 0, this.selectedPageSize)
+    }
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;
+    if(this.elPagination) {
+      this.elPagination.resetPage();
+    }
   }
 
   afterPageSelected(page) {
@@ -67,6 +105,22 @@ export class EpsDataManagementComponent implements OnInit {
   }
 
   sort(event) {
+    let sortArr = [...this.rows1];
+    if(event.sorts[0].dir == 'asc'){
+      utils.sortAscTable(sortArr, event.sorts[0].prop)
+    }else{
+      utils.sortDescTable(sortArr, event.sorts[0].prop)
+    }
+    this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
+    this.rows1 = [...sortArr]
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;   
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.CURR_PAGE = 1;
+    this.getDataSets();
   }
 
 }
