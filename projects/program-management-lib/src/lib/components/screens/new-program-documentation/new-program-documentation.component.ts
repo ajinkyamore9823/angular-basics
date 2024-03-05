@@ -21,17 +21,15 @@ export class NewProgramDocumentationComponent implements OnInit {
     private router: Router 
   ) {
     this.firstFormGroup = this._formBuilder.group({
-      documentName: ['', Validators.required],
+      documentName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       documentVersion: ['', Validators.required],
-      description: ['', Validators.required],
+      description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]],
       author_name: ['', Validators.required],
     });
 
     this.secondFormGroup = this._formBuilder.group({
-      documentName: ['', Validators.required],
-      documentVersion: ['', Validators.required],
-      description: ['', Validators.required],
-      author_name: ['', Validators.required],
+      version: ['', Validators.required],
+      package_description: ['', Validators.required]
     });
    }
 
@@ -52,18 +50,17 @@ export class NewProgramDocumentationComponent implements OnInit {
 
   ngOnInit(): void {
     this.firstFormGroup = this._formBuilder.group({
-      documentName: ['', Validators.required],
+      documentName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       documentVersion: ['', Validators.required],
-      description: ['', Validators.required],
+      description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]],
       author_name: ['', Validators.required],
     });
 
     this.secondFormGroup = this._formBuilder.group({
-      documentName: ['', Validators.required],
-      documentVersion: ['', Validators.required],
-      description: ['', Validators.required],
-      author_name: ['', Validators.required],
+      version: ['', Validators.required],
+      package_description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]]
     });
+
     this.contentOptions = {
       createBtn: 'Next',
       cancleBtn: 'Cancel',
