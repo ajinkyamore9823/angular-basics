@@ -327,3 +327,9 @@ right: -50px;
   gap: 16px;
   border: 1px solid #C5EE00;
 }
+
+.project-name {
+  width: 160px;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+}
