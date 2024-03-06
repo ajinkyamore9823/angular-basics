@@ -257,6 +257,7 @@ export class ProjectsComponent implements OnInit {
         }, 3000);
 
         this.fetchProjectsByProgram(programId);
+        this.fetchData(programId);
       },
       (error) => {
         // Handle error

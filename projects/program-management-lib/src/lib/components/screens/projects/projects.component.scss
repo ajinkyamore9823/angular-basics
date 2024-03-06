@@ -364,6 +364,12 @@ right: -50px;
     padding: 15px;
     padding-top: 0;
   }
+
+  .project-name {
+    width: 160px;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+  }
   
   
  
