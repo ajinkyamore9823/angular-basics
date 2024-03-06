@@ -179,7 +179,11 @@ export class ProjectsComponent implements OnInit {
 
 
   fetchPrograms() {
-   
+    if (!this.loggedUser) {
+      console.error('Logged user is undefined or null.');
+      return;
+    }
+  
     const userId = this.loggedUser.id;
 
     this.programResourceService
