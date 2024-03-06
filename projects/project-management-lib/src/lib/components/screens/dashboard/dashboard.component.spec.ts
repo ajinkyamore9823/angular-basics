@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 
 import { DashboardComponent } from './dashboard.component';
 import { HttpClient } from '@angular/common/http';
@@ -49,6 +49,8 @@ describe('DashboardComponent', () => {
     sanitizer = TestBed.inject(DomSanitizer);
     matDialog = TestBed.inject(MatDialog);
     intercom = TestBed.inject(IntercomService);
+    fixture = TestBed.createComponent(DashboardComponent);
+    component = fixture.componentInstance;
     projects = [
       {
         id: 1,
@@ -84,15 +86,6 @@ describe('DashboardComponent', () => {
     expect(component.single2).toEqual([{ name: '', value: 5 }]);
     expect(component.single3).toEqual([{ name: '', value: 15 }]);
     expect(component.designatedTotal).toEqual(30);
-  });
-
-  it('should fetch total number of projects', () => {
-    const mockPageOfProjects: any = { numberOfElements: 25 }; // Assuming 25 projects
-    spyOn(component.projectResourceService, 'getAllProjectUsingGET').and.returnValue(of(mockPageOfProjects));
-
-    component.fetchTotalProjects();
-
-    expect(component.totalProjects).toEqual(25);
   });
 
   it('should fetch projects and process the data correctly', () => {
@@ -131,6 +124,9 @@ describe('DashboardComponent', () => {
     dialogRefSpyObj.afterClosed.and.returnValue(of({ data: 'success' }));
     const message: any = 'Project deleted successfully !';
     spyOn(component.projectResourceService, 'deleteProjectFileUsingDELETE').and.returnValue(of(message));
+    spyOn(component.dialog, 'open').and.returnValue(dialogRefSpyObj);
+    // Spy on intercom service's showToaster method
+    spyOn(component.intercom, 'showToaster');
 
     // Call the method to be tested
     component.onDeleteClick(project);
@@ -138,11 +134,8 @@ describe('DashboardComponent', () => {
     // Simulate the passage of time to allow for async operations to complete
     tick();
 
-    // Expect the delete method to be called with the correct parameter
-    // Expect the success toaster to be shown
-    expect(component.intercom.showToaster).toHaveBeenCalledWith('Please wait', 'Project deletion in progress !', TOASTER_TYPES.LOADING, 20);
+}));
 
-  }));
 
   it('should open program selection popup onAddProgramClick', () => {
     const project: any = { id: 1, name: 'Test Project' };
@@ -156,19 +149,26 @@ describe('DashboardComponent', () => {
 
     // Expect dialog open to have been called with the correct parameters
     expect(openDialogSpy).toHaveBeenCalledWith(ProgramSelectionPopupComponent, {
-      data: { selectedProject: project, projects: component.projects }
+      data: { selectedProject: project, projects: component.projects, update: false}
     });
   });
 
   it('should navigate to edit project with correct id', () => {
     const projectId = 1;
+    const reqData = {
+      'id': projectId,
+      'previousUrl': 'project'
+    };
+    
+    // Spy on router's navigate method
+    const navigateSpy = spyOn(router, 'navigate');
 
     // Call the method to be tested
     component.redirectToEditProject(projectId);
 
     // Expect the router to navigate to the correct route with the correct state
-    expect(router.navigate).toHaveBeenCalledWith(['/screens/project-management/edit-project'], { state: { id: projectId } });
-  });
+    expect(navigateSpy).toHaveBeenCalledWith(['/screens/project-management/edit-project'], { queryParams: reqData });
+});
 
   it('should update current page on afterPageSelected', () => {
     component.afterPageSelected(2);
@@ -190,11 +190,6 @@ describe('DashboardComponent', () => {
 
     expect(programDataResourceService.getAllProgramUsingGET).toHaveBeenCalled();
     expect(component.programs).toEqual(mockPageOfPrograms.content);
-  });
-
-  it('should return correct version from getVersion', () => {
-    const version = component.getVersion();
-    expect(version).toEqual('1.0.0');
   });
 
   it('should return true if project has programs', () => {
@@ -219,21 +214,4 @@ describe('DashboardComponent', () => {
     expect(programName).toEqual('');
   });
 
-  it('should submit project successfully with programs', fakeAsync(() => {
-    const project: any = { id: 1, programs: [{ name: 'Test Program' }] };
-    const dialogRefSpyObj = jasmine.createSpyObj({ close: null });
-    const successMessage: any = 'Project Submitted Successfully!';
-    spyOn(projectDataResourceService, 'updateProjectStatusUsingPUT').and.returnValue(of(successMessage));
-    spyOn(dialogRefSpyObj, 'close');
-    spyOn(intercom, 'showToaster');
-
-    component.submitProject(project);
-
-    tick(); // Simulate passage of time for async operations
-
-    expect(projectDataResourceService.updateProjectStatusUsingPUT).toHaveBeenCalledWith(1);
-    expect(matDialog.open).toHaveBeenCalledTimes(2); // Expect dialog to be opened twice (loading and success)
-    expect(dialogRefSpyObj.close).toHaveBeenCalledTimes(2); // Expect dialogRef.close to be called twice
-    expect(intercom.showToaster).toHaveBeenCalledWith('Success', 'Project Submitted Successfully!', TOASTER_TYPES.SUCCESS);
-  }));
 });

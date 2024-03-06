@@ -12,7 +12,7 @@ import { CreateProgramDTO, ProgramDataResourceService } from 'api-lib';
 })
 export class CreateProgramComponent implements OnInit {
 
-  @ViewChild('stepper') private myStepper: MatStepper;
+  @ViewChild('stepper')  myStepper: MatStepper;
 
   firstFormGroup: FormGroup;
 
@@ -32,9 +32,9 @@ export class CreateProgramComponent implements OnInit {
     public programDataResourceService: ProgramDataResourceService
   ) {
     this.firstFormGroup = this._formBuilder.group({
-      programName: ['', Validators.required],
+      programName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
-      description: ['', Validators.required],
+      description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]],
       locals: ['', Validators.required]
     });
    }

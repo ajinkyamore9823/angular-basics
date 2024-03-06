@@ -317,7 +317,7 @@ right: -50px;
   background-color: #127ACA;
   color: white;
   height: 40px;
-  width: 194px;
+  min-width: 194px;
 }
 
 .project-container {
@@ -326,4 +326,10 @@ right: -50px;
   margin: 1em;
   gap: 16px;
   border: 1px solid #C5EE00;
+}
+
+.project-name {
+  width: 160px;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
 }

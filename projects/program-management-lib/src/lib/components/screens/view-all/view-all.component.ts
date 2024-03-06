@@ -54,7 +54,9 @@ export class ViewAllComponent implements OnInit {
         showLoading: true,
       },
     });
-    const userId = this.loggedUser.id;
+    const userId = this.loggedUser ? this.loggedUser.id : null;
+
+    if (userId !== null) {
 
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
@@ -71,7 +73,7 @@ export class ViewAllComponent implements OnInit {
           const isLastPage = this.currentPage === this.PAGES;
             
           // Set the visibility of the "Back" card based on the last page
-          this.showBackCard = isLastPage && this.programs.length > 0;
+          this.showBackCard =  this.programs.length > 0;
           dialogRef.close(); 
 
         },
@@ -79,6 +81,9 @@ export class ViewAllComponent implements OnInit {
           console.error('Error fetching programs:', error);
         }
       );
+    } else {
+      dialogRef.close();
+    }
   }
 
   applySearch() {
@@ -88,9 +93,10 @@ export class ViewAllComponent implements OnInit {
     }
   
     const lowercaseQuery = this.searchQuery.toLowerCase();
+    const userId = this.loggedUser ? this.loggedUser.id : null;
   
     // Use the entire list of programs for searching
-    this.programResourceService.getAllProgramUsingGET(0, /* Set a suitable large value for pageSize */)
+    this.programResourceService.getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
       .subscribe(
         (pageOfPrograms: PageOfGetProgramDTO) => {
           this.totalPrograms = pageOfPrograms.totalElements;
@@ -132,7 +138,7 @@ export class ViewAllComponent implements OnInit {
        
         dialogRef.close();
         this.fetchPrograms();
-        // this.router.navigateByUrl('/screens/program-management/dashboard');
+        this.router.navigateByUrl('/screens/program-management/view-my-programs');
       }
     });
   }

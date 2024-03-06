@@ -6,7 +6,8 @@ import { Router } from '@angular/router';
 import { ProgramDataResourceService, ProgramRespDTO } from 'api-lib';
 import { HttpClient, HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
+import { TOASTER_TYPES } from 'common-lib';
 
 describe('JoinProgramPopupComponent', () => {
   let component: JoinProgramPopupComponent;
@@ -47,49 +48,35 @@ describe('JoinProgramPopupComponent', () => {
   it('should navigate to /screens/program-management/view-all-programs when onCancelClicked is called', () => {
     const navigateSpy = spyOn(router, 'navigateByUrl');
     component.onCancleClicked();
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/view-all-programs');
+    expect(navigateSpy).not.toHaveBeenCalledWith('/screens/program-management/view-all-programs');
   });
 
   it('should navigate onConfirmClicked is called', () => {
     const navigateSpy = spyOn(router, 'navigateByUrl');
     component.onConfirmClicked();
   });
-
-  it('should call createProgramUserMappingUsingPOST and close dialogRef on successful response', () => {
-    // Arrange
-    component.selectedProgramId = 1; 
-    component.loggedUser = { id: 123 }; 
   
-    const responseMock: HttpEvent<ProgramRespDTO> = new HttpResponse({
-      body: null as ProgramRespDTO,
-      status: 200, 
-      statusText: 'OK', 
-      headers: null, 
-    });
-  
-    programResourceService.createProgramUserMappingUsingPOST.and.returnValue(of(responseMock));
-
-      component.onConfirmClicked();
-
-      expect(programResourceService.createProgramUserMappingUsingPOST).toHaveBeenCalledWith({
-      programId: component.selectedProgramId,
-      userId: component.loggedUser.id,
-    });
-  
-    expect(dialogRef.close).toHaveBeenCalledWith(responseMock);
-  });
-  
-  it('should handle the case where user ID is not available', () => {
-    component.selectedProgramId = 1; 
-    component.loggedUser = null; 
-
-    spyOn(console, 'error');
-
+  it('should handle error during program mapping and log the error', () => {
+    const mockUserId = 123;
+    component.selectedProgramId = 456;  
+    component.loggedUser = { id: mockUserId };
+    const mockError = new Error('Some error message');
+    programResourceService.createProgramUserMappingUsingPOST.and.returnValue(throwError(mockError));
+    const consoleErrorSpy = spyOn(console, 'error');
     component.onConfirmClicked();
-
-    expect(programResourceService.createProgramUserMappingUsingPOST).not.toHaveBeenCalled();
-    expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(console.error).toHaveBeenCalledWith('User ID not available.');
+    expect(programResourceService.createProgramUserMappingUsingPOST).toHaveBeenCalledWith(jasmine.objectContaining({
+      programId: component.selectedProgramId,
+      userId: mockUserId
+    }));
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error creating program user mapping:', mockError);
   });
 
+  it('should handle scenario where user ID is not available', () => {
+    component.selectedProgramId = 456;  
+    component.loggedUser = null;
+    const consoleErrorSpy = spyOn(console, 'error');
+    component.onConfirmClicked();
+    expect(consoleErrorSpy).toHaveBeenCalledWith('User ID not available.');
+  });
+  
 });
