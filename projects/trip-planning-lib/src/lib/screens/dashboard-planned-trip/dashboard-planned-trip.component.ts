@@ -4,6 +4,9 @@ import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { PlanTripControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import * as AtlasRest from "azure-maps-rest";
+import * as Atlas from "azure-maps-control";
+declare let FullscreenControl;
 
 @Component({
   selector: 'lib-dashboard-planned-trip',
@@ -33,6 +36,9 @@ export class DashboardPlannedTripComponent implements OnInit {
     { value: "20" },
     { value: "25" },
   ];
+  public allGeofenceMap: Atlas.Map;
+  public selectedPickupData;
+  public selectedDropData;
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -121,6 +127,7 @@ export class DashboardPlannedTripComponent implements OnInit {
   onEditClick(row) {
   }
 
+
   onDeleteClick(row) {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -152,6 +159,143 @@ export class DashboardPlannedTripComponent implements OnInit {
       } else {
       }
     });
+  }
+
+
+  public createRoute() {
+    //Use MapControlCredential to share authentication between a map control and the service module.
+    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
+
+    //Construct the RouteURL object
+    let routeURL = new AtlasRest.RouteURL(pipeline);
+
+    //Wait until the map resources are ready.
+
+    let dataSource = new Atlas.source.DataSource();
+    this.allGeofenceMap.sources.add(dataSource);
+
+    //Create the GeoJSON objects which represent the start and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.lng, this.selectedPickupData.lat]),
+      {
+        // title: "Pune",
+        // icon: "pin-blue"
+      });
+
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.lng, this.selectedDropData.lat]),
+      {
+        // title: "Pune",
+        // icon: "pin-round-blue"
+      });
+
+    //Add the data to the data source.
+    dataSource.add([startPoint, endPoint]);
+
+    //Create a layer for rendering the route line under the road labels.
+    this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+      strokeColor: '#2272B9',
+      strokeWidth: 5,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }), 'labels');
+
+    //Create a layer for rendering the start and end points of the route as symbols.
+    this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+      iconOptions: {
+        image: ['get', 'icon'],
+        allowOverlap: true,
+        ignorePlacement: true
+      },
+      textOptions: {
+        textField: ['get', 'title'],
+        offset: [0, 1.2]
+      },
+      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
+    }));
+
+    //Get the coordnates of the start and end points.
+    let coordinates = [
+      startPoint.geometry.coordinates,
+      endPoint.geometry.coordinates
+    ];
+
+    //Calculate a route.
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+      //Get the route data as GeoJSON and add it to the data source.
+      let data = directions.geojson.getFeatures();
+      dataSource.add(data);
+    });
+
+  }
+
+  // Load map 
+  public loadAllGeofenceMap(row) {
+
+    this.selectedPickupData = row.srcPlace;
+    this.selectedDropData = row.destination;
+    
+    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
+      center: [parseFloat(this.selectedPickupData.lng), parseFloat(this.selectedPickupData.lat)],
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      zoom: 5,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+      }
+    });
+    this.allGeofenceMap.events.add('load', () => {
+      this.allGeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+      this.allGeofenceMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+    });
+    this.allGeofenceMap.events.add('ready', () => {
+      this.allGeofenceMap.markers.clear();
+      this.AddMarkers(this.selectedPickupData, 'Start Location');
+      this.AddMarkers(this.selectedDropData, 'Destination');
+      this.createRoute();
+    });
+  }
+
+  public AddMarkers(element, locationType) {
+    const markerColor = 'Blue';
+    let markers = new Atlas.HtmlMarker({
+      position: [element.lng, element.lat],
+      htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+      pixelOffset: [5, -18],
+      draggable: false,
+      popup: new Atlas.Popup({
+        content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.location} </div>`,
+        pixelOffset: [0, -30]
+      }),
+    });
+
+    this.allGeofenceMap.events.add('click', markers, () => {
+      this.onClickMarker();
+    });
+    this.allGeofenceMap.events.add('mouseover', markers, () => {
+      markers.togglePopup();
+    });
+    this.allGeofenceMap.markers.add(markers);
+  }
+
+
+  public onClickMarker() {
+    console.log('marker click');
+  }
+
+  public closeMap() {
+    // this.allGeofenceMap.popups.clear();
+    // this.allGeofenceMap.markers.clear();
+    // this.allGeofenceMap.sources.clear();
+    this.allGeofenceMap.clear();
   }
 
 }

@@ -352,3 +352,111 @@
     }
   }
 }
+
+// show map css starts here
+.globe-img {
+	opacity: 0.6;
+	width: 22px;
+}
+
+.map-section {
+	position: fixed;
+	z-index: 99999999;
+
+	.example-sidenav-container {
+		/* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+		flex: 1;
+	}
+
+	.example-is-mobile .example-sidenav-container {
+		/* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+		flex: 1 0 auto;
+	}
+
+	.devices-count {
+		display: flex;
+		border: 0px;
+		border-radius: 0px;
+		text-align: center;
+		box-sizing: border-box;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		padding: 12px;
+		gap: 14px;
+		width: 100%;
+		height: 70px;
+		background: #1F2327;
+		border-bottom: 1px solid #6A7987;
+		flex: none;
+		order: 0;
+		align-self: stretch;
+		flex-grow: 0;
+		padding-top: 22px;
+		color: #FFF;
+	}
+
+	#allgeofenceMap {
+		height: 100%;
+		width: 100%;
+	}
+
+	::ng-deep {
+		.pin {
+			width: 18px;
+			height: 18px;
+			border-radius: 50% 50% 50% 0;
+			position: absolute;
+			transform: rotate(-45deg);
+			left: 50%;
+			top: 50%;
+			margin: -20px 0 0 -20px;
+		}
+
+		.pin:after {
+			content: "";
+			width: 8px;
+			height: 8px;
+			margin: 5px 0 0 5px;
+			background: #fff;
+			position: absolute;
+			border-radius: 50%;
+		}
+
+		.pin {
+			width: 20px;
+			height: 20px;
+			border-radius: 50% 50% 50% 0;
+			position: absolute;
+			transform: rotate(-45deg);
+			left: 50%;
+			top: 50%;
+			margin: -20px 0 0 -20px;
+			border: 2px solid rgb(85, 82, 82);
+		}
+
+		.bounce {
+			animation-name: bounce;
+			animation-fill-mode: both;
+			animation-duration: 1s;
+		}
+
+		.mat-drawer-backdrop.mat-drawer-shown {
+			background-color: rgba(0, 0, 0, 0.6);
+			right: 0;
+			position: fixed;
+		}
+
+		.mat-drawer {
+			background-color: #1F2327;
+			width: 950px;
+			z-index: 9999999 !important;
+		}
+
+		.mat-drawer-container {
+			display: contents !important;
+		}
+	}
+}
