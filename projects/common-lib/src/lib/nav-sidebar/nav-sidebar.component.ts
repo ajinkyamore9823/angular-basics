@@ -70,21 +70,6 @@ export class NavSidebarComponent implements OnInit {
     });
     this.navItems = this.navItems.filter(item => item !== null);
 
-    // this.navItems.push({
-    //   children: [
-    //     {
-    //       link: "/screens/trip-planning/assign-trip",
-    //       mode: 20,
-    //       tooltip: "Trip Planning",
-    //       authorities:['sdsdsdsds']
-    //     }
-    //   ],
-    //   img: "assets/img/Trip-planning-menu.png",
-    //   mode: 12,
-    //   showMenu: false,
-    //   tooltip: "Trip planning module"
-    // })
-
   }
 
   checkLocalStorage(item) {

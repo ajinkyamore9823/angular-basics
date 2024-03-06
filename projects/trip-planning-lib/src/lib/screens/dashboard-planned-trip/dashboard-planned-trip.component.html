@@ -1,0 +1,249 @@
+<base-layout [pageTitle]="'View Planned trips'" [breadcrumb]="'Trip Management > View Planned trips'">
+
+    <div class="tab-outer-div">
+        <div class="tab-inner-div">
+            <button class="primary-button" (click)="onCreateTripClick()">
+                CREATE TRIP
+            </button>
+        </div>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+        </tabs>
+    </div>
+
+    <div class="page-container">
+
+        <div class="table-container-top">
+            <div class="table-container">
+                <div class="table-wrapper-trip-dashboard" #wrapper>
+
+                    <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]"
+                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
+                        [footerHeight]="50" rowHeight="auto" columnWidth="30px">
+
+                        <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
+                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+                                <div class="inner-table">
+
+                                    <div class="view-all-btn">
+                                        <span class="span-cursor">View All</span>
+                                    </div>
+
+                                    <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
+                                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
+                                        [footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
+
+                                        <ngx-datatable-column prop="make" name="Make and model" [draggable]="false"
+                                            [resizeable]="false" [sortable]="false">
+
+                                            <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                                {{value}} {{row.model}}
+                                            </ng-template>
+
+
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column prop="registrationNo" name="Registration No"
+                                            [draggable]="false" [resizeable]="false" [sortable]="false">
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column prop="vin" name="Vin" [draggable]="false"
+                                            [resizeable]="false" [sortable]="false">
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false"
+                                            [resizeable]="false" [sortable]="false">
+                                            <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
+                                                <div class="col-12 driver-div">
+                                                    <span class="col-4 driver-span"> {{value}} </span>
+                                                    <span class="driver-span"> | </span>
+                                                    <span class="change-driver-btn" (click)="onDriverChange(row,row1)">
+                                                        Change Driver </span>
+                                                </div>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+
+                                    </ngx-datatable>
+
+                                </div>
+                            </ng-template>
+                        </ngx-datatable-row-detail>
+
+                        <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+                            [canAutoResize]="false">
+                            <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
+                                <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row"
+                                    class="table-icon">
+                                    <img src="assets/img/icon/Add-icon.png" alt="">
+                                </span>
+                                <span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row"
+                                    class="table-icon">
+                                    <img src="assets/img/icon/Minus.png" alt="">
+                                </span>
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripName" name="Trip Name" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                <div class="col-12 dot-status">
+                                    <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
+                                    <span class=""> {{value}} </span>
+                                </div>
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                <div *ngIf="value">{{ value | date : "medium"}}</div>
+                                <div *ngIf="!value">-</div>
+                            </ng-template>
+
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <span class="action-btn-row">
+                                    <img (click)="onEditClick(row)" class="span-cursor edit-btn"
+                                        src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+                                    <img (click)="onDeleteClick(row)" class="span-cursor"
+                                        src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                                </span>
+                            </ng-template>
+
+                        </ngx-datatable-column>
+
+
+                    </ngx-datatable>
+                </div>
+
+                <div class="row-sb p-3 mt-3 vcenter page-container-top">
+                    <div class="page-size-container">
+                        <span class="page-size-title">Row per page</span>
+                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                        </app-dropdown>
+                    </div>
+                    <div class="px-3" *ngIf="PAGES > 1">
+                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                            (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+                        </pagination>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="trip-dashboard-bottom-container col-12">
+
+            <div class="left-container col-7">
+                <div class="top-row">
+                    <span>
+                        Vehicle Comprehensive Metrics
+                    </span>
+                    <span>
+                        <button class="primary-button">
+                            View More
+                        </button>
+                    </span>
+                </div>
+                <div class="col-12 row-two">
+                    <div class="col-4 vehicle-img">
+                        <div> <img src="/assets/img/Frame.png" alt=""></div>
+                        <div class="label-class"> Total Vehicles</div>
+                        <div class="count"> 200 </div>
+                    </div>
+                    <div class="row-two-col-two col-4">
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Distance Covered</div>
+                            <div class="value-class">5000 miles</div>
+                        </div>
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Total Trips</div>
+                            <div class="value-class">1000</div>
+                        </div>
+                        <div class="value-box ">
+                            <div class="label-class">Total Energy Consumption</div>
+                            <div class="value-class">5000 kWh</div>
+                        </div>
+                    </div>
+                    <div class="row-two-col-three col-4">
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Total Stationary Time</div>
+                            <div class="value-class">200 hours</div>
+                        </div>
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Total Charging Time</div>
+                            <div class="value-class">150 hours</div>
+                        </div>
+                        <div class="value-box ">
+                            <div class="label-class">Total Moving Time</div>
+                            <div class="value-class">500 hours</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="right-container col-5">
+                <div class="top-row">
+                    <span>
+                        Drivers Comprehensive Metrics
+                    </span>
+                    <span>
+                        <button class="primary-button">
+                            View More
+                        </button>
+                    </span>
+                </div>
+                <div class="col-12 row-two">
+                    <div class="col-5 vehicle-img">
+                        <div> <img src="/assets/img/truck-driver.png" alt=""></div>
+                        <div class="label-class"> Total Drivers</div>
+                        <div class="count"> 100 </div>
+                    </div>
+                    <div class="row-two-col-three col-7">
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Driver's Score</div>
+                            <div class="value-class">9.1/10</div>
+                        </div>
+                        <div class="value-box border-bottom-class">
+                            <div class="label-class">Delivery Time Window</div>
+                            <div class="value-class">100 hours</div>
+                        </div>
+                        <div class="value-box ">
+                            <div class="label-class">Total deliveries</div>
+                            <div class="value-class">4000</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</base-layout>

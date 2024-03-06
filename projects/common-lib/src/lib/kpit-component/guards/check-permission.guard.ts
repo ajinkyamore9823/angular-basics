@@ -31,8 +31,8 @@ export class CheckPermissionGuard implements CanActivate {
     let userAuthority = this.userPermissionSerive.checkAuthority(
       route.data?.requiredPermission
     );
-    return checkMenuGroup && route.data?.requiredPermission
+    return checkMenuGroup && (route.data?.requiredPermission
       ? userAuthority
-      : true;
+      : true);
   }
 }

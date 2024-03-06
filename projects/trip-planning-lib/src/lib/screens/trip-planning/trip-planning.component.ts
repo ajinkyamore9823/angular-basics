@@ -7,6 +7,7 @@ import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
+import { Router } from "@angular/router";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -79,7 +80,7 @@ export class TripPlanningComponent implements OnInit {
   ];
 
   selectedFilters = [];
-
+  allFilterNameArray = [];
   filterApiRes = [];
 
   filterApiResponseOriginal = this.filterApiRes;
@@ -89,8 +90,8 @@ export class TripPlanningComponent implements OnInit {
 
   typeOneWay = 'oneway';
   typeReturn = 'return';
-  typeCar = 'car';
-  typeTruck = 'truck';
+  typeCar = 'Car';
+  typeTruck = 'Truck';
 
 
   constructor(
@@ -98,7 +99,8 @@ export class TripPlanningComponent implements OnInit {
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
-    private planTripControllerService:PlanTripControllerService
+    private planTripControllerService: PlanTripControllerService,
+    private route : Router
   ) { }
 
   ngOnInit(): void {
@@ -132,12 +134,12 @@ export class TripPlanningComponent implements OnInit {
 
   }
 
-  onInputChange(e){
+  onInputChange(e) {
     this.searchText = e;
-    if(!e.length){
+    if (!e.length) {
       this.getVinList();
     }
-    
+
   }
 
   manageFilter() {
@@ -217,16 +219,39 @@ export class TripPlanningComponent implements OnInit {
 
   toggleSelection(event, element, parentObj, ind) {
 
-    let indexOfParam = this.selectedFilters[ind][parentObj.filterName].indexOf(element.paramName)
-    if (indexOfParam === -1) {
-      this.selectedFilters[ind][parentObj.filterName].push(element.paramName);
-    } else {
-      this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam, 1);
+    //select All case
+    if (this.allFilterNameArray.includes(element.paramName)) {
+
+      //add all element in array
+      if (event.checked) {
+        this.selectedFilters[ind][parentObj.filterName] = [];
+        parentObj.filterParameters.forEach(ele => {
+          this.selectedFilters[ind][parentObj.filterName].push(ele.paramName);
+        });
+      } else {
+        //blank array on selectAll uncheck
+        this.selectedFilters[ind][parentObj.filterName] = [];
+      }
+
     }
+    //this is on normal filter click case
+    else {
 
+      //remove selectAll on click of normal filter check
+      let indexOfSelectAll = this.selectedFilters[ind][parentObj.filterName].indexOf(parentObj.filterName)
+      if (indexOfSelectAll !== -1) {
+        this.selectedFilters[ind][parentObj.filterName].splice(indexOfSelectAll, 1);
+      }
+
+      //Add or remove checkbox from array on click
+      let indexOfParam = this.selectedFilters[ind][parentObj.filterName].indexOf(element.paramName)
+      if (indexOfParam === -1) {
+        this.selectedFilters[ind][parentObj.filterName].push(element.paramName);
+      } else {
+        this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam, 1);
+      }
+    }
     console.log(this.selectedFilters);
-
-
   }
 
 
@@ -339,7 +364,7 @@ export class TripPlanningComponent implements OnInit {
   onAssignClick() {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     console.log(this.fromDate);
-    
+
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
     let obj = {
@@ -366,11 +391,10 @@ export class TripPlanningComponent implements OnInit {
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-
-      console.log(res);
       let successMessage = "Trip planned and Vehicles assigned successfully";
       let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
       this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+      this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
     })
 
@@ -378,8 +402,8 @@ export class TripPlanningComponent implements OnInit {
 
   onRowCheckboxClick(item) {
     let ind = this.selectedVins.indexOf(item.vin);
-    let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin );
-    
+    let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin);
+
     if (ind !== -1) {
       this.selectedVins.splice(ind, 1);
     } else {
@@ -387,10 +411,10 @@ export class TripPlanningComponent implements OnInit {
     }
 
 
-    if(indexOfDriver !== -1){
+    if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(ind, 1);
-    }else {
-      this.selectedVinsAndDriver.push({vin: item.vin, driverId:item.driverId});
+    } else {
+      this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
     }
 
   }
@@ -401,16 +425,25 @@ export class TripPlanningComponent implements OnInit {
     this.getVinList();
   }
 
-  onApplyFilterClick() {
+  getFilterString() {
     const convertedFilters: string[] = [];
     let multipleFiltersWithItems = 0;
+
+    let ind = this.selectedFilters.map(ele => ele.filterName).indexOf('vehicle_type');
+    if (ind !== -1) {
+      this.selectedFilters[ind].vehicle_type = [this.vehicleForm.controls['vehicleType'].value];
+    }
 
     this.selectedFilters.forEach(filter => {
       const filterKeys = Object.keys(filter).filter(key => key !== "filterName");
       if (filterKeys.length > 0 && (filter[filterKeys[0]] as string[]).length > 0) {
         const filterString = filterKeys.map(key => {
           if (Array.isArray(filter[key])) {
-            const values = filter[key].map(value => `"${value}"`).join(",");
+            const values = filter[key].map(value => {
+              if(!this.allFilterNameArray.includes(value)){
+               return `"${value}"`
+              }
+              }).join(",");
             return `{"${key}":{"$in":[${values}]}}`;
           } else {
             const value = filter[key].charAt(0).toUpperCase() + filter[key].slice(1);
@@ -428,29 +461,29 @@ export class TripPlanningComponent implements OnInit {
     } else {
       finalString = convertedFilters.join(",");
     }
-    console.log(finalString);
     // const arr = finalString.split('"');
     // let finalStr = arr.join('\\"');
     console.log(finalString);
-
-
-    this.CURR_PAGE = 1;
-    this.getVinList(finalString);
+    return finalString;
   }
 
 
-  
+  onApplyFilterClick() {
+    this.CURR_PAGE = 1
+    this.getVinList()
+  }
+
 
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
     this.getVinList();
   }
 
-  getVinList(filterCriteria?:any) {
+  getVinList() {
 
-    // this.rows = [];
-    let filterCriteriaFinalStr = '';
-    if(filterCriteria){
+    let filterCriteria = this.getFilterString();
+    let filterCriteriaFinalStr = `{\"vehicle_type\":{\"$in\":[\"${this.vehicleForm.controls['vehicleType'].value}\"]}}`;
+    if (filterCriteria) {
       filterCriteriaFinalStr = filterCriteria;
     }
 
@@ -458,7 +491,7 @@ export class TripPlanningComponent implements OnInit {
       filterCriteria: filterCriteriaFinalStr,
     }
 
-    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE-1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
+    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
       console.log(res);
       this.rows = res.content;
       this.PAGES = res.totalPages;
@@ -618,94 +651,38 @@ export class TripPlanningComponent implements OnInit {
 
   getMasterFilter() {
 
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res: any) => {
+      this.allFilterNameArray = [];
+      res.vehicleFilterDetails.forEach(ele => {
+        let obj = {
+          paramId: 0,
+          paramName: ele.filterName,
+          paramDisplayName: "All " + ele.filterDisplayName,
+          vehicleCount: 0,
+          isActive: true
+        }
+        let count = 0;
+        ele.filterParameters.forEach(filterObj => {
+          count = count + filterObj.vehicleCount;
+        });
 
-    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res:any) => {
-      console.log(res);
+        obj.vehicleCount = count;
+        //add All type filter at 1st position
+        ele.filterParameters.unshift(obj)
+
+        //total filter array
+        this.allFilterNameArray.push(ele.filterName)
+      })
+
       this.filterApiRes = res.vehicleFilterDetails;
+      console.log('after', this.filterApiRes, this.allFilterNameArray);
       this.createFilterArr();
       this.isFindBtnClick = true;
     });
 
-    // this.filterApiRes = [
-    //   {
-    //     filterName: "vehicle_types",
-    //     filterDisplayName: "Vehicle Type",
-    //     filterOrder: "1",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "car",
-    //         paramDisplayName: "car",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 5,
-    //         paramName: "truck",
-    //         paramDisplayName: "truck",
-    //         isActive: true,
-    //       },
-    //     ],
-    //   },
-
-    //   {
-    //     filterName: "vehicle_model_types",
-    //     filterDisplayName: "Car Type",
-    //     filterOrder: "2",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "Hatchback",
-    //         paramDisplayName: "Hatchback",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 2,
-    //         paramName: "Sedan",
-    //         paramDisplayName: "Sedan",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 3,
-    //         paramName: "SUV",
-    //         paramDisplayName: "SUV",
-    //         isActive: false,
-    //       },
-    //     ],
-    //   },
-
-    //   {
-    //     filterName: "vehicle_fuel_types",
-    //     filterDisplayName: "Fuel Type",
-    //     filterOrder: "3",
-    //     filterParameters: [
-    //       {
-    //         paramId: 1,
-    //         paramName: "electric",
-    //         paramDisplayName: "electric",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 2,
-    //         paramName: "petrol",
-    //         paramDisplayName: "petrol",
-    //         isActive: true,
-    //       },
-    //       {
-    //         paramId: 3,
-    //         paramName: "diesel",
-    //         paramDisplayName: "diesel",
-    //         isActive: false,
-    //       },
-    //     ],
-    //   },
-    // ];
-
-    // this.createFilterArr();
-
-
   }
 
-  searchBtnClick(){    
+  searchBtnClick() {
     this.getVinList();
   }
 

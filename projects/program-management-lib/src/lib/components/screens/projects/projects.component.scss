@@ -1,0 +1,369 @@
+//@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+
+body {
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+  
+  .dashbord-rows {
+    background-color: rgba(41, 61, 74, 0.46);
+    margin-top: 2%;
+    border-radius: 12px;
+  }
+  
+  .dashbord-inside-row {
+    padding: 2%;
+    padding-left: 3%;
+  }
+  
+  ::ng-deep .mat-step-icon-content {
+    display: flex;
+  }
+  
+  
+  
+  // ::ng-deep  .mat-step-text-label {
+  //   color: #FFF !important;
+  // }
+  
+  // ::ng-deep .pie-grid .percent-label {
+  //   // fill: white;
+  //   color: #FFFFFF;
+  //   font-family: 'Helvetica NeueBold';
+  //   font-size: 20px;
+  //   font-weight: 500;
+  //   letter-spacing: 0;
+  //   line-height: 24px;
+  //   text-align: center;
+  // }
+  ::ng-deep .ngx-charts .label {
+    fill: #BBBDC0 !important;
+    font-size: 16px !important;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    letter-spacing: 0.86px;
+    line-height: 22px;
+  }
+  
+  ::ng-deep .tick text {
+    fill: #A4A4A4;
+  }
+  
+  ::ng-deep .ngx-charts-outer .ngx-charts {
+    float: left;
+    overflow: visible;
+    margin-bottom: 5.5%;
+  }
+  
+  // ::ng-deep .mat-stepper-horizontal-line.ng-tns-c589-2.ng-star-inserted {
+  //   margin-top: 10px;
+  // }
+  
+  
+  // .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after{
+  //   margin-top: 10px;
+  // }
+  
+  
+  .search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    width: 70%;
+    /* Adjust the width as needed, this is just an example */
+    max-width: 400px;
+    /* You can set a max-width if necessary */
+    height: 48px;
+    // margin-right: auto;
+  }
+  
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin-right: 4px;
+  }
+  
+  .search-input {
+    background: transparent;
+    outline: none;
+    border: none;
+    color: var(--text);
+    width: 100%;
+  }
+  
+  .stepper-section {
+    max-width: 100%;
+    flex: 1;
+    margin-top: 20px;
+    margin-bottom: 0px;
+    margin-left: 40px;
+  
+    ::ng-deep {
+      .mat-stepper-horizontal-line {
+        margin-top: 10px;
+      }
+    }
+  
+    ::ng-deep .mat-step-header .mat-step-label {
+      color: white;
+    }
+  
+    ::ng-deep .mat-step-header .mat-step-icon {
+      color: rgba(202, 197, 197, 0.54);
+      background-color: transparent !important;
+    }
+  
+    ::ng-deep .mat-step-header .mat-step-icon-state-done,
+    .mat-step-header .mat-step-icon-state-edit {
+      // background-color: #C1D82F !important;
+      background-color: transparent !important;
+      color: #2695DF;
+    }
+  
+    ::ng-deep .mat-step-header .mat-step-icon-selected {
+      background-color: transparent !important;
+      color: grey;
+    }
+  
+    ::ng-deep .mat-horizontal-stepper-header {
+      pointer-events: none !important;
+    }
+
+    .fa-dot-circle-o {
+      font-size: 25px;
+    }
+  }
+  
+  .content-wrapper {
+  
+    ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+    ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+    ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+    ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+      top: 10px !important;
+      width: calc(50% - 12px);
+    }
+  }
+  
+  .project-blocks {
+    display: block;
+    padding: 0 25px;
+  }
+  
+  .vertical-line {
+    border-left: 2px solid #fff;
+    /* Adjust the color and width as needed */
+    height: 188px;
+    /* Adjust the height as needed */
+    margin: 0;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+  
+  /* Add this to your component's CSS file or global styles */
+  .disabled-button {
+    background-color: #127ACA;
+    /* Set the desired background color when disabled */
+    color: white;
+    margin-right: auto;
+    border-radius: 5px;
+    height: 40px;
+    width: 120px;
+    border: none;
+    opacity: 0.5;
+    /* Set the desired opacity for the faded appearance */
+    cursor: not-allowed;
+    /* Change cursor to indicate the button is not clickable */
+  }
+
+  .button-container1{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 20px; /* Adjust margin as needed */
+  }
+  .button-container2{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 20px; /* Adjust margin as needed */
+  }
+
+  .status-row {
+    background-color: transparent; // Preserving original style, adjust as needed
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 3vw;
+  }
+
+  .total-projects-title {
+    color: #BBBDC0; 
+    font-family: 'Helvetica Neue'; 
+    font-size: 18px; 
+    letter-spacing: 0.86px; 
+    line-height: 22px;
+  }
+  
+  .total-projects-div {
+    padding-right: 2vw;
+  }
+  
+  .total-projects-value {
+    font-size: 40px;
+    padding-top: 10px;
+  }
+
+  .divider {
+    border-left: 2px solid #fff;
+    /* Adjust the color and width as needed */
+    height: 20vh;
+    /* Adjust the height as needed */
+    margin: 0;
+    padding: 0;
+  }
+
+  .charts-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; 
+  }
+@media (min-width: 768px) {
+    .charts-container {
+      flex-direction: row;
+    }
+  }
+
+  .chart {
+    flex: 1;
+    min-width: 250px; 
+    margin: 0 10px;
+    position: relative;
+    .ngx-charts {
+        height: 150px; // Adjust as needed
+    }
+    ::ng-deep .ngx-charts-outer .ngx-charts {
+      float: left;
+      overflow: visible;
+      margin-bottom: 0%;
+    }
+    .chart-label {
+        margin-top: 70px;
+        color: white;
+        font-size: 24px;
+        position: absolute;
+        top: 0;
+right: -50px;
+        &:nth-child(2) {
+            margin-right: 550px;
+        }
+        &:last-child {
+            margin-right: 70px;
+        }
+    }
+  }
+
+  .create-project-title {
+    font-family: 'Helvetica Neue Medium';
+    font-size: 30px;
+    color: #FFFFFF;
+    letter-spacing: 0.77px;
+    line-height: 30px;
+  }
+  
+  .new-application-button {
+    background-color: #127ACA;
+    color: white;
+    margin-right: 10px;
+    height: 40px;
+    width: 194px;
+  }
+
+  .create-new-version-button {
+    background-color: #127ACA;
+    color: white;
+    margin-right: 50px;
+    border-radius: 5px;
+    height: 40px;
+    width: 194px;
+    border: none;
+  }
+  
+  .add-program-button {
+    background-color: #127ACA;
+    color: white;
+    height: 40px;
+    min-width: 194px;
+  }
+
+  .style {
+    background-color: rgba(41, 61, 74, 0.46);
+    border-radius: 8px;
+    margin: 1em;
+    gap: 16px;
+  }
+  
+  .blue-background {
+    background-color: #202B37;
+    border: 1px solid #C5EE00;
+    margin-bottom: 25px;
+  }
+
+  .cards-wrapper {// display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .cards {
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .mat-card {
+    // width: 300px;
+    background-color: #6684FF;
+    height: 120px;
+    margin-top: 30px;
+    border-radius: 10px;
+  }
+  
+  .card-wrapper-blue-bg .mat-card {
+    background-color: #13496D;
+    border-left: 5px solid #15CB35;
+    padding: 0;
+  }
+  
+  .mat-card-content {
+    text-align: center;
+    font-size: 17px;
+  }
+  
+  .mat-card-footer {
+    text-align: center;
+    // margin-top: 40px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  
+  .card-wrapper-blue-bg .mat-card-content {
+    text-align: left;
+    font-weight: 700;
+    padding: 15px;
+    border-bottom: 1px solid #807e7e91;
+  }
+  
+  .card-wrapper-blue-bg .mat-card-footer {
+    text-align: left;
+    font-weight: 400;
+    margin: 0;
+    padding: 15px;
+    padding-top: 0;
+  }
+  
+  
+ 

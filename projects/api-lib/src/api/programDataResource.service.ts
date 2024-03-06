@@ -19,13 +19,15 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 import { CreateProgramDTO } from '../model/createProgramDTO';
+import { CreateProgramUserDTO } from '../model/createProgramUserDTO';
 import { GetProgramDTO } from '../model/getProgramDTO';
 import { PageOfGetProgramDTO } from '../model/pageOfGetProgramDTO';
 import { ProgramRespDTO } from '../model/programRespDTO';
+import { ProjectProgramMappingDTO } from '../model/projectProgramMappingDTO';
+import { ThisModelUsedAsRequestToModifyPrjectAndProgramMapping } from '../model/thisModelUsedAsRequestToModifyPrjectAndProgramMapping';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { ProjectProgramMappingDTO } from '../model/projectProgramMappingDTO';
 
 
 @Injectable()
@@ -43,7 +45,7 @@ export class ProgramDataResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
+this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt';
     }
 
     /**
@@ -211,20 +213,187 @@ export class ProgramDataResourceService {
         );
     }
 
-     /**
+    /**
      * This api endpoint will create program and project mapping data.
      * 
      * @param programMappingData programMappingData
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-     public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
-     public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
-     public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
-     public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
+    public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
+    public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
+    public createProgramProjectMappingDataUsingPOST(programMappingData: ProjectProgramMappingDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (programMappingData === null || programMappingData === undefined) {
+            throw new Error('Required parameter programMappingData was null or undefined when calling createProgramProjectMappingDataUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/program/mapping`,
+            programMappingData,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+
+    /**
+     * This api endpoint will add  program data to user.
+     * 
+     * @param progrmaUserMapping progrmaUserMapping
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createProgramUserMappingUsingPOST(progrmaUserMapping: CreateProgramUserDTO, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
+    public createProgramUserMappingUsingPOST(progrmaUserMapping: CreateProgramUserDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
+    public createProgramUserMappingUsingPOST(progrmaUserMapping: CreateProgramUserDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
+    public createProgramUserMappingUsingPOST(progrmaUserMapping: CreateProgramUserDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (progrmaUserMapping === null || progrmaUserMapping === undefined) {
+            throw new Error('Required parameter progrmaUserMapping was null or undefined when calling createProgramUserMappingUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/program/join`,
+            progrmaUserMapping,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * This api endpoint will return the list of all programs
+     * 
+     * @param mapped mapped
+     * @param userId userId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllProgramByUserMappingUsingGET(mapped: boolean, userId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfGetProgramDTO>;
+    public getAllProgramByUserMappingUsingGET(mapped: boolean, userId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfGetProgramDTO>>;
+    public getAllProgramByUserMappingUsingGET(mapped: boolean, userId: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfGetProgramDTO>>;
+    public getAllProgramByUserMappingUsingGET(mapped: boolean, userId: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (mapped === null || mapped === undefined) {
+            throw new Error('Required parameter mapped was null or undefined when calling getAllProgramByUserMappingUsingGET.');
+        }
+
+        if (userId === null || userId === undefined) {
+            throw new Error('Required parameter userId was null or undefined when calling getAllProgramByUserMappingUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (mapped !== undefined && mapped !== null) {
+            queryParameters = queryParameters.set('mapped', <any>mapped);
+        }
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+        if (userId !== undefined && userId !== null) {
+            queryParameters = queryParameters.set('userId', <any>userId);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfGetProgramDTO>(`${this.basePath}/api/programs/user`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+     /**
+     * This api endpoint will modify program and project mapping data.
+     * 
+     * @param programMappingData programMappingData
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
  
          if (programMappingData === null || programMappingData === undefined) {
-             throw new Error('Required parameter programMappingData was null or undefined when calling createProgramProjectMappingDataUsingPOST.');
+             throw new Error('Required parameter programMappingData was null or undefined when calling updateProgramProjectMappingDataUsingPUT.');
          }
  
          let headers = this.defaultHeaders;
@@ -247,7 +416,7 @@ export class ProgramDataResourceService {
              headers = headers.set('Content-Type', httpContentTypeSelected);
          }
  
-         return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/program/mapping`,
+         return this.httpClient.put<ProgramRespDTO>(`${this.basePath}/api/program/mapping`,
              programMappingData,
              {
                  withCredentials: this.configuration.withCredentials,
@@ -257,5 +426,4 @@ export class ProgramDataResourceService {
              }
          );
      }
-
 }
