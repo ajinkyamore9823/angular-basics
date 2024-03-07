@@ -7,7 +7,7 @@ import {
 import { MatDialog, MatDialogModule, MatDialogRef, } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
-import { FileUploadRequestResourceService } from 'api-lib';
+import { FileUploadRequestResourceService, AccountResourceService } from 'api-lib';
 import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
@@ -116,7 +116,8 @@ describe('NewPackagesScreenComponent', () => {
         {
           provide: PackageDataResourceService,
           useFactory: packageDataResourceServiceStub
-        }
+        },
+        AccountResourceService
       ]
     });
     fixture = TestBed.createComponent(NewPackagesScreenComponent);
