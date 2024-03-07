@@ -1,20 +1,20 @@
 <base-layout [pageTitle]="'Fleet Overview'" [breadcrumb]="'Fleet Overview'">
-      <div class="container p-0 m-0" style="max-width: 100%;">
+      <div class="container m-0" style="max-width: 100%;">
             <div class="component-1">
                   <div class="main">
                         <div class="header-top"
                               style="width: 100%;height: 56px;background-color: rgba(41,61,74,0.46);border-radius: 5px;display: flex;">
                               <div
-                                    style="text-align: center;margin-top: 15px;width:115px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;opacity:0.5;flex:none;order:0;flex-grow:0;">
+                                    style="text-align: center;;width:115px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;opacity:0.5;flex:none;order:0;flex-grow:0;">
                                     Total Fleets </div>
                               <span
-                                    style="margin-top: 15px;width:21px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;/*Insideautolayout*/flex:none;order:1;flex-grow:0;">3</span>
+                                    style="width:21px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;margin-left: 5px;/*Insideautolayout*/flex:none;order:1;flex-grow:0;">{{fleetList?.length}}</span>
                               <div
-                                    style="margin-top:20px;margin-left:35px;height:20px;font-family:'Work Sans';font-style:normal;font-weight:400;font-size:16px;line-height:16px;/*ActiveSelection*/color:#C1D82F;/*Insideautolayout*/flex:none;order:2;flex-grow:1;">
+                                    style="margin-left:35px;height:20px;font-family:'Work Sans';font-style:normal;font-weight:400;font-size:16px;line-height:16px;/*ActiveSelection*/color:#C1D82F;/*Insideautolayout*/flex:none;order:2;flex-grow:1;">
                                     View All</div>
                               <div
-                                    style="display:flex;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;margin-right:15px">
-                                    <app-dropdown style="margin-top: 15px;width: 250px;" [options]="deviceTypeOptions"
+                                    style="display:flex;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;">
+                                    <app-dropdown #trainedModel style="width: 250px;" [options]="fleetList"
                                           [key]="'fleetName'" [label]="selectedFleet?.fleetName"
                                           (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
                                           [value]=""></app-dropdown>
@@ -54,7 +54,7 @@
                                           </div>
                                           <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
                                                 style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;">
-                                                {{selectedFleet?.total}}</div>
+                                                {{selectedFleet?.vins?.length}}</div>
 
                                           <div>
                                                 <img src="assets/img/Frame.svg" />
@@ -72,17 +72,17 @@
                                           <div class="progress" style="margin-top: 10px;
                               margin-left: 27px;height: 9px;background-color: #e9ecef00;">
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('active','per')}"
+                                                      [ngStyle]="{'width': getPercent(vehicleStatusActive,'per')}"
                                                       style="border-radius: 4px;background-color: #135686;"
-                                                      aria-valuenow="getPercent('active')" aria-valuemin="0"
+                                                      (aria-valuenow)="getPercent(vehicleStatusActive)" aria-valuemin="0"
                                                       aria-valuemax="100"></div>
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('available','per')}" style="border-radius: 4px;background-color: #239237;
-;" aria-valuenow="getPercent('available')" aria-valuemin="0" aria-valuemax="100"></div>
+                                                      [ngStyle]="{'width': getPercent(vehicleStatusAvailableForDuty,'per')}" style="border-radius: 4px;background-color: #239237;
+;" (aria-valuenow)="getPercent(vehicleStatusAvailableForDuty)" aria-valuemin="0" aria-valuemax="100"></div>
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('unavailable','per')}"
+                                                      [ngStyle]="{'width': getPercent(vehicleStatusNotAvailable,'per')}"
                                                       style="border-radius: 4px;background-color:rgb(84, 98, 113)"
-                                                      aria-valuenow="getPercent('unavailable')" aria-valuemin="0"
+                                                      (aria-valuenow)="getPercent(vehicleStatusNotAvailable)" aria-valuemin="0"
                                                       aria-valuemax="100"></div>
                                           </div>
 
@@ -92,7 +92,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                             <div
                                                                   style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.active}}
+                                                                  {{vehicleStatusActive}}
                                                             </div>
                                                             <div
                                                                   style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
@@ -110,7 +110,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                             <div
                                                                   style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.available}}
+                                                                  {{vehicleStatusAvailableForDuty}}
                                                             </div>
                                                             <div
                                                                   style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
@@ -128,7 +128,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
                                                             <div
                                                                   style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.unavailable}}
+                                                                  {{vehicleStatusNotAvailable}}
                                                             </div>
                                                             <div
                                                                   style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
@@ -151,19 +151,19 @@
                                           <div class="progress" style="margin-top: 10px;
                               margin-left: 27px;height: 9px;background-color: #e9ecef00;">
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('upToDate','per')}"
+                                                      [ngStyle]="{'width': getPercent(maintenanceUpToDate,'per')}"
                                                       style="border-radius: 4px;background-color:#239237;"
                                                       aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('scheduled','per')}"
+                                                      [ngStyle]="{'width': getPercent(maintenanceScheduled,'per')}"
                                                       style="border-radius: 4px;background-color:#0096E5"
                                                       aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('due','per')}"
+                                                      [ngStyle]="{'width': getPercent(maintenanceDue,'per')}"
                                                       style="border-radius: 4px; background-color:#FFA400;"
                                                       aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
                                                 <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent('overDue','per')}"
+                                                      [ngStyle]="{'width': getPercent(maintenanceOverDue,'per')}"
                                                       style="border-radius: 4px;background-color:#DF1E16;"
                                                       aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
                                           </div>
@@ -174,7 +174,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                             <div
                                                                   style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.upToDate}}</div>
+                                                                  {{maintenanceUpToDate}}</div>
                                                             <div
                                                                   style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
                                                                   <svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -191,7 +191,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                             <div
                                                                   style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.scheduled}}</div>
+                                                                  {{maintenanceScheduled}}</div>
                                                             <div
                                                                   style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
                                                                   <svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -208,7 +208,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                             <div
                                                                   style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.due}}</div>
+                                                                  {{maintenanceDue}}</div>
                                                             <div
                                                                   style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
                                                                   <svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -225,7 +225,7 @@
                                                             style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
                                                             <div
                                                                   style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{selectedFleet?.overDue}}</div>
+                                                                  {{maintenanceOverDue}}</div>
                                                             <div
                                                                   style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
                                                                   <svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -288,7 +288,7 @@
                                                 (afterSelected)="afterSelectingDeviceType($event)"
                                                 [(showMenu)]="showMenu" [value]=""></app-dropdown>
                                     </div> -->
-                                    <div style="height: 175px;padding: 10px 0px;">
+                                    <div style="height: 240px;padding: 10px 0px;">
                                           <app-nested-collapsible-table [forSoftware]="false" [dataSource]='commandList'
                                                 id="tabl1">
                                           </app-nested-collapsible-table>
@@ -306,7 +306,7 @@
                                                 (afterSelected)="afterSelectingDeviceType($event)"
                                                 [(showMenu)]="showMenu" [value]=""></app-dropdown>
                                     </div> -->
-                                    <div style="height: 175px;padding: 10px 0px;">
+                                    <div style="height: 240px;padding: 10px 0px;">
                                           <app-nested-collapsible-table [forSoftware]="false"
                                                 [dataSource]='fleetAnalytics' id="tabl1">
                                           </app-nested-collapsible-table>
@@ -331,7 +331,7 @@
                                                       style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;border-right: 1px solid rgba(109,110,112,0.4);">
                                                       <div
                                                             style="font-family: 'Work Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;text-align: left;margin-left: 20px;">
-                                                            {{currentDistance}}</div>
+                                                            {{currentDistance | number : '1.2-2'}}</div>
                                                       <div
                                                             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;text-align:left;margin-left:22px;margin-top: 5px;">
                                                             <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -385,6 +385,11 @@
                                                 [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
                                                 [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel"
                                                 [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
+                                                <ng-template #tooltipTemplate let-model="model">
+                                                      <div style="padding: 10px 10px 0px 10px;">
+                                                            <h3>{{model.name}} - {{model.value | number : '1.2-2'}} miles</h3>
+                                                      </div>
+                                                </ng-template>
 
                                           </ngx-charts-bar-horizontal-2d>
                                     </div>
@@ -483,8 +488,7 @@
 
 
             </div>
-            <div class="rightCompo"
-                  style=" height:565px !important;padding: 1rem;background-color: rgba(41,61,74,0.46);border-radius: 5px;margin-top: 250px;margin-left: 15px;overflow: hidden;
+            <div class="rightCompo" style=" height:565px !important;padding: 1rem;background-color: rgba(41,61,74,0.46);border-radius: 5px;margin-top: 250px;margin-left: 15px;overflow: hidden;
                   width: min-content;">
 
                   <div class="top"
