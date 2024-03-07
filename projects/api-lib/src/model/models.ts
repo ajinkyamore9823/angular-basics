@@ -467,3 +467,7 @@ export * from './projectUpdateDTO';
 export * from './tokenRespDTO';
 export * from './binaryFileUpdateRequestDTO'
 export * from './projectProgramMappingDTO';
+export * from './createProgramUserDTO'
+export * from './thisModelUsedAsRequestToModifyPrjectAndProgramMapping'
+export * from './getProjectVersionDTO'
+export * from './binaryFileVersionDTO'

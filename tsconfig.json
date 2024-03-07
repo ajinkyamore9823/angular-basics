@@ -91,6 +91,14 @@
       "device-management-lib/*": [
         "dist/device-management-lib/*"
       ],
+      "program-management-lib": [
+        "dist/program-management-lib/program-management-lib",
+        "dist/program-management-lib"
+      ],
+      "project-management-lib": [
+        "dist/project-management-lib/project-management-lib",
+        "dist/project-management-lib"
+      ],
       "package-management-lib": [
         "dist/package-management-lib/package-management-lib",
         "dist/package-management-lib"

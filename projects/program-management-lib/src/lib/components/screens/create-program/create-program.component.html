@@ -1,0 +1,101 @@
+<base-layout
+  pageTitle="Programs"
+  breadcrumb="New Program >  Basic information"
+>
+  <div
+    class="container-fluid program-create-section py-4 px-5"
+    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll"
+  >
+    <creation-content-area [contentOptions]="contentOptions">
+      <mat-horizontal-stepper
+        [linear]="true"
+        #stepper
+        labelPosition="bottom"
+        style="max-width: 100%; flex: 1; margin-top: 20px; margin-bottom: 0px"
+        (selectionChange)="selectionChange($event)"
+      >
+        <mat-step [stepControl]="firstFormGroup">
+          <form
+            [formGroup]="firstFormGroup"
+            style="
+              padding: 40px 0px;
+              width: 100%;
+              display: flex;
+              justify-content: center;
+            "
+          >
+            <div class="details-container">
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="program_name">Program Name: </label>
+                  <input
+                    placeholder="Enter Program Name"
+                    id="program_name"
+                    formControlName="programName"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['programName'].hasError('minlength') || firstFormGroup.controls['programName'].hasError('maxlength')"
+                    class="error-message">
+                    Program Name must be between 3 and 250 characters.
+                  </mat-error>
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="email">Contact Person Email: </label>
+                  <input
+                    placeholder="help@mycompany.com"
+                    id="email"
+                    formControlName="email"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="description">Description: </label>
+                  <textarea
+                    placeholder="Add Description"
+                    id="description"
+                    formControlName="description"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  >
+                  </textarea>
+                  <mat-error *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')"
+                  class="error-message">
+                   Description must be between 3 and 500 characters.                  
+                 </mat-error>
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="locals">Program documentation URL: </label>
+                  <input
+                    placeholder="Select Locals"
+                    id="locals"
+                    formControlName="locals"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-step>
+      </mat-horizontal-stepper>
+    </creation-content-area>
+  </div>
+</base-layout>
+

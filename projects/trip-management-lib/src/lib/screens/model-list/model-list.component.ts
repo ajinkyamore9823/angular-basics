@@ -6,7 +6,7 @@ import * as Highcharts from 'highcharts';
   templateUrl: './model-list.component.html',
   styleUrls: ['./model-list.component.scss']
 })
-export class ModelListComponent implements OnInit,OnChanges {
+export class ModelListComponent implements OnInit, OnChanges {
 
   rows = [];
   @Input() selectedAlgorithm;
@@ -15,7 +15,7 @@ export class ModelListComponent implements OnInit,OnChanges {
   @Input() selectedBatteryTitle: any;
   @ViewChild('selectedBattery') selectedBattery: any;
   @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
-  selectedDate : any
+  selectedDate: any
   options: any;
   chartDataSOH: any
   selectedBatteryName: any;
@@ -24,24 +24,30 @@ export class ModelListComponent implements OnInit,OnChanges {
   rulPredictedResult: any = []
   sohActualResult: any = []
   sohPredictedResult: any = []
+  sohFeature: any = []
+  sohScore: any = []
+  rulFeature: any = []
+  rulScore: any = []
+  sohBaselineScore: any = []
+  rulBaselineScore: any = []
+  parameterImportance: any
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('trainedModel') trainModelDropdown: any;
 
-  constructor(private batteryRangeControllerService:BatteryRangeControllerService) { }
+  constructor(private batteryRangeControllerService: BatteryRangeControllerService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if(this.selectedBatteryTitle && this.selectedBattery){
+    if (this.selectedBatteryTitle && this.selectedBattery) {
       this.selectedBattery.setValue(this.selectedBatteryTitle);
     }
-    
-    if(this.datasetId){
+
+    if (this.datasetId) {
       this.getModelsList();
-    } 
+    }
   }
 
   ngOnInit(): void {
-    
   }
 
   onDatasetChange(event) {
@@ -55,6 +61,8 @@ export class ModelListComponent implements OnInit,OnChanges {
     this.refreshArray();
     this.createChartForSOH();
     this.createChartForRUL();
+    this.chartForSOHFeatureImportance();
+    this.chartForRULFeatureImportance();
   }
 
   getModelsList() {
@@ -72,6 +80,12 @@ export class ModelListComponent implements OnInit,OnChanges {
       this.createChartForSOH();
       this.createChartForRUL();
     }
+    if (this.sohScore.length) {
+      this.chartForSOHFeatureImportance();
+    }
+    if (this.rulScore.length) {
+      this.chartForRULFeatureImportance();
+    }
   }
 
   refreshArray() {
@@ -80,11 +94,18 @@ export class ModelListComponent implements OnInit,OnChanges {
 
     this.sohActualResult = []
     this.sohPredictedResult = []
+
+    this.sohFeature = [];
+    this.sohScore = [];
+
+    this.rulFeature = [];
+    this.rulScore = [];
   }
 
   getGraphData(row) {
     this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, row.modelId, this.selectedDate).subscribe((res) => {
       const trainingResult = JSON.parse(res.trainingResult);
+      this.parameterImportance = JSON.parse(res.parameterImportance);
       this.refreshArray();
       if (trainingResult && trainingResult.rul_data) {
         this.rulActualResult = trainingResult.rul_data.Actual_RUL;
@@ -94,7 +115,39 @@ export class ModelListComponent implements OnInit,OnChanges {
         this.createChartForSOH();
         this.createChartForRUL();
       }
+      if (this.parameterImportance && this.parameterImportance.results_df_rul) {
+        this.sohFeatureData();
+        this.rulFeatureData();
+        this.chartForSOHFeatureImportance();
+        this.chartForRULFeatureImportance();
+      }
     })
+  }
+
+  sohFeatureData() {
+    const sohFeatureImportance = this.parameterImportance.results_df_soh;
+    this.sohFeature = sohFeatureImportance.map((item) => item.Feature);
+    this.sohScore = sohFeatureImportance.map((item) => item.MAE);
+    const baselineIndex = this.sohFeature.indexOf('Baseline');
+    if (baselineIndex !== -1) {
+      this.sohFeature.splice(baselineIndex, 1);
+      this.sohScore.splice(baselineIndex, 1);
+    }
+    const sohBaselineData = sohFeatureImportance.find((item) => item.Feature === 'Baseline');
+    this.sohBaselineScore = sohBaselineData ? [sohBaselineData.MAE] : [];
+  }
+
+  rulFeatureData() {
+    const rulFeatureImportance = this.parameterImportance.results_df_rul;
+    this.rulFeature = rulFeatureImportance.map((item) => item.Feature);
+    this.rulScore = rulFeatureImportance.map((item) => item.MAE);
+    const rulBaselineIndex = this.rulFeature.indexOf('Baseline');
+    if (rulBaselineIndex !== -1) {
+      this.rulFeature.splice(rulBaselineIndex, 1);
+      this.rulScore.splice(rulBaselineIndex, 1);
+    }
+    const rulBaselineData = rulFeatureImportance.find((item) => item.Feature === 'Baseline');
+    this.rulBaselineScore = rulBaselineData ? [rulBaselineData.MAE] : [];
   }
 
   createChartForSOH() {
@@ -333,6 +386,246 @@ export class ModelListComponent implements OnInit,OnChanges {
     }
 
     Highcharts.chart('graph2', this.options);
+  }
+
+  chartForSOHFeatureImportance() {
+    const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const width = 1018;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'bar',
+        zoomType: 'xy',
+        width: headElement.scrollWidth - 80 - 90 - 30,
+        height: height + margin.top + margin.bottom,
+        backgroundColor: '#202B37',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: 'Key Factors for SOH',
+        align: 'center',
+        style: {
+          color: 'white'
+        }
+      },
+
+      yAxis: {
+        tickInterval: 0.01,
+        min: 0.00,
+        max: 0.10,
+        title: {
+          text: 'Feature Relevance Score (MAE)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: 'grey',
+        plotLines: [{
+          color: 'orange',
+          width: 2,
+          value: this.sohBaselineScore,
+          zIndex: 5,
+          dashStyle: 'dash',
+        }],
+      },
+
+      xAxis: {
+        categories: this.sohFeature,
+        title: {
+          text: 'Feature',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+      },
+
+      plotOptions: {
+        series: {
+          borderColor: '#a9adb2'
+        }
+      },
+      legend: {
+        align: 'middle',
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px",
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+        marker: {
+          enabled: false,
+        }
+      },
+      series: [
+        {
+          name: 'Feature Relevance Score (MAE)',
+          data: this.sohScore,
+          showInLegend: false,
+        },
+        {
+          type: 'line',
+          color: 'orange',
+          name: 'Baseline = ' + this.sohBaselineScore,
+          dashStyle: 'dash',
+          marker: {
+            enabled: false,
+          }
+        }],
+
+      tooltip: {
+        formatter: function () {
+          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
+
+    }
+
+    Highcharts.chart('graph3', this.options);
+  }
+
+  chartForRULFeatureImportance() {
+    const headElement = this.graphDiv.nativeElement as HTMLElement
+    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const width = 1018;
+    const height = 450 - margin.top - margin.bottom;
+    this.options = {
+      chart: {
+        type: 'bar',
+        zoomType: 'xy',
+        width: headElement.scrollWidth - 80 - 90 - 30,
+        height: height + margin.top + margin.bottom,
+        backgroundColor: '#202B37',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: 'Key Factors for RUL',
+        align: 'center',
+        style: {
+          color: 'white'
+        }
+      },
+
+      yAxis: {
+        tickInterval: 10,
+        min: 0,
+        max: 100,
+        title: {
+          text: 'Feature Relevance Score (MAE)',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: 'grey',
+        plotLines: [{
+          name: 'Baseline',
+          color: 'orange',
+          width: 2,
+          value: this.rulBaselineScore,
+          zIndex: 5,
+          dashStyle: 'dash'
+        }]
+      },
+
+      xAxis: {
+        categories: this.rulFeature,
+        title: {
+          text: 'Feature',
+          margin: 15,
+          style: {
+            color: 'white',
+            fontSize: '1.3em',
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+      },
+
+      legend: {
+        align: 'middle',
+        itemStyle: {
+          color: 'white',
+          lineHeight: "20px",
+        },
+        itemHoverStyle: {
+          color: 'white'
+        },
+        marker: {
+          enabled: false,
+        }
+      },
+
+      plotOptions: {
+        series: {
+          borderColor: '#a9adb2'
+        }
+      },
+
+      series: [{
+        name: 'Feature Relevance Score (MAE)',
+        data: this.rulScore,
+        showInLegend: false,
+      },
+      {
+        type: 'line',
+        color: 'orange',
+        name: 'Baseline = '+ this.rulBaselineScore,
+        dashStyle: 'dash',
+        marker: {
+          enabled: false,
+        }
+      }],
+
+      tooltip: {
+        formatter: function () {
+          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+        },
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        style: {
+          color: 'white'
+        }
+      },
+
+    }
+
+    Highcharts.chart('graph4', this.options);
   }
 
 }
