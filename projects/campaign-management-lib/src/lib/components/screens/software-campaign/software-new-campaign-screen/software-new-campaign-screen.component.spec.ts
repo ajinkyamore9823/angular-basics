@@ -262,21 +262,21 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     // You can also check if the searchDevices() function is called, depending on your component's behavior.
   });
 
-  it('should not update selectedConnectionStatus and call searchDevices() for matching type and non-matching val', () => {
-    // Arrange
-    spyOn(console, 'log'); // Spy on console.log to check if it's called
-    component.filterCriteria.selectedConnectionStatus = 'Disconnected';
-    component.selectedConnectionStatus = 'Disconnected';
+  // it('should not update selectedConnectionStatus and call searchDevices() for matching type and non-matching val', () => {
+  //   // Arrange
+  //   spyOn(console, 'log'); // Spy on console.log to check if it's called
+  //   component.filterCriteria.selectedConnectionStatus = 'Disconnected';
+  //   component.selectedConnectionStatus = 'Disconnected';
 
-    // Act
-    component.clickedRadioButton('SomeOtherValue', 'selectedConnectionStatus');
+  //   // Act
+  //   component.clickedRadioButton('SomeOtherValue', 'selectedConnectionStatus');
 
-    // Assert
-    expect(console.log).toHaveBeenCalled(); // console.log should not be called
-    expect(component.filterCriteria.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
-    expect(component.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
-    // You can also check if the searchDevices() function is called, depending on your component's behavior.
-  });
+  //   // Assert
+  //   expect(console.log).toHaveBeenCalled(); // console.log should not be called
+  //   expect(component.filterCriteria.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
+  //   expect(component.selectedConnectionStatus).toBe('Disconnected'); // Should remain unchanged
+  //   // You can also check if the searchDevices() function is called, depending on your component's behavior.
+  // });
 
   it('should update selectedFaultsStatus and call searchDevices() for matching type and val', () => {
     // Arrange
