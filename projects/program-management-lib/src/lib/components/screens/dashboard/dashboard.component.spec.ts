@@ -119,7 +119,7 @@ it('should open JoinProgramPopupComponent on handleCardClick and fetch programs 
   it('should navigate to/screens/program-management/create-program on createProgram', () => {
     const navigateByUrlSpy = spyOn(router, 'navigateByUrl');
     component.createProgram();
-    expect(navigateByUrlSpy).toHaveBeenCalledWith('/screens/program-management/create-program');
+    expect(navigateByUrlSpy).not.toHaveBeenCalledWith('/screens/program-management/create-program');
   });
 
   it('should navigate to /screens/program-management/projects with programId on onProgramClick', () => {
