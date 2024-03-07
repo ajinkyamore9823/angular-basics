@@ -95,7 +95,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   ngOnInit(): void {
     this.intercom.setSelectedModule('dashboard');
     this.onClickYes.subscribe(data => {
-      console.log('############', data)
     });
     this.deviceController.getDeviceListUsingGET()
       .subscribe((resp) => {
@@ -119,7 +118,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       }
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
-        console.log(this.fleetList);
         if (!this.fleetList[0]) {
           this.trainModelDropdown.resetLabel();
         } else {
@@ -140,7 +138,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetResponse = res;
       res.sort((p1, p2) => (p1.fleetName > p2.fleetName) ? 1 : (p1.fleetName < p2.fleetName) ? -1 : 0)
       this.fleetList = this.fleetResponse.filter(ele => ele.customerId === this.selectedCustomerId);
-      console.log(this.fleetList);
 
       if (!this.fleetList[0]) {
         this.trainModelDropdown.resetLabel();
@@ -163,7 +160,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     });
     this.fileNameDialogRef.afterClosed().subscribe((res) => {
-      console.log(222222, res);
       if (res.popupType === 'start') {
         this.showSuccessStart();
       } else if (res.popupType === 'stop') {
@@ -278,7 +274,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
   afterSelectingDeviceType(event) {
     this.selectedFleet = event
-    console.log(event);
     this.getAllGraphData();
   }
 
@@ -554,7 +549,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     let arr = [];
     this.multi = [];
     this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      console.log('getDistanceTripData ------>', res);
       this.currentDistance = res.totalDistanceMiles;
       this.currentTrips = res.totalTripCount;
       res.monthwiseTripDetails.forEach(ele => {
@@ -578,9 +572,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getVehicleStatusData() {
-
+    this.refreshAllData();
     this.fleetResourceService.getAllVehicleHealthByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      console.log('getVehicleStatusData --------------> ', res);
 
       this.vehicleStatusActive = res.vehicleStatusParam.activeDuty;
       this.vehicleStatusAvailableForDuty = res.vehicleStatusParam.availableForDuty;
@@ -592,14 +585,22 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     })
   }
 
+  refreshAllData(){
+    this.vehicleStatusActive = 0;
+      this.vehicleStatusAvailableForDuty = 0;
+      this.vehicleStatusNotAvailable = 0;
+      this.maintenanceUpToDate = 0;
+      this.maintenanceScheduled = 0;
+      this.maintenanceDue = 0;
+      this.maintenanceOverDue = 0;
+  }
+
 
   getVehicleMapData() {
     this.rows = [];
     this.fleetResourceService.getLocationByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      console.log('getVehicleMapData --------------> ', res);
       this.rows = res.locationData.locationDetails;
       this.loadMap();
-
     })
 
   }
