@@ -62,18 +62,18 @@
 				</div>
 
 				<div class="row-sb p-3 mt-3 vcenter page-container-top">
-                    <div class="page-size-container">
-                        <span class="page-size-title">Row per page</span>
-                        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
-                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-                        </app-dropdown>
-                    </div>
-                    <div class="px-3" *ngIf="PAGES > 1">
-                        <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
-                            (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
-                        </pagination>
-                    </div>
-                </div>
+						<div class="page-size-container">
+								<span class="page-size-title">Row per page</span>
+								<app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+										[key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+								</app-dropdown>
+						</div>
+						<div class="px-3" *ngIf="PAGES > 1">
+								<pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+										(afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+								</pagination>
+						</div>
+				</div>
 
 			</div>
 		</div>
