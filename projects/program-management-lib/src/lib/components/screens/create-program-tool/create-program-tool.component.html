@@ -58,6 +58,20 @@
                   </textarea>
                 </div>
               </div>
+              <label for="fileInput">Select Emulator: </label>
+                      <div class="text-center drag-area select-emulator">
+                        <div class="d-flex align-items-center justify-content-center emulator-center">
+                          <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
+                          <div class="drag-drop-area">
+                            <p class="drag-drop">
+                              Drag and drop or
+                              <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                            </p>
+                            <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
+                          </div>
+                        </div>
+                        <input #fileInput type="file" class="input-display" id="file_input" (change)="handleFileSelect($event)">
+                      </div>
             </div>
           </form>
         </mat-step>
@@ -80,7 +94,7 @@
                             <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
                           </div>
                         </div>
-                        <input #fileInput type="file" class="input-disply" id="file_input" (change)="handleFileSelect($event)">
+                        <input #fileInput type="file" class="input-display" id="file_input" (change)="handleFileSelect($event)">
                       </div>
                       
                       
