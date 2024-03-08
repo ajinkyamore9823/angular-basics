@@ -20,9 +20,11 @@ export class DashboardPlannedTripComponent implements OnInit {
   activeSlide = 'Trip Overview'
   paginatedRows = [];
   rows = [];
+  rows1 = [];
+  searchSelectedModel: any;
+  @ViewChild('ndgFPg') elPagination: any
 
-
-
+  // pagination
   CURR_PAGE = 1;
   PAGES = 0;
   selectedPageSize = 10;
@@ -152,6 +154,25 @@ export class DashboardPlannedTripComponent implements OnInit {
       } else {
       }
     });
+  }
+
+  // when user search trip by trip name
+  updateSearchModel($event: string) {
+    const text = $event.toLowerCase();
+    if (text) {
+      this.rows1 = this.rows.filter((x: any) => x.tripName.toLowerCase().includes(text));
+      this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+
+    } else {
+      this.rows1 = this.rows
+      this.createPagination();
+    }
+
+    if (this.elPagination) {
+      this.elPagination.resetPage();
+    }
   }
 
 }
