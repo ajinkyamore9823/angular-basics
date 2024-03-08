@@ -2,8 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { FaultControllerService } from 'api-lib';
+import { DtcMasterControllerService, FaultControllerService } from 'api-lib';
 import { DeviceActiveFaultsHistComponent } from './device-active-faults-hist.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('DeviceActiveFaultsHistComponent', () => {
   let component: DeviceActiveFaultsHistComponent;
@@ -17,8 +19,10 @@ describe('DeviceActiveFaultsHistComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports: [MatDialogModule, HttpClientModule],
       declarations: [DeviceActiveFaultsHistComponent],
       providers: [
+        DtcMasterControllerService,
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         {
@@ -40,7 +44,8 @@ describe('DeviceActiveFaultsHistComponent', () => {
       `reportedOn`,
       `description`,
       `reasonCode`,
-      `hardwareId`
+      `hardwareId`,
+      `actionCol`
     ]);
   });
 

@@ -14,8 +14,9 @@ import { ViewDeviceGroupComponent } from './view-device-group.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
@@ -78,6 +79,7 @@ describe('ViewDeviceGroupComponent', () => {
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ViewDeviceGroupComponent],
       providers: [
+        AccountResourceService,
         { provide: SearchService, useFactory: searchServiceStub },
         { provide: WeatherService, useFactory: weatherServiceStub },
         {

@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DeviceTypeScreenComponent } from './device-type-screen.component';
 import { of, throwError } from 'rxjs';
-import { HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
+import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 
@@ -84,10 +84,11 @@ describe('DeviceTypeScreenComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,HttpClientTestingModule],
+      imports: [FormsModule,HttpClientTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceTypeScreenComponent],
       providers: [
+        AccountResourceService,
         { provide: Renderer2, useFactory: renderer2Stub },
         {
           provide: DeviceTypeControllerService,
