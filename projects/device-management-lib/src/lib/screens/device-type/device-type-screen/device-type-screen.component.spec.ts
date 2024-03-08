@@ -6,18 +6,24 @@ import { ContentDataMappingResourceService } from 'api-lib';
 import { PackageVersionResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
 import { ReferenceDataFilesControllerService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, MenuService } from 'common-lib';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DeviceTypeScreenComponent } from './device-type-screen.component';
 import { of, throwError } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+
 
 describe('DeviceTypeScreenComponent', () => {
   let component: DeviceTypeScreenComponent;
   let fixture: ComponentFixture<DeviceTypeScreenComponent>;
   let mockDeviceTypeControllerService: jasmine.SpyObj<DeviceTypeControllerService>;
   let debugElement: DebugElement;
+  let accountResourceServiceStub: Partial<AccountResourceService>;
+  let menuService: MenuService;
+
+
 
 
   beforeEach(() => {
@@ -78,7 +84,7 @@ describe('DeviceTypeScreenComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule, HttpClientModule],
+      imports: [FormsModule,HttpClientTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceTypeScreenComponent],
       providers: [
@@ -105,7 +111,9 @@ describe('DeviceTypeScreenComponent', () => {
           useFactory: referenceDataFilesControllerServiceStub
         },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        { provide: AccountResourceService, useValue: accountResourceServiceStub },MenuService
+
       ]
     });
     fixture = TestBed.createComponent(DeviceTypeScreenComponent);

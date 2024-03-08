@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TrainModelBatteryComponent } from './train-model-battery.component';
+import { HttpClientModule } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterModule } from '@angular/router';
+import { BatteryRangeControllerService } from 'api-lib';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 describe('TrainModelBatteryComponent', () => {
   let component: TrainModelBatteryComponent;
@@ -8,7 +13,9 @@ describe('TrainModelBatteryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TrainModelBatteryComponent ]
+      declarations: [ TrainModelBatteryComponent ],
+      imports: [HttpClientModule,MatDialogModule,RouterModule.forRoot([]),MatSnackBarModule],
+      providers: [BatteryRangeControllerService],
     })
     .compileComponents();
   });

@@ -3,11 +3,13 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, emailValidator } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
-import { UserResourceService } from 'api-lib';
+import { UserResourceService, AccountResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { NewCustomerScreenComponent } from './new-customer-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { of, throwError } from 'rxjs';
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('NewCustomerScreenComponent', () => {
   let component: NewCustomerScreenComponent;
@@ -46,12 +48,14 @@ describe('NewCustomerScreenComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCustomerScreenComponent],
+      imports: [HttpClientModule, HttpClientTestingModule],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         { provide: UserResourceService, useFactory: userResourceServiceStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        AccountResourceService
       ]
     });
     fixture = TestBed.createComponent(NewCustomerScreenComponent);

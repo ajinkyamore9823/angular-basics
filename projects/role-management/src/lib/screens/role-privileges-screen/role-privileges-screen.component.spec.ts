@@ -7,6 +7,7 @@ import { AccountResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { RolePrivilegesScreenComponent } from './role-privileges-screen.component';
 import { of } from 'rxjs';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('RolePrivilegesScreenComponent', () => {
   let component: RolePrivilegesScreenComponent;
@@ -40,6 +41,7 @@ describe('RolePrivilegesScreenComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RolePrivilegesScreenComponent],
+      imports: [HttpClientTestingModule],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useFactory: routerStub },

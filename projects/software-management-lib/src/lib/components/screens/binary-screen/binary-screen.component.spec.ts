@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BinaryScreenComponent } from './binary-screen.component';
-import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService  } from 'api-lib';
+import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, AccountResourceService  } from 'api-lib';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import * as moment from 'moment';
 import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 describe('BinaryScreenComponent', () => {
   let component: BinaryScreenComponent;
@@ -50,8 +51,15 @@ describe('BinaryScreenComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ BinaryScreenComponent ],
-      imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule],
-      providers: [FormBuilder, DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, ]
+      imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule, BrowserAnimationsModule],
+      providers: [
+        FormBuilder,
+        DeviceTypeControllerService,
+        BinaryFileDetailsResourceService,
+        SoftwareVersionResourceService,
+        PackageDataResourceService,
+        AccountResourceService,
+      ]
     })
     fixture = TestBed.createComponent(BinaryScreenComponent);
     component = fixture.componentInstance;

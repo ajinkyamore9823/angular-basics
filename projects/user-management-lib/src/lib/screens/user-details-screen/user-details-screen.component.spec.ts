@@ -3,9 +3,11 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
-import { UserResourceService } from 'api-lib';
+import { UserResourceService, AccountResourceService } from 'api-lib';
 import { UserDetailsScreenComponent } from './user-details-screen.component';
 import { Utility } from '../../utility';
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('UserDetailsScreenComponent', () => {
   let component: UserDetailsScreenComponent;
@@ -33,12 +35,14 @@ describe('UserDetailsScreenComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports: [HttpClientModule, HttpClientTestingModule],
       declarations: [UserDetailsScreenComponent],
       providers: [
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: UserResourceService, useFactory: userResourceServiceStub }
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
+        AccountResourceService
       ]
     });
     fixture = TestBed.createComponent(UserDetailsScreenComponent);

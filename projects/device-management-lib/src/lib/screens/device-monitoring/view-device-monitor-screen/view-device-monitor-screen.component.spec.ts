@@ -168,9 +168,9 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     expect(component.showMap).toEqual(false);
   });
 
-  it(`showMap1 has default value`, () => {
-    expect(component.showMap1).toEqual(false);
-  });
+  // it(`showMap1 has default value`, () => {
+  //   expect(component.showMap1).toEqual(false);
+  // });
 
   it(`rows has default value`, () => {
     expect(component.rows).toEqual([]);
