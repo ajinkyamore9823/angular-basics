@@ -1,13 +1,11 @@
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, TemplateRef, OnDestroy } from '@angular/core';
-import * as Atlas from 'azure-maps-control';
-import { CampaignDataResourceService, DeviceControllerService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { CampaignDataResourceService, DeviceControllerService, FleetResourceService } from 'api-lib';
+import * as Atlas from 'azure-maps-control';
+import { IntercomService } from 'common-lib';
+import { Subject, Subscription } from 'rxjs';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
-import { Subject, Subscription } from 'rxjs';
-import { style } from '@angular/animations';
-import { FleetResourceService } from 'api-lib';
 
 declare let FullscreenControl;
 @Component({
