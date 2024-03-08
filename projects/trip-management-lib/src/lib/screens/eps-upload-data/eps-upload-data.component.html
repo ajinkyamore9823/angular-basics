@@ -11,21 +11,21 @@
     </div>
 
     <div class="header-row-last">
-        <form class="upload-form">
+        <form class="upload-form" [formGroup]="uploadForm">
 
             <label class="forLabel">Title</label>
             <mat-form-field appearance="outline">
-                <input matInput type="text" placeholder="Enter title here" name="title" autocomplete="off">
+                <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off">
             </mat-form-field>
 
             <label class="forLabel">Vehicle ID</label>
             <mat-form-field appearance="outline">
-                <input matInput type="text" placeholder="Enter Vehicle ID here" name="VehicleId" autocomplete="off">
+                <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId" autocomplete="off">
             </mat-form-field>
 
             <div style="margin-bottom: 20px;">
                 <label class="forLabel">Select Package</label>
-                <lib-upload-file></lib-upload-file>
+                <lib-upload-file [fileType]="docType" (filesAdded)="filesChanged($event)"></lib-upload-file>
             </div>
         </form>
     </div>
