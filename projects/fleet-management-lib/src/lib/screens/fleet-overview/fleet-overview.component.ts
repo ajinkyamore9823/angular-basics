@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { CampaignDataResourceService, DeviceControllerService, FleetResourceService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
@@ -19,7 +19,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   currentDistanceTrips = 0;
   fleetList = [];
   fleetResponse = [];
-  @ViewChild('trainedModel') trainModelDropdown: any;
+  @ViewChild('trainedModel', { static: false }) trainModelDropdown: any;
 
   vehicleStatusActive = 0;
   vehicleStatusAvailableForDuty = 0;
@@ -29,8 +29,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   maintenanceScheduled = 0
   maintenanceDue = 0
   maintenanceOverDue = 0
-  deviceTypeOptions:any;
-
+  deviceTypeOptions: any;
+  faultDataList = [];
+  isAlertsAvailable = false;
   showMenu = false;
   map: Atlas.Map;
   popupRef: any;
@@ -81,7 +82,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     private deviceController: DeviceControllerService,
     private intercom: IntercomService,
     private dialog: MatDialog,
-    private fleetResourceService: FleetResourceService) {
+    private fleetResourceService: FleetResourceService,
+    private changeDetectorRef:ChangeDetectorRef) {
 
   }
 
@@ -92,8 +94,10 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   onClickYes: Subject<any> = new Subject();
   ngOnInit(): void {
     this.intercom.setSelectedModule('dashboard');
+
     this.onClickYes.subscribe(data => {
     });
+
     this.deviceController.getDeviceListUsingGET()
       .subscribe((resp) => {
         this.intercom.setPersist('selectedDevice', resp)
@@ -117,9 +121,12 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
         if (!this.fleetList[0]) {
+          this.changeDetectorRef.detectChanges();
           this.trainModelDropdown.resetLabel();
+          this.refreshAllData();
         } else {
           this.selectedFleet = this.fleetList[0];
+          this.changeDetectorRef.detectChanges();
           this.trainModelDropdown.setValue(this.selectedFleet.fleetName);
           this.getAllGraphData()
         }
@@ -138,9 +145,11 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetList = this.fleetResponse.filter(ele => ele.customerId === this.selectedCustomerId);
 
       if (!this.fleetList[0]) {
+        this.changeDetectorRef.detectChanges();
         this.trainModelDropdown.resetLabel();
       } else {
         this.selectedFleet = this.fleetList[0];
+        this.changeDetectorRef.detectChanges();
         this.trainModelDropdown.setValue(this.selectedFleet.fleetName);
         this.getAllGraphData()
       }
@@ -483,6 +492,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getAllGraphData() {
+    this.refreshAllData();
     this.getFuelCostData();
     this.getServiceCostData();
     this.getVehiclePerformanceData();
@@ -490,14 +500,14 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.getDistanceTripData();
     this.getVehicleMapData();
     this.getVehicleStatusData();
+    this.getAlertsData();
   }
 
   getFuelCostData() {
-    this.multi2 = [];
     this.fleetResourceService.getFuelCostByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.multi2 = res.fuelCostDetail.map(ele => {
         return {
-          name: ele.monthOfFuelCost,
+          name: ele.monthOfFuelCost + ' ' + ele.yearOfFuelCost,
           value: ele.fuelCost
         }
       });
@@ -506,11 +516,10 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getServiceCostData() {
-    this.multi3 = [];
     this.fleetResourceService.getServiceCostByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.multi3 = res.serviceCostDetails.map(ele => {
         return {
-          name: ele.monthOfServiceCost,
+          name: ele.monthOfServiceCost + ' ' + ele.yearOfServiceCost,
           value: ele.serviceCost
         }
       });
@@ -518,12 +527,11 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getVehiclePerformanceData() {
-    this.commandList = [];
     this.fleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.commandList = res.vehiclePerformance.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife,
+          'remaining life': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
@@ -531,12 +539,11 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getPredictiveAnalyticsData() {
-    this.fleetAnalytics = [];
     this.fleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.fleetAnalytics = res.analyticsDetail.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife,
+          'remaining life': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
@@ -545,13 +552,13 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getDistanceTripData() {
     let arr = [];
-    this.multi = [];
+
     this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.currentDistance = res.totalDistanceMiles;
       this.currentTrips = res.totalTripCount;
       res.monthwiseTripDetails.forEach(ele => {
         let obj = {
-          name: ele.month,
+          name: ele.month + ' ' + ele.year,
           series: [
             {
               name: 'Trip Count',
@@ -570,7 +577,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getVehicleStatusData() {
-    this.refreshAllData();
     this.fleetResourceService.getAllVehicleHealthByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
 
       this.vehicleStatusActive = res.vehicleStatusParam.activeDuty;
@@ -583,14 +589,35 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     })
   }
 
-  refreshAllData(){
+  getAlertsData(){
+    this.fleetResourceService.getActiveFaultsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
+      this.faultDataList = res.activeFaultData;
+      this.faultDataList.forEach(ele => {
+        if(ele.activeFaultsDTO.length){
+          this.isAlertsAvailable = true;
+        }
+      })
+    })
+  }
+
+  refreshAllData() {
+    this.multi = [];
+    this.multi2 = [];
+    this.multi3 = [];
+    this.fleetAnalytics = [];
+    this.commandList = [];
+
     this.vehicleStatusActive = 0;
-      this.vehicleStatusAvailableForDuty = 0;
-      this.vehicleStatusNotAvailable = 0;
-      this.maintenanceUpToDate = 0;
-      this.maintenanceScheduled = 0;
-      this.maintenanceDue = 0;
-      this.maintenanceOverDue = 0;
+    this.vehicleStatusAvailableForDuty = 0;
+    this.vehicleStatusNotAvailable = 0;
+    this.maintenanceUpToDate = 0;
+    this.maintenanceScheduled = 0;
+    this.maintenanceDue = 0;
+    this.maintenanceOverDue = 0;
+
+    this.currentDistance = 0;
+    this.currentTrips = 0;
+    this.isAlertsAvailable = false;
   }
 
 

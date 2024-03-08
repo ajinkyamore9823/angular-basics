@@ -1,440 +1,417 @@
 <base-layout [pageTitle]="'Fleet Overview'" [breadcrumb]="'Fleet Overview'">
-      <div class="container m-0" style="max-width: 100%;">
-            <div class="component-1">
-                  <div class="main">
-                        <div class="header-top"
-                              style="width: 100%;height: 56px;background-color: rgba(41,61,74,0.46);border-radius: 5px;display: flex;">
-                              <div
-                                    style="text-align: center;;width:115px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;opacity:0.5;flex:none;order:0;flex-grow:0;">
-                                    Total Fleets </div>
-                              <span
-                                    style="width:21px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;margin-left: 5px;/*Insideautolayout*/flex:none;order:1;flex-grow:0;">{{fleetList?.length}}</span>
-                              <div
-                                    style="margin-left:35px;height:20px;font-family:'Work Sans';font-style:normal;font-weight:400;font-size:16px;line-height:16px;/*ActiveSelection*/color:#C1D82F;/*Insideautolayout*/flex:none;order:2;flex-grow:1;">
-                                    View All</div>
-                              <div
-                                    style="display:flex;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;">
-                                    <app-dropdown #trainedModel style="width: 250px;" [options]="fleetList"
-                                          [key]="'fleetName'" [label]="selectedFleet?.fleetName"
-                                          (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
-                                          [value]=""></app-dropdown>
-                              </div>
-                        </div>
+    <div class="container m-0" style="max-width: 100%;">
+        <div class="component-1" *ngIf="fleetList?.length">
+            <div class="main">
+                <div class="header-top"
+                    style="width: 100%;height: 56px;background-color: rgba(41,61,74,0.46);border-radius: 5px;display: flex;">
+                    <div
+                        style="text-align: center;;width:115px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;opacity:0.5;flex:none;order:0;flex-grow:0;">
+                        Total Fleets </div>
+                    <span
+                        style="width:21px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;margin-left: 5px;/*Insideautolayout*/flex:none;order:1;flex-grow:0;">{{fleetList?.length}}</span>
+                    <div
+                        style="margin-left:35px;height:20px;font-family:'Work Sans';font-style:normal;font-weight:400;font-size:16px;line-height:16px;/*ActiveSelection*/color:#C1D82F;/*Insideautolayout*/flex:none;order:2;flex-grow:1;">
+                        View All</div>
+                    <div
+                        style="display:flex;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;">
+                        <app-dropdown #trainedModel style="width: 250px;" [options]="fleetList" [key]="'fleetName'"
+                            [label]="selectedFleet?.fleetName" (afterSelected)="afterSelectingDeviceType($event)"
+                            [(showMenu)]="showMenu" [value]=""></app-dropdown>
+                    </div>
+                </div>
 
 
 
 
-                        <div class="submain-1" style="margin-top: -190px; overflow-x: auto;overflow-y: hidden;
+                <div class="submain-1" style="margin-top: -190px; overflow-x: auto;overflow-y: hidden;
         height: 788px;
         background-color: rgba(41,61,74,0.46);
         border-radius: 5px;">
-                              <div class="top"
-                                    style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                    Overview</div>
-                              <div class="map">
-                                    <div
-                                          style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;margin-left:20px;margin-top:10px;">
-                                          Check vehicles on map
-                                    </div>
+                    <div class="top"
+                        style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                        Overview</div>
+                    <div class="map">
+                        <div
+                            style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;margin-left:20px;margin-top:10px;">
+                            Check vehicles on map
+                        </div>
 
 
-                                    <div class="map-container-ota-group">
-                                          <div id="geoFenceMap"></div>
-                                    </div>
-                              </div>
-                              <div class="total" style="    margin-top: 50px;
+                        <div class="map-container-ota-group">
+                            <div id="geoFenceMap"></div>
+                        </div>
+                    </div>
+                    <div class="total" style="    margin-top: 50px;
                               border-bottom: 1px solid rgba(109,110,112,0.4);
                               margin-left: 20px;
                               border-right: 1px solid rgba(109,110,112,0.4);">
-                                    <div
-                                          style="margin-top: 50px;margin-bottom: 15px;width: 100%;height: 77%;text-align: center;">
-                                          <div
-                                                style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;">
-                                                Total Vehicles
-                                          </div>
-                                          <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
-                                                style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;">
-                                                {{selectedFleet?.vins?.length}}</div>
+                        <div style="margin-top: 50px;margin-bottom: 15px;width: 100%;height: 77%;text-align: center;">
+                            <div
+                                style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;">
+                                Total Vehicles
+                            </div>
+                            <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
+                                style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;">
+                                {{selectedFleet?.vins?.length}}</div>
 
-                                          <div>
-                                                <img src="assets/img/Frame.svg" />
-                                          </div>
-                                    </div>
-                              </div>
-                              <div class="progressbar" style="border-bottom: 1px solid rgba(109,110,112,0.4);
+                            <div>
+                                <img src="assets/img/Frame.svg" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progressbar" style="border-bottom: 1px solid rgba(109,110,112,0.4);
                               margin-right: 20px;
                               margin-top: 50px;
                           ">
-                                    <div style="height: 175px;border-bottom: 1px solid rgba(109,110,112,0.4);">
-                                          <span
-                                                style="margin-top:10px;padding-left:30px;width:160px;height:22px;font-family:Roboto;font-style:normal;font-weight:700;font-size:14px;line-height:22px;display:flex;align-items:center;letter-spacing:0.861588px;color:#FFFFFF;">Vehicle
-                                                Status</span>
-                                          <div class="progress" style="margin-top: 10px;
+                        <div style="height: 175px;border-bottom: 1px solid rgba(109,110,112,0.4);">
+                            <span
+                                style="margin-top:10px;padding-left:30px;width:160px;height:22px;font-family:Roboto;font-style:normal;font-weight:700;font-size:14px;line-height:22px;display:flex;align-items:center;letter-spacing:0.861588px;color:#FFFFFF;">Vehicle
+                                Status</span>
+                            <div class="progress" style="margin-top: 10px;
                               margin-left: 27px;height: 9px;background-color: #e9ecef00;">
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(vehicleStatusActive,'per')}"
-                                                      style="border-radius: 4px;background-color: #135686;"
-                                                      (aria-valuenow)="getPercent(vehicleStatusActive)" aria-valuemin="0"
-                                                      aria-valuemax="100"></div>
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(vehicleStatusAvailableForDuty,'per')}" style="border-radius: 4px;background-color: #239237;
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(vehicleStatusActive,'per')}"
+                                    style="border-radius: 4px;background-color: #135686;"
+                                    (aria-valuenow)="getPercent(vehicleStatusActive)" aria-valuemin="0"
+                                    aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(vehicleStatusAvailableForDuty,'per')}" style="border-radius: 4px;background-color: #239237;
 ;" (aria-valuenow)="getPercent(vehicleStatusAvailableForDuty)" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(vehicleStatusNotAvailable,'per')}"
-                                                      style="border-radius: 4px;background-color:rgb(84, 98, 113)"
-                                                      (aria-valuenow)="getPercent(vehicleStatusNotAvailable)" aria-valuemin="0"
-                                                      aria-valuemax="100"></div>
-                                          </div>
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(vehicleStatusNotAvailable,'per')}"
+                                    style="border-radius: 4px;background-color:rgb(84, 98, 113)"
+                                    (aria-valuenow)="getPercent(vehicleStatusNotAvailable)" aria-valuemin="0"
+                                    aria-valuemax="100"></div>
+                            </div>
 
-                                          <div style="display: flex;">
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                            <div
-                                                                  style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{vehicleStatusActive}}
-                                                            </div>
-                                                            <div
-                                                                  style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(19, 86, 134)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Active Duty
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                            <div
-                                                                  style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{vehicleStatusAvailableForDuty}}
-                                                            </div>
-                                                            <div
-                                                                  style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(35, 146, 55)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Available for Duty
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
-                                                            <div
-                                                                  style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{vehicleStatusNotAvailable}}
-                                                            </div>
-                                                            <div
-                                                                  style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="#546271"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Not Available for Duty
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                          </div>
+                            <div style="display: flex;">
+                                <div style="width: 209px;height: 125px;">
+                                    <div
+                                        style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                        <div
+                                            style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{vehicleStatusActive}}
+                                        </div>
+                                        <div
+                                            style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(19, 86, 134)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Active Duty
+                                        </div>
                                     </div>
-
-                                    <div style="height: 180px;">
-                                          <span
-                                                style="margin-top:10px;padding-left:30px;width:200px;height:22px;font-family:Roboto;font-style:normal;font-weight:700;font-size:14px;line-height:22px;display:flex;align-items:center;letter-spacing:0.861588px;color:#FFFFFF;">Maintenance
-                                                Status</span>
-                                          <div class="progress" style="margin-top: 10px;
-                              margin-left: 27px;height: 9px;background-color: #e9ecef00;">
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(maintenanceUpToDate,'per')}"
-                                                      style="border-radius: 4px;background-color:#239237;"
-                                                      aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(maintenanceScheduled,'per')}"
-                                                      style="border-radius: 4px;background-color:#0096E5"
-                                                      aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(maintenanceDue,'per')}"
-                                                      style="border-radius: 4px; background-color:#FFA400;"
-                                                      aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-                                                <div class="progress-bar" role="progressbar"
-                                                      [ngStyle]="{'width': getPercent(maintenanceOverDue,'per')}"
-                                                      style="border-radius: 4px;background-color:#DF1E16;"
-                                                      aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-                                          </div>
-
-                                          <div style="display: flex;">
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                            <div
-                                                                  style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{maintenanceUpToDate}}</div>
-                                                            <div
-                                                                  style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(35, 146, 55)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Up to Date
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                            <div
-                                                                  style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{maintenanceScheduled}}</div>
-                                                            <div
-                                                                  style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(0, 150, 229)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Scheduled
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                            <div
-                                                                  style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{maintenanceDue}}</div>
-                                                            <div
-                                                                  style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(255, 164, 0)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Maintenance Due
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                                <div style="width: 209px;height: 125px;">
-                                                      <div
-                                                            style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
-                                                            <div
-                                                                  style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
-                                                                  {{maintenanceOverDue}}</div>
-                                                            <div
-                                                                  style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
-                                                                  <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                        height="16" fill="rgb(223, 30, 22)"
-                                                                        class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                                        style="margin-right: 2px;">
-                                                                        <circle cx="6" cy="6" r="6" />
-                                                                  </svg>Over Due
-                                                            </div>
-                                                      </div>
-                                                </div>
-                                          </div>
+                                </div>
+                                <div style="width: 209px;height: 125px;">
+                                    <div
+                                        style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                        <div
+                                            style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{vehicleStatusAvailableForDuty}}
+                                        </div>
+                                        <div
+                                            style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(35, 146, 55)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Available for Duty
+                                        </div>
                                     </div>
-
-                              </div>
+                                </div>
+                                <div style="width: 209px;height: 125px;">
+                                    <div style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
+                                        <div
+                                            style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{vehicleStatusNotAvailable}}
+                                        </div>
+                                        <div
+                                            style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="#546271" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Not Available for Duty
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="sub-main-2" style="margin-top: -350px;">
-                              <div #fuelChart class="chart-1" style="min-width: 300px;
+
+                        <div style="height: 180px;">
+                            <span
+                                style="margin-top:10px;padding-left:30px;width:200px;height:22px;font-family:Roboto;font-style:normal;font-weight:700;font-size:14px;line-height:22px;display:flex;align-items:center;letter-spacing:0.861588px;color:#FFFFFF;">Maintenance
+                                Status</span>
+                            <div class="progress" style="margin-top: 10px;
+                              margin-left: 27px;height: 9px;background-color: #e9ecef00;">
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(maintenanceUpToDate,'per')}"
+                                    style="border-radius: 4px;background-color:#239237;" aria-valuenow="15"
+                                    aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(maintenanceScheduled,'per')}"
+                                    style="border-radius: 4px;background-color:#0096E5" aria-valuenow="30"
+                                    aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(maintenanceDue,'per')}"
+                                    style="border-radius: 4px; background-color:#FFA400;" aria-valuenow="20"
+                                    aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar"
+                                    [ngStyle]="{'width': getPercent(maintenanceOverDue,'per')}"
+                                    style="border-radius: 4px;background-color:#DF1E16;" aria-valuenow="30"
+                                    aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+
+                            <div style="display: flex;">
+                                <div style="width: 209px;height: 125px;">
+                                    <div
+                                        style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                        <div
+                                            style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{maintenanceUpToDate}}</div>
+                                        <div
+                                            style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(35, 146, 55)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Up to Date
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="width: 209px;height: 125px;">
+                                    <div
+                                        style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                        <div
+                                            style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{maintenanceScheduled}}</div>
+                                        <div
+                                            style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(0, 150, 229)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Scheduled
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="width: 209px;height: 125px;">
+                                    <div
+                                        style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                        <div
+                                            style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{maintenanceDue}}</div>
+                                        <div
+                                            style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(255, 164, 0)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Maintenance Due
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="width: 209px;height: 125px;">
+                                    <div style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 77%;">
+                                        <div
+                                            style="font-family:Work Sans;font-style:normal;font-weight:500;font-size:40px;line-height:47px;text-align:left;margin-left:20px;">
+                                            {{maintenanceOverDue}}</div>
+                                        <div
+                                            style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:22px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="rgb(223, 30, 22)" class="bi bi-circle-fill" viewBox="0 0 16 16"
+                                                style="margin-right: 2px;">
+                                                <circle cx="6" cy="6" r="6" />
+                                            </svg>Over Due
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="sub-main-2" style="margin-top: -350px;">
+                    <div #fuelChart class="chart-1" style="min-width: 300px;
     height: 287px;
     background-color: rgba(41,61,74,0.46);
     border-radius: 5px;    margin-top: -170px;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Fuel Costs</div>
-                                    <div>
-                                          <ngx-charts-bar-vertical [view]="[fuelChart.offsetWidth,210]"
-                                                [scheme]="colorScheme1" [results]="multi2" [gradient]="gradient"
-                                                [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                                                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1"
-                                                [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel">
-                                          </ngx-charts-bar-vertical>
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Fuel Costs</div>
+                        <div>
+                            <ngx-charts-bar-vertical [view]="[fuelChart.offsetWidth,210]" [scheme]="colorScheme1"
+                                [results]="multi2" [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                                [animations]="animations" [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1"
+                                [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel">
+                            </ngx-charts-bar-vertical>
 
-                                    </div>
-                              </div>
-                              <div #costChart class="chart-2" style="    margin-top: -170px;margin-left: 10px;
+                        </div>
+                    </div>
+                    <div #costChart class="chart-2" style="    margin-top: -170px;margin-left: 10px;
     height: 287px;
     background-color: rgba(41,61,74,0.46);
     border-radius: 5px;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Service Costs</div>
-                                    <div>
-                                          <ngx-charts-bar-vertical [view]="[costChart.offsetWidth,210]"
-                                                [scheme]="colorScheme2" [results]="multi3" [gradient]="gradient"
-                                                [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                                                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1"
-                                                [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel">
-                                          </ngx-charts-bar-vertical>
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Service Costs</div>
+                        <div>
+                            <ngx-charts-bar-vertical [view]="[costChart.offsetWidth,210]" [scheme]="colorScheme2"
+                                [results]="multi3" [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis"
+                                [animations]="animations" [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1"
+                                [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel">
+                            </ngx-charts-bar-vertical>
 
+                        </div>
+                    </div>
+                    <div class="chart-3"
+                        style="    margin-top: -220px;height: 287px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Vehicle Performance</div>
+
+                        <div style="height: 240px;padding: 10px 0px;">
+                            <app-nested-collapsible-table [forSoftware]="false" [dataSource]='commandList' id="tabl1">
+                            </app-nested-collapsible-table>
+
+                        </div>
+                    </div>
+                    <div class="chart-4"
+                        style="margin-top: -220px;margin-left: 10px;height: 287px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Predictive Fleet Analytics</div>
+
+                        <div style="height: 240px;padding: 10px 0px;">
+                            <app-nested-collapsible-table [forSoftware]="false" [dataSource]='fleetAnalytics'
+                                id="tabl1">
+                            </app-nested-collapsible-table>
+
+                        </div>
+                    </div>
+                    <div class="chart-5"
+                        style="margin-top: -240px;height: 390px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Distance and Trips</div>
+
+
+                        <div style="display: flex;margin-left: 10px;">
+                            <div style="width: 145px;height: 70px;">
+                                <div
+                                    style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                    <div
+                                        style="font-family: 'Work Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;text-align: left;margin-left: 20px;">
+                                        {{currentDistance | number : '1.2-2'}}</div>
+                                    <div
+                                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;text-align:left;margin-left:22px;margin-top: 5px;">
+
+                                        Total Miles
                                     </div>
-                              </div>
-                              <div class="chart-3"
-                                    style="    margin-top: -220px;height: 287px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Vehicle Performance</div>
-                                    <!-- <div style="margin-top: 10px;padding: 0px 10px;">
-                                          <app-dropdown style="margin-top: 15px;width: 180px;"
-                                                [options]="deviceTypeOptions" [key]="'deviceType'" [label]=""
-                                                (afterSelected)="afterSelectingDeviceType($event)"
-                                                [(showMenu)]="showMenu" [value]=""></app-dropdown>
-                                    </div> -->
-                                    <div style="height: 240px;padding: 10px 0px;">
-                                          <app-nested-collapsible-table [forSoftware]="false" [dataSource]='commandList'
-                                                id="tabl1">
-                                          </app-nested-collapsible-table>
-
+                                </div>
+                            </div>
+                            <div style="width: 145px;height: 70px;">
+                                <div
+                                    style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;border-right: 1px solid rgba(109,110,112,0.4);">
+                                    <div
+                                        style="font-family: 'Work Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;text-align: left;margin-left: 20px;">
+                                        {{currentTrips}}</div>
+                                    <div
+                                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;text-align:left;margin-left:22px;margin-top: 5px;">
+                                        Total Trips
                                     </div>
-                              </div>
-                              <div class="chart-4"
-                                    style="margin-top: -220px;margin-left: 10px;height: 287px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Predictive Fleet Analytics</div>
-                                    <!-- <div style="margin-top: 10px;padding: 0px 10px;">
-                                          <app-dropdown style="margin-top: 15px;width: 180px;"
-                                                [options]="deviceTypeOptions" [key]="'deviceType'" [label]=""
-                                                (afterSelected)="afterSelectingDeviceType($event)"
-                                                [(showMenu)]="showMenu" [value]=""></app-dropdown>
-                                    </div> -->
-                                    <div style="height: 240px;padding: 10px 0px;">
-                                          <app-nested-collapsible-table [forSoftware]="false"
-                                                [dataSource]='fleetAnalytics' id="tabl1">
-                                          </app-nested-collapsible-table>
-
+                                </div>
+                            </div>
+                            <div style="width: 145px;height: 70px;">
+                                <div style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;">
+                                    <div
+                                        style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:3px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#F7B500"
+                                            class="bi bi-circle-fill" viewBox="0 0 16 16" style="margin-right: 2px;">
+                                            <circle cx="5" cy="5" r="5" />
+                                        </svg> Trips Count
                                     </div>
-                              </div>
-                              <div class="chart-5"
-                                    style="margin-top: -240px;height: 390px;background-color: rgba(41,61,74,0.46);border-radius: 5px;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Distance and Trips</div>
-                                    <!-- <div style="margin-top: 10px;padding: 0px 10px;">
-                                          <app-dropdown style="margin-top: 15px;width: 180px;"
-                                                [options]="deviceTypeOptions" [key]="'deviceType'" [label]=""
-                                                (afterSelected)="afterSelectingDeviceType($event)"
-                                                [(showMenu)]="showMenu" [value]=""></app-dropdown>
-                                    </div> -->
-
-                                    <div style="display: flex;margin-left: 10px;">
-                                          <div style="width: 145px;height: 70px;">
-                                                <div
-                                                      style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                      <div
-                                                            style="font-family: 'Work Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;text-align: left;margin-left: 20px;">
-                                                            {{currentDistance | number : '1.2-2'}}</div>
-                                                      <div
-                                                            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;text-align:left;margin-left:22px;margin-top: 5px;">
-                                                            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                            height="16" fill="#2739bf"
-                                                            class="bi bi-circle-fill" viewBox="0 0 16 16"
-                                                            style="margin-right: 2px;">
-                                                            <circle cx="6" cy="6" r="6" />
-                                                      </svg> -->
-                                                            Total Miles
-                                                      </div>
-                                                </div>
-                                          </div>
-                                          <div style="width: 145px;height: 70px;">
-                                                <div
-                                                      style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;border-right: 1px solid rgba(109,110,112,0.4);">
-                                                      <div
-                                                            style="font-family: 'Work Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;text-align: left;margin-left: 20px;">
-                                                            {{currentTrips}}</div>
-                                                      <div
-                                                            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;text-align:left;margin-left:22px;margin-top: 5px;">
-                                                            Total Trips
-                                                      </div>
-                                                </div>
-                                          </div>
-                                          <div style="width: 145px;height: 70px;">
-                                                <div
-                                                      style="margin-top: 15px;margin-bottom: 15px;width: 100%;height: 40%;">
-                                                      <div
-                                                            style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:3px;">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                  height="16" fill="#F7B500" class="bi bi-circle-fill"
-                                                                  viewBox="0 0 16 16" style="margin-right: 2px;">
-                                                                  <circle cx="5" cy="5" r="5" />
-                                                            </svg> Trips Count
-                                                      </div>
-                                                      <div
-                                                            style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:3px;">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                                                  height="16" fill="#546271" class="bi bi-circle-fill"
-                                                                  viewBox="0 0 16 16" style="margin-right: 2px;">
-                                                                  <circle cx="5" cy="5" r="5" />
-                                                            </svg>Distance Covered
-                                                      </div>
-                                                </div>
-                                          </div>
+                                    <div
+                                        style="font-family:Roboto;font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;text-align:left;margin-left:3px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#546271"
+                                            class="bi bi-circle-fill" viewBox="0 0 16 16" style="margin-right: 2px;">
+                                            <circle cx="5" cy="5" r="5" />
+                                        </svg>Distance Covered
                                     </div>
-
-                                    <div #distanceCoveredChart style="margin-top: 15px;">
-                                          <ngx-charts-bar-horizontal-2d [view]="[distanceCoveredChart.offsetWidth, 210]"
-                                                [scheme]="colorScheme" [results]="multi" [gradient]="gradient"
-                                                [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                                                [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel"
-                                                [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
-                                                <ng-template #tooltipTemplate let-model="model">
-                                                      <div style="padding: 10px 10px 0px 10px;">
-                                                            <h3>{{model.name}} - {{model.value | number : '1.2-2'}} miles</h3>
-                                                      </div>
-                                                </ng-template>
-
-                                          </ngx-charts-bar-horizontal-2d>
-                                    </div>
-
-                              </div>
-                              <div class="chart-6"
-                                    style="margin-left: 10px;margin-top: -60px;height: 390px;background-color: rgba(41,61,74,0.46);border-radius: 5px; visibility: hidden;">
-                                    <div class="top"
-                                          style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                                          Predictive Fleet Analytics</div>
-                                    <div style="margin-top: 10px;padding: 0px 10px;">
-                                          <app-dropdown style="margin-top: 15px;width: 180px;"
-                                                [options]="deviceTypeOptions" [key]="'deviceType'" [label]=""
-                                                (afterSelected)="afterSelectingDeviceType($event)"
-                                                [(showMenu)]="showMenu" [value]=""></app-dropdown>
-                                    </div>
-                                    <div style="height: 280px;padding: 10px 0px;">
-                                          <app-nested-collapsible-table [forSoftware]="false"
-                                                [dataSource]='fleetAnalytics' id="tabl1">
-                                          </app-nested-collapsible-table>
-
-                                    </div>
-                              </div>
+                                </div>
+                            </div>
                         </div>
 
-                  </div>
-            </div>
+                        <div #distanceCoveredChart style="margin-top: 15px;">
+                            <ngx-charts-bar-horizontal-2d [view]="[distanceCoveredChart.offsetWidth, 210]"
+                                [scheme]="colorScheme" [results]="multi" [gradient]="gradient" [xAxis]="showXAxis"
+                                [yAxis]="showYAxis" [animations]="animations" [showXAxisLabel]="showXAxisLabel"
+                                [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
+                                <ng-template #tooltipTemplate let-model="model">
+                                    <div style="padding: 10px 10px 0px 10px;" *ngIf="model.name === 'Distance'">
+                                        <h3>{{model.name}} - {{model.value | number : '1.2-2'}} miles</h3>
+                                    </div>
+                                    <div style="padding: 10px 10px 0px 10px;" *ngIf="model.name === 'Trip Count'">
+                                        <h3>{{model.name}} - {{model.value}}</h3>
+                                    </div>
+                                </ng-template>
 
-            <div class="sub-1"
-                  style="background-color: rgba(41,61,74,0.46);border-radius: 5px;height: 235px;margin-left: 15px;">
-                  <!-- <div class="subRightCompo"
+                            </ngx-charts-bar-horizontal-2d>
+                        </div>
+
+                    </div>
+                    <div class="chart-6"
+                        style="margin-left: 10px;margin-top: -60px;height: 390px;background-color: rgba(41,61,74,0.46);border-radius: 5px; visibility: hidden;">
+                        <div class="top"
+                            style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                            Predictive Fleet Analytics</div>
+                        <div style="margin-top: 10px;padding: 0px 10px;">
+                            <app-dropdown style="margin-top: 15px;width: 180px;" [options]="deviceTypeOptions"
+                                [key]="'deviceType'" [label]="" (afterSelected)="afterSelectingDeviceType($event)"
+                                [(showMenu)]="showMenu" [value]=""></app-dropdown>
+                        </div>
+                        <div style="height: 280px;padding: 10px 0px;">
+                            <app-nested-collapsible-table [forSoftware]="false" [dataSource]='fleetAnalytics'
+                                id="tabl1">
+                            </app-nested-collapsible-table>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="component-1">
+            <div class="main" *ngIf="!fleetList?.length">
+                <div class="header-top no-fleet">
+
+                    No fleet data available.
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="sub-1"
+            style="background-color: rgba(41,61,74,0.46);border-radius: 5px;height: 235px;margin-left: 15px;">
+            <!-- <div class="subRightCompo"
                         style="padding: 1rem;background-color: rgba(41,61,74,0.46);border-radius: 5px;height: 100%;">
 
                   </div> -->
-                  <div class="top"
-                        style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:20px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                        Quick Links</div>
+            <div class="top"
+                style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:20px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
+                Quick Links</div>
 
-                  <!-- <div class="top"
+            <!-- <div class="top"
                                     style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:20px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
                                     Report Management</div> -->
 
-                  <div class="container1" style="grid-area: 1/1/3/4;margin-top: 50px;">
-                        <div class="list-item">
-                              <!-- <div class="row"
+            <div class="container1" style="grid-area: 1/1/3/4;margin-top: 50px;">
+                <div class="list-item">
+                    <!-- <div class="row"
                                     style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
                                     <div class="col-md-8 list-heading"
                                           style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:not-allowed">
@@ -446,198 +423,119 @@
                                                 mattooltiphidedelay="200">
                                     </div>
                               </div> -->
-                              <div class="row"
-                                    style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
-                                    <div class="col-md-8 list-heading"
-                                          [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
-                                          style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor: pointer;">
-                                          Vehicle Management</div>
-                                    <div style="z-index: 100;margin-top: -5px;width:0;     "><img
-                                                style="height: 22px;width: 22px;cursor:pointer"
-                                                src="../../../assets/img/icon/logout.svg"
-                                                mattooltip="Redirect to Device Monitoring" mattooltipposition="right"
-                                                mattooltiphidedelay="200"></div>
-                              </div>
-                              <div class="row"
-                                    style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
-                                    <div class="col-md-8 list-heading"
-                                          [routerLink]="['/screens/trip-mgmt/vehicle-geofence']"
-                                          style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
-                                          GEO Fence</div>
-                                    <div style="z-index: 100;margin-top: -5px;width:0;     "><img
-                                                style="height: 22px;width: 22px;cursor:pointer"
-                                                src="../../../assets/img/icon/logout.svg"
-                                                mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right"
-                                                mattooltiphidedelay="200"></div>
-                              </div>
-                              <div class="row" style="margin:0px 10px;padding:10px 0px;text-align:left;">
-                                    <div class="col-md-8 list-heading"
-                                          [routerLink]="['/screens/driver-mgmt/driver-details']"
-                                          style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
-                                          Driver Management</div>
-                                    <div style="z-index: 100;margin-top: -5px;width:0;"><img
-                                                style="height: 22px;width: 22px;cursor:pointer"
-                                                src="../../../assets/img/icon/logout.svg"
-                                                mattooltip="Redirect to Device Monitoring" mattooltipposition="right"
-                                                mattooltiphidedelay="200"></div>
-                              </div>
+                    <div class="row"
+                        style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
+                        <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
+                            style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor: pointer;">
+                            Vehicle Management</div>
+                        <div style="z-index: 100;margin-top: -5px;width:0;     "><img
+                                style="height: 22px;width: 22px;cursor:pointer"
+                                src="../../../assets/img/icon/logout.svg" mattooltip="Redirect to Device Monitoring"
+                                mattooltipposition="right" mattooltiphidedelay="200"></div>
+                    </div>
+                    <div class="row"
+                        style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
+                        <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']"
+                            style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
+                            GEO Fence</div>
+                        <div style="z-index: 100;margin-top: -5px;width:0;     "><img
+                                style="height: 22px;width: 22px;cursor:pointer"
+                                src="../../../assets/img/icon/logout.svg" mattooltip="Redirect to Vehicle Geofence"
+                                mattooltipposition="right" mattooltiphidedelay="200"></div>
+                    </div>
+                    <div class="row" style="margin:0px 10px;padding:10px 0px;text-align:left;">
+                        <div class="col-md-8 list-heading" [routerLink]="['/screens/driver-mgmt/driver-details']"
+                            style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
+                            Driver Management</div>
+                        <div style="z-index: 100;margin-top: -5px;width:0;"><img
+                                style="height: 22px;width: 22px;cursor:pointer"
+                                src="../../../assets/img/icon/logout.svg" mattooltip="Redirect to Device Monitoring"
+                                mattooltipposition="right" mattooltiphidedelay="200"></div>
+                    </div>
 
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="rightCompo alert-box">
+
+            <div class="top alert-box-heading">
+                Alerts and Notifications</div>
+
+            <div *ngIf="isAlertsAvailable">
+                <div *ngFor="let item of faultDataList">
+                    <div *ngFor="let list of item.activeFaultsDTO">
+                        <div class="card-border">
+                            <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin]"
+                                [ngClass]="list.severity === 'MEDIUM' ? 'border-yellow': 'border-red' ">
+                                <div class="col-md-11">
+                                    <div class="resolution-class">
+                                        Visit service station
+                                    </div>
+                                    <div class="fault-description">
+                                        {{list.severity}} - {{list.reasonCode}} - {{list.description}}
+                                    </div>
+                                    <div class="vin-fault">
+                                        Vehicle vin #{{item.vin}}
+                                    </div>
+                                </div>
+                                <mat-icon class="mx-1"
+                                    style="color: #fff; padding: 0; width: 0; margin-top: 30px; cursor: pointer;">
+                                    chevron_right</mat-icon>
+                            </div>
                         </div>
-                  </div>
-                  <!-- </div> -->
+                    </div>
+                </div>
+            </div>
 
+
+            <div class="card-border" *ngIf="!isAlertsAvailable">
+                <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000301'"
+                    [ngClass]="'border-red'">
+                    <div class="col-md-11">
+                        <div class="fault-description p-top-15">
+                            No alerts and notifications found
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+
+    <div #popupTemp style="visibility: hidden;">
+        <div class="customInfobox" style="padding: 10px;">
+            <div class="name">Vin: {{selectedVehicleLocation.vin}}</div>
+            <!-- <div>Location: Hamilton</div> -->
+            <div>Latitude: {{selectedVehicleLocation.latitude}}</div>
+            <div style="border-bottom: 1px solid gray; padding-bottom: 2px;">Longitude:
+                {{selectedVehicleLocation.longitude}}</div>
+            <div>Last updated on {{selectedVehicleLocation.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
+            <div *ngIf="!trackingStarted"
+                style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
+                <button mat-flat-button
+                    style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 5px;gap: 10px;width:60px;height: 28px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
+                    class="newBtn" id="startTrackingBtn"
+                    [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/'+selectedVehicleLocation.vin">
+                    Monitor
+                </button>
 
             </div>
-            <div class="rightCompo" style=" height:565px !important;padding: 1rem;background-color: rgba(41,61,74,0.46);border-radius: 5px;margin-top: 250px;margin-left: 15px;overflow: hidden;
-                  width: min-content;">
-
-                  <div class="top"
-                        style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:20px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                        Alerts and Notifications</div>
-
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000301'"
-                              style="margin: 10px;border-left: 5px solid rgb(223, 30, 22);">
-                              <div class="col-md-11">
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Visit service station
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;width:244px;height:46px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:14px;line-height:19px;color:rgba(255,255,255,0.8);flex:none;order:2;align-self:stretch;flex-grow:0;">
-                                          High - P0301 - Cylinder 1 Missfire Detection
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Vehicle vin #ZDMGAHRWXKB000301
-                                    </div>
-                              </div>
-                              <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 30px;">
-                                    chevron_right</mat-icon>
-                        </div>
-                  </div>
-
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/MAT907086JNL00219'"
-                              style="margin: 10px;border-left: 5px solid rgb(223, 30, 22);">
-                              <div class="col-md-11">
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Visit service station and Check with Service advisor for correct coding
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px; padding-top:12px; width:244px;height:46px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:14px;line-height:19px;color:rgba(255,255,255,0.8);flex:none;order:2;align-self:stretch;flex-grow:0;">
-                                          High - P0303 - Cylinder 3 Missfire Detection
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Vehicle vin #MAT907086JNL00219
-                                    </div>
-                              </div>
-                              <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 30px;">
-                                    chevron_right</mat-icon>
-                        </div>
-                  </div>
-
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000309'"
-                              style="margin: 10px;border-left: 5px solid rgb(223, 30, 22);">
-                              <div class="col-md-11">
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Visit service station
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;width:244px;height:46px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:14px;line-height:19px;color:rgba(255,255,255,0.8);flex:none;order:2;align-self:stretch;flex-grow:0;">
-                                          High - P0341 - Cam Sensor Circuit Range Performance
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Vehicle vin #ZDMGAHRWXKB000309
-                                    </div>
-                              </div>
-                              <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 30px;">
-                                    chevron_right</mat-icon>
-                        </div>
-                  </div>
-
-
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000123'"
-                              style="margin: 10px;border-left: 5px solid rgb(255, 164, 0);">
-                              <div class="col-md-11">
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Visit service station
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;width:244px;height:46px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:14px;line-height:19px;color:rgba(255,255,255,0.8);flex:none;order:2;align-self:stretch;flex-grow:0;">
-                                          Medium - C1046-92 - Left Front Wheel Pressure Phase Monitoring - Incorrect
-                                          operation
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;margin-top:14px; height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Vehicle vin #ZDMGAHRWXKB000123
-                                    </div>
-                              </div>
-                              <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 30px;">
-                                    chevron_right</mat-icon>
-                        </div>
-                  </div>
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000310'"
-                              style="margin: 10px;border-left: 5px solid rgb(255, 164, 0);">
-                              <div class="col-md-11">
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Try reconnecting the VCI wire
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;width:244px;height:46px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:14px;line-height:19px;color:rgba(255,255,255,0.8);flex:none;order:2;align-self:stretch;flex-grow:0;">
-                                          Medium - U0600-00 - CAN Acknowledgement Error
-                                    </div>
-                                    <div
-                                          style="margin-left: 10px;height:14px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:10px;line-height:12px;text-transform:uppercase;color:#7B7B7B;flex:none;order:0;flex-grow:0;">
-                                          Vehicle vin #ZDMGAHRWXKB000310
-                                    </div>
-                              </div>
-                              <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 30px;">
-                                    chevron_right</mat-icon>
-                        </div>
-                  </div>
-
-
-            </div>
-      </div>
-
-
-
-      <div #popupTemp style="visibility: hidden;">
-            <div class="customInfobox" style="padding: 10px;">
-                  <div class="name">Vin: {{selectedVehicleLocation.vin}}</div>
-                  <!-- <div>Location: Hamilton</div> -->
-                  <div>Latitude: {{selectedVehicleLocation.latitude}}</div>
-                  <div style="border-bottom: 1px solid gray; padding-bottom: 2px;">Longitude:
-                        {{selectedVehicleLocation.longitude}}</div>
-                  <div>Last updated on {{selectedVehicleLocation.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
-                  <div *ngIf="!trackingStarted"
-                        style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
-                        <button mat-flat-button
-                              style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 5px;gap: 10px;width:60px;height: 28px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
-                              class="newBtn" id="startTrackingBtn"
-                              [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/'+selectedVehicleLocation.vin">
-                              Monitor
-                        </button>
-
-                  </div>
-                  <div *ngIf="trackingStarted"
-                        style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
-                        <button mat-flat-button
-                              style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 2px 10px;gap: 10px;width: 102px;height: 25px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
-                              class="newBtn" id="startTrackingBtn" (click)="startTracking($event, 'view')">
-                              View Tracking
-                        </button>
-                        <button mat-flat-button style="display: flex;
+            <div *ngIf="trackingStarted"
+                style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
+                <button mat-flat-button
+                    style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 2px 10px;gap: 10px;width: 102px;height: 25px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
+                    class="newBtn" id="startTrackingBtn" (click)="startTracking($event, 'view')">
+                    View Tracking
+                </button>
+                <button mat-flat-button style="display: flex;
                         flex-direction: row;
                         align-items: center;
                         padding: 4px 10px;
@@ -651,12 +549,12 @@
 
                         border: 1px solid #2695DF;
                         border-radius: 4px;" class="newBtn" id="startTrackingBtn"
-                              (click)="startTracking($event, 'stop')">
-                              Stop
-                        </button>
+                    (click)="startTracking($event, 'stop')">
+                    Stop
+                </button>
 
-                  </div>
             </div>
+        </div>
 
-      </div>
+    </div>
 </base-layout>
