@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angul
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SearchService } from 'ng-azure-maps';
 import { WeatherService } from 'ng-azure-maps';
-import { CommandExecutionResourceService } from 'api-lib';
+import { AccountResourceService, CommandExecutionResourceService } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { CommandResourceService } from 'api-lib';
@@ -14,6 +14,7 @@ import { ViewDeviceGroupComponent } from './view-device-group.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
@@ -68,10 +69,11 @@ describe('ViewDeviceGroupComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,RouterTestingModule],
+      imports: [FormsModule,RouterTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ViewDeviceGroupComponent],
       providers: [
+        AccountResourceService,
         { provide: SearchService, useFactory: searchServiceStub },
         { provide: WeatherService, useFactory: weatherServiceStub },
         {

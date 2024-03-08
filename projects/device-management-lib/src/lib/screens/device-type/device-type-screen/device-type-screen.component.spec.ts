@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DebugElement, NO_ERRORS_SCHEMA } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { DeviceTypeControllerService } from 'api-lib';
+import { AccountResourceService, DeviceTypeControllerService } from 'api-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
 import { PackageVersionResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DeviceTypeScreenComponent } from './device-type-screen.component';
 import { of, throwError } from 'rxjs';
-import { HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
+import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 
 describe('DeviceTypeScreenComponent', () => {
   let component: DeviceTypeScreenComponent;
@@ -78,10 +78,11 @@ describe('DeviceTypeScreenComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceTypeScreenComponent],
       providers: [
+        AccountResourceService,
         { provide: Renderer2, useFactory: renderer2Stub },
         {
           provide: DeviceTypeControllerService,
