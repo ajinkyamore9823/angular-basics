@@ -617,6 +617,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
     this.currentDistance = 0;
     this.currentTrips = 0;
+    this.faultDataList = [];
     this.isAlertsAvailable = false;
   }
 
