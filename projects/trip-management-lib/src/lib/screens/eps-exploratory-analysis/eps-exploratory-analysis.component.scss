@@ -1,6 +1,4 @@
 .background-card {
-	// border-radius: 10px;
-	// background: #202b37;
 	display: flex;
 	width: auto;
 	padding: 20px 16px;
@@ -17,6 +15,7 @@
 	.status-dropdown-section {
 		position: relative;
 		margin-bottom: 28px;
+		display: flex;
 
 		h3 {
 			font-size: 20px;
@@ -26,12 +25,7 @@
 		.custom-dropdown {
 			padding-left: 15px;
 			width: 300px;
-		}
-
-		.align-btn-right {
-			position: absolute;
-			right: 0;
-			top: -10px;
+			font-size: 16px;
 		}
 	}
 
@@ -80,11 +74,11 @@
 	}
 
 
-	.pt-0 {
-		padding-top: 0;
-	}
+	// .pt-0 {
+	// 	padding-top: 0;
+	// }
 
-	.pb-0 {
-		padding-bottom: 0;
-	}
+	// .pb-0 {
+	// 	padding-bottom: 0;
+	// }
 }

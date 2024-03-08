@@ -1,34 +1,36 @@
 <section class="chart-section">
     <div class="predictions-dropdown-section">
-        <h3>Predictions</h3>
-        <div class="align-btn-right">
-            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown custom-dropdown ">
+        <div class="custom-dropdown"> Vehicle
+            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown">
             </app-dropdown>
-            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown custom-dropdown">
+        </div>
+        <div class="custom-dropdown"> Trained Model
+            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown">
             </app-dropdown>
         </div>
     </div>
 
-    <div class="graph-section">
-        <div #graphDiv class="background-card">
-            <div class="graph-container">
-                <div id="graph1"></div>
+    <div class="two-graph-section">
+        <div class="graph-section">
+            <div #graphDiv class="background-card">
+                <div class="graph-container">
+                    <div id="graph1"></div>
+                </div>
+            </div>
+        </div>
+        <div class="graph-section">
+            <div #graphDiv class="background-card">
+                <div class="graph-container">
+                    <div id="graph3"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="graph-section">
-        <div #graphDiv class="background-card">
+    <div class="single-graph-section">
+        <div #graphDiv1 class="background-card">
             <div class="graph-container">
                 <div id="graph2"></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="graph-section">
-        <div #graphDiv class="background-card">
-            <div class="graph-container">
-                <div id="graph3"></div>
             </div>
         </div>
     </div>
