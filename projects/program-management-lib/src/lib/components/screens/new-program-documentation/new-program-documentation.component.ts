@@ -27,14 +27,14 @@ export class NewProgramDocumentationComponent implements OnInit {
       author_name: ['', Validators.required],
     });
 
-    this.secondFormGroup = this._formBuilder.group({
-      version: ['', Validators.required],
-      package_description: ['', Validators.required]
-    });
+    // this.secondFormGroup = this._formBuilder.group({
+    //   version: ['', Validators.required],
+    //   package_description: ['', Validators.required]
+    // });
    }
 
   contentOptions = {
-    createBtn: 'Next',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: ['New Document'],
     onCreateClicked: this.saveProject.bind(this),
@@ -56,13 +56,13 @@ export class NewProgramDocumentationComponent implements OnInit {
       author_name: ['', Validators.required],
     });
 
-    this.secondFormGroup = this._formBuilder.group({
-      version: ['', Validators.required],
-      package_description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]]
-    });
+    // this.secondFormGroup = this._formBuilder.group({
+    //   version: ['', Validators.required],
+    //   package_description: ['', [Validators.required, Validators.maxLength(500), Validators.minLength(3)]]
+    // });
 
     this.contentOptions = {
-      createBtn: 'Next',
+      createBtn: 'Upload',
       cancleBtn: 'Cancel',
       tab: ['New Document'],
       onCreateClicked: this.saveProject.bind(this),
@@ -73,8 +73,6 @@ export class NewProgramDocumentationComponent implements OnInit {
   saveProject() {
     if(this.myStepper.selectedIndex === 0) {
       this.projectDetailsFormValidation();
-    } else if(this.myStepper.selectedIndex ===1) {
-      // this.projectMediavalidation();
     }
   }
 
@@ -87,15 +85,9 @@ export class NewProgramDocumentationComponent implements OnInit {
   }
 
   selectionChange(event) {
-    const selectedIndex = event.selectedIndex;
-  
-    if (selectedIndex === 0) {
-      this.contentOptions.createBtn = 'Next';
-      this.contentOptions.cancleBtn = 'Cancel';
-    } else if (selectedIndex === 1) {
+    if(event.selectedIndex === 0) {
       this.contentOptions.createBtn = 'Upload';
-      this.contentOptions.cancleBtn = 'Cancel';
-    }
+    } 
   }
   
   
