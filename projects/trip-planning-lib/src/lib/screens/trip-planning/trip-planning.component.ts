@@ -114,8 +114,8 @@ export class TripPlanningComponent implements OnInit {
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [this.typeCar, Validators.required],
-      journeyType: [this.typeOneWay, Validators.required],
+      vehicleType: [{value: this.typeCar, disabled:true}, Validators.required],
+      journeyType: [{value: this.typeOneWay, disabled:true}, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
