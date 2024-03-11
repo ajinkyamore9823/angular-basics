@@ -12,6 +12,8 @@ import { ProgramSelectionPopupComponent } from '../../popups/program-selection-p
 import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
 import { BinaryFileDetailsDTO } from 'api-lib/model/binaryFileDetailsDTO';
 import { LocalStorageService } from 'common-lib';
+import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.component';
+import { UploadSuccessComponent } from '../../popups/upload-success/upload-success.component';
 
 @Component({
   selector: 'lib-projects',
@@ -179,7 +181,11 @@ export class ProjectsComponent implements OnInit {
 
 
   fetchPrograms() {
-   
+    if (!this.loggedUser) {
+      console.error('Logged user is undefined or null.');
+      return;
+    }
+  
     const userId = this.loggedUser.id;
 
     this.programResourceService
@@ -223,6 +229,17 @@ export class ProjectsComponent implements OnInit {
     this.router.navigateByUrl('/screens/project-management/create-project');
   }
 
+  // createProject(){
+  //   const successDialogRef = this.dialog.open(UploadSuccessComponent, {
+  //     data: {
+        
+  //     },
+  //   });
+
+  //   // setTimeout(() => {
+  //   //   successDialogRef.close();
+  //   // }, 3000);
+  // }
 
   submitProject(project: GetAllProjectDataDTO, programId: number): void {
     const dialogRef = this.dialog.open(PopupComponent, {
@@ -253,6 +270,7 @@ export class ProjectsComponent implements OnInit {
         }, 3000);
 
         this.fetchProjectsByProgram(programId);
+        this.fetchData(programId);
       },
       (error) => {
         // Handle error

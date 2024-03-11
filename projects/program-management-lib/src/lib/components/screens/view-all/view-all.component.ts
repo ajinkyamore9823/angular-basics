@@ -54,7 +54,9 @@ export class ViewAllComponent implements OnInit {
         showLoading: true,
       },
     });
-    const userId = this.loggedUser.id;
+    const userId = this.loggedUser ? this.loggedUser.id : null;
+
+    if (userId !== null) {
 
     this.programResourceService
       .getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)
@@ -79,6 +81,9 @@ export class ViewAllComponent implements OnInit {
           console.error('Error fetching programs:', error);
         }
       );
+    } else {
+      dialogRef.close();
+    }
   }
 
   applySearch() {
@@ -88,7 +93,7 @@ export class ViewAllComponent implements OnInit {
     }
   
     const lowercaseQuery = this.searchQuery.toLowerCase();
-    const userId = this.loggedUser.id;
+    const userId = this.loggedUser ? this.loggedUser.id : null;
   
     // Use the entire list of programs for searching
     this.programResourceService.getAllProgramByUserMappingUsingGET(false, userId, this.currentPage - 1, this.pageSize)

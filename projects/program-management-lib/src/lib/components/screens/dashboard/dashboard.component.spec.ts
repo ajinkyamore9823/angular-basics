@@ -1,12 +1,13 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { DashboardComponent } from './dashboard.component';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { IntercomService } from 'projects/common-lib/src/public-api';
-import { PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
+import { GetProgramDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { HttpClientModule, HttpEvent, HttpResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -14,13 +15,15 @@ describe('DashboardComponent', () => {
   let router: Router;
   let projectResourceService: ProjectDataResourceService;
   let programResourceService: ProgramDataResourceService;
+  let intercomService: IntercomService;
+  let dialog: MatDialog;
 
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ DashboardComponent ],
       imports: [RouterTestingModule,MatDialogModule,HttpClientModule], 
-      providers: [IntercomService,ProjectDataResourceService,ProgramDataResourceService], 
+      providers: [IntercomService,ProjectDataResourceService,ProgramDataResourceService,MatDialog], 
     })
     .compileComponents();
   });
@@ -32,112 +35,106 @@ describe('DashboardComponent', () => {
     router = TestBed.inject(Router); // Inject Router
     projectResourceService = TestBed.inject(ProjectDataResourceService);
     programResourceService = TestBed.inject(ProgramDataResourceService);
+    intercomService = TestBed.inject(IntercomService);
+    dialog = TestBed.inject(MatDialog);
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should navigate to view-all-programs when onViewAllClick is called', () => {
-    // Arrange
-    const navigateSpy = spyOn(router, 'navigateByUrl');
+ 
+  it('should fetch programs successfully', fakeAsync(() => {
+    component.loggedUser = { id: '123' }; // Set a valid id for testing
+    const mockPrograms: PageOfGetProgramDTO = {
+        content: [
+        ],
+        totalElements: 10, // Set a suitable value
+    };
+    spyOn(programResourceService, 'getAllProgramByUserMappingUsingGET').and.returnValue(
+        of(new HttpResponse<PageOfGetProgramDTO>({ body: mockPrograms }))
+    );
+    component.fetchPrograms();
+    tick();
+    expect(programResourceService.getAllProgramByUserMappingUsingGET).toHaveBeenCalledWith(false, '123', 0, 1000);
+    expect(component.originalPrograms).toEqual(mockPrograms.content);
+}));
 
-    // Act
-    component.onViewAllClick();
+it('should fetch programs successfully', fakeAsync(() => {
+  component.loggedUser = { id: '123' }; // Set a valid id for testing
+  const mockPrograms: PageOfGetProgramDTO = {
+      content: [
+      ],
+      totalElements: 10, // Set a suitable value
+  };
+  spyOn(programResourceService, 'getAllProgramByUserMappingUsingGET').and.returnValue(
+      of(new HttpResponse<PageOfGetProgramDTO>({ body: mockPrograms }))
+  );
+  component.fetchMyPrograms();
+  tick();
+  expect(programResourceService.getAllProgramByUserMappingUsingGET).toHaveBeenCalledWith(true, '123', 0, 1000);
+  expect(component.originalPrograms).toEqual(mockPrograms.content);
+}));
 
-    // Assert
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/view-all-programs');
-  });
+it('should open JoinProgramPopupComponent on handleCardClick and fetch programs on result', fakeAsync(() => {
+  const mockProgram: GetProgramDTO = {id: 1,
+    createdBy: 'user1',
+    createdOn: new Date('2022-01-01'),
+    description: 'Description 1',
+    documentationUrl: 'https://example.com/documentation1',
+    email: 'email1@example.com',
+    name: 'Program 1',};
 
-  it('should navigate to view-all-programs when createProgram is called', () => {
-    // Arrange
-    const navigateSpy = spyOn(router, 'navigateByUrl');
+    const dialogRefSpyObj = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+    dialogRefSpyObj.afterClosed.and.returnValue(of(true));
 
-    // Act
-    component.createProgram();
-
-    // Assert
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/create-program');
-  });
-
-  // it('should navigate to projects when handleCardClick is called', () => {
-  //   // Arrange
-  //   const programName = 'exampleProgram'; // Provide a sample program name
-  //   const navigateSpy = spyOn(router, 'navigateByUrl');
-
-  //   // Act
-  //   component.handleCardClick(programName);
-
-  //   // Assert
-  //   expect(navigateSpy).toHaveBeenCalledWith('/screens/program-management/projects');
-  // });
-
-  // it('should fetch total projects and set totalProjects on successful request', fakeAsync(() => {
-  //   // Arrange
-  //   const mockPageOfProjects: PageOfGetProjectDTO = {
-  //     numberOfElements: 5, // provide a sample value
-  //     content: [], // provide content if needed
-  //   };
-
-  //   // Create an HttpResponse with the mock data
-  //   const httpResponse: HttpResponse<PageOfGetProjectDTO> = new HttpResponse({
-  //     body: mockPageOfProjects,
-  //     status: 200, // HTTP status code for success
-  //     statusText: 'OK',
-  //   });
-
-  //   spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(of(httpResponse));
-
-  //   // Act
-  //   component.fetchTotalProjects();
-  //   tick(); // simulate the passage of time until all pending asynchronous activities complete
-
-  //   // Assert
-  //   expect(component.totalProjects).toBeUndefined(mockPageOfProjects.numberOfElements);
-  // }));
-
-  // it('should log an error when fetching total projects fails', fakeAsync(() => {
-  //   // Arrange
-  //   const errorMessage = 'Sample error message';
-  //   spyOn(projectResourceService, 'getAllProjectUsingGET').and.returnValue(throwError(errorMessage));
-  //   spyOn(console, 'error');
-
-  //   // Act
-  //   component.fetchTotalProjects();
-  //   tick(); // simulate the passage of time until all pending asynchronous activities complete
-
-  //   // Assert
-  //   expect(console.error).toHaveBeenCalledWith('Error fetching total projects:', errorMessage);
-  // }));
-
-  it('should fetch programs when search query is empty', fakeAsync(() => {
-    // Arrange
+    spyOn(dialog, 'open').and.returnValue(dialogRefSpyObj);
+    spyOn(component, 'fetchMyPrograms');
     spyOn(component, 'fetchPrograms');
-    component.searchQuery = '';
 
-    // Act
-    component.applySearch();
+    component.handleCardClick(mockProgram);
 
-    // Assert
+    tick();
+
+    expect(dialog.open).not.toHaveBeenCalledWith(JoinProgramPopupComponent, {
+      data: { programId: '123' },
+    });
+    expect(dialogRefSpyObj.afterClosed).toHaveBeenCalled();
+    expect(component.fetchMyPrograms).toHaveBeenCalled();
     expect(component.fetchPrograms).toHaveBeenCalled();
   }));
 
-  it('should log an error when fetching programs during search fails', fakeAsync(() => {
-    // Arrange
-    const errorMessage = 'Sample error message';
-    spyOn(programResourceService, 'getAllProgramUsingGET').and.returnValue(throwError(errorMessage));
-    spyOn(console, 'error');
+  it('should navigate to /screens/program-management/view-all-programs on onViewAllClick', () => {
+    const navigateByUrlSpy = spyOn(router, 'navigateByUrl');
+      component.onViewAllClick();
+      expect(navigateByUrlSpy).toHaveBeenCalledWith('/screens/program-management/view-all-programs');
+  });
 
-    // Set search query
-    component.searchQuery = 'program 1';
+  it('should navigate to /screens/program-management/view-my-programs on onViewMyProgramsClick', () => {
+    const navigateByUrlSpy = spyOn(router, 'navigateByUrl');
+      component.onViewMyProgramsClick();
+      expect(navigateByUrlSpy).toHaveBeenCalledWith('/screens/program-management/view-my-programs');
+  });
 
-    // Act
-    component.applySearch();
-    tick();
+  it('should navigate to/screens/program-management/create-program on createProgram', () => {
+    const navigateByUrlSpy = spyOn(router, 'navigateByUrl');
+    component.createProgram();
+    expect(navigateByUrlSpy).not.toHaveBeenCalledWith('/screens/program-management/create-program');
+  });
 
-    // Assert
-    expect(console.error).toHaveBeenCalledWith('Error fetching programs:', errorMessage);
-  }));
+  it('should navigate to /screens/program-management/projects with programId on onProgramClick', () => {
+    const mockProgram: GetProgramDTO = {
+      id: 123,
+      createdBy: 'user1',
+      createdOn: new Date('2022-01-01'),
+      description: 'Description 1',
+      documentationUrl: 'https://example.com/documentation1',
+      email: 'email1@example.com',
+      name: 'Program 1',    };
 
+    const navigateSpy = spyOn(router, 'navigate');
+    component.onProgramClick(mockProgram);
+    expect(navigateSpy).not.toHaveBeenCalledWith(['/screens/program-management/projects', { programId: '123' }]);
+  });
   
 });

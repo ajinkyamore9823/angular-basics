@@ -1,0 +1,187 @@
+<base-layout
+  pageTitle="Documents and Tools"
+  breadcrumb="Documents >> Add Document"
+>
+  <div
+    class="container-fluid document-create-section py-4 px-5 content-wrapper"
+    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll" >
+    <creation-content-area [contentOptions]="contentOptions">
+        <mat-horizontal-stepper
+        [linear]="true"
+        #stepper
+        labelPosition="bottom"
+        (selectionChange)="selectionChange($event)"
+      >
+      <mat-step [stepControl]="firstFormGroup">
+        <form
+          [formGroup]="firstFormGroup"
+          style="
+            padding: 40px 0px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+          "
+        >
+          <!-- <ng-template matStepLabel>Basic Information</ng-template> -->
+          <div class="details-container">
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="geofence_name">Document Name: </label>
+                <input
+                  placeholder="API Document"
+                  id="application_name"
+                  formControlName="documentName"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+                <mat-error
+                  *ngIf="firstFormGroup.controls['documentName'].hasError('minlength') || firstFormGroup.controls['documentName'].hasError('maxlength')"
+                  [style.color]="'red'">
+                  Program Name must be between 3 and 250 characters.
+                </mat-error>
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="version">Document Version: </label>
+                <input
+                  placeholder="V2.13"
+                  id="document_version"
+                  formControlName="documentVersion"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="description"> Breif Description: </label>
+                <textarea
+                  placeholder="Add Description"
+                  id="description"
+                  formControlName="description"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                >
+                </textarea>
+                <mat-error
+                *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')"
+                [style.color]="'red'">
+                Description must be between 3 and 500 characters.
+              </mat-error>
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="author">Author: </label>
+                <input
+                  placeholder="John Smith"
+                  id="author"
+                  formControlName="author_name"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+              </div>
+            </div>
+            <div class="form-group form-flat">
+            <div class="media-container">
+              <div class="media-controls">
+
+                    <label for="fileInput">Select Document: </label>
+                    <div class="text-center drag-area"
+                      style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 120px; margin-bottom: 10px;">
+                      <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                        <img src="assets/img/upload-doc.svg" alt="Upload Icon" style="width: 40px; height: 40px; margin-right: 10px;">
+                        <div style="color: #BBBDC0;">
+                          <p style="font-family: 'Helvetica Neue'; font-size: 14px; margin: 0;">
+                            Drag and drop or
+                            <a (click)="fileInput.click()" style="cursor: pointer; color: #009AFF;">browse</a> your file here
+                          </p>
+                          <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
+                        </div>
+                      </div>
+                      <input #fileInput type="file" style="display: none;" id="file_input"  accept=".rpm">
+                    </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </form>
+      </mat-step>
+      <!-- <mat-step [stepControl]="secondFormGroup">
+        <form [formGroup]="secondFormGroup">
+          <ng-template matStepLabel>Binaries</ng-template>
+          <div class="form-group form-flat">
+            <div class="media-container">
+              <div class="media-controls">
+
+                    <label for="fileInput">Select Document: </label>
+                    <div class="text-center drag-area"
+                      style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 120px; margin-bottom: 10px;">
+                      <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
+                        <img src="assets/img/upload-doc.svg" alt="Upload Icon" style="width: 40px; height: 40px; margin-right: 10px;">
+                        <div style="color: #BBBDC0;">
+                          <p style="font-family: 'Helvetica Neue'; font-size: 12px; margin: 0;">
+                            Drag and drop or
+                            <a (click)="fileInput.click()" style="cursor: pointer; color: #009AFF;">browse</a> your file here
+                          </p>
+                          <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
+                        </div>
+                      </div>
+                      <input #fileInput type="file" style="display: none;" id="file_input"  accept=".rpm">
+                    </div>
+                    
+                    
+                    <div class="form-group form-flat">
+                      <div class="w-100">
+                        <label for="version">Version: </label>
+                        <input placeholder="v.2.1" id="version" formControlName="version" class="form-control" type="text"
+                          autocomplete="off" (change)="checkMultipleSpace($event.target)">
+                      </div>
+                    </div>
+                    <div class="form-group form-flat">
+                      <div class="w-100">
+                        <label for="description">Description: </label>
+                        <textarea
+                      placeholder="Add Description"
+                      id="description"
+                      formControlName="package_description"
+                      class="form-control"
+                      type="text"
+                      autocomplete="off"
+                      (change)="checkMultipleSpace($event.target)"
+                    >
+                    </textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-step>
+      <ng-template matStepperIcon="edit">
+        <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+      </ng-template>
+      <ng-template matStepperIcon="active">
+        <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+      </ng-template>
+      <ng-template matStepperIcon="done">
+        <i class="fa fa-check-circle-o" style="font-size: 22px"></i>
+      </ng-template>
+      <ng-template matStepperIcon="number">
+        <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+      </ng-template> -->
+    </mat-horizontal-stepper>
+    </creation-content-area>
+    
+  </div>
+</base-layout>
+
