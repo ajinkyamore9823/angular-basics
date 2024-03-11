@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EpsDataService } from '../../service/eps-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FileType, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
@@ -31,6 +31,9 @@ export class EpsUploadDataComponent implements OnInit {
   title: string;
   vehicleId: string;
   filesToUpload: any;
+  epsData: any;
+  editMode = false;
+  selectedDataSetId: any;
 
   public docType: FileType = FileType.ZIP;
   uploadForm: FormGroup;
@@ -42,12 +45,28 @@ export class EpsUploadDataComponent implements OnInit {
     private epsDataService: EpsDataService,
     private formBuilder: FormBuilder,
     private intercom: IntercomService,
+    private route: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
     this.uploadForm = this.formBuilder.group({
       title: ['', Validators.required],
       vehicleId: ['', Validators.required]
+    });
+
+    this.route.queryParams.subscribe((params) => {
+
+      if (params.dataSet) {
+        // this.selectedAlgorithm = params.selectedAlgorithm;
+        this.epsData = JSON.parse(params.dataSet);
+        this.editMode = true;
+        this.selectedDataSetId = this.epsData.id;
+        this.vehicleId = params.vin;
+
+        this.mainContentOptions = {
+          tabs: ['Edit Data']
+        };
+      }
     });
   }
 
