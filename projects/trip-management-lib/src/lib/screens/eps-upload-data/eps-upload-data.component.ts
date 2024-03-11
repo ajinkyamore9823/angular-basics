@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { EpsDataService } from '../../service/eps-data.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FileType, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-eps-upload-data',
@@ -21,11 +25,30 @@ export class EpsUploadDataComponent implements OnInit {
   mainContentOptions = {
     tabs: ['Upload Data']
   };
+
+  totalFiles: any = 0;
+  extensions: any = [];
+  title: string;
+  vehicleId: string;
+  filesToUpload: any;
+
+  public docType: FileType = FileType.ZIP;
+  uploadForm: FormGroup;
+  files: any;
+
   constructor(
     private router: Router,
+    public dialog: MatDialog,
+    private epsDataService: EpsDataService,
+    private formBuilder: FormBuilder,
+    private intercom: IntercomService,
   ) { }
 
   ngOnInit(): void {
+    this.uploadForm = this.formBuilder.group({
+      title: ['', Validators.required],
+      vehicleId: ['', Validators.required]
+    });
   }
 
 
@@ -34,6 +57,41 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   submitCall() {
+    if(this.uploadForm.invalid) {
+      this.intercom.showToaster('Form fields are not valid', 'Please fill the values', TOASTER_TYPES.ERROR);
+      return;
+    }
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Upload Data",
+        description: 'Do you want to proceed with Uploading Data ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.title = this.uploadForm.controls['title'].value;
+        this.vehicleId = this.uploadForm.controls['vehicleId'].value;
+
+        this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+        this.epsDataService.uploadFiles(this.filesToUpload, this.vehicleId, this.title)
+          .subscribe(
+            (response: any) => {
+              let successMessage = 'File Uploaded successfully';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+            },
+            error => {
+              console.error('Upload failed:', error);
+            }
+          );
+      } else {
+      }
+    });
   }
 
   onCancelClick() {
@@ -42,4 +100,9 @@ export class EpsUploadDataComponent implements OnInit {
 
   afterDataTypeSelect(event) {
   }
+
+  filesChanged(event) {
+    this.filesToUpload = event.file;
+  }
+
 }
