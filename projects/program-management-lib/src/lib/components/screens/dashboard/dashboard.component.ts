@@ -190,10 +190,6 @@ export class DashboardComponent implements OnInit {
     this.router.navigateByUrl('/screens/program-management/create-program');
   }
 
-  createProgramTool() {
-    this.router.navigateByUrl('/screens/program-management/create-program-tool');
-  }
-
   onProgramClick(program: GetProgramDTO) {
     const reqData = {
       'programId': program.id,

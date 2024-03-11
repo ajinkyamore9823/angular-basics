@@ -77,10 +77,10 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (blobPath === null || blobPath === undefined) {
             throw new Error('Required parameter blobPath was null or undefined when calling createFlUpldReqUsingGET.');

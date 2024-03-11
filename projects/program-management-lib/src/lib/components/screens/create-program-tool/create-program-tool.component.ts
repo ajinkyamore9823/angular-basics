@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { EmulatorCreateDTO } from 'api-lib';
 
 @Component({
   selector: 'lib-create-program-tool',
@@ -11,15 +14,15 @@ import { IntercomService, TOASTER_TYPES } from 'common-lib';
 })
 export class CreateProgramToolComponent implements OnInit {
 
-  @ViewChild('stepper') public myStepper: MatStepper;
-
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
   emulatorFile: any;
   uploadedFileName: any;
-  
+  emulatorName: any;
+  version: any;
+  data: any;
   contentOptions = {
-    createBtn: 'Update',
+    createBtn: 'Upload',
     cancleBtn: 'Cancel',
     tab: 'New Tool',
     onCreateClicked: this.saveProject.bind(this),
@@ -30,54 +33,46 @@ export class CreateProgramToolComponent implements OnInit {
     public router: Router,
     public _formBuilder: FormBuilder,
     public intercom: IntercomService,
+    public projectDataResourceService: ProjectDataResourceService,
+    public dialog: MatDialog,
+    public httpClient: HttpClient,
+    public programDataResourceService: ProgramDataResourceService,
+    private route: ActivatedRoute,
   ) {
+
+    this.route.queryParams
+      .subscribe(params => {
+        if (params) {
+          this.data = { ...params };
+        }
+      });
+
     this.firstFormGroup = this._formBuilder.group({
       emulatorName: ['', Validators.required],
       emulatorVersion: ['', Validators.required],
       description: ['', Validators.required]
     });
 
-    // this.secondFormGroup = this._formBuilder.group({
-    //   version: ['', Validators.required],
-    //   emulator_description: ['', Validators.required]
-    // });
   }
 
   ngOnInit(): void {
   }
 
   saveProject() {
-    if(this.myStepper.selectedIndex === 0) {
-      this.basicInformationValidation();
-    } else if(this.myStepper.selectedIndex ===1) {
-      // this.emulatorValidation();
-    } 
+    this.basicInformationValidation();
   }
   
   cancelClicked() {
-    if (this.myStepper.selectedIndex === 1) {
-      this.myStepper.previous();
-    } else {
-      this.router.navigate(['/screens/program-management/dashboard']);
-    }
+    const reqData = { programId: this.data.programId, programName: this.data.programName };
+    this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
   }
 
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
   }
 
-  // selectionChange(event) {
-  //   if(event.selectedIndex == 1) {
-  //     this.contentOptions.createBtn = 'Update';
-  //     this.contentOptions.cancleBtn = 'Back';
-  //   } else {
-  //     this.contentOptions.createBtn = 'Next';
-  //     this.contentOptions.cancleBtn = 'Cancel';
-  //   }
-  // }
-
   basicInformationValidation() {
-    if(this.firstFormGroup.invalid) {
+    if(this.firstFormGroup.invalid || !this.uploadedFileName) {
       this.firstFormGroup.markAllAsTouched();
       let invalidField = '';
       if(!this.firstFormGroup.controls['emulatorName'].value) {
@@ -86,31 +81,15 @@ export class CreateProgramToolComponent implements OnInit {
         invalidField = 'Emulator Version'
       } else if(!this.firstFormGroup.controls['description'].value) {
         invalidField = 'description'
-      } 
+      } else if(!this.uploadedFileName) {
+        invalidField = 'Emulator File';
+      }
       this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
-      this.myStepper.next();
+      this.uploadEmulatorFile();
     }
   }
-
-  // emulatorValidation() {
-  //   if(this.secondFormGroup.invalid || !this.uploadedFileName) {
-  //     this.secondFormGroup.markAllAsTouched();
-  //     let invalidField = '';
-  //     if(!this.uploadedFileName) {
-  //       invalidField = 'Emulator File';
-  //     } else if(!this.secondFormGroup.controls['version'].value) {
-  //       invalidField = 'version';
-  //     } else if(!this.secondFormGroup.controls['package_description'].value) {
-  //       invalidField = 'package description'
-  //     }
-  //     this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
-  //     return;
-  //   } else {
-  //     this.createTool();
-  //   }
-  // }
 
   handleFileSelect(event: any) {
     if (event.target.files && event.target.files.length > 0) {
@@ -119,8 +98,79 @@ export class CreateProgramToolComponent implements OnInit {
     }
   }
 
-  createTool() {
-    //popup
-    this.router.navigate(['/screens/program-management/dashboard']);
+  uploadEmulatorFile() {
+    this.emulatorName = this.firstFormGroup.controls['emulatorName'].value;
+    this.version = this.firstFormGroup.controls['emulatorVersion'].value;
+    const fileType: any = 'EMULATOR_FILE'
+    const uploadReq = {
+      blobPath: `${this.data.programName}-${this.emulatorName}-${this.version}`,
+      fileType: fileType,
+      filename: this.emulatorFile.name,
+      signingAgent: 'CLIENT_SIGNED'
+    };
+    this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+    this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
+      (x: any) => {
+        if(x.fileStorageUrl && x.uploadSecurityData) {
+          const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+          const formData: FormData = new FormData();
+          formData.append('file', this.emulatorFile);
+    
+          this.httpClient.put(url, this.emulatorFile, {
+            headers: {
+              'x-ms-blob-type': 'BlockBlob',
+              'x-ms-version': '2021-02-12',
+              'Access-Control-Allow-Origin': '*'
+            }
+          }).subscribe(
+            (data:any) => {
+              let uploadReq: EmulatorCreateDTO | any;
+              uploadReq = {
+                programId: this.data.programId,
+                emulatorUrl: x.fileStorageUrl,
+                fileSource: 'AZURE_BLOB_STORAGE',
+                fileType: "EMULATOR_FILE",
+                isActive: true,
+                size: this.emulatorFile.size,
+                name: this.firstFormGroup.controls['emulatorName'].value,
+                version: this.firstFormGroup.controls['emulatorVersion'].value,
+                description: this.firstFormGroup.controls['description'].value
+              }
+              this.createTool(uploadReq);
+            },
+            (error => {
+              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+            })
+          );
+        } else if (x.status == 208) {
+          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+        } else {
+          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      },
+      (error => {
+        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+      })
+    );
+    
+  }
+
+  createTool(uploadReq: any) {
+    this.programDataResourceService.createToolForProgramUsingPOST(uploadReq).subscribe(
+      (data: any) => {
+        let successMessage = 'Program Tool Created successfully !';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        const reqData = { programId: this.data.programId, programName: this.data.programName };
+        this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });      }, (err) => {
+        let title = 'Program Tool Creation Failed';
+        let desc = `Program Tool Creation due to "${err?.error?.detail}"`;
+        if (err.status === 403) {
+          title = "Access Denied"
+          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        }
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      }
+    );
+    
   }
 }
