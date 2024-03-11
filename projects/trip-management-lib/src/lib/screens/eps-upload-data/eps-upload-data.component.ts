@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EpsDataService } from '../../service/eps-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { FileType, PopupComponent } from 'common-lib';
+import { FileType, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
@@ -41,6 +41,7 @@ export class EpsUploadDataComponent implements OnInit {
     public dialog: MatDialog,
     private epsDataService: EpsDataService,
     private formBuilder: FormBuilder,
+    private intercom: IntercomService,
   ) { }
 
   ngOnInit(): void {
@@ -56,7 +57,10 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   submitCall() {
-
+    if(this.uploadForm.invalid) {
+      this.intercom.showToaster('Form fields are not valid', 'Please fill the values', TOASTER_TYPES.ERROR);
+      return;
+    }
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Upload Data",
@@ -73,13 +77,12 @@ export class EpsUploadDataComponent implements OnInit {
         this.title = this.uploadForm.controls['title'].value;
         this.vehicleId = this.uploadForm.controls['vehicleId'].value;
 
-        if (!this.title || !this.vehicleId || !this.filesToUpload) {
-          return;
-        }
-
+        this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
         this.epsDataService.uploadFiles(this.filesToUpload, this.vehicleId, this.title)
           .subscribe(
             (response: any) => {
+              let successMessage = 'File Uploaded successfully';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
               this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
             },
             error => {
