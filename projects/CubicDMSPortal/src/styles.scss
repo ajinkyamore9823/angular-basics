@@ -273,3 +273,26 @@ body {
   }
 }
 
+
+.ngb-popover-class{
+  .popover {
+    border: 1px solid #FFD600;
+  }
+  
+  .popover-body div {
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .popover-body {
+    color:#FFFFFF !important;
+    background-color: #212529 !important ;
+    border-radius: 8px !important;
+  }
+  
+  ngb-popover-window {
+    z-index: 10000000 !important;
+    width: 150px;
+    height: auto;
+  }
+}

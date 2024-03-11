@@ -21,7 +21,7 @@
                                     </div>
 
                                 </mat-button-toggle>
-                                <mat-button-toggle  class="mat-buttons" [value]="typeTruck">
+                                <mat-button-toggle class="mat-buttons" [value]="typeTruck">
                                     <div class="toggle-btn-label">
                                         <span class="height-100">
                                             <img src="assets/img/trip-planning-truck.png" alt="">
@@ -323,18 +323,20 @@
             </div>
 
 
-            <div class="table-div" >
+            <div class="table-div">
                 <div class="option-container">
 
                     <div class="col search-wrapper">
-                        <input class="search-input" placeholder="Search registration number .." type="search" (keydown.enter)="getVinList()" (ngModelChange)="onInputChange($event)" [(ngModel)]="searchText">
+                        <input class="search-input" placeholder="Search registration number .." type="search"
+                            (keydown.enter)="getVinList()" (ngModelChange)="onInputChange($event)"
+                            [(ngModel)]="searchText">
                         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
 
                     <div>
                         <button (click)="searchBtnClick()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 48px; 
             margin-left: 5px; border-radius: 8px; margin-right: 2rem;">
-                            SEARCH 
+                            SEARCH
                         </button>
                     </div>
 
@@ -408,7 +410,8 @@
 
 
                             <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                                <span class="height-100">
+                                <span class="height-100 cursor-pointer" ngbPopover="Chassis no : {{row.chassisNo}}"
+                                    popoverClass="ngb-popover-class" [container]="'body'">
                                     <img src="assets/img/Info.png" alt="info">
                                 </span>
                             </ng-template>
@@ -455,7 +458,8 @@
                             </div>
 
                             <div class="card-vertical-div">
-                                <span>
+                                <span class="cursor-pointer" ngbPopover="Chassis no : {{item.chassisNo}}"
+                                    popoverClass="ngb-popover-class" [container]="'body'">
                                     <img src="assets/img/Info.png" alt="info">
                                 </span>
                             </div>
@@ -489,13 +493,14 @@
 
     </div>
 
-
-
-
-
-
-
 </base-layout>
+
+
+<ng-template #infoicon>
+    <div>
+        dsdsds
+    </div>
+</ng-template>
 
 
 <div class="col-md-12">
