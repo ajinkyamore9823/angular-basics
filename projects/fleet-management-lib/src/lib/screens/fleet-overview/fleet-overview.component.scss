@@ -4,6 +4,7 @@
   grid-template-rows: 1fr 2.3fr 0.1fr;
   gap: 0px 0px;
   grid-auto-flow: row;
+  padding: 20px;
 }
 
 .component-1 {
@@ -34,6 +35,9 @@
 
 .header-top {
   grid-area: header-top;
+  display: flex;
+  align-items: center;
+  padding: 15px;
 }
 
 .sub-main-2 {
@@ -47,6 +51,110 @@
     "chart-3 chart-3 chart-4"
     "chart-5 chart-5 chart-6";
   grid-area: sub-main-2;
+}
+
+.border-red {
+  margin: 10px;
+  border-left: 5px solid rgb(223, 30, 22);
+}
+
+.border-yellow {
+  margin: 10px;
+  border-left: 5px solid rgb(255, 164, 0);
+}
+
+.alert-box {
+  height: 565px !important;
+  padding: 1rem;
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 5px;
+  margin-top: 250px;
+  margin-left: 15px;
+  overflow-y: auto;
+  width: max-content;
+
+  .alert-box-heading {
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+    height: 35px;
+    margin-top: 15px;
+    padding-left: 20px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .card-border {
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+  }
+
+  .resolution-class {
+    margin-left: 10px;
+    height: 14px;
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 12px;
+    text-transform: uppercase;
+    color: #7B7B7B;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .fault-description {
+    margin-left: 10px;
+    width: 244px;
+    height: max-content;
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 19px;
+    color: rgba(255, 255, 255, 0.8);
+    flex: none;
+    order: 2;
+    align-self: stretch;
+    flex-grow: 0;
+  }
+
+  .vin-fault {
+    margin-left: 10px;
+    height: 14px;
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 12px;
+    text-transform: uppercase;
+    color: #7B7B7B;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+
+  .p-top-15 {
+    padding: 15px 0;
+  }
+
+  .icon-right {
+    color: #fff;
+    padding: 0;
+    width: 0;
+    margin-top: 30px;
+  }
+}
+
+.no-fleet {
+  width: 100%;
+  height: 100px;
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 5px;
+  display: flex;
+  font-size: 20px;
+  font-family: 'Work Sans';
 }
 
 .chart-1 {
