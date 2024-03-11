@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -14,4 +14,20 @@ export class EpsDataService {
   getAllVehicles(): Observable<string[]> {
     return this.http.get<string[]>(`${this.apiUrl}/get_title`);
   }
+
+  getTrainDatesForEDA(title: string): Observable<string[]> {
+    return this.http.post<string[]>(`${this.apiUrl}/train_list`, { params: { title } });
+  }
+
+  getEDAGraphsResult(selectedDate: string, plotName: string): Observable<any> {
+    const jsonPath = `./output/train/${selectedDate}/${plotName}.json`;
+    const requestBody = { json_path: jsonPath };
+
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+
+    return this.http.post<any>(`${this.apiUrl}/get_result`, requestBody, { headers });
+  }
+
 }

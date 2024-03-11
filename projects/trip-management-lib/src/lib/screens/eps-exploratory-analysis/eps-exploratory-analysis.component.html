@@ -6,7 +6,8 @@
 			</app-dropdown>
 		</div>
 		<div class="custom-dropdown"> Trained Model
-			<app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" >
+			<app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="trainDates"
+			[key]="'title'" [value]="selectedTrainDate" (afterSelected)="getAllGraphsData($event)"  >
 			</app-dropdown>
 		</div>
 	</div>
