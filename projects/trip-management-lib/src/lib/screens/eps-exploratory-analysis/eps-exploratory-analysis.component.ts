@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import { EpsDataService } from '../../service/eps-data.service';
 
@@ -12,6 +12,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   public options: any;
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('graphDiv1') graphDiv1: ElementRef;
+  @Input() dataSetList: any = [];
   newData: any = [];
   midData: any = [];
   oldData: any = [];
@@ -36,7 +37,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     // this.getAllGraphsData('train_20240308_053656');
-    this.getVehicleTitles();
     // this.getWheelSpeedData();
     // this.getStatusChartData();
     // this.getTorqueDeviationData();
@@ -60,17 +60,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
     this.getWheelSpeedNewChart();
     this.getWheelSpeedMidChart();
     this.getWheelSpeedOldChart();
-  }
-
-  getVehicleTitles() {
-    this.epsDataService.getAllVehicles().subscribe(
-      (response) => {
-        this.vehicleList = response;
-      },
-      (error) => {
-        console.error('Error fetching vehicle titles:', error);
-      }
-    );
   }
 
   onVehicleChange(selectedTitle: string) {

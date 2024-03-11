@@ -19,7 +19,7 @@
 	</div>
 
 	<div *ngIf="activeSlide === tabExploratoryAnalysis">
-		<eps-exploratory-analysis></eps-exploratory-analysis>
+		<eps-exploratory-analysis [dataSetList]="vehicleList"></eps-exploratory-analysis>
 	</div>
 
 	<div *ngIf="activeSlide === tabModelTraining">
