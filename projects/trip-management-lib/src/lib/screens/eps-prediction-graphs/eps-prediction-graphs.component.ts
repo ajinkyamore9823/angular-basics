@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import Heatmap from 'highcharts/modules/heatmap';
 Heatmap(Highcharts);
@@ -15,6 +15,10 @@ export class EpsPredictionGraphsComponent implements OnInit {
   axisCategories: any = [];
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('graphDiv1') graphDiv1: ElementRef;
+  @Input() dataSetList: any = [];
+  @Input() datasetId: any;
+  @Input() selectedBatteryTitle: any;
+  @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
   minValue: number;
   maxValue: number;
   values: any = [];
@@ -36,6 +40,13 @@ export class EpsPredictionGraphsComponent implements OnInit {
     this.getProbabilityChart();
     this.getClusterModelChart();
     this.getHeatMapChart();
+  }
+
+  onDatasetChange(event) {
+    this.datasetId = event.dataSetId;
+    this.selectedBatteryTitle = event.title
+    localStorage.setItem('selectedDataset_training', this.datasetId);
+    this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
   }
 
   getProbabilityChart() {

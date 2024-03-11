@@ -23,18 +23,18 @@
 	</div>
 
 	<div *ngIf="activeSlide === tabModelTraining">
-        <lib-train-model-battery (datasetChange)="datasetChange($event)" [dataSetList]="dataSetList"
+        <lib-train-model-battery (datasetChange)="datasetChange($event)" [dataSetList]="vehicleList"
             [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
             [selectedBatteryTitle]="selectedBatteryTitle"> </lib-train-model-battery>
     </div>
 
 	<div *ngIf="activeSlide === tabPrediction">
-		<lib-eps-prediction-graphs></lib-eps-prediction-graphs>
+		<lib-eps-prediction-graphs [dataSetList]="vehicleList"></lib-eps-prediction-graphs>
 	</div>
 
 	<div *ngIf="activeSlide === tabStatus">
 		<lib-model-training-status (datasetChange)="datasetChange($event)" [selectedAlgorithm]="selectedAlgorithm"
-		[dataSetList]="dataSetList" [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle">
+		[dataSetList]="vehicleList" [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle">
 		</lib-model-training-status>
 	</div>
 
