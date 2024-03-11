@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BatteryRangeControllerService } from 'api-lib';
+import { EpsDataService } from '../../service/eps-data.service';
 
 @Component({
   selector: 'lib-electric-power-steering',
@@ -13,6 +14,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   selectedAlgorithm: any = 'LI_ION_BATTERY';
 
   dataSetList: any = [];
+  vehicleList: any = [];
   datasetId: any;
   selectedBatteryTitle: any;
 
@@ -33,10 +35,12 @@ export class ElectricPowerSteeringComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private batteryRangeControllerService: BatteryRangeControllerService
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private epsDataService: EpsDataService
   ) { }
 
   ngOnInit(): void {
+    this.getVehicleList()
     this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
@@ -56,6 +60,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     this.router.navigateByUrl(`screens/trip-mgmt/eps-upload-data`)
   }
 
+  // To-DO Remove
   getDataSets() {
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
       if (response.content.length > 0) {
@@ -72,6 +77,18 @@ export class ElectricPowerSteeringComponent implements OnInit {
         this.selectedBatteryTitle = obj.title
       }
     });
+  }
+
+  // get all vehicle list for dropdown
+  public getVehicleList() {
+    this.epsDataService.getAllVehicles().subscribe(
+      (response) => {
+        this.vehicleList = response;
+      },
+      (error) => {
+        console.error('Error fetching vehicle titles:', error);
+      }
+    );
   }
 
   datasetChange(event) {
