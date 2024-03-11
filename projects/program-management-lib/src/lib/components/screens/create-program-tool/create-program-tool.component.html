@@ -1,19 +1,18 @@
 <base-layout
   pageTitle="Document and Tools"
   breadcrumb="Tools > Add Emulator">
-  <div class="container-fluid py-4 px-5 content-wrapper">
+  <div class="container-fluid program-emulator-section py-4 px-5 content-wrapper">
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
         [linear]="true"
         #stepper
         labelPosition="bottom"
         class="stepper-section"
-        (selectionChange)="selectionChange($event)">
+        >
         <mat-step [stepControl]="firstFormGroup">
           <form
             [formGroup]="firstFormGroup"
             class="first-form-group">
-            <ng-template matStepLabel>Basic Information</ng-template>
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
@@ -75,7 +74,7 @@
             </div>
           </form>
         </mat-step>
-        <mat-step [stepControl]="secondFormGroup">
+        <!-- <mat-step [stepControl]="secondFormGroup">
           <form [formGroup]="secondFormGroup">
             <ng-template matStepLabel>Emulator</ng-template>
             <div class="form-group form-flat">
@@ -124,9 +123,9 @@
               </div>
             </div>
           </form>
-        </mat-step>
+        </mat-step> -->
         <!-- Icon overrides. -->
-        <ng-template matStepperIcon="edit">
+        <!-- <ng-template matStepperIcon="edit">
           <i class="fa fa-dot-circle-o steper-text"></i>
         </ng-template>
         <ng-template matStepperIcon="active">
@@ -137,7 +136,7 @@
         </ng-template>
         <ng-template matStepperIcon="number">
           <i class="fa fa-dot-circle-o steper-text"></i>
-        </ng-template>
+        </ng-template> -->
       </mat-horizontal-stepper>
     </creation-content-area>
   </div>

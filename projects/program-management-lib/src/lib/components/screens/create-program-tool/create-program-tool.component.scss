@@ -266,15 +266,6 @@ input:disabled,
 	}
 }
 
-.content-wrapper {
-	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
-	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
-	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
-	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
-		top: 10px !important;
-	}
-}
-
 .select-emulator {
 	background: rgba(0, 84, 143, 0.16);
 	padding: 10px;
@@ -317,6 +308,22 @@ input:disabled,
 	font-weight: bold;
 }
 
-.steper-text{
-	font-size: 22px
+
+.program-emulator-section {
+
+	::ng-deep .mat-step-icon .mat-icon {
+		font-size: 0px;
+	}
+
+	::ng-deep .mat-horizontal-stepper .mat-stepper-horizontal-line {
+		display: none;
+	}
+
+	::ng-deep .mat-step-header .mat-step-icon.mat-step-icon-edit {
+		display: none !important;
+	}
+
+	::ng-deep .mat-step-header .mat-step-icon {
+		display: none;
+	}
 }

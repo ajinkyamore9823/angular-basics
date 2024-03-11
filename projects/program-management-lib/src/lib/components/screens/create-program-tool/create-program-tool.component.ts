@@ -19,7 +19,7 @@ export class CreateProgramToolComponent implements OnInit {
   uploadedFileName: any;
   
   contentOptions = {
-    createBtn: 'Next',
+    createBtn: 'Update',
     cancleBtn: 'Cancel',
     tab: 'New Tool',
     onCreateClicked: this.saveProject.bind(this),
@@ -37,10 +37,10 @@ export class CreateProgramToolComponent implements OnInit {
       description: ['', Validators.required]
     });
 
-    this.secondFormGroup = this._formBuilder.group({
-      version: ['', Validators.required],
-      emulator_description: ['', Validators.required]
-    });
+    // this.secondFormGroup = this._formBuilder.group({
+    //   version: ['', Validators.required],
+    //   emulator_description: ['', Validators.required]
+    // });
   }
 
   ngOnInit(): void {
@@ -50,7 +50,7 @@ export class CreateProgramToolComponent implements OnInit {
     if(this.myStepper.selectedIndex === 0) {
       this.basicInformationValidation();
     } else if(this.myStepper.selectedIndex ===1) {
-      this.emulatorValidation();
+      // this.emulatorValidation();
     } 
   }
   
@@ -66,15 +66,15 @@ export class CreateProgramToolComponent implements OnInit {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
   }
 
-  selectionChange(event) {
-    if(event.selectedIndex == 1) {
-      this.contentOptions.createBtn = 'Update';
-      this.contentOptions.cancleBtn = 'Back';
-    } else {
-      this.contentOptions.createBtn = 'Next';
-      this.contentOptions.cancleBtn = 'Cancel';
-    }
-  }
+  // selectionChange(event) {
+  //   if(event.selectedIndex == 1) {
+  //     this.contentOptions.createBtn = 'Update';
+  //     this.contentOptions.cancleBtn = 'Back';
+  //   } else {
+  //     this.contentOptions.createBtn = 'Next';
+  //     this.contentOptions.cancleBtn = 'Cancel';
+  //   }
+  // }
 
   basicInformationValidation() {
     if(this.firstFormGroup.invalid) {
@@ -94,23 +94,23 @@ export class CreateProgramToolComponent implements OnInit {
     }
   }
 
-  emulatorValidation() {
-    if(this.secondFormGroup.invalid || !this.uploadedFileName) {
-      this.secondFormGroup.markAllAsTouched();
-      let invalidField = '';
-      if(!this.uploadedFileName) {
-        invalidField = 'Emulator File';
-      } else if(!this.secondFormGroup.controls['version'].value) {
-        invalidField = 'version';
-      } else if(!this.secondFormGroup.controls['package_description'].value) {
-        invalidField = 'package description'
-      }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
-      return;
-    } else {
-      this.createTool();
-    }
-  }
+  // emulatorValidation() {
+  //   if(this.secondFormGroup.invalid || !this.uploadedFileName) {
+  //     this.secondFormGroup.markAllAsTouched();
+  //     let invalidField = '';
+  //     if(!this.uploadedFileName) {
+  //       invalidField = 'Emulator File';
+  //     } else if(!this.secondFormGroup.controls['version'].value) {
+  //       invalidField = 'version';
+  //     } else if(!this.secondFormGroup.controls['package_description'].value) {
+  //       invalidField = 'package description'
+  //     }
+  //     this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+  //     return;
+  //   } else {
+  //     this.createTool();
+  //   }
+  // }
 
   handleFileSelect(event: any) {
     if (event.target.files && event.target.files.length > 0) {
