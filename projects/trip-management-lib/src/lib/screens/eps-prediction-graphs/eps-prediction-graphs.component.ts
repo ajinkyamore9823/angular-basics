@@ -64,8 +64,8 @@ export class EpsPredictionGraphsComponent implements OnInit {
   getDates(){
     this.testDates = [];
     this.epsDataService.getTestDatesForPrediction(this.selectedBatteryTitle).subscribe((resp) => {
-      this.testDates = Object.keys(resp);
-      this.testDates = this.testDates.map(ele => {return {title:ele}});
+      let arr = Object.keys(resp)
+      this.testDates = arr.map(ele => {return {title:ele,dateCreated:resp[ele]}});
     });
   }
 
