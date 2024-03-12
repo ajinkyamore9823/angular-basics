@@ -23,11 +23,13 @@ export class EpsPredictionGraphsComponent implements OnInit {
   minValue: number;
   maxValue: number;
   values: any = [];
-  testDates: string[] = [];
-  selectedTestDate: string;
+  testDates = [];
+  selectedTestDate;
   dataForChart: any = [];
   models: any = [];
   silhouetteScores: any = [];
+  @ViewChild('trainedModel') trainedModel: any;
+  selectedDate;
 
   constructor(private epsDataService: EpsDataService) { }
 
@@ -53,6 +55,18 @@ export class EpsPredictionGraphsComponent implements OnInit {
     this.selectedBatteryTitle = event.title
     localStorage.setItem('selectedDataset_training', this.datasetId);
     this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
+    
+    this.trainedModel.resetLabel();
+    this.refreshAllArray();
+    this.getDates();
+  }
+
+  getDates(){
+    this.testDates = [];
+    this.epsDataService.getTestDatesForPrediction(this.selectedBatteryTitle).subscribe((resp) => {
+      this.testDates = Object.keys(resp);
+      this.testDates = this.testDates.map(ele => {return {title:ele}});
+    });
   }
 
   refreshAllArray(){
@@ -67,15 +81,16 @@ export class EpsPredictionGraphsComponent implements OnInit {
   }
 
   getAllPredictionGraphsData(selectedDate){
+    this.refreshAllArray();
     this.getProbabilityChartData(selectedDate);
     this.getHeatmapData(selectedDate);
     this.getClusterModelData(selectedDate);
   }
 
   getProbabilityChartData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate,'final_result').subscribe((resp) => {
+    this.epsDataService.getPredictionGraphsResult(selectedDate.title,'final_result').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
+      
       if (trainingResult && trainingResult.data) {
         console.log('RESULT', trainingResult);
         this.dataForChart = trainingResult.data.map(([name, percentage]) => ({ name, y: percentage }));
@@ -167,9 +182,8 @@ export class EpsPredictionGraphsComponent implements OnInit {
   }
 
   getHeatmapData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'correlation_matrix').subscribe((resp) => {
+    this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'correlation_matrix').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if (trainingResult) {
         this.axisCategories = trainingResult.columns.slice(1); // Exclude the first column
         this.seriesData = [];
@@ -327,9 +341,8 @@ export class EpsPredictionGraphsComponent implements OnInit {
   }
 
   getClusterModelData(selectedDate){
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'score_plot').subscribe((resp) => {
+    this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'score_plot').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if(trainingResult){
         this.models = trainingResult.data.map((item) => item[0]);
         this.silhouetteScores = trainingResult.data.map((item) => item[1]);
