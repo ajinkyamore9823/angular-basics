@@ -1,0 +1,78 @@
+<div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
+                  border-radius: 8px; padding: 15px; height: auto;">
+
+    <div style="padding-left: 15px; padding-right: 15px;">
+        <div style="margin-right: 1px;">Vehicle</div>
+        <div style="display: flex;">
+            <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
+                style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'"
+                [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
+            </app-dropdown>
+
+        </div>
+    </div>
+
+    <div class="table-wrapper" #wrapper style="padding-left: 15px; padding-right: 15px;padding-top: 20px;">
+        <div style="margin-bottom: 10px;"><b>Total {{ totalRowCount || 0 }} Samples</b></div>
+        <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
+            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px" (sort)="sort($event)">
+
+            <ngx-datatable-column prop="jobType" name="CATEGORY" [draggable]="false" [resizeable]="false"
+                [sortable]="true">
+
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div *ngIf="value.toLowerCase() === 'eda'">Exploratory Data Analysis</div>
+                    <div *ngIf="value.toLowerCase() === 'model'">Model Training</div>
+                </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="status" name="STATUS" [draggable]="false" [resizeable]="false"
+                [sortable]="true">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'done'"><span> <img class="imgHgtWgt"
+                                src="assets/img/icon/Success-status.svg" /></span> <span>Done</span> </div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'inprogress'"><span><img class="imgHgtWgt"
+                                src="assets/img/icon/In Progress.svg" /></span><span>In Progress</span></div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'close'"> <span> <img class="imgHgtWgt"
+                                src="assets/img/icon/Close.svg" /></span> <span>Failed</span></div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'scheduled'"><span> <img class="imgHgtWgt"
+                                src="assets/img/icon/scheduled.svg" /></span> <span>Scheduled</span></div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'predicted'"> <span> <img class="imgHgtWgt"
+                                src="assets/img/icon/Edit.svg" /></span> <span>Predicted</span></div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'initiated'"> <span><img class="imgHgtWgt"
+                                src="assets/img/icon/Edit.svg" /></span> <span>Initiated</span> </div>
+                </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
+                [sortable]="true">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div *ngIf="value">{{ value | date : "medium"}}</div>
+                    <div *ngIf="!value">-</div>
+                </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="endDatetime" name="DATE COMPLETED" [draggable]="false" [resizeable]="false"
+                [sortable]="true">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div *ngIf="value">{{ value | date : "medium"}}</div>
+                    <div *ngIf="!value">-</div>
+                </ng-template>
+            </ngx-datatable-column>
+
+        </ngx-datatable>
+
+        <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+            <div>
+            </div>
+            <div class="px-3" *ngIf="PAGES > 1">
+                <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                    (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+                </pagination>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>

@@ -33,9 +33,9 @@
 	</div>
 
 	<div *ngIf="activeSlide === tabStatus">
-		<lib-model-training-status (datasetChange)="datasetChange($event)" [selectedAlgorithm]="selectedAlgorithm"
+		<lib-eps-status (datasetChange)="datasetChange($event)" [selectedAlgorithm]="selectedAlgorithm"
 		[dataSetList]="vehicleList" [dataSetId]="datasetId">
-		</lib-model-training-status>
+		</lib-eps-status>
 	</div>
 
 </base-layout>

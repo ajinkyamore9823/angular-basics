@@ -41,4 +41,15 @@ export class EpsDataService {
     return this.http.post(`${this.apiUrl}/upload`, formData);
   }
 
+  getEpsStatusData(title: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const body = { title: title }; // Assuming your API expects the title in this format
+
+    return this.http.post<any>(`${this.apiUrl}/status`, body, { headers: headers });
+  }
+
+
 }

@@ -53,6 +53,7 @@ import { EpsDataManagementComponent } from './screens/eps-data-management/eps-da
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 import { EpsExploratoryAnalysisComponent } from './screens/eps-exploratory-analysis/eps-exploratory-analysis.component';
 import { EpsPredictionGraphsComponent } from './screens/eps-prediction-graphs/eps-prediction-graphs.component';
+import { EpsStatusComponent } from './screens/eps-status/eps-status.component';
 
 
 @NgModule({
@@ -84,7 +85,8 @@ import { EpsPredictionGraphsComponent } from './screens/eps-prediction-graphs/ep
     EpsDataManagementComponent,
     EpsUploadDataComponent,
     EpsExploratoryAnalysisComponent,
-    EpsPredictionGraphsComponent
+    EpsPredictionGraphsComponent,
+    EpsStatusComponent
   ],
   imports: [
     CommonModule,
