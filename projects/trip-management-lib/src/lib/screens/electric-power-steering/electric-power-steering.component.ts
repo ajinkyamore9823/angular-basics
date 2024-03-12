@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BatteryRangeControllerService } from 'api-lib';
 import { EpsDataService } from '../../service/eps-data.service';
+import { DataTransferService } from '../../service/data-transfer.service';
 
 @Component({
   selector: 'lib-electric-power-steering',
@@ -37,7 +38,8 @@ export class ElectricPowerSteeringComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private batteryRangeControllerService: BatteryRangeControllerService,
-    private epsDataService: EpsDataService
+    private epsDataService: EpsDataService,
+    private dataTransferService: DataTransferService,
   ) { }
 
   ngOnInit(): void {
@@ -71,7 +73,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
       }
       this.dataSetList = response.content;
 
-      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training');
+      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
       if (cachedSelectedDataset) {
         this.datasetId = cachedSelectedDataset;
         const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
@@ -88,6 +90,13 @@ export class ElectricPowerSteeringComponent implements OnInit {
           const vehicleTitle = Object.keys(item);
           this.vehicleList.push({ title: vehicleTitle[0], dataSetId: vehicleTitle[0] });
         });
+
+        const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
+        if (cachedSelectedDataset) {
+          this.datasetId = cachedSelectedDataset;
+          const obj = this.vehicleList.find((ele: any) => ele.dataSetId === this.datasetId)
+          this.selectedBatteryTitle = obj.title;
+        }
       },
       (error) => {
         console.error('Error fetching vehicle titles:', error);
@@ -102,12 +111,12 @@ export class ElectricPowerSteeringComponent implements OnInit {
   }
 
   reset() {
-    // this.dataTransferService.setResetClick();
+    this.dataTransferService.setResetClick();
 
   }
 
   submit() {
-    // this.dataTransferService.setSubmitClick();
+    this.dataTransferService.setSubmitClick();
   }
 
 
