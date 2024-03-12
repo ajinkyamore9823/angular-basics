@@ -16,7 +16,6 @@ HighchartsSolidGauge(Highcharts);
 export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
   @Input() driverId: number;
-  @Output() driverScoreEmitter: EventEmitter<string> = new EventEmitter<string>();
 
   constructor(
     private driverService: DriverScoreControllerService,
@@ -170,7 +169,6 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
             { y: data.idling, color: data.colorConfig.idling }
           ]
           console.log("d2",scoresForChart);
-          this.emitFinalDriverScore(data.finalScore);
           this.createDriverScoreChart(scoresForChart);
         },
         error: error => {
@@ -186,10 +184,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
       })
   }
 
-  emitFinalDriverScore(finalScore: number) {
-    const score = (finalScore / 10).toFixed(1);
-    this.driverScoreEmitter.emit(score);
-  }
+
 
   computeColorCodes(maxLimit, parameter, parameterValue) {
     const percentage = 100 * parameterValue / maxLimit;

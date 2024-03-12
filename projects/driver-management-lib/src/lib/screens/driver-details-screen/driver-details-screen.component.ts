@@ -21,7 +21,13 @@ export class DriverDetailsScreenComponent implements OnInit {
   timeSlot = 'WEEK';
   activeOption : DriverDetailsOptions = DriverDetailsOptions.SCORE;
   editPageOpen: boolean = false;
-  finalDriverScore : string = '6.3';
+  finalDriverScore;
+  vehicleCount;
+  AlertCount;
+  totalDistance;
+  faultCount;
+
+  tripCount;
 
   constructor(
     private intercom: IntercomService,
@@ -86,17 +92,15 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   onSelectedItem(customer) {
-    // console.log("custom", customer);
     if(!this.intercom.getPersist('selectedTripDetails')){
       this.selectSidebarItem(customer);
-    // console.log("fff", this.intercom.getPersist('selectedTripDetails'))
     }else {
       this.intercom.setPersist('selectedTripDetails', null)
     }
-    if(this.activeOption !== 'SCORE'){
-      this.fetchDriverScoreData();
-    }
+
+    this.fetchDriverStats();
   }
+
   
   fetchDriverScoreData() {
     this.driverService.getDriverScoreUsingGET(this.selectedDriver.driverId)
@@ -221,4 +225,20 @@ export class DriverDetailsScreenComponent implements OnInit {
   setFinalDriverScore(finalScore:string){
     this.finalDriverScore = finalScore;
   }
+
+
+  fetchDriverStats(){
+    this.driverService.getDriverStatsByDriverIdUsingGET(this.selectedDriver.driverId).subscribe(res => {
+      console.log(res);
+      const score = (res.driverScore / 10).toFixed(1);
+      this.setFinalDriverScore(score);
+
+      this.tripCount = res.tripCount;
+      this.vehicleCount = res.vehiclesCount;
+      this.AlertCount = res.alertCount;
+      this.totalDistance = res.totalDist.toFixed(2);
+      this.faultCount = res.faultCount;
+    })  
+  }
+
 }
