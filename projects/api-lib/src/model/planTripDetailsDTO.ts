@@ -10,27 +10,28 @@
  * Do not edit the class manually.
  */
 import { JsonNode } from './jsonNode';
-import { TimestampRes } from './timestampRes';
+import { Timestamp } from './timestamp';
+import { VehicleDriverDTO } from './vehicleDriverDTO';
 
 
 export interface PlanTripDetailsDTO { 
-    createdAt?: TimestampRes;
+    createdAt?: Timestamp;
     createdBy?: number;
     customerId?: number;
-    deletedAt?: TimestampRes;
+    deletedAt?: Timestamp;
     deletedBy?: number;
     destPlaces?: JsonNode;
     isdeleted?: boolean;
-    returnTripTime?: TimestampRes;
+    returnTripTime?: Timestamp;
     srcPlace?: JsonNode;
-    tripEndTime?: TimestampRes;
+    tripEndTime?: Timestamp;
     tripId?: number;
     tripName?: string;
-    tripStartTime?: TimestampRes;
+    tripStartTime?: Timestamp;
     tripStatus?: string;
     tripType?: string;
-    updatedAt?: TimestampRes;
+    updatedAt?: Timestamp;
     updatedBy?: number;
+    vehicleDriverMappings?: Array<VehicleDriverDTO>;
     vehicleType?: string;
-    vin?: Array<string>;
 }

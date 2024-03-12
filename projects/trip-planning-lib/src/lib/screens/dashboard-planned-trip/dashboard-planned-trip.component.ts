@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -6,6 +6,7 @@ import { PlanTripControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
+import { Subscription } from 'rxjs';
 declare let FullscreenControl;
 
 @Component({
@@ -13,7 +14,7 @@ declare let FullscreenControl;
   templateUrl: './dashboard-planned-trip.component.html',
   styleUrls: ['./dashboard-planned-trip.component.scss']
 })
-export class DashboardPlannedTripComponent implements OnInit {
+export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   @ViewChild('myTable') table: any;
   searchText;
   ColumnMode = ColumnMode;
@@ -42,15 +43,26 @@ export class DashboardPlannedTripComponent implements OnInit {
   public selectedPickupData;
   public selectedDropData;
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
+
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
     private dialog: MatDialog,
     private intercom: IntercomService
   ) { }
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
-    this.getAllTrips();
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getAllTrips();
+    });
   }
 
   createArrayForTable() {
@@ -60,14 +72,27 @@ export class DashboardPlannedTripComponent implements OnInit {
   }
 
   createPagination() {
-    this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
-    this.PAGES = this.paginatedRows.length;
-    this.CURR_PAGE = 1;
+    if(this.rows.length){
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    }else{
+      this.paginatedRows = [[]];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    }
+    
+  }
+
+  refreshData(){
+    this.rows = [];
+    this.createPagination();
   }
 
   getAllTrips() {
-    this.planTripControllerService.getAllPlannedTripsUsingGET().subscribe(res => {
-      this.rows = res;
+    this.refreshData()
+    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId).subscribe((res) => {
+      this.rows = res[0].tripDetails;
       this.createArrayForTable();
       this.createPagination();
     })
