@@ -41,4 +41,17 @@ export class EpsDataService {
     return this.http.post(`${this.apiUrl}/upload`, formData);
   }
 
+  updateTitle(oldTitle: string, newTitle: string): Observable<any> {
+    const payload = {
+      old_title: oldTitle,
+      new_title: newTitle
+    };
+
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    return this.http.put(`${this.apiUrl}/edit_title`, JSON.stringify(payload), { headers });
+  }
+
 }

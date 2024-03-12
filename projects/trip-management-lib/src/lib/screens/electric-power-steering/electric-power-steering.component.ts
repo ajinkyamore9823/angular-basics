@@ -58,7 +58,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   }
 
   navigateToAdd() {
-    this.router.navigateByUrl(`screens/trip-mgmt/eps-upload-data`)
+    this.router.navigateByUrl(`screens/trip-mgmt/eps-upload-data/${this.selectedAlgorithm}`)
   }
 
   // To-DO Remove

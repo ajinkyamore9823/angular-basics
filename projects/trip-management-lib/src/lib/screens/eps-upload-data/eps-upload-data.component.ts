@@ -34,7 +34,7 @@ export class EpsUploadDataComponent implements OnInit {
   epsData: any;
   editMode = false;
   selectedDataSetId: any;
-
+  oldTitle: string;
   public docType: FileType = FileType.ZIP;
   uploadForm: FormGroup;
   files: any;
@@ -59,10 +59,12 @@ export class EpsUploadDataComponent implements OnInit {
       if (params.dataSet) {
         // this.selectedAlgorithm = params.selectedAlgorithm;
         this.epsData = JSON.parse(params.dataSet);
+        this.oldTitle = this.epsData.title;
         this.editMode = true;
         this.selectedDataSetId = this.epsData.id;
         this.vehicleId = params.vin;
-
+        this.uploadForm.controls['vehicleId'].setValue(params.vin);
+        this.uploadForm.controls['title'].setValue(this.epsData.title);
         this.mainContentOptions = {
           tabs: ['Edit Data']
         };
@@ -122,6 +124,42 @@ export class EpsUploadDataComponent implements OnInit {
 
   filesChanged(event) {
     this.filesToUpload = event.file;
+  }
+
+  updateCall() {
+    if(this.uploadForm.controls['title'].invalid) {
+      this.intercom.showToaster('Title is not valid', 'Please fill the value', TOASTER_TYPES.ERROR);
+    }
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Title Update",
+        description: 'Do you want to proceed with updation the title ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.title = this.uploadForm.controls['title'].value;
+
+        this.intercom.showToaster('Please wait', `Updating the Title !`, TOASTER_TYPES.LOADING, 20);
+        this.epsDataService.updateTitle(this.oldTitle, this.title)
+          .subscribe(
+            (response: any) => {
+              let successMessage = 'Title Updated successfully';
+              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+            },
+            error => {
+              this.intercom.showToaster('Updation failed', 'error', TOASTER_TYPES.ERROR);
+            }
+          );
+      } else {
+      }
+    });
   }
 
 }

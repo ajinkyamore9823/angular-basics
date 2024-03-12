@@ -70,13 +70,6 @@ export class EpsDataManagementComponent implements OnInit {
   }
 
   /**
-   * Navigates to edit
-   * @param row comment for tslint
-   */
-  navigateToEdit(row) {
-  }
-
-  /**
    * Delete's an entry
    * @param row comment for tslint
    */
@@ -123,4 +116,21 @@ export class EpsDataManagementComponent implements OnInit {
     this.getDataSets();
   }
 
+  /**
+   * Navigates to edit
+   * @param row comment for tslint
+   */
+  navigateToEdit(row) {
+    const dataSet = {
+      title: row.title,
+      id: row.dataSetId
+    };
+    this.router.navigate([`screens/trip-mgmt/eps-upload-data/${this.selectedAlgorithm}`],
+      {
+        queryParams: {
+          selectedAlgorithm: this.selectedAlgorithm, algorithms: JSON.stringify
+            (this.algorithmsList), dataSet: JSON.stringify(dataSet), vin: row.vin
+        }
+      });
+  }
 }
