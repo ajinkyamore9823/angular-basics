@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import { EpsDataService } from '../../service/eps-data.service';
 
@@ -7,12 +7,14 @@ import { EpsDataService } from '../../service/eps-data.service';
   templateUrl: './eps-exploratory-analysis.component.html',
   styleUrls: ['./eps-exploratory-analysis.component.scss']
 })
-export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
+export class EpsExploratoryAnalysisComponent implements OnInit {
 
   public options: any;
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('graphDiv1') graphDiv1: ElementRef;
   @Input() dataSetList: any = [];
+  @Input() selectedBatteryTitle: any;
+  @ViewChild('trainedModel') trainedModel: any;
   newData: any = [];
   midData: any = [];
   oldData: any = [];
@@ -25,31 +27,14 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   newStatusData: any = [];
   midStatusData: any = [];
   oldStatusData: any = [];
-
   vehicleList: string[] = [];
   selectedVehicleTitle: string;
   trainDates: any = [];
-  selectedTrainDate: string;
+  selectedDate;
 
-  constructor(private epsDataService: EpsDataService ,
-    ) {}
-
+  constructor( private epsDataService: EpsDataService ) {}
 
   ngOnInit(): void {
-    // this.getAllGraphsData('train_20240308_053656');
-    // this.getWheelSpeedData();
-    // this.getStatusChartData();
-    // this.getTorqueDeviationData();
-    // this.getVelocityDeviationData();
-  }
-
-  ngAfterViewInit() {
-    // this.carDistanceVsDeviationChart();
-    // this.carDistanceVsDeviationTorqueChart();
-    // this.showStatusChart();
-    // this.getWheelSpeedNewChart();
-    // this.getWheelSpeedMidChart();
-    // this.getWheelSpeedOldChart();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -70,14 +55,19 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
     }
   }
 
-  onVehicleChange(selectedTitle: string) {
-    console.log('Selected Vehicle:', selectedTitle);
-    this.epsDataService.getTrainDatesForEDA(selectedTitle).subscribe((resp) => {
-      this.trainDates = Object.values(resp);
-    },
-      (error) => {
-        console.error('Error fetching vehicle titles:', error);
-      });
+  onVehicleChange(event) {
+    this.selectedBatteryTitle = event.title
+    this.trainedModel.resetLabel();
+    this.refreshAllArray();
+    this.getTrainDates();
+  }
+
+  getTrainDates() {
+    this.trainDates = [];
+    this.epsDataService.getTrainDatesForEDA(this.selectedBatteryTitle).subscribe((resp) => {
+      let arr = Object.keys(resp)
+      this.trainDates = arr.map(ele => {return {title:ele,dateCreated:resp[ele]}});
+    });
   }
 
   refreshAllArray() {
@@ -107,11 +97,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
 
   getTorqueDeviationData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'torque_deviation').subscribe((resp) => {
+    this.epsDataService.getEDAGraphsResult(selectedDate.title, 'torque_deviation').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
-        console.log('RESULT', trainingResult);
         this.newTorqueData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);
         this.midTorqueData = trainingResult.data.filter(item => item[2] === "mid").map(item => [item[0], item[1]]);
         this.oldTorqueData = trainingResult.data.filter(item => item[2] === "old").map(item => [item[0], item[1]]);
@@ -147,7 +135,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         },
       },
       xAxis: {
-        tickInterval: 50,
         title: {
           enabled: true,
           text: 'Car Distance',
@@ -168,7 +155,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         gridLineColor: 'transparent'
       },
       yAxis: {
-        tickInterval: 0.05,
         title: {
           text: 'Deviation Torque',
           style: {
@@ -237,11 +223,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   }
 
   getVelocityDeviationData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'velocity_deviation').subscribe((resp) => {
+    this.epsDataService.getEDAGraphsResult(selectedDate.title, 'velocity_deviation').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
-        console.log('RESULT', trainingResult);
         this.newVelData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);
         this.midVelData = trainingResult.data.filter(item => item[2] === "mid").map(item => [item[0], item[1]]);
         this.oldVelData = trainingResult.data.filter(item => item[2] === "old").map(item => [item[0], item[1]]);
@@ -365,11 +349,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   }
 
   getStatusChartData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'steering_angle_vs_torque').subscribe((resp) => {
+    this.epsDataService.getEDAGraphsResult(selectedDate.title, 'steering_angle_vs_torque').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
-        console.log('RESULT', trainingResult);
         this.newStatusData = trainingResult.data.filter(item => item[0] === "new").map(item => [item[1], item[2]]);
         this.midStatusData = trainingResult.data.filter(item => item[0] === "mid").map(item => [item[1], item[2]]);
         this.oldStatusData = trainingResult.data.filter(item => item[0] === "old").map(item => [item[1], item[2]]);
@@ -405,7 +387,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         }
       },
       xAxis: {
-        tickInterval: 2,
         title: {
           enabled: true,
           text: 'Steer Wheel Angle',
@@ -426,7 +407,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         gridLineColor: 'transparent'
       },
       yAxis: {
-        tickInterval: 2,
         title: {
           text: 'Steer Wheel Torque',
           style: {
@@ -492,11 +472,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   }
 
   getWheelSpeedData(selectedDate) {
-    this.epsDataService.getEDAGraphsResult(selectedDate, 'velocity_vs_distance').subscribe((resp) => {
+    this.epsDataService.getEDAGraphsResult(selectedDate.title, 'velocity_vs_distance').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      this.refreshAllArray();
       if (trainingResult && trainingResult) {
-        console.log('RESULT', trainingResult.data);
         this.newData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);
         this.midData = trainingResult.data.filter(item => item[2] === "mid").map(item => [item[0], item[1]]);
         this.oldData = trainingResult.data.filter(item => item[2] === "old").map(item => [item[0], item[1]]);
@@ -532,7 +510,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         }
       },
       xAxis: {
-        tickInterval: 50,
         title: {
           enabled: true,
           text: 'Car Distance',
@@ -632,7 +609,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         text: null
       },
       xAxis: {
-        tickInterval: 50,
         title: {
           enabled: true,
           text: 'Car Distance',
@@ -732,7 +708,6 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
         text: null
       },
       xAxis: {
-        tickInterval: 50,
         title: {
           enabled: true,
           text: 'Car Distance',
