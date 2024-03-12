@@ -25,7 +25,6 @@ export class EpsStatusComponent implements OnInit {
   CURR_PAGE = 0;
   PAGES
 
-
   constructor( private epsDataService: EpsDataService
     ) { }
 
@@ -37,21 +36,31 @@ export class EpsStatusComponent implements OnInit {
     this.rows = [];
     this.paginatedRows = [];
     this.totalRowCount = this.rows.length;
-    
+
     this.epsDataService.getEpsStatusData(this.dataSetId).subscribe((resp) => {
-      console.log("eps status",resp);
+
+      const tempData = [];
+      const data = {};
+      resp.forEach(element => {
+        data['dateCreated'] = element.createdAt;
+        data['endDatetime'] = element.endedAT;
+        data['jobType'] = element.category;
+        data['status'] = element.status;
+        tempData.push(data);
+      });
+      this.rows = tempData;
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
     });
   }
   
-
-
   onDatasetChange(event) {
     this.dataSetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
-    localStorage.setItem('selectedDataset_training', this.dataSetId);
+    localStorage.setItem('selectedDataset_training_eps', this.dataSetId);
     this.getData();
     this.datasetChange.emit({ datasetId: event.dataSetId, selectedBatteryTitle: event.title })
-
   }
 
   afterPageSelected(page) {
