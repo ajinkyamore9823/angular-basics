@@ -17,6 +17,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   vehicleList: any = [];
   datasetId: any;
   selectedBatteryTitle: any;
+  selectedVehicleTitle: any;
 
   tabDataManagement = 'Data Management';
   tabExploratoryAnalysis = 'Exploratory Analysis'
@@ -41,7 +42,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
 
   ngOnInit(): void {
     this.getVehicleList()
-    this.getDataSets();
+    // this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
@@ -85,7 +86,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
       (response) => {
         response.forEach(item => {
           const vehicleTitle = Object.keys(item);
-          this.vehicleList.push(vehicleTitle[0]);
+          this.vehicleList.push({ title: vehicleTitle[0], dataSetId: vehicleTitle[0] });
         });
       },
       (error) => {
@@ -95,8 +96,9 @@ export class ElectricPowerSteeringComponent implements OnInit {
   }
 
   datasetChange(event) {
+    console.log('event',event);
     this.datasetId = event.datasetId;
-    this.selectedBatteryTitle = event.selectedBatteryTitle;
+    this.selectedVehicleTitle = event.selectedBatteryTitle;
   }
 
   reset() {
