@@ -392,5 +392,14 @@ export class ProjectsComponent implements OnInit {
       }
     });
   }
+
+  createNewProgram(){
+    const reqData = {
+      'previousUrl': 'program',
+      'programId': this.programId,
+      'programName': this.programName
+    };
+    this.router.navigate(['/screens/program-management/create-program-tool'], { queryParams: reqData });
+  }
 }
 
