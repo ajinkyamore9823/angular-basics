@@ -28,7 +28,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
   vehicleList: string[] = [];
   selectedVehicleTitle: string;
-  trainDates: string[] = [];
+  trainDates: any = [];
   selectedTrainDate: string;
 
   constructor(private epsDataService: EpsDataService ,
@@ -54,22 +54,48 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
+    if(this.newTorqueData.length) {
     this.carDistanceVsDeviationChart();
+    }
+    if(this.newVelData.length) {
     this.carDistanceVsDeviationTorqueChart();
+    }
+    if(this.newStatusData.length) {
     this.showStatusChart();
+    }
+    if(this.newData.length) {
     this.getWheelSpeedNewChart();
     this.getWheelSpeedMidChart();
     this.getWheelSpeedOldChart();
+    }
   }
 
   onVehicleChange(selectedTitle: string) {
     console.log('Selected Vehicle:', selectedTitle);
     this.epsDataService.getTrainDatesForEDA(selectedTitle).subscribe((resp) => {
-      this.trainDates = resp;
+      this.trainDates = Object.values(resp);
     },
       (error) => {
         console.error('Error fetching vehicle titles:', error);
       });
+  }
+
+  refreshAllArray() {
+    this.newTorqueData = [];
+    this.midTorqueData = [];
+    this.oldTorqueData = [];
+
+    this.newVelData = [];
+    this.midVelData = [];
+    this.oldVelData = [];
+
+    this.newStatusData = [];
+    this.midStatusData = [];
+    this.oldStatusData = [];
+
+    this.newData = [];
+    this.midData = [];
+    this.oldData = [];
   }
 
   getAllGraphsData(selectedDate) {
@@ -83,6 +109,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   getTorqueDeviationData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate, 'torque_deviation').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
+      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
         console.log('RESULT', trainingResult);
         this.newTorqueData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);
@@ -212,6 +239,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   getVelocityDeviationData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate, 'velocity_deviation').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
+      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
         console.log('RESULT', trainingResult);
         this.newVelData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);
@@ -339,6 +367,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   getStatusChartData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate, 'steering_angle_vs_torque').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
+      this.refreshAllArray();
       if (trainingResult && trainingResult.data) {
         console.log('RESULT', trainingResult);
         this.newStatusData = trainingResult.data.filter(item => item[0] === "new").map(item => [item[1], item[2]]);
@@ -465,6 +494,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, AfterViewInit {
   getWheelSpeedData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate, 'velocity_vs_distance').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
+      this.refreshAllArray();
       if (trainingResult && trainingResult) {
         console.log('RESULT', trainingResult.data);
         this.newData = trainingResult.data.filter(item => item[2] === "new").map(item => [item[0], item[1]]);

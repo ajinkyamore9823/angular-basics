@@ -15,18 +15,31 @@ export class EpsDataService {
     return this.http.get<string[]>(`${this.apiUrl}/get_title`);
   }
 
-  getTrainDatesForEDA(title: string): Observable<string[]> {
-    return this.http.post<string[]>(`${this.apiUrl}/train_list`, { params: { title } });
+  getTrainDatesForEDA(title: string): Observable<any> {
+    const requestBody = { title };
+    return this.http.post<{ [key: string]: string }>(`${this.apiUrl}/train_list`, requestBody);
+  }
+
+  getTestDatesForPrediction(title: string): Observable<any> {
+    const requestBody = { title };
+    return this.http.post<{ [key: string]: string }>(`${this.apiUrl}/test_list`, requestBody);
   }
 
   getEDAGraphsResult(selectedDate: string, plotName: string): Observable<any> {
     const jsonPath = `./output/train/${selectedDate}/${plotName}.json`;
     const requestBody = { json_path: jsonPath };
-
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
+    return this.http.post<any>(`${this.apiUrl}/get_result`, requestBody, { headers });
+  }
 
+  getPredictionGraphsResult(selectedDate: string, plotName: string): Observable<any> {
+    const jsonPath = `./output/test/${selectedDate}/${plotName}.json`;
+    const requestBody = { json_path: jsonPath };
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
     return this.http.post<any>(`${this.apiUrl}/get_result`, requestBody, { headers });
   }
 
