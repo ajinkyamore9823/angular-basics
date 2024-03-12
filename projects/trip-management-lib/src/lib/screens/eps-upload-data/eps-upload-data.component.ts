@@ -147,12 +147,12 @@ export class EpsUploadDataComponent implements OnInit {
 
         this.intercom.showToaster('Please wait', `Updating the Title !`, TOASTER_TYPES.LOADING, 20);
         this.epsDataService.updateTitle(this.oldTitle, this.title)
-          .subscribe(
-            (response: any) => {
-              let successMessage = 'Title Updated successfully';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-              this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
-            },
+          .subscribe((response: any) => {
+
+            let successMessage = 'Title Updated successfully';
+            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+          },
             error => {
               this.intercom.showToaster('Updation failed', 'error', TOASTER_TYPES.ERROR);
             }

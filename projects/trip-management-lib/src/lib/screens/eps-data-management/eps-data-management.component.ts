@@ -6,6 +6,7 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as utils from './../../utility'
+import { EpsDataService } from '../../service/eps-data.service';
 
 @Component({
   selector: 'lib-eps-data-management',
@@ -48,7 +49,8 @@ export class EpsDataManagementComponent implements OnInit {
   constructor(private router: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private batteryRangeControllerService: BatteryRangeControllerService,) { }
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private epsDataService: EpsDataService) { }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt")
@@ -59,14 +61,20 @@ export class EpsDataManagementComponent implements OnInit {
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];
-    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
-      this.rows = response.content;
-      this.rows = [...this.rows];
-      this.rows1 = [...this.rows];
+
+    this.epsDataService.getAllVehicles().subscribe(res => {
+      const tempData = [];
+      res.forEach(item => {
+        const key = Object.keys(item);
+        const val = Object.values(item);
+        tempData.push({ title: key[0], dateCreated: val[0] });
+      });
+      this.rows = [...tempData];
+      this.rows1 = [...tempData];
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
-  });
+    });
   }
 
   /**
@@ -125,11 +133,10 @@ export class EpsDataManagementComponent implements OnInit {
       title: row.title,
       id: row.dataSetId
     };
-    this.router.navigate([`screens/trip-mgmt/eps-upload-data/${this.selectedAlgorithm}`],
+    this.router.navigate([`screens/trip-mgmt/eps-upload-data`],
       {
         queryParams: {
-          selectedAlgorithm: this.selectedAlgorithm, algorithms: JSON.stringify
-            (this.algorithmsList), dataSet: JSON.stringify(dataSet), vin: row.vin
+          dataSet: JSON.stringify(dataSet)
         }
       });
   }

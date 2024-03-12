@@ -35,7 +35,7 @@ const routes: Routes = [
   { path: 'add-data-sets/:algorithm', component:AddDataSetsComponent},
   { path: 'electric-power-steering', component:ElectricPowerSteeringComponent},
   { path: 'electric-power-steering/:tab', component:ElectricPowerSteeringComponent},
-  { path: 'eps-upload-data/:algorithm',component:EpsUploadDataComponent},
+  { path: 'eps-upload-data',component:EpsUploadDataComponent},
 
 ];
 
