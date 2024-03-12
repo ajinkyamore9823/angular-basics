@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BatteryRangeControllerService } from 'api-lib';
+import { EpsDataService } from '../../service/eps-data.service';
 
 @Component({
   selector: 'lib-electric-power-steering',
@@ -13,8 +14,10 @@ export class ElectricPowerSteeringComponent implements OnInit {
   selectedAlgorithm: any = 'LI_ION_BATTERY';
 
   dataSetList: any = [];
+  vehicleList: any = [];
   datasetId: any;
   selectedBatteryTitle: any;
+  selectedVehicleTitle: any;
 
   tabDataManagement = 'Data Management';
   tabExploratoryAnalysis = 'Exploratory Analysis'
@@ -33,11 +36,13 @@ export class ElectricPowerSteeringComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private batteryRangeControllerService: BatteryRangeControllerService
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private epsDataService: EpsDataService
   ) { }
 
   ngOnInit(): void {
-    this.getDataSets();
+    this.getVehicleList()
+    // this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
@@ -56,6 +61,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     this.router.navigateByUrl(`screens/trip-mgmt/eps-upload-data`)
   }
 
+  // To-DO Remove
   getDataSets() {
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
       if (response.content.length > 0) {
@@ -74,9 +80,25 @@ export class ElectricPowerSteeringComponent implements OnInit {
     });
   }
 
+  // get all vehicle list for dropdown
+  public getVehicleList() {
+    this.epsDataService.getAllVehicles().subscribe(
+      (response) => {
+        response.forEach(item => {
+          const vehicleTitle = Object.keys(item);
+          this.vehicleList.push({ title: vehicleTitle[0], dataSetId: vehicleTitle[0] });
+        });
+      },
+      (error) => {
+        console.error('Error fetching vehicle titles:', error);
+      }
+    );
+  }
+
   datasetChange(event) {
+    console.log('event',event);
     this.datasetId = event.datasetId;
-    this.selectedBatteryTitle = event.selectedBatteryTitle;
+    this.selectedVehicleTitle = event.selectedBatteryTitle;
   }
 
   reset() {
