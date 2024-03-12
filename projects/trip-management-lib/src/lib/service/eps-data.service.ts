@@ -56,7 +56,7 @@ export class EpsDataService {
 
   // to get all file details for - Model training tab
   getAllFileDetails(title) {
-    return this.http.post<string[]>(`${this.apiUrl}/get_file`, {  title  });
+    return this.http.post<string[]>(`${this.apiUrl}/get_file`, { title });
   }
 
   submitTrainingData(files, title) {
@@ -75,4 +75,13 @@ export class EpsDataService {
     return this.http.put(`${this.apiUrl}/test`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
   }
 
+  getEpsStatusData(title: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const body = { title: title }; // Assuming your API expects the title in this format
+
+    return this.http.post<any>(`${this.apiUrl}/status`, body, { headers: headers });
+  }
 }
