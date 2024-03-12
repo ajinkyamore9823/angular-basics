@@ -83,7 +83,10 @@ export class ElectricPowerSteeringComponent implements OnInit {
   public getVehicleList() {
     this.epsDataService.getAllVehicles().subscribe(
       (response) => {
-        this.vehicleList = response;
+        response.forEach(item => {
+          const vehicleTitle = Object.keys(item);
+          this.vehicleList.push(vehicleTitle[0]);
+        });
       },
       (error) => {
         console.error('Error fetching vehicle titles:', error);

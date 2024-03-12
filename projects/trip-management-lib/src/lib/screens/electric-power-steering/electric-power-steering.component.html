@@ -24,8 +24,8 @@
 
 	<div *ngIf="activeSlide === tabModelTraining">
         <lib-train-model-battery (datasetChange)="datasetChange($event)" [dataSetList]="vehicleList"
-            [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
-            [selectedBatteryTitle]="selectedBatteryTitle"> </lib-train-model-battery>
+            [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"> 
+		</lib-train-model-battery>
     </div>
 
 	<div *ngIf="activeSlide === tabPrediction">
