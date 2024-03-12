@@ -1,0 +1,293 @@
+@media screen and (min-width: 1205px) {
+    .header {
+      height: 52px;
+    }
+  }
+  
+  // Filter by dropdown css
+  :host::ng-deep .mat-form-field-flex>.mat-form-field-infix {
+    padding: 2px 0 0.5em 0px !important;
+  }
+  
+  :host::ng-deep .mat-form-field-label-wrapper {
+    top: -1em;
+  }
+  
+  // will remove this and add in commmon file for reuse purpose
+  :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
+  :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end,
+  :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-start {
+    color: rgba(255, 255, 255, 0.5);
+    border-width: 1px !important;
+  }
+  
+  // will remove this and add in commmon file for reuse purpose
+  ::ng-deep .mat-input-element {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  // will remove this and add in commmon file for reuse purpose
+  :host::ng-deep .mat-select-panel {
+    margin-top: 22px;
+  }
+  
+  // will remove this and add in commmon file for reuse purpose
+  :host::ng-deep .mat-select-placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  
+  ////////////////////   Checkbox CSS \\\\\\\\\\\\\\\\\\\\\\\
+  
+  
+  
+  
+  
+  
+  
+  /* Create the checkmark/indicator (hidden when not checked) */
+  .checkmark::after {
+    content: "" !important;
+    position: absolute !important;
+    display: none !important;
+  }
+  
+  .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    // height: 25px;
+    // width: 25px;
+    height: 100%;
+    width: 100%;
+    opacity: 0.5;
+    // background-color: #eee;
+  }
+  
+  /* Show the checkmark when checked */
+  .checkbox-container input:checked~.checkmark:after {
+    display: block;
+  }
+  
+  
+  .model-list {
+    background-color: #546271;
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    width: 145px;
+    height: 40px;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 4px;
+    margin-left: auto;
+  }
+  
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .table-container {
+    background-color: #202B37;
+    padding-top: 20px;
+    padding-bottom: 15px;
+    overflow-y: auto;
+  }
+  
+  .custom-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px 15px;
+    height: 360px;
+    border: 1px solid #546271;
+    border-radius: 10px;
+    overflow-y: auto;
+    background-color: #202B37;
+  }
+  
+  .column-header {
+    margin-bottom: 10px;
+    display: flex;
+    background-color: #293746;
+    width: 100%;
+    height: 48px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 400;
+    color: #FFFFFF;
+    padding: 24px;
+    position: sticky;
+    top: 0px;
+    z-index: 1000;
+  
+  }
+  
+  .custom-row {
+    min-height: 48px;
+    width: 90%;
+    margin: 5px 5% 5px 5%;
+    background-color: #293746;
+    border-radius: 8px;
+  }
+  
+  .training-button {
+    border: none;
+    background-color: transparent;
+    margin: 10px 0px;
+    padding: 0px;
+  
+  }
+  
+  ::ng-deep .battery-dropdown .menu-option-wrapper {
+    z-index: 9999 !important;
+  }
+  
+  ::ng-deep .battery-dropdown .menu-container {
+    display: inline-flex;
+    padding: .8em 1em;
+    border: 1px solid #7B7B7B !important;
+    border-radius: 8px !important;
+    flex-direction: row;
+    align-items: center;
+    background: #344754 !important;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+    height: auto !important;
+  }
+  
+  .checkbox-container {
+    display: flex;
+    // justify-content: start;
+    padding-left: 15px;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    color: #FFFFFF;
+  
+    // padding-left: 35px;
+    // margin-bottom: 12px;
+  
+    cursor: pointer;
+    font-size: 14px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .checkbox-container input:checked~.checkmark {
+    background-color: #0A436F;
+    color: #FFFFFF !important;
+    border-radius: 8px;
+  }
+  
+  /* On mouse-over, add a grey background color */
+  .checkbox-container:hover input~.checkmark {
+    background-color: #ccc;
+    border-radius: 8px;
+  }
+  
+  /* Hide the browser's default checkbox */
+  .checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+  
+  //table CSS
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
+    background: rgb(0, 67, 115) !important;
+    border-radius: 8px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  ::ng-deep .ngx-datatable .datatable-body {
+    max-height: 535px !important;
+    overflow: hidden auto;
+  }
+  
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+    border-bottom: 0px;
+  }
+  
+  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
+    border-bottom: 0;
+    border-top: 0;
+  }
+  
+  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
+    border-bottom: 0;
+    border-top: 1px solid #7B7B7B;
+  }
+  
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+    border-top: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #252d3700;
+  }
+  
+  :host::ng-deep .datatable-row-wrapper {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+  
+  :host::ng-deep .datatable-body-cell {
+    border-right: 0px;
+    padding-left: 1rem;
+  }
+  
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+    padding-left: 1rem;
+  }
+  
+  :host::ng-deep .datatable-body-cell:first-child {
+    padding-left: 1px !important;
+  }
+  
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
+    background-color: #252d3700;
+  }
+  
+  :host::ng-deep .datatable-body-row.active .datatable-row-group {
+    background-color: #252d3700 !important;
+  }
+  
+  :host::ng-deep datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  ::ng-deep .ind-grey {
+    background: #797d8136 !important;
+  }
+  
+  :host::ng-deep .datatable-body-cell:first-child {
+    padding-left: 15px !important;
+    border-radius: 8px 0 0 8px
+  }
+  
+  :host::ng-deep .datatable-body-cell:last-child {
+    border-radius: 0 8px 8px 0
+  }
+  
+  :host::ng-deep .ngx-datatable.bootstrap .datatable-footer {
+    display: none;
+  }
+  
+  .table-wrapper {
+    padding: 20px 15px 15px 15px;
+  }

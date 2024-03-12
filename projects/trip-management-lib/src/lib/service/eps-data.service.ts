@@ -41,4 +41,25 @@ export class EpsDataService {
     return this.http.post(`${this.apiUrl}/upload`, formData);
   }
 
+  // to get all file details for - Model training tab
+  getAllFileDetails(title) {
+    return this.http.post<string[]>(`${this.apiUrl}/get_file`, {  title  });
+  }
+
+  submitTrainingData(files, title) {
+    const reqPayload = {
+      file_names: files,
+      title
+    }
+    return this.http.put(`${this.apiUrl}/train`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
+  }
+
+  submitTestData(files, title) {
+    const reqPayload = {
+      file_names: files,
+      title
+    }
+    return this.http.put(`${this.apiUrl}/test`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
+  }
+
 }
