@@ -470,4 +470,5 @@ export * from './projectProgramMappingDTO';
 export * from './createProgramUserDTO'
 export * from './thisModelUsedAsRequestToModifyPrjectAndProgramMapping'
 export * from './getProjectVersionDTO'
-export * from './binaryFileVersionDTO'
+export * from './binaryFileVersionDTO';
+export * from './requestBodyToCreateDocument';
