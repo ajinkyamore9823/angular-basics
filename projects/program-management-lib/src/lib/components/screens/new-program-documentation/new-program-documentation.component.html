@@ -10,7 +10,6 @@
         [linear]="true"
         #stepper
         labelPosition="bottom"
-        (selectionChange)="selectionChange($event)"
       >
       <mat-step [stepControl]="firstFormGroup">
         <form
@@ -108,7 +107,7 @@
                           <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
                         </div>
                       </div>
-                      <input #fileInput type="file" style="display: none;" id="file_input"  accept=".pdf">
+                      <input #fileInput type="file" style="display: none;" id="file_input"  accept=".rpm" (change)="handleFileSelect($event)">
                     </div>
               </div>
             </div>
