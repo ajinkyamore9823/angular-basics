@@ -661,6 +661,8 @@ showFaults=false;
   paccarVehicleMarker: any;
   faultCount: number ;
   enableTrackingPermission:string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   
   constructor(private intercom: IntercomService,
     private deviceController: DeviceControllerService,
@@ -785,6 +787,7 @@ showFaults=false;
     //Add faults
     this.paccarFaults = data.activeFaults.faultList;
   }
+  
 
   ngOnInit(): void {
     console.log("check1", this.chasis_no)
@@ -799,6 +802,16 @@ showFaults=false;
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
       this.breadHeight = this.intercom.getPersist('breadHeight');
+
+      // add user id check
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
+        this.selectedCustomerId = customer.customerId;
+        console.log('customer',customer);
+        
+        if (this.selectedCustomerId) {
+          this.getVehicleUsingGet(vin, this.selectedCustomerId);
+        }
+      });
 
       // this.socket.subscribe(
       //   msg => this.handleMsg(msg),
@@ -815,48 +828,55 @@ showFaults=false;
       //   this.fetchPaccarJSON = paccarVehicle;
       //   this.formattedPaccarData(paccarVehicle);
 
-        this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
-          let vehicle = resp.filter(item => item.vin === vin)
-          this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-          this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-          // console.log("Before resp paccar -- ", resp);
-          //Add PACCAR vehicle card
-          // resp.push(this.paccarJSON);
-          // console.log("After resp paccar -- ", resp);
-
-          this.listOptions = {
-            ...this.listOptions,
-            list: resp
-          }
-          //this.timer = timer(1, 120000);
-          this.subscribeToVehicleLocation()
-          // if (this.selectedVehicle['vin'] != undefined) {
-          //   this.topicSubscription = this.rxStompService
-          //     .watch('/topic/'+ this.selectedVehicle['vin'])
-          //     .subscribe((message: Message) => {
-          //       let msg = {}
-          //       if (message.body != undefined) {
-          //         msg = JSON.parse(message.body)
-          //         console.log("Location :" + msg['latitude'] + '-' + msg['longitude'])
-          //       }
-          //       console.log(JSON.stringify(msg))
-          //       this.recentLat = 0
-          //       this.recentLong = 0
-          //       if (msg['latitude'] != undefined  && msg['longitude'] != undefined) {
-          //         this.recentLat = parseFloat(msg['latitude']);
-          //         this.recentLong = parseFloat(msg['longitude']);
-          //         this.addMarker(this.selectedVehicle.vin, this.recentLong, this.recentLat)
-          //         this.vehicleMap.setCamera({ zoom: 15, center: [this.recentLong, this.recentLat] });
-          //       }
-          //     });
-          // }
-          setTimeout(() => {
-            this.loadVehicleLocationMap();
-          }, 3000);
-        });
+       
       // }})
     })
   }
+
+  public getVehicleUsingGet(vin, customerId) {
+    console.log('customerId',customerId);
+    
+    this.vehicleResourceService.getVehicleUsingGET(customerId,customerId).subscribe((resp: any) => {
+      let vehicle = resp.filter(item => item.vin === vin)
+      this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+      // console.log("Before resp paccar -- ", resp);
+      //Add PACCAR vehicle card
+      // resp.push(this.paccarJSON);
+      // console.log("After resp paccar -- ", resp);
+
+      this.listOptions = {
+        ...this.listOptions,
+        list: resp
+      }
+      //this.timer = timer(1, 120000);
+      this.subscribeToVehicleLocation()
+      // if (this.selectedVehicle['vin'] != undefined) {
+      //   this.topicSubscription = this.rxStompService
+      //     .watch('/topic/'+ this.selectedVehicle['vin'])
+      //     .subscribe((message: Message) => {
+      //       let msg = {}
+      //       if (message.body != undefined) {
+      //         msg = JSON.parse(message.body)
+      //         console.log("Location :" + msg['latitude'] + '-' + msg['longitude'])
+      //       }
+      //       console.log(JSON.stringify(msg))
+      //       this.recentLat = 0
+      //       this.recentLong = 0
+      //       if (msg['latitude'] != undefined  && msg['longitude'] != undefined) {
+      //         this.recentLat = parseFloat(msg['latitude']);
+      //         this.recentLong = parseFloat(msg['longitude']);
+      //         this.addMarker(this.selectedVehicle.vin, this.recentLong, this.recentLat)
+      //         this.vehicleMap.setCamera({ zoom: 15, center: [this.recentLong, this.recentLat] });
+      //       }
+      //     });
+      // }
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 3000);
+    });
+  }
+
   faluts(){
 
   }
@@ -2001,6 +2021,7 @@ showFaults=false;
     //   this.subscription.unsubscribe();
     // }
     this.unSubscribeLiveLocation();
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   handleMsg(msg: any): void {
