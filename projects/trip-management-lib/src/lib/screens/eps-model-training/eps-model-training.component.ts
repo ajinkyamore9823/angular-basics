@@ -82,7 +82,7 @@ export class EpsModelTrainingComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    
+
     if (this.selectedBatteryTitle && this.selectedBattery) {
       this.selectedBattery.setValue(this.selectedBatteryTitle);
     }

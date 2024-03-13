@@ -25,8 +25,8 @@ export class EpsStatusComponent implements OnInit {
   CURR_PAGE = 0;
   PAGES
 
-  constructor( private epsDataService: EpsDataService
-    ) { }
+  constructor(private epsDataService: EpsDataService
+  ) { }
 
   ngOnInit(): void {
     this.getData()
@@ -54,7 +54,7 @@ export class EpsStatusComponent implements OnInit {
       this.CURR_PAGE = 1;
     });
   }
-  
+
   onDatasetChange(event) {
     this.dataSetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
@@ -69,14 +69,14 @@ export class EpsStatusComponent implements OnInit {
 
   sort(event) {
     let sortArr = [...this.rows];
-    if(event.sorts[0].dir == 'asc'){
+    if (event.sorts[0].dir == 'asc') {
       this.sortAscObj(sortArr, event.sorts[0].prop)
-    }else{
-        this.sortDescObj(sortArr, event.sorts[0].prop)
+    } else {
+      this.sortDescObj(sortArr, event.sorts[0].prop)
     }
     this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
     this.PAGES = this.paginatedRows.length;
-    this.CURR_PAGE = 1;    
+    this.CURR_PAGE = 1;
   }
 
   sortAscObj(list, key) {

@@ -27,7 +27,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   tabStatus = 'Status';
 
   mainContentOptions = {
-    tabs: [this.tabDataManagement,this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
+    tabs: [this.tabDataManagement, this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
   activeSlide = 'Data Management';
   breadcrumb = 'Vehicle Management > Electric Power Steering > Data Management';

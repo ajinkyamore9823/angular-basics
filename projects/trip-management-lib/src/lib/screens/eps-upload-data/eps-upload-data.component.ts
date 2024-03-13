@@ -78,7 +78,7 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   submitCall() {
-    if(this.uploadForm.invalid) {
+    if (this.uploadForm.invalid) {
       this.intercom.showToaster('Form fields are not valid', 'Please fill the values', TOASTER_TYPES.ERROR);
       return;
     }
@@ -127,7 +127,7 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   updateCall() {
-    if(this.uploadForm.controls['title'].invalid) {
+    if (this.uploadForm.controls['title'].invalid) {
       this.intercom.showToaster('Title is not valid', 'Please fill the value', TOASTER_TYPES.ERROR);
     }
     const successPopup = this.dialog.open(PopupComponent, {

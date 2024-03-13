@@ -34,26 +34,26 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
   trainDates: any = [];
   selectedDate;
 
-  constructor( private epsDataService: EpsDataService ) {}
+  constructor(private epsDataService: EpsDataService) { }
 
   ngOnInit(): void {
   }
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
-    if(this.newTorqueData.length) {
-    this.carDistanceVsDeviationChart();
+    if (this.newTorqueData.length) {
+      this.carDistanceVsDeviationChart();
     }
-    if(this.newVelData.length) {
-    this.carDistanceVsDeviationTorqueChart();
+    if (this.newVelData.length) {
+      this.carDistanceVsDeviationTorqueChart();
     }
-    if(this.newStatusData.length) {
-    this.showStatusChart();
+    if (this.newStatusData.length) {
+      this.showStatusChart();
     }
-    if(this.newData.length) {
-    this.getWheelSpeedNewChart();
-    this.getWheelSpeedMidChart();
-    this.getWheelSpeedOldChart();
+    if (this.newData.length) {
+      this.getWheelSpeedNewChart();
+      this.getWheelSpeedMidChart();
+      this.getWheelSpeedOldChart();
     }
   }
 
@@ -61,7 +61,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
     localStorage.setItem('selectedDataset_training_eps', this.datasetId);
-    this.datasetChange.emit({datasetId:this.datasetId , selectedBatteryTitle:this.selectedBatteryTitle});
+    this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle });
     this.trainedModel.resetLabel();
     this.refreshAllArray();
     // this.getTrainDates();
@@ -77,7 +77,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     this.trainDates = [];
     this.epsDataService.getTrainDatesForEDA(this.selectedBatteryTitle).subscribe((resp) => {
       let arr = Object.keys(resp)
-      this.trainDates = arr.map(ele => {return {title:ele,dateCreated:resp[ele]}});
+      this.trainDates = arr.map(ele => { return { title: ele, dateCreated: resp[ele] } });
     });
   }
 
@@ -456,8 +456,8 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Steer Wheel Angle: ' + Highcharts.numberFormat(this.x, 3) + ' <br/> Steer Wheel Torque: ' + 
-          Highcharts.numberFormat(this.y, 3);
+          return 'Steer Wheel Angle: ' + Highcharts.numberFormat(this.x, 3) + ' <br/> Steer Wheel Torque: ' +
+            Highcharts.numberFormat(this.y, 3);
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -467,7 +467,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       series: [{
         name: 'NEW',
         color: '#008000',
-        data:this.newStatusData,
+        data: this.newStatusData,
       }, {
         name: 'MID',
         color: '#FFD600',

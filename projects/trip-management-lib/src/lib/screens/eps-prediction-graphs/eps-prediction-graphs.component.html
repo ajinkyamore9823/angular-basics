@@ -1,40 +1,40 @@
 <section class="chart-section">
-    <div class="predictions-dropdown-section">
-        <div class="custom-dropdown"> Vehicle
-            <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
-                style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'"
-                (afterSelected)="onDatasetChange($event)" [value]="selectedBatteryTitle">
-            </app-dropdown>
-        </div>
-        <div class="custom-dropdown"> Trained Model
-            <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="testDates" [key]="'dateCreated'"
-                (afterSelected)="getAllPredictionGraphsData($event)" [value]="selectedDate">
-            </app-dropdown>
-        </div>
+  <div class="predictions-dropdown-section">
+    <div class="custom-dropdown"> Vehicle
+      <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
+        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'"
+        (afterSelected)="onDatasetChange($event)" [value]="selectedBatteryTitle">
+      </app-dropdown>
     </div>
+    <div class="custom-dropdown"> Trained Model
+      <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="testDates" [key]="'dateCreated'"
+        (afterSelected)="getAllPredictionGraphsData($event)" [value]="selectedDate">
+      </app-dropdown>
+    </div>
+  </div>
 </section>
 
-    <div class="two-graph-section">
-        <div class="graph-section" [ngClass]="{'hideChart' : dataForChart.length === 0}">
-            <div #graphDiv class="background-card">
-                <div class="graph-container">
-                    <div id="graph1"></div>
-                </div>
-            </div>
-        </div>
-        <div class="graph-section" [ngClass]="{'hideChart' : silhouetteScores.length === 0}">
-            <div #graphDiv class="background-card">
-                <div class="graph-container">
-                    <div id="graph3"></div>
-                </div>
-            </div>
-        </div>
+<div class="two-graph-section">
+  <div class="graph-section" [ngClass]="{'hideChart' : dataForChart.length === 0}">
+    <div #graphDiv class="background-card">
+      <div class="graph-container">
+        <div id="graph1"></div>
+      </div>
     </div>
+  </div>
+  <div class="graph-section" [ngClass]="{'hideChart' : silhouetteScores.length === 0}">
+    <div #graphDiv class="background-card">
+      <div class="graph-container">
+        <div id="graph3"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <div class="single-graph-section" [ngClass]="{'hideChart' : axisCategories.length === 0}">
-        <div #graphDiv1 class="background-card">
-            <div class="graph-container">
-                <div id="graph2"></div>
-            </div>
-        </div>
+<div class="single-graph-section" [ngClass]="{'hideChart' : axisCategories.length === 0}">
+  <div #graphDiv1 class="background-card">
+    <div class="graph-container">
+      <div id="graph2"></div>
     </div>
+  </div>
+</div>

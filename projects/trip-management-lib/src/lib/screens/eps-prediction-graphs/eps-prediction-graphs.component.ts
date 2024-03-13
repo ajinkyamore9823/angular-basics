@@ -38,14 +38,14 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
-    if(this.dataForChart.length) {
-    this.createProbabilityChart();
+    if (this.dataForChart.length) {
+      this.createProbabilityChart();
     }
-    if(this.seriesData) {
-    this.createClusterModelChart();
+    if (this.seriesData) {
+      this.createClusterModelChart();
     }
-    if(this.silhouetteScores) {
-    this.createHeatMapChart();
+    if (this.silhouetteScores) {
+      this.createHeatMapChart();
     }
   }
 
@@ -61,21 +61,21 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     this.selectedBatteryTitle = event.title;
     localStorage.setItem('selectedDataset_training-eps', this.datasetId);
     this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
-    
+
     this.trainedModel.resetLabel();
     this.refreshAllArray();
     // this.getDates();
   }
 
-  getDates(){
+  getDates() {
     this.testDates = [];
     this.epsDataService.getTestDatesForPrediction(this.selectedBatteryTitle).subscribe((resp) => {
       let arr = Object.keys(resp)
-      this.testDates = arr.map(ele => {return {title:ele,dateCreated:resp[ele]}});
+      this.testDates = arr.map(ele => { return { title: ele, dateCreated: resp[ele] } });
     });
   }
 
-  refreshAllArray(){
+  refreshAllArray() {
     this.dataForChart = [];
 
     this.axisCategories = [];
@@ -86,7 +86,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     this.silhouetteScores = [];
   }
 
-  getAllPredictionGraphsData(selectedDate){
+  getAllPredictionGraphsData(selectedDate) {
     this.refreshAllArray();
     this.getProbabilityChartData(selectedDate);
     this.getHeatmapData(selectedDate);
@@ -94,9 +94,9 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
   }
 
   getProbabilityChartData(selectedDate) {
-    this.epsDataService.getPredictionGraphsResult(selectedDate.title,'final_result').subscribe((resp) => {
+    this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'final_result').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      
+
       if (trainingResult && trainingResult.data) {
         this.dataForChart = trainingResult.data.map(([name, percentage]) => ({ name, y: percentage }));
         this.createProbabilityChart();
@@ -159,7 +159,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
             distance: 50,
             formatter: function () {
               return this.point.name.toUpperCase() + '<br/>' + Highcharts.numberFormat(this.point.percentage, 3) + '%';
-            }, 
+            },
             connectorColor: 'grey',
             connectorWidth: 1,
             style: {
@@ -261,7 +261,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
           [0.4, '#FEE08B'],    // Yellow
           [0.6, '#D9EF8B'],    // Light Green
           [0.8, '#91CF60'],    // Green
-          [1, '#1A9850'] 
+          [1, '#1A9850']
         ],
         labels: {
           style: {
@@ -315,10 +315,10 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   }
 
-  getClusterModelData(selectedDate){
+  getClusterModelData(selectedDate) {
     this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'score_plot').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-      if(trainingResult){
+      if (trainingResult) {
         this.models = trainingResult.data.map((item) => item[0]);
         this.silhouetteScores = trainingResult.data.map((item) => item[1]);
         this.createClusterModelChart();
@@ -428,7 +428,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
           data: this.silhouetteScores,
           color: '#0096FF'
         },
-      
+
       ]
     }
     Highcharts.chart('graph3', this.options);

@@ -13,7 +13,7 @@ import { EpsDataService } from '../../service/eps-data.service';
   styleUrls: ['./eps-data-management.component.scss']
 })
 export class EpsDataManagementComponent implements OnInit {
-  
+
   searchSelectedModel: any;
   rows = [];
   rows1 = [];
@@ -24,12 +24,12 @@ export class EpsDataManagementComponent implements OnInit {
   selectedVehicle: any;
   dRef: any = null;
   CURR_PAGE: 1;
-  PAGES = 0;  
+  PAGES = 0;
   selectedPageSize = 5;
   paginatedRows: any[] = [];
   @ViewChild('ndgFPg') elPagination: any
-  routeSubscribe:Subscription;
-  
+  routeSubscribe: Subscription;
+
   constructor(private router: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
@@ -46,7 +46,7 @@ export class EpsDataManagementComponent implements OnInit {
     this.rows1 = [];
 
     this.epsDataService.getAllVehicles().subscribe(res => {
-      
+
       this.rows = [...res];
       this.rows1 = [...res];
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
@@ -59,7 +59,7 @@ export class EpsDataManagementComponent implements OnInit {
    * Delete's an entry
    * @param row comment for tslint
    */
-  deleteDataSetRow(row:any) {
+  deleteDataSetRow(row: any) {
     this.selectedVehicle = row.title;
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -94,9 +94,9 @@ export class EpsDataManagementComponent implements OnInit {
     });
   }
 
-  updateSearchModel($event: string) { 
+  updateSearchModel($event: string) {
     const text = $event.toLowerCase();
-    
+
     if (text) {
       this.rows1 = this.rows.filter((x: any) => x.title.toLowerCase().includes(text));
       this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
@@ -106,7 +106,7 @@ export class EpsDataManagementComponent implements OnInit {
     }
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;
-    if(this.elPagination) {
+    if (this.elPagination) {
       this.elPagination.resetPage();
     }
   }
@@ -117,15 +117,15 @@ export class EpsDataManagementComponent implements OnInit {
 
   sort(event) {
     let sortArr = [...this.rows1];
-    if(event.sorts[0].dir == 'asc'){
+    if (event.sorts[0].dir == 'asc') {
       utils.sortAscTable(sortArr, event.sorts[0].prop)
-    }else{
+    } else {
       utils.sortDescTable(sortArr, event.sorts[0].prop)
     }
     this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize)
     this.rows1 = [...sortArr]
     this.PAGES = this.paginatedRows.length;
-    this.CURR_PAGE = 1;   
+    this.CURR_PAGE = 1;
   }
 
   /**
@@ -136,7 +136,7 @@ export class EpsDataManagementComponent implements OnInit {
     const dataSet = {
       title: row.title,
       id: row.dataSetId,
-      vehicle_id:row.vehicle_id 
+      vehicle_id: row.vehicle_id
     };
     this.router.navigate([`screens/trip-mgmt/eps-upload-data`],
       {
