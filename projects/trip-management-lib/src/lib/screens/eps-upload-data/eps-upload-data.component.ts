@@ -62,8 +62,8 @@ export class EpsUploadDataComponent implements OnInit {
         this.oldTitle = this.epsData.title;
         this.editMode = true;
         this.selectedDataSetId = this.epsData.id;
-        this.vehicleId = params.vin;
-        this.uploadForm.controls['vehicleId'].setValue(params.vin);
+        this.vehicleId = this.epsData.vehicle_id;
+        this.uploadForm.controls['vehicleId'].setValue(this.epsData.vehicle_id);
         this.uploadForm.controls['title'].setValue(this.epsData.title);
         this.mainContentOptions = {
           tabs: ['Edit Data']

@@ -22,19 +22,23 @@
 
                 <ng-template let-value="value" ngx-datatable-cell-template>
                     <div *ngIf="value.toLowerCase() === 'eda'">Exploratory Data Analysis</div>
-                    <div *ngIf="value.toLowerCase() === 'model'">Model Training</div>
+                    <div *ngIf="value.toLowerCase() === 'model training'">Model Training</div>
                 </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="status" name="STATUS" [draggable]="false" [resizeable]="false"
                 [sortable]="true">
                 <ng-template let-value="value" ngx-datatable-cell-template>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'completed'"><span> <img class="imgHgtWgt"
+                        src="assets/img/icon/Success-status.svg" /></span> <span>Completed</span> </div>
                     <div class="status-class" *ngIf="value.toLowerCase() === 'done'"><span> <img class="imgHgtWgt"
                                 src="assets/img/icon/Success-status.svg" /></span> <span>Done</span> </div>
                     <div class="status-class" *ngIf="value.toLowerCase() === 'inprogress'"><span><img class="imgHgtWgt"
                                 src="assets/img/icon/In Progress.svg" /></span><span>In Progress</span></div>
                     <div class="status-class" *ngIf="value.toLowerCase() === 'close'"> <span> <img class="imgHgtWgt"
                                 src="assets/img/icon/Close.svg" /></span> <span>Failed</span></div>
+                    <div class="status-class" *ngIf="value.toLowerCase() === 'failed'"> <span> <img class="imgHgtWgt"
+                        src="assets/img/icon/Close.svg" /></span> <span>Failed</span></div>
                     <div class="status-class" *ngIf="value.toLowerCase() === 'scheduled'"><span> <img class="imgHgtWgt"
                                 src="assets/img/icon/scheduled.svg" /></span> <span>Scheduled</span></div>
                     <div class="status-class" *ngIf="value.toLowerCase() === 'predicted'"> <span> <img class="imgHgtWgt"

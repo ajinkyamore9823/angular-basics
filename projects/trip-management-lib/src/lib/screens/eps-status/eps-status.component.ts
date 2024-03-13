@@ -38,17 +38,17 @@ export class EpsStatusComponent implements OnInit {
     this.totalRowCount = this.rows.length;
 
     this.epsDataService.getEpsStatusData(this.dataSetId).subscribe((resp) => {
-
       const tempData = [];
-      const data = {};
       resp.forEach(element => {
+        const data = {};
         data['dateCreated'] = element.createdAt;
-        data['endDatetime'] = element.endedAT;
+        data['endDatetime'] = element.endedAt;
         data['jobType'] = element.category;
         data['status'] = element.status;
         tempData.push(data);
       });
-      this.rows = tempData;
+      this.rows = [...tempData];
+      this.totalRowCount = this.rows.length;
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;

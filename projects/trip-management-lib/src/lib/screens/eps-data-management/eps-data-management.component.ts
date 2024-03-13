@@ -126,7 +126,8 @@ export class EpsDataManagementComponent implements OnInit {
   navigateToEdit(row) {
     const dataSet = {
       title: row.title,
-      id: row.dataSetId
+      id: row.dataSetId,
+      vehicle_id:row.vehicle_id 
     };
     this.router.navigate([`screens/trip-mgmt/eps-upload-data`],
       {
