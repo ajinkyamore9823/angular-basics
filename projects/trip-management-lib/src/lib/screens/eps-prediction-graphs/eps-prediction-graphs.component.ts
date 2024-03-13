@@ -58,7 +58,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
-    this.selectedBatteryTitle = event.title
+    this.selectedBatteryTitle = event.title;
     localStorage.setItem('selectedDataset_training-eps', this.datasetId);
     this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
     

@@ -16,7 +16,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
   @Input() selectedBatteryTitle: any;
   @ViewChild('trainedModel') trainedModel: any;
   @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
-  @Input() dataSetId: any;
+  @Input() datasetId: any;
   newData: any = [];
   midData: any = [];
   oldData: any = [];
@@ -58,18 +58,18 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
   }
 
   onVehicleChange(event) {
-    this.dataSetId = event.dataSetId;
+    this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
-    localStorage.setItem('selectedDataset_training_eps', this.dataSetId);
-    this.datasetChange.emit({datasetId:this.dataSetId , selectedBatteryTitle:this.selectedBatteryTitle});
+    localStorage.setItem('selectedDataset_training_eps', this.datasetId);
+    this.datasetChange.emit({datasetId:this.datasetId , selectedBatteryTitle:this.selectedBatteryTitle});
     this.trainedModel.resetLabel();
     this.refreshAllArray();
     this.getTrainDates();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-
-    if (this.dataSetId) {
+    
+    if (this.datasetId) {
       this.getTrainDates();
     }
   }

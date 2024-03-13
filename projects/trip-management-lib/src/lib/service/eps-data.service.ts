@@ -59,20 +59,13 @@ export class EpsDataService {
     return this.http.post<string[]>(`${this.apiUrl}/get_file`, { title });
   }
 
-  submitTrainingData(files, title) {
+  submitModelTrainingData(train_files, test_files, title) {
     const reqPayload = {
-      file_names: files,
+      train_files,
+      test_files,
       title
     }
-    return this.http.put(`${this.apiUrl}/train`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
-  }
-
-  submitTestData(files, title) {
-    const reqPayload = {
-      file_names: files,
-      title
-    }
-    return this.http.put(`${this.apiUrl}/test`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
+    return this.http.put(`${this.apiUrl}/model_initiated`, reqPayload, { headers: { 'Content-Type': 'application/json' } });
   }
 
   getEpsStatusData(title: string): Observable<any> {

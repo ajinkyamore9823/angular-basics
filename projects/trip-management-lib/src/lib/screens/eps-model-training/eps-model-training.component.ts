@@ -208,21 +208,8 @@ export class EpsModelTrainingComponent implements OnInit {
       if (d?.data === "success") {
         // submit data for training data
         if (this.trainingData.length > 0 && this.testData.length > 0) {
-          this.epsDataService.submitTrainingData(this.trainingData, this.datasetId).subscribe(response => {
-            let successMessage = 'Success';
-            let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
-            this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
-          }, error => {
-            if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
-              let title = "Already In Progress"
-              let desc = 'Model training is already in progress for the same dataset.';
-              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-            } else if (error.error && error.error.message) {
-              this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
-            }
-          });
           this.intercom.showToaster('Please wait', `Uploading new data !`, TOASTER_TYPES.LOADING, 20);
-          this.epsDataService.submitTestData(this.trainingData, this.datasetId).subscribe(response => {
+          this.epsDataService.submitModelTrainingData(this.trainingData, this.testData, this.datasetId).subscribe(response => {
             let successMessage = 'Success';
             let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
             this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
