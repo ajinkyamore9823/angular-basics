@@ -37,14 +37,8 @@
 
         </ngx-datatable>
         <div *ngIf="rows1.length == 0"> No data available.</div>
-        <div class="row-sb p-3 mt-3 page-container-top">
-            <div *ngIf="PAGES > 1" class="page-size-container">
-                <span class="page-size-title">Row per page</span>
-                <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
-                    [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
-                    [value]="selectedPageSize">
-                </app-dropdown>
-            </div>
+        <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+            <div></div>
             <div class="px-3" *ngIf="PAGES > 1">
                 <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                     (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">

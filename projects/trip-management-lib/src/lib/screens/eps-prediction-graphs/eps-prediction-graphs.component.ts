@@ -51,7 +51,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (this.datasetId) {
+    if (this.selectedBatteryTitle) {
       this.getDates();
     }
   }
@@ -64,7 +64,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     
     this.trainedModel.resetLabel();
     this.refreshAllArray();
-    this.getDates();
+    // this.getDates();
   }
 
   getDates(){

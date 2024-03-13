@@ -1,8 +1,7 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as utils from './../../utility'
@@ -25,24 +24,8 @@ export class EpsDataManagementComponent implements OnInit {
   selectedVehicle: any;
   dRef: any = null;
   CURR_PAGE: 1;
-  PAGES = 0;
-  pageSizeOptions = [
-    { value: "5" },
-    {
-      value: "10",
-    },
-    {
-      value: "15",
-    },
-    {
-      value: "20",
-    },
-    {
-      value: "25",
-    },
-  ];  
+  PAGES = 0;  
   selectedPageSize = 5;
-  @Input() selectedAlgorithm: any;
   paginatedRows: any[] = [];
   @ViewChild('ndgFPg') elPagination: any
   routeSubscribe:Subscription;
@@ -50,7 +33,6 @@ export class EpsDataManagementComponent implements OnInit {
   constructor(private router: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private epsDataService: EpsDataService) { }
 
   ngOnInit(): void {
@@ -144,12 +126,6 @@ export class EpsDataManagementComponent implements OnInit {
     this.rows1 = [...sortArr]
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;   
-  }
-
-  afterSelectingPageSize(event) {
-    this.selectedPageSize = event.value;
-    this.CURR_PAGE = 1;
-    this.getDataSets();
   }
 
   /**

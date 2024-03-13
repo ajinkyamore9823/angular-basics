@@ -64,12 +64,11 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     this.datasetChange.emit({datasetId:this.datasetId , selectedBatteryTitle:this.selectedBatteryTitle});
     this.trainedModel.resetLabel();
     this.refreshAllArray();
-    this.getTrainDates();
+    // this.getTrainDates();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    
-    if (this.datasetId) {
+    if (this.selectedBatteryTitle || this.datasetId) {
       this.getTrainDates();
     }
   }
