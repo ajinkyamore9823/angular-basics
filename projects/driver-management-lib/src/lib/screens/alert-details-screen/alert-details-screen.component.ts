@@ -12,7 +12,7 @@ declare let FullscreenControl;
   styleUrls: ['./alert-details-screen.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class AlertDetailsScreenComponent implements OnInit, AfterViewInit,OnChanges {
+export class AlertDetailsScreenComponent implements OnInit, OnChanges {
 
   @Input() driverId: number;
   dataSourceForSort = [];
@@ -29,58 +29,18 @@ export class AlertDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
     { value: "25" },
   ];
   paginatedRows = [[]];
-
+  colorArray = ['red', 'yellow', 'orange'];
   alertsMap: Atlas.Map;
   defaultMapZoom = 4;
   mapCenterLat: any;
   mapCenterLng: any;
-  markerLocations = [{
-    coordinates: [-100, 20],
-    color: 'red'
-  },
-  {
-    coordinates: [-103, 24],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-105, 22],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-98, 18],
-    color: 'orange'
-  },
-  {
-    coordinates: [-99.34, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-102, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-102, 19.56],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-101, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-103, 23.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-99.34, 25.56],
-    color: 'orange'
-  }
-  ]
+  markerLocations = [];
   alertDataSource = []
   alertsDisplayedColumns: string[] = ['ALERT', 'VEHICLE REGISTRATION', 'DATE TIME', 'INFORMATION', ' '];
 
 
   constructor(
-    private driverScoreControllerService:DriverScoreControllerService
+    private driverScoreControllerService: DriverScoreControllerService
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -90,18 +50,31 @@ export class AlertDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
   ngOnInit(): void {
   }
 
-  getAlertData(){
+  getAlertData() {
     this.driverScoreControllerService.getAllAlertsByDriverUsingGET(this.driverId).subscribe(res => {
-      console.log('getAlertData --------->  ',res);
-      this.alertDataSource = res.alertDetails.map(ele => {
-        return {
-          ALERT:ele.alert,
-          'VEHICLE REGISTRATION':ele.registrationNumber,
-          'DATE TIME':ele.dateTime,
-          INFORMATION:ele.information
-        }
-      })
-      this.createPagination();
+      this.createTableArr(res);
+      this.createMapArr(res);
+    });
+  }
+
+  createTableArr(res) {
+    this.alertDataSource = res.alertDetails.map(ele => {
+      return {
+        ALERT: ele.alert,
+        'VEHICLE REGISTRATION': ele.registrationNumber,
+        'DATE TIME': ele.dateTime,
+        INFORMATION: ele.information
+      }
+    })
+    this.createPagination();
+  }
+
+  createMapArr(res) {
+    this.markerLocations = res.alertDetails.map(ele => {
+      return {
+        coordinates: [parseFloat(ele.location['lng']), parseFloat(ele.location['lat'])],
+        color: this.colorArray[Math.floor(Math.random() * this.colorArray.length)],
+      }
     });
   }
 
@@ -126,14 +99,9 @@ export class AlertDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
   }
-  
 
-  mouseEnter(e) {
 
-  }
-  mouseLeave(e) {
 
-  }
   toggleView() {
     this.isListView = !this.isListView;
     if (!this.isListView) {
@@ -145,13 +113,10 @@ export class AlertDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
       this.alertsMap.clear();
     }
   }
-  ngAfterViewInit(): void {
-
-  }
 
   loadAlertsMap() {
     this.alertsMap = new Atlas.Map('alertsMap', {
-      center: [-100, 21],
+      center: this.markerLocations[0].coordinates,
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,

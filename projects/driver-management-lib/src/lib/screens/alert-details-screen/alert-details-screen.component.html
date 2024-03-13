@@ -1,5 +1,6 @@
 <div class="upper-container row">
-  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8" style="padding-top: 10px">
+  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8"
+    style="padding-top: 10px">
     <ng-container *ngFor="let col of alertsDisplayedColumns" [matColumnDef]="col">
       <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' ' ? 'switch-option-header' : ''">
         <div>{{ col | uppercase }}</div>
@@ -18,13 +19,13 @@
           }}" (click)="isListView ? toggleView() : ''" />
       </mat-header-cell>
       <mat-cell *matCellDef="let element" style="padding-left: 1em !important">
-        
+
         <div *ngIf="col !== ' ' && col !== 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
           {{ element[col] || "-" }}
         </div>
 
         <div *ngIf="col === 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
-          {{ element[col]  | date : "medium" || "-" }}
+          {{ element[col] | date : "medium" || "-" }}
         </div>
 
 
@@ -32,8 +33,7 @@
     </ng-container>
     <mat-header-row *matHeaderRowDef="alertsDisplayedColumns" class="table-row">
     </mat-header-row>
-    <mat-row class="row-details" *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)"
-      (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
+    <mat-row class="row-details" *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)">
     </mat-row>
   </mat-table>
 

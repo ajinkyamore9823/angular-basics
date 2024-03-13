@@ -35,7 +35,6 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
 
   getVehicleList(){
     this.driverScoreControllerService.getAllVehiclesByDriverIdUsingGET(this.driverId).subscribe(res => {
-      console.log('getVehicleList -->> ',res);
       this.createTableArray(res);
     })
   }

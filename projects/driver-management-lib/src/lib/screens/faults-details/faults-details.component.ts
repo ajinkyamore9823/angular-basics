@@ -52,10 +52,7 @@ export class FaultsDetailsComponent implements OnInit, OnChanges {
 
   getFaultsData() {
     this.driverScoreControllerService.getAllFaultsByDriverUsingGET(this.driverId).subscribe(res => {
-      console.log('getFaultsData ====> ', res);
       this.createTableArr(res);
-      
-      
     })
   }
 
