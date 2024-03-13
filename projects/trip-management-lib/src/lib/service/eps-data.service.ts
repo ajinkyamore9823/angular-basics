@@ -85,7 +85,7 @@ export class EpsDataService {
     return this.http.post<any>(`${this.apiUrl}/status`, body, { headers: headers });
   }
 
-  deleteTitle(title): Observable<any> {
+  deleteVehicleUsingDELETE(title): Observable<any> {
     const reqPayload = {
       title: title
     }

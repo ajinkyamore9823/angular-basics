@@ -22,6 +22,7 @@ export class EpsDataManagementComponent implements OnInit {
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   algorithmsList: any;
   selectedDataSetId: any;
+  selectedVehicle: any;
   dRef: any = null;
   CURR_PAGE: 1;
   PAGES = 0;
@@ -77,6 +78,38 @@ export class EpsDataManagementComponent implements OnInit {
    * @param row comment for tslint
    */
   deleteDataSetRow(row:any) {
+    this.selectedVehicle = row.title;
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Vehicle Deletion",
+        description: 'Are you sure to delete this Vehicle?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Vehicle deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.epsDataService.deleteVehicleUsingDELETE(this.selectedVehicle).subscribe((resp: any) => {
+          let successMessage = 'Vehicle deleted successfully !';
+          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.getDataSets();
+        }, (err) => {
+          let title = 'Vehicle Deletion Failed';
+          let desc = `Vehicle deletion failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+        console.log("failure");
+      }
+    });
   }
 
   updateSearchModel($event: string) { 
