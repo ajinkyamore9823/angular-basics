@@ -26,6 +26,10 @@
                     autocomplete="off"
                     (change)="checkMultipleSpace($event.target)"
                   />
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['emulatorName'].hasError('minlength') || firstFormGroup.controls['emulatorName'].hasError('maxlength')">
+                    Emulator Name must be between 3 and 250 characters.
+                  </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
@@ -55,6 +59,10 @@
                     (change)="checkMultipleSpace($event.target)"
                   >
                   </textarea>
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
+                    Description must be between 3 and 500 characters.
+                  </mat-error>
                 </div>
               </div>
               <label for="fileInput">Select Emulator: </label>

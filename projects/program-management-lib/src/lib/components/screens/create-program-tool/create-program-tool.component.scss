@@ -327,3 +327,7 @@ input:disabled,
 		display: none;
 	}
 }
+
+::ng-deep .mat-error {
+	color: red;
+  }

@@ -3,8 +3,7 @@
   breadcrumb="Documents >> Add Document"
 >
   <div
-    class="container-fluid document-create-section py-4 px-5 content-wrapper"
-    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll" >
+    class="container-fluid document-create-section py-4 px-5 content-wrapper" >
     <creation-content-area [contentOptions]="contentOptions">
         <mat-horizontal-stepper
         [linear]="true"
@@ -14,14 +13,8 @@
       <mat-step [stepControl]="firstFormGroup">
         <form
           [formGroup]="firstFormGroup"
-          style="
-            padding: 40px 0px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-          "
+          class="first-form-group"
         >
-          <!-- <ng-template matStepLabel>Basic Information</ng-template> -->
           <div class="details-container">
             <div class="form-group form-flat">
               <div class="w-100">
@@ -36,9 +29,8 @@
                   (change)="checkMultipleSpace($event.target)"
                 />
                 <mat-error
-                  *ngIf="firstFormGroup.controls['documentName'].hasError('minlength') || firstFormGroup.controls['documentName'].hasError('maxlength')"
-                  [style.color]="'red'">
-                  Program Name must be between 3 and 250 characters.
+                  *ngIf="firstFormGroup.controls['documentName'].hasError('minlength') || firstFormGroup.controls['documentName'].hasError('maxlength')">
+                  Document Name must be between 3 and 250 characters.
                 </mat-error>
               </div>
             </div>
@@ -70,8 +62,7 @@
                 >
                 </textarea>
                 <mat-error
-                *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')"
-                [style.color]="'red'">
+                *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
                 Description must be between 3 and 500 characters.
               </mat-error>
               </div>
@@ -95,19 +86,18 @@
               <div class="media-controls">
 
                     <label for="fileInput">Select Document: </label>
-                    <div class="text-center drag-area"
-                      style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 120px; margin-bottom: 10px;">
-                      <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                        <img src="assets/img/upload-doc.svg" alt="Upload Icon" style="width: 40px; height: 40px; margin-right: 10px;">
-                        <div style="color: #BBBDC0;">
-                          <p style="font-family: 'Helvetica Neue'; font-size: 14px; margin: 0;">
+                    <div class="text-center drag-area select-document">
+                      <div class="d-flex align-items-center justify-content-center document-center">
+                        <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
+                        <div class="drag-drop-area">
+                          <p class="drag-drop">
                             Drag and drop or
-                            <a (click)="fileInput.click()" style="cursor: pointer; color: #009AFF;">browse</a> your file here
+                            <a (click)="fileInput.click()" class="browse">browse</a> your file here
                           </p>
-                          <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
+                          <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
                         </div>
                       </div>
-                      <input #fileInput type="file" style="display: none;" id="file_input"  accept=".rpm" (change)="handleFileSelect($event)">
+                      <input #fileInput type="file" class="input-display" id="file_input"  accept=".rpm" (change)="handleFileSelect($event)">
                     </div>
               </div>
             </div>

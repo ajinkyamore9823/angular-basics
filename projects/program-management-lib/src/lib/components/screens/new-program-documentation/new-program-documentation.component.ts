@@ -152,8 +152,8 @@ export class NewProgramDocumentationComponent implements OnInit {
   uploadDocumentFile() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm New Program Tool Creation",
-        description: 'Do you want to proceed with Tool Creation ?',
+        title: "Confirm New Program Document Creation",
+        description: 'Do you want to proceed with Document Creation ?',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -207,7 +207,7 @@ export class NewProgramDocumentationComponent implements OnInit {
                     name: this.firstFormGroup.controls['documentName'].value,
                     version: this.firstFormGroup.controls['documentVersion'].value,
                     description: this.firstFormGroup.controls['description'].value,
-                    author: this.firstFormGroup.controls['author_name']
+                    author: this.firstFormGroup.controls['author_name'].value
                   }
                   this.createDocument(uploadReq);
                 },
@@ -232,21 +232,12 @@ export class NewProgramDocumentationComponent implements OnInit {
   }
 
   createDocument(uploadReq: any){
-    console.log('Upload Request:', uploadReq);
     this.programDataResourceService.createDocumentDataUsingPOST(uploadReq).subscribe(
       (data: any) => {
-        console.log('API Success Response:', data);
-        const successDialogRef = this.dialog.open(UploadPopupComponent, {
-          data: {
-            title: 'Success',
-            fileType: 'Document',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
-  
+
+        let successMessage = data.msg ? data.msg : 'Document Created successfully. !';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
         const reqData = { programId: this.data.programId, programName: this.data.programName };
-        successDialogRef.close();
         this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
       }, (err) => {
         let title = 'Program Document Creation Failed';

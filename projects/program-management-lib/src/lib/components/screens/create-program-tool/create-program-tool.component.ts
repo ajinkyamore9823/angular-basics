@@ -49,9 +49,9 @@ export class CreateProgramToolComponent implements OnInit {
       });
 
     this.firstFormGroup = this._formBuilder.group({
-      emulatorName: ['', Validators.required],
+      emulatorName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       emulatorVersion: ['', Validators.required],
-      description: ['', Validators.required]
+      description: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]]
     });
 
   }
@@ -183,17 +183,10 @@ export class CreateProgramToolComponent implements OnInit {
   createTool(uploadReq: any) {
     this.programDataResourceService.createToolForProgramUsingPOST(uploadReq).subscribe(
       (data: any) => {
-        const successDialogRef = this.dialog.open(UploadPopupComponent, {
-          data: {
-            title: 'Success',
-            fileType: 'Tool',
-            progressTitle: '',
-            showLoading: false,
-          },
-        });
   
+        let successMessage = data.msg ? data.msg : 'Tool Created successfully!';
+        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
         const reqData = { programId: this.data.programId, programName: this.data.programName };
-        successDialogRef.close();
         this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
       }, (err) => {
         let title = 'Program Tool Creation Failed';

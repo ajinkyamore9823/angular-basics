@@ -23,6 +23,13 @@
 	}
 }
 
+.first-form-group {
+	padding: 40px 0px;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
 ::ng-deep .input-group-append {
 	border: 1px solid #7B7B7B;
 	border-left: none;
@@ -180,6 +187,10 @@ input:disabled,
 
 .document-create-section {
 
+	padding-right: 24px !important;
+	height: 80vh;
+	overflow-y: scroll;
+
 	::ng-deep .mat-step-icon .mat-icon {
 		font-size: 0px;
 	}
@@ -241,3 +252,49 @@ input:disabled,
 		top: 10px !important;
 	}
 }
+
+.select-document {
+	background: rgba(0, 84, 143, 0.16);
+	padding: 10px;
+	border: dashed #57627B 2px;
+	border-radius: 10px;
+	height: 120px;
+	margin-bottom: 10px;
+}
+
+.upload-img {
+	width: 40px;
+	height: 40px;
+	margin-right: 10px;
+}
+
+.document-center{
+	margin: 30px;
+}
+
+.input-display{
+	display: none;
+}
+
+.uplaod-file-name{
+	font-weight: bold;
+}
+
+.drag-drop-area{
+	color: #BBBDC0;
+}
+
+.drag-drop {
+	font-family: 'Helvetica Neue';
+	font-size: 12px;
+	margin: 0;
+}
+
+.browse {
+	cursor: pointer;
+	color: #009AFF;
+}
+
+::ng-deep .mat-error {
+	color: red;
+  }

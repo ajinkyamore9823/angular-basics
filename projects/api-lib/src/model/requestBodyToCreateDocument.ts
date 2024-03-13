@@ -17,14 +17,6 @@ export interface RequestBodyToCreateDocument {
      */
     author: string;
     /**
-     * This will document createdBy from frontend
-     */
-    createdBy: string;
-    /**
-     * Recording last known time instant when project entity object was updated. default: now().
-     */
-    createdOn?: Date;
-    /**
      * This will document description from frontend
      */
     description: string;
@@ -56,14 +48,6 @@ export interface RequestBodyToCreateDocument {
      * This will program id from frontend
      */
     size: number;
-    /**
-     * This will document updatedBy from frontend
-     */
-    updatedBy: string;
-    /**
-     * Recording last known time instant when project entity object was updated. default: now().
-     */
-    updatedOn?: Date;
     /**
      * This will document version from frontend
      */

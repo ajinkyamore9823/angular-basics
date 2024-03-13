@@ -226,7 +226,13 @@ export class ProjectsComponent implements OnInit {
   applySearch() { }
 
   createProject() {
-    this.router.navigateByUrl('/screens/project-management/create-project');
+    const reqData = {
+      'previousUrl': 'program',
+      'programId': this.programId,
+      'programName': this.programName
+    };
+    this.router.navigate(['/screens/project-management/create-project'], { queryParams: reqData });
+
   }
 
   // createProject(){
@@ -393,7 +399,7 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  createNewProgram(){
+  createNewProgramTool(){
     const reqData = {
       'previousUrl': 'program',
       'programId': this.programId,
