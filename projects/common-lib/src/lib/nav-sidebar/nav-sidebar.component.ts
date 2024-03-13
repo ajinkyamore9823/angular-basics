@@ -69,12 +69,6 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
-    this.navItems[9].children.push({
-      authorities :['asset-tracking:start-tracking-session'],
-      link: "/screens/trip-mgmt/electric-power-steering",
-      mode: 15,
-      tooltip: "Electric Power Steering"
-    })
   }
 
   checkLocalStorage(item) {
