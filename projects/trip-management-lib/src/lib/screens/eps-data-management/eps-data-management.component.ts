@@ -63,14 +63,9 @@ export class EpsDataManagementComponent implements OnInit {
     this.rows1 = [];
 
     this.epsDataService.getAllVehicles().subscribe(res => {
-      const tempData = [];
-      res.forEach(item => {
-        const key = Object.keys(item);
-        const val = Object.values(item);
-        tempData.push({ title: key[0], dateCreated: val[0] });
-      });
-      this.rows = [...tempData];
-      this.rows1 = [...tempData];
+      
+      this.rows = [...res];
+      this.rows1 = [...res];
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;

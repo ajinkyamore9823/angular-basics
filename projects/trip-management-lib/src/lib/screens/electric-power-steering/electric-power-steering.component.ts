@@ -87,16 +87,22 @@ export class ElectricPowerSteeringComponent implements OnInit {
   public getVehicleList() {
     this.epsDataService.getAllVehicles().subscribe(
       (response) => {
+
+        if (response.length > 0) {
+          response.sort((a, b) => {
+            return b['uploadedTime'] > a['uploadedTime'] ? 1 : -1;
+          });
+        }
+
         response.forEach(item => {
-          const vehicleTitle = Object.keys(item);
-          this.vehicleList.push({ title: vehicleTitle[0], dataSetId: vehicleTitle[0] });
+          this.vehicleList.push({ title: item['title'], dataSetId: item['title'] });
         });
 
         const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
         if (cachedSelectedDataset) {
           this.datasetId = cachedSelectedDataset;
-          const obj = this.vehicleList.find((ele: any) => ele.dataSetId === this.datasetId)
-          this.selectedBatteryTitle = obj.title;
+          const obj = this.vehicleList.find((ele: any) => ele.dataSetId === this.datasetId);
+          this.selectedBatteryTitle = obj?.title;
         }
       },
       (error) => {

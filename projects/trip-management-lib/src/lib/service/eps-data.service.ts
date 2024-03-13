@@ -12,7 +12,7 @@ export class EpsDataService {
   constructor(private http: HttpClient) { }
 
   getAllVehicles(): Observable<string[]> {
-    return this.http.get<string[]>(`${this.apiUrl}/get_title`);
+    return this.http.get<any>(`${this.apiUrl}/get_title`);
   }
 
   getTrainDatesForEDA(title: string): Observable<any> {

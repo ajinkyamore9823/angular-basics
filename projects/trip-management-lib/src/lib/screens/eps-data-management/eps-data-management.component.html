@@ -14,7 +14,7 @@
             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
             <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
             </ngx-datatable-column>
-            <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="uploadedTime" name="DATE CREATED" [draggable]="false" [resizeable]="false"
                 [sortable]="true">
                 <ng-template let-value="value" ngx-datatable-cell-template>
                     <div *ngIf="value">{{ value | date : "medium"}}</div>
