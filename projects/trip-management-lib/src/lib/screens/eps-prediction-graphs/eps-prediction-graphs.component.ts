@@ -121,7 +121,7 @@ export class EpsPredictionGraphsComponent implements OnInit {
       },
       title: {
         align: 'left',
-        text: 'Percentage (%) of Model Prediction for each group',
+        text: 'Percentage (%) of Model Prediction for Each Group',
         style: {
           color: 'white',
           fontSize: '20px',
@@ -338,7 +338,7 @@ export class EpsPredictionGraphsComponent implements OnInit {
         enabled: false
       },
       title: {
-        text: 'Comparison of Clustering Model Scores',
+        text: 'Comparison of Model Scores',
         align: 'left',
         margin: 50,
         style: {
