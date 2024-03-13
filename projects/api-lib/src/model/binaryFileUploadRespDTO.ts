@@ -1,6 +1,6 @@
 /**
- * packaging API
- * packaging API documentation
+ * infotainmentmgmt API
+ * infotainmentmgmt API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
@@ -14,34 +14,38 @@
 export interface BinaryFileUploadRespDTO { 
     createdBy?: string;
     createdOn?: Date;
-    fileSize?: number;
     /**
      * File url generated using blob path
      */
     fileStorageUrl?: string;
+    /**
+     * Which file type uploading - this case Binary_FILE
+     */
     fileType?: BinaryFileUploadRespDTO.FileTypeEnum;
+    /**
+     * Binary file name will be provided by forntend
+     */
     filename?: string;
-    id?: number;
+    /**
+     * CLIENT_SIGNED
+     */
     signingAgent?: BinaryFileUploadRespDTO.SigningAgentEnum;
     /**
      * SAS token created to upload file with expiry of 5 mins
      */
     uploadSecurityData?: string;
-    uuid: string;
 }
 export namespace BinaryFileUploadRespDTO {
-    export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE' | 'BINARY_FILE';
+    export type FileTypeEnum = 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE';
     export const FileTypeEnum = {
-        CONTENTFILE: 'CONTENT_FILE' as FileTypeEnum,
-        PACKAGEFILE: 'PACKAGE_FILE' as FileTypeEnum,
-        DDFILE: 'DD_FILE' as FileTypeEnum,
-        SWBUNDLEFILE: 'SW_BUNDLE_FILE' as FileTypeEnum,
-        BINARYFILE: 'BINARY_FILE' as FileTypeEnum
+        BINARYFILE: 'BINARY_FILE' as FileTypeEnum,
+        SCREENSHOTFILE: 'SCREENSHOT_FILE' as FileTypeEnum,
+        HEROIMGFILE: 'HERO_IMG_FILE' as FileTypeEnum,
+        DOCUMENTFILE: 'DOCUMENT_FILE' as FileTypeEnum,
+        EMULATORFILE: 'EMULATOR_FILE' as FileTypeEnum
     };
-    export type SigningAgentEnum = 'CLIENT_SIGNED' | 'SERVER_SIGNED' | 'NO_SIGNING';
+    export type SigningAgentEnum = 'CLIENT_SIGNED';
     export const SigningAgentEnum = {
-        CLIENTSIGNED: 'CLIENT_SIGNED' as SigningAgentEnum,
-        SERVERSIGNED: 'SERVER_SIGNED' as SigningAgentEnum,
-        NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
+        CLIENTSIGNED: 'CLIENT_SIGNED' as SigningAgentEnum
     };
 }

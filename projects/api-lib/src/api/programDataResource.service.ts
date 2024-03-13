@@ -29,6 +29,7 @@ import { ThisModelUsedAsRequestToModifyPrjectAndProgramMapping } from '../model/
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { RequestBodyToCreateDocument } from '../model/requestBodyToCreateDocument';
 
 
 @Injectable()
@@ -428,20 +429,67 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
         );
     }
 
-    /**
+     /**
      * This api endpoint will modify program and project mapping data.
      * 
      * @param programMappingData programMappingData
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
-    public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
-    public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
-    public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
+     public updateProgramProjectMappingDataUsingPUT(programMappingData: ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (programMappingData === null || programMappingData === undefined) {
+             throw new Error('Required parameter programMappingData was null or undefined when calling updateProgramProjectMappingDataUsingPUT.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+         if (httpContentTypeSelected != undefined) {
+             headers = headers.set('Content-Type', httpContentTypeSelected);
+         }
+ 
+         return this.httpClient.put<ProgramRespDTO>(`${this.basePath}/api/program/mapping`,
+             programMappingData,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
-        if (programMappingData === null || programMappingData === undefined) {
-            throw new Error('Required parameter programMappingData was null or undefined when calling updateProgramProjectMappingDataUsingPUT.');
+      /**
+     * This api endpoint will create new document for program.
+     * 
+     * @param documentData documentData
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public createDocumentDataUsingPOST(documentData: RequestBodyToCreateDocument, observe?: 'body', reportProgress?: boolean): Observable<ProgramRespDTO>;
+    public createDocumentDataUsingPOST(documentData: RequestBodyToCreateDocument, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ProgramRespDTO>>;
+    public createDocumentDataUsingPOST(documentData: RequestBodyToCreateDocument, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ProgramRespDTO>>;
+    public createDocumentDataUsingPOST(documentData: RequestBodyToCreateDocument, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (documentData === null || documentData === undefined) {
+            throw new Error('Required parameter documentData was null or undefined when calling createDocumentDataUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -464,8 +512,8 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.put<ProgramRespDTO>(`${this.basePath}/api/program/mapping`,
-            programMappingData,
+        return this.httpClient.post<ProgramRespDTO>(`${this.basePath}/api/program/document`,
+            documentData,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -474,4 +522,5 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
             }
         );
     }
+
 }
