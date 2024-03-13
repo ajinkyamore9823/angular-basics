@@ -85,6 +85,13 @@ export class EpsDataService {
     return this.http.post<any>(`${this.apiUrl}/status`, body, { headers: headers });
   }
 
+  deleteTitle(title): Observable<any> {
+    const reqPayload = {
+      title: title
+    }
+    return this.http.delete(`${this.apiUrl}/delete_title?title=${title}`);
+  }
+
   updateTitle(oldTitle: string, newTitle: string): Observable<any> {
     const payload = {
       old_title: oldTitle,
