@@ -135,7 +135,7 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
       }
       // console.log('files ex ', extentions);
     });
-    this.filesAdded.emit({ noOfFiles: this.files.length, fileExtensions: extentions });
+    this.filesAdded.emit({ noOfFiles: this.files.length, fileExtensions: extentions, file: this.files });
     this.uploadingInProgress = false;
 
 

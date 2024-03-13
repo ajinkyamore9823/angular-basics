@@ -1,0 +1,71 @@
+<div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
+border-radius: 8px; padding: 15px; height: auto;">
+
+  <div style="padding-left: 15px; padding-right: 15px;">
+    <div style="margin-right: 1px;">Vehicle</div>
+    <div style="display: flex;">
+      <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
+        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'" [value]="selectedBatteryTitle"
+        (afterSelected)="onDatasetChange($event)">
+      </app-dropdown>
+    </div>
+  </div>
+
+
+  <div class="table-container">
+    <div class="header-row-last" style="display: flex; justify-content: center; align-items: normal;">
+      <div class="custom-column">
+        <div class="column-header">
+          Training Data
+        </div>
+        <div class="custom-row" *ngFor="let data of trainingData">
+          <label class="checkbox-container">{{data}}
+            <input type="checkbox" [(ngModel)]="trainCheckbox[data]">
+            <span class="checkmark"></span>
+          </label>
+        </div>
+
+      </div>
+      <div style=" display: flex; flex-direction: column; align-items: flex-start; justify-content: center;flex: 3.5;"
+        id="center-column">
+        <button class="training-button" (click)="pushToTrainData()">
+          <img src="assets/img/icon/move-left.svg" />
+        </button>
+        <button class="training-button" (click)="pushToAllDataFromTrainData()">
+          <img src="assets/img/icon/move-right.svg" />
+        </button>
+      </div>
+      <div class="custom-column">
+        <div class="column-header">
+          Available Data
+        </div>
+        <div class="custom-row" *ngFor="let data of allData">
+          <label class="checkbox-container">{{data}}
+            <input type="checkbox" [(ngModel)]="allCheckbox[data]">
+            <span class="checkmark"></span>
+          </label>
+        </div>
+      </div>
+      <div style=" display: flex; flex-direction: column; align-items: flex-start; justify-content: center;flex: 3.5;"
+        id="center-column">
+        <button class="training-button" (click)="pushToTestData()">
+          <img src="assets/img/icon/move-right.svg" />
+        </button>
+        <button class="training-button" (click)="pushToAllDataFromTestData()">
+          <img src="assets/img/icon/move-left.svg" />
+        </button>
+      </div>
+      <div class="custom-column">
+        <div class="column-header">
+          Testing Data
+        </div>
+        <div class="custom-row" *ngFor="let data of testData">
+          <label class="checkbox-container">{{data}}
+            <input type="checkbox" [(ngModel)]="testCheckbox[data]">
+            <span class="checkmark"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
