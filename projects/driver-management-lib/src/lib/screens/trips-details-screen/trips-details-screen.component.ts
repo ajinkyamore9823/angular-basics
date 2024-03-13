@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { DriverScoreControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasService from 'azure-maps-rest';
 declare let FullscreenControl;
@@ -8,7 +9,7 @@ declare let FullscreenControl;
   templateUrl: './trips-details-screen.component.html',
   styleUrls: ['./trips-details-screen.component.scss']
 })
-export class TripsDetailsScreenComponent implements OnInit, AfterViewInit {
+export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChanges {
 
   totalTrips = [
     {
@@ -71,14 +72,25 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit {
   selectedVehicle: any = {};
   searchText = '';
   displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
-  driverId: number;
+  @Input() driverId: number;
 
-  constructor() { }
+  constructor(private driverScoreControllerService: DriverScoreControllerService) { }
 
-  ngOnInit(): void {
+  ngOnChanges(changes: SimpleChanges): void {
+    this.getTripDetailsByDriver()
   }
+
+  ngOnInit(): void {}
+
   ngAfterViewInit() {
     this.generateTripChart();
+  }
+
+  getTripDetailsByDriver(){ 
+    this.driverScoreControllerService.getAllTripsByDriverIdUsingGET(this.driverId).subscribe(res => {
+      console.log(res);
+      
+    })
   }
 
   onSelectItem(event) {

@@ -1,27 +1,80 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { DriverScoreControllerService } from 'api-lib';
+import { PaginationComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-vehicles-used-screen',
   templateUrl: './vehicles-used-screen.component.html',
   styleUrls: ['./vehicles-used-screen.component.scss']
 })
-export class VehiclesUsedScreenComponent implements OnInit {
+export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
 
   @Input() driverId : number;
 
-  constructor() { }
+  CURR_PAGE = 1;
+  PAGES = 0;
+  selectedPageSize = 10;
+  pageSizeOptions = [
+    { value: "5"  },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
 
-  vehiclesDisplayedColumns: string[] = ['VEHICLE REGISTRATION', '# TRIPS', 'TOTAL DISTANCE', 'FAULTS', 'ALERTS',' '];
+  vehiclesDisplayedColumns: string[] = ['VEHICLE REGISTRATION', 'TRIPS', 'TOTAL DISTANCE', 'FAULTS', 'ALERTS',' '];
 
-  vehiclestDataSource = new MatTableDataSource<any>([
-    { 'VEHICLE REGISTRATION': 'CHA-DU-01-100010', '# TRIPS': 1, 'TOTAL DISTANCE': 123.25, 'FAULTS': 'POAO8','ALERTS':'Geofence in triggered','FAULTS_CNT':'+3','ALERTS_CNT':'+3' },
-    { 'VEHICLE REGISTRATION': 'CHA-1AC-169', '# TRIPS': 1, 'TOTAL DISTANCE': 4.41, 'FAULTS': 'POAO8','ALERTS':'Overspeeding, ','FAULTS_CNT':'+3','ALERTS_CNT':'+3' },
-    { 'VEHICLE REGISTRATION': 'CHA-1AA-041', '# TRIPS': 1, 'TOTAL DISTANCE': 123.57, 'FAULTS': 'POAO8','ALERTS':'Overspeeding, ','FAULTS_CNT':'+3','ALERTS_CNT':'+3' },
-    { 'VEHICLE REGISTRATION': 'CHA-1AC-199', '# TRIPS': 4, 'TOTAL DISTANCE': 11.10, 'FAULTS': 'POAO8','ALERTS':'Geofence in triggered','FAULTS_CNT':'+3','ALERTS_CNT':'+3' },
-  ]);
+  vehicleDataSource = [];
+  paginatedRows = [[]];
+
+  constructor(private driverScoreControllerService:DriverScoreControllerService) { }
+ 
+  ngOnChanges(changes: SimpleChanges): void {
+    this.getVehicleList();
+  }
+
+  getVehicleList(){
+    this.driverScoreControllerService.getAllVehiclesByDriverIdUsingGET(this.driverId).subscribe(res => {
+      this.createTableArray(res);
+    })
+  }
 
   ngOnInit(): void {
+  }
+
+  createTableArray(res){
+    this.vehicleDataSource = res.vehicleDetails.map(ele => {
+      return {
+        'VEHICLE REGISTRATION' : ele.regNumber,
+        TRIPS:ele.tripCount,
+        'TOTAL DISTANCE':ele.totalDistance,
+        FAULTS:ele.faultCount,
+        ALERTS:ele.alertCount
+      };
+    })
+    this.createPagination();
+  }
+
+  createPagination() {
+    if(this.vehicleDataSource.length){
+      this.paginatedRows = PaginationComponent.processPages(this.vehicleDataSource, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    }else{
+      this.paginatedRows = [[]];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    }
+    
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.createPagination();
+  }
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
   }
 
 }

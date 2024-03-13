@@ -1,7 +1,8 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
+import { DriverScoreControllerService } from 'api-lib';
 declare let FullscreenControl;
 
 
@@ -11,119 +12,96 @@ declare let FullscreenControl;
   styleUrls: ['./alert-details-screen.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class AlertDetailsScreenComponent implements OnInit, AfterViewInit {
+export class AlertDetailsScreenComponent implements OnInit, OnChanges {
 
   @Input() driverId: number;
   dataSourceForSort = [];
   isDesc: boolean = false;
   isListView: boolean = true;
   CURR_PAGE = 1;
-  PAGES = 1;
-  PER_PAGE = 10;
+  PAGES = 0;
+  selectedPageSize = 10;
+  pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
+  paginatedRows = [[]];
+  colorArray = ['red', 'yellow', 'orange'];
   alertsMap: Atlas.Map;
   defaultMapZoom = 4;
   mapCenterLat: any;
   mapCenterLng: any;
-  markerLocations = [{
-    coordinates: [-100, 20],
-    color: 'red'
-  },
-  {
-    coordinates: [-103, 24],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-105, 22],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-98, 18],
-    color: 'orange'
-  },
-  {
-    coordinates: [-99.34, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-102, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-102, 19.56],
-    color: 'yellow'
-  },
-  {
-    coordinates: [-101, 20.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-103, 23.56],
-    color: 'orange'
-  },
-  {
-    coordinates: [-99.34, 25.56],
-    color: 'orange'
-  }
-  ]
-  alertstDataSource = new MatTableDataSource<any>([
-    { ALERT: 'Geofence Exit', 'VEHICLE REGISTRATION': 'CHA-DU-01-100010', 'DATE TIME': '2021-01-01 10:00', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Geofence Entry', 'VEHICLE REGISTRATION': 'CHA-1AC-169', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Overspeeding', 'VEHICLE REGISTRATION': 'CHA-DU-01-100010', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Geofence Exit', 'VEHICLE REGISTRATION': 'CHA-1AC-169', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Excessive Idling', 'VEHICLE REGISTRATION': 'CHA-1AA-041', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'High Average Speed', 'VEHICLE REGISTRATION': 'CHA-1AA-041', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Low Energy', 'VEHICLE REGISTRATION': 'CHA-1AC-199', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Overspeeding', 'VEHICLE REGISTRATION': 'CHA-1AC-199', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Geofence Entry', 'VEHICLE REGISTRATION': 'CHA-1AA-041', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-    { ALERT: 'Geofence Exit', 'VEHICLE REGISTRATION': 'CHA-1AC-169', 'DATE TIME': '2021-01-02 15:30', INFORMATION: 'Unplanned exit of vehicle from geofence' },
-
-  ]);
+  markerLocations = [];
+  alertDataSource = []
   alertsDisplayedColumns: string[] = ['ALERT', 'VEHICLE REGISTRATION', 'DATE TIME', 'INFORMATION', ' '];
+
+
   constructor(
-    private intercom: IntercomService,
+    private driverScoreControllerService: DriverScoreControllerService
   ) { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.getAlertData();
+  }
 
   ngOnInit(): void {
   }
 
-  sort(property) {
-    this.isDesc = !this.isDesc; //change the direction      
-    // this.column = property;      
-    let direction = this.isDesc ? 1 : -1;
-    if (property == 'Start Time' || property === 'End Time') {
-      this.dataSourceForSort.sort((a, b) => {
-        let aDate = new Date(a[property]).toISOString();
-        let bDate = new Date(b[property]).toISOString();
-        if (direction === -1) {
-          return bDate.localeCompare(aDate);
-        } else {
-          return aDate.localeCompare(bDate);
-        }
-      });
+  getAlertData() {
+    this.driverScoreControllerService.getAllAlertsByDriverUsingGET(this.driverId).subscribe(res => {
+      this.createTableArr(res);
+      this.createMapArr(res);
+    });
+  }
+
+  createTableArr(res) {
+    this.alertDataSource = res.alertDetails.map(ele => {
+      return {
+        ALERT: ele.alert,
+        'VEHICLE REGISTRATION': ele.registrationNumber,
+        'DATE TIME': ele.dateTime,
+        INFORMATION: ele.information
+      }
+    })
+    this.createPagination();
+  }
+
+  createMapArr(res) {
+    this.markerLocations = res.alertDetails.map(ele => {
+      return {
+        coordinates: [parseFloat(ele.location['lng']), parseFloat(ele.location['lat'])],
+        color: this.colorArray[Math.floor(Math.random() * this.colorArray.length)],
+      }
+    });
+  }
+
+  createPagination() {
+    if (this.alertDataSource.length) {
+      this.paginatedRows = PaginationComponent.processPages(this.alertDataSource, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
     } else {
-      this.dataSourceForSort.sort(function (a, b) {
-        if (a[property] < b[property]) {
-          return -1 * direction;
-        }
-        else if (a[property] > b[property]) {
-          return 1 * direction;
-        }
-        else {
-          return 0;
-        }
-      });
+      this.paginatedRows = [[]];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
     }
-    // console.log("sort",this.dataSourceForSort)      
-    this.dataSourceForSort = [...this.dataSourceForSort]
-    this.dataSourceForSort = PaginationComponent.processPages(this.dataSourceForSort, this.PAGES, this.PER_PAGE)
-  }
-
-  mouseEnter(e) {
 
   }
-  mouseLeave(e) {
 
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.createPagination();
   }
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
+  }
+
+
+
   toggleView() {
     this.isListView = !this.isListView;
     if (!this.isListView) {
@@ -135,13 +113,10 @@ export class AlertDetailsScreenComponent implements OnInit, AfterViewInit {
       this.alertsMap.clear();
     }
   }
-  ngAfterViewInit(): void {
-
-  }
 
   loadAlertsMap() {
     this.alertsMap = new Atlas.Map('alertsMap', {
-      center: [-100, 21],
+      center: this.markerLocations[0].coordinates,
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,

@@ -2,17 +2,20 @@
     <div class="row">
         <div class="col col-sm-4 ps-0">
             <div class="d-flex gap-2">
-                <searchbar [content]="listOptions.list" [(searchModel)]="searchText" [searchLabels]="listOptions.sortKeys" (afterSearch)="filterDataOnSearch($event)"></searchbar>
+                <searchbar [content]="listOptions.list" [(searchModel)]="searchText"
+                    [searchLabels]="listOptions.sortKeys" (afterSearch)="filterDataOnSearch($event)"></searchbar>
                 <img class="img-resize" src="assets\img\icon\Filter_alt.svg" alt="">
             </div>
+
             <br>
+
             <div class="d-flex flex-column gap-1 trips-list-container">
-                <div *ngFor="let trip of displayedTrips;" 
-                class="d-flex flex-column trip-item"
-                [ngClass]="trip.tripId === selectedTripId ? 'active-trip':'trip-item'"
-                (click)="trip.tripId !== selectedTripId ? getTripDetails(trip.tripId):''"
-                >
+                <div *ngFor="let trip of displayedTrips;" class="d-flex flex-column trip-item"
+                    [ngClass]="trip.tripId === selectedTripId ? 'active-trip':'trip-item'"
+                    (click)="trip.tripId !== selectedTripId ? getTripDetails(trip.tripId):''">
+                    
                     <div class="trip-name"> {{trip.tripName}} </div>
+                    
                     <div class="d-flex flex-row justify-content-between">
                         <div class="trip-data">
                             <label>Trip Distance</label>
