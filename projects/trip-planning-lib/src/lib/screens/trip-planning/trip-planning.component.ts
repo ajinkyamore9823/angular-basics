@@ -1,13 +1,14 @@
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ColumnMode, SelectionType } from "@swimlane/ngx-datatable";
-import { ErrorHandlingService, IntercomService, PaginationComponent, TOASTER_TYPES } from "common-lib";
+import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -90,8 +91,9 @@ export class TripPlanningComponent implements OnInit {
 
   typeOneWay = 'oneway';
   typeReturn = 'return';
-  typeCar = 'car';
-  typeTruck = 'truck';
+  typeCar = 'Car';
+  typeTruck = 'Truck';
+  public showErrorForSameLocation = false;
 
 
   constructor(
@@ -100,7 +102,8 @@ export class TripPlanningComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
-    private route : Router
+    private route: Router,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -111,8 +114,8 @@ export class TripPlanningComponent implements OnInit {
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [this.typeCar, Validators.required],
-      journeyType: [this.typeOneWay, Validators.required],
+      vehicleType: [{value: this.typeCar, disabled:true}, Validators.required],
+      journeyType: [{value: this.typeOneWay, disabled:true}, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
@@ -209,7 +212,14 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onFindCarBtnClick() {
+    if (this.showErrorForSameLocation) {
+      this.showErrorDialogOnSameLocation();
+      return false;
+    }
+
     if (this.vehicleForm.valid) {
+      // if user selected same location for start location and Drop location - show error message
+      
       this.getMasterFilter();
       this.getVinList();
     } else {
@@ -352,6 +362,12 @@ export class TripPlanningComponent implements OnInit {
     this.vehicleForm.controls.pickUpName.setValue(item.name);
     this.vehicleForm.controls.returnDropName.setValue(item.name);
     this.mapSearchResultsPickUp = [];
+
+    // check if start location and drop location is same or not
+    const locationValidate = this.validateStartLocationDropLocation(item.name, this.vehicleForm.controls.dropName.value);
+    if (locationValidate) {
+      this.showErrorDialogOnSameLocation();
+    }
   }
 
   onDropSelect(item) {
@@ -359,6 +375,29 @@ export class TripPlanningComponent implements OnInit {
     this.vehicleForm.controls.dropName.setValue(item.name);
     this.vehicleForm.controls.returnPickUpName.setValue(item.name);
     this.mapSearchResultsDrop = [];
+
+    // check if start location and drop location is same or not
+    const locationValidate = this.validateStartLocationDropLocation(this.vehicleForm.controls.pickUpName.value, item.name);
+    if (locationValidate) {
+      this.showErrorDialogOnSameLocation();
+    }
+  }
+
+  // validate start location and drop location is different or not
+  validateStartLocationDropLocation(startLocation = '', dropLocation = '') {
+    if (startLocation === dropLocation) {
+      this.showErrorForSameLocation = true;
+      return true;
+    }
+    this.showErrorForSameLocation = false;
+    return false;
+  }
+
+  // show error message when start location and drop location is same
+  public showErrorDialogOnSameLocation() {
+    const errorMessage = 'Error!';
+    const desc = 'Start location and Destination locations cannot be the same.';
+    this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
   }
 
   onAssignClick() {
@@ -391,8 +430,6 @@ export class TripPlanningComponent implements OnInit {
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-
-      console.log(res);
       let successMessage = "Trip planned and Vehicles assigned successfully";
       let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
       this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
@@ -427,9 +464,14 @@ export class TripPlanningComponent implements OnInit {
     this.getVinList();
   }
 
-  onApplyFilterClick() {
+  getFilterString() {
     const convertedFilters: string[] = [];
     let multipleFiltersWithItems = 0;
+
+    let ind = this.selectedFilters.map(ele => ele.filterName).indexOf('vehicle_type');
+    if (ind !== -1) {
+      this.selectedFilters[ind].vehicle_type = [this.vehicleForm.controls['vehicleType'].value];
+    }
 
     this.selectedFilters.forEach(filter => {
       const filterKeys = Object.keys(filter).filter(key => key !== "filterName");
@@ -458,17 +500,17 @@ export class TripPlanningComponent implements OnInit {
     } else {
       finalString = convertedFilters.join(",");
     }
-    console.log(finalString);
     // const arr = finalString.split('"');
     // let finalStr = arr.join('\\"');
     console.log(finalString);
-
-
-    this.CURR_PAGE = 1;
-    this.getVinList(finalString);
+    return finalString;
   }
 
 
+  onApplyFilterClick() {
+    this.CURR_PAGE = 1
+    this.getVinList()
+  }
 
 
   afterPageSelected(page: any) {
@@ -476,10 +518,10 @@ export class TripPlanningComponent implements OnInit {
     this.getVinList();
   }
 
-  getVinList(filterCriteria?: any) {
+  getVinList() {
 
-    // this.rows = [];
-    let filterCriteriaFinalStr = '';
+    let filterCriteria = this.getFilterString();
+    let filterCriteriaFinalStr = `{\"vehicle_type\":{\"$in\":[\"${this.vehicleForm.controls['vehicleType'].value}\"]}}`;
     if (filterCriteria) {
       filterCriteriaFinalStr = filterCriteria;
     }
@@ -658,6 +700,12 @@ export class TripPlanningComponent implements OnInit {
           vehicleCount: 0,
           isActive: true
         }
+        let count = 0;
+        ele.filterParameters.forEach(filterObj => {
+          count = count + filterObj.vehicleCount;
+        });
+
+        obj.vehicleCount = count;
         //add All type filter at 1st position
         ele.filterParameters.unshift(obj)
 

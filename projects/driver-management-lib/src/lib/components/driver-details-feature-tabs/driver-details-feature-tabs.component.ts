@@ -10,6 +10,12 @@ export class DriverDetailsFeatureTabsComponent implements OnInit {
 
   @Input() activeOption: DriverDetailsOptions;
   @Input() finalDriverScore : number;
+  @Input() tripCount:number;
+  @Input() vehicleCount:number;
+  @Input() AlertCount:number;
+  @Input() totalDistance:number;
+  @Input() faultCount:number;
+
   @Output() optionEmitter: EventEmitter<DriverDetailsOptions> = new EventEmitter<DriverDetailsOptions>();
   constructor() { }
 

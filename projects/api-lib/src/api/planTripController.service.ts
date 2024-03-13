@@ -18,18 +18,20 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { AvailableDriverResponseDTO } from '../model/availableDriverResponseDTO';
 import { CreateTripRequestDTO } from '../model/createTripRequestDTO';
+import { CustomerPlanTripResponseDTO } from '../model/customerPlanTripResponseDTO';
+import { DriverTripDetailsDTO } from '../model/driverTripDetailsDTO';
 import { PlanTripDTO } from '../model/planTripDTO';
 import { PlanTripResponseDTO } from '../model/planTripResponseDTO';
 import { TripDetailsResponseDTO } from '../model/tripDetailsResponseDTO';
+import { UpdateDriverRequestDTO } from '../model/updateDriverRequestDTO';
+import { UpdateDriverResponseDTO } from '../model/updateDriverResponseDTO';
 import { UpdatePlanTripRequestDTO } from '../model/updatePlanTripRequestDTO';
 import { UserPlanTripResponseDTO } from '../model/userPlanTripResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
-import { AvailableDriverResponseDTO } from '../model/availableDriverResponseDTO';
-import { UpdateDriverResponseDTO } from '../model/updateDriverResponseDTO';
-import { UpdateDriverRequestDTO } from '../model/updateDriverRequestDTO';
 
 
 @Injectable()
@@ -149,7 +151,7 @@ export class PlanTripControllerService {
         );
     }
 
-		/**
+    /**
      * Get All available drivers
      * 
      * @param tripId trip-id
@@ -195,6 +197,46 @@ export class PlanTripControllerService {
         );
     }
 
+    /**
+     * Get All plan trips by driverId
+     * 
+     * @param driverId driver-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllPlanTripsByDriverIdUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<DriverTripDetailsDTO>;
+    public getAllPlanTripsByDriverIdUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DriverTripDetailsDTO>>;
+    public getAllPlanTripsByDriverIdUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DriverTripDetailsDTO>>;
+    public getAllPlanTripsByDriverIdUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllPlanTripsByDriverIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DriverTripDetailsDTO>(`${this.basePath}/api/v1/plan/trip/${encodeURIComponent(String(driverId))}/view/all`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * Get All plan trips by userId
@@ -279,6 +321,47 @@ export class PlanTripControllerService {
     }
 
     /**
+     * Get All Planned trips for Customer
+     * 
+     * @param customerId customer-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerPlanTripResponseDTO>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerPlanTripResponseDTO>>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerPlanTripResponseDTO>>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllPlanTripsBycustomerIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<CustomerPlanTripResponseDTO>>(`${this.basePath}/api/v1/plan/trip/view/all/${encodeURIComponent(String(customerId))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * Get All Planned trips
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -314,52 +397,52 @@ export class PlanTripControllerService {
         );
     }
 
-    // /**
-    //  * getAllTripsByVin
-    //  * 
-    //  * @param vinList vinList
-    //  * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-    //  * @param reportProgress flag to report request and response progress.
-    //  */
-    // public getAllTripsByVinUsingGET(vinList: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TripDetailsResponseDTO>>;
-    // public getAllTripsByVinUsingGET(vinList: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TripDetailsResponseDTO>>>;
-    // public getAllTripsByVinUsingGET(vinList: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TripDetailsResponseDTO>>>;
-    // public getAllTripsByVinUsingGET(vinList: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    /**
+     * API to get available vehicles for planning trip
+     * 
+     * @param fromDate fromDate
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAvailableVehiclesForPlanningTripUsingGET(fromDate: string, observe?: 'body', reportProgress?: boolean): Observable<Array<string>>;
+    public getAvailableVehiclesForPlanningTripUsingGET(fromDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<string>>>;
+    public getAvailableVehiclesForPlanningTripUsingGET(fromDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<string>>>;
+    public getAvailableVehiclesForPlanningTripUsingGET(fromDate: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-    //     if (vinList === null || vinList === undefined) {
-    //         throw new Error('Required parameter vinList was null or undefined when calling getAllTripsByVinUsingGET.');
-    //     }
+        if (fromDate === null || fromDate === undefined) {
+            throw new Error('Required parameter fromDate was null or undefined when calling getAvailableVehiclesForPlanningTripUsingGET.');
+        }
 
-    //     let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-    //     if (vinList !== undefined && vinList !== null) {
-    //         queryParameters = queryParameters.set('vinList', <any>vinList);
-    //     }
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (fromDate !== undefined && fromDate !== null) {
+            queryParameters = queryParameters.set('fromDate', <any>fromDate);
+        }
 
-    //     let headers = this.defaultHeaders;
+        let headers = this.defaultHeaders;
 
-    //     // to determine the Accept header
-    //     let httpHeaderAccepts: string[] = [
-    //         '*/*'
-    //     ];
-    //     const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-    //     if (httpHeaderAcceptSelected != undefined) {
-    //         headers = headers.set('Accept', httpHeaderAcceptSelected);
-    //     }
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
 
-    //     // to determine the Content-Type header
-    //     const consumes: string[] = [
-    //     ];
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
 
-    //     return this.httpClient.get<Array<TripDetailsResponseDTO>>(`${this.basePath}/api/v1/plan/trip/${encodeURIComponent(String(vins))}/planned-trips`,
-    //         {
-    //             params: queryParameters,
-    //             withCredentials: this.configuration.withCredentials,
-    //             headers: headers,
-    //             observe: observe,
-    //             reportProgress: reportProgress
-    //         }
-    //     );
-    // }
+        return this.httpClient.get<Array<string>>(`${this.basePath}/api/v1/plan/trip/vehicles/available`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * Get plan trip details

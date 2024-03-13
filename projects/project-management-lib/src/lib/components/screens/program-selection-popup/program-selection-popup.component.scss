@@ -71,7 +71,7 @@
 
 .block{
   border: solid 1px#009AFF;
-  border-radius: 20px; 
+  border-radius: 10px; 
   background-color: #202E38; 
   box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
   padding: 1em 4em;
@@ -80,7 +80,7 @@
   overflow-y: auto;
 }
 
-.h2{
+.h1{
   font-family: 'Helvetica Neue Bold';
   font-size: 18px;
   line-height: 40px;
@@ -90,7 +90,7 @@
 
 .buttons{
   text-align: center;
-  margin-right: 170px;
+  margin-left: 170px;
   margin-top: 40px;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .Add{
-  background-color:#6A9929; 
+  background-color:#127ACA; 
   color: white; 
   border-radius: 5px; 
   height: 40px; 
@@ -108,14 +108,25 @@
   font-weight: 500;
 }
 
+.Update{
+  background-color:#127ACA; 
+  color: white; 
+  border-radius: 5px; 
+  height: 40px; 
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .cancel{
   margin-left: 10px;
-  background-color: #6D6E70; 
   color: white; 
   border-radius: 5px; 
   height: 40px; 
   width: 95px; 
   border: none;
+  background-color: transparent;
+  border: 1px solid white;
+  margin-right: 10px;
 }
 
 ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {

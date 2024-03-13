@@ -37,7 +37,7 @@ describe('TermsConditionPopupComponent', () => {
     spyOn(component.accept, 'emit');
 
     // Find accept button and trigger click event
-    const acceptBtn = fixture.debugElement.query(By.css('.accept-button-selector')); // Replace '.accept-button-selector' with your actual accept button's CSS selector
+    const acceptBtn = fixture.debugElement.query(By.css('.acceptBtn')); 
     acceptBtn.nativeElement.click();
 
     expect(component.accept.emit).toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe('TermsConditionPopupComponent', () => {
     spyOn(component.decline, 'emit');
 
     // Find decline button and trigger click event
-    const declineBtn = fixture.debugElement.query(By.css('.decline-button-selector')); // Replace '.decline-button-selector' with your actual decline button's CSS selector
+    const declineBtn = fixture.debugElement.query(By.css('.declineBtn')); 
     declineBtn.nativeElement.click();
 
     expect(component.decline.emit).toHaveBeenCalled();

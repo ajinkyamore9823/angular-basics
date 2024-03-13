@@ -64,28 +64,38 @@ export class DashboardComponent implements OnInit {
   }
 
   fetchPrograms() {
+    if (!this.loggedUser || !this.loggedUser.id) {
+      return;
+  }
     const userId = this.loggedUser.id;
     const page = 0;
     const size = 1000; 
   
     this.programResourceService
-      .getAllProgramByUserMappingUsingGET(false, userId, page, size)
-      .subscribe(
+    .getAllProgramByUserMappingUsingGET(false, userId, page, size)
+    .subscribe(
         (pageOfPrograms: PageOfGetProgramDTO) => {
-            this.programs = pageOfPrograms.content.sort((a, b) => {
-            return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
-          });
+            if (pageOfPrograms.content) {
+                this.programs = pageOfPrograms.content.sort((a, b) => {
+                    return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+                });
 
-          this.programs = this.programs.slice(0, 4);
-          this.originalPrograms = pageOfPrograms.content;
+                this.programs = this.programs.slice(0, 4);
+                this.originalPrograms = pageOfPrograms.content;
+            } else {
+                console.warn('Content is undefined in the response:', pageOfPrograms);
+            }
         },
         (error) => {
-          console.error('Error fetching programs:', error);
+            console.error('Error fetching programs:', error);
         }
-      );
-  }
+    );
+      }
   
   fetchMyPrograms() {
+    if (!this.loggedUser || !this.loggedUser.id) {
+      return;
+  }
     const userId = this.loggedUser.id;
     const page = 0;
     const size = 1000;
@@ -94,6 +104,7 @@ export class DashboardComponent implements OnInit {
       .getAllProgramByUserMappingUsingGET(true, userId, page, size)
       .subscribe(
         (pageOfPrograms: PageOfGetProgramDTO) => {
+          if (pageOfPrograms.content) {
           this.myPrograms = pageOfPrograms.content.sort((a, b) => {
             return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
           });
@@ -111,7 +122,11 @@ export class DashboardComponent implements OnInit {
   
           // Check if the VIEW ALL button should be shown
           this.showViewAllButton = this.myPrograms.length > 4;
-        },
+        }
+        else {
+          console.warn('Content is undefined in the response:', pageOfPrograms);
+      }
+  },
         (error) => {
           console.error('Error fetching my programs:', error);
         }
@@ -120,44 +135,44 @@ export class DashboardComponent implements OnInit {
   
   
   
-  applySearch() {
-    if (!this.searchQuery) {
-      this.fetchPrograms();
-      return;
-    }
+  // applySearch() {
+  //   if (!this.searchQuery) {
+  //     this.fetchPrograms();
+  //     return;
+  //   }
   
-    const lowercaseQuery = this.searchQuery.toLowerCase();
+  //   const lowercaseQuery = this.searchQuery.toLowerCase();
   
-    // Use the entire list of programs for searching
-    this.programResourceService.getAllProgramUsingGET(0, /* Set a suitable large value for pageSize */)
-      .subscribe(
-        (pageOfPrograms: PageOfGetProgramDTO) => {
-          this.totalPrograms = pageOfPrograms.totalElements;
+  //   // Use the entire list of programs for searching
+  //   this.programResourceService.getAllProgramUsingGET(0, /* Set a suitable large value for pageSize */)
+  //     .subscribe(
+  //       (pageOfPrograms: PageOfGetProgramDTO) => {
+  //         this.totalPrograms = pageOfPrograms.totalElements;
   
-          // Sort all programs by the 'createdOn' property in descending order
-          const sortedPrograms = pageOfPrograms.content.sort((a, b) => {
-            return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
-          });
+  //         // Sort all programs by the 'createdOn' property in descending order
+  //         const sortedPrograms = pageOfPrograms.content.sort((a, b) => {
+  //           return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
+  //         });
   
-          // Filter programs based on search query
-          this.programs = sortedPrograms.filter(program =>
-            program.name?.toLowerCase().includes(lowercaseQuery) ||
-            program.description.toLowerCase().includes(lowercaseQuery)
-          );
+  //         // Filter programs based on search query
+  //         this.programs = sortedPrograms.filter(program =>
+  //           program.name?.toLowerCase().includes(lowercaseQuery) ||
+  //           program.description.toLowerCase().includes(lowercaseQuery)
+  //         );
   
-          // Check if there are no matching programs
-          if (this.programs.length === 0) {
-            console.warn('Result not found');
-          }
+  //         // Check if there are no matching programs
+  //         if (this.programs.length === 0) {
+  //           console.warn('Result not found');
+  //         }
   
-          // Set the flag to true after the API call is complete
-          this.apiCompleted = true;
-        },
-        (error) => {
-          console.error('Error fetching programs:', error);
-        }
-      );
-  }
+  //         // Set the flag to true after the API call is complete
+  //         this.apiCompleted = true;
+  //       },
+  //       (error) => {
+  //         console.error('Error fetching programs:', error);
+  //       }
+  //     );
+  // }
   
 
 
@@ -191,8 +206,11 @@ export class DashboardComponent implements OnInit {
   }
 
   onProgramClick(program: GetProgramDTO) {
-    // Assuming program has an 'id' property
-    this.router.navigate(['/screens/program-management/projects', { programId: program.id }]);
+    const reqData = {
+      'programId': program.id,
+      'programName': program.name
+    };
+    this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
   }
  
 }

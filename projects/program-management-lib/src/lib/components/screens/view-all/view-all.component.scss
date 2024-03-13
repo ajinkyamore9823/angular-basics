@@ -17,6 +17,12 @@ body {
     gap: 16px;
   }
 
+  .blue-background {
+    background-color: #202B37;
+    border: 1px solid #C5EE00;
+    margin-bottom: 25px;
+  }
+
 
   .row-vc1{
     background-color:rgba(41,61,74,0.46) ;
@@ -77,6 +83,12 @@ body {
     border-radius: 10px;
   }
 
+  .card-wrapper-blue-bg .mat-card {
+    background-color: #13496D;
+    border-left: 5px solid #15CB35;
+    padding: 0;
+  }
+
   .mat-card-content{
     text-align: center; 
     font-size: 18px;
@@ -87,6 +99,21 @@ body {
     // margin-top: 40px; 
     font-size: 18px; 
     font-weight: 700;
+  }
+
+  .card-wrapper-blue-bg .mat-card-content {
+    text-align: left;
+    font-weight: 700;
+    padding: 15px;
+    border-bottom: 1px solid #807e7e91;
+  }
+  
+  .card-wrapper-blue-bg .mat-card-footer {
+    text-align: left;
+    font-weight: 400;
+    margin: 0;
+    padding: 15px;
+    padding-top: 0;
   }
   
   .search-wrapper {
@@ -120,4 +147,16 @@ body {
     font-size: 18px;
   }
 
+  .blue-btn button{
+    border-color: #2695DF;
+    background-color: #2695DF;
+    color: #fff;
+    width: 100px;
+    height: 40px;
+  }
+
+  .view-all-btn{
+    margin-top: 60px;
+    margin-left: 30px;
+  }
  

@@ -18,8 +18,14 @@ import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 import { Observable }                                        from 'rxjs';
 
+import { AlertResponseDTO } from '../model/alertResponseDTO';
 import { DriverDetailsDTO } from '../model/driverDetailsDTO';
 import { DriverScoreDTO } from '../model/driverScoreDTO';
+import { DriverStatsDTO } from '../model/driverStatsDTO';
+import { DriverTripsResponseDTO } from '../model/driverTripsResponseDTO';
+import { DriverVehiclesRespDTO } from '../model/driverVehiclesRespDTO';
+import { DriverVehiclesResponseDTO } from '../model/driverVehiclesResponseDTO';
+import { FaultResponseDTO } from '../model/faultResponseDTOCopy';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
@@ -57,6 +63,211 @@ export class DriverScoreControllerService {
         return false;
     }
 
+
+    /**
+     * To get all alerts for individual driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllAlertsByDriverUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<AlertResponseDTO>;
+    public getAllAlertsByDriverUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<AlertResponseDTO>>;
+    public getAllAlertsByDriverUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<AlertResponseDTO>>;
+    public getAllAlertsByDriverUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllAlertsByDriverUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<AlertResponseDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/alerts`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all faults for individual driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllFaultsByDriverUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<FaultResponseDTO>;
+    public getAllFaultsByDriverUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<FaultResponseDTO>>;
+    public getAllFaultsByDriverUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<FaultResponseDTO>>;
+    public getAllFaultsByDriverUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllFaultsByDriverUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<FaultResponseDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/faults`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all trips for individual driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllTripsByDriverIdUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<DriverTripsResponseDTO>;
+    public getAllTripsByDriverIdUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DriverTripsResponseDTO>>;
+    public getAllTripsByDriverIdUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DriverTripsResponseDTO>>;
+    public getAllTripsByDriverIdUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllTripsByDriverIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DriverTripsResponseDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/trips`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all vins for individual driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVINsByDriverIdUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<DriverVehiclesRespDTO>;
+    public getAllVINsByDriverIdUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DriverVehiclesRespDTO>>;
+    public getAllVINsByDriverIdUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DriverVehiclesRespDTO>>;
+    public getAllVINsByDriverIdUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllVINsByDriverIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DriverVehiclesRespDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/vins`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all vehicles for individual driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehiclesByDriverIdUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<DriverVehiclesResponseDTO>;
+    public getAllVehiclesByDriverIdUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DriverVehiclesResponseDTO>>;
+    public getAllVehiclesByDriverIdUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DriverVehiclesResponseDTO>>;
+    public getAllVehiclesByDriverIdUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getAllVehiclesByDriverIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DriverVehiclesResponseDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/vehicles`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
     /**
      * Get All Driver details
@@ -126,6 +337,47 @@ export class DriverScoreControllerService {
         ];
 
         return this.httpClient.get<DriverScoreDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/score`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get Driver stats for a driverId
+     * 
+     * @param driverId driverId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getDriverStatsByDriverIdUsingGET(driverId: number, observe?: 'body', reportProgress?: boolean): Observable<DriverStatsDTO>;
+    public getDriverStatsByDriverIdUsingGET(driverId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<DriverStatsDTO>>;
+    public getDriverStatsByDriverIdUsingGET(driverId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<DriverStatsDTO>>;
+    public getDriverStatsByDriverIdUsingGET(driverId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverId === null || driverId === undefined) {
+            throw new Error('Required parameter driverId was null or undefined when calling getDriverStatsByDriverIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<DriverStatsDTO>(`${this.basePath}/api/v1/driver/${encodeURIComponent(String(driverId))}/driver-stats`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

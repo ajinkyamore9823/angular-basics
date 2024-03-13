@@ -76,6 +76,8 @@ import { ProjectDataResourceService } from './api/projectDataResource.service';
 import { ProgramDataResourceService } from './api/programDataResource.service';
 import { PlanTripControllerService } from './api/planTripController.service';
 import { FilterVehiclesResourceService } from './api/filterVehiclesResource.service';
+import { DtcMasterControllerService } from './api/dtcMasterController.service';
+import { FleetResourceService } from './api/fleetResource.service';
 
 @NgModule({
   imports:      [],
@@ -149,7 +151,9 @@ import { FilterVehiclesResourceService } from './api/filterVehiclesResource.serv
     ProjectDataResourceService,
     ProgramDataResourceService,
     PlanTripControllerService,
-    FilterVehiclesResourceService
+    FilterVehiclesResourceService,
+    DtcMasterControllerService,
+    FleetResourceService
  ]
 })
 export class ApiModule {

@@ -13,7 +13,7 @@ export class ProgramSelectionPopupComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<ProgramSelectionPopupComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { selectedProject: GetProjectDTO, projects: GetAllProjectDataDTO[] },
+    @Inject(MAT_DIALOG_DATA) public data: { selectedProject: GetProjectDTO, projects: GetAllProjectDataDTO[], update: boolean },
     public programResourceService : ProgramDataResourceService,
     public intercom: IntercomService,
   ) { }
@@ -65,33 +65,50 @@ export class ProgramSelectionPopupComponent implements OnInit {
   
   onDone(): void {
     if (this.selectedProgram) {
-      const programMappingData: ProjectProgramMappingDTO = {
-        programId: this.selectedProgram.id,
-        projectId: this.data.selectedProject.id,
-      };
-  
-      this.programResourceService.createProgramProjectMappingDataUsingPOST(programMappingData).subscribe(
-        (response: ProgramRespDTO) => {
-          const updatedProject = this.data.projects.find(project => project.id === this.data.selectedProject.id);
-  
-          if (updatedProject) {
-            // Assuming you have a property like 'programs' in your GetAllProjectDataDTO
-            updatedProject.programs = [this.selectedProgram]; // Update the programs array
+      if (this.data.update) {
+        const programMappingData: ProjectProgramMappingDTO = {
+          programId: this.selectedProgram.id,
+          projectId: this.data.selectedProject.id,
+        };
+
+        this.programResourceService.updateProgramProjectMappingDataUsingPUT(programMappingData).subscribe(
+          (response: any) => {
+            this.intercom.showToaster('Success', 'Program Mapping updated successfully', TOASTER_TYPES.SUCCESS);
+            this.dialogRef.close({ success: true });
+          },
+          (error) => {
+            console.error('Error updating program and project mapping:', error);
+            // Handle the error, show a message, etc.
           }
-  
-          this.intercom.showToaster('Success', 'Program Mapped successfully', TOASTER_TYPES.SUCCESS);
-          this.dialogRef.close({ success: true });
-        },
-        (error) => {
-          console.error('Error creating program and project mapping:', error);
-          // Handle the error, show a message, etc.
-        }
-      );
-    } else {
-      console.error('No program selected.');
-      // Handle the case where no program is selected
+        );
+      } else {
+        const programMappingData: ProjectProgramMappingDTO = {
+          programId: this.selectedProgram.id,
+          projectId: this.data.selectedProject.id,
+        };
+
+        this.programResourceService.createProgramProjectMappingDataUsingPOST(programMappingData).subscribe(
+          (response: ProgramRespDTO) => {
+            const updatedProject = this.data.projects.find(project => project.id === this.data.selectedProject.id);
+
+            if (updatedProject) {
+              // Assuming you have a property like 'programs' in your GetAllProjectDataDTO
+              updatedProject.programs = [this.selectedProgram]; // Update the programs array
+            }
+
+            this.intercom.showToaster('Success', 'Program Mapped successfully', TOASTER_TYPES.SUCCESS);
+            this.dialogRef.close({ success: true });
+          },
+          (error) => {
+            console.error('Error creating program and project mapping:', error);
+            // Handle the error, show a message, etc.
+          }
+        );
+      }} else {
+        console.error('No program selected.');
+        // Handle the case where no program is selected
+      }
     }
-  }
   
 
   onCancleClicked() {
