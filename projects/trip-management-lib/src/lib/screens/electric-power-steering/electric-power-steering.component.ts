@@ -112,9 +112,8 @@ export class ElectricPowerSteeringComponent implements OnInit {
   }
 
   datasetChange(event) {
-    console.log('event',event);
     this.datasetId = event.datasetId;
-    this.selectedVehicleTitle = event.selectedBatteryTitle;
+    this.selectedBatteryTitle = event.selectedBatteryTitle;
   }
 
   reset() {

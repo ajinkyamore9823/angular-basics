@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import { EpsDataService } from '../../service/eps-data.service';
 
@@ -7,7 +7,7 @@ import { EpsDataService } from '../../service/eps-data.service';
   templateUrl: './eps-exploratory-analysis.component.html',
   styleUrls: ['./eps-exploratory-analysis.component.scss']
 })
-export class EpsExploratoryAnalysisComponent implements OnInit {
+export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
   public options: any;
   @ViewChild('graphDiv') graphDiv: ElementRef;
@@ -15,6 +15,8 @@ export class EpsExploratoryAnalysisComponent implements OnInit {
   @Input() dataSetList: any = [];
   @Input() selectedBatteryTitle: any;
   @ViewChild('trainedModel') trainedModel: any;
+  @Output() datasetChange: EventEmitter<any> = new EventEmitter<any>();
+  @Input() dataSetId: any;
   newData: any = [];
   midData: any = [];
   oldData: any = [];
@@ -56,10 +58,20 @@ export class EpsExploratoryAnalysisComponent implements OnInit {
   }
 
   onVehicleChange(event) {
-    this.selectedBatteryTitle = event.title
+    this.dataSetId = event.dataSetId;
+    this.selectedBatteryTitle = event.title;
+    localStorage.setItem('selectedDataset_training_eps', this.dataSetId);
+    this.datasetChange.emit({datasetId:this.dataSetId , selectedBatteryTitle:this.selectedBatteryTitle});
     this.trainedModel.resetLabel();
     this.refreshAllArray();
     this.getTrainDates();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+
+    if (this.dataSetId) {
+      this.getTrainDates();
+    }
   }
 
   getTrainDates() {

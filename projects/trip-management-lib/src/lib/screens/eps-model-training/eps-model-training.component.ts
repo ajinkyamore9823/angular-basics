@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { BatteryRangeControllerService } from 'api-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -82,13 +82,12 @@ export class EpsModelTrainingComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-
+    
     if (this.selectedBatteryTitle && this.selectedBattery) {
       this.selectedBattery.setValue(this.selectedBatteryTitle);
     }
 
     if (this.datasetId) {
-      console.log('this.datasetId', this.datasetId);
       this.fetchAnalysisIds();
     }
   }
@@ -112,7 +111,6 @@ export class EpsModelTrainingComponent implements OnInit {
   fetchAnalysisIds() {
     this.resetColumns();
     this.epsDataService.getAllFileDetails(this.datasetId).subscribe(response => {
-      console.log('res', response);
       this.allData = response
     });
   }
@@ -163,7 +161,6 @@ export class EpsModelTrainingComponent implements OnInit {
 
   // when user click on submit button
   submit() {
-    console.log('click++++++', this.trainingData, this.testData);
 
     if (!this.datasetId) {
 
@@ -195,36 +192,55 @@ export class EpsModelTrainingComponent implements OnInit {
 
     }
 
-    // submit data for training data
-    if (this.trainingData.length > 0 && this.testData.length > 0) {
-      this.epsDataService.submitTrainingData(this.trainingData, this.datasetId).subscribe(response => {
-        let successMessage = 'Success';
-        let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
-        this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
-      }, error => {
-        if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
-          let title = "Already In Progress"
-          let desc = 'Model training is already in progress for the same dataset.';
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else if (error.error && error.error.message) {
-          this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
-        }
-      });
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Upload Data",
+        description: 'Do you want to proceed with Uploading Data ?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
 
-      this.epsDataService.submitTestData(this.trainingData, this.datasetId).subscribe(response => {
-        let successMessage = 'Success';
-        let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
-        this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
-      }, error => {
-        if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
-          let title = "Already In Progress"
-          let desc = 'Model training is already in progress for the same dataset.';
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else if (error.error && error.error.message) {
-          this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        // submit data for training data
+        if (this.trainingData.length > 0 && this.testData.length > 0) {
+          this.epsDataService.submitTrainingData(this.trainingData, this.datasetId).subscribe(response => {
+            let successMessage = 'Success';
+            let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
+            this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+          }, error => {
+            if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
+              let title = "Already In Progress"
+              let desc = 'Model training is already in progress for the same dataset.';
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            } else if (error.error && error.error.message) {
+              this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+            }
+          });
+          this.intercom.showToaster('Please wait', `Uploading new data !`, TOASTER_TYPES.LOADING, 20);
+          this.epsDataService.submitTestData(this.trainingData, this.datasetId).subscribe(response => {
+            let successMessage = 'Success';
+            let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
+            this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+          }, error => {
+            if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
+              let title = "Already In Progress"
+              let desc = 'Model training is already in progress for the same dataset.';
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            } else if (error.error && error.error.message) {
+              this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+            }
+          });
         }
-      });
-    }
+      }
+      else {
+      }
+    });
+
   }
 
   reset() {

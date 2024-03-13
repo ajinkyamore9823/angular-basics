@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import Heatmap from 'highcharts/modules/heatmap';
 import { EpsDataService } from '../../service/eps-data.service';
@@ -9,7 +9,7 @@ Heatmap(Highcharts);
   templateUrl: './eps-prediction-graphs.component.html',
   styleUrls: ['./eps-prediction-graphs.component.scss']
 })
-export class EpsPredictionGraphsComponent implements OnInit {
+export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   public options: any;
   seriesData: any = [];
@@ -49,10 +49,17 @@ export class EpsPredictionGraphsComponent implements OnInit {
     }
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+
+    if (this.datasetId) {
+      this.getDates();
+    }
+  }
+
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
-    localStorage.setItem('selectedDataset_training', this.datasetId);
+    localStorage.setItem('selectedDataset_training-eps', this.datasetId);
     this.datasetChange.emit({ datasetId: this.datasetId, selectedBatteryTitle: this.selectedBatteryTitle })
     
     this.trainedModel.resetLabel();
@@ -91,7 +98,6 @@ export class EpsPredictionGraphsComponent implements OnInit {
       const trainingResult = JSON.parse(resp);
       
       if (trainingResult && trainingResult.data) {
-        console.log('RESULT', trainingResult);
         this.dataForChart = trainingResult.data.map(([name, percentage]) => ({ name, y: percentage }));
         this.createProbabilityChart();
       }
