@@ -77,7 +77,7 @@
                             <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
                           </div>
                         </div>
-                        <input #fileInput type="file" class="input-display" id="file_input" (change)="handleFileSelect($event)">
+                        <input #fileInput type="file" class="input-display" id="file_input" accept=".apk,.jar" (change)="handleFileSelect($event)">
                       </div>
             </div>
           </form>
