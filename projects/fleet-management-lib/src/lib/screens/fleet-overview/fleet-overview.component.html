@@ -1,6 +1,6 @@
 <base-layout [pageTitle]="'Fleet Overview'" [breadcrumb]="'Fleet Overview'">
     <div class="container m-0" style="max-width: 100%;">
-        <div class="component-1" *ngIf="fleetList?.length">
+        <div class="component-1">
             <div class="main">
                 <div class="header-top"
                     style="width: 100%;height: 56px;background-color: rgba(41,61,74,0.46);border-radius: 5px;display: flex;">
@@ -29,19 +29,20 @@
         border-radius: 5px;">
                     <div class="top"
                         style="border-bottom:1px solid rgba(109,110,112,0.4);height:35px;margin-top:15px;padding-left:30px;font-family:'Roboto';font-style:normal;font-weight:700;font-size:16px;line-height:22px;">
-                        Overview</div>
+                        {{fleetList?.length ? 'Overview' : 'No fleet data available.'}}  </div>
+                        
                     <div class="map">
+
                         <div
                             style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;margin-left:20px;margin-top:10px;">
                             Check vehicles on map
                         </div>
 
-
                         <div class="map-container-ota-group">
                             <div id="geoFenceMap"></div>
                         </div>
                     </div>
-                    <div class="total" style="    margin-top: 50px;
+                    <div  class="total" style="    margin-top: 50px;
                               border-bottom: 1px solid rgba(109,110,112,0.4);
                               margin-left: 20px;
                               border-right: 1px solid rgba(109,110,112,0.4);">
@@ -52,14 +53,14 @@
                             </div>
                             <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
                                 style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;">
-                                {{selectedFleet?.vins?.length}}</div>
+                                {{fleetList?.length ? selectedFleet?.vins?.length : 0}}</div>
 
                             <div>
                                 <img src="assets/img/Frame.svg" />
                             </div>
                         </div>
                     </div>
-                    <div class="progressbar" style="border-bottom: 1px solid rgba(109,110,112,0.4);
+                    <div  class="progressbar" style="border-bottom: 1px solid rgba(109,110,112,0.4);
                               margin-right: 20px;
                               margin-top: 50px;
                           ">
@@ -231,6 +232,9 @@
 
                     </div>
                 </div>
+                <!-- <div *ngIf="!fleetList?.length">
+                    No fleet data available.
+                </div> -->
                 <div class="sub-main-2" style="margin-top: -350px;">
                     <div #fuelChart class="chart-1" style="min-width: 300px;
     height: 287px;
@@ -383,7 +387,7 @@
         </div>
 
 
-        <div class="component-1">
+        <!-- <div class="component-1">
             <div class="main" *ngIf="!fleetList?.length">
                 <div class="header-top no-fleet">
 
@@ -391,7 +395,7 @@
 
                 </div>
             </div>
-        </div>
+        </div> -->
 
 
 
@@ -472,10 +476,10 @@
                                 [ngClass]="list.severity === 'MEDIUM' ? 'border-yellow': 'border-red' ">
                                 <div class="col-md-11">
                                     <div class="resolution-class">
-                                        Visit service station
+                                        {{list.resolution[0] || 'Visit service station'}}
                                     </div>
                                     <div class="fault-description">
-                                        {{list.severity}} - {{list.reasonCode}} - {{list.description}}
+                                        {{list.severity || 'HIGH'}} - {{list.reasonCode}} - {{list.description}}
                                     </div>
                                     <div class="vin-fault">
                                         Vehicle vin #{{item.vin}}
