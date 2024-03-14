@@ -1,76 +1,31 @@
-import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {  Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DriverScoreControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasService from 'azure-maps-rest';
-declare let FullscreenControl;
 
 @Component({
   selector: 'lib-trips-details-screen',
   templateUrl: './trips-details-screen.component.html',
   styleUrls: ['./trips-details-screen.component.scss']
 })
-export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChanges {
+export class TripsDetailsScreenComponent implements OnInit, OnChanges {
 
-  totalTrips = [
-    {
-      'tripId': 'T1',
-      'tripName': 'Trip_565',
-      'distance': '123.25km',
-      'vehicle': 'CHA-DU-01-100010'
-    },
-    {
-      'tripId': 'T2',
-      'tripName': 'Trip_74',
-      'distance': '4.41km',
-      'vehicle': 'CHA-1AC-169'
-    },
-    {
-      'tripId': 'T3',
-      'tripName': 'Trip_77',
-      'distance': '123.57km',
-      'vehicle': 'CHA-1AA-041'
-    },
-    {
-      'tripId': 'T4',
-      'tripName': 'Trip_158',
-      'distance': '0.27km',
-      'vehicle': 'CHA-1AC-199'
-    },
-    {
-      'tripId': 'T5',
-      'tripName': 'Trip_159',
-      'distance': '0.26km',
-      'vehicle': 'CHA-1AC-199'
-    },
-    {
-      'tripId': 'T6',
-      'tripName': 'Trip_160',
-      'distance': '0.35km',
-      'vehicle': 'CHA-1AC-199'
-    },
-    {
-      'tripId': 'T7',
-      'tripName': 'Trip_161',
-      'distance': '10.22km',
-      'vehicle': 'CHA-1AC-199'
-    },
-    
-    
-  ]
+  totalTrips: any = [];
 
   listOptions = {
     sortKeys: ['tripName', 'vehicle'],
-    list: this.totalTrips,
+    list: [],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
 
-  displayedTrips = this.totalTrips;
+  displayedTrips: any = [];
   tripsMap: Atlas.Map;
 
-  selectedTripId = 'T1'
+  selectedTripId;
   selectedVehicle: any = {};
   searchText = '';
+  selectedTrip;
   displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
   @Input() driverId: number;
 
@@ -80,17 +35,38 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
     this.getTripDetailsByDriver()
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
-  ngAfterViewInit() {
-    this.generateTripChart();
-  }
 
-  getTripDetailsByDriver(){ 
+
+  getTripDetailsByDriver() {
+    this.displayedTrips = [];
+    this.listOptions.list = [];
+    this.selectedTrip = null;
+    this.totalTrips = [];
+
     this.driverScoreControllerService.getAllTripsByDriverIdUsingGET(this.driverId).subscribe(res => {
-      console.log(res);
+      if(res.trackingTripDetails.length){
+        this.totalTrips = res.trackingTripDetails.map(ele => {
+          return {
+            tripId: ele.trackingSessionId,
+            tripName: 'Trip_' + ele.trackingSessionId,
+            distance: ele.distance + ' ' + ele.distanceUnit,
+            vehicle: ele.registrationNumber,
+            vin: ele.vin,
+            location : ele.location
+          }
+        });
+  
+        this.selectedTrip =  this.totalTrips[0];
+        this.selectedTripId = this.selectedTrip.tripId;
+        this.displayedTrips = [...this.totalTrips];
+        this.listOptions.list = [...this.totalTrips];
+        this.generateTripChart();
+      }
       
-    })
+
+    });
   }
 
   onSelectItem(event) {
@@ -98,16 +74,18 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
   }
 
   filterDataOnSearch({ search, value }) {
-    if(search === ""){
+    if (search === "") {
       this.displayedTrips = this.totalTrips;
     }
-    else{
+    else {
       this.displayedTrips = value;
     }
   }
 
   getTripDetails(tripId: string) {
     this.selectedTripId = tripId;
+    this.selectedTrip = this.displayedTrips.filter(ele => ele.tripId === this.selectedTripId)[0];
+    this.generateTripChart();
   }
 
   generateTripChart() {
@@ -115,8 +93,11 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
     let that = this;
 
     setTimeout(() => {
+      let locationLength = this.selectedTrip.location.length;
+      let tripStartPoint = [this.selectedTrip.location[0].longitude, this.selectedTrip.location[0].latitude];
+      let tripEndPoint = [this.selectedTrip.location[locationLength-1].longitude, this.selectedTrip.location[locationLength-1].latitude]
       that.tripsMap = new Atlas.Map('tripsMap', {
-        center: [73.51486, 18.79558],
+        center: tripStartPoint,
         zoom: 7,
         language: 'en-US',
         view: 'Auto',
@@ -141,17 +122,17 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
         that.tripsMap.sources.add(datasource);
 
         //Create the GeoJSON objects which represent the start and end points of the route.
-        let startPoint = new Atlas.data.Feature(new Atlas.data.Point([73.85413, 18.51456]),
-        {
-          // title: "Pune",
-          icon: "pin-blue"
-        });
+        let startPoint = new Atlas.data.Feature(new Atlas.data.Point(tripStartPoint),
+          {
+            // title: "Pune",
+            icon: "pin-blue"
+          });
 
-        let endPoint = new Atlas.data.Feature(new Atlas.data.Point([72.87559, 19.0766]),
-        {
-          // title: "Pune",
-          icon: "pin-round-blue"
-        });
+        let endPoint = new Atlas.data.Feature(new Atlas.data.Point(tripEndPoint),
+          {
+            // title: "Pune",
+            icon: "pin-round-blue"
+          });
 
         //Add the data to the data source.
         datasource.add([startPoint, endPoint]);
@@ -192,7 +173,7 @@ export class TripsDetailsScreenComponent implements OnInit, AfterViewInit,OnChan
         });
       });
 
-    }, 1200)
+    }, 10)
 
 
   }

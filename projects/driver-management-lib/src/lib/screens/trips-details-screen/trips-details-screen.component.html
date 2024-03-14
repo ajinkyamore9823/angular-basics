@@ -1,7 +1,7 @@
 <div class="container">
     <div class="row">
         <div class="col col-sm-4 ps-0">
-            <div class="d-flex gap-2">
+            <div class="d-flex gap-2" *ngIf="totalTrips?.length">
                 <searchbar [content]="listOptions.list" [(searchModel)]="searchText"
                     [searchLabels]="listOptions.sortKeys" (afterSearch)="filterDataOnSearch($event)"></searchbar>
                 <img class="img-resize" src="assets\img\icon\Filter_alt.svg" alt="">
@@ -29,7 +29,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg">
+        <div class="col-lg" *ngIf="selectedTrip?.location?.length">
             <div id="tripsMap"></div>
             <div class="trip-details">
                 <div class="trip-details-header">
@@ -37,5 +37,9 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div *ngIf="!totalTrips?.length">
+        No trip data found for selected vehicle
     </div>
 </div>
