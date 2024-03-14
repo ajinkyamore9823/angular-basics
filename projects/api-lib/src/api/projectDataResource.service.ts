@@ -77,10 +77,10 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
+    public createFlUpldReqUsingGET(blobPath: string, fileName: string, fileType: 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (blobPath === null || blobPath === undefined) {
             throw new Error('Required parameter blobPath was null or undefined when calling createFlUpldReqUsingGET.');
@@ -504,7 +504,7 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
         );
     }
 
-    /**
+     /**
      * get valid Sas token
      * This API endpoint will token to access files from cloud
      * @param fileId fileId
@@ -512,52 +512,52 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/infotainmentmgmt
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'body', reportProgress?: boolean): Observable<TokenRespDTO>;
-    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TokenRespDTO>>;
-    public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TokenRespDTO>>;
-    public getSASTokenUsingGET(fileId: number, fileType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        if (fileId === null || fileId === undefined) {
-            throw new Error('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
-        }
-
-        if (fileType === null || fileType === undefined) {
-            throw new Error('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
-        }
-
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-        if (fileId !== undefined && fileId !== null) {
-            queryParameters = queryParameters.set('fileId', <any>fileId);
-        }
-        if (fileType !== undefined && fileType !== null) {
-            queryParameters = queryParameters.set('fileType', <any>fileType);
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-
-        return this.httpClient.get<TokenRespDTO>(`${this.basePath}/api/sas-token`,
-            {
-                params: queryParameters,
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
+     public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'body', reportProgress?: boolean): Observable<TokenRespDTO>;
+     public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TokenRespDTO>>;
+     public getSASTokenUsingGET(fileId: number, fileType: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TokenRespDTO>>;
+     public getSASTokenUsingGET(fileId: number, fileType: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (fileId === null || fileId === undefined) {
+             throw new Error('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
+         }
+ 
+         if (fileType === null || fileType === undefined) {
+             throw new Error('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
+         }
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (fileId !== undefined && fileId !== null) {
+             queryParameters = queryParameters.set('fileId', <any>fileId);
+         }
+         if (fileType !== undefined && fileType !== null) {
+             queryParameters = queryParameters.set('fileType', <any>fileType);
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<TokenRespDTO>(`${this.basePath}/api/sas-token`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
     /**
      * This api endpoint will update project data.
