@@ -4,6 +4,12 @@ import { RouterTestingModule } from '@angular/router/testing'; // Import RouterT
 import { CreateProgramToolComponent } from './create-program-tool.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
+import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
+import { HttpClientModule } from '@angular/common/http';
+
+class MockProjectDataResourceService {}
+class MockProgramDataResourceService {}
+
 
 describe('CreateProgramToolComponent', () => {
   let component: CreateProgramToolComponent;
@@ -14,7 +20,11 @@ describe('CreateProgramToolComponent', () => {
       declarations: [ CreateProgramToolComponent ],
       imports: [ RouterTestingModule,
         ReactiveFormsModule,
-        MatDialogModule] // Add RouterTestingModule to the imports array
+        MatDialogModule,HttpClientModule] ,
+        providers: [
+          { provide: ProjectDataResourceService, useClass: MockProjectDataResourceService },
+          { provide: ProgramDataResourceService, useClass: MockProgramDataResourceService }
+        ]
     })
     .compileComponents();
   });

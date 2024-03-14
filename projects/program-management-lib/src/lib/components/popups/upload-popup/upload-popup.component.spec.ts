@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UploadPopupComponent } from './upload-popup.component';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 describe('UploadPopupComponent', () => {
   let component: UploadPopupComponent;
@@ -8,7 +9,11 @@ describe('UploadPopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UploadPopupComponent ]
+      declarations: [ UploadPopupComponent ],
+      providers: [
+        { provide: MatDialogRef, useValue: {} }, 
+        { provide: MAT_DIALOG_DATA, useValue: {} } 
+      ]
     })
     .compileComponents();
   });

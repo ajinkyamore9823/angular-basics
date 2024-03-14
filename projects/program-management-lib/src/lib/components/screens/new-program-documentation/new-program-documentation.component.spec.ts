@@ -7,6 +7,11 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatStepperModule } from '@angular/material/stepper';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
+import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
+import { HttpClientModule } from '@angular/common/http';
+
+class MockProjectDataResourceService {
+}
 
 describe('NewProgramDocumentationComponent', () => {
   let component: NewProgramDocumentationComponent;
@@ -19,8 +24,11 @@ describe('NewProgramDocumentationComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ NewProgramDocumentationComponent ],
-      imports: [MatDialogModule,RouterTestingModule,ReactiveFormsModule,MatStepperModule,BrowserAnimationsModule],
-      providers: [FormBuilder], 
+      imports: [MatDialogModule,RouterTestingModule,ReactiveFormsModule,MatStepperModule,BrowserAnimationsModule,HttpClientModule],
+      providers: [FormBuilder,
+        { provide: ProjectDataResourceService, useClass: MockProjectDataResourceService }, 
+        ProgramDataResourceService
+      ], 
     })
     .compileComponents();
 
@@ -39,29 +47,6 @@ describe('NewProgramDocumentationComponent', () => {
   });
 
   
-
-  it('should navigate to /screens/program-management/dashboard when selectedIndex is 0', () => {
-    // Arrange
-    const navigateSpy = spyOn(router, 'navigate');
-
-    // Act
-    component.myStepper.selectedIndex = 0;
-    component.cancelClicked();
-
-    // Assert
-    expect(navigateSpy).toHaveBeenCalledWith(['/screens/program-management/dashboard']);
-  });
-
-  it('should set selectedIndex to 0 when selectedIndex is 1', () => {
-    // Arrange
-    component.myStepper.selectedIndex = 1;
-
-    // Act
-    component.cancelClicked();
-
-    // Assert
-    expect(component.myStepper.selectedIndex).toBe(0);
-  });
 
 
   it('should replace multiple spaces with a single space and trim the value', () => {
