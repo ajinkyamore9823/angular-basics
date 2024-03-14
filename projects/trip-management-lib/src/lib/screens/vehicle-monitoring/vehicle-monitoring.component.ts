@@ -1,20 +1,18 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { IntercomService, PaginationComponent, ErrorHandlingService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
-// import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { DeviceControllerService, PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
-import { webSocket, WebSocketSubject } from 'rxjs/webSocket'
 import * as _moment from 'moment';
-import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
+import { SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { saveAs } from 'file-saver';
 
 const moment = _moment;
 
-import { timer, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -57,8 +55,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     onSelectItem: this.onSelectFileItem.bind(this),
     paginationEnabled: true
   };
-  // socket: WebSocketSubject<any>;
-  // private readonly WS_EP = 'ws://localhost:8000';
   private topicSubscription: Subscription;
   vehicles = [
     {
@@ -350,155 +346,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       "deleted": false
     }]
 
-  vehicleFaultData = [
-    {
-      "fault_name": "CYLINDER 3 MISFIRE DETECTION",
-      "fault_code": "P0303",
-      "severity": "Medium",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "CYLINDER 1 MISFIRE DETECTION",
-      "fault_code": "P0301",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "CYLINDER 2 MISFIRE DETECTION",
-      "fault_code": "P0302",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "CYLINDER 4 MISFIRE DETECTION",
-      "fault_code": "P0304",
-      "severity": "Medium",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "Cylinder 1 Missfire Detection",
-      "fault_code": "P0301",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000301"
-    },
-    {
-      "fault_name": "Cylinder 2 Missfire Detection",
-      "fault_code": "P0302",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000301"
-    },
-    {
-      "fault_name": "Cylinder 3 Missfire Detection",
-      "fault_code": "P0303",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000301"
-    },
-    {
-      "fault_name": "Cam Sensor Circuit Range Performance",
-      "fault_code": "P0341",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000301"
-    },
-    {
-      "fault_name": "Cylinder 2 Missfire Detection",
-      "fault_code": "P0302",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000309"
-    },
-    {
-      "fault_name": "Cylinder 1 Missfire Detection",
-      "fault_code": "P0301",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000309"
-    },
-    {
-      "fault_name": "Cylinder 3 Missfire Detection",
-      "fault_code": "P0303",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000309"
-    },
-    {
-      "fault_name": "Cam Sensor Circuit Range Performance",
-      "fault_code": "P0341",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000309"
-    },
-    {
-      "fault_name": "Cam Sensor Circuit Range Performance",
-      "fault_code": "P0341",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "Cylinder 1 Missfire Detection",
-      "fault_code": "P0301",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "Cylinder 2 Missfire Detection",
-      "fault_code": "P0302",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "Cylinder 3 Missfire Detection",
-      "fault_code": "P0303",
-      "severity": "High",
-      "prescription": "Visit service station",
-      "vin": "MAT907086JNL00219"
-    },
-    {
-      "fault_name": "Left Front Wheel Pressure Phase Monitoring - Incorrect operation",
-      "fault_code": "C1046-92",
-      "severity": "Medium",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000123"
-    },
-    {
-      "fault_name": "Battery Voltage Low",
-      "fault_code": "U0700-00",
-      "severity": "Low",
-      "prescription": "Charge battery",
-      "vin": "ZDMGAHRWXKB000123"
-    },
-    {
-      "fault_name": "Left Front Wheel Speed Sensor - Signal Erratic",
-      "fault_code": "C0031-2F",
-      "severity": "Low",
-      "prescription": "Visit service station",
-      "vin": "ZDMGAHRWXKB000123"
-    },
-    {
-      "fault_name": "CAN Acknowledgement Error",
-      "fault_code": "U0600-00",
-      "severity": "Medium",
-      "prescription": "Try reconnecting the VCI wire",
-      "vin": "ZDMGAHRWXKB000310"
-    },
-    {
-      "fault_name": "Battery Voltage Low",
-      "fault_code": "U0700-00",
-      "severity": "Low",
-      "prescription": "Charge battery",
-      "vin": "ZDMGAHRWXKB000310"
-    }
-  ]
+
   showMenu = false;
   dataSource = [];
   faultdisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information', ' '];
@@ -689,114 +537,26 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   openDialog() {
-    console.log("check2", this.chasis_no)
-    // this.dataPop = this.dialog.open(SlotBookingPopupComponent);
     this.dataPop = this.dialog.open(SlotBookingPopupComponent, {
       data: { chasis_no: this.chasis_no }
     });
   }
 
   afterSelectingColumns(e) {
-    console.log(999999999, e);
     this.selectedCols = [...e.split(',')];
     this.selectedCols.push(' ');
   }
 
   onEditClicked() {
     this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
-    // item.onEditClicked=true;
   }
 
-  /**Method to mapped PACCAR vehcicle data to match display JSON */
-  // formattedPaccarData(data) {
-  //   this.paccarJSON = {
-  //     "vehicleId": data._id,
-  //     "chassisNo": "PACCAR-VEHICLE",
-  //     "createdAt": "2021-06-08T13:20:19.342+0000",
-  //     "createdBy": null,
-  //     "engineNo": "DU-01-WVC-100001",
-  //     "tags": null,
-  //     "updatedAt": "2021-06-08T13:20:19.342+0000",
-  //     "updatedBy": null,
-  //     "vin": data.miscHeader.vin,
-  //     "tblManufacturer": {
-  //       "createdAt": "2020-10-29T15:50:13.659+0000",
-  //       "createdBy": "JK",
-  //       "updatedAt": "2020-10-29T15:50:13.659+0000",
-  //       "updatedBy": "JK",
-  //       "isActive": true,
-  //       "tblVehicles": null,
-  //       "manufaturerId": 7,
-  //       "manufacturerName": "KPIT"
-  //     },
-  //     "isActive": true,
-  //     "tblVehicleType": {
-  //       "vehicleTypeId": 3,
-  //       "createdAt": "2020-10-29T15:52:32.831+0000",
-  //       "createdBy": "jk",
-  //       "description": "Bike",
-  //       "updatedAt": "2020-10-29T15:52:32.831+0000",
-  //       "updatedBy": "jk",
-  //       "vehicleType": "Bike",
-  //       "isActive": true,
-  //       "tblVehicles": null
-  //     },
-  //     "tblVehicleModel": {
-  //       "modelId": 21,
-  //       "tblManufacturer": {
-  //         "createdAt": "2020-10-29T15:50:13.659+0000",
-  //         "createdBy": "JK",
-  //         "updatedAt": "2020-10-29T15:50:13.659+0000",
-  //         "updatedBy": "JK",
-  //         "isActive": true,
-  //         "tblVehicles": null,
-  //         "manufaturerId": 7,
-  //         "manufacturerName": "KPIT"
-  //       },
-  //       "model": "STREETFIGHTER V4 S",
-  //       "make": data.miscHeader.make,
-  //       "year": 2019,
-  //       "seats": 2,
-  //       "capacity": 2,
-  //       "noOfAxle": 1,
-  //       "createdAt": "2021-06-08T13:37:00.000+0000",
-  //       "createdBy": "admin",
-  //       "updatedAt": "2021-06-08T13:37:00.000+0000",
-  //       "updatedBy": "admin",
-  //       "tblProtocol": {
-  //         "protocolId": 1,
-  //         "protocolName": "IOT",
-  //         "createdAt": "2023-05-24T16:23:44.005+0000",
-  //         "createdBy": "admin",
-  //         "updatedBy": null,
-  //         "updatedAt": null,
-  //         "isActive": true
-  //       },
-  //       "tblOtaType": {
-  //         "otaTypeId": 1,
-  //         "otaTypeName": "PULL",
-  //         "createdAt": null,
-  //         "createdBy": null,
-  //         "updatedAt": null,
-  //         "updatedBy": null,
-  //         "isActive": true,
-  //         "active": true
-  //       }
-  //     },
-  //     "tblFabrication": null
-  //   };
-  //   //Add faults
-  //   this.paccarFaults = data.activeFaults.faultList;
-  // }
 
   ngOnInit(): void {
-    console.log("check1", this.chasis_no)
-    // this.getActiveCols()
-    // this.selectedCols =
+
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
       this.intercom.setPersist('selectedVIN', vin)
-      console.log(moment(), moment().format('YYYY-MM-DD HH:mm:ss'), this.selectedCols)
       this.activeSlide = 'Status';
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
@@ -904,7 +664,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.selectedTripDetails = currentRow;
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getAllLocationsForVehicleSessionUsingGET(currentRow.trackingSessionId, vehicleId).subscribe(response => {
-      console.log('SELECTED TRIP LOCATIONS===>', response);
       this.routeArr = response;
 
       setTimeout(() => {
@@ -961,7 +720,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           // this.getEventGraphArr();
           // this.speedArr = this.getEventGraphArr()
           // this.speedArr =  this.test();
-          console.log('5555555', this.speedArr);
           this.getSpeedPoint(this.routeArr);
           let c = [];
           this.routeArr.forEach((item, i) => {
@@ -1071,7 +829,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }, 100)
 
     }, (err) => {
-      console.log(err);
       this.routeArr = [];
       // NO_LOCATION_DATA_FOUND_FOR_VEHICLE
     });
@@ -1087,7 +844,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.selectedVehicle = response[0];
         //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
         //   this.PAGES = this.paginatedContent.length;
-        console.log(response, this);
         this.getTripSessions();
 
         this.subscribeToVehicleLocation();
@@ -1120,7 +876,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.getActiveFaultData(vehicleData);
   }
 
-  refreshData(){
+  refreshData() {
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
@@ -1163,7 +919,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.fromDate = moment().utc().format('YYYY-MM-DD 00:00:00');
       this.toDate = moment().utc().format('YYYY-MM-DD HH:mm:ss');
     }
-    console.log(this.fromDate, this.toDate);
   }
 
   getTripSessions() {
@@ -1171,7 +926,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.dataSource = [];
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
-      console.log('trip sessions', response);
 
       this.content = response.content.map(x => {
         return {
@@ -1190,7 +944,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         };
       });
       this.selectedTripDetails = this.content[0];
-      console.log("selected fuel", this.selectedTripDetails)
       //   this.content.sort((a,b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       //this.content.sort((a,b) => b.data.createdOn.localeCompare(a.data.createdOn));
       this.dataSourceForSort = this.content;
@@ -1198,7 +951,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.PAGES = this.dataSource.length;
 
     }, (e) => {
-      console.log('Error===>', e);
       if (e.error.title === 'INVALID_VEHICLE_ID') {
         this.dataSource = [];
         this.PAGES = 0;
@@ -1209,7 +961,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   showTripsTab() {
-    console.log(this.tabsComp);
     this.tabsComp.onClick('Trips');
   }
 
@@ -1242,7 +993,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       blobUrl: blob.fileUrl
     }
     this.deviceUpdateResourceService.generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO).subscribe((resp: any) => {
-      console.log('getSasTokenForBlobFile response', resp);
       this.selectedBlobFileUrl = resp.blobUrl + '?' + resp.sastoken;
       this.selectedBlobFileType = this.getFileType(blob.fileName);
       this.selectedBlobFileName = blob.extractedFileName;
@@ -1258,13 +1008,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }
       this.showContents = true;
     }, (error: any) => {
-      console.log('getSasTokenForBlobFile API error', error);
     });
   }
 
   getBlobFilesOfVehicle() {
     this.blobFileResourceService.getBlobFilesOfVehicleUsingGET().subscribe((resp: any) => {
-      console.log('getBlobFilesOfVehicle response', resp);
       this.blobFilesOfVehicle = resp.blobDetailDTOList;
       this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
         const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
@@ -1286,7 +1034,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         list: this.blobFilesOfVehicle
       };
     }, (error: any) => {
-      console.log('getBlobFilesOfVehicle API error', error);
     });
   }
 
@@ -1390,7 +1137,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //     //this.map.sources.clear();
     //     this.traceDeviceControllerService.getAssetLastReportedLocationUsingGET(this.selectedVehicle.vin)
     //       .subscribe((resp) => {
-    //         console.log(resp)
     //         this.recentLat = 0
     //         this.recentLong = 0
     //         if (resp != undefined && resp.locationCount > 0 && resp.locations != undefined) {
@@ -1404,7 +1150,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     // });
     if (this.selectedVehicle['vin'] != undefined) {
       this.trackDeviceControllerService.subscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
-        console.log('Subscribed to topic : ', JSON.stringify(data))
       })
       this.topicSubscription = this.rxStompService
         .watch('/topic/' + this.selectedVehicle['vin'])
@@ -1412,9 +1157,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           let msg = {}
           if (message.body != undefined) {
             msg = JSON.parse(message.body)
-            console.log("Location :" + msg['latitude'] + '-' + msg['longitude'])
           }
-          console.log(JSON.stringify(msg))
           this.recentLat = 0
           this.recentLong = 0
           if (msg['latitude'] != undefined && msg['longitude'] != undefined) {
@@ -1428,14 +1171,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterSelectingTimePeriod(event) {
-    console.log(event);
     this.getToFromDates(event);
     this.afterTabSelected('Trips');
 
   }
 
   afterDrawerTabSelected(tab) {
-    console.log(111, event)
   }
 
 
@@ -1474,15 +1215,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   downloadTripDetails() {
     this.selectionCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(this.selectedVehicle.vehicleId).subscribe((resp: any) => {
-      console.log('trip sessions', resp);
       const headers = Object.keys(resp.content[0]).toString();
-      console.log(headers);
       const main = resp.content.map((item) => {
         return Object.values(item).toString();
       });
-      console.log(main);
       const csv = [headers, ...main].join('\n');
-      console.log(csv);
 
       this.startCSVDownload(csv); // Pass the csv data to the startCSVDownload function
       this.intercom
@@ -1537,7 +1274,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
       });
     }
-    // console.log("sort",this.dataSourceForSort)
     this.dataSourceForSort = [...this.dataSourceForSort]
     this.dataSource = PaginationComponent.processPages(this.dataSourceForSort, this.PAGES, this.PER_PAGE)
   }
@@ -1628,7 +1364,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }
     });
     this.startDialogRef.afterClosed().subscribe((res) => {
-      console.log(222222, res);
       if (res.popupType === 'start' && res.action === 'ok') {
         this.showSuccessStart();
       } else if (res.popupType === 'stop' && res.action === 'ok') {
@@ -1668,7 +1403,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     let vehicleId = this.selectedVehicle.vehicleId; //1002
     this.trackVehicleControllerService.initiateTrackingSessionUsingPOST1(data, vehicleId).subscribe(response => {
-      console.log('START===>', response, response.trackingSessionId)
       this.getTripSessions();
       this.dialog.open(SuccessPopupComponent, {
         data: {
@@ -1775,7 +1509,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     let customerId = 0;
     let vehicleId = this.selectedVehicle.vehicleId;//1002;
     this.trackVehicleControllerService.stopTrackingSessionForVehicleUsingPUT(vehicleId, customerId, trackingSessionId).subscribe(response => {
-      console.log('89898', response);
       this.selectedTripDetails.sessionStatus = 'TERMINATED';
       this.dialog.open(SuccessPopupComponent, {
         data: {
@@ -1787,7 +1520,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterPageSelected(page) {
-    console.log(page);
     this.CURR_PAGE = page;
   }
 
@@ -1824,7 +1556,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       "name": this.selectedVehicle.vehicleId,
       "series": p
     }]
-    console.log('!!!!!!!!!!!!!!!', this.fSpeedArr)
   }
 
 
@@ -1972,17 +1703,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   unSubscribeLiveLocation(): void {
     if (this.selectedVehicle['vin'] !== undefined) {
       this.trackDeviceControllerService.unSubscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
-        console.log('Subscribed to topic : ', JSON.stringify(data))
       })
     }
     this.topicSubscription.unsubscribe();
   }
 
   ngOnDestroy(): void {
-    //this.socket.complete();
-    // if (this.subscription != undefined) {
-    //   this.subscription.unsubscribe();
-    // }
+
     this.unSubscribeLiveLocation();
   }
 
@@ -1993,30 +1720,18 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getEventGraphArr() {
-    console.log(this);
     let min = this.selectedTripDetails['Duration in Hrs'] * 60;
     let length = min / 5;
     const res = [];
     let chunkSize = Number.isInteger(length) ? length : parseInt((`${length}`).split('.')[0])
-    console.log('%%%%%%%%%%%%%', chunkSize);
     // for(let i=0;i<min;i++){
     this.routeArr.forEach(element => {
       const chunk = this.routeArr.splice(0, chunkSize);
       res.push(chunk);
     })
-    console.log(res)
   }
 
-  getFault(type?) {
-    let filterFaults = []
-    if (this.selectedVehicle?.vin) {
-      filterFaults = this.vehicleFaultData.filter(fault => fault.vin === this.selectedVehicle?.vin)
-    }
-    if (type == 'length')
-      return filterFaults.length
-    else
-      return filterFaults
-  }
+
   getVehicleStatusBorder(vin, type?) {
     if (this.high.includes(vin)) {
       return '4px solid #df1e16'
@@ -2045,14 +1760,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     return (Math.round(num * 100) / 100).toFixed(2);
   }
 
-  // getFaultCount() {
-  //   this.trackVehicleControllerService.getAllFaultsUsingGET(this.selectedVehicle.vehicleId).subscribe((response: any) => {
-  //     this.faultCount = response;
-  //   })
-  // }
 
   redirectToTripDetails() {
-    console.log("clicked")
     this.router.navigate(['screens/trip-mgmt/trip-details']);
   }
 }
