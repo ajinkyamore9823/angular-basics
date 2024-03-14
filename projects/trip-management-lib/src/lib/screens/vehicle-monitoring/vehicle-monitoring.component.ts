@@ -1,9 +1,9 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { IntercomService, PaginationComponent, ErrorHandlingService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 // import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { DeviceControllerService, PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService } from 'api-lib';
+import { DeviceControllerService, PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket'
@@ -30,7 +30,12 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
   styleUrls: ['./vehicle-monitoring.component.scss']
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
- chasis_no : any  
+
+  vehicleHealthArray = [];
+  resolutionArray = [];
+  faultArray = [];
+
+  chasis_no: any
   showCal = false;
   showCal2 = false;
   filesFromDate: any;
@@ -44,7 +49,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   showContents = false;
   loading: boolean = false;
   isDownloading: boolean = false;
-  filesTypes = ['ALL','Images', 'Videos', 'Others'];
+  filesTypes = ['ALL', 'Images', 'Videos', 'Others'];
   listOptionsForFiles = {
     sortKeys: ['extractedFileName'],
     sortLabels: ['Files'],
@@ -346,119 +351,118 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }]
 
   vehicleFaultData = [
-    // {
-    //   "fault_name": "CYLINDER 3 MISFIRE DETECTION",
-    //   "fault_code": "P0303",
-    //   "severity": "Medium",
-    //   "prescription": "Visit service station",
-    //   "vin": "MAT907086JNL00219"
-    // },
-    // {
-    //   "fault_name": "CYLINDER 1 MISFIRE DETECTION",
-    //   "fault_code": "P0301",
-    //   "severity": "High",
-    //   "prescription": "Visit service station",
-    //   "vin": "MAT907086JNL00219"
-    // },
-    // {
-    //   "fault_name": "CYLINDER 2 MISFIRE DETECTION",
-    //   "fault_code": "P0302",
-    //   "severity": "High",
-    //   "prescription": "Visit service station",
-    //   "vin": "MAT907086JNL00219"
-    // },
-    // {
-    //   "fault_name": "CYLINDER 4 MISFIRE DETECTION",
-    //   "fault_code": "P0304",
-    //   "severity": "Medium",
-    //   "prescription": "Visit service station",
-    //   "vin": "MAT907086JNL00219"
-    // },
-  //  OLD DATA
-  {
-    "fault_name": "Cylinder 1 Missfire Detection",
-    "fault_code": "P0301",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000301"
-  },
-  {
-    "fault_name": "Cylinder 2 Missfire Detection",
-    "fault_code": "P0302",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000301"
-  },
-  {
-    "fault_name": "Cylinder 3 Missfire Detection",
-    "fault_code": "P0303",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000301"
-  },
-  {
-    "fault_name": "Cam Sensor Circuit Range Performance",
-    "fault_code": "P0341",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000301"
-  },
-  {
-    "fault_name": "Cylinder 2 Missfire Detection",
-    "fault_code": "P0302",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000309"
-  },
-  {
-    "fault_name": "Cylinder 1 Missfire Detection",
-    "fault_code": "P0301",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000309"
-  },
-  {
-    "fault_name": "Cylinder 3 Missfire Detection",
-    "fault_code": "P0303",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000309"
-  },
-  {
-    "fault_name": "Cam Sensor Circuit Range Performance",
-    "fault_code": "P0341",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "ZDMGAHRWXKB000309"
-  },
-  {
-    "fault_name": "Cam Sensor Circuit Range Performance",
-    "fault_code": "P0341",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "MAT907086JNL00219"
-  },
-  {
-    "fault_name": "Cylinder 1 Missfire Detection",
-    "fault_code": "P0301",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "MAT907086JNL00219"
-  },
-  {
-    "fault_name": "Cylinder 2 Missfire Detection",
-    "fault_code": "P0302",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "MAT907086JNL00219"
-  },
-  {
-    "fault_name": "Cylinder 3 Missfire Detection",
-    "fault_code": "P0303",
-    "severity": "High",
-    "prescription": "Visit service station",
-    "vin": "MAT907086JNL00219"
-  } ,
+    {
+      "fault_name": "CYLINDER 3 MISFIRE DETECTION",
+      "fault_code": "P0303",
+      "severity": "Medium",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "CYLINDER 1 MISFIRE DETECTION",
+      "fault_code": "P0301",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "CYLINDER 2 MISFIRE DETECTION",
+      "fault_code": "P0302",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "CYLINDER 4 MISFIRE DETECTION",
+      "fault_code": "P0304",
+      "severity": "Medium",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "Cylinder 1 Missfire Detection",
+      "fault_code": "P0301",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000301"
+    },
+    {
+      "fault_name": "Cylinder 2 Missfire Detection",
+      "fault_code": "P0302",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000301"
+    },
+    {
+      "fault_name": "Cylinder 3 Missfire Detection",
+      "fault_code": "P0303",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000301"
+    },
+    {
+      "fault_name": "Cam Sensor Circuit Range Performance",
+      "fault_code": "P0341",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000301"
+    },
+    {
+      "fault_name": "Cylinder 2 Missfire Detection",
+      "fault_code": "P0302",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000309"
+    },
+    {
+      "fault_name": "Cylinder 1 Missfire Detection",
+      "fault_code": "P0301",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000309"
+    },
+    {
+      "fault_name": "Cylinder 3 Missfire Detection",
+      "fault_code": "P0303",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000309"
+    },
+    {
+      "fault_name": "Cam Sensor Circuit Range Performance",
+      "fault_code": "P0341",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "ZDMGAHRWXKB000309"
+    },
+    {
+      "fault_name": "Cam Sensor Circuit Range Performance",
+      "fault_code": "P0341",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "Cylinder 1 Missfire Detection",
+      "fault_code": "P0301",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "Cylinder 2 Missfire Detection",
+      "fault_code": "P0302",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
+    {
+      "fault_name": "Cylinder 3 Missfire Detection",
+      "fault_code": "P0303",
+      "severity": "High",
+      "prescription": "Visit service station",
+      "vin": "MAT907086JNL00219"
+    },
     {
       "fault_name": "Left Front Wheel Pressure Phase Monitoring - Incorrect operation",
       "fault_code": "C1046-92",
@@ -497,7 +501,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ]
   showMenu = false;
   dataSource = [];
-  faultdisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information' ,' '];
+  faultdisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information', ' '];
 
   faultDataSource = new MatTableDataSource<any>([
     { faults: 'Fault 1', 'vehicle Registration': 'ABC123', 'date Time': '2021-01-01 10:00', information: 'Some info 1' },
@@ -507,7 +511,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   toggleShowFaults() {
     this.showFaults = !this.showFaults;
   }
-showFaults=false;
+  showFaults = false;
   dataSourceForSort = [];
   content = [];
   displayedColumns = [
@@ -520,7 +524,7 @@ showFaults=false;
     'End Time',
     ''];
   columnView = ['Trip Name', 'Distance in Miles', 'Duration in Hrs', 'Avg Speed mph', 'Status', 'Start Time', 'End Time'];
-  public displayedFaultColumns: string[] = [ 'device Name', 'device Type', 'station Level','status','shedule For' ];
+  public displayedFaultColumns: string[] = ['device Name', 'device Type', 'station Level', 'status', 'shedule For'];
 
   listOptions = {
     sortKeys: ['vin', 'chassisNo'],
@@ -534,9 +538,9 @@ showFaults=false;
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'Enable Tracking',
-    tabs: ['Status', 'Trips','Data'],
+    tabs: ['Status', 'Trips', 'Data'],
     onEditClicked: this.onEditClicked.bind(this),
-    permissions:[UserAuthority.USER.CREATE_USER],
+    permissions: [UserAuthority.USER.CREATE_USER],
   };
   subContentOptions = {
     createBtn: 'Enable Tracking',
@@ -558,7 +562,7 @@ showFaults=false;
   sortKey = null;
   sortIndex = 0;
   sortOrder = true;
-  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219','1XKYDP9X6NJ484388'];
+  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219', '1XKYDP9X6NJ484388'];
   medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
 
   @ViewChild('popupTemp') popupTempRef: ElementRef;
@@ -644,8 +648,8 @@ showFaults=false;
   selectedTripDetails: any = {};
   fromDate: any = '';
   toDate: any;
-  friendlyName:string;
-  licenceNo:string;
+  friendlyName: string;
+  licenceNo: string;
   //subscription: Subscription;
   timer: any;
   recentLat = 0
@@ -657,25 +661,24 @@ showFaults=false;
   paccarJSON: any;
   fetchPaccarJSON: any;
   paccarFaults = [];
-  isPaccarCard: boolean = false;
+  // isPaccarCard: boolean = false;
   paccarVehicleMarker: any;
-  faultCount: number ;
-  enableTrackingPermission:string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
-  
+  faultCount: number;
+  enableTrackingPermission: string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
+
   constructor(private intercom: IntercomService,
-    private deviceController: DeviceControllerService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
     public trackVehicleControllerService: TrackVehicleControllerService,
-    private errorHandlingService: ErrorHandlingService,
     private trackDeviceControllerService: TrackDeviceControllerService,
     private blobFileResourceService: BlobFileResourceService,
     private deviceUpdateResourceService: DeviceUpdateResourceService,
     private dialog: MatDialog,
     private rxStompService: RxStompService,
     private activatedRoute: ActivatedRoute,
-    private router:Router,
-    private http : HttpClient,) {
+    private router: Router,
+    private fleetResourceService: FleetResourceService,
+    private http: HttpClient,) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -685,8 +688,8 @@ showFaults=false;
     this.selectedCols.push(' ')
   }
 
-  openDialog(){
-    console.log("check2",this.chasis_no)
+  openDialog() {
+    console.log("check2", this.chasis_no)
     // this.dataPop = this.dialog.open(SlotBookingPopupComponent);
     this.dataPop = this.dialog.open(SlotBookingPopupComponent, {
       data: { chasis_no: this.chasis_no }
@@ -705,86 +708,86 @@ showFaults=false;
   }
 
   /**Method to mapped PACCAR vehcicle data to match display JSON */
-  formattedPaccarData(data) {
-    this.paccarJSON = {
-      "vehicleId": data._id,
-      "chassisNo": "PACCAR-VEHICLE",
-      "createdAt": "2021-06-08T13:20:19.342+0000",
-      "createdBy": null,
-      "engineNo": "DU-01-WVC-100001",
-      "tags": null,
-      "updatedAt": "2021-06-08T13:20:19.342+0000",
-      "updatedBy": null,
-      "vin": data.miscHeader.vin,
-      "tblManufacturer": {
-        "createdAt": "2020-10-29T15:50:13.659+0000",
-        "createdBy": "JK",
-        "updatedAt": "2020-10-29T15:50:13.659+0000",
-        "updatedBy": "JK",
-        "isActive": true,
-        "tblVehicles": null,
-        "manufaturerId": 7,
-        "manufacturerName": "KPIT"
-      },
-      "isActive": true,
-      "tblVehicleType": {
-        "vehicleTypeId": 3,
-        "createdAt": "2020-10-29T15:52:32.831+0000",
-        "createdBy": "jk",
-        "description": "Bike",
-        "updatedAt": "2020-10-29T15:52:32.831+0000",
-        "updatedBy": "jk",
-        "vehicleType": "Bike",
-        "isActive": true,
-        "tblVehicles": null
-      },
-      "tblVehicleModel": {
-        "modelId": 21,
-        "tblManufacturer": {
-          "createdAt": "2020-10-29T15:50:13.659+0000",
-          "createdBy": "JK",
-          "updatedAt": "2020-10-29T15:50:13.659+0000",
-          "updatedBy": "JK",
-          "isActive": true,
-          "tblVehicles": null,
-          "manufaturerId": 7,
-          "manufacturerName": "KPIT"
-        },
-        "model": "STREETFIGHTER V4 S",
-        "make": data.miscHeader.make,
-        "year": 2019,
-        "seats": 2,
-        "capacity": 2,
-        "noOfAxle": 1,
-        "createdAt": "2021-06-08T13:37:00.000+0000",
-        "createdBy": "admin",
-        "updatedAt": "2021-06-08T13:37:00.000+0000",
-        "updatedBy": "admin",
-        "tblProtocol": {
-          "protocolId": 1,
-          "protocolName": "IOT",
-          "createdAt": "2023-05-24T16:23:44.005+0000",
-          "createdBy": "admin",
-          "updatedBy": null,
-          "updatedAt": null,
-          "isActive": true
-        },
-        "tblOtaType": {
-          "otaTypeId": 1,
-          "otaTypeName": "PULL",
-          "createdAt": null,
-          "createdBy": null,
-          "updatedAt": null,
-          "updatedBy": null,
-          "isActive": true,
-          "active": true
-        }
-      },
-      "tblFabrication": null
-    };
-    //Add faults
-    this.paccarFaults = data.activeFaults.faultList;
-  }
+  // formattedPaccarData(data) {
+  //   this.paccarJSON = {
+  //     "vehicleId": data._id,
+  //     "chassisNo": "PACCAR-VEHICLE",
+  //     "createdAt": "2021-06-08T13:20:19.342+0000",
+  //     "createdBy": null,
+  //     "engineNo": "DU-01-WVC-100001",
+  //     "tags": null,
+  //     "updatedAt": "2021-06-08T13:20:19.342+0000",
+  //     "updatedBy": null,
+  //     "vin": data.miscHeader.vin,
+  //     "tblManufacturer": {
+  //       "createdAt": "2020-10-29T15:50:13.659+0000",
+  //       "createdBy": "JK",
+  //       "updatedAt": "2020-10-29T15:50:13.659+0000",
+  //       "updatedBy": "JK",
+  //       "isActive": true,
+  //       "tblVehicles": null,
+  //       "manufaturerId": 7,
+  //       "manufacturerName": "KPIT"
+  //     },
+  //     "isActive": true,
+  //     "tblVehicleType": {
+  //       "vehicleTypeId": 3,
+  //       "createdAt": "2020-10-29T15:52:32.831+0000",
+  //       "createdBy": "jk",
+  //       "description": "Bike",
+  //       "updatedAt": "2020-10-29T15:52:32.831+0000",
+  //       "updatedBy": "jk",
+  //       "vehicleType": "Bike",
+  //       "isActive": true,
+  //       "tblVehicles": null
+  //     },
+  //     "tblVehicleModel": {
+  //       "modelId": 21,
+  //       "tblManufacturer": {
+  //         "createdAt": "2020-10-29T15:50:13.659+0000",
+  //         "createdBy": "JK",
+  //         "updatedAt": "2020-10-29T15:50:13.659+0000",
+  //         "updatedBy": "JK",
+  //         "isActive": true,
+  //         "tblVehicles": null,
+  //         "manufaturerId": 7,
+  //         "manufacturerName": "KPIT"
+  //       },
+  //       "model": "STREETFIGHTER V4 S",
+  //       "make": data.miscHeader.make,
+  //       "year": 2019,
+  //       "seats": 2,
+  //       "capacity": 2,
+  //       "noOfAxle": 1,
+  //       "createdAt": "2021-06-08T13:37:00.000+0000",
+  //       "createdBy": "admin",
+  //       "updatedAt": "2021-06-08T13:37:00.000+0000",
+  //       "updatedBy": "admin",
+  //       "tblProtocol": {
+  //         "protocolId": 1,
+  //         "protocolName": "IOT",
+  //         "createdAt": "2023-05-24T16:23:44.005+0000",
+  //         "createdBy": "admin",
+  //         "updatedBy": null,
+  //         "updatedAt": null,
+  //         "isActive": true
+  //       },
+  //       "tblOtaType": {
+  //         "otaTypeId": 1,
+  //         "otaTypeName": "PULL",
+  //         "createdAt": null,
+  //         "createdBy": null,
+  //         "updatedAt": null,
+  //         "updatedBy": null,
+  //         "isActive": true,
+  //         "active": true
+  //       }
+  //     },
+  //     "tblFabrication": null
+  //   };
+  //   //Add faults
+  //   this.paccarFaults = data.activeFaults.faultList;
+  // }
 
   ngOnInit(): void {
     console.log("check1", this.chasis_no)
@@ -800,68 +803,33 @@ showFaults=false;
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
       this.breadHeight = this.intercom.getPersist('breadHeight');
 
-      // this.socket.subscribe(
-      //   msg => this.handleMsg(msg),
-      //   err => console.log("WS Error: "),
-      //   () => console.warn("Socket Closed")
-      // )
-      // this.socket.next("1")
 
-      //Get PACCAR vehicle data
-      // this.http.get('assets/data/paccar-vehicle.json')
-      // .subscribe({
-      //   next : (paccarVehicle : any[]) => {
-      //   console.log("See paccarVehicle - ", paccarVehicle);
-      //   this.fetchPaccarJSON = paccarVehicle;
-      //   this.formattedPaccarData(paccarVehicle);
 
-        this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
-          let vehicle = resp.filter(item => item.vin === vin)
-          this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-          this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-          // console.log("Before resp paccar -- ", resp);
-          //Add PACCAR vehicle card
-          // resp.push(this.paccarJSON);
-          // console.log("After resp paccar -- ", resp);
+      this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
+        let vehicle = resp.filter(item => item.vin === vin)
+        this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+        this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
 
-          this.listOptions = {
-            ...this.listOptions,
-            list: resp
-          }
-          //this.timer = timer(1, 120000);
-          this.subscribeToVehicleLocation()
-          // if (this.selectedVehicle['vin'] != undefined) {
-          //   this.topicSubscription = this.rxStompService
-          //     .watch('/topic/'+ this.selectedVehicle['vin'])
-          //     .subscribe((message: Message) => {
-          //       let msg = {}
-          //       if (message.body != undefined) {
-          //         msg = JSON.parse(message.body)
-          //         console.log("Location :" + msg['latitude'] + '-' + msg['longitude'])
-          //       }
-          //       console.log(JSON.stringify(msg))
-          //       this.recentLat = 0
-          //       this.recentLong = 0
-          //       if (msg['latitude'] != undefined  && msg['longitude'] != undefined) {
-          //         this.recentLat = parseFloat(msg['latitude']);
-          //         this.recentLong = parseFloat(msg['longitude']);
-          //         this.addMarker(this.selectedVehicle.vin, this.recentLong, this.recentLat)
-          //         this.vehicleMap.setCamera({ zoom: 15, center: [this.recentLong, this.recentLat] });
-          //       }
-          //     });
-          // }
-          setTimeout(() => {
-            this.loadVehicleLocationMap();
-          }, 3000);
-        });
-      // }})
+
+        this.listOptions = {
+          ...this.listOptions,
+          list: resp
+        }
+
+        this.subscribeToVehicleLocation()
+
+        setTimeout(() => {
+          this.loadVehicleLocationMap();
+        }, 3000);
+      });
+
     })
   }
-  faluts(){
+  faluts() {
 
   }
   loadVehicleLocationMap(fromPaccarCard = false) {
-    let mapCenter = this.isPaccarCard ? [-81.449168, 35.1665817] : [73.52747, 18.74951];
+    let mapCenter = [73.52747, 18.74951];
     let mapId = fromPaccarCard ? 'geoFenceMap' : 'vehicleLocationMap';
     this.vehicleMap = new Atlas.Map(mapId, {
       center: mapCenter,
@@ -901,51 +869,45 @@ showFaults=false;
       this.rows = [{
         ...this.selectedVehicle
       }];
-      let filteredVeh  = this.vehicles.filter(veh => veh.vin == this.selectedVehicle.vin)
-    if(filteredVeh.length > 0){
-      this.addMarker(filteredVeh[0].vin, filteredVeh[0].longitude, filteredVeh[0].latitude)
-      this.vehicleMap.setCamera({ zoom: 15, center: [filteredVeh[0].longitude, filteredVeh[0].latitude] });
-    }
+      let filteredVeh = this.vehicles.filter(veh => veh.vin == this.selectedVehicle.vin)
+      if (filteredVeh.length > 0) {
+        this.addMarker(filteredVeh[0].vin, filteredVeh[0].longitude, filteredVeh[0].latitude)
+        this.vehicleMap.setCamera({ zoom: 15, center: [filteredVeh[0].longitude, filteredVeh[0].latitude] });
+      }
       //this.addMarker(this.selectedVehicle.vin,this.recentLat, this.recentLong);
     });
 
     this.vehicleMap.events.add('ready', () => {
-      if(this.isPaccarCard) {
-          //Create an HTML marker and add it to the map.
-          this.paccarVehicleMarker = new Atlas.HtmlMarker({
-            color: 'DarkBlue',
-            text: '',
-            position: [-81.449168, 35.1665817],
-            popup: new Atlas.Popup({
-                content: '<div style="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
-                pixelOffset: [0, -30]
-            })
-          });
+      // if (this.isPaccarCard) {
+      //   //Create an HTML marker and add it to the map.
+      //   this.paccarVehicleMarker = new Atlas.HtmlMarker({
+      //     color: 'DarkBlue',
+      //     text: '',
+      //     position: [-81.449168, 35.1665817],
+      //     popup: new Atlas.Popup({
+      //       content: '<div style="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
+      //       pixelOffset: [0, -30]
+      //     })
+      //   });
 
-          this.vehicleMap.markers.add(this.paccarVehicleMarker);
+      //   this.vehicleMap.markers.add(this.paccarVehicleMarker);
 
-          //Add a click event to toggle the popup.
-          this.vehicleMap.events.add('click',this.paccarVehicleMarker, () => {
-            this.paccarVehicleMarker.togglePopup();
-          });
-      }
+      //   //Add a click event to toggle the popup.
+      //   this.vehicleMap.events.add('click', this.paccarVehicleMarker, () => {
+      //     this.paccarVehicleMarker.togglePopup();
+      //   });
+      // }
     });
   }
 
   loadMap(event, currentRow) {
     this.selectedTripDetails = currentRow;
-    let vehicleId = this.isPaccarCard ? 60 : this.selectedVehicle.vehicleId;
+    let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getAllLocationsForVehicleSessionUsingGET(currentRow.trackingSessionId, vehicleId).subscribe(response => {
       console.log('SELECTED TRIP LOCATIONS===>', response);
       this.routeArr = response;
-      // })
-      if(this.isPaccarCard){
-        this.loadVehicleLocationMap(true);
-        this.getSpeedPoint(response);
-        this.showDots(this.chart)
-      }
-      else {
-        setTimeout(() => {
+
+      setTimeout(() => {
 
         this.map = new Atlas.Map('geoFenceMap', {
           center: [11.267991, 44.514372],
@@ -1107,7 +1069,7 @@ showFaults=false;
           // this.addMarker();
         });
       }, 100)
-    }
+
     }, (err) => {
       console.log(err);
       this.routeArr = [];
@@ -1116,51 +1078,71 @@ showFaults=false;
   }
   onSelectItem(event) {
     this.chasis_no = event.chassisNo;
-    console.log("check55555", event)
-   // this.intercom.getPersist('selectedVehicle')
-   if (event && event.vehicleId) {
-      //Get PACCAR vehicle card details
-      if(event.vehicleId === '64d09520964ac25af7d4f734') {
-        this.isPaccarCard = true;
-        this.selectedVehicle = event;
-        this.licenceNo = "-";
-        this.friendlyName = "";
+    // this.intercom.getPersist('selectedVehicle')
+    if (event && event.vehicleId) {
+      this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
+        if (this.topicSubscription != undefined) {
+          this.unSubscribeLiveLocation();
+        }
+        this.selectedVehicle = response[0];
+        //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+        //   this.PAGES = this.paginatedContent.length;
+        console.log(response, this);
+        this.getTripSessions();
+
+        this.subscribeToVehicleLocation();
+        this.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET(this.selectedVehicle.vin).subscribe(respd => {
+          this.selectedVehicle.friendlyName = respd.friendlyName;
+          this.selectedVehicle.licenceNo = respd.licenceNo
+
+        });
         if (this.activeSlide === 'Trips') {
           this.PAGES = 0;
           this.CURR_PAGE = 1;
           this.afterTabSelected('Trips');
         }
-      } else {
-        this.isPaccarCard = false;
-        this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-          if (this.topicSubscription != undefined) {
-            this.unSubscribeLiveLocation();
-          }
-          this.selectedVehicle = response[0];
-          //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-          //   this.PAGES = this.paginatedContent.length;
-          console.log(response, this);
-          this.getTripSessions();
+      });
 
-          this.subscribeToVehicleLocation();
-          this.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET(this.selectedVehicle.vin).subscribe(respd =>{
-            this.selectedVehicle.friendlyName=respd.friendlyName;
-            this.selectedVehicle.licenceNo=respd.licenceNo
-
-          });
-          if (this.activeSlide === 'Trips') {
-            this.PAGES = 0;
-            this.CURR_PAGE = 1;
-            this.afterTabSelected('Trips');
-          }
-        })
-      }
       if (this.activeSlide === 'Status') {
+        this.getVehicleCardsData(event);
         setTimeout(() => {
           this.loadVehicleLocationMap();
         }, 3000);
       }
     }
+  }
+
+
+  getVehicleCardsData(vehicleData) {
+    this.refreshData();
+    this.getVehicleHealthData(vehicleData);
+    this.getResolutionData(vehicleData);
+    this.getActiveFaultData(vehicleData);
+  }
+
+  refreshData(){
+    this.faultArray = [];
+    this.resolutionArray = [];
+    this.vehicleHealthArray = [];
+  }
+
+  getActiveFaultData(vehicleData) {
+    this.fleetResourceService.getActiveFaultsByVINUsingGET(vehicleData.vin).subscribe(res => {
+      this.faultArray = res.activeFaultsDTO;
+    })
+  }
+
+  getResolutionData(vehicleData) {
+    this.fleetResourceService.getResolutionByVinUsingGET(vehicleData.vin).subscribe(res => {
+      this.resolutionArray = res.resolutionDtoList;
+    })
+  }
+
+  getVehicleHealthData(vehicleData) {
+    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe(res => {
+      this.vehicleHealthArray = res.healthAspects;
+
+    })
   }
 
   getDistance() {
@@ -1185,30 +1167,30 @@ showFaults=false;
   }
 
   getTripSessions() {
-    let vehicleId = this.isPaccarCard ? 60 : this.selectedVehicle.vehicleId;
+    this.content = [];
+    this.dataSource = [];
+    let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
       console.log('trip sessions', response);
-      if(this.isPaccarCard){
-      response.content = response.content.filter(x => x.trackingSessionId === 565)
-    }
+
       this.content = response.content.map(x => {
         return {
-          'Trip Name': this.isPaccarCard ? 'Trip_2433' : `Trip_${x.trackingSessionId}`,
+          'Trip Name': `Trip_${x.trackingSessionId}`,
           'Distance in Km': this.uptoTwoDecimalData(x.distance),
           'Duration in Hrs': x.durationHours,
           'Avg Speed kph': x.avgSpeed,
           'trackingSessionId': x.trackingSessionId,
-          'Status': this.isPaccarCard ? 'COMPLETED' : x.sessionStatus,
+          'Status': x.sessionStatus,
           'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
           'End Time': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
-          'FuelConsumption':x.fuelConsumption,
-          'Alerts':x.alerts,
+          'FuelConsumption': x.fuelConsumption,
+          'Alerts': x.alerts,
           'Driver Name': x.driverName,
           'Trip Score': x.tripScore
         };
       });
       this.selectedTripDetails = this.content[0];
-      console.log("selected fuel",this.selectedTripDetails)
+      console.log("selected fuel", this.selectedTripDetails)
       //   this.content.sort((a,b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       //this.content.sort((a,b) => b.data.createdOn.localeCompare(a.data.createdOn));
       this.dataSourceForSort = this.content;
@@ -1235,7 +1217,7 @@ showFaults=false;
     this.activeSlide = tab;
     if (tab === 'Trips') {
       this.getTripSessions();
-      this.getFaultCount();
+      // this.getFaultCount();
       if (this.topicSubscription) {
         this.unSubscribeLiveLocation()
       }
@@ -1243,6 +1225,7 @@ showFaults=false;
     }
     else if (tab === 'Status') {
       this.subscribeToVehicleLocation();
+      this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {
         this.loadVehicleLocationMap();
 
@@ -1260,10 +1243,10 @@ showFaults=false;
     }
     this.deviceUpdateResourceService.generateDownloadURLForBlobUsingPUT(blobDetailsReqDTO).subscribe((resp: any) => {
       console.log('getSasTokenForBlobFile response', resp);
-      this.selectedBlobFileUrl = resp.blobUrl+'?'+resp.sastoken;
+      this.selectedBlobFileUrl = resp.blobUrl + '?' + resp.sastoken;
       this.selectedBlobFileType = this.getFileType(blob.fileName);
       this.selectedBlobFileName = blob.extractedFileName;
-      if(this.isVideo(this.selectedBlobFileType)) {
+      if (this.isVideo(this.selectedBlobFileType)) {
         const videoElement = document.querySelector('video') as HTMLVideoElement;
         if (videoElement) {
           videoElement.load();
@@ -1274,7 +1257,7 @@ showFaults=false;
         this.fetchOtherFileContents();
       }
       this.showContents = true;
-    },(error: any) => {
+    }, (error: any) => {
       console.log('getSasTokenForBlobFile API error', error);
     });
   }
@@ -1285,7 +1268,7 @@ showFaults=false;
       this.blobFilesOfVehicle = resp.blobDetailDTOList;
       this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
         const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
-        
+
         const fileType = this.getFileType(extractedFileName);
         let imageUrl;
         if (this.isImage(fileType)) {
@@ -1302,7 +1285,7 @@ showFaults=false;
         ...this.listOptionsForFiles,
         list: this.blobFilesOfVehicle
       };
-    },(error: any) => {
+    }, (error: any) => {
       console.log('getBlobFilesOfVehicle API error', error);
     });
   }
@@ -1334,7 +1317,7 @@ showFaults=false;
     const lowerCaseFileType = fileType.toLowerCase();
     return imageFileTypes.some(type => lowerCaseFileType.includes(type));
   }
-  
+
   isVideo(fileType: string): boolean {
     const videoFileTypes = ['mp4', 'webm', 'ogg', 'avi', 'mkv'];
     const lowerCaseFileType = fileType.toLowerCase();
@@ -1383,12 +1366,12 @@ showFaults=false;
     }
   }
 
-  showFromCalendar(){
+  showFromCalendar() {
     this.showCal2 = false;
     this.showCal = !this.showCal;
   }
 
-  showToCalendar(){
+  showToCalendar() {
     this.showCal = false;
     this.showCal2 = !this.showCal2;
   }
@@ -1509,10 +1492,10 @@ showFaults=false;
           TOASTER_TYPES.SUCCESS);
     },
 
-    (error: any) => {
-      this.intercom.showToaster('Data Not Found',
-      'Currently there is no data in Trip Details to download! Please try again later.', TOASTER_TYPES.ERROR);
-    });
+      (error: any) => {
+        this.intercom.showToaster('Data Not Found',
+          'Currently there is no data in Trip Details to download! Please try again later.', TOASTER_TYPES.ERROR);
+      });
   }
 
   startCSVDownload(csv) {
@@ -2062,13 +2045,13 @@ showFaults=false;
     return (Math.round(num * 100) / 100).toFixed(2);
   }
 
-  getFaultCount(){
-    this.trackVehicleControllerService.getAllFaultsUsingGET(this.selectedVehicle.vehicleId).subscribe((response: any) => {
-      this.faultCount = response;
-    })
-  }
+  // getFaultCount() {
+  //   this.trackVehicleControllerService.getAllFaultsUsingGET(this.selectedVehicle.vehicleId).subscribe((response: any) => {
+  //     this.faultCount = response;
+  //   })
+  // }
 
-  redirectToTripDetails(){
+  redirectToTripDetails() {
     console.log("clicked")
     this.router.navigate(['screens/trip-mgmt/trip-details']);
   }
