@@ -1,8 +1,7 @@
-import { AfterViewInit, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {  Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DriverScoreControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasService from 'azure-maps-rest';
-declare let FullscreenControl;
 
 @Component({
   selector: 'lib-trips-details-screen',
