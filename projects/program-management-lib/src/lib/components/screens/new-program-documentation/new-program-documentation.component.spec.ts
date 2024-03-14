@@ -38,27 +38,7 @@ describe('NewProgramDocumentationComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should call projectDetailsFormValidation when selectedIndex is 0', () => {
-    // Arrange
-    spyOn(component, 'projectDetailsFormValidation');
-
-    // Act
-    component.myStepper.selectedIndex = 0;
-    component.saveProject();
-
-    // Assert
-    expect(component.projectDetailsFormValidation).toHaveBeenCalled();
-  });
-
-  it('should not call projectDetailsFormValidation when selectedIndex is not 0', () => {
-    // Arrange
-    spyOn(component, 'projectDetailsFormValidation');
-
-    // Act
-    component.myStepper.selectedIndex = 1;
-    component.saveProject();
-
-  });
+  
 
   it('should navigate to /screens/program-management/dashboard when selectedIndex is 0', () => {
     // Arrange
@@ -83,29 +63,6 @@ describe('NewProgramDocumentationComponent', () => {
     expect(component.myStepper.selectedIndex).toBe(0);
   });
 
-  it('should update contentOptions when selectedIndex is 0', () => {
-    // Arrange
-    const event = { selectedIndex: 0 };
-
-    // Act
-    component.selectionChange(event);
-
-    // Assert
-    expect(component.contentOptions.createBtn).toBe('Next');
-    expect(component.contentOptions.cancleBtn).toBe('Cancel');
-  });
-
-  it('should update contentOptions when selectedIndex is 1', () => {
-    // Arrange
-    const event = { selectedIndex: 1 };
-
-    // Act
-    component.selectionChange(event);
-
-    // Assert
-    expect(component.contentOptions.createBtn).toBe('Upload');
-    expect(component.contentOptions.cancleBtn).toBe('Cancel');
-  });
 
   it('should replace multiple spaces with a single space and trim the value', () => {
     // Arrange

@@ -165,7 +165,7 @@ export class NewProgramDocumentationComponent implements OnInit {
       if (d?.data === "success") {
         this.documentName = this.firstFormGroup.controls['documentName'].value;
         this.version = this.firstFormGroup.controls['documentVersion'].value;
-        const fileType: any = 'BINARY_FILE'
+        const fileType: any = 'DOCUMENT_FILE'
         const uploadReq = {
           blobPath: `${this.data.programName}-${this.documentName}-${this.version}`,
           fileType: fileType,
@@ -201,7 +201,7 @@ export class NewProgramDocumentationComponent implements OnInit {
                     programId: this.data.programId,
                     documentUrl: x.fileStorageUrl,
                     fileSource: 'AZURE_BLOB_STORAGE',
-                    fileType: "BINARY_FILE",
+                    fileType: "DOCUMENT_FILE",
                     isActive: true,
                     size: this.documentFile.size,
                     name: this.firstFormGroup.controls['documentName'].value,
