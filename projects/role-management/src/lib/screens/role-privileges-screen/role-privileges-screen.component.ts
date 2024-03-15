@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
-import { UserResourceService, AccountResourceService } from "api-lib";
+import { UserResourceService, AccountResourceService, PageOfIRoleDetails } from "api-lib";
 import {
   IntercomService,
   COMPONENT_STATE,
@@ -9,13 +9,14 @@ import {
   MenuService,
   UserAuthority,
 } from "common-lib";
+import { Subscription } from "rxjs";
 
 @Component({
   selector: "lib-role-privileges-screen",
   templateUrl: "./role-privileges-screen.component.html",
   styleUrls: ["./role-privileges-screen.component.scss"],
 })
-export class RolePrivilegesScreenComponent implements OnInit {
+export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   tabs = [];
   roleInfo: any;
   selectedRole: any;
@@ -24,6 +25,9 @@ export class RolePrivilegesScreenComponent implements OnInit {
   activeTab;
   showPermissions = false;
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  
   listOptions = {
     sortKeys: ["name"],
     sortLabels: ["Role"],
@@ -56,7 +60,15 @@ export class RolePrivilegesScreenComponent implements OnInit {
     public menuService: MenuService
   ) {}
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getRoles();
+    });
     // const createAuthority = 'roles:create-role';
     // const editAuthority = 'roles:update-role';
     // this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
@@ -71,7 +83,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.intercom.setSelectedModule("role-mgmt");
 
     // Roles Sidebar Data
-    this.getRoles();
+    //this.getRoles();
   }
 
   // hasAuthority(authority: string): boolean {
@@ -81,10 +93,16 @@ export class RolePrivilegesScreenComponent implements OnInit {
   // }
 
   getRoles() {
-    this.userService.getAllRolesUsingGET().subscribe(
-      (roles) => {
+    console.log("customer id", this.selectedCustomerId);
+    this.userService.getAllRolesForCustomerUsingGET(this.selectedCustomerId).subscribe(
+      (data : PageOfIRoleDetails) => {
         // Fetching All Rows for Sidebar
+        let roles;
+        console.log("roles coming from backend before", data);
+        roles = data.content;
+        console.log("roles coming from backend after", roles);
         this.rolesList = roles.sort((a, b) => a.name.localeCompare(b.name));
+        console.log("roleslist coming from backend after", this.rolesList);
 
         // if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
         //   console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
