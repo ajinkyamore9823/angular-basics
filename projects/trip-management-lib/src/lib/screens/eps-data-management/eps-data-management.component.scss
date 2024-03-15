@@ -1,0 +1,15 @@
+@import './../data-management/data-management.component.scss';
+
+.custom-container {
+  background-color: #202C33;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
+  margin: 20px;
+  border-radius: 8px;
+  padding: 15px;
+  height: auto;
+}
+
+.delete-button {
+  color: rgb(191, 92, 92);
+}

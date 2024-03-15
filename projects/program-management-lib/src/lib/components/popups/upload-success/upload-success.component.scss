@@ -1,0 +1,31 @@
+.upload-success-block{
+    border: solid 1px#C1D82F;
+    border-radius: 20px; 
+    background-color: #202E38; 
+    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    padding: 1em 4em;
+    color: #FFF; 
+    position: relative;
+    overflow-y: auto;
+    width: 462px;
+    height: 270px;
+}
+
+.success-img{
+    margin-top: 20px;
+    margin-left: 125px;
+}
+
+.success-text{
+    margin-top: 30px;
+    margin-left: 20px;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.success-text-2{
+    margin-top: 20px;
+    margin-left: 40px;
+    font-size: 30px;
+    font-weight: 400;
+}

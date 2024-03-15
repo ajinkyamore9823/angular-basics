@@ -216,3 +216,16 @@ input:disabled,
 	color: red;
 	background-color: transparent;
 }
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;
+    background-color: transparent !important;
+    color: #fff !important; 
+}
+
+input:-webkit-autofill {
+    -webkit-text-fill-color: #fff !important;
+}
