@@ -97,7 +97,7 @@ export class BinaryFileDetailsResourceService {
            headers = headers.set('Content-Type', httpContentTypeSelected);
        }
 
-       return this.httpClient.post<BinaryFileUploadRespDTO>(`http://localhost:8080/services/packaging/api/binary-file-upload`,
+       return this.httpClient.post<BinaryFileUploadRespDTO>(`${this.basePath}/api/binary-file-upload`,
            uploadReqDTO,
            {
                withCredentials: this.configuration.withCredentials,
@@ -302,7 +302,7 @@ export class BinaryFileDetailsResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<BinaryFileDetails>>(`http://localhost:8080/services/packaging/api/get-all-binaryfile/${encodeURIComponent(String(customerId))}`,
+        return this.httpClient.get<Array<BinaryFileDetails>>(`${this.basePath}/api/get-all-binaryfile/${encodeURIComponent(String(customerId))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
