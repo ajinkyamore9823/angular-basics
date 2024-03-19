@@ -3,7 +3,7 @@
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
       <div class="tab-inner-div">
-        <button mat-flat-button class="btn-back" (click)="onCreateTripClick()">
+        <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
           Back
         </button>
         <button class="primary-button" (click)="onCreateTripClick()">
@@ -18,7 +18,7 @@
     <div class="trip-details">
       <div class="trip-title">
         Trip Details
-        <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+        <img (click)="goToEditTripDetails()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
        </div>
       <div class="details-section remove-bottom-border">
         <div class="section-inner remove-left-border">

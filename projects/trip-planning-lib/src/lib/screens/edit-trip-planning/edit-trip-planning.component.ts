@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 
 
@@ -86,7 +87,7 @@ export class EditTripPlanningComponent implements OnInit {
     { value: "25" },
   ];
 
-  constructor() { }
+  constructor(private route: Router) { }
 
   ngOnInit(): void {
     this.filteredOptions = this.options;
@@ -94,10 +95,19 @@ export class EditTripPlanningComponent implements OnInit {
 
   public onCreateTripClick() {}
 
-  filterOptions() {
-    this.filteredOptions = this.options.filter(option =>
-      option.name.toLowerCase().includes(this.searchText.toLowerCase()) ||
-      option.description.toLowerCase().includes(this.searchText.toLowerCase())
+  public goToEditTripDetails() {
+    const reqData = {};
+    this.route.navigate(
+      ['/screens/trip-planning/edit-trip-details'],
+      { queryParams: reqData }
+    );
+  }
+
+  public goToDashboardPlanningTrip() {
+    const reqData = {};
+    this.route.navigate(
+      ['/screens/trip-planning/dashboard-planned-trip'],
+      { queryParams: reqData }
     );
   }
 

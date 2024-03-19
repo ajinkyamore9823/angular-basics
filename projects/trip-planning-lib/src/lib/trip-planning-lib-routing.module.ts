@@ -4,12 +4,14 @@ import { TripPlanningComponent } from './screens/trip-planning/trip-planning.com
 import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/dashboard-planned-trip.component';
 import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-trip-planning.component';
+import { EditTripDetailsComponent } from './screens/edit-trip-details/edit-trip-details.component';
 
 const routes: Routes = [
   { path: 'assign-trip', component: TripPlanningComponent },
   { path: 'dashboard-planned-trip', component: DashboardPlannedTripComponent },
   { path: 'assign-driver', component: TripAssignDriverComponent },
-  { path: 'edit-trip', component:  EditTripPlanningComponent},
+  { path: 'edit-trip-vehicle-details', component:  EditTripPlanningComponent},
+  { path: 'edit-trip-details', component:  EditTripDetailsComponent},
 ];
 
 @NgModule({
