@@ -155,13 +155,10 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   }
 
   onEditClick(row) {
-    // const reqData = {
-    //   vin: innerRow.vin,
-    //   makeAndModel: innerRow.make + ' ' + innerRow.model,
-    //   tripId: row.tripId
-    // };
-    console.log('row',row);
-    const reqData = {};
+    const reqData = {
+      tripId: row?.tripId,
+      
+    };
     this.route.navigate(
       ['/screens/trip-planning/edit-trip-vehicle-details'],
       { queryParams: reqData }
