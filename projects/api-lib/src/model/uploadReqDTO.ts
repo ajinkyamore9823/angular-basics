@@ -1,6 +1,6 @@
 /**
- * device management API
- * device management API documentation
+ * packaging API
+ * packaging API documentation
  *
  * OpenAPI spec version: 0.0.1
  * 
@@ -11,17 +11,42 @@
  */
 
 
-export interface UploadReqDTO {
-    createdOn?: Date;
-    customerId?: number;
+export interface UploadReqDTO { 
+    /**
+     * Path in Azure where file get's upload
+     */
+    blobPath: string;
+    /**
+     * mapped customerId with binary file 
+     */
+    customerId: number;
+    /**
+     * Uploading file size provided by the frontend 
+     */
+    fileSize: number;
+    /**
+     * Which type of file uploading. 
+     */
     fileType: UploadReqDTO.FileTypeEnum;
+    /**
+     * Provided by frontend the file that we are trying to upload 
+     */
     filename: string;
-    referenceDataFileType?: string;
+    signingAgent?: UploadReqDTO.SigningAgentEnum;
 }
 export namespace UploadReqDTO {
-    export type FileTypeEnum = 'DEVICE_TYPE' | 'DEVICE_HIERARCHY';
+    export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE' | 'BINARY_FILE';
     export const FileTypeEnum = {
-        TYPE: 'DEVICE_TYPE' as FileTypeEnum,
-        HIERARCHY: 'DEVICE_HIERARCHY' as FileTypeEnum
+        CONTENTFILE: 'CONTENT_FILE' as FileTypeEnum,
+        PACKAGEFILE: 'PACKAGE_FILE' as FileTypeEnum,
+        DDFILE: 'DD_FILE' as FileTypeEnum,
+        SWBUNDLEFILE: 'SW_BUNDLE_FILE' as FileTypeEnum,
+        BINARYFILE: 'BINARY_FILE' as FileTypeEnum
+    };
+    export type SigningAgentEnum = 'CLIENT_SIGNED' | 'SERVER_SIGNED' | 'NO_SIGNING';
+    export const SigningAgentEnum = {
+        CLIENTSIGNED: 'CLIENT_SIGNED' as SigningAgentEnum,
+        SERVERSIGNED: 'SERVER_SIGNED' as SigningAgentEnum,
+        NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
     };
 }

@@ -61,52 +61,52 @@ export class BinaryFileDetailsResourceService {
     }
 
 
-    /**
+   /**
      * File upload Request
-     * This API endpoint will prepare the File Storage URL and SAS Token  Here are generating url according to the 
+     * This API endpoint will prepare the File Storage URL and SAS Token to upload the binary  Generating URL and SAS Token on the basis for blobPath and file name provided
      * @param uploadReqDTO uploadReqDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
-    public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
-    public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+   public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'body', reportProgress?: boolean): Observable<BinaryFileUploadRespDTO>;
+   public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<BinaryFileUploadRespDTO>>;
+   public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<BinaryFileUploadRespDTO>>;
+   public createFlUpldReqUsingPOST(uploadReqDTO: UploadReqDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
-        if (uploadReqDTO === null || uploadReqDTO === undefined) {
-            throw new Error('Required parameter uploadReqDTO was null or undefined when calling createFlUpldReqUsingPOST.');
-        }
+       if (uploadReqDTO === null || uploadReqDTO === undefined) {
+           throw new Error('Required parameter uploadReqDTO was null or undefined when calling createFlUpldReqUsingPOST.');
+       }
 
-        let headers = this.defaultHeaders;
+       let headers = this.defaultHeaders;
 
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
+       // to determine the Accept header
+       let httpHeaderAccepts: string[] = [
+           '*/*'
+       ];
+       const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+       if (httpHeaderAcceptSelected != undefined) {
+           headers = headers.set('Accept', httpHeaderAcceptSelected);
+       }
 
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
+       // to determine the Content-Type header
+       const consumes: string[] = [
+           'application/json'
+       ];
+       const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+       if (httpContentTypeSelected != undefined) {
+           headers = headers.set('Content-Type', httpContentTypeSelected);
+       }
 
-        return this.httpClient.post<BinaryFileUploadRespDTO>(`${this.basePath}/api/binary-file-upload`,
-            uploadReqDTO,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
+       return this.httpClient.post<BinaryFileUploadRespDTO>(`http://localhost:8080/api/binary-file-upload`,
+           uploadReqDTO,
+           {
+               withCredentials: this.configuration.withCredentials,
+               headers: headers,
+               observe: observe,
+               reportProgress: reportProgress
+           }
+       );
+   }
 
     /**
      * To update isActive of Binary File Details as false
@@ -270,5 +270,48 @@ export class BinaryFileDetailsResourceService {
             }
         );
     }
+
+    /**
+     * To get all BinaryFileDetails by Customer id
+     * This API endpoint will fetch all the records BinaryFileDetails through customerId.
+     * @param customerId customerId
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllBinaryFileDetailsByCustomerIdUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<BinaryFileDetails>>;
+    public getAllBinaryFileDetailsByCustomerIdUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<BinaryFileDetails>>>;
+    public getAllBinaryFileDetailsByCustomerIdUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<BinaryFileDetails>>>;
+    public getAllBinaryFileDetailsByCustomerIdUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllBinaryFileDetailsByCustomerIdUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<BinaryFileDetails>>(`http://localhost:8080/api/get-all-binaryfile/${encodeURIComponent(String(customerId))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+
 
 }
