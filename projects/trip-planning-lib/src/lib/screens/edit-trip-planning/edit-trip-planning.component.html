@@ -1,0 +1,123 @@
+<base-layout [pageTitle]="'Trip Management'" [breadcrumb]="'Trip Management > Trip Dashboard > Trip Name'">
+
+  <section class="edit-trip-planning">
+    <div class="tab-outer-div">
+      <div class="tab-inner-div">
+        <button mat-flat-button class="btn-back" (click)="onCreateTripClick()">
+          Back
+        </button>
+        <button class="primary-button" (click)="onCreateTripClick()">
+          Update
+        </button>
+      </div>
+      <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+        [activeSlide]="activeSlide">
+      </tabs>
+    </div>
+
+    <div class="trip-details">
+      <div class="trip-title">
+        Trip Details
+        <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+       </div>
+      <div class="details-section remove-bottom-border">
+        <div class="section-inner remove-left-border">
+          <span>Trip Name</span>
+          <p>Delivery of XYZ Material</p>
+        </div>
+        <div class="section-inner">
+          <span>Start Location</span>
+          <p>Pune</p>
+        </div>
+        <div class="section-inner">
+          <span>Destination</span>
+          <p>Mumbai</p>
+        </div>
+        <div class="section-inner remove-border-right">
+          <span>Trip Status</span>
+          <p>On-going | Live tracking on</p>
+        </div>
+      </div>
+      <div class="details-section">
+        <div class="section-inner remove-left-border">
+          <span>Trip Start Date</span>
+          <p>Aug 03, 2024, 14:30</p>
+        </div>
+        <div class="section-inner">
+          <span>Trip End Date</span>
+          <p>Aug 07, 2024, 14:30</p>
+        </div>
+        <div class="section-inner">
+          <span>Total Vehicle</span>
+          <p>6</p>
+        </div>
+        <div class="section-inner remove-border-right">
+
+        </div>
+      </div>
+
+      <div class="trip-title mt-30">
+        Vehicles & Drivers
+        <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+      </div>
+
+      <div class="table-container">
+        <div class="table-wrapper-trip-dashboard" #wrapper>
+
+          <ngx-datatable #myTable 
+                         class="bootstrap" 
+                         [columnMode]="ColumnMode.force" 
+                         [headerHeight]="50" 
+                         [footerHeight]="50"
+                         [rows]="rows" 
+                         rowHeight="auto" 
+                         columnWidth="30px"
+                         [messages]="{emptyMessage: 'No vehicle data available'}">
+
+            <ngx-datatable-column prop="makeModel" name="Make & Model" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="registrationNo" name="Registration No" [width]="10" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="vin" name="Vin" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <div class="col-12 dot-status">
+                  <span class=""> {{value}} </span>
+                </div>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="driverScore" name="Driver Score" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="driver" name="Driver" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+              <!-- <ng-template let-row="row" ngx-datatable-cell-template>
+              <mat-select >
+                <mat-select-trigger>
+                  <div class="selected-items">
+                    <div class="header1">Header 1</div>
+                    <div class="header2">Header 2</div>
+                  </div>
+                </mat-select-trigger>
+                <input matInput type="text" [(ngModel)]="searchText" placeholder="Search">
+                <mat-option *ngFor="let item of filteredOptions" [value]="item">
+                  <div class="option-item">{{ item.name }}</div>
+                  <div class="option-item">{{ item.description }}</div>
+                </mat-option>
+              </mat-select>
+            </ng-template> -->
+
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+      </div>
+    </div>
+  </section>
+</base-layout>
