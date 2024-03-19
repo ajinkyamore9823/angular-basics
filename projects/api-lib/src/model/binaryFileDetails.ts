@@ -27,6 +27,7 @@ export interface BinaryFileDetails {
      * Recording time instant when software file uploaded. default: now().
      */
     createdOn: Date;
+    customerId?: number;
     /**
      * Size of the software file in bytes.
      */
@@ -40,6 +41,7 @@ export interface BinaryFileDetails {
      * Software file URL as per the storage source.
      */
     fileUrl?: string;
+    hashCode?: string;
     id: number;
     isActive?: boolean;
     /**
