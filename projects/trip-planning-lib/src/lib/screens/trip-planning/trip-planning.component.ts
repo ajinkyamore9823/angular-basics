@@ -9,6 +9,8 @@ import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
+import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
+import { MatStepper } from "@angular/material/stepper";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -17,42 +19,43 @@ declare let FullscreenControl;
   selector: "lib-trip-planning",
   templateUrl: "./trip-planning.component.html",
   styleUrls: ["./trip-planning.component.scss"],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: {displayDefaultIndicatorType: false},
+    },
+  ],
 })
 export class TripPlanningComponent implements OnInit {
-  vehicleForm: FormGroup;
+  @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
+  @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;
+  @ViewChild("tripEndDateTime") tripEndDateTime: any;
+  @ViewChild("ndgFPg") elPagination: any;
+  @ViewChild('stepper') private myStepper: MatStepper;
+
+  selectedStep = 0;
+  vehicleForm: FormGroup;
+  secondForm:FormGroup;
   showCal = false;
-
-
   allGeofenceMap: Atlas.Map;
   isFindBtnClick = false;
-
-
-  @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
-  showCalReturn = false;
-
+  showCalForEndDate = false;
   fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString(
     "en-US",
     { hour12: true }
   );
-  fromDateReturn: any = new Date(
-    new Date().getTime() + 5 * 60000
-  ).toLocaleString("en-US", { hour12: true });
-
+  tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
   isCompValid: boolean = false;
   isCompValidReturn = false;
   filterCarType = false;
-  isListView: boolean = false;
+  isListView: boolean = true;
   mainContentOptions = {
     tabs: ["Trip Planning"],
   };
   totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
-
-  @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
-  @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
-
   mapSearchURL: any;
   selectedPickupData;
   selectedDropData;
@@ -62,7 +65,6 @@ export class TripPlanningComponent implements OnInit {
   PAGES = 0;
   selectedPageSize = 10;
   ColumnMode = ColumnMode;
-  @ViewChild("ndgFPg") elPagination: any;
   searchText;
   pageSizeOptions = [
     { value: "5" },
@@ -109,19 +111,23 @@ export class TripPlanningComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
+    this.getMasterFilter();
+    this.getVinList();
 
   }
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [{value: this.typeCar, disabled:true}, Validators.required],
-      journeyType: [{value: this.typeOneWay, disabled:true}, Validators.required],
+      vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
+      journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
+
+    this.secondForm = this.formBuilder.group({});
   }
 
   createFilterArr() {
@@ -140,6 +146,7 @@ export class TripPlanningComponent implements OnInit {
   onInputChange(e) {
     this.searchText = e;
     if (!e.length) {
+      this.CURR_PAGE = 1;
       this.getVinList();
     }
 
@@ -160,7 +167,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   showFromCalendarForReturn() {
-    this.showCalReturn = !this.showCalReturn;
+    this.showCalForEndDate = !this.showCalForEndDate;
   }
 
   afterTabSelected(e) {
@@ -196,17 +203,17 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
-  afterDateSelectedForReturn(date) {
-    this.fromDateReturn = date;
+  afterDateSelectedForEnd(date) {
+    this.tripEndDate = date;
 
-    if (this.fromDateReturn < new Date()) {
+    if (this.tripEndDate < new Date()) {
       this.intercom.showToaster(
         "Invalid Date",
         "Past Date/Time Selected!\n Please select a valid start date!",
         TOASTER_TYPES.ERROR
       );
-      this.fromDateReturn = null;
-      this.fromDateTimeReturn.clearDateTime();
+      this.tripEndDate = null;
+      this.tripEndDateTime.clearDateTime();
       return;
     }
   }
@@ -219,12 +226,22 @@ export class TripPlanningComponent implements OnInit {
 
     if (this.vehicleForm.valid) {
       // if user selected same location for start location and Drop location - show error message
-      
-      this.getMasterFilter();
-      this.getVinList();
+      console.log('this.myStepper ---------> ',this.myStepper.selectedIndex);
+      this.myStepper.next();
+      this.selectedStep = this.myStepper.selectedIndex
     } else {
       this.vehicleForm.markAllAsTouched();
     }
+  }
+
+  onBackClick(){
+    this.myStepper.previous();
+    this.selectedStep = this.myStepper.selectedIndex
+
+  }
+
+  onCancelClick(){
+    this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
   }
 
   toggleSelection(event, element, parentObj, ind) {
@@ -479,10 +496,10 @@ export class TripPlanningComponent implements OnInit {
         const filterString = filterKeys.map(key => {
           if (Array.isArray(filter[key])) {
             const values = filter[key].map(value => {
-              if(!this.allFilterNameArray.includes(value)){
-               return `"${value}"`
+              if (!this.allFilterNameArray.includes(value)) {
+                return `"${value}"`
               }
-              }).join(",");
+            }).join(",");
             return `{"${key}":{"$in":[${values}]}}`;
           } else {
             const value = filter[key].charAt(0).toUpperCase() + filter[key].slice(1);
@@ -722,6 +739,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   searchBtnClick() {
+    this.CURR_PAGE = 1;
     this.getVinList();
   }
 
