@@ -2,10 +2,10 @@
 border-radius: 8px; padding: 15px; height: auto;">
 
   <div style="padding-left: 15px; padding-right: 15px;">
-    <div style="margin-right: 1px;">Vehicle</div>
+    <div style="margin-right: 1px;">Vehicle ID</div>
     <div style="display: flex;">
       <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
-        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'title'" [value]="selectedBatteryTitle"
+        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'dataSetId'" [value]="datasetId"
         (afterSelected)="onDatasetChange($event)">
       </app-dropdown>
     </div>
@@ -19,7 +19,7 @@ border-radius: 8px; padding: 15px; height: auto;">
           Training Data
         </div>
         <div class="custom-row" *ngFor="let data of trainingData">
-          <label class="checkbox-container">{{data}}
+          <label class="checkbox-container">{{data | hideExtension}}
             <input type="checkbox" [(ngModel)]="trainCheckbox[data]">
             <span class="checkmark"></span>
           </label>
@@ -40,7 +40,7 @@ border-radius: 8px; padding: 15px; height: auto;">
           Available Data
         </div>
         <div class="custom-row" *ngFor="let data of allData">
-          <label class="checkbox-container">{{data}}
+          <label class="checkbox-container">{{data | hideExtension}}
             <input type="checkbox" [(ngModel)]="allCheckbox[data]">
             <span class="checkmark"></span>
           </label>
@@ -60,7 +60,7 @@ border-radius: 8px; padding: 15px; height: auto;">
           Testing Data
         </div>
         <div class="custom-row" *ngFor="let data of testData">
-          <label class="checkbox-container">{{data}}
+          <label class="checkbox-container">{{data | hideExtension}}
             <input type="checkbox" [(ngModel)]="testCheckbox[data]">
             <span class="checkmark"></span>
           </label>
