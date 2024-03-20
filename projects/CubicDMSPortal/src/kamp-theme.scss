@@ -1,0 +1,31 @@
+.kamp-primary-button {
+  color: #ffffff;
+  background-color: #42A5F5;
+  border: 1px solid #42A5F5;
+  letter-spacing: 1px;
+  height: 40px;
+  min-width: 110px;
+  border-radius: 4px;
+  padding: 5px 25px;
+  cursor: pointer;
+}
+
+.kamp-primary-button:disabled,
+.kamp-primary-button[disabled] {
+  border: 1px solid #999999;
+  background-color: #cccccc;
+  color: #666666;
+}
+
+
+.kamp-secondary-button {
+  color: #ffffff;
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  letter-spacing: 1px;
+  height: 40px;
+  min-width: 110px;
+  border-radius: 4px;
+  padding: 5px 25px;
+  cursor: pointer;
+}
