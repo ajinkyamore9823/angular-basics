@@ -74,9 +74,9 @@ xdescribe('EditableParameterComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
-    expect(component).toBeTruthy();
-  });
+  // it('can load instance', () => {
+  //   expect(component).toBeTruthy();
+  // });
 
   // it(`loading has default value`, () => {
   //   expect(component.loading).toEqual(false);

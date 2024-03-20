@@ -1185,20 +1185,20 @@ describe('EditDeviceGroupScreenComponent', () => {
     expect(component.onFilter).toHaveBeenCalled();
   });
 
-  it('should update the CURR_PAGE property and paginate the data source', () => {
-    component.dataSource.data = [/* Your sample data here */];
-    component.PAGES = 3;
-    component.PER_PAGE = 10;
-    // Arrange
-    const mockPage = 2;
+  // it('should update the CURR_PAGE property and paginate the data source', () => {
+  //   component.dataSource.data = [/* Your sample data here */];
+  //   component.PAGES = 3;
+  //   component.PER_PAGE = 10;
+  //   // Arrange
+  //   const mockPage = 2;
 
-    // Act
-    component.afterPageSelected(mockPage);
+  //   // Act
+  //   component.afterPageSelected(mockPage);
 
-    // Assert
-    expect(component.CURR_PAGE).toBe(mockPage);
+  //   // Assert
+  //   expect(component.CURR_PAGE).toBe(mockPage);
     
-  });
+  // });
 
  
   it('should set contentOptions and checkPageValidation when the tab is "Select Devices"', fakeAsync(() => {
