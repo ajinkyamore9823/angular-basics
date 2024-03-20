@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
+import { PlanTripControllerService } from 'api-lib';
 
 
 interface Option {
@@ -65,13 +66,15 @@ export class EditTripPlanningComponent implements OnInit {
       'driver': "James"
     }];
   public rows1 = [];
-  options: Option[] = [
+  public options: Option[] = [
     { name: 'Option 1', description: 'Description 1' },
     { name: 'Option 2', description: 'Description 2' },
     // Add more options as needed
   ];
-  filteredOptions: Option[] = [];
-  searchText = '';
+  public filteredOptions: Option[] = [];
+  public searchText = '';
+  public data: any;
+  public tripDetails:any = [];
 
 
   // table config
@@ -87,17 +90,38 @@ export class EditTripPlanningComponent implements OnInit {
     { value: "25" },
   ];
 
-  constructor(private route: Router) { }
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private planTripService: PlanTripControllerService) {
 
-  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      if (params) {
+        this.data = { ...params };
+      }
+    });
+  }
+
+  public ngOnInit(): void {
+    this.getTripDetailsByTripId(this.data.tripId);
     this.filteredOptions = this.options;
   }
 
-  public onCreateTripClick() {}
+
+  // get trip details by trip id
+  public getTripDetailsByTripId(tripId) {
+    this.planTripService.getTripByTripIdUsingGET(tripId).subscribe(res => {
+      this.tripDetails = res;
+    })
+  }
+
+  public onCreateTripClick() { }
 
   public goToEditTripDetails() {
-    const reqData = {};
-    this.route.navigate(
+    const reqData = {
+      tripId: this.data.tripId,  
+    };
+    this.router.navigate(
       ['/screens/trip-planning/edit-trip-details'],
       { queryParams: reqData }
     );
@@ -105,7 +129,7 @@ export class EditTripPlanningComponent implements OnInit {
 
   public goToDashboardPlanningTrip() {
     const reqData = {};
-    this.route.navigate(
+    this.router.navigate(
       ['/screens/trip-planning/dashboard-planned-trip'],
       { queryParams: reqData }
     );
