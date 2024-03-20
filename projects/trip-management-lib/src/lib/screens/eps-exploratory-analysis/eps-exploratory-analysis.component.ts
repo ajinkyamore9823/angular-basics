@@ -75,7 +75,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
   getTrainDates() {
     this.trainDates = [];
-    this.epsDataService.getTrainDatesForEDA(this.selectedBatteryTitle).subscribe((resp) => {
+    this.epsDataService.getTrainDatesForEDA(this.datasetId).subscribe((resp) => {
       let arr = Object.keys(resp)
       this.trainDates = arr.map(ele => { return { title: ele, dateCreated: resp[ele] } });
     });

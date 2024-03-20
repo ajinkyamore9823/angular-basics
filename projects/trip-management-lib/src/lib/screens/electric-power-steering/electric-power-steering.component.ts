@@ -70,14 +70,15 @@ export class ElectricPowerSteeringComponent implements OnInit {
         }
 
         response.forEach(item => {
-          this.vehicleList.push({ title: item['title'], dataSetId: item['title'] });
+          this.vehicleList.push({ title: item['title'], dataSetId: item['vehicle_id'] });
         });
 
         const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
         if (cachedSelectedDataset) {
           this.datasetId = cachedSelectedDataset;
           const obj = this.vehicleList.find((ele: any) => ele.dataSetId === this.datasetId);
-          this.selectedBatteryTitle = obj?.title;
+          // this.selectedBatteryTitle = obj?.title;
+          this.datasetId = obj?.vehicle_id;
         }
       },
       (error) => {

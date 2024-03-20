@@ -78,9 +78,13 @@ export class EpsUploadDataComponent implements OnInit {
     if(this.filesToUpload){
     this.intercom.showToaster(' Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
     this.epsDataService.uploadFiles(this.filesToUpload, this.vehicleId, this.title).subscribe((response: any) => {
+      if(response?.status === 'Vehicle Already Exists'){
+        this.intercom.showToaster('Vehicle Already Exists', 'Please enter valid Vehicle ID', TOASTER_TYPES.ERROR);
+      } else{
           let successMessage = 'File Uploaded successfully';
           this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+      }
         },
         error => {
           console.error('Upload failed:', error);

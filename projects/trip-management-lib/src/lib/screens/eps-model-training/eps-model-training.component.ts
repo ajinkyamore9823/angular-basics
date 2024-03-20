@@ -28,10 +28,12 @@ export class EpsModelTrainingComponent implements OnInit {
   cycles: any[];
   trainingData: any[] = [];
   allData: any[] = [];
+  filesToDisplay: any[] = [];
   testData: any[] = [];
   trainCheckbox = {};
   allCheckbox = {};
   testCheckbox = {};
+  
 
   @ViewChild('selectedBattery') selectedBattery: any;
 
@@ -83,8 +85,8 @@ export class EpsModelTrainingComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (this.selectedBatteryTitle && this.selectedBattery) {
-      this.selectedBattery.setValue(this.selectedBatteryTitle);
+    if (this.selectedBatteryTitle || this.datasetId ) {
+      this.selectedBattery.setValue(this.datasetId);
     }
 
     if (this.datasetId) {
@@ -105,17 +107,19 @@ export class EpsModelTrainingComponent implements OnInit {
     this.trainingData = [];
     this.testData = [];
     this.allData = [];
+    this.filesToDisplay = [];
   }
 
   // fetch all analysis ids
   fetchAnalysisIds() {
     this.resetColumns();
     this.epsDataService.getAllFileDetails(this.datasetId).subscribe(response => {
-      this.allData = response
+      this.filesToDisplay = Object.values(response)
+      this.allData = response;
     });
   }
 
-  pushToAllDataFromTestData() {
+  pushToAllDataFromTestData() {    
     for (const key in this.testCheckbox) {
       if (this.testCheckbox[key] === true) {
         this.allData.push(key);
@@ -123,6 +127,7 @@ export class EpsModelTrainingComponent implements OnInit {
         this.testData.splice(index, 1);
       }
     }
+    console.log("test data",this.testData);
     this.testCheckbox = {};
   }
 
@@ -134,6 +139,7 @@ export class EpsModelTrainingComponent implements OnInit {
         this.trainingData.splice(index, 1);
       }
     }
+    console.log("test data",this.trainingData);
     this.trainCheckbox = {};
   }
 
@@ -145,6 +151,7 @@ export class EpsModelTrainingComponent implements OnInit {
         this.allData.splice(index, 1);
       }
     }
+    console.log("test data",this.testData);
     this.allCheckbox = {};
   }
 
@@ -161,6 +168,8 @@ export class EpsModelTrainingComponent implements OnInit {
 
   // when user click on submit button
   submit() {
+    console.log("TTTTTest",this.testData);
+    console.log("TTTTTrain",this.trainingData);
 
     if (!this.datasetId) {
 
@@ -209,7 +218,7 @@ export class EpsModelTrainingComponent implements OnInit {
         // submit data for training data
         if (this.trainingData.length > 0 && this.testData.length > 0) {
           this.intercom.showToaster('Please wait', `Uploading new data !`, TOASTER_TYPES.LOADING, 20);
-          this.epsDataService.submitModelTrainingData(this.trainingData, this.testData, this.datasetId).subscribe(response => {
+          this.epsDataService.submitModelTrainingData(this.datasetId, this.trainingData, this.testData).subscribe(response => {
             let successMessage = 'Success';
             let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
             this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
