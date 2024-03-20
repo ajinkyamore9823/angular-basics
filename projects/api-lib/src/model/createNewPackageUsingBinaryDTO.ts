@@ -25,6 +25,14 @@ export interface CreateNewPackageUsingBinaryDTO {
      */
     contentType: CreateNewPackageUsingBinaryDTO.ContentTypeEnum;
     /**
+     * customer Id selected for new package
+     */
+    customerId: number;
+    /**
+     * Device Type Id selected for new package
+     */
+    deviceTypeId: number;
+    /**
      * Device Type selected for new package
      */
     deviceTypeName: string;
@@ -60,7 +68,6 @@ export interface CreateNewPackageUsingBinaryDTO {
      * Value provided by frontend which type of file uploading 
      */
     uploadFileType: CreateNewPackageUsingBinaryDTO.UploadFileTypeEnum;
-    deviceTypeId?: number;
 }
 export namespace CreateNewPackageUsingBinaryDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';

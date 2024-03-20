@@ -396,6 +396,7 @@ handleDateSelection(selectedDate: Date) {
         deviceTypeId: this.selectedDeviceTypeOption.deviceTypeId,
         digestData: this.selectedDigestData,
         digestMethod: this.selectedDigestMethod,
+        customerId: this.selectedCustomerId,
         effectiveDate: this.selectedDate,
         estimatedTime: parseInt(formValues.esTime),
         packageDescription: formValues.description,
