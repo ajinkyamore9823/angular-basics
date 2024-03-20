@@ -1,16 +1,17 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { VehicleResourceService } from 'api-lib';
 // import { IntercomService } from 'common-lib';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'card-list-sidebar',
   templateUrl: './card-list-sidebar.component.html',
   styleUrls: ['./card-list-sidebar.component.scss']
 })
-export class CardListSidebarComponent implements OnInit, OnChanges {
+export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
   sortKey = null;
   sortIndex = 0;
   sortOrder = true;
@@ -38,10 +39,17 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
   selectedVehicle = {};
   high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
   medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  @Output() onGetVehicle: EventEmitter<any> = new EventEmitter<any>();
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
     private intercom: IntercomService) { }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
 
@@ -53,14 +61,23 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
 
     }
     if (this.selectedModule === 'trip-mgmt') {
-      this.showvehicles = true;
-      this.vehicleResourceService.getVehicleUsingGET().subscribe(response => {
-        this.content = response;
-        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-        this.PAGES = this.paginatedContent.length;
-        console.log(response, this);
-      })
+      this.getVehicle();
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        this.selectedCustomerId = data.customerId
+        this.getVehicle();
+      });
     }
+  }
+
+  getVehicle() {
+    this.showvehicles = true;
+    this.vehicleResourceService.getVehicleUsingGET(undefined,this.selectedCustomerId).subscribe(response => {
+      this.content = response;
+      this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.paginatedContent.length;
+      console.log(response, this);
+      this.onGetVehicle.emit()
+    })
   }
 
   ngOnChanges(changes: SimpleChanges): void {

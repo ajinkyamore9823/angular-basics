@@ -513,6 +513,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paccarVehicleMarker: any;
   faultCount: number;
   enableTrackingPermission: string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -564,28 +566,33 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
       this.breadHeight = this.intercom.getPersist('breadHeight');
 
-
-
-      this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
-        let vehicle = resp.filter(item => item.vin === vin)
-        this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-        this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-
-
-        this.listOptions = {
-          ...this.listOptions,
-          list: resp
-        }
-
-        this.subscribeToVehicleLocation()
-
-        setTimeout(() => {
-          this.loadVehicleLocationMap();
-        }, 3000);
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        this.selectedCustomerId = data.customerId;
       });
-
-    })
+    });
   }
+
+  public getVehicleUsingGet(vin, customerId) {
+    this.vehicleResourceService.getVehicleUsingGET(undefined,customerId).subscribe((resp: any) => {
+      let vehicle = resp.filter(item => item.vin === vin)
+      this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+      this.listOptions = {
+        ...this.listOptions,
+        list: resp
+      }
+      this.subscribeToVehicleLocation()
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 3000);
+    });
+  }
+  
+  vehicleChange(){
+    const vin = this.intercom.getPersist('selectedVIN');
+    this.getVehicleUsingGet(vin,this.selectedCustomerId)
+  }
+
   faluts() {
 
   }
@@ -1712,6 +1719,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
 
     this.unSubscribeLiveLocation();
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   handleMsg(msg: any): void {

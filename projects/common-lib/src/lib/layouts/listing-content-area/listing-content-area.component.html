@@ -7,7 +7,7 @@
           [listOptions]="listOptions" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></listing-sidebar>
 
         <card-list-sidebar *ngIf="isCardSideBar" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
-          (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
+          (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)" (onGetVehicle)="vehicleChange()"
           [listOptions]="listOptions" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></card-list-sidebar>
       </div>
       <div class="col-md-9 forPdng">

@@ -5,6 +5,7 @@ import { IntercomService, COMPONENT_STATE, TOASTER_TYPES, UserAuthority,} from '
 import { Utility } from '../../utility';
 import { DriverDetailsOptions } from '../../enums/driver-details.enum';
 import { DriverDetailsDTO, DriverScoreControllerService } from 'api-lib';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -28,6 +29,8 @@ export class DriverDetailsScreenComponent implements OnInit {
   faultCount;
 
   tripCount;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private intercom: IntercomService,
@@ -78,6 +81,11 @@ export class DriverDetailsScreenComponent implements OnInit {
     if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
       this.getDriverList(this.selectedCustomer);
     }
+    // this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+    //   this.selectedCustomerId = data.customerId;
+    //   this.getDriverList(this.selectedCustomerId);
+
+    // });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -86,6 +94,10 @@ export class DriverDetailsScreenComponent implements OnInit {
       }
     });
 
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   onSelectedItem(customer) {
@@ -137,7 +149,7 @@ export class DriverDetailsScreenComponent implements OnInit {
     if (!customer || !customer.customerId) {
       return;
     }
-    this.driverService.getDriverDetailsUsingGET()
+    this.driverService.getDriverDetailsUsingGET(this.selectedCustomer)
     .subscribe({
       next:(driverList:DriverDetailsDTO[]) => {
         if(!driverList || driverList.length === 0){
