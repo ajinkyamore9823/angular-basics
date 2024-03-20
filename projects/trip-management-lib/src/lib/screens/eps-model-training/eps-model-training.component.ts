@@ -28,7 +28,6 @@ export class EpsModelTrainingComponent implements OnInit {
   cycles: any[];
   trainingData: any[] = [];
   allData: any[] = [];
-  filesToDisplay: any[] = [];
   testData: any[] = [];
   trainCheckbox = {};
   allCheckbox = {};
@@ -107,15 +106,13 @@ export class EpsModelTrainingComponent implements OnInit {
     this.trainingData = [];
     this.testData = [];
     this.allData = [];
-    this.filesToDisplay = [];
   }
 
   // fetch all analysis ids
   fetchAnalysisIds() {
     this.resetColumns();
     this.epsDataService.getAllFileDetails(this.datasetId).subscribe(response => {
-      this.filesToDisplay = Object.values(response)
-      this.allData = response;
+      this.allData = Object.keys(response);
     });
   }
 
