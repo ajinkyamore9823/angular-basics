@@ -57,7 +57,6 @@ export class EpsModelTrainingComponent implements OnInit {
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private snackBar: MatSnackBar,
     private dataTransferService: DataTransferService,
     private epsDataService: EpsDataService) { }
@@ -84,10 +83,6 @@ export class EpsModelTrainingComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (this.selectedBatteryTitle || this.datasetId ) {
-      this.selectedBattery.setValue(this.datasetId);
-    }
-
     if (this.datasetId) {
       this.fetchAnalysisIds();
     }
@@ -113,6 +108,9 @@ export class EpsModelTrainingComponent implements OnInit {
     this.resetColumns();
     this.epsDataService.getAllFileDetails(this.datasetId).subscribe(response => {
       this.allData = Object.keys(response);
+      if (this.selectedBatteryTitle || this.datasetId) {
+        this.selectedBattery.setValue(this.datasetId);
+      }
     });
   }
 
@@ -124,7 +122,6 @@ export class EpsModelTrainingComponent implements OnInit {
         this.testData.splice(index, 1);
       }
     }
-    console.log("test data",this.testData);
     this.testCheckbox = {};
   }
 
@@ -136,7 +133,6 @@ export class EpsModelTrainingComponent implements OnInit {
         this.trainingData.splice(index, 1);
       }
     }
-    console.log("test data",this.trainingData);
     this.trainCheckbox = {};
   }
 
@@ -148,7 +144,6 @@ export class EpsModelTrainingComponent implements OnInit {
         this.allData.splice(index, 1);
       }
     }
-    console.log("test data",this.testData);
     this.allCheckbox = {};
   }
 
@@ -165,8 +160,6 @@ export class EpsModelTrainingComponent implements OnInit {
 
   // when user click on submit button
   submit() {
-    console.log("TTTTTest",this.testData);
-    console.log("TTTTTrain",this.trainingData);
 
     if (!this.datasetId) {
 
