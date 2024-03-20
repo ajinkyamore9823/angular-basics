@@ -316,9 +316,11 @@ export class PackageVersionResourceService {
     }
 
    /**
-     * getPackageVersionBySearchCriteria
-     * 
+     * Get Package Version
+     * This API endpoint will Get All Package Version By filter.
      * @param packageVersionFilterDTO packageVersionFilterDTO
+     * @param customerId customerId
+     * @param myPackages myPackages
      * @param packageApprovalStatus packageApprovalStatus
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -326,20 +328,22 @@ export class PackageVersionResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfPackageVersionNewResponseDTO>;
-   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfPackageVersionNewResponseDTO>>;
-   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfPackageVersionNewResponseDTO>>;
-   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, customerId?: number, myPackages?: boolean, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfPackageVersionNewResponseDTO>;
+   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, customerId?: number, myPackages?: boolean, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfPackageVersionNewResponseDTO>>;
+   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, customerId?: number, myPackages?: boolean, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfPackageVersionNewResponseDTO>>;
+   public getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO: PackageVersionFilterDTO, customerId?: number, myPackages?: boolean, packageApprovalStatus?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
        if (packageVersionFilterDTO === null || packageVersionFilterDTO === undefined) {
            throw new Error('Required parameter packageVersionFilterDTO was null or undefined when calling getPackageVersionBySearchCriteriaUsingPOST.');
        }
 
-
-
-
-
        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+       if (customerId !== undefined && customerId !== null) {
+           queryParameters = queryParameters.set('customerId', <any>customerId);
+       }
+       if (myPackages !== undefined && myPackages !== null) {
+           queryParameters = queryParameters.set('myPackages', <any>myPackages);
+       }
        if (packageApprovalStatus !== undefined && packageApprovalStatus !== null) {
            queryParameters = queryParameters.set('packageApprovalStatus', <any>packageApprovalStatus);
        }

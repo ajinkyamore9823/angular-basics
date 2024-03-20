@@ -1,5 +1,5 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { BinaryPopupComponent } from '../binary-popup/binary-popup.component';
 import { AbstractControl } from '@angular/forms';
 import { BinaryFileDetailsResourceService, SoftwareVersionResourceService } from 'api-lib';
+import { Subscription } from "rxjs";
 
 const moment = moment_;
 
@@ -32,10 +33,11 @@ const moment = moment_;
   ],
 })
 
-export class BinaryScreenComponent implements OnInit {
+export class BinaryScreenComponent implements OnInit, OnDestroy {
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
-
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private intercom: IntercomService,
@@ -192,14 +194,21 @@ handleDateSelection(selectedDate: Date) {
     this.showC = false;
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getAllBinaryFiles();
+    });
     this.newSWPkgForm = new FormGroup({
       swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
       description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
       esTime: new FormControl(null, [Validators.required, Validators.maxLength(30)])
     });
     this.getAllSoftwareVersions();
-    this.getAllBinaryFiles();
     this.getAllDevices();
 
     // console.log("datasource>>>>>>>>>>.", this.dataSource)
@@ -226,7 +235,7 @@ handleDateSelection(selectedDate: Date) {
   }
 
   getAllBinaryFiles() {
-    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsUsingGET().subscribe((resp: any) => {
+    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
       this.binaryFileOptions = resp;
     });
   }
@@ -387,6 +396,7 @@ handleDateSelection(selectedDate: Date) {
         deviceTypeId: this.selectedDeviceTypeOption.deviceTypeId,
         digestData: this.selectedDigestData,
         digestMethod: this.selectedDigestMethod,
+        customerId: this.selectedCustomerId,
         effectiveDate: this.selectedDate,
         estimatedTime: parseInt(formValues.esTime),
         packageDescription: formValues.description,

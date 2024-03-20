@@ -1,11 +1,11 @@
-import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild  } from '@angular/core';
+import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild, OnChanges, OnDestroy  } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
-
+import { Subscription } from "rxjs";
 
 // export const INTERCOM_SERVICE = new InjectionToken<IntercomService>('IntercomService');
 
@@ -16,7 +16,10 @@ import { TOASTER_TYPES } from 'common-lib';
   styleUrls: ['./packages-screen.component.scss'],
 
 })
-export class PackagesScreenComponent implements OnInit {
+export class PackagesScreenComponent implements OnInit, OnDestroy {
+
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private router: Router,
@@ -82,9 +85,16 @@ export class PackagesScreenComponent implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getPackageData();
+    });
     this.intercom.setSelectedModule('binary-mgmt');
-    this.getPackageData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
     
   }
@@ -120,7 +130,7 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsUsingGET().subscribe((data: any) => {
+    this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((data: any) => {
       this.content = data.map(x => {
         return {
           'File Name': x.binaryFileName,
