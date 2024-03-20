@@ -51,7 +51,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (this.selectedBatteryTitle) {
+    if (this.selectedBatteryTitle || this.datasetId ) {
       this.getDates();
     }
   }
@@ -69,7 +69,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
   getDates() {
     this.testDates = [];
-    this.epsDataService.getTestDatesForPrediction(this.selectedBatteryTitle).subscribe((resp) => {
+    this.epsDataService.getTestDatesForPrediction(this.datasetId).subscribe((resp) => {
       let arr = Object.keys(resp)
       this.testDates = arr.map(ele => { return { title: ele, dateCreated: resp[ele] } });
     });
