@@ -47,7 +47,7 @@ export class KdmServerResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://backend-dev.azurefd.net/services/updatemgmt';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/updatemgmt';
    
     }
 
