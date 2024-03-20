@@ -3,20 +3,20 @@
   [isCardSideBar]="true">
 
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
-    <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
-     <ng-container *hasPermission="enableTrackingPermission">
-      <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;"
-      style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
-     </ng-container>
+      <ng-container *hasPermission="enableTrackingPermission">
+        <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;" style="margin-left: 10px;"
+          class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
+      </ng-container>
 
     </div>
-    <ng-container #isDisable >
-      <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+    <ng-container #isDisable>
+      <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
-                    <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
-                      style="margin-left: 10px;float: right;background-color: #E76C6C !important;"
-                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking</app-button>
+        <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
+          style="margin-left: 10px;float: right;background-color: #E76C6C !important;" (click)="openStopConfirmPopup();"
+          [color]="'#E76C6C'">Disable Tracking</app-button>
       </div>
     </ng-container>
     <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
@@ -35,8 +35,9 @@
                 <div class="frame  col-md-4" style="width: 275px; height: 100%;">
                   <img style="width: 215px;height: 158px;margin-top: 65px;margin-left: 20px;" class="img-resize"
                     src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
-                    <div class="firendly-name" style="margin-left: 4em;margin-top:2.5em;font-size: 16px;font-weight: 700;">
-                      {{selectedVehicle.friendlyName ? selectedVehicle.friendlyName: ''}}</div>
+                  <div class="firendly-name"
+                    style="margin-left: 4em;margin-top:2.5em;font-size: 16px;font-weight: 700;">
+                    {{selectedVehicle.friendlyName ? selectedVehicle.friendlyName: ''}}</div>
                 </div>
                 <div class="field-container  col-md-6"
                   style="width:auto;height: 100%;display: -webkit-box;border-left: 1px solid #636465;">
@@ -48,8 +49,9 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ !isPaccarCard ? selectedVehicle.tblVehicleModel&&selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
-                          || 'NA' : 'Kenworth'}}</div>
+                          {{
+                          selectedVehicle.tblVehicleModel&&selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
+                          || 'NA'}}</div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -61,10 +63,10 @@
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle.licenceNo ? selectedVehicle.licenceNo:selectedVehicle.chassisNo}}</div>
-                          <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
-                            <span *ngIf="!isPaccarCard" (click)="onEditClicked()"
-                              style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
-                          </div>
+                        <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
+                          <span (click)="onEditClicked()"
+                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
+                        </div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -75,7 +77,7 @@
                           Trips</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ !isPaccarCard ? content.length : '1'}}</div>
+                          {{ content.length}}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">View
@@ -91,7 +93,7 @@
                           Type</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? getVehicleType(selectedVehicle.vin) : 'Truck'}}</div>
+                          {{getVehicleType(selectedVehicle.vin) }}</div>
 
                       </div>
                     </div>
@@ -115,7 +117,7 @@
                         <div style="display: -webkit-box;">
                           <div
                             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                            {{!isPaccarCard ?  5 : 1}}</div>
+                            {{ 5 }}</div>
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">View
                             Trips</span>
@@ -127,21 +129,21 @@
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          {{ isPaccarCard ? 'Miles' : 'Km' }}
+                          {{ 'Km' }}
                         </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? content.length * 45.4 : '518314.82'}} </div>
+                          {{content.length * 45.4 }} </div>
                       </div>
                     </div>
                     <div class="col-md-4"
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{!isPaccarCard ? getVehicleType(selectedVehicle.vin) : 'Fuel'}}</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{getVehicleType(selectedVehicle.vin)}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? getBatteryFuelVal(selectedVehicle.vin) : '120 miles remaining'}} </div>
+                          {{getBatteryFuelVal(selectedVehicle.vin)}} </div>
                       </div>
                     </div>
                   </div>
@@ -160,271 +162,175 @@
 
               <div class="field-container" style="height: 100%;">
                 <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
-                  <div *ngIf="!isPaccarCard" class="emailDiv col-md-4"
-                    style="padding: 15px;text-align: center;gap: 0px;padding: 0px;width:32%;margin: 15px;height: 100%;margin-top: 0px;background: rgba(41, 61, 74, 0.457425);border-radius: 8px;">
-                    <div style="text-align: center;width: 100%;height: 86px;padding: 10px;"
-                      [ngStyle]="{'border-bottom': getVehicleStatusBorder(selectedVehicle.vin)}">
-                      <div style="text-align: left;">
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{isPaccarCard ? paccarFaults.length : getFault('length')}}</div>
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Active
-                          Faults</span>
-                        <img style="width: 54px;height: 54px;margin-top: -35px;margin-left: 50px;" class="img-resize"
-                          src="assets\img\icon\Vehicle_fault.svg" alt="">
-                      </div>
-                    </div>
-                    <div *ngIf="!isPaccarCard"
-                      style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;height: 100%;overflow-y: auto;overflow-x: hidden;">
-                      <div *ngFor="let item of getFault()" style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              {{item.severity}} - {{item.fault_code}}
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:46px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              {{item.fault_name}}
-                            </div>
-                          </div>
-                          <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 2px;">
-                            chevron_right</mat-icon>
-                        </div>
-                      </div>
-                      <p *ngIf="getFault('length') === 0" style="padding-top: 40px;font-size: 16px;">The Vehicle has no
-                        active faults.</p>
-                    </div>
-                    <!-- <div *ngIf="isPaccarCard"
-                      style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;height: 100%;overflow: auto;">
-                      <div *ngFor="let item of paccarFaults" style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Conversion Method - {{item.conversionMethod}}
-                            </div>
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Failure Mode Identifier - {{item.failureModeIdentifier}}
-                            </div>
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Occurrence Count - {{item.occurrenceCount}}
-                            </div>
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Source Address - {{item.sourceAddress}}
-                            </div>
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 12px;margin-bottom: 5px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Suspect Parameter No. - {{item.suspectParameterNumber}}
-                            </div>
 
+                  <div class="emailDiv col-md-4 vehicle-data-card">
+                    <div class="card-header-div border-red">
+
+                      <div class="card-header-left left-10">
+                        <span class="text-span">
+                          {{faultArray.length}}
+                        </span>
+                        <span class="sub-text-span">
+                          Active faults
+                        </span>
+                      </div>
+
+                      <div class="card-header-right">
+                        <img src="assets\img\icon\Vehicle_fault.svg" alt="" class="header-img">
+                      </div>
+                    </div>
+
+                    <div class="w-100 scroll-div">
+                      <div *ngFor="let item of faultArray" class="w-100">
+                        <div class="card-data-div">
+
+                          <div class="card-header-left left-10">
+                            <span class="text-span text-uppercase">
+                              {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                            </span>
+                            <span class="sub-text-span">
+                              {{item.description}}
+                            </span>
                           </div>
-                          <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 2px;">
-                            chevron_right</mat-icon>
+
+                          <div class="card-header-right">
+                            <mat-icon class="mx-1"
+                              style=" display: inline;color: #fff;padding: 0;width: 0;margin-top: 2px;">
+                              chevron_right</mat-icon>
+                          </div>
                         </div>
                       </div>
-                    </div> -->
+                      
+                      <div class="w-100" *ngIf="!faultArray.length">
+                        <div class="card-data-div">
+                          <div class="card-header-left left-10">
+                            <span class="text-span text-uppercase">
+                                No active fault found.
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                   </div>
 
-                  <div class="emailDiv col-md-4"
-                    style="padding: 15px;text-align: center;gap: 0px;padding: 0px;width: 32%; margin: 15px;height: 100%;margin-top: 0px;margin-left:0px;background: rgba(41, 61, 74, 0.457425);border-radius: 8px;">
-                    <div
-                      style="text-align: center;border-bottom: 4px solid #00B918;width: 100%;height: 86px;padding: 10px;">
-                      <div style="text-align: left;">
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;"
-                          [ngStyle]="{'padding-left.px' : isPaccarCard ? 10 : 0 }">
-                          Good</div>
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;"
-                          [ngStyle]="{'padding-left.px' : isPaccarCard ? 10 : 0 }">
-                          Vehicle Health</span>
-                        <img style="width: 54px;height: 54px;margin-top: -35px;margin-left: 50px;" class="img-resize"
-                          src="assets\img\icon\Vehicle_Health.svg" alt="">
+
+                  <div class="emailDiv col-md-4 vehicle-data-card">
+                    <div class="card-header-div">
+
+                      <div class="card-header-left">
+                        <span class="text-span">
+                          Good
+                        </span>
+                        <span class="sub-text-span">
+                          Vehicle Health
+                        </span>
+                      </div>
+
+                      <div class="card-header-right">
+                        <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">
                       </div>
                     </div>
-                    <div *ngIf="!isPaccarCard"
-                      style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;height: 100%;overflow-y: auto;overflow-x: hidden;">
-                      <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Brake
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:19px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              12,123 km remaining
-                            </div>
+
+                    <div class="w-100 scroll-div">
+                      <div *ngFor="let item of vehicleHealthArray" class="w-100">
+                        <div class="card-data-div">
+
+                          <div class="card-header-left">
+                            <span class="text-span text-uppercase">
+                              {{item.type}}
+                            </span>
+                            <span class="sub-text-span">
+                              {{item.km}} KM remaining
+                            </span>
                           </div>
-                          <span style="color: #fff;padding: 0;width: 0;margin-top: 2px;">82%</span>
-                        </div>
-                      </div>
-                      <div *ngIf="getVehicleType(selectedVehicle.vin) === 'Battery'"
-                        style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Battery
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:19px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              1126 cycles remaining
-                            </div>
+
+                          <div class="card-header-right">
+                            {{item.percentage}} %
                           </div>
-                          <span style="color: #fff;padding: 0;width: 0;margin-top: 2px;">64%</span>
-                        </div>
-                      </div>
-                      <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Tyre
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:19px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              9,983 km remaining
-                            </div>
-                          </div>
-                          <span style="color: #fff;padding: 0;width: 0;margin-top: 2px;">78%</span>
-                        </div>
-                      </div>
-                      <div *ngIf="getVehicleType(selectedVehicle.vin) === 'Fuel'"
-                        style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Engine Oil
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:19px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              2,349 km remaining
-                            </div>
-                          </div>
-                          <span style="color: #fff;padding: 0;width: 0;margin-top: 2px;">71%</span>
-                        </div>
-                      </div>
-                      <div *ngIf="getVehicleType(selectedVehicle.vin) === 'Fuel'"
-                        style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Spark Plug
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:19px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              21,221 km remaining
-                            </div>
-                          </div>
-                          <span style="color: #fff;padding: 0;width: 0;margin-top: 2px;">92%</span>
                         </div>
                       </div>
 
-                    </div>
-
-                    <div *ngIf="isPaccarCard"
-                      style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;height: 100%;overflow: auto;">
-                      <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:10px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              Engine
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 20px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              <span style="margin-bottom: 5px;">Engine Fuel Rate: {{fetchPaccarJSON.snapshots.samples[0].engineFuelRate}}</span><br />
-                              <span style="margin-bottom: 5px;">Engine Speed: {{fetchPaccarJSON.snapshots.samples[0].engineSpeed}}</span><br />
-                              <span style="margin-bottom: 5px;">Engine Start Ambient: {{uptoTwoDecimalData(fetchPaccarJSON.syntheticData.engineStartAmbient)}}</span><br />
-                              <span style="margin-bottom: 5px;">Engine Start Coolant: {{uptoTwoDecimalData(fetchPaccarJSON.syntheticData.engineStartCoolant)}}</span><br />
-                              <span style="margin-bottom: 5px;">Total Engine Hours: {{fetchPaccarJSON.vehicleData.totalEngineHours}}</span><br />
-                              <span style="margin-bottom: 5px;">Total Engine Pto Hours: {{fetchPaccarJSON.vehicleData.totalEnginePtoHours}}</span><br />
-                            </div>
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0; margin-top: 5px;">
-                              Lamps Data
-                            </div>
-                            <div
-                              style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 20px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              <span style="margin-bottom: 5px;">All Lamps On Time: {{(fetchPaccarJSON.syntheticData.allLampsOnTime)}}</span><br />
-                              <span style="margin-bottom: 5px;">Amber Lamp Count: {{(fetchPaccarJSON.syntheticData.amberLampCount)}}</span><br />
-                              <span style="margin-bottom: 5px;">Amber Lamp Time: {{(fetchPaccarJSON.syntheticData.amberLampTime)}}</span><br />
-                              <span style="margin-bottom: 5px;">Mil Lamp Count: {{(fetchPaccarJSON.syntheticData.milLampCount)}}</span><br />
-                              <span style="margin-bottom: 5px;">Mil Lamp Time: {{(fetchPaccarJSON.syntheticData.milLampTime)}}</span><br />
-                              <span style="margin-bottom: 5px;">Red Lamp Count: {{(fetchPaccarJSON.syntheticData.redLampCount)}}</span><br />
-                              <span style="margin-bottom: 5px;">Red Lamp Time: {{(fetchPaccarJSON.syntheticData.redLampTime)}}</span><br />
-                            </div>
+                      <div class="w-100" *ngIf="!vehicleHealthArray.length">
+                        <div class="card-data-div">
+                          <div class="card-header-left left-10">
+                            <span class="text-span text-uppercase">
+                                Vehicle health data not available.
+                            </span>
                           </div>
                         </div>
                       </div>
+
+
                     </div>
+
                   </div>
 
-                  <div class="emailDiv col-md-4"
-                    style="padding: 15px;text-align: center;gap: 0px;padding: 0px;width:32%; margin: 15px;height: 100%;margin-top: 0px;margin-left:0px;background: rgba(41, 61, 74, 0.457425);border-radius: 8px;">
-                    <div style="text-align: center;width: 100%;height: 86px;padding: 10px;"
-                      [ngStyle]="{'border-bottom': getVehicleStatusBorder(selectedVehicle.vin,'Resolution')}">
-                      <div style="text-align: left;">
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          Resolution</div>
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Vehicle
-                          Maintenance </span>
-                        <img style="width: 54px;height: 54px;margin-top: -35px;margin-left: 35px;" class="img-resize"
-                          src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
+                  <div class="emailDiv col-md-4 vehicle-data-card">
+                    <div class="card-header-div orange-border">
+
+                      <div class="card-header-left">
+                        <span class="text-span">
+                          Resolution
+                        </span>
+                        <span class="sub-text-span">
+                          Vehicle Maintenance
+                        </span>
+                      </div>
+
+                      <div class="card-header-right">
+                        <img src="assets\img\icon\Vehicle_Maintainance.svg" alt="" class="header-img">
                       </div>
                     </div>
-                    <div
-                      style="text-align: center;width: 100%;padding: 10px;margin: 0;padding-top: 0px;height: 100%;overflow-y: auto;overflow-x: hidden;">
-                      <div *ngFor="let item of getFault()" style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              {{item.fault_code}}
+
+                    <div class="w-100 scroll-div">
+                      <div *ngFor="let item of resolutionArray" class="w-100">
+                        <div class="card-data-div custom-padding">
+
+                          <div class="card-header-left">
+                            <div>
+                              <span class="text-span text-uppercase">
+                                {{item.reasonCode}}
+                              </span>
+                              -
+                              <span *ngIf="item.resolution[0]" class="text-span">
+                                {{item.resolution[0]}}
+                              </span>
+
+                              <span *ngIf="!item.resolution[0]" class="text-span">
+                                please visit service station.
+                              </span>
                             </div>
-                            <div
-                              style="margin-top:15px;width:244px;height:46px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              {{item.prescription}}
+
+                            <div>
+                              <span class="schedule-now-span" (click)="openDialog()">
+                                Schedule Now
+                              </span>
                             </div>
-                            <span (click)="openDialog()"
-                            style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;cursor: pointer;">Schedule
-                            Now</span>
+
                           </div>
-                          <mat-icon class="mx-1" style="color: #fff;padding: 0;width: 0;margin-top: 2px;">
-                            chevron_right</mat-icon>
+
+                          <div class="card-header-right">
+                            <!-- {{item.percentage}} % -->
+                          </div>
                         </div>
                       </div>
-                      <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                        <div class="row" style="margin: 10px;text-align: left;">
-                          <div class="col-md-11" style="padding-left:0px;">
-                            <div
-                              style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
-                              M1046-23 - Quarterly Maintainance
-                            </div>
-                            <div
-                              style="margin-top:35px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              Due in: 4500 {{isPaccarCard ? 'miles' : 'km' }}</div>
-                            <div
-                              style="margin-top:5px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                              Due on: Jan 31, 2024</div>
+
+                      <div class="w-100" *ngIf="!resolutionArray.length">
+                        <div class="card-data-div">
+                          <div class="card-header-left left-10">
+                            <span class="text-span text-uppercase">
+                                No data found.
+                            </span>
                           </div>
-                          <span (click)="openDialog()"
-                            style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;cursor: pointer;">Schedule
-                            Now</span>
                         </div>
                       </div>
+
                     </div>
+
                   </div>
+
+
 
                 </div>
               </div>
@@ -464,7 +370,7 @@
                         </div>
                         <div
                           style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                          Due in: 4500 {{isPaccarCard ? 'miles' : 'km'}}</div>
+                          Due in: 4500 {{'km'}}</div>
                         <div
                           style="margin-top:5px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
                           Due on: Aug 25, 2023</div>
@@ -494,7 +400,7 @@
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                  {{!isPaccarCard ? selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN") : 'Kenworth'}}</div>
+                  {{selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
               </div>
             </div>
           </div>
@@ -512,7 +418,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-4" style="">
+          <div class="col-md-4">
             <div class="col-md-4"
               style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
               <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
@@ -645,7 +551,8 @@
               font-weight: 500;
               font-size: 24px;
               line-height: 24px;">Trip Overview</div>
-                    <app-button style="margin-left: 10px;float: right;" class="newBtn" [isDisabled]="false" (click)="redirectToTripDetails();">Trip
+                    <app-button style="margin-left: 10px;float: right;" class="newBtn" [isDisabled]="false"
+                      (click)="redirectToTripDetails();">Trip
                       Details</app-button>
                     <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
                       style="margin-left: 10px;float: right;background-color: #E76C6C !important;"
@@ -667,7 +574,8 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN") : 'Kenworth'}}</div>
+                          {{selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -709,7 +617,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Driver</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? selectedTripDetails['Driver Name'] : 'Joseph'}}</div>
+                          {{selectedTripDetails['Driver Name']}}</div>
                       </div>
                     </div>
                   </div>
@@ -722,7 +630,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Distance</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' : '123.25 miles'}}</div>
+                          {{ uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</div>
                       </div>
                     </div>
                   </div>
@@ -735,7 +643,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Duration</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? selectedTripDetails['Duration in Hrs'] : '01.36'}} {{"hr"}}</div>
+                          {{selectedTripDetails['Duration in Hrs']}} {{"hr"}}</div>
                       </div>
                     </div>
                   </div>
@@ -743,123 +651,48 @@
                 <div class="upper-container row"
                   style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
                   <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
+                    <div
+                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Tripped
                           on</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? selectedTripDetails['Start Time'] : 'Aug 15, 2023'}}</div>
+                          {{selectedTripDetails['Start Time'] }}</div>
                       </div>
                     </div>
                   </div>
 
                   <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
+                    <div
+                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Status</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard ? selectedTripDetails.Status || '-' : 'Completed'}}</div>
+                          {{ selectedTripDetails.Status || '-' }}</div>
                       </div>
                     </div>
                   </div>
                   <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
                     padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
+                    <div
+                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Overall
                           Trip Score</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{!isPaccarCard && selectedTripDetails['Trip Score'] !== null? selectedTripDetails['Trip Score'] : '-'}}</div>
+                          {{selectedTripDetails['Trip Score'] !== null? selectedTripDetails['Trip Score'] : '-'}}</div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div *ngIf="isPaccarCard" class="upper-container row"
-                  style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          Distance</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          518314.82 miles</div>
-                      </div>
-                    </div>
-                  </div>
 
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total Engine Hrs</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          11650.1 hrs</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
-                    padding-right: 0px;">
-                    <div style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          Fuel</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          173517.99 gallon</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div *ngIf="isPaccarCard" class="upper-container row"
-                  style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          Idle Fuel</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          15532.10 gallon</div>
-                      </div>
-                    </div>
-                  </div>
 
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div style="height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total Idle Hrs</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          6265.6 hrs</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
-                    padding-right: 0px;">
-                    <div style="height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">
-                          </span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
 
                 <div class="upper-container trip-5-sections" style="width:100%;height: 95px;border-radius: 8px;">
                   <div
@@ -879,7 +712,7 @@
                     <div style="text-align: left;padding-left: 10px;">
                       <div
                         style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{!isPaccarCard ? selectedTripDetails.Alerts : 0}}</div>
+                        {{selectedTripDetails.Alerts}}</div>
                       <span
                         style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Alerts</span>
                       <img style="width: 54px;height: 54px;margin-top: -30px;margin-left: 50px;" class="img-resize"
@@ -933,7 +766,7 @@
                     style="width: 100%;height: 24px;text-align: center;padding: 30px;background: #212C38;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;padding-bottom: 50px;padding-top: 25px;">
                     No location data found for this trip.</div>
                 </div>
-                <div *ngIf="routeArr.length>0 || isPaccarCard" class="upper-container"
+                <div *ngIf="routeArr.length>0" class="upper-container"
                   style="width:100%;height: 323px;border-radius: 8px;">
                   <div class="map-container-ota-group">
                     <div id="geoFenceMap"></div>
@@ -961,9 +794,9 @@
         </mat-sidenav>
         <mat-sidenav-content style="width: 100%;overflow: initial;">
           <!-- overflow-x: hidden; removing the css from bellow to keep entire tab scrollable -->
-          <div class="py-3" style="padding: right 50px;" >
-            <div class="upper-container row"  *ngIf="showFaults"
-            style="width:100%;height: auto;border-radius: 8px;background: #212C38;display: block;">
+          <div class="py-3" style="padding: right 50px;">
+            <div class="upper-container row" *ngIf="showFaults"
+              style="width:100%;height: auto;border-radius: 8px;background: #212C38;display: block;">
               <mat-table [dataSource]="faultDataSource" class="mat-elevation-z8" style="padding-top: 10px;">
                 <ng-container *ngFor="let col of faultdisplayedColumns" [matColumnDef]="col">
                   <mat-header-cell *matHeaderCellDef
@@ -971,9 +804,10 @@
                     <div>{{ col | uppercase}} &nbsp;</div>
                     <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
                       style="width: auto;height: auto;" />
-                      <button *ngIf="col === ' '" mat-icon-button style="position: absolute;right: 3.5em;"  aria-label="Example icon-button with a menu">
-                        <mat-icon>more_vert</mat-icon>
-                      </button>
+                    <button *ngIf="col === ' '" mat-icon-button style="position: absolute;right: 3.5em;"
+                      aria-label="Example icon-button with a menu">
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
                     <div *ngIf="col !== ' '"
@@ -982,18 +816,18 @@
                   </mat-cell>
                 </ng-container>
                 <mat-header-row *matHeaderRowDef="faultdisplayedColumns"
-                      style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
-                    </mat-header-row>
-                    <mat-row class="row-details" *matRowDef="let row; columns: faultdisplayedColumns;"
-                      (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
+                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+                </mat-header-row>
+                <mat-row class="row-details" *matRowDef="let row; columns: faultdisplayedColumns;"
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
                 border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
-                    </mat-row>
+                </mat-row>
               </mat-table>
 
             </div>
 
 
-            <div class="upper-container row"  *ngIf="!showFaults"
+            <div class="upper-container row" *ngIf="!showFaults"
               style="width:100%;height: 699px;border-radius: 8px;background: #212C38;display: block;">
               <div style="display: inline-flex;
         width: 100%;">
@@ -1014,15 +848,15 @@
                   (afterSelected)="afterSelectingColumns($event)" [value]="" [isSearch]="true" [isCheckbox]="true"
                   [maxSelection]="5">
                 </app-select-search>
-                <button class="button"  style="background: #202b37!important;
+                <button class="button" style="background: #202b37!important;
                 border: 1px solid #6d6e70!important;cursor: pointer;text-align:-webkit-left ;padding-left: 1.2em;
                 border-radius: 4px!important;margin-top: 0.6em;font-size: 16px;font-family: Helvetica Neue"
-                (click)="downloadTripDetails();">Download
-                <mat-icon  style=" width: 72px; color: rgb(123, 123, 123);
-                padding-left: 40px;padding-top:7px;position: absolute;right: 2em;"  >download</mat-icon>
+                  (click)="downloadTripDetails();">Download
+                  <mat-icon style=" width: 72px; color: rgb(123, 123, 123);
+                padding-left: 40px;padding-top:7px;position: absolute;right: 2em;">download</mat-icon>
                 </button>
               </div>
-              <div >
+              <div>
                 <mat-table *ngIf="dataSource.length > 0;else showElse" [dataSource]="dataSource[CURR_PAGE - 1]">
                   <div *ngIf="dataSource.length> 0;else showElse">
 
@@ -1032,9 +866,12 @@
                     <ng-container *ngFor="let col of selectedCols" [matColumnDef]="col">
                       <mat-header-cell *matHeaderCellDef
                         style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">{{ col | uppercase}} &nbsp;</div>
-                        <div *ngIf="col == 'Distance in Km'">{{ isPaccarCard ? 'DISTANCE IN MILES' : col | uppercase}} &nbsp;</div>
-                        <div *ngIf="col == 'Avg Speed kph'">{{ isPaccarCard ? 'AVG SPEED MPH' :  col | uppercase}} &nbsp;</div>
+                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                        </div>
+                        <div *ngIf="col == 'Distance in Km'">{{ col | uppercase}}
+                          &nbsp;</div>
+                        <div *ngIf="col == 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                        </div>
                         <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
                           style="width: auto;height: auto;" />
                       </mat-header-cell>
@@ -1215,7 +1052,7 @@
     </ng-container>
 
     <ng-container *ngIf="activeSlide == 'Data'">
-      
+
       <div style="padding-left: 10px;">
         <div class="row">
           <div class="col-md-4">
@@ -1223,8 +1060,7 @@
           </div>
           <div class="col-md-3">
             <div>
-              <div class="input-group mb-2" (click)="showFromCalendar()"
-                style="
+              <div class="input-group mb-2" (click)="showFromCalendar()" style="
                   display: flex;
                   flex-direction: row;
                   align-items: center;
@@ -1240,23 +1076,17 @@
                 <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
               </div>
 
-              <calender
-                #fromDateTime
-                [(show)]="showCal"
-                (afterDateSelected)="afterFromDateSelected($event)"
-                style="
+              <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterFromDateSelected($event)" style="
                   display: block;
                   position: absolute;
                   z-index: 10000;
-                "
-              >
+                ">
               </calender>
             </div>
           </div>
           <div class="col-md-3">
             <div>
-              <div class="input-group mb-2" (click)="showToCalendar()"
-                style="
+              <div class="input-group mb-2" (click)="showToCalendar()" style="
                   display: flex;
                   flex-direction: row;
                   align-items: center;
@@ -1272,23 +1102,18 @@
                 <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
               </div>
 
-              <calender
-                #toDateTime
-                [(show)]="showCal2"
-                (afterDateSelected)="afterToDateSelected($event)"
-                style="
+              <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterToDateSelected($event)" style="
                   display: block;
                   position: absolute;
                   z-index: 10000;
-                "
-              >
+                ">
               </calender>
             </div>
           </div>
 
         </div>
       </div>
-      
+
       <div class="container">
         <div class="row">
           <div class="col-md-4">
@@ -1296,32 +1121,37 @@
             </listing-sidebar>
           </div>
           <div class="col-md-8">
-              <div class="tab-container" style="background-color: rgba(41, 61, 74, 0.46);height: 70%;margin-top: 0px; position: relative;">
-                <div *ngIf="showContents">
-                  <div *ngIf="loading" class="loader"></div>
+            <div class="tab-container"
+              style="background-color: rgba(41, 61, 74, 0.46);height: 70%;margin-top: 0px; position: relative;">
+              <div *ngIf="showContents">
+                <div *ngIf="loading" class="loader"></div>
 
-                  <pre *ngIf="isOtherFile(selectedBlobFileType)" style="padding: 10px;">{{ otherFileContents }}</pre>
+                <pre *ngIf="isOtherFile(selectedBlobFileType)" style="padding: 10px;">{{ otherFileContents }}</pre>
 
-                  <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content" (load)="onImageOrVideoLoad()">
-                  
-                  <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" class="fit-content" (loadedmetadata)="onImageOrVideoLoad()">
-                    <source [src]="selectedBlobFileUrl" type="video/mp4">
-                    <source [src]="selectedBlobFileUrl" type="video/mkv">
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
+                <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content"
+                  (load)="onImageOrVideoLoad()">
+
+                <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" class="fit-content"
+                  (loadedmetadata)="onImageOrVideoLoad()">
+                  <source [src]="selectedBlobFileUrl" type="video/mp4">
+                  <source [src]="selectedBlobFileUrl" type="video/mkv">
+                  Your browser does not support the video tag.
+                </video>
               </div>
-              <div class="download-btn-container">
-                <button class="btn btn-primary" type="button" [disabled]="isDownloading" (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)" style="background-color: var(--primary);">
-                  <span *ngIf="!isDownloading">
-                    Download
-                  </span>
-                  <span *ngIf="isDownloading">
-                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                    Downloading...
-                  </span>
-                </button>
-              </div>
+            </div>
+            <div class="download-btn-container">
+              <button class="btn btn-primary" type="button" [disabled]="isDownloading"
+                (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)"
+                style="background-color: var(--primary);">
+                <span *ngIf="!isDownloading">
+                  Download
+                </span>
+                <span *ngIf="isDownloading">
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  Downloading...
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

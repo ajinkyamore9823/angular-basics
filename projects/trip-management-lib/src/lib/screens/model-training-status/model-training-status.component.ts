@@ -58,7 +58,7 @@ export class ModelTrainingStatusComponent implements OnInit {
   onDatasetChange(event) {
     this.dataSetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
-    localStorage.setItem('selectedDataset_training', this.dataSetId);
+    localStorage.setItem('selectedDataset_training-eps', this.dataSetId);
     this.getData();
     this.datasetChange.emit({ datasetId: event.dataSetId, selectedBatteryTitle: event.title })
 

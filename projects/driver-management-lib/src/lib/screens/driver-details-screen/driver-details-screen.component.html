@@ -106,6 +106,12 @@
           (optionEmitter)="setSelectedOption($event)"
           [activeOption]="activeOption"
           [finalDriverScore]="finalDriverScore"
+          [tripCount]="tripCount"
+          [vehicleCount]="vehicleCount"
+          [AlertCount]="AlertCount"
+          [totalDistance]="totalDistance"
+          [faultCount]="faultCount"
+
         ></lib-driver-details-feature-tabs>
         <br />
         <ng-container [ngSwitch]="activeOption">
@@ -120,7 +126,6 @@
           >
           </lib-vehicles-used-screen>
           <lib-driver-score-breakup
-            (driverScoreEmitter)="setFinalDriverScore($event)"
             [driverId]="selectedDriver.driverId"
             *ngSwitchCase="'SCORE'"
           ></lib-driver-score-breakup>
@@ -135,6 +140,8 @@
           </lib-alert-details-screen>
         </ng-container>
       </ng-container>
+
+
       <ng-container *ngIf="activeSlide == 'Driver Details'">
         <div class="tab-container">
           <!-- 1st row -->

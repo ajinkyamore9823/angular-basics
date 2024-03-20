@@ -1,0 +1,53 @@
+<base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
+  <div class="eps-section">
+    <div class="eps-upper-btn-area">
+      <button *ngIf="activeSlide === tabDataManagement" type="button" class="btn btn-primary blue-btn"
+        (click)="navigateToAdd()">
+        <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+      </button>
+
+      <button *ngIf="activeSlide === tabModelTraining" (click)="reset()" class="reset-btn">RESET</button>
+      <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" class="save-btn">SUBMIT</button>
+    </div>
+    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+      (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+    </tabs>
+  </div>
+
+  <div *ngIf="activeSlide === tabDataManagement">
+    <lib-eps-data-management> </lib-eps-data-management>
+  </div>
+
+  <div *ngIf="activeSlide === tabExploratoryAnalysis">
+    <eps-exploratory-analysis [dataSetList]="vehicleList" 
+                              [datasetId]="datasetId"
+                              [selectedBatteryTitle]="selectedBatteryTitle"  
+                              (datasetChange)="datasetChange($event)">
+    </eps-exploratory-analysis>
+  </div>
+
+  <div *ngIf="activeSlide === tabModelTraining">
+    <lib-eps-model-training [dataSetList]="vehicleList" 
+                            [datasetId]="datasetId"
+                            [selectedBatteryTitle]="selectedBatteryTitle" 
+                            (datasetChange)="datasetChange($event)">
+    </lib-eps-model-training>
+  </div>
+
+  <div *ngIf="activeSlide === tabPrediction">
+    <lib-eps-prediction-graphs [dataSetList]="vehicleList" 
+                               [datasetId]="datasetId"
+                               [selectedBatteryTitle]="selectedBatteryTitle" 
+                               (datasetChange)="datasetChange($event)">
+    </lib-eps-prediction-graphs>
+  </div>
+
+  <div *ngIf="activeSlide === tabStatus">
+    <lib-eps-status [dataSetList]="vehicleList" 
+                    [datasetId]="datasetId"
+                    [selectedBatteryTitle]="selectedBatteryTitle"
+                    (datasetChange)="datasetChange($event)">
+    </lib-eps-status>
+  </div>
+
+</base-layout>

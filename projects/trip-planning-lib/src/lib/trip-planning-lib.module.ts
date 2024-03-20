@@ -28,7 +28,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/dashboard-planned-trip.component';
 import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
-
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 
 @NgModule({
@@ -60,6 +61,8 @@ import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-ass
     MatChipsModule,
     MatSlideToggleModule,
     MatButtonToggleModule,
+    NgbModule,
+    MatTooltipModule,
     MatRadioModule,
     NgxDatatableModule.forRoot({
       messages: {

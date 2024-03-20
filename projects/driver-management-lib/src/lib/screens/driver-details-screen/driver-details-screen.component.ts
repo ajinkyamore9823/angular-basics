@@ -21,7 +21,13 @@ export class DriverDetailsScreenComponent implements OnInit {
   timeSlot = 'WEEK';
   activeOption : DriverDetailsOptions = DriverDetailsOptions.SCORE;
   editPageOpen: boolean = false;
-  finalDriverScore : string = '6.3';
+  finalDriverScore;
+  vehicleCount;
+  AlertCount;
+  totalDistance;
+  faultCount;
+
+  tripCount;
 
   constructor(
     private intercom: IntercomService,
@@ -65,13 +71,10 @@ export class DriverDetailsScreenComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule('driver-mgmt');
     this.intercom.getPersist('selectedTripDetails');
-    // console.log("sss", this.intercom.getPersist('selectedTripDetails') )
     this.intercom.setSelectedModule('driver-mgmt');
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedDriver = this.intercom.getPersist('selectedDriver');
-    // console.log("ggg", this.intercom.getPersist('selectedDriver'))
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    console.log('selected cust ', this.selectedCustomer)
     if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
       this.getDriverList(this.selectedCustomer);
     }
@@ -86,17 +89,15 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   onSelectedItem(customer) {
-    // console.log("custom", customer);
     if(!this.intercom.getPersist('selectedTripDetails')){
       this.selectSidebarItem(customer);
-    // console.log("fff", this.intercom.getPersist('selectedTripDetails'))
     }else {
       this.intercom.setPersist('selectedTripDetails', null)
     }
-    if(this.activeOption !== 'SCORE'){
-      this.fetchDriverScoreData();
-    }
+
+    this.fetchDriverStats();
   }
+
   
   fetchDriverScoreData() {
     this.driverService.getDriverScoreUsingGET(this.selectedDriver.driverId)
@@ -106,7 +107,6 @@ export class DriverDetailsScreenComponent implements OnInit {
           this.setFinalDriverScore(score);
         },
         error: error => {
-          console.log(error);
           let title = 'Driver score fetch Failed';
           let desc = `Driver score fetch failed due to "${error?.error?.detail}"`;
           if (error.status === 403) {
@@ -119,7 +119,6 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   selectSidebarItem(user) {
-    // console.log("ddd", user.driverId)
     if (Array.isArray(user)) {
       return
     }
@@ -127,7 +126,6 @@ export class DriverDetailsScreenComponent implements OnInit {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;
         this.intercom.setPersist('selectedDriver', user);
-        console.log('selectedUser from -->',user);
         // this.router.navigateByUrl(`/screens/driver-mgmt/driver-details`);
       // });
     } else {
@@ -168,30 +166,24 @@ export class DriverDetailsScreenComponent implements OnInit {
         if(this.intercom.getPersist('selectedTripDetails')){
           let driverId = this.intercom.getPersist('selectedTripDetails')
            let tripsDriver = driverDisplayList.filter(items => {
-            // console.log("cc", items.driverId, driverId.DriverId)
             return items.driverId === driverId.DriverId;
             // items.driverId === driverId
            })
            this.selectedDriver = tripsDriver[0]
           //  this.intercom.setPersist('selectedTripDetails', null)
           this.selectSidebarItem(this.selectedDriver);
-          //  console.log("kkk", tripsDriver )
          }
 
         this.listOptions = { 
           ...this.listOptions, list: driverDisplayList };
-        console.log('drivers ', driverDisplayList)
         if (!this.selectedDriver) {
-          console.log("not", this.selectedDriver)
           this.selectedDriver = driverDisplayList[0];
           this.intercom.setPersist('selectedDriver', driverDisplayList[0]);
         }
-        console.log("sss", this.selectedDriver)
         this.selectSidebarItem(this.selectedDriver);
         
       },
       error : err => {
-        console.log(err);
         let title = 'Drivers list fetch Failed';
         let desc = `Drivers list fetch failed due to "${err?.error?.message}"`;
         if (err.status === 403) {
@@ -215,10 +207,24 @@ export class DriverDetailsScreenComponent implements OnInit {
 
   setSelectedOption(option:DriverDetailsOptions){
     this.activeOption = option;
-    console.log(this.activeOption, option);
   }
 
   setFinalDriverScore(finalScore:string){
     this.finalDriverScore = finalScore;
   }
+
+
+  fetchDriverStats(){
+    this.driverService.getDriverStatsByDriverIdUsingGET(this.selectedDriver.driverId).subscribe(res => {
+      const score = (res.driverScore / 10).toFixed(1);
+      this.setFinalDriverScore(score);
+
+      this.tripCount = res.tripCount;
+      this.vehicleCount = res.vehiclesCount;
+      this.AlertCount = res.alertCount;
+      this.totalDistance = res.totalDist.toFixed(2);
+      this.faultCount = res.faultCount;
+    })  
+  }
+
 }

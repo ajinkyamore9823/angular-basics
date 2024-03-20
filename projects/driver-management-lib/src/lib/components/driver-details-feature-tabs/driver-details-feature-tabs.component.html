@@ -7,7 +7,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>7</label>
+          <label>{{tripCount || ' 0 ' }}</label>
           <p>Trips</p>
         </div>
       </div>
@@ -24,7 +24,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>4</label>
+          <label>{{vehicleCount || ' 0 ' }}</label>
           <p>Vehicles</p>
         </div>
       </div>
@@ -39,7 +39,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>10</label>
+          <label>{{AlertCount || ' 0 ' }}</label>
           <p>Alerts</p>
         </div>
       </div>
@@ -58,7 +58,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>{{finalDriverScore || 6.3}}</label>
+          <label>{{finalDriverScore || ' 0 ' }}</label>
           <p>/10 Score</p>
         </div>
       </div>
@@ -77,7 +77,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>3896</label>
+          <label>{{totalDistance || ' 0 ' }}</label>
           <p>km</p>
         </div>
       </div>
@@ -96,7 +96,7 @@
     >
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
-          <label>14</label>
+          <label>{{faultCount || ' 0 '}}</label>
           <p>Faults</p>
         </div>
       </div>

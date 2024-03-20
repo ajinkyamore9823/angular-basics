@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { DriverScoreControllerService } from 'api-lib';
 import { PaginationComponent } from 'common-lib';
 
 @Component({
@@ -7,77 +8,95 @@ import { PaginationComponent } from 'common-lib';
   templateUrl: './faults-details.component.html',
   styleUrls: ['./faults-details.component.scss']
 })
-export class FaultsDetailsComponent implements OnInit {
+export class FaultsDetailsComponent implements OnInit, OnChanges {
 
-  dataSourceForSort= [];
+  dataSourceForSort = [];
   isDesc: boolean = false;
+  showFaults = false;
+  @Input() driverId;
+
   CURR_PAGE = 1;
-  PAGES = 1;
-  PER_PAGE = 10;
+  PAGES = 0;
+  selectedPageSize = 10;
+  pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
+  paginatedRows = [[]];
 
-  constructor() { }
-  faultdisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information'];
-  
-  faultDataSource = new MatTableDataSource<any>([
-    { faults: 'P0894', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Unexpected Mechanical Gear Disengagement (P0894)' },
-    { faults: 'U0073', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'CAN Communication Bus 1 Off (U0073)' },
-    { faults: 'P0725', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Engine Speed Sensor Circuit (P0725)' },
-    { faults: 'P0123', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'pedal Position Sensor Circuit High Voltage (P0123)' },
-    { faults: 'P0703', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Brake Switch Circuit (P0703)' },
-    { faults: 'P0602', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'TCM Not Programmed (P0602)' },
-    { faults: 'U0304', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Gear Shift Module 1 Incompatible (U0304)' },
-    { faults: 'P0894', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Unexpected Mechanical Gear Disengagement (P0894)' },
-    { faults: 'U0073', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'CAN Communication Bus 1 Off (U0073)' },
-    { faults: 'P0725', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Engine Speed Sensor Circuit (P0725)' },
-    { faults: 'P0123', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'pedal Position Sensor Circuit High Voltage (P0123)' },
-    { faults: 'P0703', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Brake Switch Circuit (P0703)' },
-    { faults: 'P0602', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'TCM Not Programmed (P0602)' },
-    { faults: 'U0304', 'vehicle Registration': 'XH 801 AV', 'date Time': '21:45 2022-12-31', information: 'Gear Shift Module 1 Incompatible (U0304)' },
+  faultDisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information'];
 
-  ]);
-  toggleShowFaults() {
-    this.showFaults = !this.showFaults;
+  faultDataSource = [];
+
+
+  constructor(private driverScoreControllerService: DriverScoreControllerService) { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.getFaultsData();
   }
-showFaults=false;
+
+
+
+
+
   ngOnInit(): void {
   }
 
-  sort(property) {
-    this.isDesc = !this.isDesc; //change the direction      
-    // this.column = property;      
-    let direction = this.isDesc ? 1 : -1;
-    if (property == 'Start Time' || property === 'End Time') {
-      this.dataSourceForSort.sort((a, b) => {
-        let aDate = new Date(a[property]).toISOString();
-        let bDate = new Date(b[property]).toISOString();
-        if (direction === -1) {
-          return bDate.localeCompare(aDate);
-        } else {
-          return aDate.localeCompare(bDate);
-        }
-      });
-    } else {
-      this.dataSourceForSort.sort(function (a, b) {
-        if (a[property] < b[property]) {
-          return -1 * direction;
-        }
-        else if (a[property] > b[property]) {
-          return 1 * direction;
-        }
-        else {
-          return 0;
-        }
-      });
-    }
-    // console.log("sort",this.dataSourceForSort)      
-    this.dataSourceForSort = [...this.dataSourceForSort]
-    this.dataSourceForSort = PaginationComponent.processPages(this.dataSourceForSort, this.PAGES, this.PER_PAGE)
+  toggleShowFaults() {
+    this.showFaults = !this.showFaults;
   }
- 
+
+
+  getFaultsData() {
+    this.driverScoreControllerService.getAllFaultsByDriverUsingGET(this.driverId).subscribe(res => {
+      this.createTableArr(res);
+    })
+  }
+
+
+  createTableArr(res){
+    this.faultDataSource = res.faultDetails.map(ele => {
+      return {
+        faults: ele.reasonCode,
+        'vehicle Registration': ele.registrationNumber,
+        'date Time': ele.dateTime,
+        information: ele.description,
+      }
+    })
+    this.createPagination();
+  }
+
+
   mouseEnter(e) {
 
   }
   mouseLeave(e) {
 
   }
+
+  createPagination() {
+    if (this.faultDataSource.length) {
+      this.paginatedRows = PaginationComponent.processPages(this.faultDataSource, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    } else {
+      this.paginatedRows = [[]];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+    }
+
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.createPagination();
+  }
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
+  }
+
 }
