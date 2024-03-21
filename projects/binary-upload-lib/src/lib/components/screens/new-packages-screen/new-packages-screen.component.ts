@@ -115,7 +115,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
-      // this.getRoles();
     });
     console.log('datasource', this.dataSource);
     this.data = [];
@@ -241,6 +240,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     }
     const uploadReq = {
       blobPath: this.uploadInfo.blobPath,
+      customerId: this.selectedCustomerId,
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: this.uploadInfo.fileType,
@@ -357,6 +357,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     // };
     const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
+        customerId: this.selectedCustomerId,
         metadata: this.uploadInfo.metaData,
         target: 'DEVICE',
         targetType: this.uploadInfo.deviceType,
