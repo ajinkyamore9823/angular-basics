@@ -26,7 +26,7 @@
       </div>
 
       <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button  class="kamp-primary-button" >
+        <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onAssignClick()">
           Submit
         </button>
       </div>
@@ -325,12 +325,12 @@
                     </span>
                   </div>
 
-                  <div style="margin-left: auto;">
+                  <!-- <div style="margin-left: auto;">
                     <button class="kamp-primary-button"  [disabled]="!selectedVins.length"
                       (click)="onAssignClick()">
                       ASSIGN
                     </button>
-                  </div>
+                  </div> -->
 
                 </div>
 

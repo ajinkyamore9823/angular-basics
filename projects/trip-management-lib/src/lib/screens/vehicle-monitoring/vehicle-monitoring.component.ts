@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
