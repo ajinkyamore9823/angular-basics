@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
@@ -6,14 +6,15 @@ import * as moment_ from 'moment';
 
 import { TOASTER_TYPES } from 'common-lib';
 import { forEach } from 'jszip';
-import { concat } from 'rxjs';
+import { concat, Subscription} from 'rxjs';
 @Component({
   selector: 'lib-config-table-view',
   templateUrl: './config-table-view.component.html',
   styleUrls: ['./config-table-view.component.scss']
 })
-export class ConfigTableViewComponent implements OnInit {
-
+export class ConfigTableViewComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   constructor(
     private router: Router,
     public errorHandlingService: ErrorHandlingService,
@@ -52,9 +53,17 @@ export class ConfigTableViewComponent implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getPackageData();
+    });
     this.intercom.setSelectedModule('campaign-mgmt');
-    this.getPackageData();
+
     this.breadHeight = this.intercom.getPersist('breadHeight');
   }
 
@@ -89,7 +98,7 @@ export class ConfigTableViewComponent implements OnInit {
 
   getPackageData() {
     const params = { filter_criteria: '{"content_type":"CONFIG"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           Name: x.title,

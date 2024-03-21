@@ -1,5 +1,5 @@
 import { ThrowStmt } from '@angular/compiler';
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild, Input, EventEmitter, Output } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild, Input, EventEmitter, Output, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { TOASTER_TYPES } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CreateSoftwareCampaignComponent } from '../create-software-campaign/create-software-campaign.component';
 import { FormGroup } from '@angular/forms';
+import { Subscription } from "rxjs";
 declare let FullscreenControl;
 
 @Component({
@@ -19,8 +20,9 @@ declare let FullscreenControl;
   templateUrl: './software-new-campaign-screen.component.html',
   styleUrls: ["../../common-screen.scss"]
 })
-export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
-
+export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   isDisabled: boolean = true;
   createDBtn = 'Create Campaign'
   contentOptions = {
@@ -478,13 +480,20 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.showView = view;
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
 
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getAllPackages();
+    });
     console.log('crefilenameateCampaignData11:', this.createCampaignData);
 
     this.intercom.setSelectedModule('software-mgmt');
 
-    this.getAllPackages();
     this.getDeviceTypes();
     //this.getDeviceGroups();
     this.getActiveFaults();
@@ -614,7 +623,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   getAllPackages() {
     this.isLoading = true;
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"SOFTWARE"}' } as any, 'APPROVED', 0, 1000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"SOFTWARE"}' } as any, this.selectedCustomerId, null, 'APPROVED', 0, 1000).subscribe((x: any) => {
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
       this.packageDataSource.data = this.packageDetails.map((x: any) => {
