@@ -1,0 +1,152 @@
+<base-layout
+  pageTitle="Document and Tools"
+  breadcrumb="Tools > Add Emulator">
+  <div class="container-fluid program-emulator-section py-4 px-5 content-wrapper">
+    <creation-content-area [contentOptions]="contentOptions">
+      <mat-horizontal-stepper
+        [linear]="true"
+        #stepper
+        labelPosition="bottom"
+        class="stepper-section"
+        >
+        <mat-step [stepControl]="firstFormGroup">
+          <form
+            [formGroup]="firstFormGroup"
+            class="first-form-group">
+            <div class="details-container">
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="emulator_name">Emulator Name: </label>
+                  <input
+                    placeholder="Enter Emulator Name"
+                    id="emulator_name"
+                    formControlName="emulatorName"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['emulatorName'].hasError('minlength') || firstFormGroup.controls['emulatorName'].hasError('maxlength')">
+                    Emulator Name must be between 3 and 250 characters.
+                  </mat-error>
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="emulator_version">Emulator Version: </label>
+                  <input
+                    placeholder="v2.1"
+                    id="emulator_version"
+                    formControlName="emulatorVersion"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  />
+                </div>
+              </div>
+              <div class="form-group form-flat">
+                <div class="w-100">
+                  <label for="description">Brief Description: </label>
+                  <textarea
+                    placeholder="Add Description"
+                    id="description"
+                    formControlName="description"
+                    class="form-control"
+                    type="text"
+                    autocomplete="off"
+                    (change)="checkMultipleSpace($event.target)"
+                  >
+                  </textarea>
+                  <mat-error
+                    *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
+                    Description must be between 3 and 500 characters.
+                  </mat-error>
+                </div>
+              </div>
+              <label for="fileInput">Select Emulator: </label>
+                      <div class="text-center drag-area select-emulator">
+                        <div class="d-flex align-items-center justify-content-center emulator-center">
+                          <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
+                          <div class="drag-drop-area">
+                            <p class="drag-drop">
+                              Drag and drop or
+                              <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                            </p>
+                            <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
+                          </div>
+                        </div>
+                        <input #fileInput type="file" class="input-display" id="file_input" accept=".apk,.jar" (change)="handleFileSelect($event)">
+                      </div>
+            </div>
+          </form>
+        </mat-step>
+        <!-- <mat-step [stepControl]="secondFormGroup">
+          <form [formGroup]="secondFormGroup">
+            <ng-template matStepLabel>Emulator</ng-template>
+            <div class="form-group form-flat">
+              <div class="media-container">
+                <div class="media-controls">
+
+                      <label for="fileInput">Select Emulator: </label>
+                      <div class="text-center drag-area select-emulator">
+                        <div class="d-flex align-items-center justify-content-center emulator-center">
+                          <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
+                          <div class="drag-drop-area">
+                            <p class="drag-drop">
+                              Drag and drop or
+                              <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                            </p>
+                            <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
+                          </div>
+                        </div>
+                        <input #fileInput type="file" class="input-display" id="file_input" (change)="handleFileSelect($event)">
+                      </div>
+                      
+                      
+                      <div class="form-group form-flat">
+                        <div class="w-100">
+                          <label for="version">Version: </label>
+                          <input placeholder="v.2.1" id="version" formControlName="version" class="form-control" type="text"
+                            autocomplete="off" (change)="checkMultipleSpace($event.target)">
+                        </div>
+                      </div>
+                      <div class="form-group form-flat">
+                        <div class="w-100">
+                          <label for="description">Description: </label>
+                          <textarea
+                        placeholder="Add Description"
+                        id="description"
+                        formControlName="emulator_description"
+                        class="form-control"
+                        type="text"
+                        autocomplete="off"
+                        (change)="checkMultipleSpace($event.target)"
+                      >
+                      </textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-step> -->
+        <!-- Icon overrides. -->
+        <!-- <ng-template matStepperIcon="edit">
+          <i class="fa fa-dot-circle-o steper-text"></i>
+        </ng-template>
+        <ng-template matStepperIcon="active">
+          <i class="fa fa-dot-circle-o steper-text"></i>
+        </ng-template>
+        <ng-template matStepperIcon="done">
+          <i class="fa fa-check-circle-o steper-text"></i>
+        </ng-template>
+        <ng-template matStepperIcon="number">
+          <i class="fa fa-dot-circle-o steper-text"></i>
+        </ng-template> -->
+      </mat-horizontal-stepper>
+    </creation-content-area>
+  </div>
+</base-layout>
+

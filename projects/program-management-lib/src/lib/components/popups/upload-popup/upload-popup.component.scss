@@ -1,0 +1,53 @@
+.upload-area{
+    border: solid 1px#C1D82F;
+    border-radius: 20px; 
+    background-color: #202E38; 
+    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    padding: 1em 4em;
+    color: #FFF; 
+    position: relative;
+    overflow-y: auto;
+    width: 630px;
+    height: 392px;
+}
+
+.upload-img{
+    margin-top: 10px;
+    margin-left: 190px;
+}
+
+.file-name{
+    font-size: 16px;
+    font-weight: 400;
+    margin-top: 30px;
+    margin-left: 160px;
+}
+
+.load{
+    margin-top: 20px;
+}
+
+.percent{
+    margin-top: 30px;
+    font-size: 56px;
+    font-weight: 300;
+    margin-left: 180px;
+}
+
+.upload-text{
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 20px;
+    margin-left: 130px;
+}
+
+.stop{
+    margin-top: 20px;
+    width: 187px;
+    height: 40px;
+    background-color:#546271 ;
+    color: white;
+    margin-left: 140px;
+    font-weight: 500;
+    font-size: 16px;
+}

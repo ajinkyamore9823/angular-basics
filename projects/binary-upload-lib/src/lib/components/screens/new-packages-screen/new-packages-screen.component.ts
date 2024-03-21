@@ -545,6 +545,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       blobPath: 'sw-manifests/',
       createdOn: new Date(),
       fileSize: this.file.size,
+      customerId: this.selectedCustomerId,
       fileType: 'BINARY_FILE',
       filename: this.file.name,
       signingAgent: 'CLIENT_SIGNED'

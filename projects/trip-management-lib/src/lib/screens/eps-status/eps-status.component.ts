@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { BatteryRangeControllerService } from 'api-lib';
 import { PaginationComponent } from 'common-lib';
@@ -11,7 +11,7 @@ import { EpsDataService } from '../../service/eps-data.service';
 export class EpsStatusComponent implements OnInit {
 
   @Input() dataSetList: any;
-  @Input() dataSetId: any;
+  @Input() datasetId: any;
   @Input() selectedBatteryTitle: any;
   @Input() selectedAlgorithm: any;
   @Output() datasetChange = new EventEmitter<any>();
@@ -32,12 +32,19 @@ export class EpsStatusComponent implements OnInit {
     this.getData()
   }
 
+  // ngOnChanges(changes: SimpleChanges): void {
+
+  //   if (this.selectedBatteryTitle || this.datasetId ) {
+  //     this.getData()
+  //   }
+  // }
+
   getData() {
     this.rows = [];
     this.paginatedRows = [];
     this.totalRowCount = this.rows.length;
 
-    this.epsDataService.getEpsStatusData(this.dataSetId).subscribe((resp) => {
+    this.epsDataService.getEpsStatusData(this.datasetId).subscribe((resp) => {
       const tempData = [];
       resp.forEach(element => {
         const data = {};
@@ -56,9 +63,9 @@ export class EpsStatusComponent implements OnInit {
   }
 
   onDatasetChange(event) {
-    this.dataSetId = event.dataSetId;
+    this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
-    localStorage.setItem('selectedDataset_training_eps', this.dataSetId);
+    localStorage.setItem('selectedDataset_training_eps', this.datasetId);
     this.getData();
     this.datasetChange.emit({ datasetId: event.dataSetId, selectedBatteryTitle: event.title })
   }

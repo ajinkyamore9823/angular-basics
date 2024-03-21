@@ -606,7 +606,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.multi3 = [];
     this.fleetAnalytics = [];
     this.commandList = [];
-
+    this.rows = [];
+    this.loadMap();
     this.vehicleStatusActive = 0;
     this.vehicleStatusAvailableForDuty = 0;
     this.vehicleStatusNotAvailable = 0;

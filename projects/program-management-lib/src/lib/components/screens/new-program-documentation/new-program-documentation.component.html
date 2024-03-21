@@ -1,0 +1,113 @@
+<base-layout
+  pageTitle="Documents and Tools"
+  breadcrumb="Documents >> Add Document"
+>
+  <div
+    class="container-fluid document-create-section py-4 px-5 content-wrapper" >
+    <creation-content-area [contentOptions]="contentOptions">
+        <mat-horizontal-stepper
+        [linear]="true"
+        #stepper
+        labelPosition="bottom"
+      >
+      <mat-step [stepControl]="firstFormGroup">
+        <form
+          [formGroup]="firstFormGroup"
+          class="first-form-group"
+        >
+          <div class="details-container">
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="geofence_name">Document Name: </label>
+                <input
+                  placeholder="API Document"
+                  id="application_name"
+                  formControlName="documentName"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+                <mat-error
+                  *ngIf="firstFormGroup.controls['documentName'].hasError('minlength') || firstFormGroup.controls['documentName'].hasError('maxlength')">
+                  Document Name must be between 3 and 250 characters.
+                </mat-error>
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="version">Document Version: </label>
+                <input
+                  placeholder="V2.13"
+                  id="document_version"
+                  formControlName="documentVersion"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="description"> Breif Description: </label>
+                <textarea
+                  placeholder="Add Description"
+                  id="description"
+                  formControlName="description"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                >
+                </textarea>
+                <mat-error
+                *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
+                Description must be between 3 and 500 characters.
+              </mat-error>
+              </div>
+            </div>
+            <div class="form-group form-flat">
+              <div class="w-100">
+                <label for="author">Author: </label>
+                <input
+                  placeholder="John Smith"
+                  id="author"
+                  formControlName="author_name"
+                  class="form-control"
+                  type="text"
+                  autocomplete="off"
+                  (change)="checkMultipleSpace($event.target)"
+                />
+              </div>
+            </div>
+            <div class="form-group form-flat">
+            <div class="media-container">
+              <div class="media-controls">
+
+                    <label for="fileInput">Select Document: </label>
+                    <div class="text-center drag-area select-document">
+                      <div class="d-flex align-items-center justify-content-center document-center">
+                        <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
+                        <div class="drag-drop-area">
+                          <p class="drag-drop">
+                            Drag and drop or
+                            <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                          </p>
+                          <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
+                        </div>
+                      </div>
+                      <input #fileInput type="file" class="input-display" id="file_input" accept=".pdf,.doc" (change)="handleFileSelect($event)">
+                    </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </form>
+      </mat-step>
+    </mat-horizontal-stepper>
+    </creation-content-area>
+    
+  </div>
+</base-layout>
+

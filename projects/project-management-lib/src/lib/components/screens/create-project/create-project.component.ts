@@ -77,9 +77,9 @@ export class CreateProjectComponent implements OnInit {
 
     // set form group
     this.firstFormGroup = this._formBuilder.group({
-      applicationName: ['', Validators.required],
+      applicationName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       supportEmail: ['', [Validators.required, Validators.email]],
-      description: ['', Validators.required],
+      description: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       locals: ['', Validators.required]
     });
 
@@ -297,7 +297,7 @@ export class CreateProjectComponent implements OnInit {
     }
     const fileType:any = "HERO_IMG_FILE";
     const uploadReq = {
-      blobPath: `${this.projectName}-${this.version}/`,
+      blobPath: `${this.projectName}-${this.version}`,
       fileType: fileType,
       filename: this.heroImage.name,
       signingAgent: 'CLIENT_SIGNED'
@@ -364,7 +364,7 @@ export class CreateProjectComponent implements OnInit {
       }
     const fileType:any = 'SCREENSHOT_FILE';
     const uploadReq = {
-      blobPath: `${this.projectName}-${this.version}/`,
+      blobPath: `${this.projectName}-${this.version}`,
       fileType: fileType,
       filename: screenshot.name,
       signingAgent: 'CLIENT_SIGNED'
@@ -606,7 +606,7 @@ export class CreateProjectComponent implements OnInit {
     }
     const fileType: any = 'BINARY_FILE'
     const uploadReq = {
-      blobPath: `${this.projectName}-${this.version}/`,
+      blobPath: `${this.projectName}-${this.version}`,
       fileType: fileType,
       filename: this.file.name,
       signingAgent: 'CLIENT_SIGNED'

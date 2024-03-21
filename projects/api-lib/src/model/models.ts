@@ -473,3 +473,5 @@ export * from './getProjectVersionDTO'
 export * from './binaryFileVersionDTO'
 export * from './pageOfIRoleDetails'
 export * from './iRoleDetails'
+export * from './requestBodyToCreateDocument';
+export * from './emulatorCreateDTO'

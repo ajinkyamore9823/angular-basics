@@ -12,6 +12,8 @@ import { ProgramSelectionPopupComponent } from '../../popups/program-selection-p
 import { SubmitPopupComponent } from '../../popups/submit-popup/submit-popup.component';
 import { BinaryFileDetailsDTO } from 'api-lib/model/binaryFileDetailsDTO';
 import { LocalStorageService } from 'common-lib';
+import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.component';
+import { UploadSuccessComponent } from '../../popups/upload-success/upload-success.component';
 
 @Component({
   selector: 'lib-projects',
@@ -224,9 +226,26 @@ export class ProjectsComponent implements OnInit {
   applySearch() { }
 
   createProject() {
-    this.router.navigateByUrl('/screens/project-management/create-project');
+    const reqData = {
+      'previousUrl': 'program',
+      'programId': this.programId,
+      'programName': this.programName
+    };
+    this.router.navigate(['/screens/project-management/create-project'], { queryParams: reqData });
+
   }
 
+  // createProject(){
+  //   const successDialogRef = this.dialog.open(UploadSuccessComponent, {
+  //     data: {
+        
+  //     },
+  //   });
+
+  //   // setTimeout(() => {
+  //   //   successDialogRef.close();
+  //   // }, 3000);
+  // }
 
   submitProject(project: GetAllProjectDataDTO, programId: number): void {
     const dialogRef = this.dialog.open(PopupComponent, {
@@ -378,6 +397,24 @@ export class ProjectsComponent implements OnInit {
         this.fetchProjectsByProgram(this.programId);
       }
     });
+  }
+
+  createNewProgramTool(){
+    const reqData = {
+      'previousUrl': 'program',
+      'programId': this.programId,
+      'programName': this.programName
+    };
+    this.router.navigate(['/screens/program-management/create-program-tool'], { queryParams: reqData });
+  }
+
+  createNewDocument(){
+    const reqData = {
+      'previousUrl': 'program',
+      'programId': this.programId,
+      'programName': this.programName
+    };
+    this.router.navigate(['/screens/program-management/program-documentation'], { queryParams: reqData });
   }
 }
 
