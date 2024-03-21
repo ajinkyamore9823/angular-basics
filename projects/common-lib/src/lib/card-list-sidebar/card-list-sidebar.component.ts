@@ -4,6 +4,8 @@ import { VehicleResourceService } from 'api-lib';
 // import { IntercomService } from 'common-lib';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
+import { ActivatedRoute,ParamMap } from '@angular/router';
+import { param } from 'jquery';
 
 @Component({
   selector: 'card-list-sidebar',
@@ -33,6 +35,7 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
   PER_PAGE = 18;
   PAGES = 1;
   searchModel: string;
+  @Input() searchVinModel;
   content = [];
   selectedModule;
   selectedVehicle = {};
@@ -41,10 +44,10 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
-    private intercom: IntercomService) { }
+    private intercom: IntercomService,
+    private activatedRoute:ActivatedRoute) { }
 
   ngOnInit(): void {
-
     console.log("kkkk", this.listOptions)
     this.selectedModule = JSON.parse(this.localStorage.getItem('selectedModule'));
     console.log("selected model", this.selectedModule)
@@ -54,13 +57,28 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
     }
     if (this.selectedModule === 'trip-mgmt') {
       this.showvehicles = true;
-      this.vehicleResourceService.getVehicleUsingGET().subscribe(response => {
-        this.content = response;
-        this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-        this.PAGES = this.paginatedContent.length;
-        console.log(response, this);
-      })
+      this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+        console.log(params);
+        if(params.has('fleetId')){
+          const fleetId = params.get('fleetId');
+          this.getVehicleList(fleetId);
+        }else{
+          this.getVehicleList();
+        }
+      });
+
+      
     }
+  }
+
+  getVehicleList(fleetId?: string){
+    
+    this.vehicleResourceService.getVehicleUsingGET(undefined , fleetId ? parseInt(fleetId) : undefined).subscribe(response => {
+      this.content = response;
+      this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.paginatedContent.length;
+      console.log(response, this);
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {

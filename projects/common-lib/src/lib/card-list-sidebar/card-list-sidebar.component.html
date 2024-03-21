@@ -2,7 +2,7 @@
 
   <div>
 
-    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchVinModel"
       (afterSearch)="afterSearch($event)"
       style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;">
     </searchbar>
@@ -91,7 +91,7 @@
       </div>
 
       <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
-        No Devices Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+        No Devices Found with Selected Filter <br /> <b>{{ searchVinModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" style="background: #293746;" *ngIf="content.length>PER_PAGE && PAGES>1">

@@ -8,7 +8,7 @@
 
         <card-list-sidebar *ngIf="isCardSideBar" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
           (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
-          [listOptions]="listOptions" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></card-list-sidebar>
+          [listOptions]="listOptions" [searchVinModel]="SearchTextVin" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></card-list-sidebar>
       </div>
       <div class="col-md-9 forPdng">
         <ng-content></ng-content>
