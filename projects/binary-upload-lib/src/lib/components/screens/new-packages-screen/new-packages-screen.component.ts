@@ -240,6 +240,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     }
     const uploadReq = {
       blobPath: this.uploadInfo.blobPath,
+      customerId: this.selectedCustomerId,
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: this.uploadInfo.fileType,
