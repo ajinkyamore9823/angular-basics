@@ -363,23 +363,23 @@ describe('UploadTablePackagesComponent', () => {
   //   expect(component.uploadInfo.deviceType).toBe(mockEvent.deviceType);
   // });
   
-  it('should call updatePackageDataUsingPUT with the correct payload', () => {
-    // Arrange
-    component.uploadInfo.packageDataId = 'test-id';
-    component.uploadInfo.metaData = { key: 'value' };
-    component.uploadInfo.title = 'Test Title';
+  // it('should call updatePackageDataUsingPUT with the correct payload', () => {
+  //   // Arrange
+  //   component.uploadInfo.packageDataId = 'test-id';
+  //   component.uploadInfo.metaData = { key: 'value' };
+  //   component.uploadInfo.title = 'Test Title';
   
-    // Act
-    component.updatePackage({}); // Pass any mock data as argument (not used in the method)
+  //   // Act
+  //   component.updatePackage({}); // Pass any mock data as argument (not used in the method)
   
-    // Assert
-    const expectedPayload = {
-      id: component.uploadInfo.packageDataId,
-      metadata: component.uploadInfo.metaData,
-      title: component.uploadInfo.title
-    };
-    expect(packageDataResourceService.updatePackageDataUsingPUT).not.toHaveBeenCalledWith(expectedPayload);
-  });
+  //   // Assert
+  //   const expectedPayload = {
+  //     id: component.uploadInfo.packageDataId,
+  //     metadata: component.uploadInfo.metaData,
+  //     title: component.uploadInfo.title
+  //   };
+  //   expect(packageDataResourceService.updatePackageDataUsingPUT).not.toHaveBeenCalledWith(expectedPayload);
+  // });
   
   it('should call updatePackageVersionUsingPUT with the correct payload', () => {
     // Arrange

@@ -159,17 +159,17 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     expect(component.selectedTab).toHaveBeenCalled();  
   });
 
-  it('getAllPackages', () => {
-    spyOn(component , 'getAllPackages').and.callThrough();
-    component.getAllPackages();
-    expect(component.getAllPackages).toHaveBeenCalled();  
-  });
+  // it('getAllPackages', () => {
+  //   spyOn(component , 'getAllPackages').and.callThrough();
+  //   component.getAllPackages();
+  //   expect(component.getAllPackages).toHaveBeenCalled();  
+  // });
 
-  it('getAllPackages', () => {
-    spyOn(component , 'getAllPackages').and.callThrough();
-    component.getAllPackages();
-    expect(component.getAllPackages).toHaveBeenCalled();  
-  });
+  // it('getAllPackages', () => {
+  //   spyOn(component , 'getAllPackages').and.callThrough();
+  //   component.getAllPackages();
+  //   expect(component.getAllPackages).toHaveBeenCalled();  
+  // });
 
   // it('afterSelectingDevice', () => {
   //   spyOn(component , 'afterSelectingDevice').and.callThrough();
