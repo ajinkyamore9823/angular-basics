@@ -4,7 +4,7 @@ import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
 import { FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatStepper } from '@angular/material/stepper';
 declare let FullscreenControl;
 
@@ -34,8 +34,12 @@ export class EditTripDetailsComponent implements OnInit {
   public selectedPickupData;
   public selectedDropData;
   public showErrorForSameLocation = false;
-  public fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-  public tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
+  public data: any;
+  public tripDetails: any = [];
+  public fromDate: any;
+  public tripEndDate: any;
+  // public fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
+  // public tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
 
   public typeOneWay = 'oneway';
   public typeReturn = 'return';
@@ -55,22 +59,48 @@ export class EditTripDetailsComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
-    private route: Router) { }
+    private route: Router,
+    private router: ActivatedRoute) {
+
+    this.router.queryParams.subscribe(params => {
+      if (params) {
+        this.data = { ...params };
+      }
+    });
+  }
 
   public ngOnInit(): void {
+    this.getTripDetailsByTripId(this.data.tripId);
     this.createForm();
+  }
+
+  // get trip details by trip id
+  public getTripDetailsByTripId(tripId) {
+    this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
+      this.tripDetails = res;
+      this.setFormValues();
+    })
   }
 
   public createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
-      journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
+  }
+
+  // when user come to this page => it will set form values
+  public setFormValues() {
+    if (this.tripDetails) {
+      this.vehicleForm.controls['tripName'].setValue(this.tripDetails?.tripName);
+      this.vehicleForm.controls['pickUpName'].setValue(this.tripDetails?.srcPlace?.location);
+      this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[0]?.location);
+      this.fromDate = new Date(this.tripDetails?.tripStartTime);
+      this.tripEndDate = this.tripDetails?.tripEndTime === null ? new Date() : new Date(this.tripDetails?.tripEndTime);
+    }
   }
 
   public showFromCalendar() {
@@ -272,7 +302,6 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public AddMarkers(element, locationType) {
-    console.log('into add markers');
 
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
@@ -361,7 +390,6 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public onClickMarker() {
-    console.log('marker click');
   }
 
 
@@ -370,7 +398,10 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public goToEditTripPlanning() {
-    const reqData = {};
+    const reqData = {
+      tripId: this.data.tripId,
+    };
+
     this.route.navigate(
       ['/screens/trip-planning/edit-trip-vehicle-details'],
       { queryParams: reqData }
@@ -378,7 +409,7 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public saveEditTripDetails() {
-    
+
   }
 
 }

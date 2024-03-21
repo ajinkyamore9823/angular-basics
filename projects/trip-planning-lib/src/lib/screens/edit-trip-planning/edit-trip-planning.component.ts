@@ -22,49 +22,7 @@ export class EditTripPlanningComponent implements OnInit {
   };
   public activeSlide = 'Trip Name';
   public ColumnMode = ColumnMode;
-  public rows = [
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    },
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    },
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    },
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    },
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    },
-    {
-      'makeModel': "K.Car",
-      'registrationNo': 'M ZS7299',
-      'vin': '1N4AL1D96C260042',
-      'driverScore': 8.1,
-      'driver': "James"
-    }];
+  public rows = [];
   public rows1 = [];
   public options: Option[] = [
     { name: 'Option 1', description: 'Description 1' },
