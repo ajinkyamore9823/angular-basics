@@ -62,7 +62,7 @@ export class UserResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
+this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     }
 
     /**
@@ -288,13 +288,54 @@ export class UserResourceService {
     /**
      * To get all exisitng roles in system
      * 
+     * @param id id
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllRolesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
-    public getAllRolesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
-    public getAllRolesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
-    public getAllRolesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllRolesUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
+    public getAllRolesUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllRolesUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<RoleDTO>>(`${this.basePath}/api/v1/profile/customer/${encodeURIComponent(String(id))}/roles`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all exisitng roles in system
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllRolesUsingGET1(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
+    public getAllRolesUsingGET1(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
+    public getAllRolesUsingGET1(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
+    public getAllRolesUsingGET1(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -1052,7 +1093,7 @@ export class UserResourceService {
     }
 
     /**
-     * To give access of specified customers to perform DMS functionality
+     * To give access of specified customers to perform DMS functionality - Assign Customer to User
      * 
      * @param customerNames Details to assign customers to user
      * @param userId userId
@@ -1105,7 +1146,7 @@ export class UserResourceService {
 
     /**
      * To update user roles for userId
-     * 
+     * This API endpoint will update the roles in keycloak and in DB.  First it&#39;ll clear all the previously assigned role to the user in keycloak,  Then new roles will assigned to the user in keycloak.  After successfull status from keycloak, update role in DB and return updated ResponseEntity of TblUser
      * @param userId userId
      * @param userRoles userRoles
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.

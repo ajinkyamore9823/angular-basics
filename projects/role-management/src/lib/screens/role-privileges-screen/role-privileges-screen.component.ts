@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
-import { UserResourceService, AccountResourceService, PageOfIRoleDetails } from "api-lib";
+import { UserResourceService, AccountResourceService} from "api-lib";
 import {
   IntercomService,
   COMPONENT_STATE,
@@ -93,14 +93,14 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   // }
 
   getRoles() {
-    console.log("customer id", this.selectedCustomerId);
-    this.userService.getAllRolesForCustomerUsingGET(this.selectedCustomerId).subscribe(
-      (data : PageOfIRoleDetails) => {
-        // Fetching All Rows for Sidebar
-        let roles;
-        console.log("roles coming from backend before", data);
-        roles = data.content;
-        console.log("roles coming from backend after", roles);
+    this.rolesList = [];
+    this.roleInfo = [];
+    this.privileges = [];
+    this.showPermissions = false;
+    this.listOptions = { ...this.listOptions, list: this.rolesList };
+    this.intercom.setPersist("selectedRole", this.rolesList[0]);
+    this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe(
+      (roles) => {
         this.rolesList = roles.sort((a, b) => a.name.localeCompare(b.name));
         console.log("roleslist coming from backend after", this.rolesList);
 
