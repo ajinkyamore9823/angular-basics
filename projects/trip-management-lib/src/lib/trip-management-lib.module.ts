@@ -48,6 +48,14 @@ import { DataManagementComponent } from './screens/data-management/data-manageme
 import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
 import { ModelListComponent } from './screens/model-list/model-list.component';
 import { DataTransferService } from './service/data-transfer.service';
+import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
+import { EpsDataManagementComponent } from './screens/eps-data-management/eps-data-management.component';
+import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
+import { EpsExploratoryAnalysisComponent } from './screens/eps-exploratory-analysis/eps-exploratory-analysis.component';
+import { EpsPredictionGraphsComponent } from './screens/eps-prediction-graphs/eps-prediction-graphs.component';
+import { EpsModelTrainingComponent } from './screens/eps-model-training/eps-model-training.component';
+import { EpsStatusComponent } from './screens/eps-status/eps-status.component';
+import { HideExtensionPipe } from './pipes/hide-extension.pipe';
 
 
 @NgModule({
@@ -74,7 +82,15 @@ import { DataTransferService } from './service/data-transfer.service';
     EvBatteryComponent,
     DataManagementComponent,
     LiIonBatteryComponent,
-    ModelListComponent
+    ModelListComponent,
+    ElectricPowerSteeringComponent,
+    EpsDataManagementComponent,
+    EpsUploadDataComponent,
+    EpsExploratoryAnalysisComponent,
+    EpsPredictionGraphsComponent,
+    EpsModelTrainingComponent,
+    EpsStatusComponent,
+    HideExtensionPipe
   ],
   imports: [
     CommonModule,

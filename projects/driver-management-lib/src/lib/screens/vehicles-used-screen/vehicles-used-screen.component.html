@@ -1,41 +1,52 @@
 <div class="upper-container row">
-  <mat-table
-    [dataSource]="vehiclestDataSource"
-    class="mat-elevation-z8"
-    style="padding-top: 10px"
-  >
-    <ng-container
-      *ngFor="let col of vehiclesDisplayedColumns"
-      [matColumnDef]="col"
-    >
+  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8" style="padding-top: 10px">
+
+    <ng-container *ngFor="let col of vehiclesDisplayedColumns" [matColumnDef]="col">
+
       <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' '?'icon-header':''">
+
         <div>{{ col | uppercase }}</div>
+
       </mat-header-cell>
-      <mat-cell *matCellDef="let element"
-      [ngClass]="col === ' '?'icon-cell':''"
-      class="table-cell-container"
-      >
+
+      <mat-cell *matCellDef="let element" [ngClass]="col === ' '?'icon-cell':''" class="table-cell-container">
+
         <div *ngIf="col !== ' '" class="table-cell" title="{{ element[col] }}">
+
           <div class="d-flex">
             <div class="col-data">{{ element[col] || "-" }}</div>
-            <div *ngIf="col === 'FAULTS' || col === 'ALERTS'" class="count-indicator">
-              {{ element[col + '_CNT'] || "0" }}
-            </div>
           </div>
-          
-          
+
         </div>
-        <div *ngIf="col === ' '">
-            <img class="img-resize" src="assets\img\icon\Slide-out.svg" alt=""/>
-        </div>
+
+        <!-- <div *ngIf="col === ' '">
+          <img class="img-resize" src="assets\img\icon\Slide-out.svg" alt="" />
+        </div> -->
+
       </mat-cell>
+
     </ng-container>
+
     <mat-header-row *matHeaderRowDef="vehiclesDisplayedColumns" class="table-row">
     </mat-header-row>
-    <mat-row
-      class="row-details"
-      *matRowDef="let row; columns: vehiclesDisplayedColumns"
-    >
+
+    <mat-row class="row-details" *matRowDef="let row; columns: vehiclesDisplayedColumns">
     </mat-row>
+
   </mat-table>
+
+  <div class="row-sb p-3 vcenter page-container-top border-none">
+    <div class="page-size-container padding-30">
+      <span class="page-size-title">Row per page</span>
+      <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions" [key]="'value'"
+        (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+      </app-dropdown>
+    </div>
+    <div class="px-3" *ngIf="PAGES > 1">
+      <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+        (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+      </pagination>
+    </div>
+  </div>
+
 </div>

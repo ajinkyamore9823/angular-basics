@@ -16,7 +16,6 @@ HighchartsSolidGauge(Highcharts);
 export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
   @Input() driverId: number;
-  @Output() driverScoreEmitter: EventEmitter<string> = new EventEmitter<string>();
 
   constructor(
     private driverService: DriverScoreControllerService,
@@ -149,7 +148,6 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
     this.driverService.getDriverScoreUsingGET(this.driverId)
       .subscribe({
         next: (data) => {
-          console.log("d1",data)
           const maxValue : number = Math.max(...Object.values(data));
           const scoresForChart = [
             // { y: data.harshBreaking, color: this.computeColorCodes(maxValue,'HARSH BRAKING',data.harshBreaking) },
@@ -169,12 +167,9 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
             { y: data.harshCornering, color: data.colorConfig.harshCornering },
             { y: data.idling, color: data.colorConfig.idling }
           ]
-          console.log("d2",scoresForChart);
-          this.emitFinalDriverScore(data.finalScore);
           this.createDriverScoreChart(scoresForChart);
         },
         error: error => {
-          console.log(error);
           let title = 'Driver score fetch Failed';
           let desc = `Driver score fetch failed due to "${error?.error?.detail}"`;
           if (error.status === 403) {
@@ -186,10 +181,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
       })
   }
 
-  emitFinalDriverScore(finalScore: number) {
-    const score = (finalScore / 10).toFixed(1);
-    this.driverScoreEmitter.emit(score);
-  }
+
 
   computeColorCodes(maxLimit, parameter, parameterValue) {
     const percentage = 100 * parameterValue / maxLimit;

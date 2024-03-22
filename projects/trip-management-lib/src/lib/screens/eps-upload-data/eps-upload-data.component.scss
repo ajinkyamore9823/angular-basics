@@ -1,0 +1,68 @@
+@import './../add-data-sets/add-data-sets.component.scss';
+
+.header-row-last {
+  margin: 0 24px 0 24px;
+  font-size: 16px;
+}
+
+.upload-form {
+  width: 50%;
+}
+
+.sticky-container {
+  position: sticky;
+  right: 0px;
+  background-color: #1f2327;
+  z-index: 10000;
+  margin-left: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.buttons-container {
+  display: flex;
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  z-index: 10;
+}
+
+.cancel-button {
+  color: #ffffff;
+  background-color: #464545;
+  border: 1px solid #111111;
+  letter-spacing: 1px;
+  width: 140px;
+  height: 40px;
+}
+
+.upload-button {
+  color: #ffffff;
+  background-color: #42A5F5;
+  border: 1px solid #42A5F5;
+  letter-spacing: 1px;
+  width: 140px;
+  height: 38px;
+  margin-left: 5px;
+}
+
+
+::ng-deep .data-dropdown .menu-option-wrapper {
+  z-index: 9999 !important;
+}
+
+::ng-deep .data-dropdown .menu-container {
+  display: inline-flex;
+  padding: .8em 1em;
+  border: 1px solid #7B7B7B !important;
+  border-radius: 8px !important;
+  flex-direction: row;
+  align-items: center;
+  background: #344754 !important;
+  min-width: 200px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 100000000;
+  justify-content: space-between;
+  height: 45px !important;
+}

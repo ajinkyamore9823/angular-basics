@@ -159,6 +159,10 @@
   display: flex;
   flex-direction: column;
   row-gap: 30px;
+
+  ::ng-deep .mat-button-toggle-disabled .mat-button-toggle-button {
+    cursor: not-allowed;
+  }
 }
 
 .mat-buttons-group {
@@ -625,12 +629,6 @@ th.mat-header-cell {
 
 
 
-
-
-
-
-
-
 .card-view-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(200px, 1fr));
@@ -693,3 +691,8 @@ th.mat-header-cell {
     }
   }
 }
+
+.cursor-pointer{
+  cursor: pointer;
+}
+

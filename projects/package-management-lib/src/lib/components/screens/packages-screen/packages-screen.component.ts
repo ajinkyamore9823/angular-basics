@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
@@ -7,7 +7,7 @@ import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -17,7 +17,9 @@ import { MatDialog } from '@angular/material/dialog';
   templateUrl: './packages-screen.component.html',
   styleUrls: ['./packages-screen.component.scss'],
 })
-export class PackagesScreenComponent implements OnInit {
+export class PackagesScreenComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private router: Router,
@@ -162,7 +164,15 @@ export class PackagesScreenComponent implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.onRadioPackageclick();
+    });
     console.log("ngoninit called")
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
       // Extract the queue name from the API response
@@ -179,7 +189,6 @@ export class PackagesScreenComponent implements OnInit {
     }
     this.intercom.setSelectedModule('software-mgmt');
     // this.getPackagesData();
-    this.onRadioPackageclick();
     this.breadHeight = this.intercom.getPersist('breadHeight');
   
   }
@@ -216,7 +225,7 @@ export class PackagesScreenComponent implements OnInit {
 
   getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null , 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null , 0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           'Name': x.title,
@@ -362,7 +371,7 @@ export class PackagesScreenComponent implements OnInit {
 
   onRadioPackageclick() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId,null, null,0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {
         return {
           'Name': x.title,
@@ -394,7 +403,7 @@ export class PackagesScreenComponent implements OnInit {
 
   onMypkgclicked() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
       this.content = data.content
         .filter(x => x.createdBy === this.loggedUser.login) // Filter by "Created By"

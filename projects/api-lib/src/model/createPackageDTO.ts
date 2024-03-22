@@ -12,13 +12,31 @@
 
 
 export interface CreatePackageDTO { 
+    /**
+     * This will config or software type 
+     */
     contentType: CreatePackageDTO.ContentTypeEnum;
-    expiryOn?: Date;
-    metadata: any;
-    target?: CreatePackageDTO.TargetEnum;
-    targetType: string;
-    title: string;
+    /**
+     * This will selected customerId from frontend
+     */
+    customerId: number;
+    /**
+     * Id of selected device type from drop down for which package is creating 
+     */
     deviceTypeId: number;
+    expiryOn?: Date;
+    /**
+     * This will vehicle or device type 
+     */
+    target: CreatePackageDTO.TargetEnum;
+    /**
+     * This will selected device type from frontend
+     */
+    targetType: string;
+    /**
+     * Title will be considered as Package Name 
+     */
+    title: string;
 }
 export namespace CreatePackageDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
