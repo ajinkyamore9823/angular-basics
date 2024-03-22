@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { PlanTripControllerService } from 'api-lib';
 
-
 interface Option {
   name: string;
   description: string;
@@ -63,6 +62,7 @@ export class EditTripPlanningComponent implements OnInit {
   public ngOnInit(): void {
     this.getTripDetailsByTripId(this.data.tripId);
     this.filteredOptions = this.options;
+    this.onDriverSelection(this.drivers[0]);
   }
 
 
@@ -93,4 +93,88 @@ export class EditTripPlanningComponent implements OnInit {
     );
   }
 
+  keyword: string = "";
+  public drivers = [
+    {
+      name: "John Doe",
+      rating: 8
+    },
+    {
+      name: "Alice Smith",
+      rating: 9.5
+    },
+    {
+      name: "Emily Davis",
+      rating: 8.9
+    },
+    {
+      name: "Michael Brown",
+      rating: 6.8
+    },
+    {
+      name: "Sophia Rodriguez",
+      rating: 9.2
+    },
+    {
+      name: "Jane Smith",
+      rating: 9.2
+    },
+    {
+      name: "David Johnson",
+      rating: 7.5
+    },
+ 
+    {
+      name: "Emily Davis",
+      rating: 8.7
+    },
+ 
+    {
+      name: "Michael Brown",
+      rating: 6.8
+    },
+ 
+    {
+      name: "Sarah Wilson",
+      rating: 8.9
+    },
+ 
+    {
+      name: "Robert Jones",
+      rating: 7.3
+    },
+ 
+    {
+      name: "Jennifer Martinez",
+      rating: 8.6
+    },
+ 
+    {
+      name: "Daniel Lee",
+      rating: 9.1
+    }
+  ];
+  public selectedDriver = this.drivers[0];
+  public filteredDrivers = this.drivers;
+
+  showDropdown() {
+    let dropDown = document.getElementById('dropDown');
+    if (dropDown != null) dropDown.style.display = (dropDown?.style.display == "flex") ? "none" : "flex";
+  }
+
+  onDriverSelection(driver: any) {
+    console.log(driver);
+    this.selectedDriver = driver;
+  }
+  
+  search(keyword: string): void {
+    if (keyword.trim() !== '') {
+      this.filteredDrivers = this.drivers.filter(driver =>
+        driver.name.toLowerCase().startsWith(keyword.toLowerCase())
+      );
+    } else {
+      this.filteredDrivers = this.drivers;
+    }
+  }
+ 
 }

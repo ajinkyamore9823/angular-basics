@@ -100,10 +100,34 @@
               [sortable]="false">
               <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
                 <div class="col-12 driver-div">
-                  <span class="col-4 driver-span"> {{value}} </span>
+                  <div class="col-4 driver-span dropdown">
+                    <mat-form-field class="mat-form-field">
+                      <mat-select [(value)]="selectedDriver" (selectionChange)="onDriverSelection(selectedDriver)"
+                        class="dropdown-content">
+                        <div class="static-search-title">
+                          <div class="dropdown-search">
+                            <input  class="dropdown-search-input" placeholder="Search" [(ngModel)]="keyword" (ngModelChange)="search(keyword)">
+                            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                          </div>
+                          <div class="mat-option-title">
+                            <span class="checkSpan"></span>
+                            <span class="driverName">Driver</span>
+                            <span class="driverRating">Rating</span>
+                          </div>
+                        </div>
+                        <mat-option class="mat-option" *ngFor="let driver of filteredDrivers" [value]="driver">
+                          <span class="checkSpan"> <i *ngIf="selectedDriver.name == driver.name" [ngStyle]="{'color': '#c1d82f'}" class="fa fa-check" aria-hidden="true"></i>
+                          </span>
+                          <span class="driverName">{{ driver.name }}</span>
+                          <span class="driverRating">{{driver.rating}}/10</span>
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <!-- <span class="col-4 driver-span"> {{value}} </span>
                   <span class="driver-span"> | </span>
                   <span class="change-driver-btn">
-                    Change Driver </span>
+                    Change Driver </span> -->
                 </div>
               </ng-template>
             </ngx-datatable-column>
