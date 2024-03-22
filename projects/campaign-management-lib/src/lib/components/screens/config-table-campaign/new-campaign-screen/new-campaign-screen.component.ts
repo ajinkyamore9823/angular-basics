@@ -1,5 +1,5 @@
-import { from } from 'rxjs';
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, Inject, ViewChild, Input } from '@angular/core';
+import { from, Subscription } from 'rxjs';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, Inject, ViewChild, Input, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -17,8 +17,10 @@ declare let FullscreenControl;
   templateUrl: './new-campaign-screen.component.html',
   styleUrls: ["../../common-screen.scss"]
 })
-export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit {
+export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   isDisabled: boolean = true;
   createDBtn = ''
   contentOptions = {
@@ -443,10 +445,17 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getAllPackages();
+    });
     this.intercom.setSelectedModule('campaign-mgmt')
 
-    this.getAllPackages();
     this.getDeviceTypes();
     this.getDeviceGroups();
     this.getActiveFaults();
@@ -560,7 +569,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   getAllPackages() {
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"CONFIG"}' } as any,'APPROVED', 0, 2000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: '{"content_type":"CONFIG"}' } as any, this.selectedCustomerId , null, 'APPROVED', 0, 2000).subscribe((x: any) => {
       console.log('package data', x);
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;

@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ColumnMode, SelectionType } from "@swimlane/ngx-datatable";
-import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
+import { ColumnMode } from "@swimlane/ngx-datatable";
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { PlanTripControllerService } from "api-lib";
@@ -11,6 +11,7 @@ import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { MatStepper } from "@angular/material/stepper";
+import { TripSuccessPopupComponent } from "../../components/trip-success-popup/trip-success-popup.component";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -22,7 +23,7 @@ declare let FullscreenControl;
   providers: [
     {
       provide: STEPPER_GLOBAL_OPTIONS,
-      useValue: {displayDefaultIndicatorType: false},
+      useValue: { displayDefaultIndicatorType: false },
     },
   ],
 })
@@ -36,7 +37,7 @@ export class TripPlanningComponent implements OnInit {
 
   selectedStep = 0;
   vehicleForm: FormGroup;
-  secondForm:FormGroup;
+  secondForm: FormGroup;
   showCal = false;
   allGeofenceMap: Atlas.Map;
   isFindBtnClick = false;
@@ -218,15 +219,44 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
-  onFindCarBtnClick() {
+  checkValidation() {
+
+    // return true for breaking the API call
+
+    // location validation
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // date validation
+    if (moment(this.fromDate).isAfter(this.tripEndDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'Trip start date & time should occur before trip end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // if user selected same location for start location and Drop location - show error message
     if (this.showErrorForSameLocation) {
       this.showErrorDialogOnSameLocation();
-      return false;
+      return true;
+    }
+
+    return false;
+  }
+
+  onFindCarBtnClick() {
+
+    if (this.checkValidation()) {
+      // this will return and API call code will not execute.
+      return;
     }
 
     if (this.vehicleForm.valid) {
-      // if user selected same location for start location and Drop location - show error message
-      console.log('this.myStepper ---------> ',this.myStepper.selectedIndex);
       this.myStepper.next();
       this.selectedStep = this.myStepper.selectedIndex
     } else {
@@ -234,13 +264,13 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
-  onBackClick(){
+  onBackClick() {
     this.myStepper.previous();
     this.selectedStep = this.myStepper.selectedIndex
 
   }
 
-  onCancelClick(){
+  onCancelClick() {
     this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
   }
 
@@ -278,7 +308,6 @@ export class TripPlanningComponent implements OnInit {
         this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam, 1);
       }
     }
-    console.log(this.selectedFilters);
   }
 
 
@@ -418,8 +447,10 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onAssignClick() {
+
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
-    console.log(this.fromDate);
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+
 
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
@@ -438,21 +469,25 @@ export class TripPlanningComponent implements OnInit {
         lng: this.selectedPickupData.position.lon,
         location: this.selectedPickupData.name,
       },
-      tripEndTime: "",
+      tripEndTime: tripEndDate,
       tripName: this.vehicleForm.controls.tripName.value,
       tripStartTime: tripDate,
       tripType: this.vehicleForm.controls.journeyType.value,
-      vehicleType: this.vehicleForm.controls.vehicleType.value,
+      vehicleType: "",
       vehicleDriverMappings: this.selectedVinsAndDriver
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-      let successMessage = "Trip planned and Vehicles assigned successfully";
-      let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
-      this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+      const dialogRef = this.dialog.open(TripSuccessPopupComponent, {
+        data: {
+          name: this.vehicleForm.controls.tripName.value,
+          selectedPickupData: this.selectedPickupData,
+          selectedDropData: this.selectedDropData
+        }
+      });
       this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
-    })
+    });
 
   }
 
@@ -519,7 +554,6 @@ export class TripPlanningComponent implements OnInit {
     }
     // const arr = finalString.split('"');
     // let finalStr = arr.join('\\"');
-    console.log(finalString);
     return finalString;
   }
 
@@ -548,7 +582,6 @@ export class TripPlanningComponent implements OnInit {
     }
 
     this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
-      console.log(res);
       this.rows = res.content;
       this.PAGES = res.totalPages;
       this.totalDataSize = res.totalElements;
@@ -568,7 +601,6 @@ export class TripPlanningComponent implements OnInit {
     // this.allGeofenceMap.markers.clear();
     // this.allGeofenceMap.sources.clear();
     this.allGeofenceMap.clear();
-    console.log('sdsdsd');
 
   }
 
@@ -609,7 +641,6 @@ export class TripPlanningComponent implements OnInit {
   }
 
   AddMarkers(element, locationType) {
-    console.log('into add markers');
 
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
@@ -695,6 +726,11 @@ export class TripPlanningComponent implements OnInit {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      console.log('directions--------------> ', directions,distanceInMeter);
+      console.log('distance in KM--------------> ', distanceInMeter/1000 ,' KM');
+      console.log('distance in KM--------------> ', data);
+
     });
 
   }
@@ -731,7 +767,6 @@ export class TripPlanningComponent implements OnInit {
       })
 
       this.filterApiRes = res.vehicleFilterDetails;
-      console.log('after', this.filterApiRes, this.allFilterNameArray);
       this.createFilterArr();
       this.isFindBtnClick = true;
     });

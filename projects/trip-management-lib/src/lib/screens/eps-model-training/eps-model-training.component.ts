@@ -32,6 +32,7 @@ export class EpsModelTrainingComponent implements OnInit {
   trainCheckbox = {};
   allCheckbox = {};
   testCheckbox = {};
+  
 
   @ViewChild('selectedBattery') selectedBattery: any;
 
@@ -56,7 +57,6 @@ export class EpsModelTrainingComponent implements OnInit {
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private snackBar: MatSnackBar,
     private dataTransferService: DataTransferService,
     private epsDataService: EpsDataService) { }
@@ -83,10 +83,6 @@ export class EpsModelTrainingComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
 
-    if (this.selectedBatteryTitle && this.selectedBattery) {
-      this.selectedBattery.setValue(this.selectedBatteryTitle);
-    }
-
     if (this.datasetId) {
       this.fetchAnalysisIds();
     }
@@ -111,11 +107,14 @@ export class EpsModelTrainingComponent implements OnInit {
   fetchAnalysisIds() {
     this.resetColumns();
     this.epsDataService.getAllFileDetails(this.datasetId).subscribe(response => {
-      this.allData = response
+      this.allData = Object.keys(response);
+      if (this.selectedBatteryTitle || this.datasetId) {
+        this.selectedBattery.setValue(this.datasetId);
+      }
     });
   }
 
-  pushToAllDataFromTestData() {
+  pushToAllDataFromTestData() {    
     for (const key in this.testCheckbox) {
       if (this.testCheckbox[key] === true) {
         this.allData.push(key);
@@ -209,7 +208,7 @@ export class EpsModelTrainingComponent implements OnInit {
         // submit data for training data
         if (this.trainingData.length > 0 && this.testData.length > 0) {
           this.intercom.showToaster('Please wait', `Uploading new data !`, TOASTER_TYPES.LOADING, 20);
-          this.epsDataService.submitModelTrainingData(this.trainingData, this.testData, this.datasetId).subscribe(response => {
+          this.epsDataService.submitModelTrainingData(this.datasetId, this.trainingData, this.testData).subscribe(response => {
             let successMessage = 'Success';
             let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
             this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);

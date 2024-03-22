@@ -1,18 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { CampaignRequestResourceService, PackageVersionResourceService } from 'api-lib';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
-
+import { Subscription } from "rxjs";
 @Component({
   selector: 'lib-campaign-list-screen',
   templateUrl: './campaign-list-screen.component.html',
   styleUrls: ['./campaign-list-screen.component.scss']
 })
-export class CampaignListScreenComponent implements OnInit {
-
+export class CampaignListScreenComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   constructor(private router: Router, 
     private packageVersionResourceService: PackageVersionResourceService,
      private campaignResourceService: CampaignRequestResourceService, 
@@ -64,7 +65,14 @@ export class CampaignListScreenComponent implements OnInit {
   packageSearchModel: string;
   campaignSearchModel: string;
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     //this.getAllPackages();
     this.getAllCampaigns();
@@ -127,7 +135,7 @@ export class CampaignListScreenComponent implements OnInit {
   }
 
   getAllPackages() {
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"CONFIG\"}" } as any, null, 0, 1000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"CONFIG\"}" } as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((x: any) => {
       console.log("package data", x);
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDataSource.data = x.content.map((x: any) => {
