@@ -487,6 +487,12 @@ export class TripPlanningComponent implements OnInit {
       });
       this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
+    },(error) =>{
+      if(error.error.title === 'PLAN_TRIP_ALREADY_EXIST'){
+        const errorMessage = 'Error !';
+        const desc = error.error.detail;
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      }
     });
 
   }
