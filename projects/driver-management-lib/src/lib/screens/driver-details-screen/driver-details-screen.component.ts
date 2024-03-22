@@ -77,15 +77,15 @@ export class DriverDetailsScreenComponent implements OnInit {
     this.intercom.setSelectedModule('driver-mgmt');
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedDriver = this.intercom.getPersist('selectedDriver');
-    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
-      this.getDriverList(this.selectedCustomer);
-    }
-    // this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-    //   this.selectedCustomerId = data.customerId;
-    //   this.getDriverList(this.selectedCustomerId);
-
-    // });
+    // this.selectedCustomer = this.intercom.getPersist('selectedCustomer');    
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+      this.selectedCustomerId = data.customerId;
+      // if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+        this.getDriverList();
+      }
+      // }
+    });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -134,7 +134,7 @@ export class DriverDetailsScreenComponent implements OnInit {
     if (Array.isArray(user)) {
       return
     }
-    if (user.driverId) {
+    if (user?.driverId) {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;
         this.intercom.setPersist('selectedDriver', user);
@@ -145,11 +145,11 @@ export class DriverDetailsScreenComponent implements OnInit {
     }
   }
 
-  getDriverList(customer: any) {
-    if (!customer || !customer.customerId) {
-      return;
-    }
-    this.driverService.getDriverDetailsUsingGET(this.selectedCustomer)
+  getDriverList() {
+    // if (!customer || !customer.customerId) {
+      // return;
+    // }
+    this.driverService.getDriverDetailsUsingGET(this.selectedCustomerId)
     .subscribe({
       next:(driverList:DriverDetailsDTO[]) => {
         if(!driverList || driverList.length === 0){

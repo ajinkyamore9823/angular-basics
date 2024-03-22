@@ -106,7 +106,7 @@ export class GeofenceConfigControllerService {
 
 
     /**
-     * API to create geofence base configuration
+     * API to create geofence base configuration for Customer
      * 
      * @param requestDTO requestDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -320,15 +320,25 @@ export class GeofenceConfigControllerService {
     }
 
     /**
-     * To View Non Deleted Geofence Configurations
+     * To View Non Deleted Geofence Configurations for Customer
      * 
+     * @param customerId customerId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public viewAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<GeofenceConfigurationAllDetailsDTO>>;
-    public viewAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<GeofenceConfigurationAllDetailsDTO>>>;
-    public viewAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<GeofenceConfigurationAllDetailsDTO>>>;
-    public viewAllNonDeletedGeofenceConfigurationUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<GeofenceConfigurationAllDetailsDTO>>;
+    public viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<GeofenceConfigurationAllDetailsDTO>>>;
+    public viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<GeofenceConfigurationAllDetailsDTO>>>;
+    public viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
 
         let headers = this.defaultHeaders;
 
@@ -345,8 +355,9 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<GeofenceConfigurationAllDetailsDTO>>(`${this.basePath}/api/v1/geofence/config/view/nonDeleted`,
+        return this.httpClient.get<Array<GeofenceConfigurationAllDetailsDTO>>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/view/nonDeleted`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
@@ -386,7 +397,7 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<GeofenceConfigurationAllDetailsDTO>(`${this.basePath}/api/v1/geofence/${encodeURIComponent(String(geofenceId))}/view`,
+        return this.httpClient.get<GeofenceConfigurationAllDetailsDTO>(`http://localhost:8080/services/geofencing/api/v1/geofence/${encodeURIComponent(String(geofenceId))}/config/view`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -397,15 +408,25 @@ export class GeofenceConfigControllerService {
     }
 
     /**
-     * To get boundry details for non deleted geofence
+     * To get boundry details for non deleted geofence for Customer
      * 
+     * @param customerId customerId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<GeofenceConfigurationGeometryDetailsDTO>>;
-    public getAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<GeofenceConfigurationGeometryDetailsDTO>>>;
-    public getAllNonDeletedGeofenceConfigurationUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<GeofenceConfigurationGeometryDetailsDTO>>>;
-    public getAllNonDeletedGeofenceConfigurationUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllNonDeletedGeofenceConfigurationUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<GeofenceConfigurationGeometryDetailsDTO>>;
+    public getAllNonDeletedGeofenceConfigurationUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<GeofenceConfigurationGeometryDetailsDTO>>>;
+    public getAllNonDeletedGeofenceConfigurationUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<GeofenceConfigurationGeometryDetailsDTO>>>;
+    public getAllNonDeletedGeofenceConfigurationUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllNonDeletedGeofenceConfigurationUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
 
         let headers = this.defaultHeaders;
 
@@ -422,8 +443,9 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<GeofenceConfigurationGeometryDetailsDTO>>(`${this.basePath}/api/v1/geofence/config/view/geometry`,
+        return this.httpClient.get<Array<GeofenceConfigurationGeometryDetailsDTO>>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/view/geometry`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

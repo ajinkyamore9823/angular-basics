@@ -61,7 +61,6 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     }
     if (this.selectedModule === 'trip-mgmt') {
-      this.getVehicle();
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         this.selectedCustomerId = data.customerId
         this.getVehicle();
