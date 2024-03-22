@@ -14,7 +14,7 @@
       </div>
 
       <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
 
           <div class="row-sb p-3  vcenter">
 
@@ -159,7 +159,7 @@
 
 
           <div class="row-sb p-3 mt-3 vcenter">
-            <div class="container">
+            <!-- <div class="container"> -->
 
 
               <div class="page-size-container">
@@ -168,7 +168,7 @@
                   (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                 </app-dropdown>
               </div>
-            </div>
+            <!-- </div> -->
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>
