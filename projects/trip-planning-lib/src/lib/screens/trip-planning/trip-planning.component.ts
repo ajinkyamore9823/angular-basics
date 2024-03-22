@@ -473,7 +473,7 @@ export class TripPlanningComponent implements OnInit {
       tripName: this.vehicleForm.controls.tripName.value,
       tripStartTime: tripDate,
       tripType: this.vehicleForm.controls.journeyType.value,
-      vehicleType: this.vehicleForm.controls.vehicleType.value,
+      vehicleType: "",
       vehicleDriverMappings: this.selectedVinsAndDriver
     };
 
@@ -726,6 +726,11 @@ export class TripPlanningComponent implements OnInit {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      console.log('directions--------------> ', directions,distanceInMeter);
+      console.log('distance in KM--------------> ', distanceInMeter/1000 ,' KM');
+      console.log('distance in KM--------------> ', data);
+
     });
 
   }
