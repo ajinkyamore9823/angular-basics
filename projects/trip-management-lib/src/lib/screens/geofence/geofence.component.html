@@ -276,7 +276,7 @@
               <div id="test1">
                 <div class="devices-count">
                   <h2 class="toolbar-filler">Schedule Report</h2>
-                  <button mat-icon-button (click)="snav.toggle();clearSearchText();"
+                  <button mat-icon-button (click)="snav.toggle();clearSearchText();hideCalender();"
                     class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
                     style="float: right; top: 0;margin-bottom: 6px;">
                     <mat-icon aria-label="Menu" class="material-icons">close
@@ -327,7 +327,7 @@
                                 </div>
                             </div>
                           </div>
-                          <div class="form-group form-flat" style="padding-bottom: 10px;">
+                          <div class="form-group form-flat" style="padding-bottom: 10px;position: relative;">
                             <div class="w-100 row">
                                 <div class="col-md-3">
                                     <label>Start Date:</label>
@@ -346,12 +346,12 @@
                  
                                     <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
                                       description="Are you sure for selecting the Start date & time to Add New Schedule?"
-                                      style="display: block; position: absolute; left: 25vw; top: 30vh;z-index: 10000;">
+                                      style="display: block; position: absolute; right: 5rem; top: 0;z-index: 10000;">
                                     </calender>
                                 </div>
                             </div>
                           </div>
-                          <div class="form-group form-flat" style="padding-bottom: 10px;">
+                          <div class="form-group form-flat" style="padding-bottom: 10px; position: relative;">
                             <div class="w-100 row">
                                 <div class="col-md-3">
                                     <label>End Date:</label>
@@ -370,7 +370,7 @@
                 
                                     <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
                                         description="Are you sure for selecting the End date & time to Add New Schedule?"
-                                        style="display: block; position: absolute; left: 25vw; top: 30vh;z-index: 10000;">
+                                        style="display: block; position: absolute; right: 5rem; top: 0px;z-index: 10000;">
                                     </calender>
                                 </div>
                             </div>
