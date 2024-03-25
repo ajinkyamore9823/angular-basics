@@ -8,19 +8,19 @@
     <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;">
 
       <div *ngIf="selectedStep !== 0" style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button  class="kamp-secondary-button" (click)="onBackClick()">
+        <button class="kamp-secondary-button" (click)="onBackClick()">
           Back
         </button>
       </div>
 
       <div *ngIf="selectedStep === 0" style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button  class="kamp-secondary-button" (click)="onCancelClick()">
+        <button class="kamp-secondary-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
 
       <div *ngIf="selectedStep === 0" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button  class="kamp-primary-button"  (click)="onFindCarBtnClick()">
+        <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
           Next
         </button>
       </div>
@@ -360,11 +360,55 @@
                       [sortable]="false">
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="driverName" name="Driver Name" [draggable]="false" [resizeable]="false"
+                    <ngx-datatable-column prop="driverId" name="Driver Name" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
+
+                      <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        <mat-form-field class="driver-dropdown-form-field">
+                          <mat-select [disabled]="!selectedVins.includes(row.vin)"
+                            (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search"
+                            #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()">
+
+                            <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
+
+                            <div class="col search-wrapper" style="margin:0 20px 15px 20px;">
+                              <input class="search-input" placeholder="Search" type="search"
+                                [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
+                                (keydown)="$event.stopPropagation()">
+                              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                            </div>
+
+                            <div class="options-heading-div">
+                              <div>
+                                Driver name
+                              </div>
+                              <div>
+                                Driver Rating
+                              </div>
+                            </div>
+
+                            <mat-option *ngFor="let driver of driverList" [value]="driver">
+                              <div class="driver-dropdown-options">
+                                <div class="option-name-class">
+                                  <span *ngIf="driver === getValue(row)">
+                                    <img src="assets/img/trip_selected_driver.png" alt="">
+                                  </span>
+                                  {{driver.driverName}}
+                                </div>
+                                <div>
+                                  {{driver.driverScore | number : '1.0-2'}} / 10
+                                </div>
+                              </div>
+                            </mat-option>
+
+                          </mat-select>
+                        </mat-form-field>
+                      </ng-template>
+
+
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="" name="" [draggable]="false" [resizeable]="false" [sortable]="false">
+                    <!-- <ngx-datatable-column prop="" name="" [draggable]="false" [resizeable]="false" [sortable]="false">
 
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <span class="height-100 cursor-pointer" ngbPopover="Chassis no : {{row.chassisNo}}"
@@ -373,7 +417,7 @@
                         </span>
                       </ng-template>
 
-                    </ngx-datatable-column>
+                    </ngx-datatable-column> -->
 
 
 
