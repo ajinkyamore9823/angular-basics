@@ -1,17 +1,13 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { emailValidator, IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
-import { timeout } from 'rxjs/operators';
+import {  IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, TblViolationDetailsResourceService, TblViolationDetailsControllerService, TblScheduleControllerService, TblViolationReportControllerService, GeofenceAssetMappingControllerService, GeofenceAssetMapppingReqDTO, UserResourceService, GeofenceUserMappingControllerService, GeofenceReportGeneratorControllerService } from 'api-lib';
-import * as moment_ from 'moment';
 
-import { param } from 'jquery';
-import { NumberCardComponent } from '@swimlane/ngx-charts';
 import { Utility } from '../../utility';
 import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqDTO';
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';

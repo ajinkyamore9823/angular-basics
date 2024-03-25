@@ -215,8 +215,8 @@ export class FileUploadRequestResourceService {
     }
 
     /**
-     * createFlUpldReq
-     * 
+     * Create File Upload
+     * This API endpoint will generate URL &amp; SAS Token and provide it to frontend to upload file.
      * @param uploadReqDTO uploadReqDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
