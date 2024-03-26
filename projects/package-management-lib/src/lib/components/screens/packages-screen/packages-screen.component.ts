@@ -370,6 +370,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   onRadioPackageclick() {
+    this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId,null, null,0, 1000).subscribe((data: any) => {
       this.content = data.content.map(x => {

@@ -389,6 +389,7 @@ display: flex;
 :host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-SELECT,
 :host ::ng-deep .mat-row .mat-cell.cdk-column-SELECT {
   max-width:80px;
+  margin-left: 10px;
 }
 
 
