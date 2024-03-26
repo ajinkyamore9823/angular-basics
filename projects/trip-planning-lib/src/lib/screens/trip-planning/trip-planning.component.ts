@@ -1,14 +1,17 @@
-import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ColumnMode, SelectionType } from "@swimlane/ngx-datatable";
-import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
+import { ColumnMode } from "@swimlane/ngx-datatable";
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
-import { PlanTripControllerService } from "api-lib";
+import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
+import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
+import { MatStepper } from "@angular/material/stepper";
+import { TripSuccessPopupComponent } from "../../components/trip-success-popup/trip-success-popup.component";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -17,42 +20,43 @@ declare let FullscreenControl;
   selector: "lib-trip-planning",
   templateUrl: "./trip-planning.component.html",
   styleUrls: ["./trip-planning.component.scss"],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { displayDefaultIndicatorType: false },
+    },
+  ],
 })
 export class TripPlanningComponent implements OnInit {
-  vehicleForm: FormGroup;
+  @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
+  @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;
+  @ViewChild("tripEndDateTime") tripEndDateTime: any;
+  @ViewChild("ndgFPg") elPagination: any;
+  @ViewChild('stepper') private myStepper: MatStepper;
+
+  selectedStep = 0;
+  vehicleForm: FormGroup;
+  secondForm: FormGroup;
   showCal = false;
-
-
   allGeofenceMap: Atlas.Map;
   isFindBtnClick = false;
-
-
-  @ViewChild("fromDateTimeReturn") fromDateTimeReturn: any;
-  showCalReturn = false;
-
+  showCalForEndDate = false;
   fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString(
     "en-US",
     { hour12: true }
   );
-  fromDateReturn: any = new Date(
-    new Date().getTime() + 5 * 60000
-  ).toLocaleString("en-US", { hour12: true });
-
+  tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
   isCompValid: boolean = false;
   isCompValidReturn = false;
   filterCarType = false;
-  isListView: boolean = false;
+  isListView: boolean = true;
   mainContentOptions = {
     tabs: ["Trip Planning"],
   };
   totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
-
-  @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
-  @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
-
   mapSearchURL: any;
   selectedPickupData;
   selectedDropData;
@@ -62,7 +66,6 @@ export class TripPlanningComponent implements OnInit {
   PAGES = 0;
   selectedPageSize = 10;
   ColumnMode = ColumnMode;
-  @ViewChild("ndgFPg") elPagination: any;
   searchText;
   pageSizeOptions = [
     { value: "5" },
@@ -87,6 +90,7 @@ export class TripPlanningComponent implements OnInit {
   filterApiResponseOriginal = this.filterApiRes;
 
   selectedVins = [];
+  selectedDrivers = [];
   selectedVinsAndDriver = [];
 
   typeOneWay = 'oneway';
@@ -94,7 +98,9 @@ export class TripPlanningComponent implements OnInit {
   typeCar = 'Car';
   typeTruck = 'Truck';
   public showErrorForSameLocation = false;
-
+  driverList = [];
+  driverListOriginal = [];
+  driverSearchText;
 
   constructor(
     private intercom: IntercomService,
@@ -103,25 +109,32 @@ export class TripPlanningComponent implements OnInit {
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private driverScoreControllerService: DriverScoreControllerService,
+    private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
+    this.getMasterFilter();
+    this.getVinList();
+    this.getDriverList();
 
   }
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [{value: this.typeCar, disabled:true}, Validators.required],
-      journeyType: [{value: this.typeOneWay, disabled:true}, Validators.required],
+      vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
+      journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
       tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
+
+    this.secondForm = this.formBuilder.group({});
   }
 
   createFilterArr() {
@@ -140,6 +153,7 @@ export class TripPlanningComponent implements OnInit {
   onInputChange(e) {
     this.searchText = e;
     if (!e.length) {
+      this.CURR_PAGE = 1;
       this.getVinList();
     }
 
@@ -160,7 +174,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   showFromCalendarForReturn() {
-    this.showCalReturn = !this.showCalReturn;
+    this.showCalForEndDate = !this.showCalForEndDate;
   }
 
   afterTabSelected(e) {
@@ -196,35 +210,74 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
-  afterDateSelectedForReturn(date) {
-    this.fromDateReturn = date;
+  afterDateSelectedForEnd(date) {
+    this.tripEndDate = date;
 
-    if (this.fromDateReturn < new Date()) {
+    if (this.tripEndDate < new Date()) {
       this.intercom.showToaster(
         "Invalid Date",
         "Past Date/Time Selected!\n Please select a valid start date!",
         TOASTER_TYPES.ERROR
       );
-      this.fromDateReturn = null;
-      this.fromDateTimeReturn.clearDateTime();
+      this.tripEndDate = null;
+      this.tripEndDateTime.clearDateTime();
       return;
     }
   }
 
-  onFindCarBtnClick() {
+  checkValidation() {
+
+    // return true for breaking the API call
+
+    // location validation
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // date validation
+    if (moment(this.fromDate).isAfter(this.tripEndDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'Trip start date & time should occur before trip end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // if user selected same location for start location and Drop location - show error message
     if (this.showErrorForSameLocation) {
       this.showErrorDialogOnSameLocation();
-      return false;
+      return true;
+    }
+
+    return false;
+  }
+
+  onFindCarBtnClick() {
+
+    if (this.checkValidation()) {
+      // this will return and API call code will not execute.
+      return;
     }
 
     if (this.vehicleForm.valid) {
-      // if user selected same location for start location and Drop location - show error message
-      
-      this.getMasterFilter();
-      this.getVinList();
+      this.myStepper.next();
+      this.selectedStep = this.myStepper.selectedIndex
     } else {
       this.vehicleForm.markAllAsTouched();
     }
+  }
+
+  onBackClick() {
+    this.myStepper.previous();
+    this.selectedStep = this.myStepper.selectedIndex
+
+  }
+
+  onCancelClick() {
+    this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
   }
 
   toggleSelection(event, element, parentObj, ind) {
@@ -261,7 +314,6 @@ export class TripPlanningComponent implements OnInit {
         this.selectedFilters[ind][parentObj.filterName].splice(indexOfParam, 1);
       }
     }
-    console.log(this.selectedFilters);
   }
 
 
@@ -401,8 +453,10 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onAssignClick() {
+
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
-    console.log(this.fromDate);
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+
 
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
@@ -421,41 +475,47 @@ export class TripPlanningComponent implements OnInit {
         lng: this.selectedPickupData.position.lon,
         location: this.selectedPickupData.name,
       },
-      tripEndTime: "",
+      tripEndTime: tripEndDate,
       tripName: this.vehicleForm.controls.tripName.value,
       tripStartTime: tripDate,
       tripType: this.vehicleForm.controls.journeyType.value,
-      vehicleType: this.vehicleForm.controls.vehicleType.value,
+      vehicleType: "",
       vehicleDriverMappings: this.selectedVinsAndDriver
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-      let successMessage = "Trip planned and Vehicles assigned successfully";
-      let desc = `From: ${this.selectedPickupData.name} To: ${this.selectedDropData.name}`;
-      this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+      const dialogRef = this.dialog.open(TripSuccessPopupComponent, {
+        data: {
+          name: this.vehicleForm.controls.tripName.value,
+          selectedPickupData: this.selectedPickupData,
+          selectedDropData: this.selectedDropData
+        }
+      });
       this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
-    })
+    }, (error) => {
+      if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
+        const errorMessage = 'Error !';
+        const desc = error.error.detail;
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      }
+    });
 
   }
 
   onRowCheckboxClick(item) {
-    let ind = this.selectedVins.indexOf(item.vin);
+
     let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin);
 
-    if (ind !== -1) {
-      this.selectedVins.splice(ind, 1);
-    } else {
-      this.selectedVins.push(item.vin);
-    }
-
-
     if (indexOfDriver !== -1) {
-      this.selectedVinsAndDriver.splice(ind, 1);
+      this.selectedVinsAndDriver.splice(indexOfDriver, 1);
     } else {
       this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
     }
 
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    this.changeDetectorRef.detectChanges();
   }
 
   afterSelectingPageSize(event) {
@@ -479,10 +539,10 @@ export class TripPlanningComponent implements OnInit {
         const filterString = filterKeys.map(key => {
           if (Array.isArray(filter[key])) {
             const values = filter[key].map(value => {
-              if(!this.allFilterNameArray.includes(value)){
-               return `"${value}"`
+              if (!this.allFilterNameArray.includes(value)) {
+                return `"${value}"`
               }
-              }).join(",");
+            }).join(",");
             return `{"${key}":{"$in":[${values}]}}`;
           } else {
             const value = filter[key].charAt(0).toUpperCase() + filter[key].slice(1);
@@ -502,7 +562,6 @@ export class TripPlanningComponent implements OnInit {
     }
     // const arr = finalString.split('"');
     // let finalStr = arr.join('\\"');
-    console.log(finalString);
     return finalString;
   }
 
@@ -531,7 +590,6 @@ export class TripPlanningComponent implements OnInit {
     }
 
     this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
-      console.log(res);
       this.rows = res.content;
       this.PAGES = res.totalPages;
       this.totalDataSize = res.totalElements;
@@ -551,7 +609,6 @@ export class TripPlanningComponent implements OnInit {
     // this.allGeofenceMap.markers.clear();
     // this.allGeofenceMap.sources.clear();
     this.allGeofenceMap.clear();
-    console.log('sdsdsd');
 
   }
 
@@ -592,7 +649,6 @@ export class TripPlanningComponent implements OnInit {
   }
 
   AddMarkers(element, locationType) {
-    console.log('into add markers');
 
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
@@ -678,6 +734,11 @@ export class TripPlanningComponent implements OnInit {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      console.log('directions--------------> ', directions, distanceInMeter);
+      console.log('distance in KM--------------> ', distanceInMeter / 1000, ' KM');
+      console.log('distance in KM--------------> ', data);
+
     });
 
   }
@@ -714,7 +775,6 @@ export class TripPlanningComponent implements OnInit {
       })
 
       this.filterApiRes = res.vehicleFilterDetails;
-      console.log('after', this.filterApiRes, this.allFilterNameArray);
       this.createFilterArr();
       this.isFindBtnClick = true;
     });
@@ -722,7 +782,59 @@ export class TripPlanningComponent implements OnInit {
   }
 
   searchBtnClick() {
+    this.CURR_PAGE = 1;
     this.getVinList();
+  }
+
+  getDriverList() {
+    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+      console.log(res);
+      this.driverList = res;
+      this.driverListOriginal = res;
+    })
+  }
+
+  onDriverSelect(event,row) {
+    console.log(event.value);
+    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
+    
+
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+
+    
+  }
+
+  onCloseDriver() {
+    console.log('driver close event');
+    this.driverList = this.driverListOriginal;
+    this.driverSearchText = '';
+  }
+
+  filterDriver(event) {
+    console.log(event);
+    this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  getValue(row){
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if(selectedInd !== -1){
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0];
+    }else{
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0];
+    }
+  }
+
+  getLabelForDriver(row){
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if(selectedInd !== -1){
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0].driverName;
+    }else{
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0].driverName;
+    }
   }
 
 
