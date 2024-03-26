@@ -1016,6 +1016,46 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
 
+  onFileTypeFilter(event) {
+    let files = [];
+    switch (event) {
+      case 'Images': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'Videos': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'ALL': {
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: this.blobFilesOfVehicle
+        };
+        break;
+      }
+
+      case 'Others': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+    }
+  }
+
   getBlobFilesOfVehicle() {
     this.blobFileResourceService.getBlobFilesOfVehicleUsingGET().subscribe((resp: any) => {
       this.blobFilesOfVehicle = resp.blobDetailDTOList;
