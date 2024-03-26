@@ -130,10 +130,10 @@ export class EditTripPlanningComponent implements OnInit {
   public getLabelForDriver(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
-      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
-      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0].driverName;
+      let driver = this.selectedVinsAndDriver[selectedInd]?.driverId;
+      return this.driverListOriginal.filter(ele => ele?.driverId === driver)[0]?.driverName;
     } else {
-      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0].driverName;
+      return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
 
