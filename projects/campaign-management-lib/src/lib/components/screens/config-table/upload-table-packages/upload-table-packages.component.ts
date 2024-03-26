@@ -81,6 +81,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
+  fileUploadRequestId: any;
   displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILENAME', 'VERSION NUMBER', 'DATE'];
   innerDisplayedColumns = ['Table File Name', 'Version Number'];
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
@@ -213,6 +214,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
 
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+      this.fileUploadRequestId = x.uuid;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
@@ -333,8 +335,9 @@ let desc = "It was not possible to upload this file at moment please try again l
   }
 
   createPackage() {
-    const createPackagePayload = {
+        const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
+        deviceTypeId: this.uploadInfo.deviceTypeId,
         customerId: this.selectedCustomerId,
         metadata: {
           "hardwareType": this.uploadInfo.hardwareType
@@ -371,6 +374,7 @@ let desc = "It was not possible to upload this file at moment please try again l
     const payload = {
       metadata: this.uploadInfo.metaData,
       packageDataId: this.uploadInfo.packageDataId,
+      fileUploadRequestId: this.fileUploadRequestId,
       targetType: this.uploadInfo.target,
       version: this.uploadInfo.version,
       filename: this.uploadInfo.fileName.trim()+".zip",
