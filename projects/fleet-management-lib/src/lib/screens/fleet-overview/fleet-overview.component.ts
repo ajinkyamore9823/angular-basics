@@ -121,6 +121,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
         if (!this.fleetList[0]) {
+          this.selectedFleet = undefined;
           this.changeDetectorRef.detectChanges();
           this.trainModelDropdown.resetLabel();
           this.refreshAllData();
@@ -531,7 +532,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.commandList = res.vehiclePerformance.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
@@ -543,7 +544,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetAnalytics = res.analyticsDetail.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
