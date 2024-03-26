@@ -19,7 +19,7 @@
           <div class="row-sb p-3  vcenter">
 
             <div class="total-packages">
-              Total {{totalPackage}} Packages
+              Total {{totalPackage}} Binary Files
             </div>
 
           <div class="search-wrapper mt-3">
@@ -80,7 +80,7 @@
                   <mat-cell *matCellDef="let element">
                     <div
                       style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; cursor: pointer;"
-                      (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
+                       title="{{element[displayedColumns[0]]}}"> {{
                       element[displayedColumns[0]] }}</div>
                   </mat-cell>
                 </ng-container>

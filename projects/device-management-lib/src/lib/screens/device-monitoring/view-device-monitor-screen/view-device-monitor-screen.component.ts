@@ -1421,4 +1421,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     }
   }
 
+  clearSearchText() {  
+        this.searchDevice = '';
+    
+  }
+
+
 }
