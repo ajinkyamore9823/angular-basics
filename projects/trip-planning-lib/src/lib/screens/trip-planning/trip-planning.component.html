@@ -378,7 +378,7 @@
                               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                             </div>
 
-                            <div class="options-heading-div">
+                            <div class="options-heading-div" *ngIf="driverList.length">
                               <div>
                                 Driver name
                               </div>
@@ -386,6 +386,8 @@
                                 Driver Rating
                               </div>
                             </div>
+
+                            <mat-option *ngIf="!driverList.length" [disabled]="true"> No Driver Found </mat-option>
 
                             <mat-option *ngFor="let driver of driverList" [value]="driver">
                               <div class="driver-dropdown-options">
