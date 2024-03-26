@@ -371,7 +371,7 @@
 
                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
-                            <div class="col search-wrapper" style="margin:0 20px 15px 20px;">
+                            <div class="col search-wrapper">
                               <input class="search-input" placeholder="Search" type="search"
                                 [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                                 (keydown)="$event.stopPropagation()">

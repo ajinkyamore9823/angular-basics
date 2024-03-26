@@ -42,6 +42,31 @@
   max-height: 340px !important;
   max-width: 300px !important;
 
+  .search-wrapper {
+    display: flex;
+    border: 1px solid #7B7B7B;
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    height: 48px;
+    margin:0 20px 15px 20px;
+    
+    .search-icon {
+      height: 16px;
+      width: 16px;
+    }
+  
+    .search-input {
+      background: transparent;
+      outline: none;
+      border: none;
+      color: #FFFFFF;
+      width: 100%;
+      font-size: 16px;
+    }
+  
+  }
+  
 
   .mat-option.mat-active {
     background-color: #2F404C !important;
