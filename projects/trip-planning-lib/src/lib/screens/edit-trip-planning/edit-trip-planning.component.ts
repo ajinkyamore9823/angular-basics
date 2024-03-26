@@ -1,12 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { PlanTripControllerService } from 'api-lib';
-
-interface Option {
-  name: string;
-  description: string;
-}
+import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -23,15 +18,15 @@ export class EditTripPlanningComponent implements OnInit {
   public ColumnMode = ColumnMode;
   public rows = [];
   public rows1 = [];
-  public options: Option[] = [
-    { name: 'Option 1', description: 'Description 1' },
-    { name: 'Option 2', description: 'Description 2' },
-    // Add more options as needed
-  ];
-  public filteredOptions: Option[] = [];
   public searchText = '';
   public data: any;
-  public tripDetails:any = [];
+  public tripDetails: any = [];
+  public selectedVins = [];
+  public selectedDrivers = [];
+  public selectedVinsAndDriver: any = [];
+  public driverList = [];
+  public driverListOriginal = [];
+  public driverSearchText;
 
 
   // table config
@@ -50,7 +45,8 @@ export class EditTripPlanningComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private planTripService: PlanTripControllerService) {
+    private planTripService: PlanTripControllerService,
+    private driverScoreControllerService: DriverScoreControllerService,) {
 
     this.route.queryParams.subscribe(params => {
       if (params) {
@@ -61,15 +57,17 @@ export class EditTripPlanningComponent implements OnInit {
 
   public ngOnInit(): void {
     this.getTripDetailsByTripId(this.data.tripId);
-    this.filteredOptions = this.options;
-    this.onDriverSelection(this.drivers[0]);
+    this.getDriverList();
   }
 
 
   // get trip details by trip id
   public getTripDetailsByTripId(tripId) {
-    this.planTripService.getTripByTripIdUsingGET(tripId).subscribe(res => {
+    this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
+      this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
+        return { vin: ele.vin, driverId: ele.driverId }
+      });
     })
   }
 
@@ -77,7 +75,7 @@ export class EditTripPlanningComponent implements OnInit {
 
   public goToEditTripDetails() {
     const reqData = {
-      tripId: this.data.tripId,  
+      tripId: this.data.tripId,
     };
     this.router.navigate(
       ['/screens/trip-planning/edit-trip-details'],
@@ -93,88 +91,50 @@ export class EditTripPlanningComponent implements OnInit {
     );
   }
 
-  keyword: string = "";
-  public drivers = [
-    {
-      name: "John Doe",
-      rating: 8
-    },
-    {
-      name: "Alice Smith",
-      rating: 9.5
-    },
-    {
-      name: "Emily Davis",
-      rating: 8.9
-    },
-    {
-      name: "Michael Brown",
-      rating: 6.8
-    },
-    {
-      name: "Sophia Rodriguez",
-      rating: 9.2
-    },
-    {
-      name: "Jane Smith",
-      rating: 9.2
-    },
-    {
-      name: "David Johnson",
-      rating: 7.5
-    },
- 
-    {
-      name: "Emily Davis",
-      rating: 8.7
-    },
- 
-    {
-      name: "Michael Brown",
-      rating: 6.8
-    },
- 
-    {
-      name: "Sarah Wilson",
-      rating: 8.9
-    },
- 
-    {
-      name: "Robert Jones",
-      rating: 7.3
-    },
- 
-    {
-      name: "Jennifer Martinez",
-      rating: 8.6
-    },
- 
-    {
-      name: "Daniel Lee",
-      rating: 9.1
-    }
-  ];
-  public selectedDriver = this.drivers[0];
-  public filteredDrivers = this.drivers;
-
-  showDropdown() {
-    let dropDown = document.getElementById('dropDown');
-    if (dropDown != null) dropDown.style.display = (dropDown?.style.display == "flex") ? "none" : "flex";
+  public getDriverList() {
+    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+      this.driverList = res;
+      this.driverListOriginal = res;
+    })
   }
 
-  onDriverSelection(driver: any) {
-    console.log(driver);
-    this.selectedDriver = driver;
+  public onDriverSelect(event, row) {
+    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
+
+
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
   }
-  
-  search(keyword: string): void {
-    if (keyword.trim() !== '') {
-      this.filteredDrivers = this.drivers.filter(driver =>
-        driver.name.toLowerCase().startsWith(keyword.toLowerCase())
-      );
+
+  public filterDriver(event) {
+    this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  public onCloseDriver() {
+    this.driverList = this.driverListOriginal;
+    this.driverSearchText = '';
+  }
+
+
+  public getValue(row) {
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if (selectedInd !== -1) {
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0];
     } else {
-      this.filteredDrivers = this.drivers;
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0];
     }
   }
- 
+
+  public getLabelForDriver(row) {
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if (selectedInd !== -1) {
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0].driverName;
+    } else {
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0].driverName;
+    }
+  }
+
 }

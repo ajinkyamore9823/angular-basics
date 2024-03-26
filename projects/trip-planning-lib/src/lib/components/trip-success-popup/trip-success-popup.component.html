@@ -5,13 +5,13 @@
                 <img src="assets/img/new-trip-success.png" alt="">
             </div>
             <div class="trip-heading mt-30">
-                Trip Created
+                Trip {{data?.action === 'edit' ? 'Updated.' : 'Created.'}}
             </div>
             <div class="trip-heading">
                 Successfully
             </div>
             <div class="trip-text">
-                "{{data.name}}" has been created.
+                "{{data.name}}" has been {{data?.action === 'edit' ? 'updated.' : 'created.'}}
             </div>
         </div>
     </div>

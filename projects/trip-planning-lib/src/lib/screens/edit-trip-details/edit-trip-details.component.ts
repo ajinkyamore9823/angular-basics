@@ -6,7 +6,11 @@ import { ErrorHandlingService, IntercomService, PaginationComponent, PopupCompon
 import { FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatStepper } from '@angular/material/stepper';
+import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
+import { MatDialog } from '@angular/material/dialog';
+import * as moment_ from "moment";
 declare let FullscreenControl;
+const moment = moment_;
 
 @Component({
   selector: 'lib-edit-trip-details',
@@ -59,6 +63,7 @@ export class EditTripDetailsComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
+    private dialog: MatDialog,
     private route: Router,
     private router: ActivatedRoute) {
 
@@ -84,7 +89,7 @@ export class EditTripDetailsComponent implements OnInit {
 
   public createForm() {
     this.vehicleForm = this.formBuilder.group({
-      tripName: ["", Validators.required],
+      tripName: [{ value: "", disabled: true }, Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
@@ -100,6 +105,26 @@ export class EditTripDetailsComponent implements OnInit {
       this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[0]?.location);
       this.fromDate = new Date(this.tripDetails?.tripStartTime);
       this.tripEndDate = this.tripDetails?.tripEndTime === null ? new Date() : new Date(this.tripDetails?.tripEndTime);
+
+      const tempDestPlaces = {
+        position: {
+          lat: this.tripDetails.destPlaces[0].lat,
+          lon: this.tripDetails.destPlaces[0].lng,
+        },
+        name: this.tripDetails.destPlaces[0].location
+      }
+      this.selectedDropData = tempDestPlaces;
+
+      const tempSelectPlaces = {
+        position: {
+          lat: this.tripDetails.srcPlace.lat,
+          lon: this.tripDetails.srcPlace.lng,
+        },
+
+        name: this.tripDetails.srcPlace.location
+      }
+      this.selectedPickupData = tempSelectPlaces;
+
     }
   }
 
@@ -269,7 +294,7 @@ export class EditTripDetailsComponent implements OnInit {
   // Map for all geofence
   public loadAllGeofenceMap() {
     this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
-      center: [this.selectedPickupData.position.lon, this.selectedPickupData.position.lat],
+      center: [parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)],
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,
@@ -409,7 +434,46 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public saveEditTripDetails() {
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+    const selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
+    const obj = {
+      customerId: selectedCustomer?.customerId,
+      destPlaces: [
+        {
+          lat: this.selectedDropData.position.lat,
+          lng: this.selectedDropData.position.lon,
+          location: this.selectedDropData.name,
+        },
+      ],
+      srcPlace: {
+        lat: this.selectedPickupData.position.lat,
+        lng: this.selectedPickupData.position.lon,
+        location: this.selectedPickupData.name,
+      },
+      tripEndTime: tripEndDate,
+      tripStartTime: tripDate
+    };
+
+    this.planTripControllerService.updatePlannedTripUsingPUT(this.data.tripId, obj).subscribe((res) => {
+      const dialogRef = this.dialog.open(TripSuccessPopupComponent, {
+        data: {
+          name: this.vehicleForm.controls.tripName.value,
+          selectedPickupData: this.selectedPickupData,
+          selectedDropData: this.selectedDropData,
+          action: 'edit'
+        }
+      });
+      this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
+
+    }, (error) => {
+      if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
+        const errorMessage = 'Error !';
+        const desc = error.error.detail;
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      }
+    });
   }
 
 }
