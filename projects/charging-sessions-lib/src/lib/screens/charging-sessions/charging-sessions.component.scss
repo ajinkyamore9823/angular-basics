@@ -1,0 +1,450 @@
+.cardsContainer {
+    height: 100%;
+    background-image: url("assets/img/charging_ecosystem_bg.png");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    background-repeat: no-repeat;
+    overflow: scroll;
+    padding: 1rem 2.5rem;
+  }
+  .wrapper {
+    overflow-x: scroll;
+    max-width: 100%;
+  }
+  
+  .page-header {
+    margin: 2% 0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .head-title {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+  
+  .dash-card {
+    border: 1px solid grey;
+    border-radius: 10px;
+    margin: 2rem 1rem;
+  }
+  
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 1rem 0;
+  }
+  
+  .dashboard_cardsection2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5%;
+    //color: black;
+  }
+  
+  .dashboard_cardsection2 > mat-card {
+    padding: 1rem;
+    background-color: transparent;
+    border-color: solid grey;
+    border-radius: 10px;
+    border-width: 1px;
+    cursor: pointer;
+  }
+  
+  .dashboard_cardsection_data {
+    font-size: 2rem;
+    padding: 1rem;
+  }
+  
+  .dashboard_graphimage {
+    height: 24rem;
+    width: 100%;
+  }
+  
+  .dashboardgraph mat-card {
+    background: transparent;
+    display: flex;
+    z-index: 10;
+    padding: 1rem;
+    align-items: center;
+    justify-content: center;
+    height: 22rem;
+    margin: 1rem 1rem;
+    border: 1px solid grey;
+    border-radius: 10px;
+  }
+  
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .buttons > button {
+    padding: 1.09rem -0.4rem;
+    // border-color:solid grey;
+    border-width: 1px solid grey;
+    height: 1.5rem;
+    border-top: none;
+    border-left: none;
+    border-bottom: none;
+    border-right: none;
+    background-color: transparent;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.5rem;
+  }
+  .buttons > button:hover {
+    cursor: pointer;
+    background-color: grey;
+    border: 1px solid grey;
+    border-radius: 10px;
+  }
+  .matheader {
+    font-size: 16px;
+  }
+  .buttons > input {
+    background-color: transparent;
+    color: white;
+    height: 1.2rem;
+    border-top: none;
+    border-left: none;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.5rem;
+    //  border-color:#B8D434;
+  }
+  .buttons > input:hover {
+    cursor: pointer;
+    background-color: grey;
+    border: 1px solid grey;
+    border-radius: 10px;
+  }
+  
+  .buttonDownload {
+    display: inline-block;
+    position: relative;
+    padding: 10px 25px;
+  
+    background-color: #4cc713;
+    color: white;
+  
+    font-family: sans-serif;
+    text-decoration: none;
+    font-size: 0.9em;
+    text-align: center;
+    text-indent: 15px;
+  }
+  
+  .pagination-controls {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 2%;
+    margin: 2rem 1rem;
+  }
+  
+  .dload-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    width: 10rem;
+    height: 2.5rem;
+    font-size: 15px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+  }
+  
+  button,
+  .download-icon {
+    padding: 10px;
+    color: white;
+    border: 1px solid grey;
+    border-radius: 4px;
+    cursor: pointer;
+    //   margin-right: 26px;
+    height: 2.5rem;
+  }
+  
+  // Mat table styling
+  .mat-elevation-z8 {
+    margin: 4% 1%;
+  }
+  
+  .custom-table {
+    background-color: transparent; /* Set the background color for the entire table */
+    width: 50%;
+  }
+  
+  :host ::ng-deep .mat-mdc-header-row.mdc-data-table__header-row.cdk-header-row {
+    background: none !important;
+    color: white !important; // If you need to style the text color as well
+    border: 1px solid grey;
+    width: 98%;
+  }
+  :host ::ng-deep .mat-mdc-row.mdc-data-table__row.cdk-row {
+    color: white !important;
+    width: 98%;
+    // border: 1px solid grey;
+  }
+  :host ::ng-deep .mat-row:hover {
+    background-color: #23c253; /* Add your desired hover background color */
+    border: 1px solid grey;
+  }
+  .mat-row {
+    cursor: pointer;
+  }
+  
+  mat-header-cell.mat-mdc-header-cell,
+  mat-cell.mat-mdc-cell,
+  mat-footer-cell.mat-mdc-footer-cell {
+    align-self: center;
+    justify-content: center;
+  }
+  
+  .custom-table > tr,
+  td {
+    // display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .popup-table tr,
+  td {
+    align-items: center;
+    justify-content: center;
+  }
+  
+  // mat-header-cell {
+  //   width: 10% !important;
+  // }
+  
+  // mat-cell {
+  //   width: 10% !important;
+  // }
+  
+  .first-column {
+    width: 200px;
+  }
+  
+  .btn-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+  }
+  
+  ng-container {
+    height: 20% !important;
+  }
+  
+  .custom-width {
+    width: 5%;
+  }
+  
+  .custom-width1 {
+    width: 7%;
+  }
+  
+  .long-width {
+    width: 12%;
+  }
+  
+  .highest-width {
+    width: 12%;
+  }
+  
+  // .mat-mdc-table mat-row.mat-mdc-row, .mat-mdc-table mat-footer-row.mat-mdc-footer-cell {
+  //   height: 30%;
+  // }
+  
+  table {
+    width: 105%;
+    text-align: left;
+    align-self: flex-start;
+    border: 1px solid grey;
+  
+    tr,
+    th {
+      padding: 10px;
+    }
+  
+    th {
+      color: grey;
+    }
+  
+    tr {
+      cursor: pointer;
+    }
+  }
+  
+  .table-data {
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    align-items: start;
+  }
+  
+  // .tab-header {
+  //   display: flex;
+  //   flex-direction: row;
+  //   align-items: start;
+  //   justify-content: left;
+  // }
+  
+  .tab-header1 {
+    width: 50%;
+  }
+  
+  .tab-header2 {
+    width: 50%;
+  }
+  
+  .file-list-popup {
+    background-color: white !important;
+    color: black !important;
+    position: absolute;
+    width: 50%;
+    height: 60%;
+    z-index: 12;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    top: 45%;
+    left: 45%;
+    transform: translate(-30%, -60%);
+    border-radius: 10px;
+  }
+  
+  mat-icon {
+    cursor: pointer;
+  }
+  
+  .close-icon {
+    right: 8px;
+    top: 5px;
+    position: absolute;
+    z-index: 15;
+    cursor: pointer;
+  }
+  
+  .table-wrapper {
+    // overflow: scroll;
+    width: 96%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .popup-table {
+    width: 95% !important;
+  }
+  
+  .selected {
+    background-color: #622ad8 !important;
+    color: white !important;
+  }
+  
+  .select-btn {
+    right: 5px;
+    position: absolute;
+    z-index: 15;
+    bottom: 5px;
+    background-color: #622ad8;
+    color: white;
+  }
+  
+  .table-class {
+    margin: 2rem 1rem;
+    border-collapse: collapse;
+    border-radius: 20px;
+  
+    max-height: 300px;
+    overflow-y: scroll;
+  }
+  
+  tbody {
+    max-height: 300px;
+    overflow: scroll;
+  }
+  
+  .table-class tr {
+    height: 60px;
+  }
+  
+  .table-class td th {
+    text-align: center !important;
+  }
+  
+  .tbl-data {
+    text-align: center !important;
+  }
+  
+  .tbl-data1 {
+    color: white !important;
+    text-align: center !important;
+    background-color: grey;
+  }
+  
+  .hdr-row {
+    border: 1px solid grey;
+    border-radius: 20px;
+    // background-color: transparent;
+    background-repeat: no-repeat;
+    color: white;
+  }
+  
+  .dt-row {
+    margin: 1rem 0 !important;
+  }
+  
+  .Data-row {
+    height: 20% !important;
+  }
+  
+  #table-wrapper1 {
+    position: relative;
+    padding: 0.5% 0;
+  }
+  #table-scroll {
+    overflow-y: scroll;
+    margin-top: 20px;
+  }
+  #table-scroll1 {
+    width: 99%;
+    max-height: 250px;
+    overflow: auto;
+    margin-top: 20px;
+  }
+  
+  #table-wrapper1 table thead th .text {
+    position: absolute;
+    top: -20px;
+    z-index: 2;
+    height: 20px;
+    width: 35%;
+    border: 1px solid red;
+  }
+  
+  .hdr-row th {
+    /* Sticky table header */
+    position: sticky;
+    top: 0;
+    bottom: 1;
+    z-index: 10; /* Ensure the header stays above other elements */
+  }
+  
+  .header-row {
+    background-color: grey;
+  }
+th{
+  font-weight: normal;
+}

@@ -1,0 +1,132 @@
+.table-container {
+  height: 100%;
+  background-image: url("assets/img/charging_ecosystem_bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.custom-table {
+  background-color: transparent; /* Set the background color for the entire table */
+  width: 98%; /* Set table width to 98% */
+  color: white; /* Set text color to white */
+  border-collapse:collapse ;
+}
+th{
+  background-color: grey;
+  font-weight:normal ;
+}
+th, td {
+  // border: 1px solid white; /* Add border to table headers and data cells */
+  padding: 8px; /* Add padding to table headers and data cells */
+}
+
+.mat-mdc-header-row.mdc-data-table__header-row.cdk-header-row {
+  background: none !important;
+  color: white !important; /* If you need to style the text color as well */
+  border: 1px solid grey;
+  width: 98%;
+}
+
+.mat-mdc-row.mdc-data-table__row.cdk-row {
+  color: white !important;
+  width: 98%;
+}
+
+.mat-row:hover {
+  background-color: #23c253; /* Add your desired hover background color */
+  border: 1px solid grey;
+}
+
+.pagination-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 2%;
+  margin: 2rem 1rem;
+  color: white; /* Set text color to white */
+}
+.pagination-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 2%;
+  margin: 2rem 1rem;
+}
+th{
+  border: 1px solid grey !important;
+}
+.dload-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  width: 10rem;
+  height: 2.5rem;
+  font-size: 15px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  color: white; /* Set text color to white */
+  border: 1px solid grey;
+  border-radius: 4px;
+}
+
+.dload-button:hover {
+  background-color: grey;
+  border: 1px solid grey;
+  border-radius: 10px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.custom-table {
+  /* Other styles */
+  text-align: center; /* Align text content in the center */
+}
+.red-background {
+  background-color: red !important; /* Set the background color to red */
+  //color: white; /* Set the text color to white */
+  
+}
+.mat-elevation-z8 {
+  margin: 4% 1%;
+}
+.header{
+  color: white;
+  position: relative;
+  margin-left:1.5rem;
+  top: 2rem;
+  font-size: 24px;
+}
+.green-background{
+  background-color: #b8d434 !important;
+}
+th, td {
+  /* Other styles */
+  vertical-align: middle; /* Align content vertically in the middle */
+}
+.buttons > button {
+  padding: 0.5rem 0.5rem;
+  border: 1px solid grey;
+  height: 2.5rem;
+  background-color: transparent;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.colwidth23{
+  background-color: #8FDB00 
+}
+
+.buttons > button:hover {
+  cursor: pointer;
+  background-color: grey;
+  border: 1px solid grey;
+  border-radius: 10px;
+}

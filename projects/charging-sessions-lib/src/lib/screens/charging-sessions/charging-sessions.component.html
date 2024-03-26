@@ -1,0 +1,147 @@
+
+<base-layout [pageTitle]="'Charging Sessions Details'"
+  [breadcrumb]="'Charging Sessions > Session Details'">
+   
+  <div class="cardsContainer">
+    <div class="page-header">
+      <div class="head-title">Charging Sessions</div>
+      <div class="btn-flex">
+        <button class="dload-button">
+          <mat-icon>download</mat-icon>
+          Download
+        </button>
+  
+        <button class="dload-button" (click)="uploadClick()">
+          <mat-icon>upload</mat-icon>
+          Upload
+        </button>
+      </div>
+  
+  
+    </div>
+    <div class="cards">
+      <div>Session reporting</div>
+      <div class="buttons">
+        <button>Cummulative view</button>| <button>Daily view</button>|
+        <button>1W</button>| <button>1M</button>| <button>3M</button>|
+        <button>6M</button>| <button>1Y</button>|
+        <input type="date" />
+      </div>
+    </div>
+    <div class="dashboard_cardsection2">
+      <mat-card class="dash-card">
+        <span class="matheader"> Revenue </span>
+        <p class="dashboard_cardsection_data" style="position: relative; left: 2rem">
+          $ 106.98
+        </p>
+      </mat-card>
+      <mat-card class="dash-card">
+        <span class="matheader"> Energy </span>
+  
+        <p class="dashboard_cardsection_data" style="position: relative; left: 1rem">
+          128.77 kWh
+        </p>
+      </mat-card>
+      <mat-card class="dash-card">
+        <span class="matheader"> Sessions </span>
+        <p class="dashboard_cardsection_data" style="position: relative; left: 3rem">
+          &nbsp;24
+        </p>
+      </mat-card>
+    </div>
+    <div class="dashboardgraph">
+      <mat-card>
+        <app-graph></app-graph>
+      </mat-card>
+    </div>
+  
+    <div id="table-wrapper1">
+      <div id="table-scroll1">
+        <table class="table-class">
+          <thead class="header-row">
+            <tr id="table-scroll" class="hdr-row">
+              <th class="tbl-data1">Select</th>
+              <th class="tbl-data1">Session ID</th>
+              <th class="tbl-data1">Vehicle ID</th>
+              <th class="tbl-data1">EVCCID</th>
+              <th class="tbl-data1">EVSEID</th>
+              <th class="tbl-data1">Location ID</th>
+              <th class="tbl-data1">Started At</th>
+              <th class="tbl-data1">End Time</th>
+              <th class="tbl-data1">Start SoC</th>
+              <th class="tbl-data1">End SoC</th>
+              <th class="tbl-data1">Duration</th>
+              <!-- <th class="tbl-data1">EVCC Communication Setup Timeout</th>
+              <th class="tbl-data1">EVCC ReadyToCharge Timeout</th>
+              <th class="tbl-data1">EVCC CableCheck Timeout</th>
+              <th class="tbl-data1">EVCC PreCharge Timeout</th> -->
+              <th class="tbl-data1">Charging Status</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr class="dt-row" *ngFor="let row of chargingSessionsData; let i = index">
+              <td class="tbl-data" (click)="toggleCheckbox(row)">
+                <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+              </td>
+              <td class="tbl-data">{{ row.sessionId }}</td>
+              <td class="tbl-data">{{ row.vehicleId }}</td>
+              <td class="tbl-data" style="padding: 0 1rem">{{ row.EvccID }}</td>
+              <td class="tbl-data">{{ row.EvseId }}</td>
+              <td class="tbl-data">{{ row.locationId }}</td>
+              <td class="tbl-data" style="padding: 0 0.5rem">
+                {{ row.startTime }}
+              </td>
+              <td class="tbl-data">{{ row.endTime }}</td>
+              <td class="tbl-data">{{ row.startSoc }}</td>
+              <td class="tbl-data">{{ row.endSoc }}</td>
+              <td class="tbl-data">{{ row.duration }}</td>
+  
+              <!-- <td class="tbl-data">{{ row.EVCC_CommunicationSetup_Timeout }}</td>
+              <td class="tbl-data">{{ row.EVCC_ReadyToCharge_Timeout }}</td>
+              <td class="tbl-data">{{ row.EVCC_CableCheck_Timeout }}</td>
+              <td class="tbl-data">{{ row.EVCC_PreCharge_Timeout }}</td> -->
+              <td class="tbl-data">{{ row.Status }}</td>
+            </tr>
+          </tbody>
+        </table>
+  
+  
+      </div>
+      <div class="pagination-controls">
+        <button class="dload-button">Back</button>
+        <button class="dload-button" (click)="navigateToAnalyticView()">Analytic View</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- file upload popup -->
+  <div class="file-list-popup" *ngIf="showFiles">
+    <img class="mat-icon close-icon" (click)="showFiles = false; selectedFileIndex = -1" src="assets/img/close.png" />
+    <div class="table-wrapper">
+      <table class="popup-table">
+        <tr>
+          <th class="tab-header1">Name</th>
+          <th class="tab-header2">Size</th>
+        </tr>
+        <tr (click)="highlight_row(i)" *ngFor="let file of files; let i = index" class="table-row"
+          [ngClass]="{ selected: selectedFileIndex === i }" (dblclick)="Upload_File()">
+          <td>
+            <div class="table-data">
+              <div>
+                <img class="mat-icon" src="assets/img/json.png" />
+              </div>
+              <span style="margin-top: 2px">{{ file.name }}</span>
+            </div>
+          </td>
+          <td>
+            <div style="margin-top: 2px">{{ file.size }} bytes</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  
+    <button class="select-btn" (click)="Upload_File()">Upload</button>
+  </div> 
+
+</base-layout>

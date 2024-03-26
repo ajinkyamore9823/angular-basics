@@ -1,0 +1,110 @@
+<base-layout pageTitle="Second Level Analysis View" breadcrumb="Charging Sessions > Second Level Analysis View">
+<div class="table-container">
+    <div class="header">Second Level Analysis View 2.1 (EV Analyze) </div>
+       <table class="custom-table mat-elevation-z8">
+            <thead >
+                <tr class="head">
+                    <th class="custom-width">Select</th>
+                    <th >Session ID</th>
+                    <th style="text-align: left;">EV_Energy_Transfer Time</th>
+                    <th style="text-align: left;">EV_Ready_to_Charge Time</th>
+                    <th style="text-align: left;">EV_Cable_Check Time</th>
+                    <th class="long-width">EV_Pre_Charge Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of chargingSessionsData; let i = index">
+                    <td class="custom-width" (click)="toggleCheckbox(row)" (mouseover)="setPointerCursor()">
+                        <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+                    </td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">{{ row.sessionId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.vehicleId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.green-background]="row.chargingStationId === '21' ||row.chargingStationId ===  '14'" >{{ row.chargingStationId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.EvseId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.red-background]="row.locationId=== '52' ||row.locationId ===  '34'" >{{ row.locationId }}</td>
+                </tr>
+            </tbody>
+        </table>
+    <div class="header">Second Level Analysis View 2.2 (EVSE Analyze)</div>
+    <table class="custom-table mat-elevation-z8">
+        <thead >
+            <tr class="head">
+                <th class="custom-width">Select</th>
+                <th >Session ID</th>
+                <th style="text-align: left;">EVSE_Energy_Transfer Time</th>
+                <th style="text-align: left;">EVSE_Ready_to_Charge Time</th>
+                <th style="text-align: left;">EVSE_Cable_Check Time</th>
+                <th class="long-width">EVSE_Pre_Charge Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of chargingSessionsData; let i = index">
+                <td class="custom-width" (click)="toggleCheckbox(row)" (mouseover)="setPointerCursor()">
+                    <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+                </td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">{{ row.sessionId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.vehicleId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.green-background]="row.chargingStationId === '21' ||row.chargingStationId ===  '14'" >{{ row.chargingStationId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.EvseId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.red-background]="row.locationId=== '52' ||row.locationId ===  '34'" >{{ row.locationId }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="header">Similar Table for EV-EVSE Analyze and EV User Analyze </div>
+    <table class="custom-table mat-elevation-z8">
+        <thead >
+            <tr class="head">
+                <th class="custom-width">Select</th>
+                <th >Session ID</th>
+                <th style="text-align: left;">EV-EVSE_Energy_Transfer Time</th>
+                <th style="text-align: left;">EV-EVSE_Ready_to_Charge Time</th>
+                <th style="text-align: left;">EV-EVSE_Cable_Check Time</th>
+                <th class="long-width">EV-EVSE_Pre_Charge Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of chargingSessionsData; let i = index">
+                <td class="custom-width" (click)="toggleCheckbox(row)" (mouseover)="setPointerCursor()">
+                    <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+                </td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">{{ row.sessionId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.vehicleId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.green-background]="row.chargingStationId === '21' ||row.chargingStationId ===  '14'" >{{ row.chargingStationId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.EvseId }}</td>
+                <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.red-background]="row.locationId=== '52' ||row.locationId ===  '34'" >{{ row.locationId }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="table">
+        <table class="custom-table mat-elevation-z8">
+            <thead class="header-row" >
+                <tr>
+                    <th class="custom-width">Select</th>
+                    <th >Session ID</th>
+                    <th style="text-align: left;">EV USER_Energy_Transfer Time</th>
+                    <th style="text-align: left;">EV USER_Ready_to_Charge Time</th>
+                    <th style="text-align: left;">EV USER_Cable_Check Time</th>
+                    <th class="long-width">EV USER_Pre_Charge Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of chargingSessionsData; let i = index">
+                    <td class="custom-width" (click)="toggleCheckbox(row)" (mouseover)="setPointerCursor()">
+                        <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+                    </td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">{{ row.sessionId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.vehicleId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.green-background]="row.chargingStationId === '21' ||row.chargingStationId ===  '14'" >{{ row.chargingStationId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23">{{ row.EvseId }}</td>
+                    <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()" class="colwidth23" [class.red-background]="row.locationId=== '52' ||row.locationId ===  '34'" >{{ row.locationId }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination-controls">
+            <button class="dload-button" (click)="goToSelectedTable()">Previous</button>
+
+        </div>
+    </div>
+</div>
+</base-layout>
