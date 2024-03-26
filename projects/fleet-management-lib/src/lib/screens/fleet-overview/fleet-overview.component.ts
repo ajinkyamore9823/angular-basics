@@ -532,7 +532,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.commandList = res.vehiclePerformance.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life in %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
@@ -544,7 +544,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetAnalytics = res.analyticsDetail.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life in %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
