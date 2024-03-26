@@ -1,21 +1,21 @@
-*{
+*:not(mat-icon) {
   font-family: "Work Sans";
 }
 
 .border-div {
-  padding: 20px 20px 40px 300px;
   border: 1.2px solid #F7A700;
   border-radius: 8px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: #212C38;
 }
 
 .body-wrap {
   display: flex;
   column-gap: 20px;
-  margin: 20px 0;
-  border: 1px solid #C1D82F;
-  border-radius: 8px;
-  padding: 1.5rem;
+  margin-top: 50px;
+}
+
+.search-btn {
+  height: 48px;
 }
 
 
@@ -23,8 +23,7 @@
   padding: 20px 0 40px;
   width: 25%;
   border-radius: 8px;
-  // height: 1000px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: #24354A;
 }
 
 .page-size-container {
@@ -55,6 +54,12 @@
     font-weight: 400;
     line-height: 1.875rem;
   }
+
+  .Choose-text {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+  }
 }
 
 .search-wrapper {
@@ -63,9 +68,8 @@
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
-  width: 390px;
   height: 48px;
-  margin-right: 5px;
+  margin-right: 20px;
 
   .search-icon {
     height: 16px;
@@ -105,7 +109,7 @@
 }
 
 .filter-car-type {
-   padding: 0 20px;
+  padding: 0 20px;
 }
 
 .filter-car-type-heading {
@@ -124,8 +128,8 @@
   border-bottom: 1px solid #7b7b7b;
 }
 
-::ng-deep .trip-planning-checkbox{
-  .mat-checkbox-label{
+::ng-deep .trip-planning-checkbox {
+  .mat-checkbox-label {
     font-size: 1rem !important;
     font-family: "Work Sans" !important;
   }
@@ -135,7 +139,7 @@
   padding: 20px;
   width: 75%;
   border-radius: 8px;
-  background-color: #1e2327;
+  background-color: #212C38;
 }
 
 .button-div {
@@ -159,6 +163,7 @@
   display: flex;
   flex-direction: column;
   row-gap: 30px;
+  padding-left: 250px;
 
   ::ng-deep .mat-button-toggle-disabled .mat-button-toggle-button {
     cursor: not-allowed;
@@ -331,9 +336,9 @@ input:disabled,
 }
 
 ::ng-deep .bounce {
-animation-name: bounce;
-animation-fill-mode: both;
-animation-duration: 1s;
+  animation-name: bounce;
+  animation-fill-mode: both;
+  animation-duration: 1s;
 }
 
 
@@ -608,11 +613,12 @@ th.mat-header-cell {
   border-radius: 8px;
   max-height: 150px;
   overflow-y: auto;
-  position: absolute;
+  // position: absolute;
   background: #202e38 !important;
   overflow-y: auto !important;
   overflow-x: hidden;
-  position: absolute;
+  // position: absolute;
+  margin-top: 5px;
   top: 5em;
   width: 100%;
   z-index: 999;
@@ -625,7 +631,10 @@ th.mat-header-cell {
 
 
 
+.border-bottom-none {
+  padding: 20px 0;
 
+}
 
 
 
@@ -692,7 +701,87 @@ th.mat-header-cell {
   }
 }
 
-.cursor-pointer{
+.cursor-pointer {
   cursor: pointer;
 }
 
+
+.map-button {
+  margin-top: 20px;
+}
+
+
+
+
+
+
+
+//stepper CSS
+
+
+.fa {
+  font: normal normal normal 22px/1 FontAwesome !important;
+}
+
+
+::ng-deep .mat-step-icon-content {
+  display: flex;
+}
+
+::ng-deep .mat-step-header .mat-step-label {
+  color: rgba(202, 197, 197, 0.54)
+}
+
+::ng-deep .mat-step-header .mat-step-icon {
+  color: rgba(202, 197, 197, 0.54);
+  background-color: transparent;
+}
+
+::ng-deep .mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-edit {
+  background-color: transparent !important;
+  color: #007CBB;
+
+  +.mat-step-label {
+    color: #007CBB !important;
+  }
+}
+
+::ng-deep .mat-step-header .mat-step-icon-selected {
+  background-color: transparent !important;
+  color: #007CBB;
+
+  +.mat-step-label {
+    color: #007CBB !important;
+  }
+}
+
+::ng-deep .mat-step-text-label {
+  color: #FFF !important;
+}
+
+::ng-deep .mat-horizontal-stepper-header {
+  pointer-events: none !important;
+  padding: 0 5px !important;
+}
+
+::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
+  border-top-width: 0 !important;
+}
+
+::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
+  border-top-width: 0 !important;
+}
+
+::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+  margin-top: 10px !important;
+}
+
+::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
+  padding: 5px 0 0 0 !important;
+}
+
+::ng-deep .mat-horizontal-stepper-header-container {
+  width: 80% !important;
+  padding: 20px 20px 40px 300px;
+}
