@@ -1089,7 +1089,7 @@
                             ></span>
                             <button
                               mat-icon-button
-                              (click)="snav.toggle()"
+                              (click)="snav.toggle();searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                               class="mat-icon-button sidenav-toggle-button"
                               [hidden]="!snav.opened"
                               style="float: right; top: 0; margin-bottom: 6px"

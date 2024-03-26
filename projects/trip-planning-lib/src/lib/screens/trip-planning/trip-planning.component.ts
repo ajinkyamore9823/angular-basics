@@ -1,10 +1,10 @@
-import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
-import { PlanTripControllerService } from "api-lib";
+import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import * as moment_ from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
@@ -90,6 +90,7 @@ export class TripPlanningComponent implements OnInit {
   filterApiResponseOriginal = this.filterApiRes;
 
   selectedVins = [];
+  selectedDrivers = [];
   selectedVinsAndDriver = [];
 
   typeOneWay = 'oneway';
@@ -97,7 +98,9 @@ export class TripPlanningComponent implements OnInit {
   typeCar = 'Car';
   typeTruck = 'Truck';
   public showErrorForSameLocation = false;
-
+  driverList = [];
+  driverListOriginal = [];
+  driverSearchText;
 
   constructor(
     private intercom: IntercomService,
@@ -106,7 +109,9 @@ export class TripPlanningComponent implements OnInit {
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private driverScoreControllerService: DriverScoreControllerService,
+    private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -114,6 +119,7 @@ export class TripPlanningComponent implements OnInit {
     this.createForm();
     this.getMasterFilter();
     this.getVinList();
+    this.getDriverList();
 
   }
 
@@ -487,27 +493,29 @@ export class TripPlanningComponent implements OnInit {
       });
       this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
 
+    }, (error) => {
+      if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
+        const errorMessage = 'Error !';
+        const desc = error.error.detail;
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      }
     });
 
   }
 
   onRowCheckboxClick(item) {
-    let ind = this.selectedVins.indexOf(item.vin);
+
     let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin);
 
-    if (ind !== -1) {
-      this.selectedVins.splice(ind, 1);
-    } else {
-      this.selectedVins.push(item.vin);
-    }
-
-
     if (indexOfDriver !== -1) {
-      this.selectedVinsAndDriver.splice(ind, 1);
+      this.selectedVinsAndDriver.splice(indexOfDriver, 1);
     } else {
       this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
     }
 
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    this.changeDetectorRef.detectChanges();
   }
 
   afterSelectingPageSize(event) {
@@ -727,8 +735,8 @@ export class TripPlanningComponent implements OnInit {
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
-      console.log('directions--------------> ', directions,distanceInMeter);
-      console.log('distance in KM--------------> ', distanceInMeter/1000 ,' KM');
+      console.log('directions--------------> ', directions, distanceInMeter);
+      console.log('distance in KM--------------> ', distanceInMeter / 1000, ' KM');
       console.log('distance in KM--------------> ', data);
 
     });
@@ -776,6 +784,57 @@ export class TripPlanningComponent implements OnInit {
   searchBtnClick() {
     this.CURR_PAGE = 1;
     this.getVinList();
+  }
+
+  getDriverList() {
+    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+      console.log(res);
+      this.driverList = res;
+      this.driverListOriginal = res;
+    })
+  }
+
+  onDriverSelect(event,row) {
+    console.log(event.value);
+    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
+    
+
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+
+    
+  }
+
+  onCloseDriver() {
+    console.log('driver close event');
+    this.driverList = this.driverListOriginal;
+    this.driverSearchText = '';
+  }
+
+  filterDriver(event) {
+    console.log(event);
+    this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  getValue(row){
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if(selectedInd !== -1){
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0];
+    }else{
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0];
+    }
+  }
+
+  getLabelForDriver(row){
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if(selectedInd !== -1){
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0].driverName;
+    }else{
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0].driverName;
+    }
   }
 
 
