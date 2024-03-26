@@ -121,6 +121,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
         if (!this.fleetList[0]) {
+          this.selectedFleet = undefined;
           this.changeDetectorRef.detectChanges();
           this.trainModelDropdown.resetLabel();
           this.refreshAllData();
