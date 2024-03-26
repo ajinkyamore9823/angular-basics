@@ -105,12 +105,12 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
+      this.getAllCampaigns();
     });
     this.intercom.setSelectedModule("software-mgmt")
 
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     // this.getAllPackages();
-    this.getAllCampaigns();
     this.activeSlide = this.mainContentOptions.tabs[0];
     console.log("loadingData:", this.loadingData);
     console.log("Data Source Length:", this.campaignDataSource.data?.length);
@@ -147,12 +147,14 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   getAllCampaigns() {
+    this.campaignDetails = [];
+    this.campaignDataSource.data = [];
+    this.PAGES = 0;
+    this.totalPackage = 0;
     this.isFetchingData = true;
 
     let customerId;
-    if (this.selectedCustomer.customerId) {
-      customerId = this.selectedCustomer.customerId;
-    }
+    customerId = this.selectedCustomerId;
     this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
       {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
