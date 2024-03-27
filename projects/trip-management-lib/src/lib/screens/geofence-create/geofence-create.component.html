@@ -892,9 +892,7 @@
                         visibility:
                           selectedDevices.length > 0 ? 'visible' : 'hidden'
                       }"
-                      (click)="
-                        snav.toggle(); selectedDevicesView = selectedDevices
-                      "
+                      (click)="snav.toggle(); selectedDevicesView = selectedDevices;searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                     >
                       View Selected
                     </button>
@@ -952,7 +950,7 @@
                           selectedVehicles.length > 0 ? 'visible' : 'hidden'
                       }"
                       (click)="
-                        snav.toggle(); selectedVehicleView = selectedVehicles
+                        snav.toggle(); selectedVehicleView = selectedVehicles;searchSelectedDeviceModel='';searchSelectedVehicleModel=''
                       "
                     >
                       View Selected
@@ -1120,7 +1118,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedDeviceModel"
+                                [(ngModel)]="searchSelectedDeviceModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForDevice($event)
                                 "
@@ -1130,7 +1128,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedVehicleModel"
+                                [(ngModel)]="searchSelectedVehicleModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForVehicle($event)
                                 "
