@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -45,6 +47,8 @@ export class EditTripPlanningComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private intercom: IntercomService,
     private planTripService: PlanTripControllerService,
     private driverScoreControllerService: DriverScoreControllerService,) {
 
@@ -65,6 +69,9 @@ export class EditTripPlanningComponent implements OnInit {
   public getTripDetailsByTripId(tripId) {
     this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
+      //take last destPlace as destination.
+      this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length - 1];
+
       this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
         return { vin: ele.vin, driverId: ele.driverId }
       });
@@ -135,6 +142,43 @@ export class EditTripPlanningComponent implements OnInit {
     } else {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
+  }
+
+  public deleteVinFromTrip(row) {
+
+    const tripId = this.data?.tripId;
+    const vin = row.vin;
+
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Unmap vehicle",
+        description: 'Do you really want to unmap this vehicle?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Vehicle unmap in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.planTripService.deleteTripVehicleMappingUsingDELETE(tripId, vin).subscribe((resp: any) => {
+          let successMessage = 'vehicle unmap successfully !';
+          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.ngOnInit();
+        }, (err) => {
+          let title = 'Vehicle unmap Failed';
+          let desc = `vehicle unmap failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+      }
+    });
   }
 
 }

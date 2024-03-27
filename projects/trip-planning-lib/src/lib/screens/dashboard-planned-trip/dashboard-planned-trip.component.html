@@ -278,6 +278,11 @@
             <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
               <div id="allgeofenceMap"></div>
             </div>
+
+            <div class="trip-distance">
+              Distance between "{{selectedPickupData?.location}}" and "{{selectedDropData?.location}}" : {{tripDistance | number : '1.0-2'}} KM
+            </div>
+
           </div>
         </div>
 

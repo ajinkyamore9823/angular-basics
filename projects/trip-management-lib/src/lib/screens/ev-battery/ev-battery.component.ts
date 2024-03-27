@@ -15,7 +15,7 @@ export class EvBatteryComponent implements OnInit {
   activeSlide = 'Data Management';
 
   breadcrumb = 'Vehicle Management > EV Range Prediction > Data Management';
-  pageTitle = 'Data Management'
+  pageTitle = 'EV Range Prediction'
   routeSubscribe: Subscription;
 
   selectedAlgorithm = 'EV_RANGE_PREDICTION';
@@ -29,7 +29,7 @@ export class EvBatteryComponent implements OnInit {
       if (selectedTab) {
         this.activeSlide = selectedTab;
         this.breadcrumb = 'Vehicle Management > EV Range Prediction > ' + this.activeSlide;
-        this.pageTitle = this.activeSlide;
+        // this.pageTitle = this.activeSlide;
       }
     })
   }
