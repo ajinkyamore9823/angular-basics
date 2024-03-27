@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService, UserAuthority } from 'common-lib';
-
+import { Subscription } from "rxjs";
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { TOASTER_TYPES, IntercomService, COMPONENT_STATE } from 'common-lib';
@@ -14,7 +14,9 @@ import { TOASTER_TYPES, IntercomService, COMPONENT_STATE } from 'common-lib';
   templateUrl: './edit-user-screen.component.html',
   styleUrls: ['./edit-user-screen.component.scss']
 })
-export class EditUserScreenComponent implements OnInit {
+export class EditUserScreenComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   showRoles = false;
   showCustomers = false;
   userModel: any;
@@ -42,7 +44,17 @@ export class EditUserScreenComponent implements OnInit {
     private userResourceService: UserResourceService,
     public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
+        this.allRoles = [...roles];
+        });
+    });
     this.selectedUser = this.intercom.getPersist('selectedUser');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
@@ -84,9 +96,7 @@ export class EditUserScreenComponent implements OnInit {
     } else {
       this.customers = this.selectedUser.customers;
     }
-    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-    this.allRoles = [...roles];
-    });
+
     
   }
 

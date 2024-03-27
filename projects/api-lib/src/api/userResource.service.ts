@@ -274,7 +274,7 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<PageOfIRoleDetails>(`http://localhost:8080/services/profileservice/api/v1/profile/customers/${encodeURIComponent(String(id))}/users/roles`,
+        return this.httpClient.get<PageOfIRoleDetails>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/users/roles`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -1012,13 +1012,18 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     /**
      * To get all roles details with all authorities by authority groups
      * 
+     * @param customerId customerId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
-    public rolesWithAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling rolesWithAuthorityGroupsUsingGET.');
+        }
 
         let headers = this.defaultHeaders;
 
