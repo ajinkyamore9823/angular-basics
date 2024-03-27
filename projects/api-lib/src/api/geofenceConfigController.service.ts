@@ -141,7 +141,7 @@ export class GeofenceConfigControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<GeofenceConfigurationResponseDTO>(`${this.basePath}/api/v1/geofence/config/create`,
+        return this.httpClient.post<GeofenceConfigurationResponseDTO>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/create`,
             requestDTO,
             {
                 withCredentials: this.configuration.withCredentials,
