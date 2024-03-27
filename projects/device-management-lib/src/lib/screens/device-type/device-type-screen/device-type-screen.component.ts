@@ -546,7 +546,7 @@ export class DeviceTypeScreenComponent implements OnInit {
   }
 
   getDevicesForDeviceType() {
-    let filter: any
+        let filter: any
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
     filter = {
       "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
@@ -608,8 +608,8 @@ export class DeviceTypeScreenComponent implements OnInit {
     ]
   }
   clearSearchText() {
-    this.searchDevice = '';
-  
+        this.searchDevice = '';
+    
   }
 
   ngAfterViewInit(): void {
