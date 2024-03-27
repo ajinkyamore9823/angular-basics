@@ -29,7 +29,7 @@ export class EditTripPlanningComponent implements OnInit {
   public driverList = [];
   public driverListOriginal = [];
   public driverSearchText;
-
+  public enableUpdateButton = false;
 
   // table config
   public CURR_PAGE = 1;
@@ -78,8 +78,6 @@ export class EditTripPlanningComponent implements OnInit {
     })
   }
 
-  public onCreateTripClick() { }
-
   public goToEditTripDetails() {
     const reqData = {
       tripId: this.data.tripId,
@@ -106,6 +104,7 @@ export class EditTripPlanningComponent implements OnInit {
   }
 
   public onDriverSelect(event, row) {
+    this.enableUpdateButton = true;
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
 
@@ -164,7 +163,7 @@ export class EditTripPlanningComponent implements OnInit {
       if (d?.data === "success") {
         this.intercom.showToaster('Please wait', `Vehicle unmap in progress !`, TOASTER_TYPES.LOADING, 20);
         this.planTripService.deleteTripVehicleMappingUsingDELETE(tripId, vin).subscribe((resp: any) => {
-          let successMessage = 'vehicle unmap successfully !';
+          let successMessage = 'Vehicle unmap successfully !';
           this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
         }, (err) => {
@@ -176,6 +175,48 @@ export class EditTripPlanningComponent implements OnInit {
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
+      } else {
+      }
+    });
+  }
+
+  public updateVehicleDriverForTrip() {
+
+    const tripId = this.data?.tripId;
+    const driverDetailsReqObj = {
+      'mappingStatus': 'M',
+      'vehicleDriverMappings': this.selectedVinsAndDriver
+    };
+
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Change Driver",
+        description: 'Do you really want to change the driver?',
+        progressTitle: '',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster('Please wait', `Driver change in progress !`, TOASTER_TYPES.LOADING, 20);
+
+        this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
+          let successMessage = 'Vehicle driver changed successfully !';
+          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.ngOnInit();
+
+        }, (err) => {
+          let title = 'Change driver Failed';
+          let desc = `Change driver failed due to "${err?.error?.detail}"`;
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        })
       } else {
       }
     });

@@ -96,6 +96,17 @@
     margin-top: 30px;
   }
 
+  .mt-20 {
+    margin-top: 20px;
+  }
+
+  .primary-button:disabled,
+  .primary-button[disabled] {
+    border: 1px solid #999999;
+    background-color: #cccccc;
+    color: #666666;
+  }
+
 
   // table styling starts
 
@@ -189,6 +200,11 @@
   .span-cursor {
     cursor: pointer;
   }
+
+  .divider {
+    padding: 15px;
+    background: #1f2327;
+    margin-top: 35px;
+  }
+
 }
-
-

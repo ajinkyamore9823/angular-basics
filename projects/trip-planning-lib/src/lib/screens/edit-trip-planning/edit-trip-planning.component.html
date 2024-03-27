@@ -6,7 +6,7 @@
         <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
           Back
         </button>
-        <button class="primary-button" (click)="onCreateTripClick()">
+        <button class="primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
           Update
         </button>
       </div>
@@ -56,9 +56,10 @@
         </div>
       </div>
 
-      <div class="trip-title mt-30">
+      <div class="divider"></div>
+      <div class="trip-title mt-20">
         Vehicles & Drivers
-        <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+        <!-- <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
       </div>
 
       <div class="table-container">
