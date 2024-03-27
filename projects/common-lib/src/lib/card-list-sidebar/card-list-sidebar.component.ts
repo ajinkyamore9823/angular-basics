@@ -1,11 +1,9 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { VehicleResourceService } from 'api-lib';
-// import { IntercomService } from 'common-lib';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { ActivatedRoute,ParamMap } from '@angular/router';
-import { param } from 'jquery';
 
 @Component({
   selector: 'card-list-sidebar',
@@ -19,7 +17,6 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
   showFilter: boolean = false;
   showvehicles: boolean = false;
   showtrips: boolean = false;
-  // @Input() listOptions;
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -48,9 +45,7 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
     private activatedRoute:ActivatedRoute) { }
 
   ngOnInit(): void {
-    console.log("kkkk", this.listOptions)
     this.selectedModule = JSON.parse(this.localStorage.getItem('selectedModule'));
-    console.log("selected model", this.selectedModule)
     if (this.selectedModule === 'trip-mgmt11') {
       this.showtrips = true;
 
@@ -58,7 +53,6 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
     if (this.selectedModule === 'trip-mgmt') {
       this.showvehicles = true;
       this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-        console.log(params);
         if(params.has('fleetId')){
           const fleetId = params.get('fleetId');
           this.getVehicleList(fleetId);
@@ -77,17 +71,14 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
       this.content = response;
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
-      console.log(response, this);
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
-      console.log("kkkkk", this.content)
       if (!this.intercom.getPersist('selectedVehicle')) {
         this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'));
-        console.log("check", this.intercom.getPersist('selectedVehicle') )
       } else {
         this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'))
       }
@@ -102,19 +93,15 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
 
 
   selectSidebarItem(item) {
-    console.log("iiii", item)
     this.selectedVehicle = item;
     if (this.selectedModule === 'trip-mgmt') {
-      // this.intercom.setPersist('selectedVehicle', item)
       this.localStorage.setItem('selectedVehicle', JSON.stringify(item));
     }
     if (this.selectedModule === 'trip-mgmt11') {
-      // this.intercom.setPersist('selectedVehicle', item)
       this.localStorage.setItem('selectedVehicle', JSON.stringify(item));
     }
     this.listOptions.onSelectItem(item);
-    // console.log('item from bar', item);
-    // console.log('item from bar1', this.selectedItem);
+    
   }
 
   onFilterClicked() {

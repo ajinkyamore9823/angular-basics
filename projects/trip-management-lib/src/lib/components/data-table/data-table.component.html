@@ -5,7 +5,7 @@
 <div style="float:left;width:100%">
   <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [selected]="selected"
-    [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" [rowClass]="getRowClass">
+    [selectionType]="SelectionType.checkbox" [rowClass]="getRowClass">
     <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
          <!-- Action Column -->

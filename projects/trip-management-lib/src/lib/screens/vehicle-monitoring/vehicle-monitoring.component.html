@@ -1040,7 +1040,7 @@
       <div style="padding-left: 10px;">
         <div class="row">
           <div class="col-md-4">
-            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL" ></app-dropdown>
           </div>
           <div class="col-md-3">
             <div>

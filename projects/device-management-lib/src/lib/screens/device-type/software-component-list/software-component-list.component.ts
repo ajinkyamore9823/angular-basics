@@ -96,6 +96,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     // this.dataSource = new MatTableDataSource<any>([]);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId

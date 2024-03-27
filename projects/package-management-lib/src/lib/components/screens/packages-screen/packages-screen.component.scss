@@ -28,6 +28,16 @@ mat-column-firstColumn {
   width: 50px; /* set your desired fixed width */
 }
 
+.content{
+  ::ng-deep .mat-drawer-content{
+    min-height: 500px;
+  }
+  ::ng-deep .calendar-bottom-wrapper p{
+     text-wrap: wrap;
+  }
+}
+
+
 
 
 

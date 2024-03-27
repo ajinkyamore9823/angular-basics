@@ -35,13 +35,6 @@ export class SearchbarComponent implements OnInit, OnChanges {
     this.selectedModule = JSON.parse(this.localStorage.getItem('selectedModule'));
     const vin = this.intercom.getPersist('selectedVIN')
 
-    // setTimeout(() => {
-    //   if (this.selectedModule === 'trip-mgmt') {
-    //     if (vin) {
-    //       this.updateSearchModel(vin)
-    //     }
-    //   }
-    // }, 2000)
 
   }
 

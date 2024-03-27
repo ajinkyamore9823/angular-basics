@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -1014,6 +1014,46 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.showContents = true;
     }, (error: any) => {
     });
+  }
+
+  onFileTypeFilter(event) {
+    let files = [];
+    switch (event) {
+      case 'Images': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'Videos': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'ALL': {
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: this.blobFilesOfVehicle
+        };
+        break;
+      }
+
+      case 'Others': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+    }
   }
 
   getBlobFilesOfVehicle() {

@@ -51,7 +51,7 @@
                 style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;">
                 Total Vehicles
               </div>
-              <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId]"
+              <div [routerLink]="selectedFleet?.vins?.length  ? ['/screens/trip-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null "
                 style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;cursor: pointer;">
                 {{fleetList?.length ? selectedFleet?.vins?.length : 0}}</div>
 
@@ -469,8 +469,7 @@
 
 
       <div class="card-border" *ngIf="!isAlertsAvailable">
-        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000301'"
-          [ngClass]="'border-red'">
+        <div class="row" [ngClass]="'border-red'">
           <div class="col-md-11">
             <div class="fault-description p-top-15">
               No alerts and notifications found
