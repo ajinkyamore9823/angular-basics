@@ -67,7 +67,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   createArrayForTable() {
     this.rows.forEach(ele => {
-      ele['destination'] = ele.destPlaces[0]
+      ele['destination'] = ele.destPlaces[ele.destPlaces.length-1];
     })
 
     console.log('this.rows',this.rows);

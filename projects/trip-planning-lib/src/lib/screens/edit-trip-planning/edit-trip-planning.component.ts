@@ -65,6 +65,9 @@ export class EditTripPlanningComponent implements OnInit {
   public getTripDetailsByTripId(tripId) {
     this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
+      //take last destPlace as destination.
+      this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1];
+
       this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
         return { vin: ele.vin, driverId: ele.driverId }
       });
