@@ -548,7 +548,14 @@
             <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
               <div id="allgeofenceMap"></div>
             </div>
+
+            <div class="trip-distance">
+              Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance | number : '1.0-2'}} KM
+            </div>
+
           </div>
+
+          
         </div>
 
       </mat-nav-list>
