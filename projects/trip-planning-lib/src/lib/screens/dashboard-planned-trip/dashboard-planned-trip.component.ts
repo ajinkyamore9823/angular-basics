@@ -69,6 +69,9 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
     this.rows.forEach(ele => {
       ele['destination'] = ele.destPlaces[0]
     })
+
+    console.log('this.rows',this.rows);
+    
   }
 
   createPagination() {
@@ -152,6 +155,14 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   }
 
   onEditClick(row) {
+    const reqData = {
+      tripId: row?.tripId,
+      
+    };
+    this.route.navigate(
+      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      { queryParams: reqData }
+    );
   }
 
 
