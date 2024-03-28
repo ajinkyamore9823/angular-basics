@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EpsDataService } from '../../service/eps-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { FileType, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { FileType, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, CustomErrorStateMatcher } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
@@ -30,6 +30,7 @@ export class EpsUploadDataComponent implements OnInit {
   public docType: FileType = FileType.ZIP;
   uploadForm: FormGroup;
   files: any;
+  matcher = new CustomErrorStateMatcher();
 
   constructor(
     private router: Router,
@@ -38,12 +39,13 @@ export class EpsUploadDataComponent implements OnInit {
     private formBuilder: FormBuilder,
     private intercom: IntercomService,
     private route: ActivatedRoute,
+    public errorHandlingService: ErrorHandlingService,
   ) { }
 
   ngOnInit(): void {
     this.uploadForm = this.formBuilder.group({
-      title: ['', Validators.compose([Validators.required, Validators.maxLength(99),Validators.pattern(/^[A-Za-z0-9_ -]+$/)])],
-      vehicleId: ['', Validators.compose([Validators.required, Validators.maxLength(17), Validators.minLength(3), Validators.pattern(/^[A-Za-z0-9_-]+$/)])]
+      title: ['', Validators.compose([Validators.required, Validators.maxLength(20),Validators.minLength(3) ,Validators.pattern(/^[A-Za-z0-9_ -]+$/)])],
+      vehicleId: ['', Validators.compose([Validators.required, Validators.maxLength(20), Validators.minLength(3), Validators.pattern(/^[A-Za-z0-9_-]+$/)])]
     });
 
     this.route.queryParams.subscribe((params) => {

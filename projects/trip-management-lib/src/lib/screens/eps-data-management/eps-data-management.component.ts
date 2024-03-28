@@ -87,7 +87,7 @@ export class EpsDataManagementComponent implements OnInit {
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
       } else {
-        this.intercom.showToaster('Vehicle Deletion Failed', 'Vehicle deletion failed due to undefined', TOASTER_TYPES.ERROR);
+        console.log("failure");
       }
     });
   }

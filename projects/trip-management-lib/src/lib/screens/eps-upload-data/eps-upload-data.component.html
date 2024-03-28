@@ -17,13 +17,28 @@
 
       <label class="forLabel">Title</label>
       <mat-form-field appearance="outline">
-        <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off">
+        <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
+        <!-- <mat-icon [inline]="true"
+          *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).hasError" matSuffix
+          color="warn">error_outline</mat-icon> -->
+        <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).hasError" color="warn"
+          style="margin-top: 3px;">
+          {{ uploadForm.get('title').errors?.pattern ? 'Must contain alphanumeric characters, - or _' :
+            errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).getErrorMsg }}
+        </mat-error>
       </mat-form-field>
 
       <label class="forLabel">Vehicle ID</label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId"
-          [readonly]="editMode" autocomplete="off">
+          [readonly]="editMode" autocomplete="off" [errorStateMatcher]="matcher">
+          <!-- <mat-icon [inline]="true" *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).hasError"
+            matSuffix color="warn">error_outline</mat-icon> -->
+          <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).hasError" color="warn"
+            style="margin-top: 3px;">
+            {{ uploadForm.get('vehicleId').errors?.pattern ? 'Must contain alphanumeric characters, - or _' :
+            errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).getErrorMsg }}
+          </mat-error>
       </mat-form-field>
 
       <div *ngIf="!editMode" style="margin-bottom: 20px;">
