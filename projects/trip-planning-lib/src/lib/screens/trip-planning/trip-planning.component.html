@@ -37,7 +37,7 @@
 
 
 
-    <div class="border-div" [ngClass]="this.selectedStep !== 0 ? 'border-bottom-none' : '' ">
+    <div class="border-div" >
 
       <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
@@ -158,7 +158,7 @@
 
                 <div class="trip-inp-div-no-center">
 
-                  <div class="map-search-input col-3">
+                  <!-- <div class="map-search-input col-3">
                     <label for="mapSearchInputPickUp">Start location</label>
                     <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
                       class="location-input-container" />
@@ -175,14 +175,39 @@
                       </div>
                     </div>
 
+                  </div> -->
+
+                  <div class="map-search-input col-3">
+                    <label for="mapSearchInputPickUp">Start location</label>
+                    <div>
+                      <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                      <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                        class="location-input-container" />
+                    </div>
+
+                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
+                      {{
+                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
+                    </small>
+                    <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
+                      <div *ngFor="let item of mapSearchResultsPickUp" (click)="onPickUpSelect(item)"
+                        class="search-item">
+                        {{item.name}}
+                      </div>
+                    </div>
+
                   </div>
 
 
 
                   <div class="map-search-input col-3">
                     <label for="mapSearchInputDrop">Destination</label>
-                    <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
-                      class="location-input-container" />
+                    <div>
+                      <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                      <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                        class="location-input-container" />
+                    </div>
                     <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
                       {{
@@ -550,12 +575,13 @@
             </div>
 
             <div class="trip-distance">
-              Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance | number : '1.0-2'}} KM
+              Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance | number
+              : '1.0-2'}} KM
             </div>
 
           </div>
 
-          
+
         </div>
 
       </mat-nav-list>
