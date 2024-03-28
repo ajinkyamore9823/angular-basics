@@ -52,8 +52,9 @@ export class TripPlanningComponent implements OnInit {
   filterCarType = false;
   isListView: boolean = true;
   mainContentOptions = {
-    tabs: ["Trip Planning"],
+    tabs: ["Create Trip"],
   };
+  breadcrumb = 'Trip Management > Create Trip > Trip Details';
   totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
@@ -264,6 +265,7 @@ export class TripPlanningComponent implements OnInit {
     }
 
     if (this.vehicleForm.valid) {
+      this.breadcrumb = 'Trip Management > Create Trip > Vehicles & Drivers';
       this.myStepper.next();
       this.selectedStep = this.myStepper.selectedIndex
     } else {
@@ -273,6 +275,7 @@ export class TripPlanningComponent implements OnInit {
 
   onBackClick() {
     this.myStepper.previous();
+    this.breadcrumb = 'Trip Management > Create Trip > Trip Details';
     this.selectedStep = this.myStepper.selectedIndex
 
   }
@@ -793,16 +796,16 @@ export class TripPlanningComponent implements OnInit {
     })
   }
 
-  onDriverSelect(event,row) {
+  onDriverSelect(event, row) {
     console.log(event.value);
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-    
+
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
 
-    
+
   }
 
   onCloseDriver() {
@@ -816,25 +819,24 @@ export class TripPlanningComponent implements OnInit {
     this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
   }
 
-  getValue(row){
+  getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
-    if(selectedInd !== -1){
+    if (selectedInd !== -1) {
       let driver = this.selectedVinsAndDriver[selectedInd].driverId;
       return this.driverListOriginal.filter(ele => ele.driverId === driver)[0];
-    }else{
+    } else {
       return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0];
     }
   }
 
-  getLabelForDriver(row){
+  getLabelForDriver(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
-    if(selectedInd !== -1){
+    if (selectedInd !== -1) {
       let driver = this.selectedVinsAndDriver[selectedInd].driverId;
-      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0].driverName;
-    }else{
-      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0].driverName;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0]?.driverName;
+    } else {
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0]?.driverName;
     }
   }
-
 
 }
