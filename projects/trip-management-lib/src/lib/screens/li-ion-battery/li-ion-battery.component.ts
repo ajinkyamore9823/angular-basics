@@ -19,7 +19,7 @@ export class LiIonBatteryComponent implements OnInit {
 
   tabDataManagement = 'Data Management';
   tabModelTraining = 'Model Training';
-  tabModelList = 'Predictions'
+  tabModelList = 'Predictions';
   tabStatus = 'Status';
 
 
@@ -28,7 +28,7 @@ export class LiIonBatteryComponent implements OnInit {
   };
   activeSlide = 'Data Management';
   breadcrumb = 'Vehicle Management > Li-ion Battery > Data Management';
-  pageTitle = 'Data Management'
+  pageTitle = 'Li-ion Battery';
   routeSubscribe: Subscription;
 
   constructor(private route: ActivatedRoute,
@@ -46,14 +46,14 @@ export class LiIonBatteryComponent implements OnInit {
       if (selectedTab) {
         this.activeSlide = selectedTab;
         this.breadcrumb = 'Vehicle Management > Li-ion Battery > ' + this.activeSlide;
-        this.pageTitle = this.activeSlide;
+        // this.pageTitle = this.activeSlide;
       }
     })
 
   }
 
   navigateToAdd() {
-    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`)
+    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`);
   }
 
   afterTabSelected(event) {
@@ -74,7 +74,7 @@ export class LiIonBatteryComponent implements OnInit {
       if (cachedSelectedDataset) {
         this.datasetId = cachedSelectedDataset;
         const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
-        this.selectedBatteryTitle = obj.title
+        this.selectedBatteryTitle = obj.title;
       }
     });
   }

@@ -33,6 +33,7 @@ import { UserPlanTripResponseDTO } from '../model/userPlanTripResponseDTO';
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
 import { UpdateTripDetailsRequestDTO } from '../model/updateTripDetailsRequestDTO';
+import { UpdateDriverDetailsRequestDTO } from '../model/updateDriverDetailsRequestDTO';
 
 
 @Injectable()
@@ -628,6 +629,104 @@ export class PlanTripControllerService {
 
         return this.httpClient.put<PlanTripResponseDTO>(`${this.basePath}/api/v1/plan/trip/details/${encodeURIComponent(String(tripId))}`,
             tripDetailsRequestDTO,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Delete Trip Vehicle Mapping
+     * 
+     * @param tripId trip-id
+     * @param vin vin
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deleteTripVehicleMappingUsingDELETE(tripId: number, vin: string, observe?: 'body', reportProgress?: boolean): Observable<PlanTripResponseDTO>;
+    public deleteTripVehicleMappingUsingDELETE(tripId: number, vin: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PlanTripResponseDTO>>;
+    public deleteTripVehicleMappingUsingDELETE(tripId: number, vin: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PlanTripResponseDTO>>;
+    public deleteTripVehicleMappingUsingDELETE(tripId: number, vin: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (tripId === null || tripId === undefined) {
+            throw new Error('Required parameter tripId was null or undefined when calling deleteTripVehicleMappingUsingDELETE.');
+        }
+
+        if (vin === null || vin === undefined) {
+            throw new Error('Required parameter vin was null or undefined when calling deleteTripVehicleMappingUsingDELETE.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.delete<PlanTripResponseDTO>(`${this.basePath}/api/v1/plan/trip/${encodeURIComponent(String(tripId))}/${encodeURIComponent(String(vin))}`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Update driver vehicle details by trip-id
+     * 
+     * @param driverDetailsResponseDTO driverDetailsResponseDTO
+     * @param tripId trip-id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public updateVehicleDriverDetailsUsingPUT(driverDetailsResponseDTO: UpdateDriverDetailsRequestDTO, tripId: number, observe?: 'body', reportProgress?: boolean): Observable<PlanTripResponseDTO>;
+    public updateVehicleDriverDetailsUsingPUT(driverDetailsResponseDTO: UpdateDriverDetailsRequestDTO, tripId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PlanTripResponseDTO>>;
+    public updateVehicleDriverDetailsUsingPUT(driverDetailsResponseDTO: UpdateDriverDetailsRequestDTO, tripId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PlanTripResponseDTO>>;
+    public updateVehicleDriverDetailsUsingPUT(driverDetailsResponseDTO: UpdateDriverDetailsRequestDTO, tripId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (driverDetailsResponseDTO === null || driverDetailsResponseDTO === undefined) {
+            throw new Error('Required parameter driverDetailsResponseDTO was null or undefined when calling updateVehicleDriverDetailsUsingPUT.');
+        }
+
+        if (tripId === null || tripId === undefined) {
+            throw new Error('Required parameter tripId was null or undefined when calling updateVehicleDriverDetailsUsingPUT.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.put<PlanTripResponseDTO>(`${this.basePath}/api/v1/plan/trip/vehicles/${encodeURIComponent(String(tripId))}`,
+            driverDetailsResponseDTO,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

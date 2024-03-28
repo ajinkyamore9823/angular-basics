@@ -20,7 +20,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   tabDataManagement = 'Data Management';
   tabExploratoryAnalysis = 'Exploratory Analysis'
   tabModelTraining = 'Model Training';
-  tabPrediction = 'Predictions'
+  tabPrediction = 'Predictions';
   tabStatus = 'Status';
 
   mainContentOptions = {
@@ -28,7 +28,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
   };
   activeSlide = 'Data Management';
   breadcrumb = 'Vehicle Management > Electric Power Steering > Data Management';
-  pageTitle = 'Data Management'
+  pageTitle = 'Electric Power Steering';
   routeSubscribe: Subscription;
 
   constructor(
@@ -45,7 +45,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
       if (selectedTab) {
         this.activeSlide = selectedTab;
         this.breadcrumb = 'Vehicle Management > Electric Power Steering > ' + this.activeSlide;
-        this.pageTitle = this.activeSlide;
+        // this.pageTitle = this.activeSlide;
       }
     })
   }

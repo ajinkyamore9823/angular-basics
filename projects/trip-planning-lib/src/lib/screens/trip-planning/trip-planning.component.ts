@@ -101,6 +101,7 @@ export class TripPlanningComponent implements OnInit {
   driverList = [];
   driverListOriginal = [];
   driverSearchText;
+  tripDistance;
 
   constructor(
     private intercom: IntercomService,
@@ -735,9 +736,7 @@ export class TripPlanningComponent implements OnInit {
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
-      console.log('directions--------------> ', directions, distanceInMeter);
-      console.log('distance in KM--------------> ', distanceInMeter / 1000, ' KM');
-      console.log('distance in KM--------------> ', data);
+      this.tripDistance = distanceInMeter / 1000;
 
     });
 

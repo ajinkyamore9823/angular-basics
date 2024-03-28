@@ -45,7 +45,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
+  tripDistance;
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -67,7 +67,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   createArrayForTable() {
     this.rows.forEach(ele => {
-      ele['destination'] = ele.destPlaces[0]
+      ele['destination'] = ele.destPlaces[ele.destPlaces.length-1];
     })
 
     console.log('this.rows',this.rows);
@@ -260,6 +260,8 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
     });
 
   }
