@@ -17,6 +17,8 @@ export class EditTripPlanningComponent implements OnInit {
     tabs: ['Trip Name']
   };
   public activeSlide = 'Trip Name';
+  breadcrumb = 'Trip Management > Trip Dashboard > Trip Name'
+
   public ColumnMode = ColumnMode;
   public rows = [];
   public rows1 = [];
@@ -75,7 +77,15 @@ export class EditTripPlanningComponent implements OnInit {
       this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
         return { vin: ele.vin, driverId: ele.driverId }
       });
-    })
+
+      if (this.tripDetails.tripName) {
+        this.breadcrumb = 'Trip Management > Trip Dashboard > ' + this.tripDetails.tripName;
+        this.mainContentOptions = {
+          tabs: [this.tripDetails.tripName]
+        };
+        this.activeSlide = this.tripDetails.tripName;
+      }
+    });
   }
 
   public goToEditTripDetails() {

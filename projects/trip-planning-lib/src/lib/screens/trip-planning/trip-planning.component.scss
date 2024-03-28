@@ -602,6 +602,9 @@ th.mat-header-cell {
   display: block;
   width: 100%;
   padding: .375rem .75rem;
+  position: relative;
+  padding-left: 40px;
+  text-overflow: ellipsis;
 }
 
 .location-input-container:focus-visible {
@@ -618,28 +621,28 @@ th.mat-header-cell {
   border-radius: 8px;
   max-height: 150px;
   overflow-y: auto;
-  // position: absolute;
   background: #202e38 !important;
   overflow-y: auto !important;
   overflow-x: hidden;
-  // position: absolute;
-  margin-top: 5px;
-  top: 5em;
+  margin-top: .5em;
   width: 100%;
   z-index: 999;
 
   .search-item {
-    margin: 5px 0;
-    cursor: pointer;
+      margin: 5px 0;
+      cursor: pointer;
   }
 }
 
-
-
-.border-bottom-none {
-  padding: 20px 0;
-
+.loc-pin {
+  position: absolute;
+  z-index: 1;
+  cursor: pointer;
+  margin: 10px;
+  height: 23px;
 }
+
+
 
 
 
@@ -787,6 +790,7 @@ th.mat-header-cell {
 }
 
 ::ng-deep .mat-horizontal-stepper-header-container {
-  width: 80% !important;
-  padding: 20px 20px 40px 300px;
+  width: 40% !important;
+  // padding: 20px 20px 40px 300px;
+  margin: 40px auto;
 }

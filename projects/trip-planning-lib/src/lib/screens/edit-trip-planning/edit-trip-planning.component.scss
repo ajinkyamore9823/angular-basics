@@ -112,6 +112,10 @@
 
   ::ng-deep {
 
+    .table-wrapper-trip-dashboard{
+      margin-top: 0;
+    }
+
     .ngx-datatable.bootstrap .datatable-header {
       background: #1F2327 !important;
       border-radius: 0px !important;
