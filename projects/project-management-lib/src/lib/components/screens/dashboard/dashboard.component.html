@@ -163,9 +163,10 @@
 										</div>
 										<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
 											<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
-												<button mat-raised-button *ngIf="hasPrograms(project)" (click)="updateProgramMapping(project)" class="add-program-button">
-														{{ getProgramName(project) }}
-													</button>
+												<button *ngIf="hasPrograms(project)" [disabled]="project.status === 'SUBMITTED'" (click)="updateProgramMapping(project)"
+													class="add-program-button" [ngClass]="{'disabled-program-button': project.status === 'SUBMITTED'}">
+													{{ getProgramName(project) }}
+												</button>
 													<!-- <ng-template #otherStyles>
 														<p style="margin-right: 10px; font-size: 18px; color: white;">
 														{{ getProgramName(project) }}

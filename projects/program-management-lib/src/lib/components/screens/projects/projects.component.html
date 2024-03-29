@@ -141,7 +141,7 @@
 											</div>
 											<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
 												<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
-													<button mat-raised-button class="add-program-button" (click)="updateProgramMapping(project)">
+													<button mat-raised-button class="add-program-button" (click)="updateProgramMapping(project)" [ngClass]="{'disabled-program-button': project.status === 'SUBMITTED'}">
 														{{ programName }}
 													</button>
 													<!-- <ng-template #otherStyles>
@@ -220,12 +220,12 @@
 						<div >
 							<div class="cards-wrapper  card-wrapper-blue-bg">
 								
-								<mat-card *ngFor="let program of programs" class="cards">
+								<mat-card *ngFor="let program of programs" class="cards" (click)="onProgramClick(program)">
 									<mat-card-content>
 									{{ program.name }}
 									</mat-card-content>
 									<mat-card-footer>
-									{{ program.description }}
+									{{ (program.description.length > 50) ? (program.description | slice:0:50)+'...' : (program.description) }}
 									</mat-card-footer>
 								</mat-card>
 								
