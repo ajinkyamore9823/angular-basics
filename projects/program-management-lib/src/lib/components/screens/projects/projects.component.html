@@ -141,7 +141,8 @@
 											</div>
 											<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
 												<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
-													<button mat-raised-button class="add-program-button" (click)="updateProgramMapping(project)" [ngClass]="{'disabled-program-button': project.status === 'SUBMITTED'}">
+													<button [disabled]="project.status === 'SUBMITTED'" (click)="updateProgramMapping(project)" class="add-program-button"
+														[ngClass]="{'disabled-program-button': project.status === 'SUBMITTED'}">
 														{{ programName }}
 													</button>
 													<!-- <ng-template #otherStyles>
