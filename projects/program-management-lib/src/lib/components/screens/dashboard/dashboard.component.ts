@@ -34,6 +34,8 @@ export class DashboardComponent implements OnInit {
   searchQuery: string = '';
   totalProjects: number;
   totalPrograms: number;
+  totalMyPrograms: number;
+  totalJoinPrograms: number;
   programs: Array<GetProgramDTO> = []; 
   originalPrograms: Array<GetProgramDTO> = [];
   apiCompleted: boolean = false;
@@ -79,7 +81,7 @@ export class DashboardComponent implements OnInit {
                 this.programs = pageOfPrograms.content.sort((a, b) => {
                     return new Date(b.createdOn).getTime() - new Date(a.createdOn).getTime();
                 });
-
+                this.totalJoinPrograms = pageOfPrograms.content.length;
                 this.programs = this.programs.slice(0, 4);
                 this.originalPrograms = pageOfPrograms.content;
             } else {
@@ -110,6 +112,7 @@ export class DashboardComponent implements OnInit {
           });
   
           // Take only the top 4 programs
+          this.totalMyPrograms = pageOfPrograms.content.length;
           this.myPrograms = this.myPrograms.slice(0, 4);
           this.originalPrograms = pageOfPrograms.content;
   
