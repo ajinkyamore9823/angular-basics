@@ -141,7 +141,7 @@ export class GeofenceConfigControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<GeofenceConfigurationResponseDTO>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/create`,
+        return this.httpClient.post<GeofenceConfigurationResponseDTO>(`${this.basePath}/api/v1/geofence/config/create`,
             requestDTO,
             {
                 withCredentials: this.configuration.withCredentials,
@@ -355,7 +355,7 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<GeofenceConfigurationAllDetailsDTO>>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/view/nonDeleted`,
+        return this.httpClient.get<Array<GeofenceConfigurationAllDetailsDTO>>(`${this.basePath}/api/v1/geofence/config/view/nonDeleted`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -397,7 +397,7 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<GeofenceConfigurationAllDetailsDTO>(`http://localhost:8080/services/geofencing/api/v1/geofence/${encodeURIComponent(String(geofenceId))}/config/view`,
+        return this.httpClient.get<GeofenceConfigurationAllDetailsDTO>(`${this.basePath}/api/v1/geofence/${encodeURIComponent(String(geofenceId))}/config/view`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -443,7 +443,7 @@ export class GeofenceConfigControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<GeofenceConfigurationGeometryDetailsDTO>>(`http://localhost:8080/services/geofencing/api/v1/geofence/config/view/geometry`,
+        return this.httpClient.get<Array<GeofenceConfigurationGeometryDetailsDTO>>(`${this.basePath}/api/v1/geofence/config/view/geometry`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

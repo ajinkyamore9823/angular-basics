@@ -305,7 +305,7 @@ export class DriverScoreControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<DriverDetailsDTO>>(`http://localhost:8080/services/tracking/api/v1/driver/all`,
+        return this.httpClient.get<Array<DriverDetailsDTO>>(`${this.basePath}/api/v1/driver/all`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,

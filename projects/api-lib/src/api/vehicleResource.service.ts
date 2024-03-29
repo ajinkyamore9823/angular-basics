@@ -555,7 +555,7 @@ export class VehicleResourceService {
     const consumes: string[] = [
     ];
 
-    return this.httpClient.get<Array<TblVehicle>>(`http://localhost:8080/services/vehicles-services/api/v1/vehicle/get`,
+    return this.httpClient.get<Array<TblVehicle>>(`${this.basePath}/api/v1/vehicle/get`,
       {
         params: queryParameters,
         withCredentials: this.configuration.withCredentials,
