@@ -19,9 +19,9 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: ['Trip Overview']
+    tabs: ['Trip Dashboard']
   };
-  activeSlide = 'Trip Overview'
+  activeSlide = 'Trip Dashboard';
   paginatedRows = [];
   rows = [];
   rows1 = [];
