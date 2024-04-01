@@ -24,6 +24,8 @@ export class ChargingSessionsComponent {
   receivedFileName: any = '';
   apiResponse: any;
   transformedData: any;
+  uploadWarning : string = "Please Select the file to upload."
+  showWarning: boolean = false;
 
   // get txtFiles response
   textFiles = [
@@ -288,6 +290,7 @@ export class ChargingSessionsComponent {
 
   Upload_File() {
     // selects a file from popup
+
     this.fileUploaded = this.files[this.selectedFileIndex].name;
     this.showFiles = false;
     //console.log("this is the selected file:::", this.fileUploaded );

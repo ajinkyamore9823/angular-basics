@@ -29,7 +29,7 @@ import { ChargingSessionsRoutingModule } from './charging-sessions-routing.modul
 import { SelectedTableContentComponent } from './screens/selected-table-content/selected-table-content.component';
 import { SecondlevelviewComponent } from './screens/secondlevelview/secondlevelview.component';
 import { CommonModule } from '@angular/common';
-
+import { CommonLibModule } from 'common-lib';
 
 
 @NgModule({
@@ -59,7 +59,8 @@ import { CommonModule } from '@angular/common';
     MatSnackBarModule,
     HttpClientModule,
     FlexLayoutModule,
-    ChargingSessionsRoutingModule
+    ChargingSessionsRoutingModule,
+    CommonLibModule
   ],
   exports: [
     ChargingSessionsLibComponent,

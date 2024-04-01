@@ -916,6 +916,37 @@
           }
         }
       }
+    },
+    "charging-sessions-lib": {
+      "projectType": "library",
+      "root": "projects/charging-sessions-lib",
+      "sourceRoot": "projects/charging-sessions-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/charging-sessions-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/charging-sessions-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/charging-sessions-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/charging-sessions-lib/src/test.ts",
+            "tsConfig": "projects/charging-sessions-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/charging-sessions-lib/karma.conf.js"
+          }
+        }
+      }
     }
     
   },

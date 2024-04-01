@@ -1,6 +1,7 @@
 .cardsContainer {
     height: 100%;
-    background-image: url("assets/img/charging_ecosystem_bg.png");
+    // background-image: url("assets/img/charging_ecosystem_bg.png");
+    background-color: var(--brand-regular);
     background-size: cover;
     background-position: center;
     color: white;
@@ -46,16 +47,21 @@
   
   .dashboard_cardsection2 > mat-card {
     padding: 1rem;
-    background-color: transparent;
-    border-color: solid grey;
+    background-color: var(--brand-light);
+    border: 1px solid var(--brand-light);
     border-radius: 10px;
     border-width: 1px;
     cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
   }
   
   .dashboard_cardsection_data {
     font-size: 2rem;
     padding: 1rem;
+    display: flex;
+    justify-content: center;
   }
   
   .dashboard_graphimage {
@@ -64,7 +70,7 @@
   }
   
   .dashboardgraph mat-card {
-    background: transparent;
+    background: var(--brand-light);
     display: flex;
     z-index: 10;
     padding: 1rem;
@@ -72,7 +78,7 @@
     justify-content: center;
     height: 22rem;
     margin: 1rem 1rem;
-    border: 1px solid grey;
+    border: 1px solid var(--brand-light);
     border-radius: 10px;
   }
   
@@ -80,6 +86,9 @@
     display: flex;
     justify-content: space-between;
     width: 100%;
+    background-color: #242F37;
+    padding: 2% 1%;
+    border-radius: 10px;
   }
   
   .buttons > button {
@@ -122,8 +131,8 @@
   }
   .buttons > input:hover {
     cursor: pointer;
-    background-color: grey;
-    border: 1px solid grey;
+  background-color: grey;
+  border: 1px solid grey;
     border-radius: 10px;
   }
   
@@ -135,7 +144,7 @@
     background-color: #4cc713;
     color: white;
   
-    font-family: sans-serif;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
     text-decoration: none;
     font-size: 0.9em;
     text-align: center;
@@ -159,15 +168,15 @@
     width: 10rem;
     height: 2.5rem;
     font-size: 15px;
-    background-color: transparent;
-    background-repeat: no-repeat;
+    background-color: var(--primary);
+    gap: 5%;
   }
   
   button,
   .download-icon {
     padding: 10px;
     color: white;
-    border: 1px solid grey;
+    border: 1px solid var(--primary);
     border-radius: 4px;
     cursor: pointer;
     //   margin-right: 26px;
@@ -292,6 +301,8 @@
     flex-direction: row;
     box-sizing: border-box;
     align-items: start;
+    gap: 5%;
+    height: 25px;
   }
   
   // .tab-header {
@@ -303,14 +314,16 @@
   
   .tab-header1 {
     width: 50%;
+    color: white;
   }
   
   .tab-header2 {
     width: 50%;
+    color: white;
   }
   
   .file-list-popup {
-    background-color: white !important;
+    background-color: #202E38 !important;
     color: black !important;
     position: absolute;
     width: 50%;
@@ -319,10 +332,12 @@
     text-align: center;
     display: flex;
     justify-content: center;
-    top: 45%;
+    top: 55%;
     left: 45%;
     transform: translate(-30%, -60%);
     border-radius: 10px;
+    columns: white;
+    // box-shadow:  0 32px 8px rgba(0,151,255,.32);
   }
   
   mat-icon {
@@ -349,17 +364,18 @@
   }
   
   .selected {
-    background-color: #622ad8 !important;
+    background-color: #1B394D !important;
     color: white !important;
   }
   
   .select-btn {
-    right: 5px;
+    /* right: 5px; */
     position: absolute;
     z-index: 15;
-    bottom: 5px;
-    background-color: #622ad8;
-    color: white;
+    bottom: 26px;
+    right: 20px;
+    background-color: var(--primary);
+    color: #fff;
   }
   
   .table-class {
@@ -386,16 +402,17 @@
   
   .tbl-data {
     text-align: center !important;
+    background-color: #242F37;
   }
   
   .tbl-data1 {
     color: white !important;
     text-align: center !important;
-    background-color: grey;
+    background-color: #1B394D;
   }
   
   .hdr-row {
-    border: 1px solid grey;
+    border: 1px solid #1B394D;
     border-radius: 20px;
     // background-color: transparent;
     background-repeat: no-repeat;

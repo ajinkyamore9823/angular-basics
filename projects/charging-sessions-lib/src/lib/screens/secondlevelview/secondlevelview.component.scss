@@ -1,6 +1,7 @@
 .table-container {
   height: 100%;
-  background-image: url("assets/img/charging_ecosystem_bg.png");
+  // background-image: url("assets/img/charging_ecosystem_bg.png");
+  background-color: var(--brand-regular);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -8,18 +9,19 @@
 }
 
 .custom-table {
-  background-color: transparent; /* Set the background color for the entire table */
+  // background-color: transparent; /* Set the background color for the entire table */
+  background-color: #242f37 !important;
   width: 98%; /* Set table width to 98% */
   color: white; /* Set text color to white */
   border-collapse: collapse;
 }
 th {
- background-color: grey;/* Add border around the entire thead */
+ background-color: #1B394D;/* Add border around the entire thead */
  font-weight:normal ;
 }
 th, td {
 //border: 1px solid white; /* Add border to table headers and data cells */
-  padding: 8px; /* Add padding to table headers and data cells */
+  padding: 1%; /* Add padding to table headers and data cells */
 }
 .header-row{
 background-color: grey;
@@ -44,7 +46,8 @@ background-color: grey;
 .pagination-controls {
   display: flex;
   flex-direction: row;
-  justify-content: flex-end;
+  justify-content: flex-end;    
+  text-align: center !important;
   align-items: flex-end;
   gap: 2%;
   margin: 2rem 1rem;
@@ -59,18 +62,12 @@ background-color: grey;
   width: 10rem;
   height: 2.5rem;
   font-size: 15px;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  color: white; /* Set text color to white */
-  border: 1px solid grey;
+  background-color: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
   border-radius: 4px;
 }
 
-.dload-button:hover {
-  background-color: grey;
-  border: 1px solid grey;
-  border-radius: 10px;
-}
 
 .buttons {
   display: flex;
@@ -117,9 +114,6 @@ th, td {
   background-color: #8FDB00 
 }
 
-.buttons > button:hover {
-  cursor: pointer;
-  background-color: grey;
-  border: 1px solid grey;
-  border-radius: 10px;
+.table-bg {
+  background-color: #242F37 !important;
 }

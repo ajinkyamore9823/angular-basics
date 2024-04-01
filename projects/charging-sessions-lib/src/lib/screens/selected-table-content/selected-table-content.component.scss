@@ -1,6 +1,7 @@
 .table-container {
   height: 100%;
-  background-image: url("assets/img/charging_ecosystem_bg.png");
+  // background-image: url("assets/img/charging_ecosystem_bg.png");
+  background-color: var(--brand-regular);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -13,12 +14,13 @@
   border-collapse:collapse ;
 }
 th{
-  background-color: grey;
+  // background-color: grey;
+  background-color: #1B394D;
   font-weight:normal ;
 }
 th, td {
   // border: 1px solid white; /* Add border to table headers and data cells */
-  padding: 8px; /* Add padding to table headers and data cells */
+  padding: 1%; /* Add padding to table headers and data cells */
 }
 
 .mat-mdc-header-row.mdc-data-table__header-row.cdk-header-row {
@@ -33,11 +35,6 @@ th, td {
   width: 98%;
 }
 
-.mat-row:hover {
-  background-color: #23c253; /* Add your desired hover background color */
-  border: 1px solid grey;
-}
-
 .pagination-controls {
   display: flex;
   flex-direction: row;
@@ -56,8 +53,16 @@ th, td {
   margin: 2rem 1rem;
 }
 th{
-  border: 1px solid grey !important;
+  // border: 1px solid grey !important;
+  padding: 1% !important;
+ 
 }
+
+thead > tr {
+  border: 1px solid #1B394D;
+}
+
+
 .dload-button {
   display: flex;
   justify-content: center;
@@ -66,17 +71,10 @@ th{
   width: 10rem;
   height: 2.5rem;
   font-size: 15px;
-  background-color: transparent;
-  background-repeat: no-repeat;
+  background-color: var(--primary);
   color: white; /* Set text color to white */
-  border: 1px solid grey;
+  border: 1px solid var(--primary);
   border-radius: 4px;
-}
-
-.dload-button:hover {
-  background-color: grey;
-  border: 1px solid grey;
-  border-radius: 10px;
 }
 
 .buttons {
@@ -87,6 +85,7 @@ th{
 .custom-table {
   /* Other styles */
   text-align: center; /* Align text content in the center */
+  background-color: #242f37 !important;
 }
 .red-background {
   background-color: red !important; /* Set the background color to red */
@@ -112,9 +111,9 @@ th, td {
 }
 .buttons > button {
   padding: 0.5rem 0.5rem;
-  border: 1px solid grey;
+  border: 1px solid var(--primary);
   height: 2.5rem;
-  background-color: transparent;
+  background-color: var(--primary);
   color: white;
   display: flex;
   align-items: center;
@@ -122,11 +121,4 @@ th, td {
 }
 .colwidth23{
   background-color: #8FDB00 
-}
-
-.buttons > button:hover {
-  cursor: pointer;
-  background-color: grey;
-  border: 1px solid grey;
-  border-radius: 10px;
 }
