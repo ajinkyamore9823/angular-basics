@@ -68,13 +68,11 @@ export class CalenderComponent implements OnInit,OnChanges {
   }
 
   ngOnInit(): void {
-    console.log('firstDayOfMonth',this.firstDayOfMonth);
     if (this.value) {
       this.dateObject = moment(this.value);
     }
     this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
     this.selectedTime = moment(this.inputDateFromComponent).format('hh:mm A');
-    console.log('-------------------------',this.inputDateFromComponent);
     
 
     this.initCalender();
