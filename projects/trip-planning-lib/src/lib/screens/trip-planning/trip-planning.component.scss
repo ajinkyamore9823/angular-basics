@@ -26,6 +26,37 @@
   background-color: #24354A;
 }
 
+.summary-container {
+  display: flex; 
+  align-items: flex-start;
+
+  .summary-details {
+    font-size: 16px; 
+    flex: 1; 
+    line-height: 2; 
+    padding: 0 20px; 
+    border-right: 1px solid #7b7b7b;
+
+    .date-time-row,
+    .location-row {
+      display: flex; 
+      flex-direction: row; 
+      margin-top: 20px;
+    }
+
+    .map-container{
+      margin-top: 12px; 
+      padding: 10px 12px 12px; 
+      width: 100%; 
+      height: 350px;
+    }
+  }
+}
+
+.label {
+  font-size: 14px;
+}
+
 .page-size-container {
   display: inline-flex;
   align-items: center;

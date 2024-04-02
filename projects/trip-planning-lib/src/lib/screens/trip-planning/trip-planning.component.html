@@ -26,6 +26,12 @@
       </div>
 
       <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+        <button class="kamp-primary-button" (click)="showSummaryScreen()">
+          Next
+        </button>
+      </div>
+
+      <div *ngIf="selectedStep === 2" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onAssignClick()">
           Submit
         </button>
@@ -503,9 +509,39 @@
 
         <mat-step>
           <ng-template matStepLabel>Summary</ng-template>
-          <div>
-
+          <div class="summary-container">
+          <div class="summary-details">
+            <div>
+            <span class="label">Trip Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
+            <div class="date-time-row">
+              <div style="flex: 1;">
+                <span class="label">Start Trip Date & Time</span><br>
+                <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+              </div>
+              <div style="flex: 1;">
+                <span class="label">End Trip Date & Time</span><br>
+                <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+              </div>
+            </div>
+            <div class="location-row">
+              <div style="flex: 1;">
+                <span class="label">Start Location</span><br> <b> {{ selectedPickupData?.name }} </b>
+              </div>
+              <div style="flex: 1;">
+                <span class="label">Destination</span><br> <b> {{ selectedDropData?.name }} </b>
+              </div>
+            </div>
           </div>
+          <div class="map-container">
+            <div id="allgeofenceMap"></div>
+          </div>
+          </div>
+
+          <div style="flex: 1.5; padding: 0 20px;">
+            Selected Cars
+            
+          </div>
+        </div>
         </mat-step>
 
         <!-- Icon overrides. -->

@@ -284,6 +284,13 @@ export class TripPlanningComponent implements OnInit {
     this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
   }
 
+  showSummaryScreen(){
+    this.breadcrumb = 'Trip Management > Create Trip > Summary';
+    this.myStepper.next();
+    this.selectedStep = this.myStepper.selectedIndex;
+    this.loadAllGeofenceMap();
+  }
+
   toggleSelection(event, element, parentObj, ind) {
 
     //select All case
