@@ -93,7 +93,7 @@
                         <img src="assets/img/calender.svg" alt="" />
                       </div>
 
-                      <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
+                      <calender #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
                         [isCompValid]="isCompValid"
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;
@@ -142,7 +142,7 @@
                         <img src="assets/img/calender.svg" alt="" />
                       </div>
 
-                      <calender #tripEndDateTime [(show)]="showCalForEndDate"
+                      <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                         (afterDateSelected)="afterDateSelectedForEnd($event)" [isCompValid]="isCompValidReturn"
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;

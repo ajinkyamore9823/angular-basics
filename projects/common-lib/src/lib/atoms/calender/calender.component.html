@@ -25,7 +25,7 @@
       <div class="calender-row" *ngFor="let row of rows; let i = index;">
         <ng-container *ngFor="let cell of row;let j = index;">
           <div class="calender-cell" (click)="onDaySelect(cell)" *ngIf="!cell.prev"
-            [class.active]="cell.diff(currentDay) == 0 || cell.diff(selectedDay) == 0 " >
+            [class.active]="cell.diff(selectedDay) == 0  || cell.diff(currentDay) == 0 " >
             {{ cell.date() }}
           </div>
           <ng-container *ngIf="cell.prev">
