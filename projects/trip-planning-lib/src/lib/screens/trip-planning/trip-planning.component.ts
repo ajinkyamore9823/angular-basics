@@ -790,14 +790,12 @@ export class TripPlanningComponent implements OnInit {
 
   getDriverList() {
     this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
-      console.log(res);
       this.driverList = res;
       this.driverListOriginal = res;
     })
   }
 
   onDriverSelect(event, row) {
-    console.log(event.value);
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
 
@@ -809,13 +807,11 @@ export class TripPlanningComponent implements OnInit {
   }
 
   onCloseDriver() {
-    console.log('driver close event');
     this.driverList = this.driverListOriginal;
     this.driverSearchText = '';
   }
 
   filterDriver(event) {
-    console.log(event);
     this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
   }
 
