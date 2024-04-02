@@ -96,9 +96,14 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
   getProbabilityChartData(selectedDate) {
     this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'final_result').subscribe((resp) => {
       const trainingResult = JSON.parse(resp);
-
+       // Color mapping for labels
+       const colorMap = {
+        'new': '#15cb35',
+        'mid': '#ffd600',
+        'old': '#df1e16'
+      };
       if (trainingResult && trainingResult.data) {
-        this.dataForChart = trainingResult.data.map(([name, percentage]) => ({ name, y: percentage }));
+        this.dataForChart = trainingResult.data.map(([name, percentage]) => ({ name, y: percentage, color: colorMap[name] }));
         this.createProbabilityChart();
       }
     });
@@ -256,12 +261,12 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         min: Math.min(Math.min.apply(Math, this.values)),
         max: Math.max(Math.max.apply(Math, this.values)),
         stops: [
-          [0, '#D73027'],      // Dark Red
+          [0, '#df1e16'],      // Dark Red
           [0.2, '#FC8D59'],    // Light Red
-          [0.4, '#FEE08B'],    // Yellow
+          [0.4, '#ffd600'],    // Yellow
           [0.6, '#D9EF8B'],    // Light Green
           [0.8, '#91CF60'],    // Green
-          [1, '#1A9850']
+          [1, '#15cb35']
         ],
         labels: {
           style: {
@@ -426,7 +431,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         {
           name: 'Validation Metrics',
           data: this.silhouetteScores,
-          color: '#0096FF'
+          // color: '#0096FF'
         },
 
       ]
