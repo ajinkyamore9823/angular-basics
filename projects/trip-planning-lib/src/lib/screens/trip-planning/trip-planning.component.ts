@@ -103,7 +103,10 @@ export class TripPlanningComponent implements OnInit {
   driverListOriginal = [];
   driverSearchText;
   tripDistance;
-
+  isMapView = false;
+  stopsArr = [];
+  stopsArrAssign = [];
+  
   constructor(
     private intercom: IntercomService,
     private formBuilder: FormBuilder,
@@ -321,6 +324,15 @@ export class TripPlanningComponent implements OnInit {
   }
 
 
+  onAddStopsBtnClick(){
+    let obj = {
+      position:{},
+      name:'',
+      options:[],
+    }
+    this.stopsArr.push(obj);
+  }
+
 
   toggleView() {
     this.isListView = !this.isListView;
@@ -412,6 +424,54 @@ export class TripPlanningComponent implements OnInit {
         });
       });
   }
+
+  mapSearchForStop(ind) {
+    var pipeline = AtlasRest.MapsURL.newPipeline(
+      new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
+    );
+    this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
+
+    let query;
+    let ele:any = document.getElementById(`mapSearchInput-${ind}`)
+    console.log(ele.value);
+    query = ele.value;
+
+    if (!query) {
+      return;
+    }
+
+    //Search for locations
+    this.mapSearchURL
+      .searchAddress(AtlasRest.Aborter.timeout(10000), query, {
+        view: "Auto",
+      })
+      .then((results) => {
+        this.stopsArr[ind].options = [];
+        let r = results.rawResponse.parsedBody.results;
+        var geomIds = [];
+        r.forEach((data) => {
+          if (
+            data.dataSources &&
+            data.dataSources.geometry &&
+            data.dataSources.geometry.id
+          ) {
+            //Store the bounady id.
+            geomIds.push(data.dataSources.geometry.id);
+            //Create a link to select and zoom into the boundary.
+            this.stopsArr[ind].options.push({
+              name: data.address.freeformAddress,
+              id: data.dataSources.geometry.id,
+              position: data.position,
+            });
+          }
+        });
+      });
+  }
+
+  onStopSelect(item,ind) {
+    this.stopsArr[ind]=item;
+  }
+  
 
   onPickUpSelect(item) {
     this.selectedPickupData = item;
@@ -702,6 +762,10 @@ export class TripPlanningComponent implements OnInit {
         // icon: "pin-round-blue"
       });
 
+      // let arrForEach = [];
+      // this.stopsArr.forEach(ele => {
+      //   arrForEach.push(new Atlas.data.Feature(new Atlas.data.Point([ele.position.lon, ele.position.lat])))
+      // });
     //Add the data to the data source.
     dataSource.add([startPoint, endPoint]);
 
@@ -837,6 +901,24 @@ export class TripPlanningComponent implements OnInit {
     } else {
       return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0]?.driverName;
     }
+  }
+
+  openMapView(){
+    this.stopsArrAssign = [...this.stopsArr]; 
+    this.isMapView = true;
+    this,this.changeDetectorRef.detectChanges();
+    this.loadAllGeofenceMap();
+
+  }
+
+  closeMapView(){
+    this.stopsArr = [...this.stopsArrAssign]; 
+    this.isMapView = false;
+
+  }
+
+  assignRouteClick(){
+    this.stopsArrAssign = [...this.stopsArr]; 
   }
 
 }

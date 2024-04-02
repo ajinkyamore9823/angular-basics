@@ -62,7 +62,7 @@
   }
 }
 
-.trip-distance{
+.trip-distance {
   color: white;
   margin: 15px 15px;
 }
@@ -162,6 +162,8 @@
 .trip-inp-div-no-center {
   display: flex;
   column-gap: 2.5rem;
+  flex-wrap: wrap;
+  row-gap: 30px;
 }
 
 .form-wrapper {
@@ -629,8 +631,8 @@ th.mat-header-cell {
   z-index: 999;
 
   .search-item {
-      margin: 5px 0;
-      cursor: pointer;
+    margin: 5px 0;
+    cursor: pointer;
   }
 }
 
@@ -793,4 +795,72 @@ th.mat-header-cell {
   width: 40% !important;
   // padding: 20px 20px 40px 300px;
   margin: 40px auto;
+}
+
+// stepper css end
+
+
+.add-stop-button-div {
+  align-self: flex-end;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+}
+
+.h-45 {
+  height: 45px;
+  width: 45%;
+}
+
+.fix-screen-height {
+  height: calc(100vh - 240px);
+  overflow: auto;
+}
+
+
+.map-view-container {
+  display: flex;
+  padding: 30px;
+
+
+  .map-loc-input-container {
+    width: 30%;
+
+    .one-way-label{
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .map-view-input {
+      display: flex;
+      flex-direction: column;
+      row-gap: 30px;
+      margin: 40px 0 15px 0;
+    }
+
+    .assign-route {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 50px;
+    }
+  }
+
+
+
+  .map-route-container {
+    width: 70%;
+
+    .round-border {
+      border-radius: 8px;
+      margin-top: 20px;
+      width: 100%;
+      height: 500px;
+    }
+
+    .map-label{
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  }
 }
