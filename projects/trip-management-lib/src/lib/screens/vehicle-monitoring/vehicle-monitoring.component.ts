@@ -30,6 +30,7 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   vehicleHealthArray = [];
+  vehicleHealthStatus;
   resolutionArray = [];
   faultArray = [];
 
@@ -900,8 +901,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleHealthData(vehicleData) {
-    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe(res => {
+    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
       this.vehicleHealthArray = res.healthAspects;
+      this.vehicleHealthStatus = res.vehicleHealthStatus
 
     })
   }

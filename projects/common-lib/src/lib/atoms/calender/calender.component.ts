@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
@@ -11,7 +11,7 @@ const moment = moment_;
   templateUrl: './calender.component.html',
   styleUrls: ['./calender.component.scss']
 })
-export class CalenderComponent implements OnInit {
+export class CalenderComponent implements OnInit,OnChanges {
   dateObject = moment(moment().toISOString().split('T')[0]);
   weekdayshort: any = [];
   daysInMonth: any = [];
@@ -22,7 +22,8 @@ export class CalenderComponent implements OnInit {
   showMonthTable = false;
   selectedDay = new Date();
   finalDateTime = new Date();
-  selectedTime: any;
+  selectedTime: any = "10:00 AM";
+  @Input() inputDateFromComponent;
   @Input('show') showCal = true;
   @Input() value: any = false;
   @Input() description;
@@ -43,7 +44,7 @@ export class CalenderComponent implements OnInit {
   month = () => this.dateObject.format('MMMM');
 
   onPrev = () => {
-    this.currentDay = null;
+    // this.currentDay = null;
     // this.currentTime = null;
     const curr: string = this.showMonthTable ? 'years' : 'months';
     this.dateObject = this.dateObject.subtract(1, curr as any);
@@ -51,7 +52,7 @@ export class CalenderComponent implements OnInit {
   }
 
   onNext = () => {
-    this.currentDay = null;
+    // this.currentDay = null;
     // this.currentTime = null;
     const curr = this.showMonthTable ? 'years' : 'months';
     this.dateObject = this.dateObject.add(1, curr as any);
@@ -59,13 +60,23 @@ export class CalenderComponent implements OnInit {
   }
 
   constructor(private intercom: IntercomService,) { }
+  ngOnChanges(changes: SimpleChanges): void {
+    if(this.inputDateFromComponent){
+    this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
+      this.selectedTime = moment(this.inputDateFromComponent).format('hh:mm A');
+    }
+  }
 
   ngOnInit(): void {
     console.log('firstDayOfMonth',this.firstDayOfMonth);
     if (this.value) {
       this.dateObject = moment(this.value);
     }
-    this.currentDay = this.dateObject;
+    this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
+    this.selectedTime = moment(this.inputDateFromComponent).format('hh:mm A');
+    console.log('-------------------------',this.inputDateFromComponent);
+    
+
     this.initCalender();
   }
 
