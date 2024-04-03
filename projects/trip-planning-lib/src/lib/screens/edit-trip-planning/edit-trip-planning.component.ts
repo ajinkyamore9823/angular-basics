@@ -17,7 +17,7 @@ export class EditTripPlanningComponent implements OnInit {
     tabs: ['Trip Name']
   };
   public activeSlide = 'Trip Name';
-  breadcrumb = 'Trip Management > Trip Dashboard > Trip Name'
+  breadcrumb = 'Route Management > Trip Dashboard > Trip Name'
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -79,7 +79,7 @@ export class EditTripPlanningComponent implements OnInit {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'Trip Management > Trip Dashboard > ' + this.tripDetails.tripName;
+        this.breadcrumb = 'Route Management > Trip Dashboard > ' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };
