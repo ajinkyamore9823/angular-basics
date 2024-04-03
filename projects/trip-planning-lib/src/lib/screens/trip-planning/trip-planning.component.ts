@@ -28,6 +28,11 @@ declare let FullscreenControl;
   ],
 })
 export class TripPlanningComponent implements OnInit {
+
+  public isFilterParamsOpen: boolean[] = new Array().fill(false);
+  panelOpenState = false;
+
+
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;

@@ -273,37 +273,76 @@
 
               <div class="filter-div">
                 <div class="filter-heading">
-                  <span>
-                    <img src="assets/img/trip_planning_filter.png" alt="">
-                  </span>
-                  <span>
-                    FILTERS
-                  </span>
+                  <div class="filter-title">
+                    <span>
+                      <img src="assets/img/trip_planning_filter.png" alt="">
+                    </span>
+                    <span>
+                      FILTERS
+                    </span>
+                  </div>
+                  <div class="filter-search">
+                    <img src="assets/img/search-icon.svg" alt="search-icon" class="search-icon">
+                    <input placeholder="SEARCH" type="search" class="search-input">
+                  </div>
+                </div>
+                <div class="filter-select">
+                  <span class="filter-select-head">Select a Vehicle Type*</span>
+                  <span class="filter-select-text">User can select the device type multiple times without being limited
+                    to a single selection</span>
+                  <div class="filter-expansion-panel">
+                    <mat-accordion>
+                      <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title>
+                            All
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <p>I'm visible because I am open</p>
+                      </mat-expansion-panel>
+                    </mat-accordion>
+                  </div>
                 </div>
 
-                <div class="filter-car-type" *ngFor="let item of filterApiRes ; let ind = index">
-                  <div *ngIf="item.filterName !== 'vehicle_type'">
-                    <div class="filter-car-type-heading">
-                      <span> {{item.filterDisplayName}} </span>
-                    </div>
+                <div class="filter-car-type">
+                  <div *ngFor="let item of filterApiRes ; let ind = index">
 
-                    <div class="filter-car-type-content" *ngFor=" let check of item.filterParameters">
+                    <div *ngIf="item.filterName !== 'vehicle_type'">
+                      <div class="filter-car-type-heading">
+                        <span>
+                          <img class="filter-car-type-icon" src="assets/img/trip_planning_filter.png" alt="">
+                        </span>
+                        <span> {{item.filterDisplayName}} </span>
+                        <span>
+                          <img class="filter-expansion-icon" *ngIf="!isFilterParamsOpen[item.filterOrder]"
+                            (click)="isFilterParamsOpen[item.filterOrder]=true" src="assets/img/icon/Add-icon.png"
+                            alt="">
+                        </span>
+                        <span>
+                          <img class="filter-expansion-icon" *ngIf="isFilterParamsOpen[item.filterOrder]"
+                            (click)="isFilterParamsOpen[item.filterOrder]=false" src="assets/img/icon/Minus.png" alt="">
+                        </span>
+                      </div>
 
-                      <div class="checkbox-line" *ngIf="check.isActive">
-                        <div class="checkbox-div">
-                          <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
-                            [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
-                            (change)="toggleSelection($event,check,item,ind)">
-                            {{check.paramDisplayName}}
-                          </mat-checkbox>
-                        </div>
-                        <div>
-                          <span> ({{check.vehicleCount}}) </span>
+                      <div class="filter-car-type-container" *ngIf="isFilterParamsOpen[item.filterOrder]">
+                        <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
+                          <div class="checkbox-line" *ngIf="check.isActive">
+                            <div class="checkbox-div">
+                              <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                                [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
+                                (change)="toggleSelection($event,check,item,ind)">
+                                {{check.paramDisplayName}}
+                              </mat-checkbox>
+                            </div>
+                            <div>
+                              <span> ({{check.vehicleCount}}) </span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
+                  </div>
                 </div>
 
                 <div class="filter-btn-div">
