@@ -27,7 +27,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     tabs: [this.tabDataManagement, this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
   activeSlide = 'Data Management';
-  breadcrumb = 'Vehicle Management > Electric Power Steering > Data Management';
+  breadcrumb = 'Data Science > Electric Power Steering > Data Management';
   pageTitle = 'Electric Power Steering';
   routeSubscribe: Subscription;
 
@@ -44,18 +44,18 @@ export class ElectricPowerSteeringComponent implements OnInit {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Vehicle Management > Electric Power Steering > ' + this.activeSlide;
+        this.breadcrumb = 'Data Science > Electric Power Steering > ' + this.activeSlide;
         // this.pageTitle = this.activeSlide;
       }
     })
   }
 
   afterTabSelected(event) {
-    this.router.navigate([`/screens/trip-mgmt/electric-power-steering/${event}`]);
+    this.router.navigate([`/screens/data-science/electric-power-steering/${event}`]);
   }
 
   navigateToAdd() {
-    this.router.navigate([`/screens/trip-mgmt/eps-upload-data`]);
+    this.router.navigate([`/screens/data-science/eps-upload-data`]);
   }
 
   // get all vehicle list for dropdown
