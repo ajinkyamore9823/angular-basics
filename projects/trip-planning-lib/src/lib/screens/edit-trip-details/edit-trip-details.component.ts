@@ -42,7 +42,7 @@ export class EditTripDetailsComponent implements OnInit {
   public tripDetails: any = [];
   public fromDate: any;
   public tripEndDate: any;
-  public breadcrumb = 'Trip Management > Trip Dashboard > Trip Name > Edit Trip: Trip details';
+  public breadcrumb = 'Route Management > Trip Dashboard > Trip Name > Edit Trip: Trip details';
   public typeOneWay = 'oneway';
   public typeReturn = 'return';
   public typeCar = 'Car';
@@ -82,7 +82,7 @@ export class EditTripDetailsComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
       this.tripDetails = res;
       this.setFormValues();
-      this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
+      this.breadcrumb = `Route Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
 
     })
   }
