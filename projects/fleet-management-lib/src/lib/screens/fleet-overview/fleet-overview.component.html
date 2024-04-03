@@ -447,7 +447,7 @@
           <div *ngFor="let list of item.activeFaultsDTO">
             <div class="card-border">
               <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin]"
-                [ngClass]="list.severity === 'MEDIUM' ? 'border-yellow': 'border-red' ">
+                [ngClass]="list.severity === 'MEDIUM' || list.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">
                     {{list?.resolution[0] || 'Visit service station'}}
