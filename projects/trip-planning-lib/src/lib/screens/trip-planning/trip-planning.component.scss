@@ -51,7 +51,42 @@
       height: 350px;
     }
   }
+
+    .vehicles-header {
+      font-size: 16px;
+      border-radius: 19.5px;
+      background-color: #24354A;
+      width: 150px;
+      height: 39px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .car-icon {
+      margin-right: 5px;
+    }
+
+    .selected-vehicles {
+      margin-top: 1.5rem;
+    }
+
+    .vehicle-data-row {
+      font-size: 16px; 
+      height: 50px; 
+      border-bottom: 1px solid #7b7b7b; 
+      position: relative;
+    }
+
+    .status-indicator {
+      width: 4px;
+      height: 39px;
+      background-color: #C5EE00;
+      border-radius: 8px; 
+      margin-right: 20px;
+    }
 }
+
 
 .label {
   font-size: 14px;

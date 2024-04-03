@@ -538,7 +538,25 @@
           </div>
 
           <div style="flex: 1.5; padding: 0 20px;">
-            Selected Cars
+            <div class="vehicles-header"> 
+            <img src="assets/img/Car.png" class="car-icon" alt="" />
+            {{selectedVins.length}} Vehicles</div>
+
+            <div class="selected-vehicles" *ngIf="selectedVins.length > 0">
+               <table>
+                <tbody>
+                  <tr *ngFor="let data of selectedVinsAndDriver" class="vehicle-data-row">
+                    <td> 
+                    <div class="status-indicator"></div>
+                    </td>
+                    <td>{{ data.vehicleName }}</td>
+                    <td>{{ data.registrationNumber }}</td>
+                    <td>{{ data.vin }}</td>
+                    <td>{{ data.driverName }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>  
             
           </div>
         </div>

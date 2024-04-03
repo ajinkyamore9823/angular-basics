@@ -521,7 +521,13 @@ export class TripPlanningComponent implements OnInit {
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
     } else {
-      this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
+      this.selectedVinsAndDriver.push({ 
+        vin: item.vin, 
+        driverId: item.driverId,
+        vehicleName: item.make + " " + item.model,
+        registrationNumber: item.registrationNumber,
+        driverName: item.driverName
+      });
     }
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
@@ -807,7 +813,7 @@ export class TripPlanningComponent implements OnInit {
     console.log(event.value);
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-
+    this.selectedVinsAndDriver[index].driverName = event.value.driverName;
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
