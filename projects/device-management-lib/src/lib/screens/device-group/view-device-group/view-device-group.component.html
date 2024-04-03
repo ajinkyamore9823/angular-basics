@@ -62,13 +62,13 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;Connected - {{connectedDeviceData[0].value}}</p>
+  <p>&nbsp;Connected - {{ connectedDeviceData[0]?.value ? connectedDeviceData[0]?.value : connectedDeviceData[0]?.value === 0 ? 0 : ''}}  </p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #666666;"></div>
   <div class="ctext">
-  <p>&nbsp;Offline - {{connectedDeviceData[1].value}}</p>
+  <p>&nbsp;Offline - {{ connectedDeviceData[1]?.value ? connectedDeviceData[1]?.value : connectedDeviceData[1]?.value === 0 ? 0 : ''}}  </p>
   </div>
   </div>
   </div>
@@ -125,19 +125,19 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;None - {{faultyDeviceData[0].value}}</p>
+  <p>&nbsp;None - {{faultyDeviceData[0]?.value ? faultyDeviceData[0]?.value : faultyDeviceData[0]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #F77C00;"></div>
   <div class="ctext">
-  <p>&nbsp;Out of Service - {{faultyDeviceData[1].value}}</p>
+  <p>&nbsp;Out of Service - {{faultyDeviceData[1]?.value ? faultyDeviceData[1]?.value : faultyDeviceData[1]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #DF1E16;"></div>
   <div class="ctext">
-  <p>&nbsp;Degraded - {{faultyDeviceData[2].value}}</p>
+  <p>&nbsp;Degraded - {{faultyDeviceData[2]?.value ? faultyDeviceData[2]?.value : faultyDeviceData[2]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   </div>
@@ -157,13 +157,13 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;In Operation - {{operationalDeviceData[0].value}}</p>
+  <p>&nbsp;In Operation - {{operationalDeviceData[0]?.value ? operationalDeviceData[0]?.value : operationalDeviceData[0]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #DF1E16;"></div>
   <div class="ctext">
-  <p>&nbsp;Not In Operation - {{operationalDeviceData[1].value}}</p>
+  <p>&nbsp;Not In Operation - {{operationalDeviceData[1]?.value ? operationalDeviceData[1]?.value : operationalDeviceData[1]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   </div>
