@@ -85,7 +85,7 @@ export class EpsUploadDataComponent implements OnInit {
       } else{
           let successMessage = 'File Uploaded successfully';
           this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-          this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+          this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
       }
         },
         error => {
@@ -98,7 +98,7 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   onCancelClick() {
-    this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+    this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
   }
 
   filesChanged(event) {
@@ -128,7 +128,7 @@ export class EpsUploadDataComponent implements OnInit {
         this.epsDataService.updateTitle(this.oldTitle, this.title).subscribe((response: any) => {
             let successMessage = 'Title Updated successfully';
             this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-            this.router.navigateByUrl(`/screens/trip-mgmt/electric-power-steering/Data Management`);
+            this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
           },
             error => {
               this.intercom.showToaster('Updation failed', 'error', TOASTER_TYPES.ERROR);

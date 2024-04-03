@@ -54,7 +54,7 @@ export class TripPlanningComponent implements OnInit {
   mainContentOptions = {
     tabs: ["Create Trip"],
   };
-  breadcrumb = 'Trip Management > Create Trip > Trip Details';
+  breadcrumb = 'Route Management > Create Trip > Trip Details';
   totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
@@ -265,7 +265,7 @@ export class TripPlanningComponent implements OnInit {
     }
 
     if (this.vehicleForm.valid) {
-      this.breadcrumb = 'Trip Management > Create Trip > Vehicles & Drivers';
+      this.breadcrumb = 'Route Management > Create Trip > Vehicles & Drivers';
       this.myStepper.next();
       this.selectedStep = this.myStepper.selectedIndex
     } else {
@@ -275,7 +275,7 @@ export class TripPlanningComponent implements OnInit {
 
   onBackClick() {
     this.myStepper.previous();
-    this.breadcrumb = 'Trip Management > Create Trip > Trip Details';
+    this.breadcrumb = 'Route Management > Create Trip > Trip Details';
     this.selectedStep = this.myStepper.selectedIndex
 
   }

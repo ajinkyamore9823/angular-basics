@@ -447,7 +447,7 @@
           <div *ngFor="let list of item.activeFaultsDTO">
             <div class="card-border">
               <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin]"
-                [ngClass]="list.severity === 'MEDIUM' ? 'border-yellow': 'border-red' ">
+                [ngClass]="list.severity === 'MEDIUM' || list.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">
                     {{list?.resolution[0] || 'Visit service station'}}
@@ -490,7 +490,7 @@
     <div class="customInfobox" style="padding: 10px;">
       <div class="name">Vin: {{selectedVehicleLocation?.vin}}</div>
       <!-- <div>Location: Hamilton</div> -->
-      <div>Latitude: {{selectedVehicleLocation?.latitude}}</div>
+      <div>Latitude: {{selectedVehicleLocation?.lattitude}}</div>
       <div style="border-bottom: 1px solid gray; padding-bottom: 2px;">Longitude:
         {{selectedVehicleLocation?.longitude}}</div>
       <div>Last updated on {{selectedVehicleLocation?.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>

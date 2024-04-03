@@ -59,7 +59,7 @@ export class DataManagementComponent implements OnInit {
    * Navigates to add
    */
   navigateToAdd() {
-    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`)
+    this.router.navigateByUrl(`screens/data-science/add-data-sets/${this.selectedAlgorithm}`)
   }
 
   /**
@@ -71,7 +71,7 @@ export class DataManagementComponent implements OnInit {
       title: row.title,
       id: row.dataSetId
     };
-    this.router.navigate([`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`],
+    this.router.navigate([`screens/data-science/add-data-sets/${this.selectedAlgorithm}`],
       {
         queryParams: {
           selectedAlgorithm: this.selectedAlgorithm, algorithms: JSON.stringify

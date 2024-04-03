@@ -92,7 +92,6 @@
 
   .resolution-class {
     margin-left: 10px;
-    height: 14px;
     font-family: 'Work Sans';
     font-style: normal;
     font-weight: 500;
@@ -147,6 +146,20 @@
     margin-top: 30px;
   }
 }
+
+::ng-deep .popup-close {
+  top: 3px;
+  right: 4px;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  opacity: 0.8;
+
+  &:hover {
+    color: white;
+    opacity: 1;
+  }
+}
+
 
 .no-fleet {
   width: 100%;
