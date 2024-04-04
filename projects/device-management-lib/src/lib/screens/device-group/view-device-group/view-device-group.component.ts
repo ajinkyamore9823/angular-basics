@@ -131,7 +131,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   };
 
   colorScheme2 = {
-    domain: ['#5AAA54', '#F77C00']
+    domain: ['#5AAA54', '#F77C00', '#DF1E16']
   };
 
   colorScheme3 = {
@@ -307,17 +307,17 @@ export class ViewDeviceGroupComponent implements OnInit {
             name: 'Connected',
             value: this.graphSummary.connected
           }, {
-            name: 'Not Connected',
+            name: 'Offline',
             value: this.graphSummary.notConnected
           });
         } else {
-          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount ? this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount : 0;
+          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount;
           chartData.push({
             name: 'Connected',
             value: this.graphSummary.connected
           }, {
-            name: 'Not Connected',
+            name: 'Offline',
             value: this.graphSummary.notConnected
           });
         }
@@ -326,10 +326,10 @@ export class ViewDeviceGroupComponent implements OnInit {
       if (this.selectedDeviceGroup.countByOpearationalStatus != null) {
         chartData.length = 0;
         if (this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == 'In Operation') {
-          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount : 0;
+          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount;
           chartData.push({
-            name: 'Operational',
+            name: 'In Operational',
             value: this.graphSummary.operational
           }, {
             name: 'Not In Operation',
@@ -339,7 +339,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           chartData.push({
-            name: 'Operational',
+            name: 'In Operational',
             value: this.graphSummary.operational
           }, {
             name: 'Not In Operation',
@@ -350,24 +350,29 @@ export class ViewDeviceGroupComponent implements OnInit {
       }
       if (this.selectedDeviceGroup.countByFaultStatus != null) {
         chartData.length = 0;
-        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'None') {
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'Degraded') {
+          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount : 0;
+          this.graphSummary.degraded = this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount : 0;
+          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount : 0;
           chartData.push({
-            name: 'Not Faulty',
+            name: 'None',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Fault',
+            name: 'Out Of Service',
             value: this.graphSummary.faulty
+          },
+          {
+            name: 'Degraded',
+            value: this.graphSummary.degraded
           });
         } else {
           this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           chartData.push({
-            name: 'Not Faulty',
+            name: 'None',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Fault',
+            name: 'Out Of Service',
             value: this.graphSummary.faulty
           });
         }
