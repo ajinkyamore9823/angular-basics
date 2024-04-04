@@ -115,7 +115,7 @@ export class EditVehiclesDriverComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
-    // this.createForm();
+    this.createForm();
     this.getTripDetailsByTripId(this.data.tripId);
     this.getMasterFilter();
     this.getVinList();
@@ -128,8 +128,10 @@ export class EditVehiclesDriverComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe((res : any) => {
       this.tripDetails = res;
       console.log(res);
-      this.selectedVins = res.vehicleDriverMappings;
-
+      this.selectedVinsAndDriver = res.vehicleDriverMappings;
+      this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+      this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+      
       // this.setFormValues();
       this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Vehicles & Drivers`;
 
@@ -153,19 +155,19 @@ export class EditVehiclesDriverComponent implements OnInit {
 
   }
 
-  // createForm() {
-  //   this.vehicleForm = this.formBuilder.group({
-  //     vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
-  //     journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
-  //     tripName: ["", Validators.required],
-  //     pickUpName: ["", Validators.required],
-  //     dropName: ["", Validators.required],
-  //     returnPickUpName: [{ value: "", disabled: true }],
-  //     returnDropName: [{ value: "", disabled: true }],
-  //   });
+  createForm() {
+    this.vehicleForm = this.formBuilder.group({
+      vehicleType: [{ value: this.typeCar, disabled: true }, ],
+      journeyType: [{ value: this.typeOneWay, disabled: true }, ],
+      tripName: ["", ],
+      pickUpName: ["", ],
+      dropName: ["", ],
+      returnPickUpName: [{ value: "", disabled: true }],
+      returnDropName: [{ value: "", disabled: true }],
+    });
 
-  //   this.secondForm = this.formBuilder.group({});
-  // }
+    this.secondForm = this.formBuilder.group({});
+  }
 
   createFilterArr() {
     this.selectedFilters = [];
@@ -391,7 +393,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   getVinList() {
 
     let filterCriteria = this.getFilterString();
-    let filterCriteriaFinalStr = `{\"vehicle_type\":{\"$in\":[\"${this.typeCar}\"]}}`;
+    let filterCriteriaFinalStr = `{\"vehicle_type\":{\"$in\":[\"${this.vehicleForm.controls['vehicleType'].value}\"]}}`;
     if (filterCriteria) {
       filterCriteriaFinalStr = filterCriteria;
     }
