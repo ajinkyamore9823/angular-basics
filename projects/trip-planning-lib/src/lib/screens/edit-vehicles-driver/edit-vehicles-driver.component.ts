@@ -45,7 +45,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   mapSearchURL: any;
   selectedPickupData;
   selectedDropData;
-
+  selectedTableData = [];
   rows = [];
   CURR_PAGE = 1;
   PAGES = 0;
@@ -129,6 +129,7 @@ export class EditVehiclesDriverComponent implements OnInit {
       this.tripDetails = res;
       console.log(res);
       this.selectedVinsAndDriver = res.vehicleDriverMappings;
+      this.selectedTableData = [...this.selectedVinsAndDriver];
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
       
