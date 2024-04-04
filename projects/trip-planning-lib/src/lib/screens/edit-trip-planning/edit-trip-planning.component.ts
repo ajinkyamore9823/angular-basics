@@ -232,4 +232,13 @@ export class EditTripPlanningComponent implements OnInit {
     });
   }
 
+  public goToEditVehiclesAndDrivers(){
+    const reqData = {
+      tripId: this.data.tripId,
+    };
+    this.router.navigate(
+      ['/screens/trip-planning/edit-vehicles-driver'],
+      { queryParams: reqData }
+    );
+  }
 }
