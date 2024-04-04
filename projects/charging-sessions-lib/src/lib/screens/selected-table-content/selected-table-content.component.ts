@@ -131,6 +131,6 @@ export class SelectedTableContentComponent {
   }
 
   goToSecondLevelAnalysis() {
-    this.router.navigateByUrl("/screens/charging-sessions/second")
+    this.router.navigateByUrl("/screens/charging-sessions/second-level-analysis")
   }
 }

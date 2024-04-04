@@ -125,6 +125,6 @@ export class SecondlevelviewComponent {
 
   goToSelectedTable()
   {
-    this.router.navigateByUrl("/screens/charging-sessions/tableselected")
+    this.router.navigateByUrl("/screens/charging-sessions/first-level-analysis")
   }
 }

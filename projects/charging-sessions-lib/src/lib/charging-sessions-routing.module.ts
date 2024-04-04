@@ -11,8 +11,8 @@ import { SelectedTableContentComponent } from './screens/selected-table-content/
 const routes: Routes = [
   // Add your routes here
   { path: 'session-details', component: ChargingSessionsComponent },
-  { path: 'tableselected', component: SelectedTableContentComponent },
-  { path: 'second', component: SecondlevelviewComponent },
+  { path: 'first-level-analysis', component: SelectedTableContentComponent },
+  { path: 'second-level-analysis', component: SecondlevelviewComponent },
 ];  
 
 
