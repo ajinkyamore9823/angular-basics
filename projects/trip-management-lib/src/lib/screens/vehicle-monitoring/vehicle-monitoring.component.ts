@@ -1810,5 +1810,25 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   redirectToTripDetails() {
     this.router.navigate(['screens/trip-mgmt/trip-details']);
   }
+
+  getBorderColorForFault() {
+    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
+  }
+
+  getBorderColorForHealth(item) {
+    if (item?.toLowerCase() === 'LOW'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (item?.toLowerCase() === 'AVERAGE'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
+  }
 }
 
