@@ -185,9 +185,9 @@
   height: 47px;
 
   .filter-title {
-    font-family: "Work Sans";
-    font-size: 1rem;
-    font-style: normal;
+    // font-family: "Work Sans";
+    font-size: 16px;
+    // font-style: normal;
     font-weight: bold;
     line-height: 1.5rem;
     text-transform: uppercase;
@@ -223,7 +223,7 @@
       border: none;
       color: #FFFFFF;
       width: 100%;
-      font-size: 20px;
+      font-size: 16px;
     }
 
   }
@@ -235,15 +235,16 @@
   border-bottom: 4px solid #192838;
 
   .filter-select-head {
-    font-size: 1.2rem;
-    font-weight: 1.1rem;
+    font-size: 16px;
+    // font-weight: 1.1rem;
     margin-bottom: 3px;
     display: block;
     width: 100%;
   }
 
   .filter-select-text {
-    font-size: 0.75rem;
+    font-size: 12px;
+    color: #AAAAAA;
   }
 
   .filter-expansion-panel {
@@ -271,9 +272,9 @@
   padding: 16px 22px;
   gap: 10px;
   border-bottom: 0.5px solid #0F1822;
-  font-family: Roboto;
-  font-size: 1.2rem;
-  font-style: normal;
+  // font-family: Roboto;
+  font-size: 16px;
+  // font-style: normal;
   display: flex;
   width: 100%;
   position: relative;
