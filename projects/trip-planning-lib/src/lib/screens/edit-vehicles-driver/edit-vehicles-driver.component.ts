@@ -18,10 +18,10 @@ export class EditVehiclesDriverComponent implements OnInit {
   public isFilterParamsOpen: boolean[] = new Array().fill(false);
 
   public mainContentOptions = {
-    tabs: ['Edit Trip: Vehicles & Drivers']
+    tabs: ['Vehicles & Drivers: Edit Route']
   };
-  public activeSlide = 'Edit Trip: Vehicles & Drivers';
-  public breadcrumb = 'Trip Management > Trip Dashboard > Trip Name > Edit Trip: Vehicles & Drivers';
+  public activeSlide = 'Vehicles & Drivers: Edit Route';
+  public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Vehicles & Drivers';
 
   selectedStep = 0;
   vehicleForm: FormGroup;
@@ -129,7 +129,7 @@ export class EditVehiclesDriverComponent implements OnInit {
       });
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-      this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Vehicles & Drivers`;
+      this.breadcrumb = `Route Management > Route Dashboard > ${this.tripDetails.tripName} > Edit Route: Vehicles & Drivers`;
 
     })
   }

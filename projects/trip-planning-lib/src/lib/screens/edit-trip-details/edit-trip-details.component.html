@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'Trip Management'"
+<base-layout [pageTitle]="'Route Management'"
   [breadcrumb]="breadcrumb">
   <section class="assign-trip">
 
@@ -18,7 +18,7 @@
           <div class="form-wrapper">
             <div class="button-div">
               <div class="col-3">
-                <label for="trip_name">Trip Name</label>
+                <label for="trip_name">Route Name</label>
                 <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control" type="text"
                   autocomplete="off">&nbsp;
                   <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError" 
@@ -30,7 +30,7 @@
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">Trip date & time</label>
+                  <label class="row-title">Start route date & time</label>
 
                   <div class="input-group " 
                        (click)="showFromCalendar()" 
@@ -62,7 +62,7 @@
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">Trip End date & time</label>
+                  <label class="row-title">End route date & time</label>
 
                   <div class="input-group " 
                        (click)="showFromCalendarForReturn()" 
@@ -148,7 +148,7 @@
         <div id="test2">
           <div class="devices-count" style="display: flex;justify-content: space-between;">
             <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
-              Trip Location Details</h2>
+              Route Location Details</h2>
             <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
               [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>

@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'Trip Management'" [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
 
   <div style="margin-left: 20px;margin-right: 20px; ">
     <!-- <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -57,13 +57,13 @@
 
       <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
-          <ng-template matStepLabel>Trip Details</ng-template>
+          <ng-template matStepLabel>Route Details</ng-template>
           <div>
             <form [formGroup]="vehicleForm">
               <div class="form-wrapper">
                 <div class="button-div">
                   <div class="col-3">
-                    <label for="trip_name">Trip Name</label>
+                    <label for="trip_name">Route Name</label>
                     <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control" type="text"
                       autocomplete="off">
                     &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
@@ -75,7 +75,7 @@
 
                   <div class="col-3" style="align-self: flex-start;">
                     <div class="flex-row">
-                      <label class="row-title">Trip date & time</label>
+                      <label class="row-title">Start route date & time</label>
 
                       <div class="input-group " (click)="showFromCalendar()" style="
                                                 display: flex;
@@ -124,7 +124,7 @@
 
                   <div class="col-3" style="align-self: flex-start;">
                     <div class="flex-row">
-                      <label class="row-title">Trip End date & time</label>
+                      <label class="row-title">End route date & time</label>
 
                       <div class="input-group " (click)="showFromCalendarForReturn()" style="
                                                 display: flex;
@@ -585,14 +585,14 @@
           <div class="summary-container">
           <div class="summary-details">
             <div>
-            <span class="label">Trip Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
+            <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
             <div class="date-time-row">
               <div style="flex: 1;">
-                <span class="label">Start Trip Date & Time</span><br>
+                <span class="label">Start Route Date & Time</span><br>
                 <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
               </div>
               <div style="flex: 1;">
-                <span class="label">End Trip Date & Time</span><br>
+                <span class="label">End Route Date & Time</span><br>
                 <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
               </div>
             </div>

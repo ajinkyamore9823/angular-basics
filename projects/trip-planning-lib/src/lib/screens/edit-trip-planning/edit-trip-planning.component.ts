@@ -14,10 +14,10 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 export class EditTripPlanningComponent implements OnInit {
 
   public mainContentOptions = {
-    tabs: ['Trip Name']
+    tabs: ['Route Name']
   };
-  public activeSlide = 'Trip Name';
-  breadcrumb = 'Trip Management > Trip Dashboard > Trip Name'
+  public activeSlide = 'Route Name';
+  breadcrumb = 'Route Management > Route Dashboard > Route Name'
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -79,7 +79,7 @@ export class EditTripPlanningComponent implements OnInit {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'Trip Management > Trip Dashboard > ' + this.tripDetails.tripName;
+        this.breadcrumb = 'Route Management > Route Dashboard > ' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };

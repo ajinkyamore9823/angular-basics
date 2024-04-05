@@ -1,9 +1,9 @@
-<base-layout [pageTitle]="'Trip Management'" [breadcrumb]="'Trip Management > Trip Dashboard'">
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="'Route Management > Route Dashboard'">
 
   <div class="tab-outer-div">
     <div class="tab-inner-div">
       <button class="primary-button" (click)="onCreateTripClick()">
-        CREATE TRIP
+        CREATE ROUTE
       </button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -13,7 +13,7 @@
 
   <div class="page-container">
 
-    <div class="table-container-top">
+    <div class="table-container-top checkbox">
       <!-- <div class="search-section">
         <div class="search-inner-section">
           <div class="col search-wrapper">
@@ -109,14 +109,14 @@
 
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
-                <mat-checkbox class="delete-checkbox" [(ngModel)]="row.isSelected" ></mat-checkbox>
+                <mat-checkbox  [(ngModel)]="row.isSelected" ></mat-checkbox>
               </ng-template>
               <ng-template ngx-datatable-header-template>
                 <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
               </ng-template>
             </ngx-datatable-column>
             
-            <ngx-datatable-column prop="tripName" name="Trip Name" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripName" name="Route Name" [draggable]="false" [resizeable]="false"
               [sortable]="false">
             </ngx-datatable-column>
 
@@ -124,7 +124,7 @@
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStatus" name="Route Status" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 <div class="col-12 dot-status">
@@ -143,7 +143,7 @@
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStartTime" name="Trip Start Date & Time" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStartTime" name="Date & Time" [draggable]="false" [resizeable]="false"
               [sortable]="false">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
