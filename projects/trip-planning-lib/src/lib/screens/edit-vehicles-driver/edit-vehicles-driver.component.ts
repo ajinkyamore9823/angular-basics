@@ -26,23 +26,15 @@ export class EditVehiclesDriverComponent implements OnInit {
   selectedStep = 0;
   vehicleForm: FormGroup;
   secondForm: FormGroup;
-  showCal = false;
   isFindBtnClick = false;
-  showCalForEndDate = false;
   fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString(
     "en-US",
     { hour12: true }
   );
   tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-  isCompValid: boolean = false;
-  isCompValidReturn = false;
-  filterCarType = false;
   isListView: boolean = true;
   
   totalDataSize;
-  mapSearchResultsPickUp = [];
-  mapSearchResultsDrop = [];
-  mapSearchURL: any;
   selectedPickupData;
   selectedDropData;
   selectedTableData = [];
@@ -87,11 +79,11 @@ export class EditVehiclesDriverComponent implements OnInit {
   driverListOriginal = [];
   driverSearchText;
   tripDistance;
-  isMapView = false;
-  stopsArr = [];
-  stopsArrAssign = [];
   public data: any;
   public tripDetails: any = [];
+  selectedToggle: string = 'needAction';
+  needAction: string = 'needAction'; 
+  available: string = 'available';
 
   constructor(
     private intercom: IntercomService,
@@ -127,13 +119,16 @@ export class EditVehiclesDriverComponent implements OnInit {
   public getTripDetailsByTripId(tripId) {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe((res : any) => {
       this.tripDetails = res;
-      console.log(res);
       this.selectedVinsAndDriver = res.vehicleDriverMappings;
-      this.selectedTableData = [...this.selectedVinsAndDriver];
+      // this.selectedTableData = [...this.selectedVinsAndDriver];
+      this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
+        return {
+            ...item,
+            registrationNumber: item.registrationNo
+        };
+      });
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-      
-      // this.setFormValues();
       this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Vehicles & Drivers`;
 
     })
@@ -149,8 +144,6 @@ export class EditVehiclesDriverComponent implements OnInit {
       { queryParams: reqData }
     );
   }
-
-
 
   public saveVehiclesDetails() {
 
@@ -201,24 +194,6 @@ export class EditVehiclesDriverComponent implements OnInit {
       })
     })
   }
-
-  // afterTabSelected(e) {
-  //   console.log(e);
-  // }
-
-  // onJourneyTypeChange(event) {
-  //   if (event.value === this.typeOneWay) {
-  //     this.vehicleForm.controls.returnPickUpName.reset();
-  //     this.vehicleForm.controls.returnDropName.reset();
-  //   } else {
-  //     this.vehicleForm.controls.returnPickUpName.setValue(
-  //       this.vehicleForm.controls.dropName.value
-  //     );
-  //     this.vehicleForm.controls.returnDropName.setValue(
-  //       this.vehicleForm.controls.pickUpName.value
-  //     );
-  //   }
-  // }
 
   toggleSelection(event, element, parentObj, ind) {
 

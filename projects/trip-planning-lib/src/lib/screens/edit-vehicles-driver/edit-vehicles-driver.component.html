@@ -101,6 +101,32 @@
                 </div>
 
                 <div class="table-div">
+
+                    <mat-button-toggle-group appearance="default"
+                        class="mat-buttons-group" aria-label="Font Style" [(ngModel)]="selectedToggle" name="selectedToggle">
+                        <mat-button-toggle class="mat-buttons" [value]="needAction">
+                            <div class="toggle-btn-label">
+                                <span class="height-100">
+                                    <img src="assets/img/trip-planning-car.png" alt="">
+                                </span>
+                                <span class="height-100 button-text-class">
+                                    Need Action
+                                </span>
+                            </div>
+
+                        </mat-button-toggle>
+                        <mat-button-toggle class="mat-buttons" [value]="available">
+                            <div class="toggle-btn-label">
+                                <span class="height-100">
+                                    <img src="assets/img/trip-planning-car.png" alt="">
+                                </span>
+                                <span class="height-100 button-text-class">
+                                    Available
+                                </span>
+                            </div>
+                        </mat-button-toggle>
+                    </mat-button-toggle-group>
+
                     <div class="option-container">
 
                         <div class="col search-wrapper">
@@ -160,7 +186,7 @@
 
                     <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
 
-                        <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
+                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                             columnWidth="30px">
 
@@ -175,7 +201,7 @@
                                 </ng-template>
                             </ngx-datatable-column>
 
-                            <ngx-datatable-column prop="registrationNumber" name="registration Number"
+                            <ngx-datatable-column prop="registrationNumber" name="Registration Number"
                                 [draggable]="false" [resizeable]="false" [sortable]="false">
                             </ngx-datatable-column>
 
@@ -300,7 +326,7 @@
 
                     </div>
 
-                    <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
                         <div class="page-size-container">
                             <span class="page-size-title">Row per page</span>
                             <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
