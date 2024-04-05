@@ -28,6 +28,11 @@ declare let FullscreenControl;
   ],
 })
 export class TripPlanningComponent implements OnInit {
+
+  public isFilterParamsOpen: boolean[] = new Array().fill(false);
+  panelOpenState = false;
+
+
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;
@@ -103,7 +108,10 @@ export class TripPlanningComponent implements OnInit {
   driverListOriginal = [];
   driverSearchText;
   tripDistance;
-
+  isMapView = false;
+  stopsArr = [];
+  stopsArrAssign = [];
+  
   constructor(
     private intercom: IntercomService,
     private formBuilder: FormBuilder,
@@ -284,6 +292,13 @@ export class TripPlanningComponent implements OnInit {
     this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
   }
 
+  showSummaryScreen(){
+    this.breadcrumb = 'Trip Management > Create Trip > Summary';
+    this.myStepper.next();
+    this.selectedStep = this.myStepper.selectedIndex;
+    this.loadAllGeofenceMap();
+  }
+
   toggleSelection(event, element, parentObj, ind) {
 
     //select All case
@@ -320,6 +335,15 @@ export class TripPlanningComponent implements OnInit {
     }
   }
 
+
+  onAddStopsBtnClick(){
+    let obj = {
+      position:{},
+      name:'',
+      options:[],
+    }
+    this.stopsArr.push(obj);
+  }
 
 
   toggleView() {
@@ -412,6 +436,54 @@ export class TripPlanningComponent implements OnInit {
         });
       });
   }
+
+  mapSearchForStop(ind) {
+    var pipeline = AtlasRest.MapsURL.newPipeline(
+      new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
+    );
+    this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
+
+    let query;
+    let ele:any = document.getElementById(`mapSearchInput-${ind}`)
+    console.log(ele.value);
+    query = ele.value;
+
+    if (!query) {
+      return;
+    }
+
+    //Search for locations
+    this.mapSearchURL
+      .searchAddress(AtlasRest.Aborter.timeout(10000), query, {
+        view: "Auto",
+      })
+      .then((results) => {
+        this.stopsArr[ind].options = [];
+        let r = results.rawResponse.parsedBody.results;
+        var geomIds = [];
+        r.forEach((data) => {
+          if (
+            data.dataSources &&
+            data.dataSources.geometry &&
+            data.dataSources.geometry.id
+          ) {
+            //Store the bounady id.
+            geomIds.push(data.dataSources.geometry.id);
+            //Create a link to select and zoom into the boundary.
+            this.stopsArr[ind].options.push({
+              name: data.address.freeformAddress,
+              id: data.dataSources.geometry.id,
+              position: data.position,
+            });
+          }
+        });
+      });
+  }
+
+  onStopSelect(item,ind) {
+    this.stopsArr[ind]=item;
+  }
+  
 
   onPickUpSelect(item) {
     this.selectedPickupData = item;
@@ -514,7 +586,13 @@ export class TripPlanningComponent implements OnInit {
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
     } else {
-      this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
+      this.selectedVinsAndDriver.push({ 
+        vin: item.vin, 
+        driverId: item.driverId,
+        vehicleName: item.make + " " + item.model,
+        registrationNumber: item.registrationNumber,
+        driverName: item.driverName
+      });
     }
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
@@ -653,97 +731,99 @@ export class TripPlanningComponent implements OnInit {
   }
 
   AddMarkers(element, locationType) {
+    let markerColor = 'Blue';
 
-    const markerColor = 'Blue';
-    let markers = new Atlas.HtmlMarker({
-      position: [element.position.lon, element.position.lat],
-      htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
-      pixelOffset: [5, -18],
-      draggable: false,
-      popup: new Atlas.Popup({
-        content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.name} </div>`,
-        pixelOffset: [0, -30]
-      }),
+    if (locationType === 'Stop') {
+        markerColor = 'Red'; 
+    }
+
+    let marker = new Atlas.HtmlMarker({
+        position: [element.position.lon, element.position.lat],
+        htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+        pixelOffset: [5, -18],
+        draggable: false,
+        popup: new Atlas.Popup({
+            content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.name} </div>`,
+            pixelOffset: [0, -30]
+        }),
     });
 
-    this.allGeofenceMap.events.add('click', markers, () => {
-      this.onClickMarker();
+    this.allGeofenceMap.events.add('click', marker, () => {
+        this.onClickMarker();
     });
-    this.allGeofenceMap.events.add('mouseover', markers, () => {
-      markers.togglePopup();
+    this.allGeofenceMap.events.add('mouseover', marker, () => {
+        marker.togglePopup();
     });
-    this.allGeofenceMap.markers.add(markers);
+    this.allGeofenceMap.markers.add(marker);
+}
 
-
-  }
 
   createRoute() {
-    //Use MapControlCredential to share authentication between a map control and the service module.
+    // Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
 
-    //Construct the RouteURL object
+    // Construct the RouteURL object
     let routeURL = new AtlasRest.RouteURL(pipeline);
 
-    //Wait until the map resources are ready.
-
+    // Wait until the map resources are ready.
     let dataSource = new Atlas.source.DataSource();
     this.allGeofenceMap.sources.add(dataSource);
 
-    //Create the GeoJSON objects which represent the start and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-blue"
-      });
-
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-round-blue"
-      });
-
-    //Add the data to the data source.
-    dataSource.add([startPoint, endPoint]);
-
-    //Create a layer for rendering the route line under the road labels.
-    this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
-      strokeColor: '#2272B9',
-      strokeWidth: 5,
-      lineJoin: 'round',
-      lineCap: 'round'
-    }), 'labels');
-
-    //Create a layer for rendering the start and end points of the route as symbols.
-    this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
-      iconOptions: {
-        image: ['get', 'icon'],
-        allowOverlap: true,
-        ignorePlacement: true
-      },
-      textOptions: {
-        textField: ['get', 'title'],
-        offset: [0, 1.2]
-      },
-      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
-    }));
-
-    //Get the coordnates of the start and end points.
-    let coordinates = [
-      startPoint.geometry.coordinates,
-      endPoint.geometry.coordinates
-    ];
-
-    //Calculate a route.
-    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
-      //Get the route data as GeoJSON and add it to the data source.
-      let data = directions.geojson.getFeatures();
-      dataSource.add(data);
-      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
-      this.tripDistance = distanceInMeter / 1000;
-
+    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {    
+    });
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), { 
     });
 
-  }
+    // Add stops with labels
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+        stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+            title: `Stop${index + 1}`,
+            // icon: "pin-red"
+        }));
+
+        // Add markers with popups for stops
+        this.AddMarkers(stop, 'Stop');
+    });
+
+    // Add the data to the data source.
+    dataSource.add([startPoint, ...stops, endPoint]);
+
+    // Create a layer for rendering the route line under the road labels.
+    this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+        strokeColor: '#2272B9',
+        strokeWidth: 5,
+        lineJoin: 'round',
+        lineCap: 'round'
+    }), 'labels');
+
+    // Create a layer for rendering the start, stops, and end points of the route as symbols.
+    this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+        iconOptions: {
+            image: ['get', 'icon'],
+            allowOverlap: true,
+            ignorePlacement: true
+        },
+        textOptions: {
+            textField: ['get', 'title'],
+            offset: [0, 1.2]
+        },
+        filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] // Only render Point or MultiPoints in this layer.
+    }));
+
+    // Get the coordinates of the start, stops, and end points.
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
+
+    // Calculate a route.
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+        // Get the route data as GeoJSON and add it to the data source.
+        let data = directions.geojson.getFeatures();
+        dataSource.add(data);
+        const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+        this.tripDistance = distanceInMeter / 1000;
+    });
+}
 
 
   onClickMarker() {
@@ -798,7 +878,7 @@ export class TripPlanningComponent implements OnInit {
   onDriverSelect(event, row) {
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-
+    this.selectedVinsAndDriver[index].driverName = event.value.driverName;
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
@@ -833,6 +913,24 @@ export class TripPlanningComponent implements OnInit {
     } else {
       return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0]?.driverName;
     }
+  }
+
+  openMapView(){
+    this.stopsArrAssign = [...this.stopsArr]; 
+    this.isMapView = true;
+    this,this.changeDetectorRef.detectChanges();
+    this.loadAllGeofenceMap();
+
+  }
+
+  closeMapView(){
+    this.stopsArr = [...this.stopsArrAssign]; 
+    this.isMapView = false;
+
+  }
+
+  assignRouteClick(){
+    this.stopsArrAssign = [...this.stopsArr]; 
   }
 
 }
