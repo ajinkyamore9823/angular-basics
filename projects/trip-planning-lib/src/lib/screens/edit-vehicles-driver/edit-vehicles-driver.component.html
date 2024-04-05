@@ -3,7 +3,7 @@
         <div class="tab-outer-area">
             <div class="tab-inner-area">
                 <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-                <button class="submit-button" (click)="saveVehiclesDetails()"> Save </button>
+                <button class="submit-button" (click)="onSaveClick()"> Save </button>
             </div>
             <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
                 [activeSlide]="activeSlide">
@@ -174,12 +174,11 @@
                             </span>
                         </div>
 
-                        <!-- <div style="margin-left: auto;">
-                    <button class="kamp-primary-button"  [disabled]="!selectedVins.length"
-                      (click)="onAssignClick()">
-                      ASSIGN
-                    </button>
-                  </div> -->
+                        <div style="margin-left: auto;">
+                            <button class="kamp-primary-button" [disabled]="!selectedVins.length" (click)="onAssignClick()">
+                                ASSIGN
+                            </button>
+                        </div>
 
                     </div>
 
