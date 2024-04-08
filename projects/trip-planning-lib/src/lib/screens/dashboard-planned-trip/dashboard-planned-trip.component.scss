@@ -9,6 +9,11 @@
   margin: 15px 15px;
 }
 
+.dashboard-checkbox {
+  position: relative;
+  right: 0px;
+}
+
 .primary-button {
   color: #ffffff;
   background-color: #42A5F5;
@@ -314,7 +319,7 @@
   }
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 1rem;
+    padding-left: 12px;
     display: flex;
     align-items: center;
 
