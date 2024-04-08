@@ -18,28 +18,6 @@
       }
     }
   
-    .submit-button {
-      color: #ffffff;
-      background-color: #42A5F5;
-      border: 1px solid #42A5F5;
-      letter-spacing: 1px;
-      width: 140px;
-      height: 38px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-  
-    .cancel-button {
-      color: #ffffff;
-      background-color: transparent;
-      border: 1px solid #fff;
-      letter-spacing: 1px;
-      width: 140px;
-      height: 38px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-  
     .mr-15 {
       margin-right: 15px;
     }
@@ -56,11 +34,6 @@
         border-bottom: none !important;
       }
     }
-
-    // .filter-div{
-    //     min-height: auto;
-    //     height: auto;
-    // }
 
     .body-wrap {
         margin-top: 0;
@@ -97,4 +70,10 @@
     .button-text-class {
         font-weight: bold;
     }
+
+    .assign-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
 }

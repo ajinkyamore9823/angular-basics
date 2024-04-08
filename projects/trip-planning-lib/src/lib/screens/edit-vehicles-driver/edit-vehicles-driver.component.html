@@ -2,8 +2,8 @@
     <section class="assign-trip">
         <div class="tab-outer-area">
             <div class="tab-inner-area">
-                <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-                <button class="submit-button" (click)="onSaveClick()"> Save </button>
+                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
+                <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> Save </button>
             </div>
             <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
                 [activeSlide]="activeSlide">
@@ -162,7 +162,13 @@
                     </div>
 
                     <div class="selected-text-div">
-                        <div *ngIf="selectedVins.length && totalDataSize">
+                        <div *ngIf="selectedToggle === 'needAction'">
+                            <span class="assign-text">
+                                Assigned
+                            </span>
+                        </div>
+
+                        <div *ngIf="selectedToggle === 'available' && (selectedVins.length && totalDataSize)">
                             <span class="selected-span-text">
                                 Selected Vehicles ({{selectedVins.length}}/{{totalDataSize}})
                             </span>
@@ -174,7 +180,7 @@
                             </span>
                         </div>
 
-                        <div style="margin-left: auto;">
+                        <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
                             <button class="kamp-primary-button" [disabled]="!selectedVins.length" (click)="onAssignClick()">
                                 ASSIGN
                             </button>

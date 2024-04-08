@@ -7,6 +7,7 @@ import { IntercomService, TOASTER_TYPES } from "common-lib";
 import * as moment_ from "moment";
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
 
 const moment = moment_;
 
@@ -86,6 +87,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   selectedToggle: string = 'needAction';
   needAction: string = 'needAction';
   available: string = 'available';
+  isVehicleSelected: boolean = false;
 
   constructor(
     private intercom: IntercomService,
@@ -121,7 +123,6 @@ export class EditVehiclesDriverComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
       this.selectedVinsAndDriver = res.vehicleDriverMappings;
-      // this.selectedTableData = [...this.selectedVinsAndDriver];
       this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
         return {
           ...item,
@@ -242,14 +243,22 @@ export class EditVehiclesDriverComponent implements OnInit {
   }
 
   onAssignClick() {
-    this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
-      return {
-        ...item,
-        registrationNumber: item.registrationNo
-      };
-    });
 
+    if (this.selectedVins.length > 0) {
+      const dialogRef = this.dialog.open(EditConfirmationPopupComponent);
 
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
+            return {
+              ...item,
+              registrationNumber: item.registrationNo
+            };
+          });
+          this.isVehicleSelected = true;
+        }
+      });
+    }
   }
 
 
@@ -293,7 +302,7 @@ export class EditVehiclesDriverComponent implements OnInit {
           vin: item.vin,
           driverId: item.driverId,
           registrationNo: item.registrationNumber,
-          make: item.make
+          make: item.make + " " + item.model
         }
       );
     }
