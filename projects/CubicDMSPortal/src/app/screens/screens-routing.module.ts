@@ -128,6 +128,14 @@ const routes: Routes = [
         },
       },
       {
+        path: 'data-science',
+        loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
+        data: {
+          breadcrumb: 'Data Science',
+          subTitle: 'Data Science'
+        },
+      },
+      {
         path: 'dashboard-programm',
         loadChildren: () => import('../dashboard-programm/dashboard-programm.module').then(m => m.DashboardProgrammModule),
         data: {

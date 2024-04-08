@@ -32,7 +32,7 @@
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
 
           <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;" class="connected-card"
-            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item.vin)}">
+            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item)}">
             <div class="card-header"
               style="padding: 0px 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
               <span style="    font-family: 'Work Sans';
@@ -135,7 +135,7 @@
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
 
           <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;" class="connected-card"
-            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item.vin)}">
+            [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item)}">
             <div class="card-header"
               style="padding: 0px 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
               <span style="    font-family: 'Work Sans';

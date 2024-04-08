@@ -27,7 +27,7 @@ export class LiIonBatteryComponent implements OnInit {
     tabs: [this.tabDataManagement, this.tabModelTraining, this.tabModelList, this.tabStatus]
   };
   activeSlide = 'Data Management';
-  breadcrumb = 'Vehicle Management > Li-ion Battery > Data Management';
+  breadcrumb = 'Data Science > Li-ion Battery > Data Management';
   pageTitle = 'Li-ion Battery';
   routeSubscribe: Subscription;
 
@@ -45,7 +45,7 @@ export class LiIonBatteryComponent implements OnInit {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Vehicle Management > Li-ion Battery > ' + this.activeSlide;
+        this.breadcrumb = 'Data Science > Li-ion Battery > ' + this.activeSlide;
         // this.pageTitle = this.activeSlide;
       }
     })
@@ -53,11 +53,11 @@ export class LiIonBatteryComponent implements OnInit {
   }
 
   navigateToAdd() {
-    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`);
+    this.router.navigateByUrl(`screens/data-science/add-data-sets/${this.selectedAlgorithm}`);
   }
 
   afterTabSelected(event) {
-    this.router.navigate([`/screens/trip-mgmt/li-ion-battery/${event}`]);
+    this.router.navigate([`/screens/data-science/li-ion-battery/${event}`]);
   }
 
   getDataSets() {

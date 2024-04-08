@@ -164,7 +164,7 @@
                 <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div border-red">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
 
                       <div class="card-header-left left-10">
                         <span class="text-span">
@@ -216,14 +216,14 @@
 
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
 
                       <div class="card-header-left">
                         <span class="text-span">
-                          Good
+                          {{vehicleHealthStatus || 'GOOD'}}
                         </span>
                         <span class="sub-text-span">
-                          Vehicle Health
+                          Vehicle Component Health
                         </span>
                       </div>
 

@@ -70,7 +70,6 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
       ele['destination'] = ele.destPlaces[ele.destPlaces.length-1];
     })
 
-    console.log('this.rows',this.rows);
     
   }
 
