@@ -117,9 +117,7 @@ export class NewCustomerScreenComponent implements OnInit {
         location: resp.location,
         name: resp.name
       };
-      this.intercom.setPersist('selectionCustomer', newCustomer);
-      this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['screens/user-mgmt/customer-details']);
+     
   
       // Get the logged user ID
       const userId = this.loggedUser.id;
@@ -139,6 +137,9 @@ export class NewCustomerScreenComponent implements OnInit {
           () => {
             console.log('Customer mapped to user successfully');
             // Handle success scenario here
+            this.intercom.setPersist('selectionCustomer', newCustomer);
+            this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.router.navigate(['screens/user-mgmt/customer-details']);
           },
           (err) => {
             console.error('Failed to map customer to user', err);
