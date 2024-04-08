@@ -5,6 +5,8 @@ import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripCo
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { IntercomService, TOASTER_TYPES } from "common-lib";
 import * as moment_ from "moment";
+import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
+import { MatDialog } from '@angular/material/dialog';
 
 const moment = moment_;
 
@@ -33,7 +35,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   );
   tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
   isListView: boolean = true;
-  
+
   totalDataSize;
   selectedPickupData;
   selectedDropData;
@@ -82,7 +84,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   public data: any;
   public tripDetails: any = [];
   selectedToggle: string = 'needAction';
-  needAction: string = 'needAction'; 
+  needAction: string = 'needAction';
   available: string = 'available';
 
   constructor(
@@ -92,17 +94,16 @@ export class EditVehiclesDriverComponent implements OnInit {
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
-    // private dialog: MatDialog,
+    private dialog: MatDialog,
     private driverScoreControllerService: DriverScoreControllerService,
     private changeDetectorRef: ChangeDetectorRef,
     private router: ActivatedRoute,
-) 
-    { 
+  ) {
     this.router.queryParams.subscribe(params => {
-          if (params) {
-            this.data = { ...params };
-          }
-        });
+      if (params) {
+        this.data = { ...params };
+      }
+    });
   }
 
   ngOnInit(): void {
@@ -115,16 +116,16 @@ export class EditVehiclesDriverComponent implements OnInit {
 
   }
 
-   // get trip details by trip id
+  // get trip details by trip id
   public getTripDetailsByTripId(tripId) {
-    this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe((res : any) => {
+    this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
       this.selectedVinsAndDriver = res.vehicleDriverMappings;
       // this.selectedTableData = [...this.selectedVinsAndDriver];
       this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
         return {
-            ...item,
-            registrationNumber: item.registrationNo
+          ...item,
+          registrationNumber: item.registrationNo
         };
       });
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
@@ -151,11 +152,11 @@ export class EditVehiclesDriverComponent implements OnInit {
 
   createForm() {
     this.vehicleForm = this.formBuilder.group({
-      vehicleType: [{ value: this.typeCar, disabled: true }, ],
-      journeyType: [{ value: this.typeOneWay, disabled: true }, ],
-      tripName: ["", ],
-      pickUpName: ["", ],
-      dropName: ["", ],
+      vehicleType: [{ value: this.typeCar, disabled: true },],
+      journeyType: [{ value: this.typeOneWay, disabled: true },],
+      tripName: ["",],
+      pickUpName: ["",],
+      dropName: ["",],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
@@ -240,57 +241,45 @@ export class EditVehiclesDriverComponent implements OnInit {
     }
   }
 
+  onAssignClick() {
+    this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
+      return {
+        ...item,
+        registrationNumber: item.registrationNo
+      };
+    });
 
-  // onAssignClick() {
 
-  //   const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
-  //   const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+  }
 
 
-  //   let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+  onSaveClick() {
 
-  //   let obj = {
-  //     customerId: selectedCustomer?.customerId,
-  //     destPlaces: [
-  //       {
-  //         lat: this.selectedDropData.position.lat,
-  //         lng: this.selectedDropData.position.lon,
-  //         location: this.selectedDropData.name,
-  //       },
-  //     ],
-  //     returnTripTime: "",
-  //     srcPlace: {
-  //       lat: this.selectedPickupData.position.lat,
-  //       lng: this.selectedPickupData.position.lon,
-  //       location: this.selectedPickupData.name,
-  //     },
-  //     tripEndTime: tripEndDate,
-  //     tripName: this.vehicleForm.controls.tripName.value,
-  //     tripStartTime: tripDate,
-  //     tripType: this.vehicleForm.controls.journeyType.value,
-  //     vehicleType: "",
-  //     vehicleDriverMappings: this.selectedVinsAndDriver
-  //   };
+    let obj = {
+      mappingStatus: 'Mapped',
+      vehicleDriverMappings: this.selectedTableData.map(ele => { return { driverId: ele.driverId, vin: ele.vin } })
+    };
 
-  //   this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
-  //     const dialogRef = this.dialog.open(TripSuccessPopupComponent, {
-  //       data: {
-  //         name: this.vehicleForm.controls.tripName.value,
-  //         selectedPickupData: this.selectedPickupData,
-  //         selectedDropData: this.selectedDropData
-  //       }
-  //     });
-  //     this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
+    this.planTripControllerService.updateVehicleDriverDetailsUsingPUT(obj, this.data.tripId).subscribe((res) => {
+      const dialogRef = this.dialog.open(TripSuccessPopupComponent, {
+        data: {
+          name: res.tripName,
+          selectedPickupData: this.selectedPickupData,
+          selectedDropData: this.selectedDropData,
+          action: 'edit'
+        }
+      });
+      this.goToEditTripPlanning();
 
-  //   }, (error) => {
-  //     if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
-  //       const errorMessage = 'Error !';
-  //       const desc = error.error.detail;
-  //       this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
-  //     }
-  //   });
+    }, (error) => {
+      if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
+        const errorMessage = 'Error !';
+        const desc = error.error.detail;
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      }
+    });
 
-  // }
+  }
 
   onRowCheckboxClick(item) {
 
@@ -299,7 +288,14 @@ export class EditVehiclesDriverComponent implements OnInit {
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
     } else {
-      this.selectedVinsAndDriver.push({ vin: item.vin, driverId: item.driverId });
+      this.selectedVinsAndDriver.push(
+        {
+          vin: item.vin,
+          driverId: item.driverId,
+          registrationNo: item.registrationNumber,
+          make: item.make
+        }
+      );
     }
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
@@ -430,14 +426,12 @@ export class EditVehiclesDriverComponent implements OnInit {
 
   getDriverList() {
     this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
-      console.log(res);
       this.driverList = res;
       this.driverListOriginal = res;
     })
   }
 
   onDriverSelect(event, row) {
-    console.log(event.value);
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
     this.selectedVinsAndDriver[index].driverName = event.value.driverName;
@@ -449,13 +443,11 @@ export class EditVehiclesDriverComponent implements OnInit {
   }
 
   onCloseDriver() {
-    console.log('driver close event');
     this.driverList = this.driverListOriginal;
     this.driverSearchText = '';
   }
 
   filterDriver(event) {
-    console.log(event);
     this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
   }
 
@@ -477,6 +469,6 @@ export class EditVehiclesDriverComponent implements OnInit {
     } else {
       return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0]?.driverName;
     }
-  }  
+  }
 
 }
