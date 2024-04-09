@@ -100,9 +100,6 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
       this.selectedCustomerId = data.customerId
     });
     // this.dataSource = new MatTableDataSource<any>([]);
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-    });
     this.data = [];
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
