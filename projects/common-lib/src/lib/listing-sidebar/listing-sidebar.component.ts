@@ -1306,18 +1306,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
   getStyle(item) {
     if (Object.keys(item).length > 0) {
-      if (item.operationalStatus.toLowerCase() === 'not in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      if (item?.operationalStatus?.toLowerCase() === 'not in operation' && (item?.faultStatus?.toLowerCase() === 'none')) {
         return 'solid 5px #FFD600';
       }
-      if (item.operationalStatus.toLowerCase() === 'in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      if (item?.operationalStatus?.toLowerCase() === 'in operation' && (item?.faultStatus?.toLowerCase() === 'none')) {
         return 'solid 5px #00B918';
       }
       // tslint:disable-next-line: max-line-length
-      if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'degraded')) {
+      if ((item?.operationalStatus?.toLowerCase() === 'in operation' || item?.operationalStatus?.toLowerCase() === 'not in operation') && (item?.faultStatus?.toLowerCase() === 'degraded')) {
         return 'solid 5px orange';
       }
       // tslint:disable-next-line: max-line-length
-      if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'out of service')) {
+      if ((item?.operationalStatus?.toLowerCase() === 'in operation' || item?.operationalStatus?.toLowerCase() === 'not in operation') && (item?.faultStatus?.toLowerCase() === 'out of service')) {
         return 'solid 5px #DF1E16';
       }
     }

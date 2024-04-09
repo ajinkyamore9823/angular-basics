@@ -14,8 +14,8 @@ export class EvBatteryComponent implements OnInit {
   };
   activeSlide = 'Data Management';
 
-  breadcrumb = 'Vehicle Management > EV Range Prediction > Data Management';
-  pageTitle = 'Data Management'
+  breadcrumb = 'Data Science > EV Range Prediction > Data Management';
+  pageTitle = 'EV Range Prediction'
   routeSubscribe: Subscription;
 
   selectedAlgorithm = 'EV_RANGE_PREDICTION';
@@ -28,18 +28,18 @@ export class EvBatteryComponent implements OnInit {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Vehicle Management > EV Range Prediction > ' + this.activeSlide;
-        this.pageTitle = this.activeSlide;
+        this.breadcrumb = 'Data Science > EV Range Prediction > ' + this.activeSlide;
+        // this.pageTitle = this.activeSlide;
       }
     })
   }
 
   navigateToAdd() {
-    this.router.navigateByUrl(`screens/trip-mgmt/add-data-sets/${this.selectedAlgorithm}`)
+    this.router.navigateByUrl(`screens/data-science/add-data-sets/${this.selectedAlgorithm}`)
   }
 
   afterTabSelected(event) {
-    this.router.navigate([`/screens/trip-mgmt/battery-range-prediction/${event}`]);
+    this.router.navigate([`/screens/data-science/battery-range-prediction/${event}`]);
   }
 
 }

@@ -36,8 +36,8 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
   content = [];
   selectedModule;
   selectedVehicle = {};
-  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
-  medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
+  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219','ZDMGAHRWXKB002218'];
+  medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310','ZDMGAHRWXKB002219'];
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
@@ -206,10 +206,10 @@ export class CardListSidebarComponent implements OnInit, OnChanges {
     }
   }
 
-  getBorderColor(vin) {
-    if (this.high.includes(vin)) {
+  getBorderColor(item) {    
+    if (item?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
       return '5px solid #df1e16'
-    } else if (this.medium.includes(vin)) {
+    } else if (item?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
       return '5px solid #ffa400'
     } else {
       return '5px solid #239237'

@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'Trip Management'" [breadcrumb]="'Trip Management > Trip Dashboard > Trip Name'">
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
 
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
@@ -6,7 +6,7 @@
         <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
           Back
         </button>
-        <button class="primary-button" (click)="onCreateTripClick()">
+        <button class="primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
           Update
         </button>
       </div>
@@ -31,7 +31,7 @@
         </div>
         <div class="section-inner">
           <span>Destination</span>
-          <p>{{tripDetails?.destPlaces[0]?.location}}</p>
+          <p>{{tripDetails?.destination?.location}}</p>
         </div>
         <div class="section-inner remove-border-right">
           <span>Trip Status</span>
@@ -56,9 +56,10 @@
         </div>
       </div>
 
-      <div class="trip-title mt-30">
+      <div class="divider"></div>
+      <div class="trip-title mt-20">
         Vehicles & Drivers
-        <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+        <!-- <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
       </div>
 
       <div class="table-container">
@@ -145,7 +146,7 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                <img class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                <img (click)="deleteVinFromTrip(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
               </ng-template>
             </ngx-datatable-column>
           </ngx-datatable>

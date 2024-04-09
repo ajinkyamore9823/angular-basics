@@ -19,9 +19,9 @@ const moment = moment_;
 })
 export class EditTripDetailsComponent implements OnInit {
   public mainContentOptions = {
-    tabs: ['Trip Details: Edit Trip']
+    tabs: ['Edit Trip: Trip Details']
   };
-  public activeSlide = 'Trip Details: Edit Trip';
+  public activeSlide = 'Edit Trip: Trip Details';
   public vehicleForm: FormGroup;
   public showCal = false;
   public allGeofenceMap: Atlas.Map;
@@ -42,9 +42,7 @@ export class EditTripDetailsComponent implements OnInit {
   public tripDetails: any = [];
   public fromDate: any;
   public tripEndDate: any;
-  // public fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-  // public tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-
+  public breadcrumb = 'Route Management > Trip Dashboard > Trip Name > Edit Trip: Trip details';
   public typeOneWay = 'oneway';
   public typeReturn = 'return';
   public typeCar = 'Car';
@@ -84,6 +82,8 @@ export class EditTripDetailsComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
       this.tripDetails = res;
       this.setFormValues();
+      this.breadcrumb = `Route Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
+
     })
   }
 

@@ -1,0 +1,58 @@
+<base-layout pageTitle="Selected Table Content" breadcrumb="Charging Sessions > First level Analysis View">
+<div class="table-container">
+  <div class="header">First Level Analysis View 2.0</div>
+  <table class="custom-table mat-elevation-z8">
+      <thead>
+          <tr>
+              <th class="custom-width">Select</th>
+              <th>Session ID</th>
+              <th class="long-width1">Started At</th>
+              <th class="long-width1">End Time</th>
+              <th class="custom-width1">Start SoC</th>
+              <th class="custom-width">End SoC</th>
+              <th class="colwidth">Duration</th>
+              <th >EVSE Status</th>
+              <th >EV Status</th>
+              <th >EV-EVSE Communication Status</th>
+              <th >EV User Error</th>
+          </tr>
+      </thead>
+      <tbody>
+          <tr *ngFor="let row of chargingSessionsData; let i = index">
+              <td class="custom-width" (click)="toggleCheckbox(row)" (mouseover)="setPointerCursor()">
+                  <mat-checkbox [checked]="isChecked(row)"></mat-checkbox>
+              </td>
+              <td (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">{{ row.sessionId }}</td>
+              <td class="long-width" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">
+                  {{ row.startTime }}
+              </td>
+              <td class="long-width" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">
+                  {{ row.endTime }}
+              </td>
+              <td class="custom-width1" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">
+                  {{ row.startSoc }}
+              </td>
+              <td class="custom-width" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">
+                  {{ row.endSoc }}
+              </td>
+              <td class="colwidth" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()">
+                  {{ row.vehicleId }}
+              </td>
+              <td class="colwidth23" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()"
+                  [class.red-background]="row.chargingStationId === 'Offline'">{{ row.chargingStationId }}</td>
+              <td class="colwidth23" (click)="navigateToDetailsPage(row)" (mouseover)="setPointerCursor()"
+                  [class.red-background]="row.EvseId === 'Offline'">{{ row.EvseId }}</td>
+              <td class="long-width colwidth23" (click)="navigateToDetailsPage(row)"
+                  (mouseover)="setPointerCursor()" [class.green-background]="row.endSoc === '55'"
+                  [class.red-background]="row.locationId === 'Offline'">{{ row.locationId }}</td>
+              <td class="long-width colwidth23" (click)="navigateToDetailsPage(row)"
+                  (mouseover)="setPointerCursor()">{{ row.user }}</td>
+          </tr>
+      </tbody>
+  </table>
+  <div class="pagination-controls">
+      <button class="dload-button" (click)="goToSessionDetails()">PREVIOUS</button>
+      <button class="dload-button" style="width: 14rem" (click)="goToSecondLevelAnalysis()">SECOND LEVEL ANALYSIS</button>
+  </div>
+</div>
+</base-layout>

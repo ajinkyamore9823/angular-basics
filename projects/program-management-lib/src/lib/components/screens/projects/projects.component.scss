@@ -302,8 +302,23 @@ right: -50px;
   .add-program-button {
     background-color: #127ACA;
     color: white;
+    border-radius: 5px;
     height: 40px;
     min-width: 194px;
+    border: none;
+  }
+
+  .disabled-program-button {
+    background-color: #127ACA;
+    color: white;
+    margin-right: auto;
+    border-radius: 5px;
+    height: 40px;
+    width: 120px;
+    border: none;
+    /* Set the desired opacity for the faded appearance */
+    cursor: not-allowed;
+    /* Change cursor to indicate the button is not clickable */
   }
 
   .style {
