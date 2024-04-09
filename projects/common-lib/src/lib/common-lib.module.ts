@@ -37,7 +37,7 @@ import { PaginatedDropdownComponent } from './paginated-drop-down/paginated-drop
 import { TrimFormFieldDirective } from './kpit-component/custom-directives/trim-form-field.directive';
 import { UploadFileComponent } from './upload-file/upload-file.component';
 import { AngularResizeEventModule } from 'angular-resize-event';
-import { DataTableComponent } from './kpit-component/data-table/data-table.component';
+// import { DataTableComponent } from './kpit-component/data-table/data-table.component';
 import { DataTablesModule } from 'angular-datatables';
 import { MatSelectSearchModule } from './paginated-drop-down/mat-select-search/mat-select-search.module';
 import { AlertComponent } from './kpit-component/alert/alert.component';
@@ -129,7 +129,7 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     NumberOnlyDirective,
     PaginatedDropdownComponent,
     // PaginatedFleetDropdownComponent,
-    DataTableComponent,
+    // DataTableComponent,
     UploadFileComponent,
     AlertComponent,
     TimeZonePipePipe,
@@ -227,7 +227,7 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     NumberOnlyDirective,
     PaginatedDropdownComponent,
     // PaginatedFleetDropdownComponent,
-    DataTableComponent,
+    // DataTableComponent,
     UploadFileComponent,
     AlertComponent,
     CustomPaginaterComponent,

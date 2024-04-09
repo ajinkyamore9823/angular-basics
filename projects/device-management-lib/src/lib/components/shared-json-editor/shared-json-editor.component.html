@@ -93,8 +93,8 @@
           <lib-add-node *ngIf="node.isObject && node.filename" (selectedItem)="onSelect($event)" [currentNode]="node"
             (click)="addClick(false, node);" style="cursor: pointer;
     position: absolute;
-    left: 810px;
-    margin-top: 5px;"></lib-add-node>
+    left: 805px;
+    margin-top: 9px;"></lib-add-node>
 
         </cdk-tree-node>
         <cdk-tree-node *cdkTreeNodeDef="let node; when: hasChild" cdkTreeNodePadding class="example-tree-node"
@@ -119,8 +119,8 @@
 
           <lib-add-node [currentNode]="node" (click)="addClick(false, node);" (selectedItem)="onSelect($event)" style="cursor: pointer;
     position: absolute;
-    left: 810px;
-    margin-top: 5px;"></lib-add-node>
+    left: 805px;
+    margin-top: 9px;"></lib-add-node>
         </cdk-tree-node>
       </cdk-tree>
     </div>

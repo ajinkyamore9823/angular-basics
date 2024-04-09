@@ -30,6 +30,7 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   vehicleHealthArray = [];
+  vehicleHealthStatus;
   resolutionArray = [];
   faultArray = [];
 
@@ -513,7 +514,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paccarVehicleMarker: any;
   faultCount: number;
   enableTrackingPermission: string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
-
+  SearchTextVin;
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
@@ -526,7 +527,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private fleetResourceService: FleetResourceService,
-    private http: HttpClient,) {
+    private http: HttpClient) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -556,16 +557,18 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
+      // this.changeDetectorRef.detectChanges();
       this.intercom.setPersist('selectedVIN', vin)
       this.activeSlide = 'Status';
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
       this.breadHeight = this.intercom.getPersist('breadHeight');
+      const fleetId = params.get('fleetId');
 
 
 
-      this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
+      this.vehicleResourceService.getVehicleUsingGET(undefined,fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
         let vehicle = resp.filter(item => item.vin === vin)
         this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
         this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
@@ -575,6 +578,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           ...this.listOptions,
           list: resp
         }
+        setTimeout(() => {
+          this.SearchTextVin = vin;        
+        }, 1000);
 
         this.subscribeToVehicleLocation()
 
@@ -583,7 +589,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }, 3000);
       });
 
-    })
+    });
   }
   faluts() {
 
@@ -895,8 +901,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleHealthData(vehicleData) {
-    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe(res => {
+    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
       this.vehicleHealthArray = res.healthAspects;
+      this.vehicleHealthStatus = res.vehicleHealthStatus
 
     })
   }
@@ -1009,6 +1016,46 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.showContents = true;
     }, (error: any) => {
     });
+  }
+
+  onFileTypeFilter(event) {
+    let files = [];
+    switch (event) {
+      case 'Images': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'Videos': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'ALL': {
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: this.blobFilesOfVehicle
+        };
+        break;
+      }
+
+      case 'Others': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+    }
   }
 
   getBlobFilesOfVehicle() {
@@ -1423,10 +1470,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterSearch({ search, value }) {
     this.searchModel = search;
-    // if (this.listOptions.paginationEnabled) {
     this.sortOrder = true;
     if (this.searchModel === '') {
-      // this.content = this.listOptions.list;
+      this.content = this.dataSourceForSort;
       if (this.displayedColumns.length > 0) {
         this.sortAlphabateically(this.dataSourceForSort, this.displayedColumns[0]);
       } else {
@@ -1763,6 +1809,26 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   redirectToTripDetails() {
     this.router.navigate(['screens/trip-mgmt/trip-details']);
+  }
+
+  getBorderColorForFault() {
+    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
+  }
+
+  getBorderColorForHealth(item) {
+    if (item?.toLowerCase() === 'LOW'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (item?.toLowerCase() === 'AVERAGE'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
   }
 }
 

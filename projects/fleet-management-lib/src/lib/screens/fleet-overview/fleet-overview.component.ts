@@ -121,6 +121,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
         if (!this.fleetList[0]) {
+          this.selectedFleet = undefined;
           this.changeDetectorRef.detectChanges();
           this.trainModelDropdown.resetLabel();
           this.refreshAllData();
@@ -305,28 +306,22 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
       this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
+      
+    });
 
+    this.map.events.add('ready', () => {
 
+      let vaControls = this.map.controls.getControls();
+      this.map.controls.remove(vaControls);
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
 
-      setTimeout(() => {
-        let vaControls = this.map.controls.getControls();
-        this.map.controls.remove(vaControls);
-        setTimeout(() => {
-          this.map.controls.add(new Atlas.control.ZoomControl(), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-          this.map.controls.add(new FullscreenControl({
-            style: 'auto'
-          }), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-        }, 50)
-      }, 50);
-      // this.rows = this.deviceTypeOptions[0].vehicles;
-      //this.selectedDeviceDetails
-      // [{
-      //   ...this.selectedDeviceDetails
-      // }];
 
       this.addMarker();
     });
@@ -360,23 +355,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
         this.lng.push(longitude);
         this.lat.push(latitude);
-
-        // let iconName = '';
-        // let status = '';
-        // // if(f>no>nc>healty)
-        // if (device.operationalStatus === 'active') {
-        //   iconName = 'blue-vehicle-icon';
-        //   status = 'Faulty';
-        // } else if (device.operationalStatus === 'available') {
-        //   iconName = 'green-vehicle-icon';
-        //   status = 'Not In Operation';
-        // } else if (device.operationalStatus === 'not available') {
-        //   iconName = 'grey-vehicle-icon';
-        //   status = 'Disconnected';
-        // } else {
-        //   iconName = 'orange-vehicle-icon';
-        //   status = 'Healthy';
-        // }
 
         let iconName = 'orange-vehicle-icon';
         let status = 'Healthy';
@@ -443,9 +421,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     ]);
 
     const popup = new Atlas.Popup({
-      pixelOffset: [0, -18],
+      pixelOffset: [0, 0],
       fillColor: '#172A3F',
-      closeButton: false
+      closeButton: true,
     })
     this.popupRef = popup;
     const map2 = this.map;
@@ -531,7 +509,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.commandList = res.vehiclePerformance.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });
@@ -543,7 +521,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetAnalytics = res.analyticsDetail.map(ele => {
         return {
           params: ele.paramName,
-          'remaining life': ele.remainingLife.toFixed(2),
+          'remaining life %': ele.remainingLife.toFixed(2),
           'vehicle count': this.selectedFleet?.vins?.length
         }
       });

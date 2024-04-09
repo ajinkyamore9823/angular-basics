@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'a
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import * as moment_ from 'moment';
+import { Subscription } from "rxjs";
 
 const moment = moment_;
 
@@ -16,11 +17,13 @@ const moment = moment_;
   templateUrl: './upload-table-packages.component.html',
   styleUrls: ['./upload-table-packages.component.scss']
 })
-export class UploadTablePackagesComponent implements OnInit {
+export class UploadTablePackagesComponent implements OnInit, OnDestroy {
 
 
   @ViewChild('shlib') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private intercom: IntercomService,
@@ -78,6 +81,7 @@ export class UploadTablePackagesComponent implements OnInit {
   fileUploadLink = '/screens/device-mgmt/software-component-list';
   componentFileUploadMessage: string;
   data = [];
+  fileUploadRequestId: any;
   displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILENAME', 'VERSION NUMBER', 'DATE'];
   innerDisplayedColumns = ['Table File Name', 'Version Number'];
   WBColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
@@ -104,8 +108,14 @@ export class UploadTablePackagesComponent implements OnInit {
   }
   updateComponents(str: string) { }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
-    
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('campaign-mgmt');
@@ -194,6 +204,7 @@ export class UploadTablePackagesComponent implements OnInit {
     }
     const uploadReq = {
       blobPath: this.uploadInfo.blobPath,
+      customerId: this.selectedCustomerId,
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: this.uploadInfo.fileType,
@@ -203,6 +214,7 @@ export class UploadTablePackagesComponent implements OnInit {
 
     this.fileUploadResource.createFlUpldReqUsingPOST(uploadReq as any).subscribe((x: any) => {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+      this.fileUploadRequestId = x.uuid;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
@@ -323,8 +335,10 @@ let desc = "It was not possible to upload this file at moment please try again l
   }
 
   createPackage() {
-    const createPackagePayload = {
+        const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
+        deviceTypeId: this.uploadInfo.deviceTypeId,
+        customerId: this.selectedCustomerId,
         metadata: {
           "hardwareType": this.uploadInfo.hardwareType
           },
@@ -360,6 +374,7 @@ let desc = "It was not possible to upload this file at moment please try again l
     const payload = {
       metadata: this.uploadInfo.metaData,
       packageDataId: this.uploadInfo.packageDataId,
+      fileUploadRequestId: this.fileUploadRequestId,
       targetType: this.uploadInfo.target,
       version: this.uploadInfo.version,
       filename: this.uploadInfo.fileName.trim()+".zip",

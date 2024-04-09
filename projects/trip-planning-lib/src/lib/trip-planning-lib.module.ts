@@ -30,11 +30,21 @@ import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/
 import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-trip-planning.component';
+import { EditTripDetailsComponent } from './screens/edit-trip-details/edit-trip-details.component';
+import { TripSuccessPopupComponent } from './components/trip-success-popup/trip-success-popup.component';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 
 @NgModule({
   declarations: [
-    TripPlanningLibComponent,TripPlanningComponent, DashboardPlannedTripComponent, TripAssignDriverComponent
+    TripPlanningLibComponent,
+    TripPlanningComponent, 
+    DashboardPlannedTripComponent, 
+    TripAssignDriverComponent, 
+    TripSuccessPopupComponent,
+    EditTripPlanningComponent,
+    EditTripDetailsComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,
@@ -71,6 +81,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         selectedMessage: 'selected' // Footer selected message
       }
     }),
+
+    MatExpansionModule
   ],
   exports: [
     TripPlanningLibComponent

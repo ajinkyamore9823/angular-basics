@@ -416,5 +416,13 @@ export class ProjectsComponent implements OnInit {
     };
     this.router.navigate(['/screens/program-management/program-documentation'], { queryParams: reqData });
   }
+
+  onProgramClick(program: GetProgramDTO) {
+    const reqData = {
+      'programId': program.id,
+      'programName': program.name
+    };
+    this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
+  }
 }
 

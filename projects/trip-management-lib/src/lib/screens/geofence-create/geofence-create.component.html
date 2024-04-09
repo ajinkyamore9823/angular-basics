@@ -10,7 +10,7 @@
   >
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
-        [linear]="true"
+        [linear]="false"
         #stepper
         labelPosition="bottom"
         style="max-width: 100%; flex: 1; margin-top: 20px; margin-bottom: 0px"
@@ -892,9 +892,7 @@
                         visibility:
                           selectedDevices.length > 0 ? 'visible' : 'hidden'
                       }"
-                      (click)="
-                        snav.toggle(); selectedDevicesView = selectedDevices
-                      "
+                      (click)="snav.toggle(); selectedDevicesView = selectedDevices;searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                     >
                       View Selected
                     </button>
@@ -952,7 +950,7 @@
                           selectedVehicles.length > 0 ? 'visible' : 'hidden'
                       }"
                       (click)="
-                        snav.toggle(); selectedVehicleView = selectedVehicles
+                        snav.toggle(); selectedVehicleView = selectedVehicles;searchSelectedDeviceModel='';searchSelectedVehicleModel=''
                       "
                     >
                       View Selected
@@ -1089,7 +1087,7 @@
                             ></span>
                             <button
                               mat-icon-button
-                              (click)="snav.toggle()"
+                              (click)="snav.toggle();searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                               class="mat-icon-button sidenav-toggle-button"
                               [hidden]="!snav.opened"
                               style="float: right; top: 0; margin-bottom: 6px"
@@ -1120,7 +1118,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedDeviceModel"
+                                [(ngModel)]="searchSelectedDeviceModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForDevice($event)
                                 "
@@ -1130,7 +1128,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedVehicleModel"
+                                [(ngModel)]="searchSelectedVehicleModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForVehicle($event)
                                 "

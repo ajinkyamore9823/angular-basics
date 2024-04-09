@@ -498,28 +498,42 @@ export class VehicleResourceService {
         );
     }
 
-    /**
+   /**
      * Get One or All Vehicles
      * 
      * @param assetIdList assetIdList
+     * @param fleetId fleetId
      * @param page Page number of the requested page
      * @param size Size of a page
      * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
-    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-
-
-
+    
+   
+   /**
+     * Get One or All Vehicles
+     * 
+     * @param assetIdList assetIdList
+     * @param fleetId fleetId
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param sortByFaultStatus sortByFaultStatus
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
+    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
+    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
+    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus: string = 'desc', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (assetIdList !== undefined && assetIdList !== null) {
             queryParameters = queryParameters.set('assetIdList', <any>assetIdList);
+        }
+        if (fleetId !== undefined && fleetId !== null) {
+            queryParameters = queryParameters.set('fleetId', <any>fleetId);
         }
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
@@ -531,6 +545,9 @@ export class VehicleResourceService {
             sort.forEach((element) => {
                 queryParameters = queryParameters.append('sort', <any>element);
             })
+        }
+        if (sortByFaultStatus !== undefined && sortByFaultStatus !== null) {
+            queryParameters = queryParameters.set('sortByFaultStatus', <any>sortByFaultStatus);
         }
 
         let headers = this.defaultHeaders;

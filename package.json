@@ -138,7 +138,7 @@
     "karma-junit-reporter": "^2.0.1",
     "ng-packagr": "^5.7.1",
     "protractor": "~5.4.0",
-    "puppeteer": "^5.5.0",
+    "puppeteer": "21.11.0",
     "ts-node": "~7.0.0",
     "tsickle": "^0.35.0",
     "tslint": "~5.15.0",

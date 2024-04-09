@@ -1,6 +1,6 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Vehicle Monitoring" id="setPgeWdt"
   breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedVehicle"
-  [isCardSideBar]="true">
+  [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
 
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
@@ -164,7 +164,7 @@
                 <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div border-red">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
 
                       <div class="card-header-left left-10">
                         <span class="text-span">
@@ -200,12 +200,12 @@
                           </div>
                         </div>
                       </div>
-                      
+
                       <div class="w-100" *ngIf="!faultArray.length">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                No active fault found.
+                              No active fault found.
                             </span>
                           </div>
                         </div>
@@ -216,14 +216,14 @@
 
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
 
                       <div class="card-header-left">
                         <span class="text-span">
-                          Good
+                          {{vehicleHealthStatus || 'GOOD'}}
                         </span>
                         <span class="sub-text-span">
-                          Vehicle Health
+                          Vehicle Component Health
                         </span>
                       </div>
 
@@ -255,7 +255,7 @@
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                Vehicle health data not available.
+                              Vehicle health data not available.
                             </span>
                           </div>
                         </div>
@@ -320,7 +320,7 @@
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                No data found.
+                              No data found.
                             </span>
                           </div>
                         </div>
@@ -695,69 +695,55 @@
 
 
                 <div class="upper-container trip-5-sections" style="width:100%;height: 95px;border-radius: 8px;">
-                  <div
-                    style="width: 30%;height: 87px;margin: 10px;padding: 15px;background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        0</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Stops</span>
-                      <img style="width: 54px;height: 54px;margin-top: -30px;margin-left: 50px;" class="img-resize"
-                        src="assets\img\icon\Trip.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">0</span>
+                        <span class="trip-label">Stops</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Trip.svg" alt="" height="54px" width="54px" class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{selectedTripDetails.Alerts}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Alerts</span>
-                      <img style="width: 54px;height: 54px;margin-top: -30px;margin-left: 50px;" class="img-resize"
-                        src="assets\img\icon\Alert.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">{{selectedTripDetails.Alerts || 0}}</span>
+                        <span class="trip-label">Alerts</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Alert.svg" alt="" height="54px" width="54px" class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{selectedTripDetails['Avg Speed kph'] || '-'}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Avg
-                        Speed</span>
-                      <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 100px;" class="img-resize"
-                        src="assets\img\icon\Fleet_Management_location.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">{{selectedTripDetails['Avg Speed kph'] || '-'}}</span>
+                        <span class="trip-label">Avg speed</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Fleet_Management_location.svg" alt="" height="54px" width="54px"
+                          class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <!-- <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                  <div style="text-align: left;padding-left: 10px;">
-                    <div
-                      style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                      59mph</div>
-                    <span
-                      style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Max
-                      Speed</span>
-                    <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 80px;" class="img-resize"
-                      src="assets\img\icon\Trip.svg" alt="">
-                  </div>
-                </div> -->
-                  <!-- <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{!isPaccarCard ? uptoTwoDecimalData(selectedTripDetails.FuelConsumption) : 0}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{ isPaccarCard ? 'Gallon' : 'Liter' }}
-                        Fuel</span>
-                      <img style="width: 54px;height: 54px;margin-top: -60px;margin-left: 100px;" class="img-resize"
-                        src="assets\img\icon\Vehicle_fault.svg" alt="">
-                    </div>
-                  </div> -->
+
+
+
                 </div>
 
                 <div *ngIf="routeArr.length === 0" class="upper-container"
@@ -829,15 +815,13 @@
 
             <div class="upper-container row" *ngIf="!showFaults"
               style="width:100%;height: 699px;border-radius: 8px;background: #212C38;display: block;">
-              <div style="display: inline-flex;
-        width: 100%;">
+              <div style="display: inline-flex;width: 100%;">
                 <span
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 24px;line-height: 30px;color: #FFFFFF;padding:15px;width: 80%;">
                   Showing {{content.length}} Trip </span>
 
               </div>
-              <div style="display: inline-flex;
-        width: 100%;">
+              <div style="display: inline-flex;width: 100%;">
                 <searchbar [content]="dataSourceForSort" [searchLabels]="displayedColumns" [(searchModel)]="searchModel"
                   (afterSearch)="afterSearch($event)"
                   style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 79%;font-family: 'Helvetica Neue';font-size: 16px;">
@@ -1056,7 +1040,7 @@
       <div style="padding-left: 10px;">
         <div class="row">
           <div class="col-md-4">
-            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL" ></app-dropdown>
           </div>
           <div class="col-md-3">
             <div>

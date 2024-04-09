@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'View Planned trips'" [breadcrumb]="'Trip Management > View Planned trips'">
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="'Route Management > Trip Dashboard'">
 
   <div class="tab-outer-div">
     <div class="tab-inner-div">
@@ -84,12 +84,12 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row" class="table-icon">
+                <!-- <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row" class="table-icon">
                   <img src="assets/img/icon/Add-icon.png" alt="">
                 </span>
                 <span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row" class="table-icon">
                   <img src="assets/img/icon/Minus.png" alt="">
-                </span>
+                </span> -->
               </ng-template>
             </ngx-datatable-column>
 
@@ -120,7 +120,7 @@
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStartTime" name="Trip Start Date & Time" [draggable]="false" [resizeable]="false"
               [sortable]="false">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
@@ -278,6 +278,11 @@
             <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
               <div id="allgeofenceMap"></div>
             </div>
+
+            <div class="trip-distance">
+              Distance between "{{selectedPickupData?.location}}" and "{{selectedDropData?.location}}" : {{tripDistance | number : '1.0-2'}} KM
+            </div>
+
           </div>
         </div>
 
