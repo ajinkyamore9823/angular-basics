@@ -1040,7 +1040,7 @@ this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<RoleGroupAuthoritiesDTO>>(`${this.basePath}/api/v1/profile/roles/authorities`,
+        return this.httpClient.get<Array<RoleGroupAuthoritiesDTO>>(`${this.basePath}/api/v1/profile/roles/authorities/${encodeURIComponent(String(customerId))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
