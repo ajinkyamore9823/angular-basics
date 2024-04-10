@@ -24,7 +24,6 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   @ViewChild('forBtnValue') forBtnValue : any;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
   constructor(
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
@@ -113,8 +112,8 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+    this.selectedCustomerId = data.customerId
     });
     console.log('datasource', this.dataSource);
     this.data = [];

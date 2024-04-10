@@ -9,6 +9,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
@@ -38,7 +39,7 @@ describe('NewRoleScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , ReactiveFormsModule],
+      imports: [FormsModule , ReactiveFormsModule, HttpClientTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [EditRoleScreenComponent],
       providers: [

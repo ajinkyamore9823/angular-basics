@@ -9,7 +9,6 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, Erro
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 import { Subscription } from "rxjs";
-
 @Component({
   selector: 'lib-new-packages-screen',
   templateUrl: './new-packages-screen.component.html',
