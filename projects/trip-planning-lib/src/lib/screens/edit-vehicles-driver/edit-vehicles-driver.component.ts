@@ -88,6 +88,8 @@ export class EditVehiclesDriverComponent implements OnInit {
   needAction: string = 'needAction';
   available: string = 'available';
   isVehicleSelected: boolean = false;
+  filterOptions=['Car'];
+  selectedFilterOption=this.filterOptions[0];
 
   constructor(
     private intercom: IntercomService,
@@ -479,5 +481,9 @@ export class EditVehiclesDriverComponent implements OnInit {
       return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0]?.driverName;
     }
   }
-
+  onFilterSelection(selectedVal)
+  {
+    this.selectedFilterOption=selectedVal;
+    console.log(this.selectedFilterOption);
+  }
 }

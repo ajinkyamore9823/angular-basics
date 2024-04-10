@@ -107,6 +107,8 @@ export class TripPlanningComponent implements OnInit {
   isMapView = false;
   stopsArr = [];
   stopsArrAssign = [];
+  filterOptions=['Car'];
+  selectedFilterOption=this.filterOptions[0];
   
   constructor(
     private intercom: IntercomService,
@@ -929,4 +931,8 @@ export class TripPlanningComponent implements OnInit {
     this.stopsArrAssign = [...this.stopsArr]; 
   }
 
+  onFilterSelection(selectedVal){
+    this.selectedFilterOption=selectedVal;
+    console.log(this.selectedFilterOption);
+  }
 }

@@ -294,24 +294,18 @@
                 <div class="filter-select">
                   <span class="filter-select-head">Select a Vehicle Type*</span>
                   <span class="filter-select-text">User can select the device type multiple times without being limited
-                    to a single selection</span>
-                    <mat-form-field class="driver-dropdown-form-field" [disabled]="false">
-                      <mat-select panelClass="dropdown-with-search" (selectionChange)="'All'" [value]="'All'" #singleSelect>
+                    to a single selection
+                  </span>
+                    <mat-form-field class="filter-dropdown-form-field">
+                      <mat-select panelClass="dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
 
-                        <mat-select-trigger></mat-select-trigger>
-
-                        <div class="options-heading-div">
-                          <div>
-                            Driver name
-                          </div>
-                        </div>
-                        <mat-option [value]="'All'">
-                          <div class="driver-dropdown-options">
+                        <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
+                          <div class="filter-dropdown-options">
                             <div class="option-name-class">
                               <span>
                                 <img src="assets/img/trip_selected_driver.png" alt="">
                               </span>
-                              ALl
+                              {{filter}}
                             </div>
                           </div>
                         </mat-option>
@@ -328,11 +322,10 @@
                       <mat-expansion-panel-header>
                         <mat-panel-title>
                           <span>
-                            <img class="filter-car-type-icon" src="assets/img/trip_planning_filter.png" alt="">
+                            <img src="assets/img/Car.png" alt="" class="car-icon">
                           </span>
                           <span> {{item.filterDisplayName}} </span>
                         </mat-panel-title>
-                        <!-- <mat-panel-description> -->
                         <span>
                           <img *ngIf="!panel.expanded" class="filter-expansion-icon"
                               src="assets/img/icon/Add-icon.png" alt="">
@@ -341,7 +334,6 @@
                           <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
                             alt="">
                         </span>
-                        <!-- </mat-panel-description> -->
                       </mat-expansion-panel-header>
 
                       <div class="filter-car-type-container">
