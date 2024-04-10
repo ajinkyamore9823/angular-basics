@@ -1,0 +1,79 @@
+@import './../trip-planning/trip-planning.component.scss';
+
+.assign-trip {
+    padding: 0 20px;
+  
+    .tab-outer-area {
+      position: sticky;
+      right: 0px;
+      background-color: #1f2327;
+      z-index: 10000;
+  
+      .tab-inner-area {
+        display: flex;
+        position: absolute;
+        right: 16px;
+        top: 8px;
+        z-index: 10;
+      }
+    }
+  
+    .mr-15 {
+      margin-right: 15px;
+    }
+  
+    .border-div {
+      padding: 30px 20px 50px 20px;
+      border: 1.2px solid #F7A700;
+      border-radius: 8px;
+      background-color: #212c38;
+    }
+  
+    ::ng-deep {
+      .snakebar-wrapper {
+        border-bottom: none !important;
+      }
+    }
+
+    .body-wrap {
+        margin-top: 0;
+    }
+
+    .mat-buttons-group {
+        height: 44px;
+        margin-bottom: 20px;
+        width: 290px;
+        border-radius: 25px;
+    }
+
+    .mat-buttons {
+        border: 1px solid #13496D;
+
+        .toggle-btn-label {
+            display: flex;
+            justify-content: center;
+            column-gap: 10px;
+            align-items: center;
+        }
+
+        &.mat-button-toggle-checked {
+            background-color: #13496D;
+        }
+    }
+
+    .height-100 {
+        height: 100%;
+        display: inline-block;
+
+    }
+
+    .button-text-class {
+        font-weight: bold;
+    }
+
+    .assign-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+}

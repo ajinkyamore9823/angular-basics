@@ -14,10 +14,10 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 export class EditTripPlanningComponent implements OnInit {
 
   public mainContentOptions = {
-    tabs: ['Trip Name']
+    tabs: ['Route Name']
   };
-  public activeSlide = 'Trip Name';
-  breadcrumb = 'Route Management > Trip Dashboard > Trip Name'
+  public activeSlide = 'Route Name';
+  breadcrumb = 'Route Management > Route Dashboard > Route Name'
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -79,7 +79,7 @@ export class EditTripPlanningComponent implements OnInit {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'Route Management > Trip Dashboard > ' + this.tripDetails.tripName;
+        this.breadcrumb = 'Route Management > Route Dashboard > ' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };
@@ -232,4 +232,13 @@ export class EditTripPlanningComponent implements OnInit {
     });
   }
 
+  public goToEditVehiclesAndDrivers(){
+    const reqData = {
+      tripId: this.data.tripId,
+    };
+    this.router.navigate(
+      ['/screens/trip-planning/edit-vehicles-driver'],
+      { queryParams: reqData }
+    );
+  }
 }

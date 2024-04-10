@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef,Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
@@ -19,9 +19,9 @@ const moment = moment_;
 })
 export class EditTripDetailsComponent implements OnInit {
   public mainContentOptions = {
-    tabs: ['Edit Trip: Trip Details']
+    tabs: ['Route Details: Edit Route']
   };
-  public activeSlide = 'Edit Trip: Trip Details';
+  public activeSlide = 'Route Details: Edit Route';
   public vehicleForm: FormGroup;
   public showCal = false;
   public allGeofenceMap: Atlas.Map;
@@ -42,11 +42,16 @@ export class EditTripDetailsComponent implements OnInit {
   public tripDetails: any = [];
   public fromDate: any;
   public tripEndDate: any;
-  public breadcrumb = 'Route Management > Trip Dashboard > Trip Name > Edit Trip: Trip details';
+  public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Route details';
   public typeOneWay = 'oneway';
   public typeReturn = 'return';
   public typeCar = 'Car';
   public typeTruck = 'Truck';
+
+  public stopsArr = [];
+  public stopsArrAssign = [];
+  public isMapView = false;
+  public tripDistance;
 
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
@@ -63,7 +68,8 @@ export class EditTripDetailsComponent implements OnInit {
     private planTripControllerService: PlanTripControllerService,
     private dialog: MatDialog,
     private route: Router,
-    private router: ActivatedRoute) {
+    private router: ActivatedRoute,
+    private changeDetectorRef: ChangeDetectorRef) {
 
     this.router.queryParams.subscribe(params => {
       if (params) {
@@ -82,7 +88,7 @@ export class EditTripDetailsComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
       this.tripDetails = res;
       this.setFormValues();
-      this.breadcrumb = `Route Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
+      this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
 
     })
   }
@@ -476,4 +482,71 @@ export class EditTripDetailsComponent implements OnInit {
     });
   }
 
+
+  onAddStopsBtnClick(){
+    let obj = {
+      position:{},
+      name:'',
+      options:[],
+    }
+    this.stopsArr.push(obj);
+  }
+  openMapView(){
+    this.stopsArrAssign = [...this.stopsArr]; 
+    this.isMapView = true;
+    this,this.changeDetectorRef.detectChanges();
+    this.loadAllGeofenceMap();
+  }
+  mapSearchForStop(ind) {
+    var pipeline = AtlasRest.MapsURL.newPipeline(
+      new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
+    );
+    this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
+    let query;
+    let ele:any = document.getElementById(`mapSearchInput-${ind}`)
+    console.log(ele.value);
+    query = ele.value;
+
+    if (!query) {
+      return;
+    }
+
+    //Search for locations
+    this.mapSearchURL
+      .searchAddress(AtlasRest.Aborter.timeout(10000), query, {
+        view: "Auto",
+      })
+      .then((results) => {
+        this.stopsArr[ind].options = [];
+        let r = results.rawResponse.parsedBody.results;
+        var geomIds = [];
+        r.forEach((data) => {
+          if (
+            data.dataSources &&
+            data.dataSources.geometry &&
+            data.dataSources.geometry.id
+          ) {
+            //Store the bounady id.
+            geomIds.push(data.dataSources.geometry.id);
+            //Create a link to select and zoom into the boundary.
+            this.stopsArr[ind].options.push({
+              name: data.address.freeformAddress,
+              id: data.dataSources.geometry.id,
+              position: data.position,
+            });
+          }
+        });
+      });
+  }
+
+  onStopSelect(item,ind) {
+    this.stopsArr[ind]=item;
+  }
+  assignRouteClick(){
+    this.stopsArrAssign = [...this.stopsArr]; 
+  }
+  closeMapView(){
+    this.stopsArr = [...this.stopsArrAssign]; 
+    this.isMapView = false;
+  }
 }

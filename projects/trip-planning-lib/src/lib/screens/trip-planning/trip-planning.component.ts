@@ -29,10 +29,6 @@ declare let FullscreenControl;
 })
 export class TripPlanningComponent implements OnInit {
 
-  public isFilterParamsOpen: boolean[] = new Array().fill(false);
-  panelOpenState = false;
-
-
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;
@@ -57,9 +53,9 @@ export class TripPlanningComponent implements OnInit {
   filterCarType = false;
   isListView: boolean = true;
   mainContentOptions = {
-    tabs: ["Create Trip"],
+    tabs: ["Create Route"],
   };
-  breadcrumb = 'Route Management > Create Trip > Trip Details';
+  breadcrumb = 'Route Management > Create Route > Route Details';
   totalDataSize;
   mapSearchResultsPickUp = [];
   mapSearchResultsDrop = [];
@@ -251,7 +247,7 @@ export class TripPlanningComponent implements OnInit {
     // date validation
     if (moment(this.fromDate).isAfter(this.tripEndDate)) {
       const errorMessage = 'Error!';
-      const desc = 'Trip start date & time should occur before trip end date & time.';
+      const desc = 'Route start date & time should occur before trip end date & time.';
       this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
       return true;
     }
@@ -273,7 +269,7 @@ export class TripPlanningComponent implements OnInit {
     }
 
     if (this.vehicleForm.valid) {
-      this.breadcrumb = 'Route Management > Create Trip > Vehicles & Drivers';
+      this.breadcrumb = 'Route Management > Create Route > Vehicles & Drivers';
       this.myStepper.next();
       this.selectedStep = this.myStepper.selectedIndex
     } else {
@@ -283,7 +279,7 @@ export class TripPlanningComponent implements OnInit {
 
   onBackClick() {
     this.myStepper.previous();
-    this.breadcrumb = 'Route Management > Create Trip > Trip Details';
+    this.breadcrumb = 'Route Management > Create Route > Route Details';
     this.selectedStep = this.myStepper.selectedIndex
 
   }
@@ -293,7 +289,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   showSummaryScreen(){
-    this.breadcrumb = 'Trip Management > Create Trip > Summary';
+    this.breadcrumb = 'Route Management > Create Route > Summary';
     this.myStepper.next();
     this.selectedStep = this.myStepper.selectedIndex;
     this.loadAllGeofenceMap();

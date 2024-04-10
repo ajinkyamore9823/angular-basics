@@ -19,9 +19,9 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: ['Trip Dashboard']
+    tabs: ['Route Dashboard']
   };
-  activeSlide = 'Trip Dashboard';
+  activeSlide = 'Route Dashboard';
   paginatedRows = [];
   rows = [];
   rows1 = [];
@@ -354,6 +354,16 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
     if (this.elPagination) {
       this.elPagination.resetPage();
     }
+  }
+
+  selectAll(event) {
+    // Iterate through each row and set isSelected to true/false based on the header checkbox status
+    this.rows.forEach(row => row.isSelected = event.checked);
+  }
+  
+  isAllSelected() {
+    // Check if all rows are selected
+    return this.rows.every(row => row.isSelected);
   }
 
 }
