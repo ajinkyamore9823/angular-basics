@@ -39,7 +39,7 @@ const routes: Routes = [
           subTitle: 'Software Management'
         },
       },
-            {
+      {
         path: 'campaign-management',
         loadChildren: () => import('../campaign-management/campaign-management.module').then(m => m.CampaignManagementModule),
         data: {
@@ -111,10 +111,11 @@ const routes: Routes = [
           subTitle: 'Fleet Management'
         },
       },
+
       {
         path: 'driver-mgmt',
         loadChildren: () => import('../driver-management/driver-management.module').then(m => m.DriverManagementModule),
-      data: {
+        data: {
           breadcrumb: 'Driver Management',
           subTitle: 'Driver Management'
         },
@@ -167,6 +168,14 @@ const routes: Routes = [
         data: {
           breadcrumb: 'Trip Management',
           subTitle: 'Trip Management'
+        },
+      },
+      {
+        path: 'charging-sessions',
+        loadChildren: () => import('../charging-sessions/charging-sessions.module').then(m => m.ChargingSessionsModule),
+        data: {
+          breadcrumb: 'Charging Sessions',
+          subTitle: 'Charging Sessions'
         },
       },
 

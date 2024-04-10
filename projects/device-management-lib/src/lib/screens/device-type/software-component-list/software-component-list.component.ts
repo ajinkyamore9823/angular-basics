@@ -11,9 +11,8 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import { MatTableDataSource } from '@angular/material/table';
-
-import { event } from 'jquery';
 import { Subscription } from "rxjs";
+import { event } from 'jquery';
 
 
 
@@ -38,6 +37,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
   fileName;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+
   contentOptions = {
 
     createBtn: 'Upload',
