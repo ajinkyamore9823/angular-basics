@@ -528,7 +528,7 @@ export class VehicleResourceService {
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
+ 
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (assetIdList !== undefined && assetIdList !== null) {
             queryParameters = queryParameters.set('assetIdList', <any>assetIdList);
@@ -553,9 +553,9 @@ export class VehicleResourceService {
         if (sortByFaultStatus !== undefined && sortByFaultStatus !== null) {
             queryParameters = queryParameters.set('sortByFaultStatus', <any>sortByFaultStatus);
         }
-
+ 
         let headers = this.defaultHeaders;
-
+ 
         // to determine the Accept header
         let httpHeaderAccepts: string[] = [
             '*/*'
@@ -564,11 +564,11 @@ export class VehicleResourceService {
         if (httpHeaderAcceptSelected != undefined) {
             headers = headers.set('Accept', httpHeaderAcceptSelected);
         }
-
+ 
         // to determine the Content-Type header
         const consumes: string[] = [
         ];
-
+ 
         return this.httpClient.get<Array<TblVehicle>>(`${this.basePath}/api/v1/vehicle/get`,
             {
                 params: queryParameters,

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
@@ -8,6 +8,7 @@ import * as moment_ from "moment";
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
+import { Subscription } from "rxjs";
 
 const moment = moment_;
 
@@ -16,7 +17,7 @@ const moment = moment_;
   templateUrl: './edit-vehicles-driver.component.html',
   styleUrls: ['./edit-vehicles-driver.component.scss']
 })
-export class EditVehiclesDriverComponent implements OnInit {
+export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
   public isFilterParamsOpen: boolean[] = new Array().fill(false);
 
@@ -90,6 +91,8 @@ export class EditVehiclesDriverComponent implements OnInit {
   isVehicleSelected: boolean = false;
   filterOptions=['Car'];
   selectedFilterOption=this.filterOptions[0];
+  public selectedCustomerId;
+  public selectedCustomerSubscription: Subscription;
 
   constructor(
     private intercom: IntercomService,
@@ -116,7 +119,14 @@ export class EditVehiclesDriverComponent implements OnInit {
     this.getTripDetailsByTripId(this.data.tripId);
     this.getMasterFilter();
     this.getVinList();
-    this.getDriverList();
+    // this.getDriverList();
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.selectedCustomerId = data.customerId;
+        this.getDriverList();
+      }
+    });
 
   }
 
@@ -436,7 +446,7 @@ export class EditVehiclesDriverComponent implements OnInit {
   }
 
   getDriverList() {
-    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+    this.driverScoreControllerService.getDriverDetailsUsingGET(this.selectedCustomerId).subscribe(res => {
       this.driverList = res;
       this.driverListOriginal = res;
     })
@@ -485,5 +495,9 @@ export class EditVehiclesDriverComponent implements OnInit {
   {
     this.selectedFilterOption=selectedVal;
     console.log(this.selectedFilterOption);
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 }
