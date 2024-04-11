@@ -33,7 +33,7 @@
             (ngModelChange)="updateSearchModel($event)">
         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
       </div>
-      <button class="primary-button delete-button" >
+      <button class="primary-button delete-button" (click)="deleteSelectedTrips()" >
         DELETE
       </button>
       </div>
