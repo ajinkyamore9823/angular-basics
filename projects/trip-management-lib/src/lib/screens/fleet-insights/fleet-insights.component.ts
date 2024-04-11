@@ -139,7 +139,7 @@ export class FleetInsightsComponent implements OnInit {
 
                     events: {
                         click:  (e) => { 
-                            this.route.navigateByUrl(`/screens/trip-mgmt/vehicle-insights/${e.point.category}`);   
+                            this.route.navigateByUrl(`/screens/data-science/vehicle-insights/${e.point.category}`);   
                         }
                     },
                     series: {

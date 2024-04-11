@@ -19,9 +19,9 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: ['Trip Overview']
+    tabs: ['Route Dashboard']
   };
-  activeSlide = 'Trip Overview'
+  activeSlide = 'Route Dashboard';
   paginatedRows = [];
   rows = [];
   rows1 = [];
@@ -45,7 +45,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
+  tripDistance;
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -67,8 +67,10 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   createArrayForTable() {
     this.rows.forEach(ele => {
-      ele['destination'] = ele.destPlaces[0]
+      ele['destination'] = ele.destPlaces[ele.destPlaces.length-1];
     })
+
+    
   }
 
   createPagination() {
@@ -152,6 +154,14 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   }
 
   onEditClick(row) {
+    const reqData = {
+      tripId: row?.tripId,
+      
+    };
+    this.route.navigate(
+      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      { queryParams: reqData }
+    );
   }
 
 
@@ -249,6 +259,8 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
     });
 
   }
@@ -342,6 +354,16 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
     if (this.elPagination) {
       this.elPagination.resetPage();
     }
+  }
+
+  selectAll(event) {
+    // Iterate through each row and set isSelected to true/false based on the header checkbox status
+    this.rows.forEach(row => row.isSelected = event.checked);
+  }
+  
+  isAllSelected() {
+    // Check if all rows are selected
+    return this.rows.every(row => row.isSelected);
   }
 
 }

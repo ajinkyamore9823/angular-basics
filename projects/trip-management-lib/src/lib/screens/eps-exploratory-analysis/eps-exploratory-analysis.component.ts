@@ -75,7 +75,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
   getTrainDates() {
     this.trainDates = [];
-    this.epsDataService.getTrainDatesForEDA(this.selectedBatteryTitle).subscribe((resp) => {
+    this.epsDataService.getTrainDatesForEDA(this.datasetId).subscribe((resp) => {
       let arr = Object.keys(resp)
       this.trainDates = arr.map(ele => { return { title: ele, dateCreated: resp[ele] } });
     });
@@ -148,7 +148,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance',
+          text: 'Car Distance (km)',
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -225,7 +225,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         data: this.midTorqueData,
       }, {
         name: 'OLD',
-        color: '#F77171',
+        color: '#df1e16',
         data: this.oldTorqueData,
       }]
     }
@@ -274,7 +274,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance',
+          text: 'Car Distance (km)',
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -351,7 +351,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         data: this.midVelData,
       }, {
         name: 'OLD',
-        color: '#F77171',
+        color: '#df1e16',
         data: this.oldVelData,
       }]
     }
@@ -466,7 +466,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       series: [{
         name: 'NEW',
-        color: '#008000',
+        color: '#15CB35',
         data: this.newStatusData,
       }, {
         name: 'MID',
@@ -474,7 +474,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         data: this.midStatusData,
       }, {
         name: 'OLD',
-        color: '#F77171',
+        color: '#df1e16',
         data: this.oldStatusData,
       }]
     }
@@ -523,7 +523,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance',
+          text: 'Car Distance (km)',
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -592,7 +592,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       series: [{
         name: 'NEW',
-        color: '#008000',
+        color: '#15CB35',
         data: this.newData,
       }]
     }
@@ -622,7 +622,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance',
+          text: 'Car Distance (km)',
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -721,7 +721,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance',
+          text: 'Car Distance (km)',
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -790,7 +790,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       series: [{
         name: 'OLD',
-        color: '#F77171',
+        color: '#df1e16',
         data: this.oldData,
       }]
     }

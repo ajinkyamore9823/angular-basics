@@ -27,7 +27,7 @@
                       {{ program.name }}
                     </mat-card-content>
                     <mat-card-footer>
-                      {{ program.description }}
+                      {{ (program.description.length > 35) ? (program.description | slice:0:35)+'...' : (program.description) }}
                     </mat-card-footer>
                   </mat-card>
 

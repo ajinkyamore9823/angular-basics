@@ -24,7 +24,7 @@ export * from './lib/generics/generic-collapsible-table/generic-collapsible-tabl
 export * from './lib/generics/generic-json-editor/generic-json-editor.component';
 export * from './lib/generics/generic-json-editor/generic-json-editor-row/generic-json-editor-row.component';
 
-export * from './lib/kpit-component/data-table/data-table-config.service';
+// export * from './lib/kpit-component/data-table/data-table-config.service';
 export * from './lib/services/local-storage.service';
 export * from './lib/services/intercom.service';
 export * from './lib/kpit-component/pipes/add-zero-for-singal-digit.pipe';
@@ -61,7 +61,7 @@ export * from './lib/upload-file/upload-file.component';
 export * from './lib/kpit-component/models/upload-file.model';
 export * from './lib/upload-file/upload-file.service';
 export * from './lib/services/trim-form-field.service';
-export * from './lib/kpit-component/data-table/data-table.component';
+// export * from './lib/kpit-component/data-table/data-table.component';
 export * from './lib/kpit-component/error-state-matchers/custom-error-state-matcher';
 export * from './lib/kpit-component/alert/alert.component';
 export * from './lib/services/crypto-service.service';

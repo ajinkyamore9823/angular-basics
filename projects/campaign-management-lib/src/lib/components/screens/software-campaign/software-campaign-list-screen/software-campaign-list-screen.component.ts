@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -7,7 +7,7 @@ import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 declare var bigInt;
 
 @Component({
@@ -16,7 +16,9 @@ declare var bigInt;
   styleUrls: ['./software-campaign-list-screen.component.scss']
 })
 
-export class SoftwareCampaignListScreenComponent implements OnInit {
+export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   constructor(private router: Router, private packageVersionResourceService: PackageVersionResourceService,
     private campaignResourceService: CampaignDataResourceService,
     private intercom: IntercomService, private dialog: MatDialog,
@@ -96,12 +98,19 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   showApproveButton = false;
   authorities: any;
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getAllCampaigns();
+    });
     this.intercom.setSelectedModule("software-mgmt")
 
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     // this.getAllPackages();
-    this.getAllCampaigns();
     this.activeSlide = this.mainContentOptions.tabs[0];
     console.log("loadingData:", this.loadingData);
     console.log("Data Source Length:", this.campaignDataSource.data?.length);
@@ -138,12 +147,14 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   }
 
   getAllCampaigns() {
+    this.campaignDetails = [];
+    this.campaignDataSource.data = [];
+    this.PAGES = 0;
+    this.totalPackage = 0;
     this.isFetchingData = true;
 
     let customerId;
-    if (this.selectedCustomer.customerId) {
-      customerId = this.selectedCustomer.customerId;
-    }
+    customerId = this.selectedCustomerId;
     this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
       {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
@@ -192,7 +203,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   }
 
   getAllPackages() {
-    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any, 'APPROVED', 0, 1000).subscribe((x: any) => {
+    this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,this.selectedCustomerId,null, 'APPROVED', 0, 1000).subscribe((x: any) => {
       console.log("package data", x);
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;

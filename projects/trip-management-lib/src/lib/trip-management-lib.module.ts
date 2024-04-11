@@ -55,6 +55,7 @@ import { EpsExploratoryAnalysisComponent } from './screens/eps-exploratory-analy
 import { EpsPredictionGraphsComponent } from './screens/eps-prediction-graphs/eps-prediction-graphs.component';
 import { EpsModelTrainingComponent } from './screens/eps-model-training/eps-model-training.component';
 import { EpsStatusComponent } from './screens/eps-status/eps-status.component';
+import { HideExtensionPipe } from './pipes/hide-extension.pipe';
 
 
 @NgModule({
@@ -88,7 +89,8 @@ import { EpsStatusComponent } from './screens/eps-status/eps-status.component';
     EpsExploratoryAnalysisComponent,
     EpsPredictionGraphsComponent,
     EpsModelTrainingComponent,
-    EpsStatusComponent
+    EpsStatusComponent,
+    HideExtensionPipe
   ],
   imports: [
     CommonModule,

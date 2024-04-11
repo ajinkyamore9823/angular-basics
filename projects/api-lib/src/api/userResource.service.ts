@@ -33,6 +33,7 @@ import { PageOfIUserDetails } from '../model/pageOfIUserDetails';
 import { PageOfUserDTO } from '../model/pageOfUserDTO';
 import { RoleDTO } from '../model/roleDTO';
 import { RoleGroupAuthoritiesDTO } from '../model/roleGroupAuthoritiesDTO';
+import { PageOfIRoleDetails } from '../model/pageOfIRoleDetails';
 import { RoleUsersDTO } from '../model/roleUsersDTO';
 import { TblCustomer } from '../model/tblCustomer';
 import { TblUser } from '../model/tblUser';
@@ -61,7 +62,7 @@ export class UserResourceService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
+this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     }
 
     /**
@@ -224,15 +225,117 @@ export class UserResourceService {
     }
 
     /**
+     * To get all exisitng roles in system for requested customer
+     * 
+     * @param id id
+     * @param page Page number of the requested page
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllRolesForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfIRoleDetails>;
+    public getAllRolesForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfIRoleDetails>>;
+    public getAllRolesForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfIRoleDetails>>;
+    public getAllRolesForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllRolesForCustomerUsingGET.');
+        }
+
+
+
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfIRoleDetails>(`${this.basePath}/api/v1/profile/customers/${encodeURIComponent(String(id))}/users/roles`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To get all exisitng roles in system
+     * 
+     * @param id id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllRolesUsingGET(id: number, observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
+    public getAllRolesUsingGET(id: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(id: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
+    public getAllRolesUsingGET(id: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (id === null || id === undefined) {
+            throw new Error('Required parameter id was null or undefined when calling getAllRolesUsingGET.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<RoleDTO>>(`${this.basePath}/api/v1/profile/customer/${encodeURIComponent(String(id))}/roles`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
      * To get all exisitng roles in system
      * 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllRolesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
-    public getAllRolesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
-    public getAllRolesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
-    public getAllRolesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllRolesUsingGET1(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleDTO>>;
+    public getAllRolesUsingGET1(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleDTO>>>;
+    public getAllRolesUsingGET1(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleDTO>>>;
+    public getAllRolesUsingGET1(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         let headers = this.defaultHeaders;
 
@@ -909,13 +1012,18 @@ export class UserResourceService {
     /**
      * To get all roles details with all authorities by authority groups
      * 
+     * @param customerId customerId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
-    public rolesWithAuthorityGroupsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
-    public rolesWithAuthorityGroupsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<RoleGroupAuthoritiesDTO>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<RoleGroupAuthoritiesDTO>>>;
+    public rolesWithAuthorityGroupsUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling rolesWithAuthorityGroupsUsingGET.');
+        }
 
         let headers = this.defaultHeaders;
 
@@ -932,7 +1040,7 @@ export class UserResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<RoleGroupAuthoritiesDTO>>(`${this.basePath}/api/v1/profile/roles/authorities`,
+        return this.httpClient.get<Array<RoleGroupAuthoritiesDTO>>(`${this.basePath}/api/v1/profile/roles/authorities/${encodeURIComponent(String(customerId))}`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -990,7 +1098,7 @@ export class UserResourceService {
     }
 
     /**
-     * To give access of specified customers to perform DMS functionality
+     * To give access of specified customers to perform DMS functionality - Assign Customer to User
      * 
      * @param customerNames Details to assign customers to user
      * @param userId userId
@@ -1043,7 +1151,7 @@ export class UserResourceService {
 
     /**
      * To update user roles for userId
-     * 
+     * This API endpoint will update the roles in keycloak and in DB.  First it&#39;ll clear all the previously assigned role to the user in keycloak,  Then new roles will assigned to the user in keycloak.  After successfull status from keycloak, update role in DB and return updated ResponseEntity of TblUser
      * @param userId userId
      * @param userRoles userRoles
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.

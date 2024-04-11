@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
-import { UserResourceService, AccountResourceService } from "api-lib";
+import { UserResourceService, AccountResourceService} from "api-lib";
 import {
   IntercomService,
   COMPONENT_STATE,
@@ -9,13 +9,14 @@ import {
   MenuService,
   UserAuthority,
 } from "common-lib";
+import { Subscription } from "rxjs";
 
 @Component({
   selector: "lib-role-privileges-screen",
   templateUrl: "./role-privileges-screen.component.html",
   styleUrls: ["./role-privileges-screen.component.scss"],
 })
-export class RolePrivilegesScreenComponent implements OnInit {
+export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   tabs = [];
   roleInfo: any;
   selectedRole: any;
@@ -24,6 +25,9 @@ export class RolePrivilegesScreenComponent implements OnInit {
   activeTab;
   showPermissions = false;
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  
   listOptions = {
     sortKeys: ["name"],
     sortLabels: ["Role"],
@@ -56,7 +60,15 @@ export class RolePrivilegesScreenComponent implements OnInit {
     public menuService: MenuService
   ) {}
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.getRoles();
+    });
     // const createAuthority = 'roles:create-role';
     // const editAuthority = 'roles:update-role';
     // this.mainContentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
@@ -71,7 +83,7 @@ export class RolePrivilegesScreenComponent implements OnInit {
     this.intercom.setSelectedModule("role-mgmt");
 
     // Roles Sidebar Data
-    this.getRoles();
+    //this.getRoles();
   }
 
   // hasAuthority(authority: string): boolean {
@@ -81,33 +93,34 @@ export class RolePrivilegesScreenComponent implements OnInit {
   // }
 
   getRoles() {
-    this.userService.getAllRolesUsingGET().subscribe(
+    this.selectedRole = '';
+    this.rolesList = [];
+    this.roleInfo = [];
+    this.privileges = [];
+    this.showPermissions = false;
+    this.listOptions = { ...this.listOptions, list: [{}] };
+    this.intercom.setPersist("selectedRole", this.rolesList[0]);
+    this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe(
       (roles) => {
-        // Fetching All Rows for Sidebar
-        this.rolesList = roles.sort((a, b) => a.name.localeCompare(b.name));
+        if (roles.length > 0) {
+          this.rolesList = roles.sort((a, b) => a.name.localeCompare(b.name));
+          this.selectedRole = this.rolesList[0];
+          this.intercom.setPersist("selectedRole", this.rolesList[0]);
 
-        // if (!this.selectedRole || Object.keys(this.selectedRole).length == 0) {
-        //   console.log('No Selected Role', this.selectedRole, this.intercom.getPersist('selectedRole'));
-        //   this.selectedRole = this.rolesList[0];
-        //   this.intercom.setPersist('selectedRole', this.rolesList[0]);
-        // }
-
-        this.selectedRole = this.rolesList[0];
-        this.intercom.setPersist("selectedRole", this.rolesList[0]);
-
-        // Will Render the main content
-        if (this.selectedRole.name) {
-          this.updateContent(this.selectedRole.name);
-        }
-        const d = { ...this.selectedRole };
-        // Selecting Role From Sidebar
-        this.onSelectItem(this.selectedRole);
-        this.listOptions = { ...this.listOptions, list: roles };
-        setTimeout(() => {
-          if (Object.keys(d).length > 0) {
-            this.onSelectItem(d);
+          // Will Render the main content
+          if (this.selectedRole.name) {
+            this.updateContent(this.selectedRole.name);
           }
-        }, 1000);
+          const d = { ...this.selectedRole };
+          // Selecting Role From Sidebar
+          this.onSelectItem(this.selectedRole);
+          this.listOptions = { ...this.listOptions, list: roles };
+          setTimeout(() => {
+            if (Object.keys(d).length > 0) {
+              this.onSelectItem(d);
+            }
+          }, 1000);
+        }
       },
       (err) => {
         if (err) {

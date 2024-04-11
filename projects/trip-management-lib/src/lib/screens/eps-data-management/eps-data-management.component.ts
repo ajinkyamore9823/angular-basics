@@ -21,7 +21,6 @@ export class EpsDataManagementComponent implements OnInit {
   @ViewChild('wrapper', { static: true }) wrapper: ElementRef;
   algorithmsList: any;
   selectedDataSetId: any;
-  selectedVehicle: any;
   dRef: any = null;
   CURR_PAGE: 1;
   PAGES = 0;
@@ -60,7 +59,6 @@ export class EpsDataManagementComponent implements OnInit {
    * @param row comment for tslint
    */
   deleteDataSetRow(row: any) {
-    this.selectedVehicle = row.title;
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Vehicle Deletion",
@@ -75,7 +73,7 @@ export class EpsDataManagementComponent implements OnInit {
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.intercom.showToaster('Please wait', `Vehicle deletion in progress !`, TOASTER_TYPES.LOADING, 20);
-        this.epsDataService.deleteVehicleUsingDELETE(this.selectedVehicle).subscribe((resp: any) => {
+        this.epsDataService.deleteVehicleUsingDELETE(row.vehicle_id).subscribe((resp: any) => {
           let successMessage = 'Vehicle deleted successfully !';
           this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
           this.getDataSets();
@@ -138,7 +136,7 @@ export class EpsDataManagementComponent implements OnInit {
       id: row.dataSetId,
       vehicle_id: row.vehicle_id
     };
-    this.router.navigate([`screens/trip-mgmt/eps-upload-data`],
+    this.router.navigate([`screens/data-science/eps-upload-data`],
       {
         queryParams: {
           dataSet: JSON.stringify(dataSet)

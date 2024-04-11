@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { BatteryRangeControllerService } from 'api-lib';
 import { EpsDataService } from '../../service/eps-data.service';
 import { DataTransferService } from '../../service/data-transfer.service';
 
@@ -12,8 +11,6 @@ import { DataTransferService } from '../../service/data-transfer.service';
 })
 export class ElectricPowerSteeringComponent implements OnInit {
 
-  selectedAlgorithm: any = 'LI_ION_BATTERY';
-
   dataSetList: any = [];
   vehicleList: any = [];
   datasetId: any;
@@ -23,64 +20,42 @@ export class ElectricPowerSteeringComponent implements OnInit {
   tabDataManagement = 'Data Management';
   tabExploratoryAnalysis = 'Exploratory Analysis'
   tabModelTraining = 'Model Training';
-  tabPrediction = 'Predictions'
+  tabPrediction = 'Predictions';
   tabStatus = 'Status';
 
   mainContentOptions = {
     tabs: [this.tabDataManagement, this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
   activeSlide = 'Data Management';
-  breadcrumb = 'Vehicle Management > Electric Power Steering > Data Management';
-  pageTitle = 'Data Management'
+  breadcrumb = 'Data Science > Electric Power Steering > Data Management';
+  pageTitle = 'Electric Power Steering';
   routeSubscribe: Subscription;
 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private epsDataService: EpsDataService,
     private dataTransferService: DataTransferService,
   ) { }
 
   ngOnInit(): void {
     this.getVehicleList()
-    // this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Vehicle Management > Electric Power Steering > ' + this.activeSlide;
-        this.pageTitle = this.activeSlide;
+        this.breadcrumb = 'Data Science > Electric Power Steering > ' + this.activeSlide;
+        // this.pageTitle = this.activeSlide;
       }
     })
   }
 
   afterTabSelected(event) {
-    this.router.navigate([`/screens/trip-mgmt/electric-power-steering/${event}`]);
+    this.router.navigate([`/screens/data-science/electric-power-steering/${event}`]);
   }
 
   navigateToAdd() {
-    this.router.navigate([`/screens/trip-mgmt/eps-upload-data`]);
-    // this.router.navigateByUrl(`screens/trip-mgmt/eps-upload-data}`)
-  }
-
-  // To-DO Remove
-  getDataSets() {
-    this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
-      if (response.content.length > 0) {
-        response.content.sort((a, b) => {
-          return b.dateCreated > a.dateCreated ? 1 : -1;
-        });
-      }
-      this.dataSetList = response.content;
-
-      const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
-      if (cachedSelectedDataset) {
-        this.datasetId = cachedSelectedDataset;
-        const obj = this.dataSetList.find((ele: any) => ele.dataSetId === this.datasetId)
-        this.selectedBatteryTitle = obj.title
-      }
-    });
+    this.router.navigate([`/screens/data-science/eps-upload-data`]);
   }
 
   // get all vehicle list for dropdown
@@ -95,14 +70,15 @@ export class ElectricPowerSteeringComponent implements OnInit {
         }
 
         response.forEach(item => {
-          this.vehicleList.push({ title: item['title'], dataSetId: item['title'] });
+          this.vehicleList.push({ title: item['title'], dataSetId: item['vehicle_id'] });
         });
 
         const cachedSelectedDataset = localStorage.getItem('selectedDataset_training_eps');
         if (cachedSelectedDataset) {
           this.datasetId = cachedSelectedDataset;
           const obj = this.vehicleList.find((ele: any) => ele.dataSetId === this.datasetId);
-          this.selectedBatteryTitle = obj?.title;
+          // this.selectedBatteryTitle = obj?.title;
+          this.datasetId = obj?.vehicle_id;
         }
       },
       (error) => {

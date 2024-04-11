@@ -26,7 +26,6 @@ body {
 
 .blue-background {
   background-color: #202B37;
-  border: 1px solid #C5EE00;
   margin-bottom: 25px;
 }
 
@@ -93,7 +92,6 @@ body {
   gap: 10px;
   /* Adjust gap as needed */
   flex-grow: 1;
-  cursor: pointer;
   /* Allow the cards to take up the available space within .cards-wrapper */
 }
 
@@ -108,6 +106,7 @@ body {
   margin-top: 30px;
   margin-right: 20px;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 .card-wrapper-blue-bg .mat-card {

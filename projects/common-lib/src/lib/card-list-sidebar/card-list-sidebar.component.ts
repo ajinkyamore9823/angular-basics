@@ -1,10 +1,9 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { VehicleResourceService } from 'api-lib';
-// import { IntercomService } from 'common-lib';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
-import { Subscription } from 'rxjs';
+import { ActivatedRoute,ParamMap } from '@angular/router';
 
 @Component({
   selector: 'card-list-sidebar',
@@ -18,7 +17,6 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
   showFilter: boolean = false;
   showvehicles: boolean = false;
   showtrips: boolean = false;
-  // @Input() listOptions;
   @Input() listOptions = {
     sortKeys: [],
     sortLabels: [],
@@ -34,58 +32,57 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
   PER_PAGE = 18;
   PAGES = 1;
   searchModel: string;
+  @Input() searchVinModel;
   content = [];
   selectedModule;
   selectedVehicle = {};
-  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
-  medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
-  selectedCustomerSubscription: Subscription;
-  selectedCustomerId;
-  @Output() onGetVehicle: EventEmitter<any> = new EventEmitter<any>();
+  high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219','ZDMGAHRWXKB002218'];
+  medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310','ZDMGAHRWXKB002219'];
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
-    private intercom: IntercomService) { }
+    private intercom: IntercomService,
+    private activatedRoute:ActivatedRoute) { }
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngOnInit(): void {
-
-    console.log("kkkk", this.listOptions)
     this.selectedModule = JSON.parse(this.localStorage.getItem('selectedModule'));
-    console.log("selected model", this.selectedModule)
     if (this.selectedModule === 'trip-mgmt11') {
       this.showtrips = true;
 
     }
     if (this.selectedModule === 'trip-mgmt') {
-      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-        this.selectedCustomerId = data.customerId
-        this.getVehicle();
+      this.showvehicles = true;
+      this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+        if(params.has('fleetId')){
+          const fleetId = params.get('fleetId');
+          this.getVehicleList(fleetId);
+        }else{
+          this.getVehicleList();
+        }
       });
+
+      
     }
   }
 
-  getVehicle() {
-    this.showvehicles = true;
-    this.vehicleResourceService.getVehicleUsingGET(undefined,this.selectedCustomerId).subscribe(response => {
+  getVehicleList(fleetId?: string){
+    
+    this.vehicleResourceService.getVehicleUsingGET(undefined , fleetId ? parseInt(fleetId) : undefined).subscribe(response => {
       this.content = response;
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
-      console.log(response, this);
-      this.onGetVehicle.emit()
-    })
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
-      console.log("kkkkk", this.content)
       if (!this.intercom.getPersist('selectedVehicle')) {
         this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'));
-        console.log("check", this.intercom.getPersist('selectedVehicle') )
       } else {
         this.selectSidebarItem(this.intercom.getPersist('selectedVehicle'))
       }
@@ -100,19 +97,15 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
 
   selectSidebarItem(item) {
-    console.log("iiii", item)
     this.selectedVehicle = item;
     if (this.selectedModule === 'trip-mgmt') {
-      // this.intercom.setPersist('selectedVehicle', item)
       this.localStorage.setItem('selectedVehicle', JSON.stringify(item));
     }
     if (this.selectedModule === 'trip-mgmt11') {
-      // this.intercom.setPersist('selectedVehicle', item)
       this.localStorage.setItem('selectedVehicle', JSON.stringify(item));
     }
     this.listOptions.onSelectItem(item);
-    // console.log('item from bar', item);
-    // console.log('item from bar1', this.selectedItem);
+    
   }
 
   onFilterClicked() {
@@ -217,10 +210,10 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  getBorderColor(vin) {
-    if (this.high.includes(vin)) {
+  getBorderColor(item) {    
+    if (item?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
       return '5px solid #df1e16'
-    } else if (this.medium.includes(vin)) {
+    } else if (item?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
       return '5px solid #ffa400'
     } else {
       return '5px solid #239237'

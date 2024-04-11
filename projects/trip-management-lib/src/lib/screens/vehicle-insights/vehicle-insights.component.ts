@@ -87,7 +87,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
   onVehicleChange(event) {
     this.vehicleId = event.vin
-    this.route.navigateByUrl(`/screens/trip-mgmt/vehicle-insights/${this.vehicleId}`);
+    this.route.navigateByUrl(`/screens/data-science/vehicle-insights/${this.vehicleId}`);
   }
 
 

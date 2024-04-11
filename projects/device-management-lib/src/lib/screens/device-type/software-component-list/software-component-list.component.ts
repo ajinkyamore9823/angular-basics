@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 import { MatDialog } from '@angular/material/dialog';
 
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import { MatTableDataSource } from '@angular/material/table';
-
+import { Subscription } from "rxjs";
 import { event } from 'jquery';
 
 
@@ -22,7 +22,7 @@ import { event } from 'jquery';
   templateUrl: './software-component-list.component.html',
   styleUrls: ['../../device-type.scss'],
 })
-export class SoftwareComponentListComponent implements OnInit {
+export class SoftwareComponentListComponent implements OnInit, OnDestroy {
   public file: any;
   public loading = false;
   public dataSource: any = [];
@@ -35,6 +35,8 @@ export class SoftwareComponentListComponent implements OnInit {
   disableSaveBtn = false;
 
   fileName;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   contentOptions = {
 
@@ -89,8 +91,14 @@ export class SoftwareComponentListComponent implements OnInit {
 
   ) { }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     // this.dataSource = new MatTableDataSource<any>([]);
     this.data = [];
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
@@ -120,6 +128,7 @@ export class SoftwareComponentListComponent implements OnInit {
 
     const uploadReq = {
       blobPath: this.device.deviceTypeName + '/',
+      customerId: this.selectedCustomerId,
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: 'SW_BUNDLE_FILE',
