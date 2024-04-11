@@ -63,12 +63,7 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   afterTabSelected(label) {
-    if (this.driverList > 0) {
       this.activeSlide = label;
-    }
-    else {
-      return false;
-    }
   }
 
   onEditClicked() {
@@ -225,12 +220,7 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   setSelectedOption(option: DriverDetailsOptions) {
-    if (this.driverList > 0) {
       this.activeOption = option;
-    }
-    else {
-      return false;
-    }
   }
 
   setFinalDriverScore(finalScore:string){
