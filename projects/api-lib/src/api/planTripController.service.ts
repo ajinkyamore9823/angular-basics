@@ -34,6 +34,7 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { UpdateTripDetailsRequestDTO } from '../model/updateTripDetailsRequestDTO';
 import { UpdateDriverDetailsRequestDTO } from '../model/updateDriverDetailsRequestDTO';
+import { DeletePlanTripsResponseDTO } from '../model/deletePlanTripsResponseDTO';
 
 
 @Injectable()
@@ -630,6 +631,53 @@ export class PlanTripControllerService {
         return this.httpClient.put<PlanTripResponseDTO>(`${this.basePath}/api/v1/plan/trip/details/${encodeURIComponent(String(tripId))}`,
             tripDetailsRequestDTO,
             {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * To soft-delete planned trips based on multiple trip IDs
+     * 
+     * @param tripIds Comma-separated list of trip IDs to delete
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public deletePlannedTripsByTripIdsUsingDELETE(tripIds: string, observe?: 'body', reportProgress?: boolean): Observable<Array<DeletePlanTripsResponseDTO>>;
+    public deletePlannedTripsByTripIdsUsingDELETE(tripIds: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DeletePlanTripsResponseDTO>>>;
+    public deletePlannedTripsByTripIdsUsingDELETE(tripIds: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DeletePlanTripsResponseDTO>>>;
+    public deletePlannedTripsByTripIdsUsingDELETE(tripIds: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (tripIds === null || tripIds === undefined) {
+            throw new Error('Required parameter tripIds was null or undefined when calling deletePlannedTripsByTripIdsUsingDELETE.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (tripIds !== undefined && tripIds !== null) {
+            queryParameters = queryParameters.set('tripIds', <any>tripIds);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.delete<Array<DeletePlanTripsResponseDTO>>(`${this.basePath}/api/v1/plan/trip/multi-delete`,
+            {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
