@@ -36,6 +36,8 @@ import { TripSuccessPopupComponent } from './components/trip-success-popup/trip-
 import { MatExpansionModule } from '@angular/material/expansion';
 import { EditVehiclesDriverComponent } from './screens/edit-vehicles-driver/edit-vehicles-driver.component';
 import { EditConfirmationPopupComponent } from './components/edit-confirmation-popup/edit-confirmation-popup.component';
+import { DeleteRouteConfirmationComponent } from './components/delete-route-confirmation/delete-route-confirmation.component';
+import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
 
 
 @NgModule({
@@ -48,7 +50,9 @@ import { EditConfirmationPopupComponent } from './components/edit-confirmation-p
     EditTripPlanningComponent,
     EditTripDetailsComponent,
     EditVehiclesDriverComponent,
-    EditConfirmationPopupComponent
+    EditConfirmationPopupComponent,
+    DeleteRouteConfirmationComponent,
+    TripDeleteSuccessComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,
