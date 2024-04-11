@@ -4,6 +4,7 @@ import { VehicleResourceService } from 'api-lib';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { ActivatedRoute,ParamMap } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'card-list-sidebar',
@@ -38,6 +39,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
   selectedVehicle = {};
   high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219','ZDMGAHRWXKB002218'];
   medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310','ZDMGAHRWXKB002219'];
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  @Output() onGetVehicle: EventEmitter<any> = new EventEmitter<any>();
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
@@ -55,23 +59,26 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     }
     if (this.selectedModule === 'trip-mgmt') {
-      this.showvehicles = true;
-      this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-        if(params.has('fleetId')){
-          const fleetId = params.get('fleetId');
-          this.getVehicleList(fleetId);
-        }else{
-          this.getVehicleList();
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        if (data && data?.customerId) {
+          this.selectedCustomerId = data.customerId;
         }
+        this.showvehicles = true;
+        this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+          if (params.has('fleetId')) {
+            const fleetId = params.get('fleetId');
+            this.getVehicleList(fleetId);
+          } else {
+            this.getVehicleList();
+          }
+        });
       });
 
-      
     }
   }
 
   getVehicleList(fleetId?: string){
-    
-    this.vehicleResourceService.getVehicleUsingGET(undefined , fleetId ? parseInt(fleetId) : undefined).subscribe(response => {
+    this.vehicleResourceService.getVehicleUsingGET(undefined, this.selectedCustomerId, fleetId ? parseInt(fleetId) : undefined).subscribe(response => {
       this.content = response;
       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.paginatedContent.length;
@@ -196,19 +203,19 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
   getConnectionColor(item) {
     if (this.selectedModule === 'trip-mgmt') {
-      if (item?.vehicleId === this.selectedVehicle['vehicleId']) {
-        return 'selected-card'
-      } else {
-        return '';
-      }
-    }else if (this.selectedModule === 'trip-mgmt11') {
-      if (item?.tripId === this.selectedVehicle['tripId']) {
-        return 'selected-card'
-      } else {
-        return '';
-      }
+        if (this.selectedVehicle && item?.vehicleId === this.selectedVehicle['vehicleId']) {
+            return 'selected-card';
+        } else {
+            return '';
+        }
+    } else if (this.selectedModule === 'trip-mgmt11') {
+        if (this.selectedVehicle && item?.tripId === this.selectedVehicle['tripId']) {
+            return 'selected-card';
+        } else {
+            return '';
+        }
     }
-  }
+}
 
   getBorderColor(item) {    
     if (item?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
