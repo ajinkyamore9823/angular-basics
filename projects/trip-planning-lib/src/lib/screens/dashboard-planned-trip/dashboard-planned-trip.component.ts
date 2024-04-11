@@ -167,24 +167,17 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
 
-  onDeleteClick(row) {
-    const successPopup = this.dialog.open(PopupComponent, {
+  public onDeleteClick(row) {
+    const dialogRef = this.dialog.open(DeleteRouteConfirmationComponent, {
       data: {
-        title: "Cancel Route",
-        description: 'Do you really want to cancel this route?',
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
-      disableClose: true
+        selectedNoOfVehicle: 1,
+      }
     });
-    successPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Route cancellation in progress !`, TOASTER_TYPES.LOADING, 20);
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
         this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
-          let successMessage = 'Trip cancelled successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.dialog.open(TripDeleteSuccessComponent);
           this.getAllTrips();
         }, (err) => {
           let title = 'Route cancellation Failed';
@@ -195,9 +188,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
-      } else {
       }
-    });
+    })
+
   }
 
   public createRoute() {
