@@ -11,6 +11,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import * as moment_ from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
+import { Subscription } from 'rxjs';
 
 const moment = moment_;
 
@@ -430,6 +431,8 @@ export class GeofenceCreateComponent implements OnInit {
   mapPopup: any;
   mapSearchResults = [];
   shapeType: any;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private router: Router,
@@ -457,6 +460,11 @@ export class GeofenceCreateComponent implements OnInit {
       this.vehicleCols = ['vin'];
     }
 
+
+    ngOnDestroy(): void {
+      this.selectedCustomerSubscription.unsubscribe();
+    }
+  
   ngOnInit(): void {
     this.getDeviceTypes();
     this.fetchMap();
@@ -1665,10 +1673,15 @@ export class GeofenceCreateComponent implements OnInit {
   }
   
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypeOptions = x.content;
-      console.log("device Types", this.deviceTypeOptions);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypeOptions = x.content;
+          console.log("device Types", this.deviceTypeOptions);
+        });
+      }
+    });
   }
 
   afterSelectingAgency(event) {

@@ -13,6 +13,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import * as _ from 'lodash';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -461,6 +462,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   CURR_PAGE = 1;
   PER_PAGE = 18;
   PAGES = 0;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   cancleClicked() {
     this.onCancel();
@@ -595,6 +598,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   changeView(view: string) {
     this.showView = view;
   }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     this.getDeviceTypes();
     this.getActiveFaults();
@@ -611,8 +619,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.deviceType = this.selectedDeviceGroup.deviceType;
     this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
     this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content;
+        });
+      }
     });
     this.editDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
@@ -2131,10 +2144,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   deviceTypes: any = []
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-      console.log("deviceTypes", this.deviceTypes);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log("deviceTypes", this.deviceTypes);
+        });
+      }
+    });
   }
 
   getActiveFaults() {

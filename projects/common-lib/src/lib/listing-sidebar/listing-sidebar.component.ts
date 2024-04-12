@@ -6,6 +6,7 @@ import { IntercomService } from '../services/intercom.service';
 import * as Atlas from 'azure-maps-control';
 import { Router } from '@angular/router';
 import { ShowHideDirective } from '@angular/flex-layout';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
@@ -199,6 +200,14 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   devicesForFilter: any = [];
   devicesFound = 0;
   map: Atlas.Map;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
+
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
   ngOnChanges(changes: SimpleChanges) {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
@@ -1294,10 +1303,15 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   }
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+    this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;
 
-    })
+    });
+  }
+});
   }
 
   conStateChange(type: string, data: any) {

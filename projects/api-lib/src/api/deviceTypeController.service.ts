@@ -72,52 +72,52 @@ export class DeviceTypeControllerService {
     }
 
 
-    /**
+     /**
      * To create a new device type
-     * 
+     * This API endpoint is to create a new device type. It receives the deviceType, deviceTypeName, acronym, protocolId &amp; otaTypeId from request body &amp; validate that fields whether that already exists or not.  If deviceType &amp; deviceTypeName already exists then it throwscustom exception with an appropriate error message and HTTP status as CONFLICT (409). If not then it saved in DB. validation performed on basis of acronym &amp; deviceTypeName length
      * @param deviceTypeRequestDTO deviceTypeRequestDTO
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceType>;
-    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceType>>;
-    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceType>>;
-    public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-        if (deviceTypeRequestDTO === null || deviceTypeRequestDTO === undefined) {
-            throw new Error('Required parameter deviceTypeRequestDTO was null or undefined when calling createDeviceTypeUsingPOST.');
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-            'application/json'
-        ];
-        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
-        if (httpContentTypeSelected != undefined) {
-            headers = headers.set('Content-Type', httpContentTypeSelected);
-        }
-
-        return this.httpClient.post<TblDeviceType>(`${this.basePath}/api/v1/device-types`,
-            deviceTypeRequestDTO,
-            {
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
+     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<TblDeviceType>;
+     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<TblDeviceType>>;
+     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<TblDeviceType>>;
+     public createDeviceTypeUsingPOST(deviceTypeRequestDTO: DeviceTypeRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (deviceTypeRequestDTO === null || deviceTypeRequestDTO === undefined) {
+             throw new Error('Required parameter deviceTypeRequestDTO was null or undefined when calling createDeviceTypeUsingPOST.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+             'application/json'
+         ];
+         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+         if (httpContentTypeSelected != undefined) {
+             headers = headers.set('Content-Type', httpContentTypeSelected);
+         }
+ 
+         return this.httpClient.post<TblDeviceType>(`${this.basePath}/api/v1/device-types`,
+             deviceTypeRequestDTO,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
     /**
      * getDeviceByDeviceType
@@ -207,62 +207,70 @@ export class DeviceTypeControllerService {
         );
     }
 
-    /**
+     /**
      * To get all device types
-     * 
+     * This API endpoint is to get all the existing device types. It receives a page request. It returns the page of all the populated DeviceTypeRespDTO which contains information about the device types.
+     * @param id id
      * @param page Page number of the requested page
      * @param size Size of a page
      * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceTypeRespDTO>;
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceTypeRespDTO>>;
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceTypeRespDTO>>;
-    public getDeviceTypesUsingGET(page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
-
-
-
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
-        if (page !== undefined && page !== null) {
-            queryParameters = queryParameters.set('page', <any>page);
-        }
-        if (size !== undefined && size !== null) {
-            queryParameters = queryParameters.set('size', <any>size);
-        }
-        if (sort) {
-            sort.forEach((element) => {
-                queryParameters = queryParameters.append('sort', <any>element);
-            })
-        }
-
-        let headers = this.defaultHeaders;
-
-        // to determine the Accept header
-        let httpHeaderAccepts: string[] = [
-            '*/*'
-        ];
-        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        if (httpHeaderAcceptSelected != undefined) {
-            headers = headers.set('Accept', httpHeaderAcceptSelected);
-        }
-
-        // to determine the Content-Type header
-        const consumes: string[] = [
-        ];
-
-        return this.httpClient.get<PageOfDeviceTypeRespDTO>(`${this.basePath}/api/v1/device-types`,
-            {
-                params: queryParameters,
-                withCredentials: this.configuration.withCredentials,
-                headers: headers,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
+     public getDeviceTypesUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfDeviceTypeRespDTO>;
+     public getDeviceTypesUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfDeviceTypeRespDTO>>;
+     public getDeviceTypesUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfDeviceTypeRespDTO>>;
+     public getDeviceTypesUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (id === null || id === undefined) {
+             throw new Error('Required parameter id was null or undefined when calling getDeviceTypesUsingGET.');
+         }
+ 
+ 
+ 
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (id !== undefined && id !== null) {
+             queryParameters = queryParameters.set('id', <any>id);
+         }
+         if (page !== undefined && page !== null) {
+             queryParameters = queryParameters.set('page', <any>page);
+         }
+         if (size !== undefined && size !== null) {
+             queryParameters = queryParameters.set('size', <any>size);
+         }
+         if (sort) {
+             sort.forEach((element) => {
+                 queryParameters = queryParameters.append('sort', <any>element);
+             })
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<PageOfDeviceTypeRespDTO>(`${this.basePath}/api/v1/device-types/customer-id`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+ 
     /**
      * getHardwareComponentsForDeviceType
      * 

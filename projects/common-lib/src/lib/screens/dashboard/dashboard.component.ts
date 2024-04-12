@@ -5,6 +5,7 @@ import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
 import * as moment_ from 'moment';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 const moment = moment_;
 
@@ -310,6 +311,8 @@ export class DashboardComponent implements OnInit {
   showMenu = false;
   showC = false;
   selectedDate = moment();
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   showCalender() {
     this.showC = !this.showC;
@@ -317,6 +320,10 @@ export class DashboardComponent implements OnInit {
 
   afterDateSelected(date) {
     this.selectedDate = date;
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngOnInit(): void {
@@ -337,20 +344,25 @@ export class DashboardComponent implements OnInit {
     }
     this.interCom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
     this.totalDevice = '67,394';
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
-      let devicetype = this.localStorageService.getItem('dashboardDeviceType')
-      if(devicetype !== null){
-        devicetype = JSON.parse(devicetype)['deviceType'];
-        this.afterSelectingDeviceType(devicetype);
-        this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == devicetype)];  
+    this.selectedCustomerSubscription = this.interCom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content;
+          let devicetype = this.localStorageService.getItem('dashboardDeviceType')
+          if (devicetype !== null) {
+            devicetype = JSON.parse(devicetype)['deviceType'];
+            this.afterSelectingDeviceType(devicetype);
+            this.activeDeviceType = this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == devicetype)];
+          }
+
+          if (this.activeDeviceType === null || this.activeDeviceType === undefined) {
+            this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
+          }
+          this.interCom.setPersist('dashboardDeviceType', this.activeDeviceType);
+          console.log('active device selected', this.activeDeviceType);
+        });
       }
-      
-      if (this.activeDeviceType === null || this.activeDeviceType === undefined) {
-        this.activeDeviceType = this.activeDeviceType = this.deviceTypeOptions[0];
-      }
-      this.interCom.setPersist('dashboardDeviceType', this.activeDeviceType);
-      console.log('active device selected', this.activeDeviceType);
     });
     // data assigend to pie graph
     Object.assign(this, { single1 });

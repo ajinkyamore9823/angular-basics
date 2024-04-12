@@ -906,11 +906,16 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-      console.log('deviceTypes', this.deviceTypes);
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId,1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log('deviceTypes', this.deviceTypes);
 
-    })
+        });
+      }
+    });
   }
 
   getDeviceGroups() {

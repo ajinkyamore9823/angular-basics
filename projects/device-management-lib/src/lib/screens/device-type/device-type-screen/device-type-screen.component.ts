@@ -3,7 +3,7 @@ import { DeviceTypeControllerService, ContentDataMappingResourceService, Package
 import { IntercomService, MenuService, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
-import { Subject } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { DataSource } from '@angular/cdk/collections';
 import { DatePipe } from '@angular/common';
@@ -122,6 +122,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   showEditDeviceButton= false;
   authorities: any;
   viewPermission:string = UserAuthority.DEVICE.VIEW_ALL_DEVICES;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   selectedTab(tab) {
     this.activeTab = tab;
@@ -227,6 +229,10 @@ export class DeviceTypeScreenComponent implements OnInit {
     this.searchFile = ''
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     this.breadHeight = this.intercom.getPersist('breadHeight');
 
@@ -245,24 +251,24 @@ export class DeviceTypeScreenComponent implements OnInit {
       //this.updateComponents('software-component');
     });
     this.setUpSoftwareComponents();
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      console.log('RESP: ', resp.content);
-      const content = resp.content.map(d => {
-        return {
-          ...d,
-          showPending: d.status != null && d.status["initHwCompStatus"] === "AVAILABLE" && d.status["initSwCompStatus"] === "AVAILABLE" ? false : true
-        };
-      });
-      this.listOptions = { ...this.listOptions, list: content };
-      this.deviceTypeListData = content;
-      if (this.intercom.getPersist('selectedDevice')) {
-        this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
+          console.log('RESP: ', resp.content);
+          const content = resp.content.map(d => {
+            return {
+              ...d,
+              showPending: d.status != null && d.status["initHwCompStatus"] === "AVAILABLE" && d.status["initSwCompStatus"] === "AVAILABLE" ? false : true
+            };
+          });
+          this.listOptions = { ...this.listOptions, list: content };
+          this.deviceTypeListData = content;
+          if (this.intercom.getPersist('selectedDevice')) {
+            this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
+          }
+        });
       }
-      // else{
-
-      //   this.intercom.setPersist('selectedDevice', content[0]);
-      // }
-      // this.intercom.selectedDevice.next(resp.content[0]);
     });
     this.intercom.setSelectedModule('device-mgmt');
   }

@@ -4,6 +4,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
 import * as moment_ from 'moment';
+import { Subscription } from 'rxjs';
+import { IntercomService } from 'common-lib';
 
 const moment = moment_;
 
@@ -28,7 +30,8 @@ const moment = moment_;
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges {
-  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
+  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService,    private intercom: IntercomService,
+  ) { }
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
 
@@ -63,6 +66,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
   deviceTypeOptions = [];
   showC = false;
   selectedDate = null;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
@@ -101,6 +106,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
     console.log('date from shared1',this.newConfigTblPkgForm.controls.selectedDate.value);
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
   ngOnInit(): void {
     this.newConfigTblPkgForm = new FormGroup({
       swName: new FormControl(null),
@@ -112,7 +120,10 @@ export class SharedTableComponent implements OnInit, OnChanges {
     this.fileName = this.fileData;
     this.formData.title = this.fileName;//this.dataSource.data[0]['CONFIGURATION PACKAGE MANIFEST FILENAME'];
     console.log('Form title used', this.formData.title, this.deviceType);
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+    this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId,1, 1000).subscribe((resp: any) => {
       console.log('resp', resp);
       this.deviceTypeOptions = [...resp.content];
       this.deviceTypeOptions[this.deviceTypeOptions.findIndex(d => d['deviceType'] == this.deviceType)];
@@ -122,6 +133,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
       //   this.deviceType = this.deviceType;
       // }
     });
+  }
+});
     this.showC = false;
   }
   updateUser() { }

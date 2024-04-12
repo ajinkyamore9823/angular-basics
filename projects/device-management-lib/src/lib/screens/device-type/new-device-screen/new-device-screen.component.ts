@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { ProtocolDTO } from 'api-lib/model/protocolDTO';
 import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
 import { DeviceManagementLibService } from '../../../device-management-lib.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-new-device-screen',
@@ -49,6 +50,13 @@ export class NewDeviceScreenComponent implements OnInit {
   ];
 
   selectedOTAOption = 'Select';
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
   }
@@ -74,7 +82,8 @@ export class NewDeviceScreenComponent implements OnInit {
         'deviceType': this.getformControls().deviceType.value,
         'deviceTypeName': this.getformControls().deviceTypeName.value,
         'otaTypeId': this.selectedOTAId,
-        'protocolId': this.selectedProtocolId 
+        'protocolId': this.selectedProtocolId ,
+        'customerId':this.selectedCustomerId
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
         this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
@@ -86,7 +95,8 @@ export class NewDeviceScreenComponent implements OnInit {
           initConfigStatus: resp.initConfigStatus,
           acronym: resp.acronym,
           protocolId: this.selectedProtocolId, 
-          otaTypeId: this.selectedOTAId 
+          otaTypeId: this.selectedOTAId ,
+          customerId:this.selectedCustomerId
         };
         this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
@@ -121,6 +131,9 @@ export class NewDeviceScreenComponent implements OnInit {
     return v;
   }
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     this.deviceManagementService.getProtocolList().subscribe(
       protocolNames => {
         console.log("hii");

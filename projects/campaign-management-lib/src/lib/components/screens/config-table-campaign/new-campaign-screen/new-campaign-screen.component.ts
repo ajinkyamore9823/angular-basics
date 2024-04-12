@@ -433,6 +433,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   selectedGateArray: any;
   arrayPositions = [];
   selectedArrayPosition: any;
+ 
 
   constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
     , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
@@ -839,11 +840,16 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-      console.log('deviceTypes', this.deviceTypes);
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log('deviceTypes', this.deviceTypes);
 
-    })
+        });
+      }
+    });
   }
 
   getActiveFaults() {
