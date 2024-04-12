@@ -966,13 +966,13 @@ th.mat-header-cell {
     padding: 0 5px !important;
   }
   
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
-    border-top-width: 0 !important;
-  }
+  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
+  //   border-top-width: 0 !important;
+  // }
   
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
-    border-top-width: 0 !important;
-  }
+  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
+  //   border-top-width: 0 !important;
+  // }
   
   ::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
     margin-top: 10px !important;
@@ -986,6 +986,15 @@ th.mat-header-cell {
     width: 40% !important;
     // padding: 20px 20px 40px 300px;
     margin: 40px auto;
+  }
+
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+    top: 10px !important;
+    width: calc(50% - 12px);
+    color: #fff;
   }
   
   // stepper css end
