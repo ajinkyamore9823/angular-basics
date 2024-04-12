@@ -117,13 +117,14 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
     this.getTripDetailsByTripId(this.data.tripId);
-    this.getMasterFilter();
+    
     this.getVinList();
     // this.getDriverList();
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data && data?.customerId) {
         this.selectedCustomerId = data.customerId;
+        this.getMasterFilter();
         this.getDriverList();
       }
     });
@@ -410,7 +411,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
   getMasterFilter() {
 
-    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res: any) => {
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET(this.selectedCustomerId).subscribe((res: any) => {
       this.allFilterNameArray = [];
       res.vehicleFilterDetails.forEach(ele => {
         let obj = {

@@ -61,13 +61,23 @@ export class FilterVehiclesResourceService {
     /**
      * Master api to get all available vehicle filters
      * 
+     * @param customerId customerId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllAvailableVehicleFiltersUsingGET(observe?: 'body', reportProgress?: boolean): Observable<VehicleFiltersResponseDTO>;
-    public getAllAvailableVehicleFiltersUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleFiltersResponseDTO>>;
-    public getAllAvailableVehicleFiltersUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleFiltersResponseDTO>>;
-    public getAllAvailableVehicleFiltersUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllAvailableVehicleFiltersUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<VehicleFiltersResponseDTO>;
+    public getAllAvailableVehicleFiltersUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleFiltersResponseDTO>>;
+    public getAllAvailableVehicleFiltersUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleFiltersResponseDTO>>;
+    public getAllAvailableVehicleFiltersUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllAvailableVehicleFiltersUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
 
         let headers = this.defaultHeaders;
 
@@ -86,6 +96,7 @@ export class FilterVehiclesResourceService {
 
         return this.httpClient.get<VehicleFiltersResponseDTO>(`${this.basePath}/api/v1/vehicle/filter/details`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

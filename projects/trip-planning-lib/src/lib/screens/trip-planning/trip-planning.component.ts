@@ -128,16 +128,18 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
-    this.getMasterFilter();
     this.getVinList();
     // this.getDriverList();
+    // this.getMasterFilter();
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data && data?.customerId) {
         this.selectedCustomerId = data.customerId;
         this.getDriverList();
+        this.getMasterFilter();
       }
     });
+    
   }
 
   createForm() {
@@ -840,7 +842,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   getMasterFilter() {
 
-    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res: any) => {
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET(this.selectedCustomerId).subscribe((res: any) => {
       this.allFilterNameArray = [];
       res.vehicleFilterDetails.forEach(ele => {
         let obj = {
