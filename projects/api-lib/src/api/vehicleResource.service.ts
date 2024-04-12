@@ -515,6 +515,7 @@ export class VehicleResourceService {
      * Get One or All Vehicles
      * 
      * @param assetIdList assetIdList
+     * @param customerId customerId
      * @param fleetId fleetId
      * @param page Page number of the requested page
      * @param size Size of a page
@@ -523,14 +524,17 @@ export class VehicleResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
-    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus: string = 'desc', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
-
+    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
+    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
+    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
+    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (assetIdList !== undefined && assetIdList !== null) {
             queryParameters = queryParameters.set('assetIdList', <any>assetIdList);
+        }
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
         }
         if (fleetId !== undefined && fleetId !== null) {
             queryParameters = queryParameters.set('fleetId', <any>fleetId);
@@ -549,9 +553,9 @@ export class VehicleResourceService {
         if (sortByFaultStatus !== undefined && sortByFaultStatus !== null) {
             queryParameters = queryParameters.set('sortByFaultStatus', <any>sortByFaultStatus);
         }
-
+ 
         let headers = this.defaultHeaders;
-
+ 
         // to determine the Accept header
         let httpHeaderAccepts: string[] = [
             '*/*'
@@ -560,11 +564,11 @@ export class VehicleResourceService {
         if (httpHeaderAcceptSelected != undefined) {
             headers = headers.set('Accept', httpHeaderAcceptSelected);
         }
-
+ 
         // to determine the Content-Type header
         const consumes: string[] = [
         ];
-
+ 
         return this.httpClient.get<Array<TblVehicle>>(`${this.basePath}/api/v1/vehicle/get`,
             {
                 params: queryParameters,

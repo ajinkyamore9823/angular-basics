@@ -26,6 +26,10 @@ export interface GeofenceConfigurationRequestDTO {
      */
     coverageValue: number;
     /**
+     * customerId
+     */
+    customerId: number;
+    /**
      * yyyy-MM-dd HH:mm:ss
      */
     endDate?: string;
