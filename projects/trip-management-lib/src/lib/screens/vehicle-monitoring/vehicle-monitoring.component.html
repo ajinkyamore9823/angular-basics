@@ -51,7 +51,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{
                           selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
-                          || 'NA'}}</div>
+                          || ''}}</div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -77,7 +77,7 @@
                           Trips</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ content.length}}</div>
+                          {{ selectedVehicle? content.length : 0 }}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">View
@@ -117,7 +117,7 @@
                         <div style="display: -webkit-box;">
                           <div
                             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                            {{ 5 }}</div>
+                            {{selectedVehicle? 5 : 0}}</div>
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">View
                             Trips</span>
@@ -133,7 +133,7 @@
                         </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{content.length * 45.4 }} </div>
+                          {{selectedVehicle? content.length * 45.4 : 0}} </div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -181,6 +181,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="faultArray.length > 0">
                       <div *ngFor="let item of faultArray" class="w-100">
                         <div class="card-data-div">
 
@@ -200,8 +201,9 @@
                           </div>
                         </div>
                       </div>
+                    </ng-container>
 
-                      <div class="w-100" *ngIf="!faultArray.length">
+                      <div class="w-100" *ngIf="faultArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
@@ -233,6 +235,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="vehicleHealthArray.length > 0">
                       <div *ngFor="let item of vehicleHealthArray" class="w-100">
                         <div class="card-data-div">
 
@@ -250,8 +253,9 @@
                           </div>
                         </div>
                       </div>
+                    </ng-container>
 
-                      <div class="w-100" *ngIf="!vehicleHealthArray.length">
+                      <div class="w-100" *ngIf="vehicleHealthArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
@@ -284,6 +288,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="resolutionArray.length > 0">
                       <div *ngFor="let item of resolutionArray" class="w-100">
                         <div class="card-data-div custom-padding">
 
@@ -315,8 +320,9 @@
                           </div>
                         </div>
                       </div>
+                    </ng-container>
 
-                      <div class="w-100" *ngIf="!resolutionArray.length">
+                      <div class="w-100" *ngIf="resolutionArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
@@ -348,7 +354,7 @@
                     style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px; cursor: pointer;">
                     View Vehicles on Map </div>
                   <div class="map-container-ota-group" style="padding-right:45px;">
-                    <div id="vehicleLocationMap"></div>
+                    <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
                   </div>
                 </div>
               </div>

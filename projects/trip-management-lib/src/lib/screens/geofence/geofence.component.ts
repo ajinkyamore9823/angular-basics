@@ -418,7 +418,7 @@ export class GeofenceComponent implements OnInit {
 
     // this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
     this.getVehicleList();
-    this.getAllGeofences();
+    // this.getAllGeofences();
     this.getAllTimezones();
     this.setAllGeofences();
 
@@ -463,6 +463,7 @@ export class GeofenceComponent implements OnInit {
   }
 
   setDefaultGeofenceDetails() {
+    this.geoFenceList = [];
     this.listOptions = {
       ...this.listOptions,
       list: []
@@ -583,6 +584,7 @@ export class GeofenceComponent implements OnInit {
         this.setDefaultGeofenceDetails();
       }
     }, (err) => {
+      this.setDefaultGeofenceDetails();
       let title = 'GeoFence Fetch Failed';
       let desc = `GeoFence details fetch failed due to "${err?.error?.detail}"`;
       if (err.status === 403) {
