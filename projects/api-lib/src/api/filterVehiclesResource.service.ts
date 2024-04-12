@@ -104,22 +104,26 @@ export class FilterVehiclesResourceService {
             }
         );
     }
-
     /**
-     * getFilteredVehiclesList
-     * 
-     * @param filterCriteria filterCriteria
-     * @param page Page number of the requested page
-     * @param searchString searchString
-     * @param size Size of a page
-     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public getFilteredVehiclesListUsingPOST(filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfFilteredVehiclesResponseDTO>;
-    public getFilteredVehiclesListUsingPOST(filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfFilteredVehiclesResponseDTO>>;
-    public getFilteredVehiclesListUsingPOST(filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfFilteredVehiclesResponseDTO>>;
-    public getFilteredVehiclesListUsingPOST(filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+         * getFilteredVehiclesList
+         * 
+         * @param customerId customerId
+         * @param filterCriteria filterCriteria
+         * @param page Page number of the requested page
+         * @param searchString searchString
+         * @param size Size of a page
+         * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+         * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+         * @param reportProgress flag to report request and response progress.
+         */
+    public getFilteredVehiclesListUsingPOST(customerId: number, filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfFilteredVehiclesResponseDTO>;
+    public getFilteredVehiclesListUsingPOST(customerId: number, filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfFilteredVehiclesResponseDTO>>;
+    public getFilteredVehiclesListUsingPOST(customerId: number, filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfFilteredVehiclesResponseDTO>>;
+    public getFilteredVehiclesListUsingPOST(customerId: number, filterCriteria: VehicleFilterCriteriaRequestDTO, page?: number, searchString?: string, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getFilteredVehiclesListUsingPOST.');
+        }
 
         if (filterCriteria === null || filterCriteria === undefined) {
             throw new Error('Required parameter filterCriteria was null or undefined when calling getFilteredVehiclesListUsingPOST.');
@@ -129,7 +133,10 @@ export class FilterVehiclesResourceService {
 
 
 
-        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
         if (page !== undefined && page !== null) {
             queryParameters = queryParameters.set('page', <any>page);
         }

@@ -118,7 +118,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     this.createForm();
     this.getTripDetailsByTripId(this.data.tripId);
     
-    this.getVinList();
+    // this.getVinList();
     // this.getDriverList();
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -126,6 +126,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         this.selectedCustomerId = data.customerId;
         this.getMasterFilter();
         this.getDriverList();
+        this.getVinList()
       }
     });
 
@@ -396,7 +397,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       filterCriteria: filterCriteriaFinalStr,
     }
 
-    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
+    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(this.selectedCustomerId,reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
       this.rows = res.content;
       this.PAGES = res.totalPages;
       this.totalDataSize = res.totalElements;
