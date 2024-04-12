@@ -434,8 +434,8 @@ export class GeofenceCreateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
 
-  selectedCustomerSubscription: Subscription;
-  selectedCustomerId;
+  // selectedCustomerSubscription: Subscription;
+  // selectedCustomerId;
   
   constructor(
     private router: Router,
@@ -496,9 +496,9 @@ export class GeofenceCreateComponent implements OnInit {
     });
   }
 
-  ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
-  }
+  // ngOnDestroy(): void {
+  //   this.selectedCustomerSubscription.unsubscribe();
+  // }
 
   ngAfterViewInit() {
     //Set stepper header width
