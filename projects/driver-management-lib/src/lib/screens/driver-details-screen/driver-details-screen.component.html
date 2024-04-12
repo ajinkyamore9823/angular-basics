@@ -116,25 +116,25 @@
         <br />
         <ng-container [ngSwitch]="activeOption">
           <lib-trips-details-screen
-            [driverId]="selectedDriver.driverId"
+            [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'TRIP'"
           >
           </lib-trips-details-screen>
           <lib-vehicles-used-screen
-            [driverId]="selectedDriver.driverId"
+            [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'VEHICLES'"
           >
           </lib-vehicles-used-screen>
           <lib-driver-score-breakup
-            [driverId]="selectedDriver.driverId"
+            [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'SCORE'"
           ></lib-driver-score-breakup>
           <lib-faults-details
-            [driverId]="selectedDriver.driverId"
+            [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'FAULTS'"
           ></lib-faults-details>
           <lib-alert-details-screen
-            [driverId]="selectedDriver.driverId"
+            [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'ALERTS'"
           >
           </lib-alert-details-screen>
@@ -151,12 +151,7 @@
                 <div class="flex-row align-items-center" style="height: 100%">
                   <div class="cell-icon">
                     <div class="user-fab fab-lg" style="flex-shrink: 0">
-                      {{
-                        getProfileLetters(
-                          selectedDriver?.firstName,
-                          selectedDriver?.lastName
-                        )
-                      }}
+                      {{ driverList.length > 0 ? getProfileLetters(selectedDriver?.firstName,selectedDriver?.lastName) : ''}}
                     </div>
                   </div>
 
@@ -166,13 +161,13 @@
                     <label class="data-label">Driver Name:</label>
 
                     <label style="font-size: 12px; color: #dadde0">{{
-                      selectedDriver?.login
+                      driverList.length > 0 ? selectedDriver?.login : ''
                     }}</label>
                     <h3
                       title="{{ selectedDriver?.driverName }}"
                       class="data-value"
                     >
-                      {{ selectedDriver?.driverName }}
+                      {{ driverList.length > 0 ? selectedDriver?.driverName : '' }}
                     </h3>
                   </div>
                 </div>
@@ -195,7 +190,7 @@
                   >
                     <label class="data-label">Customer:</label>
                     <h3 class="data-value">
-                      {{ selectedDriver?.customerName }}
+                      {{ driverList.length > 0 ? selectedDriver?.customerName : '' }}
                     </h3>
                   </div>
                 </div>
@@ -214,7 +209,7 @@
                   >
                     <label class="data-label">Role:</label>
                     <h3 title="{{ selectedDriver?.role }}" class="data-value">
-                      {{ selectedDriver?.role }}
+                      {{ driverList.length > 0 ? selectedDriver?.role : '' }}
                     </h3>
                   </div>
                 </div>
@@ -238,7 +233,7 @@
                 >
                   <label class="data-label">Email:</label>
                   <h3 class="data-value">
-                    {{ selectedDriver?.emailId || "NA" }}
+                    {{ driverList.length > 0 ? selectedDriver?.emailId || "NA" : '' }}
                   </h3>
                 </div>
               </div>
@@ -257,7 +252,7 @@
                 >
                   <label class="data-label">Phone:</label>
                   <h3 class="data-value">
-                    {{ selectedDriver?.phoneNumber || "NA" }}
+                    {{ driverList.length > 0 ? selectedDriver?.phoneNumber || "NA" : '' }}
                   </h3>
                 </div>
               </div>
@@ -286,7 +281,7 @@
                 >
                   <label class="data-label">Account Status:</label>
                   <h3 class="data-value">
-                    {{ selectedDriver?.status }}
+                    {{ driverList.length > 0 ? selectedDriver?.status : '' }}
                   </h3>
                 </div>
               </div>
@@ -306,10 +301,7 @@
                 >
                   <label class="data-label">Date of Creation:</label>
                   <h3 class="data-value">
-                    {{
-                      selectedDriver?.createdDate
-                        | date : "MMM d, y, h:mm:ss a" || "NA"
-                    }}
+                    {{ driverList.length > 0 ? (selectedDriver?.createdDate | date : "MMM d, y, h:mm:ss a" || "NA") : ''}}
                   </h3>
                 </div>
               </div>

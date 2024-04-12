@@ -133,11 +133,19 @@
                 </div>
               </div>
 
-              <div class="col-3 add-stop-button-div">
+              <!-- <div class="col-3 add-stop-button-div">
                 <button class="kamp-secondary-button h-45" (click)="onAddStopsBtnClick()">
                   Add stops
                 </button>
                 <button class="kamp-secondary-button h-45" (click)="openMapView()">
+                  Map view
+                </button>
+              </div> -->
+
+              <div class="col-3" style="margin-top: 20px;">
+                <button mat-flat-button class="btn-view-car" 
+                       [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
+                       (click)="openMapView()">
                   Map view
                 </button>
               </div>
@@ -232,14 +240,14 @@
             </div>
 
 
-            <div class="map-view-button-div">
+            <!-- <div class="map-view-button-div">
                 <button class="kamp-secondary-button add-stop-button h-45" (click)="onAddStopsBtnClick()">
                   Add stops
                 </button>
                 <button class="kamp-primary-button assign-route-button h-45" (click)="assignRouteClick()">
                   Assign Route
                 </button>
-            </div>
+            </div> -->
           </div>
 
 

@@ -515,6 +515,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   faultCount: number;
   enableTrackingPermission: string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
   SearchTextVin;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
@@ -551,6 +554,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onEditClicked() {
     this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
   }
+  
 
 
   ngOnInit(): void {
@@ -566,31 +570,65 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.breadHeight = this.intercom.getPersist('breadHeight');
       const fleetId = params.get('fleetId');
 
-
-
-      this.vehicleResourceService.getVehicleUsingGET(undefined,fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
-        let vehicle = resp.filter(item => item.vin === vin)
-        this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-        this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-
-
-        this.listOptions = {
-          ...this.listOptions,
-          list: resp
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        if(data && data?.customerId){
+        this.selectedCustomerId = data.customerId;
+        this.refreshData();
+        this.getVehicles(vin, this.selectedCustomerId, fleetId);
         }
-        setTimeout(() => {
-          this.SearchTextVin = vin;        
-        }, 1000);
-
-        this.subscribeToVehicleLocation()
-
-        setTimeout(() => {
-          this.loadVehicleLocationMap();
-        }, 3000);
       });
+
+
+      // this.vehicleResourceService.getVehicleUsingGET(undefined, this.selectedCustomerId , fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
+      //   let vehicle = resp.filter(item => item.vin === vin)
+      //   this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      //   this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+
+
+      //   this.listOptions = {
+      //     ...this.listOptions,
+      //     list: resp
+      //   }
+      //   setTimeout(() => {
+      //     this.SearchTextVin = vin;        
+      //   }, 1000);
+
+      //   this.subscribeToVehicleLocation()
+
+      //   setTimeout(() => {
+      //     this.loadVehicleLocationMap();
+      //   }, 3000);
+      // });
 
     });
   }
+
+  public getVehicles(vin, customerId, fleetId?: string) {
+    this.vehicleResourceService.getVehicleUsingGET(undefined, customerId, fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
+      let vehicle = resp.filter(item => item.vin === vin)
+      this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+      this.listOptions = {
+        ...this.listOptions,
+        list: resp
+      }
+      setTimeout(() => {
+        this.SearchTextVin = vin;
+      }, 1000);
+
+      this.subscribeToVehicleLocation()
+
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 3000);
+    });
+  }
+  
+  vehicleChange(){
+    const vin = this.intercom.getPersist('selectedVIN');
+    this.getVehicles(vin, this.selectedCustomerId);
+  }
+
   faluts() {
 
   }
@@ -840,7 +878,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
   onSelectItem(event) {
-    this.chasis_no = event.chassisNo;
+    this.chasis_no = event?.chassisNo;
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
@@ -1195,6 +1233,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //       });
     //   }
     // });
+    if (this.selectedVehicle && this.selectedVehicle['vin']){
     if (this.selectedVehicle['vin'] != undefined) {
       this.trackDeviceControllerService.subscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
       })
@@ -1216,6 +1255,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         });
     }
   }
+}
 
   afterSelectingTimePeriod(event) {
     this.getToFromDates(event);
@@ -1747,16 +1787,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   unSubscribeLiveLocation(): void {
+    if (this.selectedVehicle && this.selectedVehicle['vin']){
     if (this.selectedVehicle['vin'] !== undefined) {
       this.trackDeviceControllerService.unSubscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
       })
     }
     this.topicSubscription.unsubscribe();
   }
+  }
 
   ngOnDestroy(): void {
 
     this.unSubscribeLiveLocation();
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   handleMsg(msg: any): void {
@@ -1787,18 +1830,24 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       return '4px solid #239237'
     }
   }
+
   getVehicleType(vin) {
-    if (this.high.includes(vin)) {
-      return 'Fuel'
-    } else {
-      return 'Battery'
-    }
+    if (this.selectedVehicle) {
+      if (this.high.includes(vin)) {
+        return 'Fuel'
+      } else {
+        return 'Battery'
+      }
+    } 
   }
+
   getBatteryFuelVal(vin) {
-    if (this.high.includes(vin)) {
-      return 200 - this.content?.length + ' km remaining'
-    } else {
-      return 50 - this.content?.length + '% remaining'
+    if (this.selectedVehicle) {
+      if (this.high.includes(vin)) {
+        return 200 - this.content?.length + ' km remaining'
+      } else {
+        return 50 - this.content?.length + '% remaining'
+      }
     }
   }
 

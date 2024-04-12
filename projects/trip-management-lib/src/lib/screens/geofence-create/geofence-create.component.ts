@@ -434,6 +434,9 @@ export class GeofenceCreateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  
   constructor(
     private router: Router,
     private _formBuilder: FormBuilder, 
@@ -469,6 +472,12 @@ export class GeofenceCreateComponent implements OnInit {
     this.getDeviceTypes();
     this.fetchMap();
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    //customer Id integration
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+        this.selectedCustomerId = data.customerId;
+      }
+    });
     this.editPageOpen = this.checkEditPageOpen();
     if(this.editPageOpen) {
       this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
@@ -485,6 +494,10 @@ export class GeofenceCreateComponent implements OnInit {
         this.showVehicleMenu = false;
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngAfterViewInit() {
@@ -1425,7 +1438,8 @@ export class GeofenceCreateComponent implements OnInit {
           geofenceShapeJson: this.mapShapeJSON,
           location: location,
           zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
-          mapThemeStyle: this.selectedMapStyle // added theme style
+          mapThemeStyle: this.selectedMapStyle, // added theme style
+          customerId: this.selectedCustomerId,
 
         }
         this.updateGeoFenceConfigDetails(requestJSON);
@@ -1445,7 +1459,8 @@ export class GeofenceCreateComponent implements OnInit {
           startDate: startDate,
           violationType: this.getFormattedDropdownValue('violation', this.selectedViolationTypeOption),
           zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
-          mapThemeStyle: this.selectedMapStyle // added theme style
+          mapThemeStyle: this.selectedMapStyle, // added theme style
+          customerId: this.selectedCustomerId,
         }
         this.saveGeoFenceConfigDetails(requestJSON);
       }
@@ -1725,7 +1740,7 @@ export class GeofenceCreateComponent implements OnInit {
 
   createFilterCriteria(){
     let filter = {
-      "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}}]}`
+      "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomerId}}]}`
     }
     const queryParms = []
       if(this.filterCriteriaForDevices.deviceTypeId){
@@ -1778,7 +1793,7 @@ export class GeofenceCreateComponent implements OnInit {
 
     if(queryParms.length) {
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryParms}]}`
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomerId}},${queryParms}]}`
       }
     }
     return filter;

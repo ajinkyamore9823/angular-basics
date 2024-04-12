@@ -918,76 +918,88 @@ th.mat-header-cell {
 
 //stepper CSS
 
+.trip-planning-stepper {
 
-.fa {
-  font: normal normal normal 22px/1 FontAwesome !important;
-}
-
-
-::ng-deep .mat-step-icon-content {
-  display: flex;
-}
-
-::ng-deep .mat-step-header .mat-step-label {
-  color: rgba(202, 197, 197, 0.54)
-}
-
-::ng-deep .mat-step-header .mat-step-icon {
-  color: rgba(202, 197, 197, 0.54);
-  background-color: transparent;
-}
-
-::ng-deep .mat-step-header .mat-step-icon-state-done,
-.mat-step-header .mat-step-icon-state-edit {
-  background-color: transparent !important;
-  color: #007CBB;
-
-  +.mat-step-label {
-    color: #007CBB !important;
+  .fa {
+    font: normal normal normal 22px/1 FontAwesome !important;
   }
-}
-
-::ng-deep .mat-step-header .mat-step-icon-selected {
-  background-color: transparent !important;
-  color: #007CBB;
-
-  +.mat-step-label {
-    color: #007CBB !important;
+  
+  
+  ::ng-deep .mat-step-icon-content {
+    display: flex;
   }
+  
+  ::ng-deep .mat-step-header .mat-step-label {
+    color: rgba(202, 197, 197, 0.54)
+  }
+  
+  ::ng-deep .mat-step-header .mat-step-icon {
+    color: rgba(202, 197, 197, 0.54);
+    background-color: transparent;
+  }
+  
+  ::ng-deep .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: transparent !important;
+    color: #007CBB;
+  
+    +.mat-step-label {
+      color: #007CBB !important;
+    }
+  }
+  
+  ::ng-deep .mat-step-header .mat-step-icon-selected {
+    background-color: transparent !important;
+    color: #007CBB;
+  
+    +.mat-step-label {
+      color: #007CBB !important;
+    }
+  }
+  
+  ::ng-deep .mat-step-text-label {
+    color: #FFF !important;
+  }
+  
+  ::ng-deep .mat-horizontal-stepper-header {
+    pointer-events: none !important;
+    padding: 0 5px !important;
+  }
+  
+  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
+  //   border-top-width: 0 !important;
+  // }
+  
+  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
+  //   border-top-width: 0 !important;
+  // }
+  
+  ::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+    margin-top: 10px !important;
+  }
+  
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
+    padding: 5px 0 0 0 !important;
+  }
+  
+  ::ng-deep .mat-horizontal-stepper-header-container {
+    width: 40% !important;
+    // padding: 20px 20px 40px 300px;
+    margin: 40px auto;
+  }
+
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+    top: 10px !important;
+    width: calc(50% - 12px);
+    color: #fff;
+  }
+  
+  // stepper css end
 }
 
-::ng-deep .mat-step-text-label {
-  color: #FFF !important;
-}
-
-::ng-deep .mat-horizontal-stepper-header {
-  pointer-events: none !important;
-  padding: 0 5px !important;
-}
-
-::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
-  border-top-width: 0 !important;
-}
-
-::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
-  border-top-width: 0 !important;
-}
-
-::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
-  margin-top: 10px !important;
-}
-
-::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
-  padding: 5px 0 0 0 !important;
-}
-
-::ng-deep .mat-horizontal-stepper-header-container {
-  width: 40% !important;
-  // padding: 20px 20px 40px 300px;
-  margin: 40px auto;
-}
-
-// stepper css end
 
 
 .add-stop-button-div {
@@ -1039,6 +1051,7 @@ th.mat-header-cell {
 
   .map-route-container {
     width: 70%;
+    min-height: 500px;
 
     .round-border {
       border-radius: 8px;

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
@@ -12,6 +12,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { MatStepper } from "@angular/material/stepper";
 import { TripSuccessPopupComponent } from "../../components/trip-success-popup/trip-success-popup.component";
+import { Subscription } from "rxjs";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -27,7 +28,7 @@ declare let FullscreenControl;
     },
   ],
 })
-export class TripPlanningComponent implements OnInit {
+export class TripPlanningComponent implements OnInit, OnDestroy {
 
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
@@ -109,6 +110,8 @@ export class TripPlanningComponent implements OnInit {
   stopsArrAssign = [];
   filterOptions=['Car'];
   selectedFilterOption=this.filterOptions[0];
+  public selectedCustomerId;
+  public selectedCustomerSubscription: Subscription;
   
   constructor(
     private intercom: IntercomService,
@@ -125,10 +128,19 @@ export class TripPlanningComponent implements OnInit {
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
     this.createForm();
-    this.getMasterFilter();
-    this.getVinList();
-    this.getDriverList();
+    // this.getVinList();
+    // this.getDriverList();
+    // this.getMasterFilter();
 
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.selectedCustomerId = data.customerId;
+        this.getDriverList();
+        this.getMasterFilter();
+        this.getVinList();
+      }
+    });
+    
   }
 
   createForm() {
@@ -669,7 +681,7 @@ export class TripPlanningComponent implements OnInit {
       filterCriteria: filterCriteriaFinalStr,
     }
 
-    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
+    this.filterVehiclesResourceService.getFilteredVehiclesListUsingPOST(this.selectedCustomerId,reqObj, this.CURR_PAGE - 1, this.searchText?.length ? this.searchText : undefined, this.selectedPageSize).subscribe(res => {
       this.rows = res.content;
       this.PAGES = res.totalPages;
       this.totalDataSize = res.totalElements;
@@ -831,7 +843,7 @@ export class TripPlanningComponent implements OnInit {
 
   getMasterFilter() {
 
-    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET().subscribe((res: any) => {
+    this.filterVehiclesResourceService.getAllAvailableVehicleFiltersUsingGET(this.selectedCustomerId).subscribe((res: any) => {
       this.allFilterNameArray = [];
       res.vehicleFilterDetails.forEach(ele => {
         let obj = {
@@ -867,7 +879,7 @@ export class TripPlanningComponent implements OnInit {
   }
 
   getDriverList() {
-    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+    this.driverScoreControllerService.getDriverDetailsUsingGET(this.selectedCustomerId).subscribe(res => {
       this.driverList = res;
       this.driverListOriginal = res;
     })
@@ -934,5 +946,9 @@ export class TripPlanningComponent implements OnInit {
   onFilterSelection(selectedVal){
     this.selectedFilterOption=selectedVal;
     console.log(this.selectedFilterOption);
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 }

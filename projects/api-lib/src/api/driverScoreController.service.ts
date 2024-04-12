@@ -270,15 +270,25 @@ export class DriverScoreControllerService {
     }
 
     /**
-     * Get All Driver details
-     * 
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public getDriverDetailsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<DriverDetailsDTO>>;
-    public getDriverDetailsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DriverDetailsDTO>>>;
-    public getDriverDetailsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DriverDetailsDTO>>>;
-    public getDriverDetailsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    * Get All Driver details
+    * 
+    * @param customerId customerId
+    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+    * @param reportProgress flag to report request and response progress.
+    */
+    public getDriverDetailsUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<DriverDetailsDTO>>;
+    public getDriverDetailsUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<DriverDetailsDTO>>>;
+    public getDriverDetailsUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<DriverDetailsDTO>>>;
+    public getDriverDetailsUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getDriverDetailsUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
 
         let headers = this.defaultHeaders;
 
@@ -297,6 +307,7 @@ export class DriverScoreControllerService {
 
         return this.httpClient.get<Array<DriverDetailsDTO>>(`${this.basePath}/api/v1/driver/all`,
             {
+                params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
