@@ -5,6 +5,7 @@ import { IntercomService, COMPONENT_STATE, TOASTER_TYPES, UserAuthority,} from '
 import { Utility } from '../../utility';
 import { DriverDetailsOptions } from '../../enums/driver-details.enum';
 import { DriverDetailsDTO, DriverScoreControllerService } from 'api-lib';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -28,6 +29,9 @@ export class DriverDetailsScreenComponent implements OnInit {
   faultCount;
 
   tripCount;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  driverList: any;
 
   constructor(
     private intercom: IntercomService,
@@ -59,7 +63,7 @@ export class DriverDetailsScreenComponent implements OnInit {
   }
 
   afterTabSelected(label) {
-    this.activeSlide = label;
+      this.activeSlide = label;
   }
 
   onEditClicked() {
@@ -74,10 +78,15 @@ export class DriverDetailsScreenComponent implements OnInit {
     this.intercom.setSelectedModule('driver-mgmt');
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedDriver = this.intercom.getPersist('selectedDriver');
-    this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
-      this.getDriverList(this.selectedCustomer);
-    }
+    // this.selectedCustomer = this.intercom.getPersist('selectedCustomer');    
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+      this.selectedCustomerId = data.customerId;
+      // if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
+        this.getDriverList();
+      }
+      // }
+    });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -86,6 +95,10 @@ export class DriverDetailsScreenComponent implements OnInit {
       }
     });
 
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   onSelectedItem(customer) {
@@ -122,7 +135,7 @@ export class DriverDetailsScreenComponent implements OnInit {
     if (Array.isArray(user)) {
       return
     }
-    if (user.driverId) {
+    if (user?.driverId) {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;
         this.intercom.setPersist('selectedDriver', user);
@@ -133,13 +146,14 @@ export class DriverDetailsScreenComponent implements OnInit {
     }
   }
 
-  getDriverList(customer: any) {
-    if (!customer || !customer.customerId) {
-      return;
-    }
-    this.driverService.getDriverDetailsUsingGET()
+  getDriverList() {
+    // if (!customer || !customer.customerId) {
+      // return;
+    // }
+    this.driverService.getDriverDetailsUsingGET(this.selectedCustomerId)
     .subscribe({
       next:(driverList:DriverDetailsDTO[]) => {
+        this.driverList = driverList;
         if(!driverList || driverList.length === 0){
           this.selectSidebarItem({});
         }
@@ -205,12 +219,12 @@ export class DriverDetailsScreenComponent implements OnInit {
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
 
-  setSelectedOption(option:DriverDetailsOptions){
-    this.activeOption = option;
+  setSelectedOption(option: DriverDetailsOptions) {
+      this.activeOption = option;
   }
 
   setFinalDriverScore(finalScore:string){
-    this.finalDriverScore = finalScore;
+    this.finalDriverScore = this.driverList.length > 0 ? finalScore : 0 ;
   }
 
 
@@ -218,12 +232,11 @@ export class DriverDetailsScreenComponent implements OnInit {
     this.driverService.getDriverStatsByDriverIdUsingGET(this.selectedDriver.driverId).subscribe(res => {
       const score = (res.driverScore / 10).toFixed(1);
       this.setFinalDriverScore(score);
-
-      this.tripCount = res.tripCount;
-      this.vehicleCount = res.vehiclesCount;
-      this.AlertCount = res.alertCount;
-      this.totalDistance = res.totalDist.toFixed(2);
-      this.faultCount = res.faultCount;
+      this.tripCount = this.driverList.length > 0 ? res.tripCount : 0 ;
+      this.vehicleCount = this.driverList.length > 0 ? res.vehiclesCount : 0;
+      this.AlertCount =  this.driverList.length > 0 ? res.alertCount : 0;
+      this.totalDistance = this.driverList.length > 0 ? res.totalDist.toFixed(2) : 0;
+      this.faultCount =  this.driverList.length > 0 ? res.faultCount : 0;
     })  
   }
 

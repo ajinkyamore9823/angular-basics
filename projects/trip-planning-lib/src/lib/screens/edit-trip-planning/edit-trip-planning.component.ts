@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -11,7 +12,7 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
   styleUrls: ['./edit-trip-planning.component.scss']
 })
 
-export class EditTripPlanningComponent implements OnInit {
+export class EditTripPlanningComponent implements OnInit, OnDestroy {
 
   public mainContentOptions = {
     tabs: ['Route Name']
@@ -32,6 +33,8 @@ export class EditTripPlanningComponent implements OnInit {
   public driverListOriginal = [];
   public driverSearchText;
   public enableUpdateButton = false;
+  public selectedCustomerId;
+  public selectedCustomerSubscription: Subscription;
 
   // table config
   public CURR_PAGE = 1;
@@ -63,7 +66,12 @@ export class EditTripPlanningComponent implements OnInit {
 
   public ngOnInit(): void {
     this.getTripDetailsByTripId(this.data.tripId);
-    this.getDriverList();
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.selectedCustomerId = data.customerId;
+        this.getDriverList();
+      }
+    });
   }
 
 
@@ -107,7 +115,7 @@ export class EditTripPlanningComponent implements OnInit {
   }
 
   public getDriverList() {
-    this.driverScoreControllerService.getDriverDetailsUsingGET().subscribe(res => {
+    this.driverScoreControllerService.getDriverDetailsUsingGET(this.selectedCustomerId).subscribe(res => {
       this.driverList = res;
       this.driverListOriginal = res;
     })
@@ -240,5 +248,9 @@ export class EditTripPlanningComponent implements OnInit {
       ['/screens/trip-planning/edit-vehicles-driver'],
       { queryParams: reqData }
     );
+  }
+
+  public ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
 }

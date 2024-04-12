@@ -11,6 +11,7 @@ import { DeviceControllerService, VehicleResourceService, GeofenceConfigControll
 import { Utility } from '../../utility';
 import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqDTO';
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
+import { Subscription } from 'rxjs';
 declare var require: any
 const moment = require('moment-timezone');
 
@@ -373,6 +374,8 @@ export class GeofenceComponent implements OnInit {
   editGeofencePermission:string = UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG;
   createGeofencePermission:string = UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG;
   deletePermission:string = UserAuthority.GEOFENCE.DELETE_GEOFENCE_CONFIG;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private router: Router,
@@ -405,9 +408,17 @@ export class GeofenceComponent implements OnInit {
     this.intercom.setSelectedModule('geofence');
     this.intercom.setPersist('selectedGeofence', {});
 
+    //customer Id integration
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+      this.selectedCustomerId = data.customerId;
+      this.getAllGeofences();
+      }
+    });
+
     // this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
     this.getVehicleList();
-    this.getAllGeofences();
+    // this.getAllGeofences();
     this.getAllTimezones();
     this.setAllGeofences();
 
@@ -422,6 +433,10 @@ export class GeofenceComponent implements OnInit {
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
   }
   
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   getAllTimezones() {
     moment.tz.names().forEach(data => this.timezoneOptions.push({ name: data }));
   }
@@ -448,6 +463,7 @@ export class GeofenceComponent implements OnInit {
   }
 
   setDefaultGeofenceDetails() {
+    this.geoFenceList = [];
     this.listOptions = {
       ...this.listOptions,
       list: []
@@ -501,7 +517,7 @@ export class GeofenceComponent implements OnInit {
   }
   // All data of geofence map
   setAllGeofences() {
-    this.geofenceConfigControllerService.getAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
+    this.geofenceConfigControllerService.getAllNonDeletedGeofenceConfigurationUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
       const allgeofenceList = resp;
       allgeofenceList.forEach(dataa => {
         let geoId = dataa.geofenceId;
@@ -561,13 +577,14 @@ export class GeofenceComponent implements OnInit {
   }
 
   getAllGeofences() {
-    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
-      if (resp && resp.length) {
+    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
+      if (resp && resp?.length) {
         this.setGeofenceDetails(resp);
       } else {
         this.setDefaultGeofenceDetails();
       }
     }, (err) => {
+      this.setDefaultGeofenceDetails();
       let title = 'GeoFence Fetch Failed';
       let desc = `GeoFence details fetch failed due to "${err?.error?.detail}"`;
       if (err.status === 403) {
