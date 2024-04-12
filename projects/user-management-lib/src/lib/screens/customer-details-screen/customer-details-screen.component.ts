@@ -1174,6 +1174,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
         this.intercom.setPersist('selectionCustomer', customerDetails);
+        customer['contactNo']= customerDetails?.contactNo;
         this.updateCustomerContent(customer);
       });
     } else {
@@ -1614,6 +1615,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
+      console.log("customers",this.selectionCustomer)
       this.getRefDataForKey(this.activeSlide);
     });
   }
