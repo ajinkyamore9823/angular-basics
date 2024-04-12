@@ -17,12 +17,12 @@
 
     <div class="trip-details">
       <div class="trip-title">
-        Trip Details
+        Route Details
         <img (click)="goToEditTripDetails()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
        </div>
       <div class="details-section remove-bottom-border">
         <div class="section-inner remove-left-border">
-          <span>Trip Name</span>
+          <span>Route Name</span>
           <p>{{tripDetails?.tripName}}</p>
         </div>
         <div class="section-inner">
@@ -34,17 +34,17 @@
           <p>{{tripDetails?.destination?.location}}</p>
         </div>
         <div class="section-inner remove-border-right">
-          <span>Trip Status</span>
+          <span>Route Status</span>
           <p>{{tripDetails?.tripStatus}}</p>
         </div>
       </div>
       <div class="details-section">
         <div class="section-inner remove-left-border">
-          <span>Trip Start Date</span>
+          <span>Route Start Date</span>
           <p>{{tripDetails?.tripStartTime | date : "medium"}}</p>
         </div>
         <div class="section-inner">
-          <span>Trip End Date</span>
+          <span>Route End Date</span>
           <p>{{tripDetails?.tripEndTime === null ? '-' : tripDetails?.tripEndTime | date : "medium"}}</p>
         </div>
         <div class="section-inner">
@@ -59,7 +59,7 @@
       <div class="divider"></div>
       <div class="trip-title mt-20">
         Vehicles & Drivers
-        <!-- <img class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
+        <img (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
       </div>
 
       <div class="table-container">

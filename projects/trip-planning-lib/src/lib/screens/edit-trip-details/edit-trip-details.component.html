@@ -4,33 +4,36 @@
 
     <div class="tab-outer-area">
       <div class="tab-inner-area">
-        <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-        <button class="submit-button" (click)="saveEditTripDetails()"> Save </button>
+        <button *ngIf="isMapView" class="kamp-secondary-button" (click)="closeMapView()">
+          Back
+        </button>
+        <button *ngIf="!isMapView" class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
+        <button *ngIf="!isMapView" class="submit-button" (click)="saveEditTripDetails()"> Save </button>
       </div>
       <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
         [activeSlide]="activeSlide">
       </tabs>
     </div>
 
-    <div class="border-div">
+    <div *ngIf="!isMapView" class="border-div">
       <div class="form-section">
         <form [formGroup]="vehicleForm">
           <div class="form-wrapper">
             <div class="button-div">
               <div class="col-3">
-                <label for="trip_name">Trip Name</label>
+                <label for="trip_name">Route Name</label>
                 <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control" type="text"
                   autocomplete="off">&nbsp;
-                  <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError" 
-                         style="font-size: 12px; line-height: 41ppx;" 
+                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError"
+                  style="font-size: 12px; line-height: 41ppx;" 
                          class="form-text text-danger">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
-                 </small>
+                </small>
               </div>
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">Trip date & time</label>
+                  <label class="row-title">Start route date & time</label>
 
                   <div class="input-group " 
                        (click)="showFromCalendar()" 
@@ -51,18 +54,18 @@
                     <img src="assets/img/calender.svg" alt="" />
                   </div>
 
-                  <calender #fromDateTime [(show)]="showCal" [inputDateFromComponent]="fromDate"
+                  <calender #fromDateTime [(show)]="showCal" [inputDateFromComponent]="fromDate" 
                             (afterDateSelected)="afterDateSelected($event)"
-                            [isCompValid]="isCompValid" 
+                    [isCompValid]="isCompValid" 
                             description="Are you sure for selecting the trip date & time for trip?"
-                            style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
+                    style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
                   </calender>
                 </div>
               </div>
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">Trip End date & time</label>
+                  <label class="row-title">End route date & time</label>
 
                   <div class="input-group " 
                        (click)="showFromCalendarForReturn()" 
@@ -81,11 +84,11 @@
                     <img src="assets/img/calender.svg" alt="" />
                   </div>
 
-                <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
-                            (afterDateSelected)="afterDateSelectedForEnd($event)" 
+                  <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
+                    (afterDateSelected)="afterDateSelectedForEnd($event)" 
                             [isCompValid]="isCompValidReturn"
-                            description="Are you sure for selecting the trip date & time for trip?" 
-                            style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
+                    description="Are you sure for selecting the trip date & time for trip?"
+                    style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
                   </calender>
                 </div>
               </div>
@@ -95,10 +98,13 @@
 
               <div class="map-search-input col-3">
                 <label for="mapSearchInputPickUp">Start location</label>
-                <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
-                  class="location-input-container" />
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                    class="location-input-container" />
+                </div>
                 <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError"
-                       style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
+                  style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg}}
                 </small>
                 <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
@@ -111,10 +117,13 @@
 
               <div class="map-search-input col-3">
                 <label for="mapSearchInputDrop">Destination</label>
-                <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
-                  class="location-input-container" />
-                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError" 
-                       style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                    class="location-input-container" />
+                </div>
+                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError"
+                  style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg}}
                 </small>
                 <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
@@ -124,45 +133,132 @@
                 </div>
               </div>
 
-              <div class="col-3" style="align-self: flex-start;">
-                <button mat-flat-button class="btn-view-car map-button" (click)="loadAllGeofenceMap(); snav4.toggle()">
+              <div class="col-3 add-stop-button-div">
+                <button class="kamp-secondary-button h-45" (click)="onAddStopsBtnClick()">
+                  Add stops
+                </button>
+                <button class="kamp-secondary-button h-45" (click)="openMapView()">
                   Map view
                 </button>
               </div>
-
+            </div>
+            <div class="trip-inp-div-no-center">
+              <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
+                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
+                    class="location-input-container" />
+                </div>
+                <div #resultList class="location-list-box" *ngIf="item.options?.length">
+                  <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
+                    {{item.name}}
+                  </div>
+                </div>
+              </div>
             </div>
 
           </div>
         </form>
       </div>
     </div>
-  </section>
-</base-layout>
+
+    <div class="border-div fix-screen-height" *ngIf="isMapView">
+      <form [formGroup]="vehicleForm">
+        <div class="map-view-container">
+          <div class="map-loc-input-container">
+            <div>
+              <span class="one-way-label">One way assign route</span>
+            </div>
+            <div class="map-view-input">
+              <div class="map-search-input col-10">
+                <label for="mapSearchInputPickUp">Start location</label>
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                    class="location-input-container" />
+                </div>
+
+                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
+                  {{
+                  errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
+                </small>
+                <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
+                  <div *ngFor="let item of mapSearchResultsPickUp" (click)="onPickUpSelect(item)" class="search-item">
+                    {{item.name}}
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="map-search-input col-10">
+                <label for="mapSearchInputDrop">Destination</label>
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                    class="location-input-container" />
+                </div>
+                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
+                  {{
+                  errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg
+                  }}
+                </small>
+                <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
+                  <div *ngFor="let item of mapSearchResultsDrop" (click)="onDropSelect(item)" class="search-item">
+                    {{item.name}}
+                  </div>
+                </div>
+              </div>
 
 
-<div class="col-md-12">
-  <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
-    <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 1322px;">
-      <mat-nav-list>
-        <div id="test2">
-          <div class="devices-count" style="display: flex;justify-content: space-between;">
-            <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
-              Trip Location Details</h2>
-            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
-              [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
-              <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
-            </button>
-          </div>
-          <div id="geofenceMap" class="py-2 mt-4"
-            style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
-            <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
-              <div id="allgeofenceMap"></div>
+              <div class="map-search-input col-10" *ngFor="let item of stopsArr; let ind = index">
+                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
+                <div>
+                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
+                  <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
+                    class="location-input-container" />
+                </div>
+
+                <div #resultList class="location-list-box" *ngIf="item.options?.length">
+                  <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
+                    {{item.name}}
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="map-view-button-div">
+                <button class="kamp-secondary-button add-stop-button h-45" (click)="onAddStopsBtnClick()">
+                  Add stops
+                </button>
+                <button class="kamp-primary-button assign-route-button h-45" (click)="assignRouteClick()">
+                  Assign Route
+                </button>
             </div>
           </div>
-        </div>
 
-      </mat-nav-list>
-    </mat-sidenav>
-  </mat-sidenav-container>
-</div>
+
+          <div class="map-route-container">
+            <div class="map-label">
+              <span> Map </span>
+            </div>
+            <div id="allgeofenceMap" class="round-border"></div>
+            <div class="trip-distance">
+              Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance |
+              number
+              : '1.0-2'}} KM
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </div>
+
+
+  </section>
+</base-layout>
