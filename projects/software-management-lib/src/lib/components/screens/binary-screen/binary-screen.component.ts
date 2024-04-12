@@ -241,11 +241,16 @@ handleDateSelection(selectedDate: Date) {
   }
 
   getAllDevices() {
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content.map((option: any) => ({
-        ...option,
-        deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
-      }));
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content.map((option: any) => ({
+            ...option,
+            deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
+          }));
+        });
+      }
     });
   }
 

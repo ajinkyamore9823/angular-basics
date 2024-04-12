@@ -7,9 +7,10 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 import { DeviceTypeControllerService } from 'api-lib';
 
-import { emailValidator, ErrorHandlingService } from 'common-lib';
+import { emailValidator, ErrorHandlingService, IntercomService } from 'common-lib';
 
 import * as moment_ from 'moment';
+import { Subscription } from 'rxjs';
 
 
 
@@ -113,7 +114,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
 
 
-  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService) { }
+  constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService,    private intercom: IntercomService,
+  ) { }
 
 
 
@@ -295,6 +297,8 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
 
   selectedTime = null;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
 
 
@@ -518,7 +522,9 @@ export class SharedTableComponent implements OnInit, OnChanges {
 
 
 
-
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
 
 
@@ -557,17 +563,21 @@ export class SharedTableComponent implements OnInit, OnChanges {
     console.log("datasource>>>>>>>>>>.", this.dataSource)
 
 
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
 
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 1000).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content.map((option: any) => ({
 
-      this.deviceTypeOptions = resp.content.map((option: any) => ({
+            ...option,
 
-        ...option,
+            deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
 
-        deviceOptions: option.deviceType + '  -  ' + option.deviceTypeName + '  -  ' + option.protocolSupport.protocolName,
+          }));
 
-      }));
-
+        });
+      }
     });
 
 

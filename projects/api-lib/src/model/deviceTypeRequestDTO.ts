@@ -12,6 +12,10 @@
 
 
 export interface DeviceTypeRequestDTO { 
-    deviceType?: string;
-    deviceTypeName?: string;
+    acronym: string;
+    customerId: number;
+    deviceType: string;
+    deviceTypeName: string;
+    otaTypeId: number;
+    protocolId: number;
 }

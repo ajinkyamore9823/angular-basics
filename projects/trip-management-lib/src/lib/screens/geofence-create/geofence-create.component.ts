@@ -431,9 +431,11 @@ export class GeofenceCreateComponent implements OnInit {
   mapPopup: any;
   mapSearchResults = [];
   shapeType: any;
-
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+
+  // selectedCustomerSubscription: Subscription;
+  // selectedCustomerId;
   
   constructor(
     private router: Router,
@@ -461,6 +463,11 @@ export class GeofenceCreateComponent implements OnInit {
       this.vehicleCols = ['vin'];
     }
 
+
+    ngOnDestroy(): void {
+      this.selectedCustomerSubscription.unsubscribe();
+    }
+  
   ngOnInit(): void {
     this.getDeviceTypes();
     this.fetchMap();
@@ -489,9 +496,9 @@ export class GeofenceCreateComponent implements OnInit {
     });
   }
 
-  ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
-  }
+  // ngOnDestroy(): void {
+  //   this.selectedCustomerSubscription.unsubscribe();
+  // }
 
   ngAfterViewInit() {
     //Set stepper header width
@@ -1681,10 +1688,15 @@ export class GeofenceCreateComponent implements OnInit {
   }
   
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypeOptions = x.content;
-      console.log("device Types", this.deviceTypeOptions);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypeOptions = x.content;
+          console.log("device Types", this.deviceTypeOptions);
+        });
+      }
+    });
   }
 
   afterSelectingAgency(event) {
