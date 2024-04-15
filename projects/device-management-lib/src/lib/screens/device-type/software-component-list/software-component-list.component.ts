@@ -159,16 +159,20 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
           }
         }).subscribe(
           data => {
+            let selectedCustomer = this.intercom.getPersist('selectedCustomer');
+            console.log(this.dataSource.data[0]['VERSION NUMBER']);
+          
             const payload = {
               applyCampaign: false,
               fileUploadRequestUuid: x.uuid,
               title: this.file.name.slice(0, this.file.name.indexOf(".zip")),
               filename: this.file.name,
               jobType: 'SW_BUNDLE_PARSER',
-              version: this.swVersion,
+              version: this.dataSource.data[0]['VERSION NUMBER'],
               deviceType: this.selectedDevice.deviceType,
               initialConfig: true,
-              description: "Initial Device Type Configuration"
+              description: "Initial Device Type Configuration",
+              customerId:selectedCustomer?.customerId
             };
             console.log(data);
             this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe(
