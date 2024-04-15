@@ -159,9 +159,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
           }
         }).subscribe(
           data => {
-            let selectedCustomer = this.intercom.getPersist('selectedCustomer');
-            console.log(this.dataSource.data[0]['VERSION NUMBER']);
-          
+            let selectedCustomer = this.intercom.getPersist('selectedCustomer');          
             const payload = {
               applyCampaign: false,
               fileUploadRequestUuid: x.uuid,
@@ -174,7 +172,6 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
               description: "Initial Device Type Configuration",
               customerId:selectedCustomer?.customerId
             };
-            console.log(data);
             this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe(
               (d => {
                 uploadingPopup.close();
