@@ -71,6 +71,10 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
+
+    console.log('***************** -> ',this.navItems);
+    
+
   }
 
   checkLocalStorage(item) {
