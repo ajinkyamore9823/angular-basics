@@ -81,7 +81,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
     if (this.forSoftware) {
       this.dataSource = this.processSW(this.dataSource);
     } else {
-      this.process(this.dataSource);
+      if(this.dataSource){
+        this.process(this.dataSource);
+      }
     }
     if (typeof this.openedElement === 'number') {
       this.expandedElement = this.openedElement;
