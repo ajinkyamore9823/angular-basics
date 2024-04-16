@@ -128,7 +128,12 @@
   }
 }
 
-::placeholder{
-	color: #909090;
+input::placeholder {
+	color: #546271 !important;
+	opacity: 1;
+}
+
+textarea::placeholder {
+	color: #546271 !important;
 	opacity: 1;
 }
