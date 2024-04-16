@@ -166,11 +166,11 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
               title: this.file.name.slice(0, this.file.name.indexOf(".zip")),
               filename: this.file.name,
               jobType: 'SW_BUNDLE_PARSER',
-              version: this.dataSource.data[0]['VERSION NUMBER'],
+              version: this.swVersion,
               deviceType: this.selectedDevice.deviceType,
               initialConfig: true,
               description: "Initial Device Type Configuration",
-              customerId:selectedCustomer?.customerId
+              customerId:selectedCustomer?.customerId,
             };
             this.fileUploadResource.createBackendJobEntryUsingPOST(payload as any, this.device.deviceTypeId).subscribe(
               (d => {
