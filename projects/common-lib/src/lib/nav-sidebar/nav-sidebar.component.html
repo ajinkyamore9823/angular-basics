@@ -25,12 +25,12 @@
     <div *ngIf="!openSidebarBool" class="sidebar-open-close-btn-area" (click)="openSideBar()">
       <span class="material-icons">density_medium</span>
     </div>
-    <div *ngIf="openSidebarBool" class="sidebar-open-close-btn-area" (click)="closeSideBar()">
+    <div *ngIf="openSidebarBool" class="sidebar-open-close-btn-area" (click)="closeSideBar();sideNavBar.closeAll();">
       <span class="material-icons">close</span>
       <span class="sidebar-close-btn">Close</span>
     </div>
     
-    <cdk-accordion class="example-accordion" [ngClass]="{'open-sidebar': openSidebarBool}">
+    <cdk-accordion class="example-accordion" [ngClass]="{'open-sidebar': openSidebarBool}" #sideNavBar="cdkAccordion">
       
       <cdk-accordion-item *ngFor="let group of navItems; let index = index;" #accordionItem="cdkAccordionItem"
         class="example-accordion-item" role="button" tabindex="0" [attr.id]="'accordion-header-' + index"

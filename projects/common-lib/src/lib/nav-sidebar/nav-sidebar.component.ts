@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from '../services/intercom.service';
 import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
 import { MenuService } from '../services/menu.service';
+import { CdkAccordion } from '@angular/cdk/accordion';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -18,7 +19,7 @@ export class NavSidebarComponent implements OnInit {
   navItems: any = [];
   showMenuForDashboard: boolean = false;
   openSidebarBool = false;
-
+  // @ViewChild(CdkAccordion) cdkSideNav = CdkAccordion;
   constructor(
     private intercom: IntercomService,
     public router: Router,
