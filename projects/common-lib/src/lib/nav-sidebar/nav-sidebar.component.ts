@@ -17,6 +17,7 @@ export class NavSidebarComponent implements OnInit {
   children: any = [];
   navItems: any = [];
   showMenuForDashboard: boolean = false;
+  openSidebarBool = false;
 
   constructor(
     private intercom: IntercomService,
@@ -52,6 +53,7 @@ export class NavSidebarComponent implements OnInit {
         mode: group.menuGroupId,
         tooltip: group.toolTip,
         img: group.imageUrl,
+        menu_name: group.groupName,
         showMenu: false,
         onClick: () => { },
         children: group.menuItems.map((menuItem) => {
@@ -99,6 +101,14 @@ export class NavSidebarComponent implements OnInit {
         item.showMenu = false;
       }
     });
+  }
+
+  openSideBar() {
+    this.openSidebarBool = true;
+  }
+
+  closeSideBar() {
+    this.openSidebarBool = false;
   }
 
 }

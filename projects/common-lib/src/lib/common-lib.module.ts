@@ -95,6 +95,7 @@ import { MultiSelectTableVehicleComponent } from './multi-select-table-vehicle/m
 import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.component';
 import { DirectivesModule } from './directives/directives.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
+import { CdkAccordionModule } from '@angular/cdk/accordion';
 
 
 @NgModule({
@@ -196,7 +197,8 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     MatDividerModule,
     NgbModule,
     NgxDatatableModule,
-    DirectivesModule
+    DirectivesModule,
+    CdkAccordionModule
   ],
   exports: [
     // DefaultModalComponent,
