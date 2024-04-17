@@ -924,6 +924,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
+    this.selectedTripDetails ={};
   }
 
   getActiveFaultData(vehicleData) {
