@@ -152,7 +152,6 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
-        console.log('selectedUser from -->',this.selectedUser);
         //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {
