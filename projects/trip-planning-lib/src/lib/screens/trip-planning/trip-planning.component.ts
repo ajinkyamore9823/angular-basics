@@ -201,7 +201,6 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(e) {
-    console.log(e);
   }
 
   onJourneyTypeChange(event) {
@@ -349,13 +348,20 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
 
-  onAddStopsBtnClick(){
+  onAddStopsBtnClick() {
+    if (this.stopsArr.length === 4) {
+      return false;
+    }
     let obj = {
-      position:{},
-      name:'',
-      options:[],
+      position: {},
+      name: '',
+      options: [],
     }
     this.stopsArr.push(obj);
+  }
+
+  public deleteStop(index) {
+    this.stopsArr.splice(index, 1);
   }
 
 
@@ -458,7 +464,6 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
     let query;
     let ele:any = document.getElementById(`mapSearchInput-${ind}`)
-    console.log(ele.value);
     query = ele.value;
 
     if (!query) {
@@ -954,7 +959,6 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   onFilterSelection(selectedVal){
     this.selectedFilterOption=selectedVal;
-    console.log(this.selectedFilterOption);
   }
 
   ngOnDestroy(): void {
