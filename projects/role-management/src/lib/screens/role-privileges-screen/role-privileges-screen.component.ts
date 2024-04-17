@@ -8,6 +8,7 @@ import {
   PopupComponent,
   MenuService,
   UserAuthority,
+  TOASTER_TYPES,
 } from "common-lib";
 import { Subscription } from "rxjs";
 
@@ -130,7 +131,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
           if (err.status === 403) {
             title = "Access Denied";
             desc =
-              "Your current role doesn’t have permission to perform the respective role please contact the administrator";
+              "Your current role doesn't have permission to perform the respective role please contact the administrator";
           }
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
@@ -165,7 +166,15 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onEditClicked() {
-    this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+    if(this.selectedRole?.id){
+      this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+    }else{
+      this.intercom.showToaster(
+        "Error",
+        "No role available to edit",
+        TOASTER_TYPES.ERROR
+      );
+    }
   }
 
   afterTabSelected(label) {
