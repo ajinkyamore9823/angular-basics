@@ -168,6 +168,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   softwareManifestDataSource = new MatTableDataSource<any>();
   hardwareManifestDataSource = [];
 
+  selectedCustomerSubscription: Subscription;
+
   softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
   updateSoftwareItems = [{
     stepName: 'Download accepted',
@@ -279,7 +281,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.deviceGroupDevice = false;
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         console.log('response for device based on status', resp);
@@ -1367,6 +1369,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   getNeighbouringDevices() {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService, DeviceControllerService, ReferenceDataFilesControllerService, } from 'api-lib';
 import { IntercomService, MenuService, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
@@ -14,7 +14,7 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./device-type-screen.component.scss'],
   // providers:[ReferenceDataFilesControllerService]
 })
-export class DeviceTypeScreenComponent implements OnInit {
+export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   filteredContents: any;
   activeSlide: string;
   isLatestView: boolean = false;

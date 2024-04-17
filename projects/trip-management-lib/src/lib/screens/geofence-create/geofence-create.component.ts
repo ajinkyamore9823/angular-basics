@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input, OnDestroy } from '@angular/core';
 import {FormBuilder, FormGroup, FormControl, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
@@ -43,7 +43,7 @@ declare let FullscreenControl;
   ],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class GeofenceCreateComponent implements OnInit {
+export class GeofenceCreateComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') private myStepper: MatStepper;
   @ViewChild('dgnShape') elShape: any;
   @ViewChild('dgnViolation') elViolation: any;

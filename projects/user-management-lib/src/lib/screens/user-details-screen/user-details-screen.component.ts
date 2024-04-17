@@ -1,9 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { COMPONENT_STATE, IntercomService, MenuService } from 'common-lib';
 import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 import { UserAuthority } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -11,10 +12,12 @@ import { UserAuthority } from 'common-lib';
   templateUrl: './user-details-screen.component.html',
   styleUrls: ['./user-details-screen.component.scss']
 })
-export class UserDetailsScreenComponent implements OnInit {
+export class UserDetailsScreenComponent implements OnInit, OnDestroy {
   searchModel = '';
   selectedUser: any;
   activeSlide;
+
+  selectedCustomerSubscription: Subscription;
 
   constructor(
     private intercom: IntercomService,
@@ -53,13 +56,17 @@ export class UserDetailsScreenComponent implements OnInit {
     }
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
         this.updateUserContent(this.selectedCustomer);
       }
     });
     
+  }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
   }
  
   onNewUserClicked() {

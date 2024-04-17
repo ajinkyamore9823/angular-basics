@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './listing-sidebar.component.html',
   styleUrls: ['./listing-sidebar.component.scss']
 })
-export class ListingSidebarComponent implements OnInit, OnChanges {
+export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   conectionStatuses = [
     {
       status: 'Any Status'
