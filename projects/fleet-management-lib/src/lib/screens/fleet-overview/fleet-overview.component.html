@@ -444,16 +444,16 @@
 
       <div *ngIf="isAlertsAvailable">
         <div *ngFor="let item of faultDataList">
-          <div *ngFor="let list of item.activeFaultsDTO">
+          
             <div class="card-border">
               <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin]"
-                [ngClass]="list.severity === 'MEDIUM' || list.severity === 'LOW' ? 'border-yellow': 'border-red' ">
+                [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">
-                    {{list?.resolution[0] || 'Visit service station'}}
+                    {{item?.resolution[0] || 'Visit service station'}}
                   </div>
                   <div class="fault-description">
-                    {{list?.severity || 'HIGH'}} - {{list?.reasonCode}} - {{list?.description}}
+                    {{item?.severity || 'HIGH'}} - {{item?.reasonCode}} - {{item?.description}}
                   </div>
                   <div class="vin-fault">
                     Vehicle vin #{{item?.vin}}
@@ -463,7 +463,7 @@
                   chevron_right</mat-icon>
               </div>
             </div>
-          </div>
+          
         </div>
       </div>
 
