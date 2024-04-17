@@ -788,6 +788,14 @@ th.mat-header-cell {
 
 
 
+.swap-icon {
+  position: absolute;
+  right: -28px;
+  top: 30px;
+  cursor: pointer;
+}
+
+
 .card-view-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(200px, 1fr));
