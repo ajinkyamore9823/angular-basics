@@ -324,6 +324,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
     this.changeDetectorRef.detectChanges();
+    this.isVehicleSelected = false;
   }
 
   afterSelectingPageSize(event) {

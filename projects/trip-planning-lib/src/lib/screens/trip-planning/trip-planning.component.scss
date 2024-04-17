@@ -1075,3 +1075,7 @@ th.mat-header-cell {
     }
   }
 }
+
+::ng-deep .assigned-row {
+  background-color: #383f47 !important;
+}

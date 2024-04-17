@@ -108,7 +108,7 @@ export class EditTripDetailsComponent implements OnInit {
     if (this.tripDetails) {
       this.vehicleForm.controls['tripName'].setValue(this.tripDetails?.tripName);
       this.vehicleForm.controls['pickUpName'].setValue(this.tripDetails?.srcPlace?.location);
-      this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[0]?.location);
+      this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[this.tripDetails.destPlaces.length - 1]?.location);
       this.fromDate = new Date(this.tripDetails?.tripStartTime);
       this.tripEndDate = this.tripDetails?.tripEndTime === null ? new Date() : new Date(this.tripDetails?.tripEndTime);
 

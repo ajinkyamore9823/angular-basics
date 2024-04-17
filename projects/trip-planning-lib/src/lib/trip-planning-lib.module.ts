@@ -38,6 +38,7 @@ import { EditVehiclesDriverComponent } from './screens/edit-vehicles-driver/edit
 import { EditConfirmationPopupComponent } from './components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { DeleteRouteConfirmationComponent } from './components/delete-route-confirmation/delete-route-confirmation.component';
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
+import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
 
 
 @NgModule({
@@ -52,7 +53,8 @@ import { TripDeleteSuccessComponent } from './components/trip-delete-success/tri
     EditVehiclesDriverComponent,
     EditConfirmationPopupComponent,
     DeleteRouteConfirmationComponent,
-    TripDeleteSuccessComponent
+    TripDeleteSuccessComponent,
+    AssignVehiclesConfirmationComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,

@@ -13,6 +13,7 @@ import { STEPPER_GLOBAL_OPTIONS } from "@angular/cdk/stepper";
 import { MatStepper } from "@angular/material/stepper";
 import { TripSuccessPopupComponent } from "../../components/trip-success-popup/trip-success-popup.component";
 import { Subscription } from "rxjs";
+import { AssignVehiclesConfirmationComponent } from "../../components/assign-vehicles-confirmation/assign-vehicles-confirmation.component";
 
 const moment = moment_;
 declare let FullscreenControl;
@@ -95,6 +96,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   selectedVins = [];
   selectedDrivers = [];
   selectedVinsAndDriver = [];
+  assignedVehicles = [];
+  assignedVins = [];
 
   typeOneWay = 'oneway';
   typeReturn = 'return';
@@ -538,7 +541,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
   }
 
-  onAssignClick() {
+  onSubmitClick() {
 
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
@@ -549,6 +552,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     let obj = {
       customerId: selectedCustomer?.customerId,
       destPlaces: [
+        ...this.stopsArr.map(stop => ({
+          lat: stop.position.lat,
+          lng: stop.position.lon,
+          location: stop.name
+        })),
         {
           lat: this.selectedDropData.position.lat,
           lng: this.selectedDropData.position.lon,
@@ -566,7 +574,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       tripStartTime: tripDate,
       tripType: this.vehicleForm.controls.journeyType.value,
       vehicleType: "",
-      vehicleDriverMappings: this.selectedVinsAndDriver
+      vehicleDriverMappings: this.assignedVehicles
     };
 
     this.planTripControllerService.createTripUsingPOST(obj).subscribe((res) => {
@@ -941,6 +949,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   assignRouteClick(){
     this.stopsArrAssign = [...this.stopsArr]; 
+    this.loadAllGeofenceMap();
   }
 
   onFilterSelection(selectedVal){
@@ -963,4 +972,26 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       this.selectedDropData = tempPickData;
     }
   }
+
+  onAssignClick() {
+    if (this.selectedVins.length > 0) {
+      const dialogRef = this.dialog.open(AssignVehiclesConfirmationComponent);
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.assignedVehicles = [];
+          this.assignedVins = [];
+          this.assignedVehicles = [...this.selectedVinsAndDriver];
+          this.assignedVins = this.assignedVehicles.map(ele => ele.vin);
+          this.rows = [...this.rows];
+          this.changeDetectorRef.detectChanges();
+        }
+      });
+    }
+  }
+
+  getRowClass = (row: any) => {
+    return {
+      'assigned-row': this.assignedVins.includes(row.vin)
+    };
+  };
 }

@@ -42,7 +42,7 @@
       </div>
 
       <div *ngIf="selectedStep === 2 && !isMapView" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onAssignClick()">
+        <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onSubmitClick()">
           Submit
         </button>
       </div>
@@ -64,7 +64,7 @@
                 <div class="button-div">
                   <div class="col-3">
                     <label for="trip_name">Route Name</label>
-                    <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control" type="text"
+                    <input placeholder="Enter Trip Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
                       autocomplete="off">
                     &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
@@ -220,24 +220,30 @@
                     </div>
                   </div>
 
-                  <!-- <div class="col-3 add-stop-button-div"> -->
+                   <div class="col-3 add-stop-button-div">
 
-                    <!-- <button class="kamp-secondary-button h-45" (click)="onAddStopsBtnClick()">
+                    <button class="kamp-secondary-button h-45" 
+                      [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
+                      (click)="onAddStopsBtnClick()">
                       Add stops
                     </button>
 
 
-                    <button class="kamp-secondary-button h-45" (click)="openMapView()">
+                    <button class="kamp-secondary-button h-45"
+                      [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
+                      (click)="openMapView()">
                       Map view
-                    </button> -->
+                    </button> 
 
                   
-                  <div class="col-3" style="margin-top: 20px;">
+                  <!-- <div class="col-3" style="margin-top: 20px;">
                     <button mat-flat-button class="btn-view-car" 
                            [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
                            (click)="openMapView()">
                       Map view
                     </button>
+                  </div> -->
+               
                   </div>
                
                   <!-- </div> -->
@@ -428,12 +434,12 @@
                     </span>
                   </div>
 
-                  <!-- <div style="margin-left: auto;">
+                  <div style="margin-left: auto;">
                     <button class="kamp-primary-button"  [disabled]="!selectedVins.length"
                       (click)="onAssignClick()">
                       ASSIGN
                     </button>
-                  </div> -->
+                  </div>
 
                 </div>
 
@@ -442,7 +448,7 @@
 
                   <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                    columnWidth="30px">
+                    columnWidth="30px" [rowClass]="getRowClass">
 
                     <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
@@ -631,12 +637,12 @@
             <div style="flex: 1.5; padding: 0 20px;">
               <div class="vehicles-header">
                 <img src="assets/img/Car.png" class="car-icon" alt="" />
-                {{selectedVins.length}} Vehicles</div>
+                {{assignedVehicles.length}} Cars</div>
 
-              <div class="selected-vehicles" *ngIf="selectedVins.length > 0">
+              <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
                 <table>
                   <tbody>
-                    <tr *ngFor="let data of selectedVinsAndDriver" class="vehicle-data-row">
+                    <tr *ngFor="let data of assignedVehicles" class="vehicle-data-row">
                       <td>
                         <div class="status-indicator"></div>
                       </td>
@@ -742,7 +748,7 @@
             </div>
 
 
-            <!-- <div class="col-10 add-stop-button-div">
+            <div class="col-10 add-stop-button-div">
               <button class="kamp-secondary-button h-45" (click)="onAddStopsBtnClick()">
                 Add stops
               </button>
@@ -752,7 +758,7 @@
               <button class="kamp-primary-button h-45" (click)="assignRouteClick()">
                 Assign Route
               </button>
-            </div> -->
+            </div>
 
           </div>
 
