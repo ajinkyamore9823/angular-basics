@@ -411,9 +411,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
 
-  refreshDeviceList() {
-    console.log('**********************');
-    
+  refreshDeviceList() {    
     this.listOptions = {
       ...this.listOptions,
       list: this.deviceList

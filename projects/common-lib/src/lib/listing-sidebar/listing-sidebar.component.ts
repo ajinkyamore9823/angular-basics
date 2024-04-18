@@ -1230,10 +1230,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedOperationalStatus = undefined;
     this.filterCriteria.location = {};
     this.faultSelectionType = undefined;
-    this.elDeviceType.resetLabel();
-    this.elConnectionState.resetLabel();
-    this.elFaultSelection.resetLabel();
-    this.elOperationalState.resetLabel();
+    this.elDeviceType?.resetLabel();
+    this.elConnectionState?.resetLabel();
+    this.elFaultSelection?.resetLabel();
+    this.elOperationalState?.resetLabel();
     this.selectedAgency = undefined;
     this.selectedBusId = undefined;
     this.selectedFacility = undefined;
@@ -1310,7 +1310,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       this.searchModel = '';
       this.showFilter = false;
       this.showMap = false;
-      this.resetFilter()
+      this.resetFilter();
       if (this.selectedCustomerId) {
         this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;
