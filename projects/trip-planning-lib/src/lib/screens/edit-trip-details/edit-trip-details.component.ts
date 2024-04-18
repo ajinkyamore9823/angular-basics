@@ -111,13 +111,23 @@ export class EditTripDetailsComponent implements OnInit {
       this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[this.tripDetails.destPlaces.length - 1]?.location);
       this.fromDate = new Date(this.tripDetails?.tripStartTime);
       this.tripEndDate = this.tripDetails?.tripEndTime === null ? new Date() : new Date(this.tripDetails?.tripEndTime);
-
+      this.stopsArr  = this.tripDetails.destPlaces.map(ele => {
+        return {
+          position:{
+            lat:ele.lat,
+            lon:ele.lng
+          },
+          name:ele.location,
+          options:[],
+        }
+      });
+      this.stopsArr.pop();
       const tempDestPlaces = {
         position: {
-          lat: this.tripDetails.destPlaces[0].lat,
-          lon: this.tripDetails.destPlaces[0].lng,
+          lat: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].lat,
+          lon: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].lng,
         },
-        name: this.tripDetails.destPlaces[0].location
+        name: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].location
       }
       this.selectedDropData = tempDestPlaces;
 
@@ -334,7 +344,12 @@ export class EditTripDetailsComponent implements OnInit {
 
   public AddMarkers(element, locationType) {
 
-    const markerColor = 'Blue';
+    let markerColor = 'Blue';
+
+    if (locationType === 'Stop') {
+      markerColor = 'Red'; 
+    }
+
     let markers = new Atlas.HtmlMarker({
       position: [element.position.lon, element.position.lat],
       htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
@@ -367,21 +382,26 @@ export class EditTripDetailsComponent implements OnInit {
     let dataSource = new Atlas.source.DataSource();
     this.allGeofenceMap.sources.add(dataSource);
 
-    //Create the GeoJSON objects which represent the start and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-blue"
-      });
+    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+    });
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+    });
 
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-round-blue"
-      });
+    // Add stops with labels
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+      stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+        title: `Stop${index + 1}`,
+        // icon: "pin-red"
+      }));
 
-    //Add the data to the data source.
-    dataSource.add([startPoint, endPoint]);
+      // Add markers with popups for stops
+      this.AddMarkers(stop, 'Stop');
+    });
+
+    // Add the data to the data source.
+    dataSource.add([startPoint, ...stops, endPoint]);
 
     //Create a layer for rendering the route line under the road labels.
     this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
@@ -391,7 +411,7 @@ export class EditTripDetailsComponent implements OnInit {
       lineCap: 'round'
     }), 'labels');
 
-    //Create a layer for rendering the start and end points of the route as symbols.
+    //Create a layer for rendering the start, stops, and end points of the route as symbols.
     this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
       iconOptions: {
         image: ['get', 'icon'],
@@ -405,17 +425,16 @@ export class EditTripDetailsComponent implements OnInit {
       filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
     }));
 
-    //Get the coordnates of the start and end points.
-    let coordinates = [
-      startPoint.geometry.coordinates,
-      endPoint.geometry.coordinates
-    ];
+    // Get the coordinates of the start, stops, and end points.
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
 
     //Calculate a route.
     routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
     });
 
   }
@@ -444,15 +463,23 @@ export class EditTripDetailsComponent implements OnInit {
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
+    let destArray = this.stopsArr.map(stop => ({
+      lat: stop.position.lat,
+      lng: stop.position.lon,
+      location: stop.name
+    }));
+
+    destArray.push(
+      {
+        lat: this.selectedDropData.position.lat,
+        lng: this.selectedDropData.position.lon,
+        location: this.selectedDropData.name
+      }
+    );
+
     const obj = {
       customerId: selectedCustomer?.customerId,
-      destPlaces: [
-        {
-          lat: this.selectedDropData.position.lat,
-          lng: this.selectedDropData.position.lon,
-          location: this.selectedDropData.name,
-        },
-      ],
+      destPlaces: destArray,
       srcPlace: {
         lat: this.selectedPickupData.position.lat,
         lng: this.selectedPickupData.position.lon,
@@ -482,8 +509,10 @@ export class EditTripDetailsComponent implements OnInit {
     });
   }
 
-
   onAddStopsBtnClick(){
+    if (this.stopsArr.length === 4) {
+      return false;
+    }
     let obj = {
       position:{},
       name:'',
@@ -491,6 +520,11 @@ export class EditTripDetailsComponent implements OnInit {
     }
     this.stopsArr.push(obj);
   }
+
+  public deleteStop(index) {
+    this.stopsArr.splice(index, 1);
+  }
+
   openMapView(){
     this.stopsArrAssign = [...this.stopsArr]; 
     this.isMapView = true;
@@ -544,6 +578,7 @@ export class EditTripDetailsComponent implements OnInit {
   }
   assignRouteClick(){
     this.stopsArrAssign = [...this.stopsArr]; 
+    this.loadAllGeofenceMap();
   }
   closeMapView(){
     this.stopsArr = [...this.stopsArrAssign]; 

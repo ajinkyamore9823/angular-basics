@@ -107,7 +107,7 @@
 
                     <mat-button-toggle-group appearance="default"
                         class="mat-buttons-group" aria-label="Font Style" [(ngModel)]="selectedToggle" name="selectedToggle">
-                        <mat-button-toggle class="mat-buttons" [value]="needAction">
+                        <mat-button-toggle class="mat-buttons left-btn" [value]="needAction">
                             <div class="toggle-btn-label">
                                 <span class="height-100">
                                     <img src="assets/img/trip-planning-car.png" alt="">
@@ -118,7 +118,7 @@
                             </div>
 
                         </mat-button-toggle>
-                        <mat-button-toggle class="mat-buttons" [value]="available">
+                        <mat-button-toggle class="mat-buttons right-btn" [value]="available">
                             <div class="toggle-btn-label">
                                 <span class="height-100">
                                     <img src="assets/img/trip-planning-car.png" alt="">
@@ -196,7 +196,7 @@
 
                         <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                            columnWidth="30px">
+                            columnWidth="30px" [rowClass]="getRowClass">
 
                             <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
                                 [sortable]="false">

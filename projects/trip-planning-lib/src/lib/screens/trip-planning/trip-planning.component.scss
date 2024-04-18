@@ -1037,6 +1037,10 @@ th.mat-header-cell {
   width: 45%;
 }
 
+.pd-0 {
+  padding: 0;
+}
+
 .fix-screen-height {
   height: calc(100vh - 240px);
   overflow: auto;
