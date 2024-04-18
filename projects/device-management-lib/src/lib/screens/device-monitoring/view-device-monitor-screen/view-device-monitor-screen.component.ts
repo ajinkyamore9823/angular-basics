@@ -43,7 +43,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   ) {
 
   }
-
+  deviceList = [];
   @ViewChild('dh') deviceHierarchyComp: any;
   @ViewChild('devActFaults') deviceActiveFaultEl: any;
   showDeviceMessage: boolean = false;
@@ -276,10 +276,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.activeSlide = 'Status';
+      this.showFilter = false;
+      this.showMap = false;
       let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
       
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
         let devices = resp.content;
+        this.deviceList = resp.content;
         devices = this.sortAlphabetically(devices,'title')
         this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
         
@@ -295,7 +298,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         };
 
       });
-    })
+    });
 
     this.activeSlide = this.tabs[0];
     this.Breadcrumb = this.tabs[0];
@@ -407,6 +410,17 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     });
   }
 
+
+  refreshDeviceList() {
+    console.log('**********************');
+    
+    this.listOptions = {
+      ...this.listOptions,
+      list: this.deviceList
+    };
+  }
+
+
   // method overridding
   selectSidebarItem(device) {
     window.scroll({
@@ -436,6 +450,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           if( this.activeSlide === 'Device Manifest'){
             this.selectDeviceConfigurationTab(this.activeDeviceConfSlide);
           }
+          this.onPrevClick();
         });
         
     } else {

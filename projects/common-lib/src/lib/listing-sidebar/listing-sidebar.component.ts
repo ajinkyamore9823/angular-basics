@@ -116,6 +116,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @Output() mapClicked = new EventEmitter<any>();
   @Output() filterClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
+  @Output() getAllDevices = new EventEmitter<any>();
   @Input() sortOptionChanged: any;
   conStatus: String;
   // Sorting Variables
@@ -202,7 +203,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   map: Atlas.Map;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
+  initialData;
 
 
   ngOnDestroy(): void {
@@ -1218,7 +1219,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       selectedGateArray: "",
       selectedArrayPosition: ""
     }
-    this.devices = []
+    this.devices = [];
+    this.selectedDeviceOption = '';
     this.updatedDevices.emit(this.devices)
     this.selectedDeviceType = undefined;
     // this.filterCriteria.deviceTypeId = "";
@@ -1306,13 +1308,15 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId;
       this.searchModel = '';
+      this.showFilter = false;
+      this.showMap = false;
+      this.resetFilter()
       if (this.selectedCustomerId) {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+        });
+      }
     });
-  }
-});
   }
 
   conStateChange(type: string, data: any) {
@@ -1357,5 +1361,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier' || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')) {
       return true;
     }
+  }
+
+  emitGetAllDevice(){
+    this.getAllDevices.emit();
   }
 }
