@@ -1305,6 +1305,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId;
+      this.searchModel = '';
       if (this.selectedCustomerId) {
     this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
       this.deviceTypes = x.content;

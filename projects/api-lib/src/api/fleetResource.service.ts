@@ -35,6 +35,7 @@ import { VehicleHealthResp } from '../model/vehicleHealthResp';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { ActiveFaultsResponseDTO } from '../model/activeFaultsResponseDTO';
 
 
 @Injectable()
@@ -470,6 +471,50 @@ export class FleetResourceService {
             }
         );
     }
+
+
+        /**
+     * Get vehicle active faults details for fleet id
+     * 
+     * @param fleetId Id of the fleet, e.g. :21
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+        public getSortedActiveFaultsByFleetIdUsingGET(fleetId: number, observe?: 'body', reportProgress?: boolean): Observable<ActiveFaultsResponseDTO>;
+        public getSortedActiveFaultsByFleetIdUsingGET(fleetId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<ActiveFaultsResponseDTO>>;
+        public getSortedActiveFaultsByFleetIdUsingGET(fleetId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<ActiveFaultsResponseDTO>>;
+        public getSortedActiveFaultsByFleetIdUsingGET(fleetId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    
+            if (fleetId === null || fleetId === undefined) {
+                throw new Error('Required parameter fleetId was null or undefined when calling getSortedActiveFaultsByFleetIdUsingGET.');
+            }
+    
+            let headers = this.defaultHeaders;
+    
+            // to determine the Accept header
+            let httpHeaderAccepts: string[] = [
+                '*/*'
+            ];
+            const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+            if (httpHeaderAcceptSelected != undefined) {
+                headers = headers.set('Accept', httpHeaderAcceptSelected);
+            }
+    
+            // to determine the Content-Type header
+            const consumes: string[] = [
+            ];
+    
+            return this.httpClient.get<ActiveFaultsResponseDTO>(`${this.basePath}/api/v1/vehicle/fleet/${encodeURIComponent(String(fleetId))}/sorted-active-faults`,
+                {
+                    withCredentials: this.configuration.withCredentials,
+                    headers: headers,
+                    observe: observe,
+                    reportProgress: reportProgress
+                }
+            );
+        }
+
+
 
     /**
      * To get trip and distance graph details
