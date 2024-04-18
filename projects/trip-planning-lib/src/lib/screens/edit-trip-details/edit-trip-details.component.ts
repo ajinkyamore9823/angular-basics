@@ -549,4 +549,16 @@ export class EditTripDetailsComponent implements OnInit {
     this.stopsArr = [...this.stopsArrAssign]; 
     this.isMapView = false;
   }
+
+  public swapLocation() {
+    
+    const tempPickData = { ...this.selectedPickupData };
+    const tempDropData = { ...this.selectedDropData };
+    if (tempPickData && tempDropData) {
+      this.vehicleForm.controls.dropName.setValue(tempPickData.name);
+      this.vehicleForm.controls.pickUpName.setValue(tempDropData.name);
+      this.selectedPickupData = tempDropData;
+      this.selectedDropData = tempPickData;
+    }
+  }
 }
