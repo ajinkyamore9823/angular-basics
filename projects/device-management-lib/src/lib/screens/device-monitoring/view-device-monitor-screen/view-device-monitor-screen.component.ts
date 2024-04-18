@@ -28,7 +28,6 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   deviceCount: any;
   selectedDevicesView: any[];
   dataview = ['operationalStatus', 'activeFaults'];
-
   constructor(
     private dialog: MatDialog,
     private intercom: IntercomService,
@@ -276,6 +275,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
+      this.activeSlide = 'Status';
       let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
       
       this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
@@ -433,7 +433,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           if (this.deviceHierarchyComp != undefined) {
             this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
           }
+          if( this.activeSlide === 'Device Manifest'){
+            this.selectDeviceConfigurationTab(this.activeDeviceConfSlide);
+          }
         });
+        
     } else {
       this.selectedDevice = device[0];
       this.intercom.setPersist('selectedDevice', this.selectedDevice);

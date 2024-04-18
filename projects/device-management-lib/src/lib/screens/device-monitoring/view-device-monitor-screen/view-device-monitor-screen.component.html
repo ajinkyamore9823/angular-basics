@@ -110,7 +110,7 @@
       <!-- Upper Container -->
       <div>
 
-        <tabs *ngIf="listOptions['list'].length > 0" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        <tabs [activeSlide]="activeSlide" *ngIf="listOptions['list'].length > 0" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
         </tabs> 
         
 
