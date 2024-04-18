@@ -8,6 +8,7 @@ import {
   PopupComponent,
   MenuService,
   UserAuthority,
+  TOASTER_TYPES,
 } from "common-lib";
 import { Subscription } from "rxjs";
 
@@ -179,8 +180,14 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onEditClicked() {
-    if (this.rolesList.length > 0) {
+    if (this.selectedRole?.id) {
       this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+    } else {
+      this.intercom.showToaster(
+        "Error",
+        "No role available to edit",
+        TOASTER_TYPES.ERROR
+      );
     }
   }
 

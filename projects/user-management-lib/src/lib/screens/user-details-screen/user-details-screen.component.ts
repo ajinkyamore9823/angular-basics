@@ -1,9 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { COMPONENT_STATE, IntercomService, MenuService } from 'common-lib';
 import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 import { UserAuthority } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -11,10 +12,11 @@ import { UserAuthority } from 'common-lib';
   templateUrl: './user-details-screen.component.html',
   styleUrls: ['./user-details-screen.component.scss']
 })
-export class UserDetailsScreenComponent implements OnInit {
+export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   searchModel = '';
   selectedUser: any;
   activeSlide;
+  selectedCustomerSubscription: Subscription;
 
   constructor(
     private intercom: IntercomService,
@@ -44,6 +46,10 @@ export class UserDetailsScreenComponent implements OnInit {
     permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -53,7 +59,8 @@ export class UserDetailsScreenComponent implements OnInit {
     }
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
         this.updateUserContent(this.selectedCustomer);
@@ -92,6 +99,7 @@ export class UserDetailsScreenComponent implements OnInit {
   // }
 
   updateList(customer: any) {
+    this.listOptions = { ...this.listOptions , list: [{}] };
     if (!customer || !customer.customerId) {
       return;
     }
@@ -109,6 +117,7 @@ export class UserDetailsScreenComponent implements OnInit {
           }
           usersList.push({
             ...z,
+            firstName: `${z.firstName} ${z.lastName}`,
             displayText: `${z.firstName} ${z.lastName}`,
             userRoles: userRolesList || z.roleName,
             imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
@@ -116,7 +125,7 @@ export class UserDetailsScreenComponent implements OnInit {
           });
         });
         this.listOptions = { ...this.listOptions, list: usersList };
-        if (!this.selectedUser) {
+        if (usersList.length) {
           this.selectedUser = usersList[0];
           this.intercom.setPersist('selectedUser', usersList[0]);
         }
@@ -143,7 +152,6 @@ export class UserDetailsScreenComponent implements OnInit {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
-        console.log('selectedUser from -->',this.selectedUser);
         //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {

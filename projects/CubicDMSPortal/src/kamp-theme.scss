@@ -127,3 +127,13 @@
     border-top: 0;
   }
 }
+
+input::placeholder {
+	color: #546271 !important;
+	opacity: 1;
+}
+
+textarea::placeholder {
+	color: #546271 !important;
+	opacity: 1;
+}
