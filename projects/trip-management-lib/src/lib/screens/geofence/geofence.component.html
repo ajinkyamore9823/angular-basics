@@ -253,6 +253,7 @@
             </div>
         </ng-container>
         <ng-container *ngIf="activeSlide == 'Violation Report'">
+            <div *ngIf="geoFenceList.length!=0">
             <div class="report-title-container">
                 <p style="font-size: 16px;">{{violationReportSummary.length}} Violation Reports Generated</p>
                 <p style="color: #dadde0;">All reports are generated daily basis as per default schedule. <span style="color: #c1d82f;cursor: pointer;" (click)="openHierarchyNav()">Modify Schedule</span></p>
@@ -265,6 +266,7 @@
                 </div>
             </div>
             <lib-data-table id="file-table" [rows]="violationReportSummary" [violationReport]="true" (setSelected)="downloadReport($event)"></lib-data-table>
+        </div>
         </ng-container>
     </div>
 
