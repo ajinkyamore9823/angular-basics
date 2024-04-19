@@ -20,6 +20,7 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() isCardSideBar; 
   @Input() SearchTextVin;
   @Output() onGetVehicle: EventEmitter<any> = new EventEmitter<any>();
+  @Output() getAllDevices = new EventEmitter<any>();
   
   constructor(private intercom: IntercomService) { }
 
@@ -50,4 +51,8 @@ export class ListingContentAreaComponent implements OnInit {
     this.onGetVehicle.emit();
   }
 
+  emitGetAllDevice(){
+    this.getAllDevices.emit();
+
+  }
 }

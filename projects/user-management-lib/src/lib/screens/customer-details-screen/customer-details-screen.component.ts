@@ -193,8 +193,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       value: 'operator_id'
     },
     {
-      key: 'Sort by Agency Id',
-      value: 'agency_id'
+      key: 'Sort by Customer Id',
+      value: 'customer_id'
     },
     {
       key: 'Sort by Operator Name',
@@ -417,8 +417,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: false
     },
     {
-      name: 'Agency Id',
-      value: 'agencyId',
+      name: 'Customer Id',
+      value: 'customerId',
       selected: true
     },
     {
