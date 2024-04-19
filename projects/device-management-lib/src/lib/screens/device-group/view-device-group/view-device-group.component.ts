@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { MenuService, Page, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 import { COMPONENT_STATE } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 
 declare let FullscreenControl;
@@ -20,7 +21,7 @@ declare let FullscreenControl;
   templateUrl: './view-device-group.component.html',
   styleUrls: ['./view-device-group.component.scss']
 })
-export class ViewDeviceGroupComponent implements OnInit {
+export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   breadHeight: 0;
 
   constructor(
@@ -64,7 +65,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
   private deviceTypeList: Array<DeviceGroupResponseDTO> | any = [];
-
+  selectedCustomerSubscription: Subscription;
   searchModel: string;
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
@@ -227,6 +228,10 @@ export class ViewDeviceGroupComponent implements OnInit {
   createPermission:string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
   editPermission:string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
     this.intercom.publish('selectedDeviceGroup', deviceGroup);
@@ -293,7 +298,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
        this.selectedCustomer = customer;
        this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
     });

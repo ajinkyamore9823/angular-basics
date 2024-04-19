@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {  IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
@@ -53,7 +53,7 @@ declare let FullscreenControl;
   styleUrls: ['./geofence.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class GeofenceComponent implements OnInit {
+export class GeofenceComponent implements OnInit, OnDestroy {
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;

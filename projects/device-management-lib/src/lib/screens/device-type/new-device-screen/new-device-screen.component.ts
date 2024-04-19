@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 // import { IntercomService } from 'common-lib';
@@ -16,7 +16,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './new-device-screen.component.html',
   styleUrls: ['./new-device-screen.component.scss']
 })
-export class NewDeviceScreenComponent implements OnInit {
+export class NewDeviceScreenComponent implements OnInit, OnDestroy {
   constructor(
     private intercom: IntercomService,
     private protocolResourceService: ProtocolResourceService,

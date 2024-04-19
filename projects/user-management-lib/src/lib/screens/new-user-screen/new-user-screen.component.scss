@@ -70,3 +70,7 @@
     border: 1px solid #7B7B7B;
   }
 }
+
+::ng-deep .form-control::placeholder {
+  color: #899499 !important;
+}
