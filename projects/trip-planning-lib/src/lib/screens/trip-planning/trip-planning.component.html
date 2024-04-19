@@ -8,40 +8,40 @@
     <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;">
 
 
-      <div *ngIf="isMapView" style="position: absolute;right: 0px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <!-- <div *ngIf="isMapView" style="position: absolute;right: 0px;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button class="kamp-secondary-button" (click)="closeMapView()">
           Back
         </button>
-      </div>
+      </div> -->
 
-      <div *ngIf="selectedStep !== 0 && !isMapView"
+      <div *ngIf="selectedStep !== 0"
         style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button class="kamp-secondary-button" (click)="onBackClick()">
           Back
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0 && !isMapView"
+      <div *ngIf="selectedStep === 0"
         style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button class="kamp-secondary-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0 && !isMapView"
+      <div *ngIf="selectedStep === 0"
         style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
           Next
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 1 && !isMapView" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button class="kamp-primary-button" (click)="showSummaryScreen()">
           Next
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 2 && !isMapView" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 2" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
         <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onSubmitClick()">
           Submit
         </button>
@@ -53,7 +53,7 @@
 
 
 
-    <div class="border-div trip-planning-stepper" *ngIf="!isMapView">
+    <div class="border-div trip-planning-stepper">
 
       <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
@@ -255,20 +255,14 @@
                       <img class="" src="/assets/img/icon/Vector.png" alt="">
                       Map view
                     </button> 
-
-                  
-                  <!-- <div class="col-3" style="margin-top: 20px;">
-                    <button mat-flat-button class="btn-view-car" 
-                           [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
-                           (click)="openMapView()">
-                      Map view
-                    </button>
-                  </div> -->
-               
+                    
                   </div>
                
                 </div>
 
+                <div class="map-container" *ngIf="isMapView">
+                  <div id="allgeofenceMap"></div>
+                </div>
                 <!-- <div class="trip-inp-div-no-center">
 
                   <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
@@ -698,7 +692,7 @@
     </div>
 
 
-    <div class="border-div fix-screen-height" *ngIf="isMapView">
+    <!-- <div class="border-div fix-screen-height" *ngIf="isMapView">
       <form [formGroup]="vehicleForm">
         <div class="map-view-container">
           <div class="map-loc-input-container">
@@ -799,7 +793,7 @@
           </div>
         </div>
       </form>
-    </div>
+    </div> -->
 
 
 

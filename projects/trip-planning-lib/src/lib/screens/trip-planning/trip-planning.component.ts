@@ -150,7 +150,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.vehicleForm = this.formBuilder.group({
       vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
       journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
-      tripName: ["", Validators.required],
+      tripName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
@@ -500,6 +500,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   onStopSelect(item,ind) {
     this.stopsArr[ind]=item;
+    this.loadAllGeofenceMap();
   }
   
 
