@@ -37,7 +37,7 @@
             Assign Privileges
           </div>
         </div>
-        <div class="form-group form-flat mt-4" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
+        <div class="form-group form-flat " style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
           <div class="w-100" style="margin-left: 5%;">
             <label for="first_name" style="  font-size: 14px;
             line-height: 16px;
@@ -45,7 +45,7 @@
             font-family: 'Helvetica Neue';">Duplicate privileges from existing roles:
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
+              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
                 class="form-control" type="text" placeholder="Existing Roles" autocomplete="off">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
