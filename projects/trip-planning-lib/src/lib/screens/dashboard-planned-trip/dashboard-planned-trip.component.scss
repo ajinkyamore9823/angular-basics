@@ -16,6 +16,10 @@
 
 .trip-name-style {
   cursor: pointer;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .primary-button {
