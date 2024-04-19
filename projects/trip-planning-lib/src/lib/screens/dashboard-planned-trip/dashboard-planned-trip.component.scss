@@ -14,6 +14,10 @@
   right: 0px;
 }
 
+.trip-name-style {
+  cursor: pointer;
+}
+
 .primary-button {
   color: #ffffff;
   background-color: #42A5F5;
@@ -43,6 +47,7 @@
 .span-cursor {
   cursor: pointer;
 }
+
 
 .edit-btn {
   margin-top: 6px;
@@ -299,6 +304,10 @@
   .ngx-datatable .datatable-body .datatable-row-wrapper {
     border-bottom: 0;
     border-top: 1px solid #7B7B7B;
+  }
+
+  .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
+    background-color: #4B5663;
   }
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row {

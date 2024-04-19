@@ -118,6 +118,11 @@
             
             <ngx-datatable-column prop="tripName" name="Route Name" [draggable]="false" [resizeable]="false"
               [sortable]="false">
+              <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                <div class="col-12">
+                  <span class="trip-name-style" (click)="onEditClick(row)"> {{value}} </span>
+                </div>
+              </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
@@ -157,12 +162,12 @@
               [sortable]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <span class="action-btn-row">
-                  <img (click)="onEditClick(row)" class="span-cursor edit-btn"
-                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+                  <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
+                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
                   <img (click)="onDeleteClick(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png"
                     alt="Delete">
-                  <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
-                    (click)="loadAllGeofenceMap(row); snav4.toggle()">
+                  <!-- <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
+                    (click)="loadAllGeofenceMap(row); snav4.toggle()"> -->
                 </span>
               </ng-template>
 
