@@ -47,7 +47,7 @@
   <p class="upper-card-text2">{{selectedDeviceGroup.totalDeviceCount}}</p>
   </div>
   </div>
-  <div class="row">
+  <div class="row" *ngIf="selectedDeviceGroup!=undefined && selectedDeviceGroup!=null && selectedDeviceGroup.id!=null">
   <div class="col-md-4">
   <label for="inputPassword5" class="form-label upper-card-text2 pt-1" style="padding-top:20px !important ;">Connection Status</label>
   <div class="row">
@@ -175,7 +175,7 @@
   <tabs-content-area [mainContentOptions]="mainContentOptions">
   <div class="py-2">
   <div *ngIf="activeSlide === 'Group Details'">
-  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
+  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
   <div class="device-group-upper-card">
   <div class="device-name-desc">
   <div class="dg-name" style="padding-top: 1rem;">
@@ -466,7 +466,7 @@
   </div>
   </div>
   <div *ngIf="activeSlide == 'Group Commands'">
-  <div class="device-groups-tabs-container">
+  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
   <div class="device-group-upper-card">
   <div class="device-name-desc">
   <div class="dg-name" style="padding-top: 1rem;">

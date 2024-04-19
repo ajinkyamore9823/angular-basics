@@ -527,7 +527,7 @@ export class VehicleResourceService {
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'body', reportProgress?: boolean): Observable<Array<TblVehicle>>;
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<TblVehicle>>>;
     public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<TblVehicle>>>;
-    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehicleUsingGET(assetIdList?: string, customerId?: number, fleetId?: number, page?: number, size?: number, sort?: Array<string>, sortByFaultStatus: string = 'desc', observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
  
         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
         if (assetIdList !== undefined && assetIdList !== null) {

@@ -124,6 +124,8 @@ export class DeviceTypeScreenComponent implements OnInit {
   viewPermission:string = UserAuthority.DEVICE.VIEW_ALL_DEVICES;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  
+  
 
   selectedTab(tab) {
     this.activeTab = tab;
@@ -235,43 +237,60 @@ export class DeviceTypeScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.breadHeight = this.intercom.getPersist('breadHeight');
-
-    this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components are not selected please upload Software components files';
-    this.selectedDevice = this.intercom.getPersist('selectedDevice');
-    this.intercom.getISub('selectedDevice').subscribe(d => {
-      this.data = [];
-      //this.updateComponents('software-component');
-    });
-    this.intercom.getISub('selectionCustomer').subscribe(d => {
-      this.selectionCustomer = d;
-      //this.updateComponents('software-component');
-    });
-    this.setUpSoftwareComponents();
+
+    // Subscribe to changes in the selected customer
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
-      if (this.selectedCustomerId) {
-        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
-          console.log('RESP: ', resp.content);
-          const content = resp.content.map(d => {
-            return {
-              ...d,
-              showPending: d.status != null && d.status["initHwCompStatus"] === "AVAILABLE" && d.status["initSwCompStatus"] === "AVAILABLE" ? false : true
-            };
-          });
-          this.listOptions = { ...this.listOptions, list: content };
-          this.deviceTypeListData = content;
-          if (this.intercom.getPersist('selectedDevice')) {
-            this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
-          }
-        });
-      }
+        this.selectedCustomerId = data.customerId;
+        if (this.selectedCustomerId) {
+            // Fetch the device types for the selected customer
+            this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
+                if (resp.content.length > 0) {
+                    // Populate listOptions with devices belonging to the selected customer
+                    const devices = resp.content.map(d => ({
+                        ...d,
+                        showPending: d.status != null && d.status["initHwCompStatus"] === "AVAILABLE" && d.status["initSwCompStatus"] === "AVAILABLE" ? false : true
+                    }));
+                    this.listOptions = { ...this.listOptions, list: devices };
+                    this.deviceTypeListData = devices;
+
+                    // Update components to show details of the selected device by default
+                    // Check if the selected device already exists in the list of devices for the selected customer
+                    if (this.selectedDevice && devices.some(device => device.deviceTypeId === this.selectedDevice.deviceTypeId)) {
+                        // If the selected device exists, set it as the selectedDevice
+                        this.intercom.setPersist('selectedDevice', this.selectedDevice);
+                    } else {
+                        // If the selected device does not exist or is null, select the first device by default
+                        this.selectedDevice = devices[0];
+                        this.intercom.setPersist('selectedDevice', this.selectedDevice);
+                    }
+                    // Update components to show details of the selected device
+                    this.updateComponents('software-component');
+
+                    // Enable the "Edit Device Type" button since data is available
+                    this.showEditDeviceButton = true;
+                } else {
+                    // If no devices are found, clear the list and reset the selectedDevice
+                    this.listOptions = { ...this.listOptions, list: [] };
+                    this.deviceTypeListData = [];
+                    this.selectedDevice = null;
+                    this.intercom.setPersist('selectedDevice', null);
+
+                    // Disable the "Edit Device Type" button since there is no data
+                    this.showEditDeviceButton = false;
+                }
+            });
+        }
     });
+
     this.intercom.setSelectedModule('device-mgmt');
-  }
+}
+
+
+
 
   public process(data) {
     const l = [];

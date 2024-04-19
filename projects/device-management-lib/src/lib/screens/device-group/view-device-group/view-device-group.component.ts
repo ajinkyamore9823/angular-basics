@@ -160,6 +160,56 @@ export class ViewDeviceGroupComponent implements OnInit {
     value: 6200000
   }
   ];
+  dummyDeviceGroup={
+    "id": null,
+    "customerId": 0,
+    "customerName": "",
+    "groupName": "",
+    "description": "",
+    "createdBy": "",
+    "createdOn": "",
+    "updatedBy": "",
+    "updatedOn": "",
+    "totalDeviceCount": 0,
+    "countByConnectionState": [
+      {
+        "connectionState": "Connected",
+        "deviceCount": 0
+      },
+      {
+        "connectionState": "Offline",
+        "deviceCount": 0
+      }
+    ],
+    "countByOpearationalStatus": [
+      {
+        "operationalStatus": "In Operation",
+        "deviceCount": 0
+      }
+    ],
+    "countByFaultStatus": [
+      {
+        "faultStatus": "Degraded",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "Out of Service",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "None",
+        "deviceCount": 0
+      }
+    ],
+    "deviceTypeId": 0,
+    "deviceTypeName": "",
+    "searchCritera": {
+      "customerId": 0,
+      "deviceTypeId": 0
+    },
+    "protocolSupport": 0,
+    "otaType": 0
+  }
 
   device: any;
   displayedColumns: string[] = ['command', 'description', 'action','#'];
@@ -294,6 +344,12 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
+    if (this.deviceGroupList.length == 0)
+    {
+      this.selectedDeviceGroup=this.dummyDeviceGroup;      
+    }
+    else
+    {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
@@ -396,6 +452,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.getDevicessByGeofence();        
       });
     });
+  }
   }
 
   updateDeviceList(text: string, isInitialized = false) {
