@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -22,7 +22,7 @@ declare let FullscreenControl;
   templateUrl: './edit-device-group-screen.component.html',
   styleUrls: ['../../device-common-screen.scss']
 })
-export class EditDeviceGroupScreenComponent implements OnInit {
+export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
   conectionStatuses = [

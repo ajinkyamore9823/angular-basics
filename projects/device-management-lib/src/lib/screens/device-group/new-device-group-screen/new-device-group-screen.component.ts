@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
@@ -25,7 +25,7 @@ const ELEMENT_DATA: any[] = [];
   templateUrl: './new-device-group-screen.component.html',
   styleUrls: ['./new-device-group-screen.component.scss'],
 })
-export class NewDeviceGroupScreenComponent implements OnInit {
+export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   // @Input() public options: string[] | object[];
   isHierarchyDisabled = true;
   isDevicePosition = true;

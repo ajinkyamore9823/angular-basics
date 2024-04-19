@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService, COMPONENT_STATE, TOASTER_TYPES, UserAuthority,} from 'common-lib';
 import { Utility } from '../../utility';
@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './driver-details-screen.component.html',
   styleUrls: ['./driver-details-screen.component.scss']
 })
-export class DriverDetailsScreenComponent implements OnInit {
+export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
 
   searchModel = '';
   selectedUser: any;
@@ -88,7 +88,7 @@ export class DriverDetailsScreenComponent implements OnInit {
       // }
     });
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
         this.updateUserContent(this.selectedCustomer);
