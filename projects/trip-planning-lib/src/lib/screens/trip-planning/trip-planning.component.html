@@ -36,7 +36,7 @@
       </div>
 
       <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-primary-button" (click)="showSummaryScreen()">
+        <button class="kamp-primary-button" [disabled]="!assignedVehicles.length" (click)="showSummaryScreen()">
           Next
         </button>
       </div>
@@ -243,14 +243,14 @@
                   <div class="col-3 add-stop-button-div">
 
                     <button class="kamp-secondary-button h-45 pd-0" 
-                      [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
+                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                       Add stops
                     </button>
 
                     <button class="kamp-secondary-button h-45"
-                      [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
+                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/icon/Vector.png" alt="">
                       Map view
@@ -260,46 +260,27 @@
                
                 </div>
 
-                <div class="map-container" *ngIf="isMapView">
-                  <div id="allgeofenceMap"></div>
+                <div class="map-route-container" *ngIf="isMapView">
+                  <!-- <div class="map-label">
+                    <span> Map </span>
+                  </div> -->
+                  <div id="allgeofenceMap1" class="round-border"></div>
+                  <!-- <div class="trip-distance">
+                    Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance |
+                    number
+                    : '1.0-2'}} KM
+                  </div> -->
                 </div>
-                <!-- <div class="trip-inp-div-no-center">
 
-                  <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
-                    <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
-                    <div>
-                      <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
-                        class="location-input-container" />
-                    </div>
-
-                    <div #resultList class="location-list-box" *ngIf="item.options?.length">
-                      <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
-                        {{item.name}}
-                      </div>
-                    </div>
-
-                  </div>
-                </div> -->
-
-
-
-                <!-- <div class="button-div" style="margin-top: 20px;">
-                  <div class="col-3">
-                    <button mat-flat-button class="btn-find-car" color="primary" (click)="onFindCarBtnClick()">
-                      Find Vehicle
-                    </button>
-                  </div>
-
-                  <div class="col-3" *ngIf="selectedPickupData?.position?.lat && selectedDropData?.position?.lat">
-                    <button mat-flat-button class="btn-view-car" (click)="loadAllGeofenceMap(); snav4.toggle()">
-                      View on map
-                    </button>
-                  </div>
-                </div> -->
               </div>
+              
+              
+
             </form>
           </div>
+
+          
+
         </mat-step>
 
         <mat-step>
@@ -415,23 +396,7 @@
                     </button>
                   </div>
 
-                  <!-- <div>
-                    <span class="toggle-btn">
-                      <img [ngClass]="isListView ? 'inactive-btn' : ''" class="toggle-btn-map" width="48px" src="{{
-                                      isListView
-                                        ? 'assets/img/grid-deselected.png'
-                                        : 'assets/img/grid-selected.png'
-                                    }}" (click)="isListView ? toggleView() : ''" />
-                    </span>
-                    <span class="toggle-btn">
-                      <img [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn-list" width="48px" src="{{
-                                      isListView
-                                        ? 'assets/img/list-selected.png'
-                                        : 'assets/img/list-deselected.png'
-                                    }}" (click)="!isListView ? toggleView() : ''" />
-                    </span>
-        
-                  </div> -->
+                 
                 </div>
 
                 <div class="selected-text-div">
@@ -448,7 +413,7 @@
                   </div>
 
                   <div style="margin-left: auto;">
-                    <button class="kamp-primary-button"  [disabled]="!selectedVins.length"
+                    <button class="kamp-primary-button"
                       (click)="onAssignClick()">
                       ASSIGN
                     </button>

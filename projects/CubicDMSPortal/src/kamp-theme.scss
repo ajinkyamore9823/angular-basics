@@ -32,6 +32,12 @@
   cursor: pointer;
 }
 
+.kamp-secondary-button:disabled,
+.kamp-secondary-button[disabled] {
+  border: 1px solid #999999;
+  color: #666666;
+}
+
 //driver dropdown with search
 .dropdown-with-search {
   background: #202B37;

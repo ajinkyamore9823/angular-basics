@@ -268,6 +268,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       return true;
     }
 
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
     // if user selected same location for start location and Drop location - show error message
     if (this.showErrorForSameLocation) {
       this.showErrorDialogOnSameLocation();
@@ -308,7 +315,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.breadcrumb = 'Route Management > Create Route > Summary';
     this.myStepper.next();
     this.selectedStep = this.myStepper.selectedIndex;
-    this.loadAllGeofenceMap();
+    this.loadAllGeofenceMap(false);
   }
 
   toggleSelection(event, element, parentObj, ind) {
@@ -362,6 +369,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   public deleteStop(index) {
     this.stopsArr.splice(index, 1);
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
 
 
@@ -500,7 +510,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   onStopSelect(item,ind) {
     this.stopsArr[ind]=item;
-    this.loadAllGeofenceMap();
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
   
 
@@ -509,7 +521,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.vehicleForm.controls.pickUpName.setValue(item.name);
     this.vehicleForm.controls.returnDropName.setValue(item.name);
     this.mapSearchResultsPickUp = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(item.name, this.vehicleForm.controls.dropName.value);
     if (locationValidate) {
@@ -522,7 +536,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.vehicleForm.controls.dropName.setValue(item.name);
     this.vehicleForm.controls.returnPickUpName.setValue(item.name);
     this.mapSearchResultsDrop = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(this.vehicleForm.controls.pickUpName.value, item.name);
     if (locationValidate) {
@@ -718,10 +734,33 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   }
 
+  isStopsValid(){
+    let isValidStops = true;
+    if (this.stopsArr.length) {
+      for (let i = 0; i < this.stopsArr.length; i++) {
+        if (!this.stopsArr[i].position?.lat || !this.stopsArr[i].position?.lon) {
+          isValidStops = false;
+          break;
+        }
+      }
+    }
+
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      isValidStops = false;
+    }
+
+    return isValidStops;
+  }
+
 
   // Map for all geofence
-  loadAllGeofenceMap() {
-    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
+  loadAllGeofenceMap(isFromInitialScreen:boolean = true) {
+    
+    this.allGeofenceMap = new Atlas.Map(isFromInitialScreen ? 'allgeofenceMap1' : 'allgeofenceMap' , {
       center: [this.selectedPickupData.position.lon, this.selectedPickupData.position.lat],
       language: 'en-US',
       view: 'Auto',
@@ -940,9 +979,16 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   openMapView(){
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
+    
     this.stopsArrAssign = [...this.stopsArr]; 
     this.isMapView = true;
-    this,this.changeDetectorRef.detectChanges();
+    this.changeDetectorRef.detectChanges();
     this.loadAllGeofenceMap();
 
   }
@@ -979,7 +1025,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onAssignClick() {
-    if (this.selectedVins.length > 0) {
+    
       const dialogRef = this.dialog.open(AssignVehiclesConfirmationComponent);
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
@@ -991,7 +1037,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
           this.changeDetectorRef.detectChanges();
         }
       });
-    }
+    
   }
 
   getRowClass = (row: any) => {
