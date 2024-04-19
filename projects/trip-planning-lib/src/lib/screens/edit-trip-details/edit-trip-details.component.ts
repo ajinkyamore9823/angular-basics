@@ -269,7 +269,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.vehicleForm.controls.pickUpName.setValue(item.name);
     this.vehicleForm.controls.returnDropName.setValue(item.name);
     this.mapSearchResultsPickUp = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(item.name, this.vehicleForm.controls.dropName.value);
     if (locationValidate) {
@@ -282,7 +284,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.vehicleForm.controls.dropName.setValue(item.name);
     this.vehicleForm.controls.returnPickUpName.setValue(item.name);
     this.mapSearchResultsDrop = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(this.vehicleForm.controls.pickUpName.value, item.name);
     if (locationValidate) {
@@ -307,9 +311,31 @@ export class EditTripDetailsComponent implements OnInit {
     this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
   }
 
+  isStopsValid(){
+    let isValidStops = true;
+    if (this.stopsArr.length) {
+      for (let i = 0; i < this.stopsArr.length; i++) {
+        if (!this.stopsArr[i].position?.lat || !this.stopsArr[i].position?.lon) {
+          isValidStops = false;
+          break;
+        }
+      }
+    }
+
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      isValidStops = false;
+    }
+
+    return isValidStops;
+  }
+  
   // Map for all geofence
   public loadAllGeofenceMap() {
-    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
+    this.allGeofenceMap = new Atlas.Map('allgeofenceMap1', {
       center: [parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)],
       language: 'en-US',
       view: 'Auto',
@@ -523,12 +549,21 @@ export class EditTripDetailsComponent implements OnInit {
 
   public deleteStop(index) {
     this.stopsArr.splice(index, 1);
+    if(this.isMapView){
+      this.loadAllGeofenceMap();;
+    }
   }
 
   openMapView(){
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
     this.stopsArrAssign = [...this.stopsArr]; 
     this.isMapView = true;
-    this,this.changeDetectorRef.detectChanges();
+    this.changeDetectorRef.detectChanges();
     this.loadAllGeofenceMap();
   }
   mapSearchForStop(ind) {
@@ -575,6 +610,9 @@ export class EditTripDetailsComponent implements OnInit {
 
   onStopSelect(item,ind) {
     this.stopsArr[ind]=item;
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
   assignRouteClick(){
     this.stopsArrAssign = [...this.stopsArr]; 
@@ -594,6 +632,9 @@ export class EditTripDetailsComponent implements OnInit {
       this.vehicleForm.controls.pickUpName.setValue(tempDropData.name);
       this.selectedPickupData = tempDropData;
       this.selectedDropData = tempPickData;
+    }
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
     }
   }
 }

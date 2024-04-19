@@ -1022,6 +1022,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       this.selectedPickupData = tempDropData;
       this.selectedDropData = tempPickData;
     }
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
 
   onAssignClick() {

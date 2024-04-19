@@ -260,10 +260,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   }
 
   onAssignClick() {
-
-    if (this.selectedVins.length > 0) {
       const dialogRef = this.dialog.open(EditConfirmationPopupComponent);
-
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
@@ -279,7 +276,6 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
           this.changeDetectorRef.detectChanges();
         }
       });
-    }
   }
 
   getRowClass = (row: any) => {

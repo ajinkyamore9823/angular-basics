@@ -184,7 +184,7 @@
                         </div>
 
                         <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
-                            <button class="kamp-primary-button" [disabled]="!selectedVins.length" (click)="onAssignClick()">
+                            <button class="kamp-primary-button" (click)="onAssignClick()">
                                 ASSIGN
                             </button>
                         </div>
@@ -222,7 +222,7 @@
 
                                 <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                     <mat-form-field class="driver-dropdown-form-field">
-                                        <mat-select [disabled]="!selectedVins.includes(row.vin)"
+                                        <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
                                             (selectionChange)="onDriverSelect($event,row)"
                                             panelClass="dropdown-with-search" #singleSelect [value]="getValue(row)"
                                             (closed)="onCloseDriver()">

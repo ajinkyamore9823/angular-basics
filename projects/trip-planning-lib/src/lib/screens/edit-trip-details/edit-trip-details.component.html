@@ -4,18 +4,18 @@
 
     <div class="tab-outer-area">
       <div class="tab-inner-area">
-        <button *ngIf="isMapView" class="kamp-secondary-button" (click)="closeMapView()">
+        <!-- <button *ngIf="isMapView" class="kamp-secondary-button" (click)="closeMapView()">
           Back
-        </button>
-        <button *ngIf="!isMapView" class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-        <button *ngIf="!isMapView" class="submit-button" (click)="saveEditTripDetails()"> Save </button>
+        </button> -->
+        <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
+        <button class="submit-button" (click)="saveEditTripDetails()"> Save </button>
       </div>
       <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
         [activeSlide]="activeSlide">
       </tabs>
     </div>
 
-    <div *ngIf="!isMapView" class="border-div">
+    <div class="border-div">
       <div class="form-section">
         <form [formGroup]="vehicleForm">
           <div class="form-wrapper">
@@ -165,37 +165,18 @@
                   Map view
                 </button>
               </div>
-
-              <!-- <div class="col-3" style="margin-top: 20px;">
-                <button mat-flat-button class="btn-view-car" 
-                       [disabled]="!selectedPickupData?.position?.lat && !selectedDropData?.position?.lat" 
-                       (click)="openMapView()">
-                  Map view
-                </button>
-              </div> -->
             </div>
-            <!-- <div class="trip-inp-div-no-center">
-              <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
-                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
-                <div>
-                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
-                    class="location-input-container" />
-                </div>
-                <div #resultList class="location-list-box" *ngIf="item.options?.length">
-                  <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
-                    {{item.name}}
-                  </div>
-                </div>
-              </div>
-            </div> -->
+
+            <div class="map-route-container" *ngIf="isMapView">
+              <div id="allgeofenceMap1" class="round-border"></div>
+            </div>
 
           </div>
         </form>
       </div>
     </div>
 
-    <div class="border-div fix-screen-height" *ngIf="isMapView">
+    <!-- <div class="border-div fix-screen-height" *ngIf="isMapView">
       <form [formGroup]="vehicleForm">
         <div class="map-view-container">
           <div class="map-loc-input-container">
@@ -263,23 +244,6 @@
                 </div>
               </div>
 
-
-              <!-- <div class="map-search-input col-10" *ngFor="let item of stopsArr; let ind = index">
-                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
-                <div>
-                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
-                    class="location-input-container" />
-                </div>
-
-                <div #resultList class="location-list-box" *ngIf="item.options?.length">
-                  <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
-                    {{item.name}}
-                  </div>
-                </div>
-
-              </div> -->
-
             </div>
 
 
@@ -309,7 +273,7 @@
           </div>
         </div>
       </form>
-    </div>
+    </div> -->
 
 
   </section>
