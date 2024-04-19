@@ -262,7 +262,7 @@
       </div>   
     </div>
     <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'Device Groups'">
-      <app-button (click)="resetFilter()">RESET</app-button>
+      <app-button (click)="resetFilter();emitGetAllDevice()">RESET</app-button>
     </div>
   </div>
   <div class="listing" *ngIf="!showFilter">

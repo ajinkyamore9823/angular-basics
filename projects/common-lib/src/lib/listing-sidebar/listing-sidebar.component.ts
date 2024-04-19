@@ -116,6 +116,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   @Output() mapClicked = new EventEmitter<any>();
   @Output() filterClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
+  @Output() getAllDevices = new EventEmitter<any>();
   @Input() sortOptionChanged: any;
   conStatus: String;
   // Sorting Variables
@@ -202,7 +203,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   map: Atlas.Map;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
+  initialData;
 
 
   ngOnDestroy(): void {
@@ -1218,7 +1219,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
       selectedGateArray: "",
       selectedArrayPosition: ""
     }
-    this.devices = []
+    this.devices = [];
+    this.selectedDeviceOption = '';
     this.updatedDevices.emit(this.devices)
     this.selectedDeviceType = undefined;
     // this.filterCriteria.deviceTypeId = "";
@@ -1228,10 +1230,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedOperationalStatus = undefined;
     this.filterCriteria.location = {};
     this.faultSelectionType = undefined;
-    this.elDeviceType.resetLabel();
-    this.elConnectionState.resetLabel();
-    this.elFaultSelection.resetLabel();
-    this.elOperationalState.resetLabel();
+    this.elDeviceType?.resetLabel();
+    this.elConnectionState?.resetLabel();
+    this.elFaultSelection?.resetLabel();
+    this.elOperationalState?.resetLabel();
     this.selectedAgency = undefined;
     this.selectedBusId = undefined;
     this.selectedFacility = undefined;
@@ -1305,13 +1307,16 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId;
+      this.searchModel = '';
+      this.showFilter = false;
+      this.showMap = false;
+      this.resetFilter();
       if (this.selectedCustomerId) {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+        });
+      }
     });
-  }
-});
   }
 
   conStateChange(type: string, data: any) {
@@ -1356,5 +1361,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     if (this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier' || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')) {
       return true;
     }
+  }
+
+  emitGetAllDevice(){
+    this.getAllDevices.emit();
   }
 }

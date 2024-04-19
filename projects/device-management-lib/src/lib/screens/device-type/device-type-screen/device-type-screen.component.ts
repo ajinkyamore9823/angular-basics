@@ -4,6 +4,8 @@ import { IntercomService, MenuService, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subject, Subscription } from 'rxjs';
+import { MatDialog } from "@angular/material/dialog";
+import { PopupComponent } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 import { DataSource } from '@angular/cdk/collections';
 import { DatePipe } from '@angular/common';
@@ -38,6 +40,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     private intercom: IntercomService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
+    private dialog: MatDialog,
     private contentDataMappingResourceService: ContentDataMappingResourceService,
     private packageVersionResourceService: PackageVersionResourceService,
     private deviceControllerService: DeviceControllerService,
@@ -124,6 +127,8 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   viewPermission:string = UserAuthority.DEVICE.VIEW_ALL_DEVICES;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  
+  
 
   selectedTab(tab) {
     this.activeTab = tab;
@@ -170,7 +175,20 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   }
 
   onEditClicked() {
-    this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
+    if (this.deviceTypeListData.length === 0) {
+      // Display a message or popup when no roles are available
+      this.listOptions.list = [];
+      this.selectedDevice = null;
+      const nodevicesPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "No Devices Available",
+          description: "There are no devices associated with the selected customer.",
+          type: "WARNING",
+        },
+      });
+    } else {
+      this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
+    }
   }
 
   onCreateClicked() {
@@ -235,17 +253,24 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.breadHeight = this.intercom.getPersist('breadHeight');
-
+  
     this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components are not selected please upload Software components files';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
+  
+    // Add this check to clear the selectedDevice if there are no devices for the selected customer
     this.intercom.getISub('selectedDevice').subscribe(d => {
       this.data = [];
+      if (!d || !d.deviceTypeId) {
+        this.selectedDevice = null; // Clear the selectedDevice
+        this.selectedDevicesView = []; // Clear the selectedDevicesView array
+      }
       //this.updateComponents('software-component');
     });
+  
     this.intercom.getISub('selectionCustomer').subscribe(d => {
       this.selectionCustomer = d;
       //this.updateComponents('software-component');
@@ -264,7 +289,14 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           });
           this.listOptions = { ...this.listOptions, list: content };
           this.deviceTypeListData = content;
-          if (this.intercom.getPersist('selectedDevice')) {
+  
+          // Clear selectedDevice and selectedDevicesView if there are no devices for the selected customer
+          if (content.length === 0) {
+            this.selectedDevice = null;
+            this.selectedDevicesView = [];
+            this.data = [];
+            this.fitleredRefData = [];
+          } else if (this.intercom.getPersist('selectedDevice')) {
             this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
           }
         });
@@ -272,6 +304,14 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     });
     this.intercom.setSelectedModule('device-mgmt');
   }
+  resetData() {
+    this.data = [];
+    this.fitleredRefData = [];
+    this.setUpSoftwareComponents();
+  }
+
+
+
 
   public process(data) {
     const l = [];
@@ -552,16 +592,33 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   }
 
   getDevicesForDeviceType() {
-        let filter: any
-    let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'))
+    let filter: any;
+    let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
+    if (!selectedCustomer || !this.selectedDevice) {
+      this.devicesForfilter = [];
+      this.selectedDevicesView = [];
+      this.deviceCount = 0;
+      return;
+    }
+  
     filter = {
       "filterCriteria": `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"device_type_id\":${parseInt(this.selectedDevice.deviceTypeId)}}]}`
-    }
+    };
+  
     this.deviceControllerService.getDeviceDetailsBySearchUsingPOST(filter, 0, 100).subscribe((x: any) => {
-      this.devicesForfilter = x.content.map((y: any) => {
-        return { ...y, isChecked: false }
-      });
-      this.deviceCount = x?.numberOfElements;
+      if (x.content.length === 0) {
+        this.devicesForfilter = [];
+        this.selectedDevicesView = [];
+        this.deviceCount = 0;
+      } else {
+        this.devicesForfilter = x.content.map((y: any) => {
+          return { ...y, isChecked: false };
+        });
+        this.deviceCount = x?.numberOfElements;
+        this.selectedDevicesView = [...this.devicesForfilter];
+      }
+    });
+  }
       // if (isSortViewClicked) {
       //   const arr = [];
       //   devicesForfilter.forEach(item => {
@@ -576,7 +633,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       //     this.onSelectDevice(item);
       //   });
       // }
-      this.selectedDevicesView = [...this.devicesForfilter];
+      // this.selectedDevicesView = [...this.devicesForfilter];
       // this.devicesForFilter = devicesForfilter;
       // this.devicesFound = this.devicesForFilter.length;
       // this.devices = PaginationComponent.processPages(this.devices, this.PAGES, this.PER_PAGE)
@@ -585,9 +642,6 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       // this.CURRENT_PAGE = 1;
       //this.selectedDevices = this.devices;
       //console.log("search devices", this.devices);
-
-    })
-  }
 
   afterPageSelected(page) {
     console.log(page);

@@ -8,6 +8,7 @@ import {
   PopupComponent,
   MenuService,
   UserAuthority,
+  TOASTER_TYPES,
 } from "common-lib";
 import { Subscription } from "rxjs";
 
@@ -103,10 +104,11 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
     this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe(
       (roles) => {
         if (roles.length > 0) {
+          // Existing code for when roles are available
           this.rolesList = roles.sort((a, b) => a.name.localeCompare(b.name));
           this.selectedRole = this.rolesList[0];
           this.intercom.setPersist("selectedRole", this.rolesList[0]);
-
+  
           // Will Render the main content
           if (this.selectedRole.name) {
             this.updateContent(this.selectedRole.name);
@@ -120,9 +122,22 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
               this.onSelectItem(d);
             }
           }, 1000);
+        } else {
+          // Display a message or popup when no roles are available
+          this.listOptions.list = [];
+          this.listOptions.showDelete = false;
+          this.selectedRole = null;
+          const noRolesPopup = this.dialog.open(PopupComponent, {
+            data: {
+              title: "No Roles Available",
+              description: "There are no roles associated with the selected customer.",
+              type: "WARNING",
+            },
+          });
         }
       },
       (err) => {
+        // Existing error handling code
         if (err) {
           let title = "Failed to get all roles";
           let desc =
@@ -130,7 +145,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
           if (err.status === 403) {
             title = "Access Denied";
             desc =
-              "Your current role doesn’t have permission to perform the respective role please contact the administrator";
+              "Your current role doesn't have permission to perform the respective role please contact the administrator";
           }
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
@@ -165,7 +180,15 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onEditClicked() {
-    this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+    if (this.selectedRole?.id) {
+      this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+    } else {
+      this.intercom.showToaster(
+        "Error",
+        "No role available to edit",
+        TOASTER_TYPES.ERROR
+      );
+    }
   }
 
   afterTabSelected(label) {

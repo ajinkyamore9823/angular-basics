@@ -12,11 +12,10 @@ import { Subscription } from 'rxjs';
   templateUrl: './user-details-screen.component.html',
   styleUrls: ['./user-details-screen.component.scss']
 })
-export class UserDetailsScreenComponent implements OnInit, OnDestroy {
+export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   searchModel = '';
   selectedUser: any;
   activeSlide;
-
   selectedCustomerSubscription: Subscription;
 
   constructor(
@@ -47,6 +46,10 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
     permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
   };
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -56,6 +59,7 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
     }
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+    
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
       this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
       if (this.selectedCustomer && Object.keys(this.selectedCustomer).length > 0) {
@@ -63,10 +67,6 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
       }
     });
     
-  }
-
-  ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
   }
  
   onNewUserClicked() {
@@ -99,6 +99,7 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
   // }
 
   updateList(customer: any) {
+    this.listOptions = { ...this.listOptions , list: [{}] };
     if (!customer || !customer.customerId) {
       return;
     }
@@ -116,6 +117,7 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
           }
           usersList.push({
             ...z,
+            firstName: `${z.firstName} ${z.lastName}`,
             displayText: `${z.firstName} ${z.lastName}`,
             userRoles: userRolesList || z.roleName,
             imageUrl: !z.imageUrl ? Utility.getProfileLetters(z.firstName, z.lastName) : z.imageUrl,
@@ -123,7 +125,7 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
           });
         });
         this.listOptions = { ...this.listOptions, list: usersList };
-        if (!this.selectedUser) {
+        if (usersList.length) {
           this.selectedUser = usersList[0];
           this.intercom.setPersist('selectedUser', usersList[0]);
         }
@@ -150,7 +152,6 @@ export class UserDetailsScreenComponent implements OnInit, OnDestroy {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
-        console.log('selectedUser from -->',this.selectedUser);
         //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
       });
     } else {
