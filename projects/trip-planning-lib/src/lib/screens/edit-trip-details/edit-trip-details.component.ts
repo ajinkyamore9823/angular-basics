@@ -335,6 +335,7 @@ export class EditTripDetailsComponent implements OnInit {
   
   // Map for all geofence
   public loadAllGeofenceMap() {
+    this.allGeofenceMap?.dispose();
     this.allGeofenceMap = new Atlas.Map('allgeofenceMap1', {
       center: [parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)],
       language: 'en-US',

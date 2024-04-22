@@ -759,7 +759,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   // Map for all geofence
   loadAllGeofenceMap(isFromInitialScreen:boolean = true) {
-    
+    this.allGeofenceMap?.dispose();
     this.allGeofenceMap = new Atlas.Map(isFromInitialScreen ? 'allgeofenceMap1' : 'allgeofenceMap' , {
       center: [this.selectedPickupData.position.lon, this.selectedPickupData.position.lat],
       language: 'en-US',
