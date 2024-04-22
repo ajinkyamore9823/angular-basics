@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import { Subscription } from 'rxjs';
@@ -8,7 +8,7 @@ import { Subscription } from 'rxjs';
   templateUrl: './device-monitoring-filter.component.html',
   styleUrls: ['./device-monitoring-filter.component.scss']
 })
-export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
+export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDestroy {
 
   constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService,    private intercom: IntercomService,
   ) {
