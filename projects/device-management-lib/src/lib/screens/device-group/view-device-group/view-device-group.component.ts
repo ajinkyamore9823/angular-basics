@@ -244,7 +244,18 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   onEditClicked() {
-    if(this.isEdit){
+    if (this.deviceGroupList.length === 0) {
+      // Display a message or popup when no roles are available
+      this.listOptions.list = [];
+      this.selectedDeviceGroup = null;
+      const nodevicesPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "No Devices Groups Available",
+          description: "There are no devices groups associated with the selected customer.",
+          type: "WARNING",
+        },
+      });
+    } else {
       this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
     }
   }
@@ -313,7 +324,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   updateDeviceGroupListing(customerId: number){
     let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
-      this.isEdit = resp.content && resp.content.length > 0 ? true : false
+      //this.isEdit = resp.content && resp.content.length > 0 ? true : false
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
