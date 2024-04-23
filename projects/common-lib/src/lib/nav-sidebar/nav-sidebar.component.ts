@@ -109,11 +109,11 @@ export class NavSidebarComponent implements OnInit {
   }
 
   openSideBar() {
-    this.openSidebarBool = !this.openSidebarBool;
+    this.openSidebarBool = true;
   }
 
   closeSideBar() {
-    this.openSidebarBool = !this.openSidebarBool;
+    this.openSidebarBool = false;
   }
 
 }
