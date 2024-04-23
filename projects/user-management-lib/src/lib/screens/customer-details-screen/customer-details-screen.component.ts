@@ -454,6 +454,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: true
     },
     {
+      name: 'Operator Id',
+      value: 'operatorId',
+      selected: true
+    },
+    {
       name: 'Longitute',
       value: 'longitute',
       selected: true
