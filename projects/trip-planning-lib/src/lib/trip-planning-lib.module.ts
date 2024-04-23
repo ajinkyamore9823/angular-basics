@@ -39,6 +39,7 @@ import { EditConfirmationPopupComponent } from './components/edit-confirmation-p
 import { DeleteRouteConfirmationComponent } from './components/delete-route-confirmation/delete-route-confirmation.component';
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
 import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 @NgModule({
@@ -84,6 +85,7 @@ import { AssignVehiclesConfirmationComponent } from './components/assign-vehicle
     NgbModule,
     MatTooltipModule,
     MatRadioModule,
+    MatMenuModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
