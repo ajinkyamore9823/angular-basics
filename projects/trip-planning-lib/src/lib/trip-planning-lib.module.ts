@@ -38,6 +38,8 @@ import { EditVehiclesDriverComponent } from './screens/edit-vehicles-driver/edit
 import { EditConfirmationPopupComponent } from './components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { DeleteRouteConfirmationComponent } from './components/delete-route-confirmation/delete-route-confirmation.component';
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
+import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 @NgModule({
@@ -52,7 +54,8 @@ import { TripDeleteSuccessComponent } from './components/trip-delete-success/tri
     EditVehiclesDriverComponent,
     EditConfirmationPopupComponent,
     DeleteRouteConfirmationComponent,
-    TripDeleteSuccessComponent
+    TripDeleteSuccessComponent,
+    AssignVehiclesConfirmationComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,
@@ -82,6 +85,7 @@ import { TripDeleteSuccessComponent } from './components/trip-delete-success/tri
     NgbModule,
     MatTooltipModule,
     MatRadioModule,
+    MatMenuModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values

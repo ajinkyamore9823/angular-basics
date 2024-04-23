@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { MenuService, Page, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 import { COMPONENT_STATE } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 
 declare let FullscreenControl;
@@ -20,7 +21,7 @@ declare let FullscreenControl;
   templateUrl: './view-device-group.component.html',
   styleUrls: ['./view-device-group.component.scss']
 })
-export class ViewDeviceGroupComponent implements OnInit {
+export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   breadHeight: 0;
 
   constructor(
@@ -64,7 +65,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
   private deviceTypeList: Array<DeviceGroupResponseDTO> | any = [];
-
+  selectedCustomerSubscription: Subscription;
   searchModel: string;
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
@@ -160,6 +161,56 @@ export class ViewDeviceGroupComponent implements OnInit {
     value: 6200000
   }
   ];
+  dummyDeviceGroup={
+    "id": null,
+    "customerId": 0,
+    "customerName": "",
+    "groupName": "",
+    "description": "",
+    "createdBy": "",
+    "createdOn": "",
+    "updatedBy": "",
+    "updatedOn": "",
+    "totalDeviceCount": 0,
+    "countByConnectionState": [
+      {
+        "connectionState": "Connected",
+        "deviceCount": 0
+      },
+      {
+        "connectionState": "Offline",
+        "deviceCount": 0
+      }
+    ],
+    "countByOpearationalStatus": [
+      {
+        "operationalStatus": "In Operation",
+        "deviceCount": 0
+      }
+    ],
+    "countByFaultStatus": [
+      {
+        "faultStatus": "Degraded",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "Out of Service",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "None",
+        "deviceCount": 0
+      }
+    ],
+    "deviceTypeId": 0,
+    "deviceTypeName": "",
+    "searchCritera": {
+      "customerId": 0,
+      "deviceTypeId": 0
+    },
+    "protocolSupport": 0,
+    "otaType": 0
+  }
 
   device: any;
   displayedColumns: string[] = ['command', 'description', 'action','#'];
@@ -176,6 +227,10 @@ export class ViewDeviceGroupComponent implements OnInit {
   authorities: any;
   createPermission:string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
   editPermission:string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
@@ -243,7 +298,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
        this.selectedCustomer = customer;
        this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
     });
@@ -294,6 +349,12 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
+    if (this.deviceGroupList.length == 0)
+    {
+      this.selectedDeviceGroup=this.dummyDeviceGroup;      
+    }
+    else
+    {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
@@ -396,6 +457,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.getDevicessByGeofence();        
       });
     });
+  }
   }
 
   updateDeviceList(text: string, isInitialized = false) {

@@ -32,6 +32,48 @@
   cursor: pointer;
 }
 
+.kamp-secondary-button:disabled,
+.kamp-secondary-button[disabled] {
+  border: 1px solid #999999;
+  color: #666666;
+}
+
+.trip-filter-box-menu {
+  border: 1px solid rgba(193, 216, 47, 1);
+  border-radius: 8px !important;
+  position: relative;
+  top: 12px;
+  left: -10px;
+
+  .mat-menu-content:not(:empty) {
+    border: 0;
+    padding: 0;
+  }
+
+  .mat-menu-item:last-child{
+    border-bottom: 1px solid #6D6E7066;
+    border-radius: 0;
+  }
+
+  .selected-item{
+    background-color: #2F404C !important;
+  }
+
+  .text-span {
+    font-family: "Work Sans";
+    font-weight: 400;
+    font-size: 16px;
+  }
+
+  .select-icon-span {
+    width: 20px;
+  }
+
+  .filter-menu-item {
+    display: flex;
+    column-gap: 10px;
+  }
+}
 //driver dropdown with search
 .dropdown-with-search {
   background: #202B37;
@@ -126,4 +168,14 @@
     padding: 0;
     border-top: 0;
   }
+}
+
+input::placeholder {
+	color: #546271 !important;
+	opacity: 1;
+}
+
+textarea::placeholder {
+	color: #546271 !important;
+	opacity: 1;
 }

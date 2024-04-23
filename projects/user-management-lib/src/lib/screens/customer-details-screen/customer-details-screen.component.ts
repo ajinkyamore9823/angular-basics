@@ -193,8 +193,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       value: 'operator_id'
     },
     {
-      key: 'Sort by Agency Id',
-      value: 'agency_id'
+      key: 'Sort by Customer Id',
+      value: 'customer_id'
     },
     {
       key: 'Sort by Operator Name',
@@ -417,8 +417,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: false
     },
     {
-      name: 'Agency Id',
-      value: 'agencyId',
+      name: 'Customer Id',
+      value: 'customerId',
       selected: true
     },
     {
@@ -1136,8 +1136,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
   RefDataVieCols = {
     'Agency': ['agencyName', 'geographicalArea', 'customerId', 'agencyId'],
     'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus', 'operatorId'],
-    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'facilityId'],
-    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'stationId'],
+    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'longitude', 'facilityId'],
+    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'longitude', 'stationId'],
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
     'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],

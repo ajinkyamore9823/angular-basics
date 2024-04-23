@@ -568,13 +568,11 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   getAlertsData(){
-    this.fleetResourceService.getActiveFaultsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      this.faultDataList = res.activeFaultData;
-      this.faultDataList.forEach(ele => {
-        if(ele.activeFaultsDTO.length){
-          this.isAlertsAvailable = true;
-        }
-      })
+    this.fleetResourceService.getSortedActiveFaultsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
+      this.faultDataList = res.activeFaultsDTO;
+      if(this.faultDataList.length){
+        this.isAlertsAvailable = true;
+      }
     })
   }
 

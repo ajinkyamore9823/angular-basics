@@ -108,16 +108,26 @@ export class EditTripDetailsComponent implements OnInit {
     if (this.tripDetails) {
       this.vehicleForm.controls['tripName'].setValue(this.tripDetails?.tripName);
       this.vehicleForm.controls['pickUpName'].setValue(this.tripDetails?.srcPlace?.location);
-      this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[0]?.location);
+      this.vehicleForm.controls['dropName'].setValue(this.tripDetails?.destPlaces[this.tripDetails.destPlaces.length - 1]?.location);
       this.fromDate = new Date(this.tripDetails?.tripStartTime);
       this.tripEndDate = this.tripDetails?.tripEndTime === null ? new Date() : new Date(this.tripDetails?.tripEndTime);
-
+      this.stopsArr  = this.tripDetails.destPlaces.map(ele => {
+        return {
+          position:{
+            lat:ele.lat,
+            lon:ele.lng
+          },
+          name:ele.location,
+          options:[],
+        }
+      });
+      this.stopsArr.pop();
       const tempDestPlaces = {
         position: {
-          lat: this.tripDetails.destPlaces[0].lat,
-          lon: this.tripDetails.destPlaces[0].lng,
+          lat: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].lat,
+          lon: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].lng,
         },
-        name: this.tripDetails.destPlaces[0].location
+        name: this.tripDetails.destPlaces[this.tripDetails.destPlaces.length-1].location
       }
       this.selectedDropData = tempDestPlaces;
 
@@ -170,6 +180,43 @@ export class EditTripDetailsComponent implements OnInit {
       this.tripEndDateTime.clearDateTime();
       return;
     }
+  }
+
+  checkValidation() {
+
+    // return true for breaking the API call
+
+    // location validation
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // date validation
+    if (moment(this.fromDate).isAfter(this.tripEndDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'Route start date & time should occur before trip end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // if user selected same location for start location and Drop location - show error message
+    if (this.showErrorForSameLocation) {
+      this.showErrorDialogOnSameLocation();
+      return true;
+    }
+
+    return false;
   }
 
   public mapSearchPickUp() {
@@ -259,7 +306,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.vehicleForm.controls.pickUpName.setValue(item.name);
     this.vehicleForm.controls.returnDropName.setValue(item.name);
     this.mapSearchResultsPickUp = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(item.name, this.vehicleForm.controls.dropName.value);
     if (locationValidate) {
@@ -272,7 +321,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.vehicleForm.controls.dropName.setValue(item.name);
     this.vehicleForm.controls.returnPickUpName.setValue(item.name);
     this.mapSearchResultsDrop = [];
-
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
     // check if start location and drop location is same or not
     const locationValidate = this.validateStartLocationDropLocation(this.vehicleForm.controls.pickUpName.value, item.name);
     if (locationValidate) {
@@ -297,9 +348,32 @@ export class EditTripDetailsComponent implements OnInit {
     this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
   }
 
+  isStopsValid(){
+    let isValidStops = true;
+    if (this.stopsArr.length) {
+      for (let i = 0; i < this.stopsArr.length; i++) {
+        if (!this.stopsArr[i].position?.lat || !this.stopsArr[i].position?.lon) {
+          isValidStops = false;
+          break;
+        }
+      }
+    }
+
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      isValidStops = false;
+    }
+
+    return isValidStops;
+  }
+  
   // Map for all geofence
   public loadAllGeofenceMap() {
-    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
+    this.allGeofenceMap?.dispose();
+    this.allGeofenceMap = new Atlas.Map('allgeofenceMap1', {
       center: [parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)],
       language: 'en-US',
       view: 'Auto',
@@ -334,7 +408,12 @@ export class EditTripDetailsComponent implements OnInit {
 
   public AddMarkers(element, locationType) {
 
-    const markerColor = 'Blue';
+    let markerColor = 'Blue';
+
+    if (locationType === 'Stop') {
+      markerColor = 'Red'; 
+    }
+
     let markers = new Atlas.HtmlMarker({
       position: [element.position.lon, element.position.lat],
       htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
@@ -367,21 +446,26 @@ export class EditTripDetailsComponent implements OnInit {
     let dataSource = new Atlas.source.DataSource();
     this.allGeofenceMap.sources.add(dataSource);
 
-    //Create the GeoJSON objects which represent the start and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-blue"
-      });
+    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+    });
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+    });
 
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-round-blue"
-      });
+    // Add stops with labels
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+      stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+        title: `Stop${index + 1}`,
+        // icon: "pin-red"
+      }));
 
-    //Add the data to the data source.
-    dataSource.add([startPoint, endPoint]);
+      // Add markers with popups for stops
+      this.AddMarkers(stop, 'Stop');
+    });
+
+    // Add the data to the data source.
+    dataSource.add([startPoint, ...stops, endPoint]);
 
     //Create a layer for rendering the route line under the road labels.
     this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
@@ -391,7 +475,7 @@ export class EditTripDetailsComponent implements OnInit {
       lineCap: 'round'
     }), 'labels');
 
-    //Create a layer for rendering the start and end points of the route as symbols.
+    //Create a layer for rendering the start, stops, and end points of the route as symbols.
     this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
       iconOptions: {
         image: ['get', 'icon'],
@@ -405,17 +489,16 @@ export class EditTripDetailsComponent implements OnInit {
       filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
     }));
 
-    //Get the coordnates of the start and end points.
-    let coordinates = [
-      startPoint.geometry.coordinates,
-      endPoint.geometry.coordinates
-    ];
+    // Get the coordinates of the start, stops, and end points.
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
 
     //Calculate a route.
     routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
     });
 
   }
@@ -440,19 +523,32 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public saveEditTripDetails() {
+
+    if (this.checkValidation()) {
+      // this will return and API call code will not execute.
+      return;
+    }
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
 
+    let destArray = this.stopsArr.map(stop => ({
+      lat: stop.position.lat,
+      lng: stop.position.lon,
+      location: stop.name
+    }));
+
+    destArray.push(
+      {
+        lat: this.selectedDropData.position.lat,
+        lng: this.selectedDropData.position.lon,
+        location: this.selectedDropData.name
+      }
+    );
+
     const obj = {
       customerId: selectedCustomer?.customerId,
-      destPlaces: [
-        {
-          lat: this.selectedDropData.position.lat,
-          lng: this.selectedDropData.position.lon,
-          location: this.selectedDropData.name,
-        },
-      ],
+      destPlaces: destArray,
       srcPlace: {
         lat: this.selectedPickupData.position.lat,
         lng: this.selectedPickupData.position.lon,
@@ -482,8 +578,10 @@ export class EditTripDetailsComponent implements OnInit {
     });
   }
 
-
   onAddStopsBtnClick(){
+    if (this.stopsArr.length === 4) {
+      return false;
+    }
     let obj = {
       position:{},
       name:'',
@@ -491,10 +589,24 @@ export class EditTripDetailsComponent implements OnInit {
     }
     this.stopsArr.push(obj);
   }
+
+  public deleteStop(index) {
+    this.stopsArr.splice(index, 1);
+    if(this.isMapView){
+      this.loadAllGeofenceMap();;
+    }
+  }
+
   openMapView(){
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
     this.stopsArrAssign = [...this.stopsArr]; 
     this.isMapView = true;
-    this,this.changeDetectorRef.detectChanges();
+    this.changeDetectorRef.detectChanges();
     this.loadAllGeofenceMap();
   }
   mapSearchForStop(ind) {
@@ -541,12 +653,31 @@ export class EditTripDetailsComponent implements OnInit {
 
   onStopSelect(item,ind) {
     this.stopsArr[ind]=item;
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
   assignRouteClick(){
     this.stopsArrAssign = [...this.stopsArr]; 
+    this.loadAllGeofenceMap();
   }
   closeMapView(){
     this.stopsArr = [...this.stopsArrAssign]; 
     this.isMapView = false;
+  }
+
+  public swapLocation() {
+    
+    const tempPickData = { ...this.selectedPickupData };
+    const tempDropData = { ...this.selectedDropData };
+    if (tempPickData && tempDropData) {
+      this.vehicleForm.controls.dropName.setValue(tempPickData.name);
+      this.vehicleForm.controls.pickUpName.setValue(tempDropData.name);
+      this.selectedPickupData = tempDropData;
+      this.selectedDropData = tempPickData;
+    }
+    if(this.isMapView){
+      this.loadAllGeofenceMap();
+    }
   }
 }
