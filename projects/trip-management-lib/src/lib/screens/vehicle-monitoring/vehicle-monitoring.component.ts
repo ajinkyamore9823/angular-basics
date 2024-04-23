@@ -1211,10 +1211,30 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterFromDateSelected(date) {
     this.filesFromDate = date;
+    if (this.filesFromDate > new Date()) {
+      this.intercom.showToaster(
+        "Invalid date",
+        "Future date/time selected!\n Please select a valid start date!",
+        TOASTER_TYPES.ERROR
+      );
+      this.filesFromDate = null;
+      return;
+    }
   }
 
   afterToDateSelected(date) {
+    
     this.filesToDate = date;
+    if (this.filesToDate > new Date()) {
+      this.intercom.showToaster(
+        "Invalid date",
+        "Future date/time selected!\n Please select a valid end date!",
+        TOASTER_TYPES.ERROR
+      );
+      this.filesToDate = null;
+      return;
+    }
+
   }
 
   subscribeToVehicleLocation() {

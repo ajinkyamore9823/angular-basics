@@ -1,7 +1,7 @@
 
 import { animate, state, style, transition, trigger } from '@angular/animations';
 
-import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
@@ -94,7 +94,7 @@ const moment = moment_;
 
 
 
-export class SharedTableComponent implements OnInit, OnChanges {
+export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
