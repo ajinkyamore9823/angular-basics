@@ -499,7 +499,7 @@
         <button mat-flat-button
           style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 5px;gap: 10px;width:60px;height: 28px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
           class="newBtn" id="startTrackingBtn"
-          [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/'+selectedVehicleLocation.vin">
+          [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',selectedVehicleLocation.vin, selectedFleet?.fleetId]">
           Monitor
         </button>
 
