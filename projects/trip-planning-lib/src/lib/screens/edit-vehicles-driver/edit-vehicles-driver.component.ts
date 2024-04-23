@@ -73,6 +73,8 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   selectedVins = [];
   selectedDrivers = [];
   selectedVinsAndDriver = [];
+  assignedVehicles = [];
+  assignedVins = [];
 
   typeOneWay = 'oneway';
   typeReturn = 'return';
@@ -144,6 +146,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         };
       });
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+      this.assignedVins = this.selectedTableData.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
       this.breadcrumb = `Route Management > Route Dashboard > ${this.tripDetails.tripName} > Edit Route: Vehicles & Drivers`;
 
@@ -257,10 +260,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   }
 
   onAssignClick() {
-
-    if (this.selectedVins.length > 0) {
       const dialogRef = this.dialog.open(EditConfirmationPopupComponent);
-
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
@@ -270,11 +270,19 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
             };
           });
           this.isVehicleSelected = true;
+          this.assignedVins = [];
+          this.assignedVins = this.selectedTableData.map(ele => ele.vin);
+          this.rows = [...this.rows];
+          this.changeDetectorRef.detectChanges();
         }
       });
-    }
   }
 
+  getRowClass = (row: any) => {
+    return {
+      'assigned-row': this.assignedVins.includes(row.vin) && this.selectedToggle === 'available'
+    };
+  };
 
   onSaveClick() {
 

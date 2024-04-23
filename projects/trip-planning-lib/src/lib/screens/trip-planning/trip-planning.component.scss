@@ -820,6 +820,7 @@ th.mat-header-cell {
   margin-top: .5em;
   width: 100%;
   z-index: 999;
+  position: absolute;
 
   .search-item {
     margin: 5px 0;
@@ -1008,6 +1009,19 @@ th.mat-header-cell {
   // stepper css end
 }
 
+.delete-stop-icon {
+  height: 30px;
+  position: absolute;
+  top: 30px;
+  right: 3px;
+  width: 30px;
+  text-align: center;
+  cursor: pointer;
+  img {
+    width: 21px;
+  }
+}
+
 
 
 .add-stop-button-div {
@@ -1015,11 +1029,16 @@ th.mat-header-cell {
   display: flex;
   justify-content: space-between;
   padding-top: 20px;
+  margin-bottom: 25px;
 }
 
 .h-45 {
   height: 45px;
   width: 45%;
+}
+
+.pd-0 {
+  padding: 0;
 }
 
 .fix-screen-height {
@@ -1028,50 +1047,30 @@ th.mat-header-cell {
 }
 
 
-.map-view-container {
-  display: flex;
-  padding: 30px;
 
 
-  .map-loc-input-container {
-    width: 30%;
+.map-route-container {
+  width: 80%;
+  min-height: 500px;
 
-    .one-way-label {
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    .map-view-input {
-      display: flex;
-      flex-direction: column;
-      row-gap: 30px;
-      margin: 40px 0 15px 0;
-    }
-
-    .assign-route {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 50px;
-    }
+  .round-border {
+    border-radius: 8px;
+    // margin-top: 20px;
+    width: 100%;
+    height: 500px;
   }
 
-
-
-  .map-route-container {
-    width: 70%;
-    min-height: 500px;
-
-    .round-border {
-      border-radius: 8px;
-      margin-top: 20px;
-      width: 100%;
-      height: 500px;
-    }
-
-    .map-label {
-      font-size: 16px;
-      font-weight: bold;
-      margin-top: 20px;
-    }
+  .map-label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
   }
+}
+
+::ng-deep .assigned-row {
+  background-color: #383f47 !important;
+}
+
+.required-fields {
+  color: red;
 }

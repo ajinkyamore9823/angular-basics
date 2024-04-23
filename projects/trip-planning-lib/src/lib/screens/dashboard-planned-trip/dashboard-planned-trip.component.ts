@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs';
 import { DeleteRouteConfirmationComponent } from '../../components/delete-route-confirmation/delete-route-confirmation.component';
 import { TripDeleteSuccessComponent } from '../../components/trip-delete-success/trip-delete-success.component';
 declare let FullscreenControl;
+import * as utils from '../../utility'
 
 @Component({
   selector: 'lib-dashboard-planned-trip',
@@ -48,7 +49,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   tripDistance;
-
+  sortFilterArray = ['Sort by vehicle type', 'Sort by date', 'Sort by location'];
+  activeSortBy = '';
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
@@ -70,6 +72,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   createArrayForTable() {
     this.rows.forEach(ele => {
       ele['destination'] = ele.destPlaces[ele.destPlaces.length - 1];
+      ele['location'] = ele.srcPlace.location;
     })
 
 
@@ -346,6 +349,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.createPagination();
     }
 
+    this.activeSortBy = '';
+
     if (this.elPagination) {
       this.elPagination.resetPage();
     }
@@ -398,6 +403,33 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       });
     }
 
+  }
+
+  filterClickHandle(e){
+    console.log(e);
+    this.activeSortBy = e;
+    // 'Sort by vehicle type', 'Sort by date', 'Sort by location'
+    let key = '';
+    if(this.activeSortBy === 'Sort by vehicle type'){
+      key = 'vehicleType';
+    }else if(this.activeSortBy === 'Sort by date'){
+      key = "tripStartTime";
+    }else if(this.activeSortBy === 'Sort by location'){
+      key = "location";
+    }
+
+    let sortArr = [];
+    sortArr = [...this.rows];
+
+      utils.sortAscTable(sortArr, key);
+      
+      this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
+      this.rows1 = [...sortArr];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+      // this.updateSearchModel(this.searchSelectedModel)
+      this.searchSelectedModel = '';
+    
   }
 
 }
