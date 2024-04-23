@@ -21,7 +21,7 @@
           <div class="form-wrapper">
             <div class="button-div">
               <div class="col-3">
-                <label for="trip_name">Route Name</label>
+                <label for="trip_name">Route Name <span class="required-fields">*</span></label>
                 <input placeholder="John" id="trip_name" formControlName="tripName" class="form-control" type="text"
                   autocomplete="off">&nbsp;
                 <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError"
@@ -33,7 +33,7 @@
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">Start route date & time</label>
+                  <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
 
                   <div class="input-group " 
                        (click)="showFromCalendar()" 
@@ -65,7 +65,7 @@
 
               <div class="col-3" style="align-self: flex-start;">
                 <div class="flex-row">
-                  <label class="row-title">End route date & time</label>
+                  <label class="row-title">End route date & time <span class="required-fields">*</span></label>
 
                   <div class="input-group " 
                        (click)="showFromCalendarForReturn()" 
@@ -97,7 +97,7 @@
             <div class="trip-inp-div-no-center">
 
               <div class="map-search-input col-3">
-                <label for="mapSearchInputPickUp">Start location</label>
+                <label for="mapSearchInputPickUp">Start location <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                   <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
@@ -118,7 +118,7 @@
               </div>
 
               <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
-                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
+                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}} <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                   <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
@@ -137,7 +137,7 @@
 
 
               <div class="map-search-input col-3">
-                <label for="mapSearchInputDrop">Destination</label>
+                <label for="mapSearchInputDrop">Destination <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                   <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop

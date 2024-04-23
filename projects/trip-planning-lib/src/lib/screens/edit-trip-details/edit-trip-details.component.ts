@@ -182,6 +182,43 @@ export class EditTripDetailsComponent implements OnInit {
     }
   }
 
+  checkValidation() {
+
+    // return true for breaking the API call
+
+    // location validation
+    if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
+      this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid start location and destination location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // date validation
+    if (moment(this.fromDate).isAfter(this.tripEndDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'Route start date & time should occur before trip end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    if(!this.isStopsValid()){
+      const errorMessage = 'Error!';
+      const desc = 'Please select valid stop location.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return true;
+    }
+
+    // if user selected same location for start location and Drop location - show error message
+    if (this.showErrorForSameLocation) {
+      this.showErrorDialogOnSameLocation();
+      return true;
+    }
+
+    return false;
+  }
+
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
       new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
@@ -486,6 +523,11 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   public saveEditTripDetails() {
+
+    if (this.checkValidation()) {
+      // this will return and API call code will not execute.
+      return;
+    }
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
