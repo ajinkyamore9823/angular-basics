@@ -114,7 +114,7 @@
 
         ></lib-driver-details-feature-tabs>
         <br />
-        <ng-container [ngSwitch]="activeOption">
+        <ng-container [ngSwitch]="activeOption" *ngIf="driverList.length!=0">
           <lib-trips-details-screen
             [driverId]="driverList.length > 0 ? selectedDriver.driverId : null"
             *ngSwitchCase="'TRIP'"
