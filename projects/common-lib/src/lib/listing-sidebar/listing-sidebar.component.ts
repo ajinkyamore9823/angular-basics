@@ -1306,7 +1306,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       this.searchModel = '';
       this.showFilter = false;
       this.showMap = false;
