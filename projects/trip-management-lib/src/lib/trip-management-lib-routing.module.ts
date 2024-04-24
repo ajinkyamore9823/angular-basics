@@ -17,7 +17,7 @@ import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-dat
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
-  { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
+  { path: 'vehicle-monitoring/:vin/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
