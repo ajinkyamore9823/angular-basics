@@ -49,7 +49,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   tripDistance;
-  sortFilterArray = ['Sort by vehicle type', 'Sort by date', 'Sort by location'];
+  // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
+  sortFilterArray = ['Sort by Start Date', 'Sort by Start Location','None'];
   activeSortBy = '';
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -406,16 +407,23 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   filterClickHandle(e){
-    console.log(e);
     this.activeSortBy = e;
-    // 'Sort by vehicle type', 'Sort by date', 'Sort by location'
+    // 'Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location', 'None'
     let key = '';
-    if(this.activeSortBy === 'Sort by vehicle type'){
+    if (this.activeSortBy === 'Sort by vehicle type') {
       key = 'vehicleType';
-    }else if(this.activeSortBy === 'Sort by date'){
+    } else if (this.activeSortBy === 'Sort by Start Date') {
       key = "tripStartTime";
-    }else if(this.activeSortBy === 'Sort by location'){
+    } else if (this.activeSortBy === 'Sort by Start Location') {
       key = "location";
+    } else if (this.activeSortBy === 'None') {
+      // this.getAllTrips();
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
+      this.rows1 = [this.rows];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+      this.searchSelectedModel = '';
+      return false;
     }
 
     let sortArr = [];

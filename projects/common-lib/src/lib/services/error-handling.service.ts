@@ -90,14 +90,14 @@ export class ErrorHandlingService {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
         formControl.getError('maxlength').requiredLength + ' characters';
     } else if(formControl.hasError('minlength') && (pattern && pattern.requiredPattern === contactNoPattern)){      
-      returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').    requiredLength + ' numbers';      
+      returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').    requiredLength + ' numbers required';      
   }    else if (formControl.hasError('minlength')) {    
-      returnValue.getErrorMsg = 'Must contain at least ' + formControl.getError('minlength').requiredLength + ' characters';
+      returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' characters required';
     } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
-      returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' numbers';
+      returnValue.getErrorMsg = 'Maximum' + formControl.getError('maxlength').requiredLength + ' numbers allowed';
     }
      else if (formControl.hasError('maxlength')) {
-      returnValue.getErrorMsg = 'Must contain at the most ' + formControl.getError('maxlength').requiredLength + ' characters';
+      returnValue.getErrorMsg = 'Maximum ' + formControl.getError('maxlength').requiredLength + ' characters allowed';
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'Password mismatch';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {

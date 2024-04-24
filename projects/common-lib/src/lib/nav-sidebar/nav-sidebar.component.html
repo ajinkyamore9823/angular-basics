@@ -39,6 +39,7 @@
         <div [ngClass]="{'change-main-menu-bg': accordionItem.expanded}">
 
           <div class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group)}"
+            (click)="group.children.length === 1  ? checkLocalStorage(group.children[0]) : ''"
             (click)="group.children.length > 1 && !openSidebarBool ? openSideBar() : '' "
             (click)="group.children.length > 1 && openSidebarBool ? accordionItem.toggle() : '' " [routerLink]="group.children.length === 1 ? group.children[0].link : null " >
 
