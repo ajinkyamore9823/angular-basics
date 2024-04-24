@@ -37,6 +37,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  selectedRole: RoleDTO;
 
   constructor(
     private intercom: IntercomService,
@@ -179,19 +180,24 @@ if(err.status === 403){
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
-        roles: this.roles
+        roles: this.roles,
+        selectedRole: this.selectedRole
       }
     });
-    dialogRef.afterClosed().subscribe(selected => {
-      if (selected) {
-        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
-        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+    dialogRef.afterClosed().subscribe(selectedRole => {
+      if (selectedRole) {
+        this.selectedRole = selectedRole;
+        this.newRoleForm.get('selectedRoleInput').setValue(selectedRole.name);
+        this.userService.authorityGroupsByRoleUsingGET(selectedRole.name).subscribe((userAuthorityGroups) => {
           const l = {};
           userAuthorityGroups.authorities.forEach(roleGroup => {
             if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
           });
           this.privilegesOptions = _.merge(this.privilegesOptions, l);
         });
+      } else {
+        this.selectedRole = null;
+        this.newRoleForm.get('selectedRoleInput').setValue('');
       }
     });
   }
