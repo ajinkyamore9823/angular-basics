@@ -15,8 +15,8 @@
     </div>
   </div>
   <div style="color: white;" class="roles-select-body">
-    <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
-      <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;" [value]="r">{{r.name}}</mat-radio-button>
+    <mat-radio-group [(ngModel)]="selectedRole" aria-label="Select an option">
+      <mat-radio-button *ngFor="let role of roles" style="padding: 1em 0.5em;font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;" [value]="role">{{role.name}}</mat-radio-button>
     </mat-radio-group>
   </div>
 </div>
