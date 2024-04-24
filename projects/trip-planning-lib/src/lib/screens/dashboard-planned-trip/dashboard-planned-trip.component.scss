@@ -43,15 +43,18 @@
 }
 
 .action-btn-row {
-  display: flex;
-  align-items: center;
-  column-gap: 15px;
+  // display: flex;
+  // align-items: center;
+  // column-gap: 15px;
+  display: block;
+  text-align: center;  
 }
 
 .span-cursor {
   cursor: pointer;
+  position: relative;
+  left: -12px;
 }
-
 
 .edit-btn {
   margin-top: 6px;
@@ -356,6 +359,10 @@
 
   .datatable-body-cell:first-child {
     padding-left: 1px !important;
+  }
+
+  .datatable-header-cell:last-child {
+    text-align: center;
   }
 
   input[type=checkbox]:checked {
