@@ -190,47 +190,47 @@ tr.mat-header-row {
     fill: #fff;
 }
 
-@media only screen and (min-height:450px) {
-    ::ng-deep .list-wrapper {
-        max-height: 50vh !important;
-        overflow: auto !important;
-        overflow-x: hidden !important;
-    }
+// @media only screen and (min-height:450px) {
+//     ::ng-deep .list-wrapper {
+//         max-height: 50vh !important;
+//         // overflow: auto !important;
+//         overflow-x: hidden !important;
+//     }
 
-    .tab-container {
-        max-height: 65vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-    }
-}
+//     .tab-container {
+//         max-height: 65vh !important;
+//         // overflow-y: auto !important;
+//         overflow-x: hidden !important;
+//     }
+// }
 
-@media only screen and (min-height:700px) {
-    ::ng-deep .list-wrapper {
-        max-height: 60vh !important;
-        overflow: auto !important;
-        overflow-x: hidden !important;
-    }
+// @media only screen and (min-height:700px) {
+//     ::ng-deep .list-wrapper {
+//         max-height: 60vh !important;
+//         // overflow: auto !important;
+//         overflow-x: hidden !important;
+//     }
 
-    .tab-container {
-        max-height: 70vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-    }
-}
+//     .tab-container {
+//         max-height: 70vh !important;
+//         // overflow-y: auto !important;
+//         overflow-x: hidden !important;
+//     }
+// }
 
-@media only screen and (min-height: 900px) {
-    ::ng-deep .list-wrapper {
-        max-height: 69vh !important;
-        overflow: auto !important;
-        overflow-x: hidden !important;
-    }
+// @media only screen and (min-height: 900px) {
+//     ::ng-deep .list-wrapper {
+//         max-height: 69vh !important;
+//         // overflow: auto !important;
+//         overflow-x: hidden !important;
+//     }
 
-    .tab-container {
-        max-height: 77vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-    }
-}
+//     .tab-container {
+//         max-height: 77vh !important;
+//         // overflow-y: auto !important;
+//         overflow-x: hidden !important;
+//     }
+// }
 
 ::ng-deep ngx-charts-area-chart path {
     stroke: #127acaae;

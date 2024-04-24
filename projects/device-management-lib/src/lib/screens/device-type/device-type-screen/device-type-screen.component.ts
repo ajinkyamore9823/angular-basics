@@ -176,9 +176,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
   onEditClicked() {
     if (this.deviceTypeListData.length === 0) {
-      // Display a message or popup when no roles are available
-      this.listOptions.list = [];
-      this.selectedDevice = null;
+      // Display a message or popup when no devices are available
       const nodevicesPopup = this.dialog.open(PopupComponent, {
         data: {
           title: "No Devices Available",
@@ -186,6 +184,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           type: "WARNING",
         },
       });
+  
+      // Hide the "Edit Device Type" button
+      this.showEditDeviceButton = false;
     } else {
       this.router.navigateByUrl('/screens/device-mgmt/edit-device-type');
     }
@@ -260,6 +261,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'Software components are not selected please upload Software components files';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
+    this.selectedDevice = null; // Reset selectedDevice to null
   
     // Add this check to clear the selectedDevice if there are no devices for the selected customer
     this.intercom.getISub('selectedDevice').subscribe(d => {
@@ -290,14 +292,21 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           this.listOptions = { ...this.listOptions, list: content };
           this.deviceTypeListData = content;
   
+          // Update button visibility based on the presence of devices
+          this.showEditDeviceButton = true;
+          this.showNewDeviceButton = true;
+  
           // Clear selectedDevice and selectedDevicesView if there are no devices for the selected customer
           if (content.length === 0) {
             this.selectedDevice = null;
             this.selectedDevicesView = [];
             this.data = [];
             this.fitleredRefData = [];
-          } else if (this.intercom.getPersist('selectedDevice')) {
-            this.intercom.setPersist('selectedDevice', this.intercom.getPersist('selectedDevice'));
+          } else {
+            // Set the first device from the customer's device list as the selectedDevice
+            this.selectedDevice = content[0];
+            this.intercom.setPersist('selectedDevice', this.selectedDevice);
+            this.selectSidebarItem(this.selectedDevice);
           }
         });
       }
