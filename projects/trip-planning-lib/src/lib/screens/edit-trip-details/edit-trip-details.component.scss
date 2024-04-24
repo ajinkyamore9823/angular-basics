@@ -354,7 +354,7 @@ input:disabled,
   border: 1px solid #7B7B7B;
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  // font-family: 'Helvetica Neue';
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -730,7 +730,6 @@ th.mat-header-cell {
   border: 1px solid #7b7b7b;
   border-radius: 8px;
   height: 45px;
-  font-family: "Helvetica Neue";
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -741,6 +740,13 @@ th.mat-header-cell {
   position: relative;
   padding-left: 40px;
   text-overflow: ellipsis;
+
+  &:focus {
+    background-color: transparent;
+    color: #FFF;
+    border: 1px solid #7B7B7B;
+    box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
+  }
 }
 
 .location-input-container:focus-visible {
