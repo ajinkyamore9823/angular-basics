@@ -174,20 +174,23 @@ else if(err.status === 409){
 
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
-      data: { roles: this.roles }
+      data: {
+        roles: this.roles,
+        selectedRole: this.selectedRole
+      }
     });
-    dialogRef.afterClosed().subscribe(selected => {
-      if (selected) {
-        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
-        // call an api here according to role selected (selected.name e.g : dms-admin)
-        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+    dialogRef.afterClosed().subscribe(selectedRole => {
+      if (selectedRole) {
+        this.selectedRole = selectedRole;
+        this.newRoleForm.get('selectedRoleInput').setValue(selectedRole.name);
+        this.userService.authorityGroupsByRoleUsingGET(selectedRole.name).subscribe((userAuthorityGroups) => {
           const l = {};
           userAuthorityGroups.authorities.forEach(roleGroup => {
             if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
           });
           this.privilegesOptions = _.merge(this.privilegesOptions, l);
         });
-      }
+      } 
     });
   }
 }
