@@ -195,9 +195,6 @@ if(err.status === 403){
           });
           this.privilegesOptions = _.merge(this.privilegesOptions, l);
         });
-      } else {
-        this.selectedRole = null;
-        this.newRoleForm.get('selectedRoleInput').setValue('');
       }
     });
   }

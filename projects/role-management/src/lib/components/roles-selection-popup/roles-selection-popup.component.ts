@@ -14,6 +14,7 @@ export class RolesSelectionPopupComponent implements OnInit {
   @Output() roleSelected = new EventEmitter<RoleDTO>();
 
   selectedRole: RoleDTO;
+  closed = false;
 
   constructor(
     public dialogRef: MatDialogRef<RolesSelectionPopupComponent>,
@@ -25,6 +26,7 @@ export class RolesSelectionPopupComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.closed = false;
     if (this.initialSelectedRole) {
       this.selectedRole = this.initialSelectedRole;
     } else {
@@ -41,6 +43,7 @@ export class RolesSelectionPopupComponent implements OnInit {
   }
   
   onClose() {
+    this.closed = true; 
     this.dialogRef.close(null);
   }
 }
