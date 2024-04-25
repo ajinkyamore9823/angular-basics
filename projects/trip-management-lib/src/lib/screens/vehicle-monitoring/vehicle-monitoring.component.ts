@@ -877,8 +877,18 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       // NO_LOCATION_DATA_FOUND_FOR_VEHICLE
     });
   }
+
+  refreshCal(){
+    this.filesFromDate = null;
+    this.filesToDate = null;
+    this.showCal = false;
+    this.showCal2 = false;
+    
+  }
+
   onSelectItem(event) {
     this.chasis_no = event?.chassisNo;
+    this.refreshCal();
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
@@ -1011,6 +1021,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(tab) {
+    this.refreshCal();
     this.activeSlide = tab;
     if (tab === 'Trips') {
       this.getTripSessions();
@@ -1182,6 +1193,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadFile(fileUrl: string, fileName: string): void {
+
+    if (moment(this.filesFromDate).isAfter(this.filesToDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'start date & time should occur before end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
+
     if (fileUrl) {
       this.isDownloading = true;
       // Use Angular HttpClient to fetch the file as a Blob

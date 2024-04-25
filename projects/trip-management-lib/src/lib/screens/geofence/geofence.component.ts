@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import {  IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
+import {  IntercomService, MenuService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
@@ -53,7 +53,7 @@ declare let FullscreenControl;
   styleUrls: ['./geofence.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class GeofenceComponent implements OnInit, OnDestroy {
+export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;
@@ -370,12 +370,15 @@ export class GeofenceComponent implements OnInit, OnDestroy {
   searchQuery: string = '';
   filteredUsersList: any[] = [];
   displayViolationMap = false;
-
+  authorities = [];
   editGeofencePermission:string = UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG;
   createGeofencePermission:string = UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG;
   deletePermission:string = UserAuthority.GEOFENCE.DELETE_GEOFENCE_CONFIG;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  isDelete = false;
+  isCreate = false;
+  isEdit = false;
 
   constructor(
     private router: Router,
@@ -394,9 +397,21 @@ export class GeofenceComponent implements OnInit, OnDestroy {
     private userService: UserResourceService,
     private geofenceUserMappingController: GeofenceUserMappingControllerService,
     public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
+    public menuService : MenuService,
     private userPermission:UserPermissionService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
+  }
+  
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.isDelete = this.authorities.includes(this.deletePermission);
+    this.isEdit = this.authorities.includes(this.editGeofencePermission);
+    this.isCreate = this.authorities.includes(this.createGeofencePermission);
   }
 
   ngOnInit(): void {
@@ -412,7 +427,9 @@ export class GeofenceComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if(data && data?.customerId){
       this.selectedCustomerId = data.customerId;
-      this.getAllGeofences();
+        if (this.selectedCustomerId) {
+          this.getAllGeofences();
+        }
       }
     });
 
