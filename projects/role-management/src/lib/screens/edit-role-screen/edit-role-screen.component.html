@@ -40,8 +40,7 @@
             <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Duplicate privileges from existing roles:
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
-                class="form-control" type="text" placeholder="Existing Roles" autocomplete="off">
+              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
