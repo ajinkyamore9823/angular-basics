@@ -1182,6 +1182,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadFile(fileUrl: string, fileName: string): void {
+
+    if (moment(this.filesFromDate).isAfter(this.filesToDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'start date & time should occur before end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
+    
     if (fileUrl) {
       this.isDownloading = true;
       // Use Angular HttpClient to fetch the file as a Blob

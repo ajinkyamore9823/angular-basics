@@ -1130,7 +1130,7 @@
               </div>
             </div>
             <div class="download-btn-container">
-              <button class="btn btn-primary" type="button" [disabled]="isDownloading"
+              <button class="btn btn-primary" type="button" [disabled]="isDownloading || !filesToDate || !filesFromDate"
                 (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)"
                 style="background-color: var(--primary);">
                 <span *ngIf="!isDownloading">
