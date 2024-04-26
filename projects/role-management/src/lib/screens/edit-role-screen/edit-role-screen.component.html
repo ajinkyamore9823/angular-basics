@@ -11,7 +11,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';"  >Role Name <span style="color: red;">*</span>:</label>
+            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';"  >Role Name <span style="color: red;">*</span></label>
             <input [(ngModel)]="selectedRole.name"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
@@ -37,7 +37,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Duplicate privileges from existing roles:
+            <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
