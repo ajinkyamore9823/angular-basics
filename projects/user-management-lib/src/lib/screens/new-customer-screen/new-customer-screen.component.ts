@@ -40,7 +40,7 @@ export class NewCustomerScreenComponent implements OnInit {
 
   ngOnInit(): void {
     this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(30), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       location: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
