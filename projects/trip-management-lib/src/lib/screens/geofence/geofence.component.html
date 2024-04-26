@@ -54,7 +54,7 @@
         <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)"></tabs>
     </div>
-    <div class="tab-container" style="background-color: #1e232700;">
+    <div *ngIf="geoFenceList.length!=0" class="tab-container" style="background-color: #1e232700;">
         <ng-container *ngIf="activeSlide == 'Geofence Details'">
             <div id="geofencedetails" style="background: #202C33; border-radius: 8px; padding: 0px 12px;">
                 <div class="row" style="border-bottom: .2px solid #4e5458;">
