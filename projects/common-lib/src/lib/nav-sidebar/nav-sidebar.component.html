@@ -76,3 +76,4 @@
     </cdk-accordion>
   </mat-drawer>
 </div>
+<div *ngIf="openSidebarBool" class="backdrop-menu" (click)="closeSideBar();sideNavBar.closeAll();"></div>
