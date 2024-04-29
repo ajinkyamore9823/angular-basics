@@ -74,6 +74,18 @@ a:hover {
   text-decoration: none;
 }
 
+
+.backdrop-menu {
+  position: fixed;
+  left:0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1111;
+}
+
 .main-nav-wrapper {
   .sidebar-open-close-btn-area {
     height: 55px;
@@ -86,6 +98,8 @@ a:hover {
   }
 
   .sidebar-close-btn {
+    font-family: "Work Sans";
+    font-size: 15px;
     font-size: 17px;
     display: inline-block;
     margin-left: 22.5px;
