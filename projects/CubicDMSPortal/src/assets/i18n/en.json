@@ -1,3 +1,7 @@
 {
-  "welcomeMessage": "Welcome to KPIT"
+  "FLEET_MANAGEMENT": {
+    "DASHBOARD" : {
+      "TOTAL_FLEET": "Total Fleets"
+    }
+  }
 }
