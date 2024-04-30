@@ -1,7 +1,106 @@
 {
   "FLEET_MANAGEMENT": {
-    "DASHBOARD" : {
+    "DASHBOARD": {
       "TOTAL_FLEET": "Total Fleets"
     }
+  },
+  "USER_MANAGEMENT": {
+    "DASHBOARD": {},
+    "NEW_USER": {},
+    "EDIT_USER": {}
+  },
+  "ROLE_MANAGEMENT": {
+    "DASHBOARD": {},
+    "CREATE_ROLE": {},
+    "EDIT_ROLE": {}
+  },
+  "DEVICE_MANAEMENT": {
+    "DEVICE_TYPE_MANAGEMENT": {
+      "DASHBOARD": {},
+      "NEW_DEVICE_TYPE": {},
+      "EDIT_DEVICE_TYPE": {}
+    },
+    "DEVICE_GROUP_MANAGEMENT": {
+      "DASHBOARD": {},
+      "NEW_GROUP": {},
+      "EDIT_GROUP": {}
+    },
+    "DEVICE_MONITORING": {
+      "STATUS": {},
+      "DEVICE_PROPERTIES": {},
+      "DEVICE_MANIFEST": {}
+    }
+  },
+  "SOFTWARE_MANAEMENT": {
+    "SOFTWARE_CAMPAIGN_MANAEMENT": {
+      "DASHBOARD": {},
+      "NEW_CAMPAIGN": {}
+    },
+    "PACKAGE_MANAEMENT": {
+      "DASHBOARD": {},
+      "CREATE_PACKAGE": {},
+      "UPLOAD_PACKAGE": {}
+    }
+  },
+  "FILE_MANAEMENT": {
+    "BINARY_FILE_UPLOAD": {
+      "DASHBOARD": {},
+      "NEW_FILE": {}
+    },
+    "PACKAGE_VERSION_MANAGEMENT": {
+      "DASHBOARD": {},
+      "NEW_VERSION": {}
+    }
+  },
+  "CUSTOMER_MANAGEMENT": {
+    "DASHBOARD": {},
+    "NEW_CUSTOMER": {}
+  },
+  "DRIVER_MANAGEMENT": {
+    "DASHBOARD": {},
+    "DRIVER_HISTORY": {},
+    "DRIVER_DETAILS": {}
+  },
+  "ROUTE_MANAGEMENT": {
+    "ROUTE_PLANNING": {
+      "DASHBOARD": {},
+      "CREATE_ROUTE": {},
+      "EDIT_ROUTE": {}
+    },
+    "VEHICLE_MONITORING": {
+      "DASHBOARD": {},
+      "STATUS": {},
+      "TRIPS": {},
+      "DATA": {}
+    },
+    "VEHICLE_GEOFENCE": {
+      "DASHBOARD": {},
+      "GEOFENCE_DETAILS": {},
+      "VALIDATON_REPORT": {},
+      "NEW_GEOFENCE": {},
+      "EDIT_GEOFENCE": {}
+    }
+  },
+  "INFOTAINMENT_MANAGEMENT": {
+    "PROGRAM_MANAGEMENT": {
+      "DASHBOARD": {}
+    },
+    "PROJECT_MANAGEMENT": {
+      "DASHBOARD": {}
+    }
+  },
+  "DATA_SCIENCE": {
+    "EV_RANGE_PREDECTION": {},
+    "FLEET_INSIGHT_BATTERY": {},
+    "VEHICLE_INSIGHT_BATTERY": {},
+    "LI_ION_BATTERY": {},
+    "ELECTRIC_POWER_STEERING": {}
+  },
+  "COMMON": {
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "DELETE": "Delete",
+    "UPDATE": "Update",
+    "NEXT": "Next"
   }
 }
