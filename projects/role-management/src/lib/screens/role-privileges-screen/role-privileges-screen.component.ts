@@ -67,8 +67,11 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.getRoles();
+      this.selectedCustomerId = data?.customerId;
+      if (this.selectedCustomerId) {
+        this.getRoles();
+      }
+
     });
     // const createAuthority = 'roles:create-role';
     // const editAuthority = 'roles:update-role';

@@ -19,7 +19,7 @@
             <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
 
 
-                <label class="forLabel">Title</label>
+                <label class="forLabel">Title <span style="color: red;">*</span></label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" formControlName="dataSetTitle" placeholder="Enter the Title"
                         autocomplete="off" name="dataSetTitle" [errorStateMatcher]="matcher">
@@ -34,7 +34,7 @@
                 </mat-form-field>
 
 
-                <label class="forLabel">Vehicle ID</label>
+                <label class="forLabel">Vehicle ID <span style="color: red;">*</span></label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" placeholder="Enter the Vehicle ID" formControlName="vin"
                         autocomplete="off" name="vin" [readonly]="editMode" [errorStateMatcher]="matcher">

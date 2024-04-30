@@ -64,7 +64,7 @@
                 <div class="button-div">
                   <div class="col-3">
                     <label for="trip_name">Route Name <span class="required-fields">*</span></label>
-                    <input placeholder="Enter Trip Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
+                    <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
                       autocomplete="off">
                     &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
@@ -92,7 +92,6 @@
                           <span *ngIf="fromDate" style="
                                                     color: #fff;
                                                     font-size: 14px;
-                                                    font-family: 'Helvetica Neue ';
                                                     line-height: 19px;">
                             {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
@@ -100,7 +99,6 @@
                           <span *ngIf="!fromDate" style="
                                                     color: #6d6e70;
                                                     font-size: 14px;
-                                                    font-family: 'Helvetica Neue ';
                                                     line-height: 19px;">
                             Add trip date & time
                           </span>
@@ -141,7 +139,6 @@
                           <span *ngIf="tripEndDate" style="
                                                     color: #fff;
                                                     font-size: 14px;
-                                                    font-family: 'Helvetica Neue ';
                                                     line-height: 19px;">
                             {{ tripEndDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
@@ -149,7 +146,6 @@
                           <span *ngIf="!tripEndDate" style="
                                                     color: #6d6e70;
                                                     font-size: 14px;
-                                                    font-family: 'Helvetica Neue ';
                                                     line-height: 19px;">
                             Add trip end date & time
                           </span>
@@ -178,7 +174,7 @@
                     <label for="mapSearchInputPickUp">Start location <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                      <input placeholder="Select Location" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
                         class="location-input-container" />
                     </div>
 
@@ -202,7 +198,7 @@
                     <label for="mapSearchInput-{{ind}}">Stop {{ind+1}} <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
+                      <input placeholder="Select Stop" [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
                         class="location-input-container" />
                     </div>
 
@@ -220,7 +216,7 @@
                     <label for="mapSearchInputDrop">Destination <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                      <input placeholder="Select Destination" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
                         class="location-input-container" />
                     </div>
                     <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"

@@ -15,7 +15,7 @@
   <div class="header-row-last">
     <form class="upload-form" [formGroup]="uploadForm">
 
-      <label class="forLabel">Title</label>
+      <label class="forLabel">Title <span style="color: red;">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
         <mat-icon [inline]="true"
@@ -28,7 +28,7 @@
         </mat-error>
       </mat-form-field>
 
-      <label class="forLabel">Vehicle ID</label>
+      <label class="forLabel">Vehicle ID <span style="color: red;">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId"
           [readonly]="editMode" autocomplete="off" [errorStateMatcher]="matcher">

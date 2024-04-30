@@ -9,7 +9,7 @@
               <img src="assets/img/Customer .svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="customer_name">Customer Name:</label>
+                <label for="customer_name">Customer Name <span style="color: red;">*</span></label>
                 <input autocomplete='off'  placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
                   class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -27,7 +27,7 @@
               <img src="assets/img/email-icon.svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Email ID:</label>
+                <label for="email">Email ID <span style="color: red;">*</span></label>
                 <input autocomplete='off' placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
@@ -44,7 +44,7 @@
               <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 1em;height: 44px;width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="phone">Phone:</label>
+                <label for="phone">Phone</label>
                 <input autocomplete='off' placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
                   type="text" autocomplete="off">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -63,7 +63,7 @@
                 style="margin-top: 1em;height: 44px;width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="location">Location:</label>
+                <label for="location">Location <span style="color: red;">*</span></label>
                 <input autocomplete='off' placeholder="Select Location" formControlName="location" id="location" class="form-control"
                   type="text" autocomplete="off">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
