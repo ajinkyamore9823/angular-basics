@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { IntercomService } from '../services/intercom.service';
 import { LocalStorageService } from '../services/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -23,9 +24,12 @@ export class HeaderComponent implements OnInit {
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private route:Router
   ) {
-    translate.setDefaultLang('en');
+    this.translate.setDefaultLang('en');
+    console.log('_______________+++++++++++++',this.translate.getBrowserLang());
+    
   }
 
   logout() {
@@ -50,6 +54,7 @@ export class HeaderComponent implements OnInit {
     this.intercom.setPersist('selectedUserLanguage', language);
     // Implement language change logic here
     this.translate.use(language.code);
+    window.location.reload();
   }
 
 
