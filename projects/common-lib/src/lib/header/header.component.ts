@@ -9,6 +9,15 @@ import { LocalStorageService } from '../services/local-storage.service';
 })
 export class HeaderComponent implements OnInit {
   loggedInUser;
+   // Add these properties
+   languages = [
+    { code: 'en', name: 'English', flagUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/English_Language_Flag.png' },
+    { code: 'es', name: 'Spanish', flagUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Spain_%281938%E2%80%931945%29.svg/1280px-Flag_of_Spain_%281938%E2%80%931945%29.svg.png' },
+    { code: 'fr', name: 'French', flagUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/Flag_of_France.svg/1200px-Flag_of_France.svg.png' },
+    // Add more languages and flag URLs as needed
+  ];
+
+  selectedLanguage = this.languages[0]; // Default to English
 
   constructor(
     private localStorageService: LocalStorageService,
@@ -25,6 +34,12 @@ export class HeaderComponent implements OnInit {
       this.getCustomerProfileLetters(this.loggedInUser.firstName + ' ' + this.loggedInUser.lastName);
     }
   }
+  changeLanguage(language) {
+    console.log(language)
+    this.selectedLanguage = language;
+    // Implement language change logic here
+  }
+
 
   getCustomerProfileLetters(name = ' ') {
     const result = name.split(' ');
