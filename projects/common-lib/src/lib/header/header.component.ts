@@ -35,10 +35,16 @@ export class HeaderComponent implements OnInit {
       this.loggedInUser  = JSON.parse(this.localStorageService.getItem('userData'));
       this.getCustomerProfileLetters(this.loggedInUser.firstName + ' ' + this.loggedInUser.lastName);
     }
+    let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
+    if(userSelectedLanguage){
+      this.selectedLanguage = userSelectedLanguage;
+    }
+
   }
   changeLanguage(language) {
     console.log(language)
     this.selectedLanguage = language;
+    this.intercom.setPersist('selectedUserLanguage', language);
     // Implement language change logic here
     this.translate.use(language.code);
   }
