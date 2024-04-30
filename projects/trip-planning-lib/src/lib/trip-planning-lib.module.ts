@@ -40,7 +40,13 @@ import { DeleteRouteConfirmationComponent } from './components/delete-route-conf
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
 import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
 import { MatMenuModule } from '@angular/material/menu';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -58,6 +64,13 @@ import { MatMenuModule } from '@angular/material/menu';
     AssignVehiclesConfirmationComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     TripPlanningLibRoutingModule,
     MatCardModule,
     MatDividerModule,

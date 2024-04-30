@@ -35,6 +35,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RxStompService } from './components/services/rx-stomp.service';
 import { rxStompServiceFactory } from './components/services/rx-stomp-service-factory';
 import { WebSocketServiceService } from './components/services/web-socket-service.service';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -57,6 +64,13 @@ import { WebSocketServiceService } from './components/services/web-socket-servic
     BatchCampaignDetailsScreenComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     CommonModule,
     PackageManagementRoutingModule,
     FormsModule,
