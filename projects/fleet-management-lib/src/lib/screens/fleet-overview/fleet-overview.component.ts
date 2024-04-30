@@ -49,7 +49,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'Trip Count & Distance';
+  xAxisLabel: string = 'TOTAL_FLEET';
   showYAxisLabel: boolean = true;
   yAxisLabel: string = 'Month';
   xAxisLabel1: string = 'Month';
@@ -181,7 +181,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'Stop Tracking',
+        title: 'FLEET_MANAGEMENT.DASHBOARD.TOTAL_FLEET',
         message: 'Do you want to stop the tracking? Please click yes to proceed.',
         popupType: 'stop'
       }

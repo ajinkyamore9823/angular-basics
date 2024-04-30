@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { IntercomService } from '../services/intercom.service';
 import { LocalStorageService } from '../services/local-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-header',
@@ -22,6 +23,7 @@ export class HeaderComponent implements OnInit {
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
+    private translate: TranslateService
   ) { }
 
   logout() {
@@ -38,6 +40,7 @@ export class HeaderComponent implements OnInit {
     console.log(language)
     this.selectedLanguage = language;
     // Implement language change logic here
+    this.translate.use(language.code);
   }
 
 

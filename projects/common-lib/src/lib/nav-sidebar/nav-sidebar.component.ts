@@ -27,8 +27,7 @@ export class NavSidebarComponent implements OnInit {
     private menuService: MenuService,
     private translate: TranslateService
   ) { 
-    translate.setDefaultLang('es');
-    translate.use('es');
+    translate.setDefaultLang('en');
   }
 
   ngOnInit(): void {
