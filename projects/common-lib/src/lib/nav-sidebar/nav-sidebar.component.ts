@@ -4,6 +4,7 @@ import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
 import { MenuService } from '../services/menu.service';
 import { CdkAccordion } from '@angular/cdk/accordion';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -23,8 +24,12 @@ export class NavSidebarComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     public router: Router,
-    private menuService: MenuService
-  ) { }
+    private menuService: MenuService,
+    private translate: TranslateService
+  ) { 
+    translate.setDefaultLang('es');
+    translate.use('es');
+  }
 
   ngOnInit(): void {
     this.menuService.getMenuData().subscribe((dynamicMenuData) => {
