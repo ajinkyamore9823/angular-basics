@@ -24,7 +24,9 @@ export class HeaderComponent implements OnInit {
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
     private translate: TranslateService
-  ) { }
+  ) {
+    translate.setDefaultLang('en');
+  }
 
   logout() {
     this.intercom.doLogout = true;
@@ -38,6 +40,7 @@ export class HeaderComponent implements OnInit {
     let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
     if(userSelectedLanguage){
       this.selectedLanguage = userSelectedLanguage;
+      this.translate.setDefaultLang(this.selectedLanguage.code);
     }
 
   }

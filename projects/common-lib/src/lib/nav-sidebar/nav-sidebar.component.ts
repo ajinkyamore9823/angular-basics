@@ -24,11 +24,8 @@ export class NavSidebarComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     public router: Router,
-    private menuService: MenuService,
-    private translate: TranslateService
-  ) { 
-    translate.setDefaultLang('en');
-  }
+    private menuService: MenuService
+  ) { }
 
   ngOnInit(): void {
     this.menuService.getMenuData().subscribe((dynamicMenuData) => {
