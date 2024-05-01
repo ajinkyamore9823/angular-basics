@@ -49,11 +49,11 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'Trip Count & Distance';
+  xAxisLabel: string = 'FLEET_MANAGEMENT.DASHBOARD.TRIP_COUNT_AND_DISTANCE';
   showYAxisLabel: boolean = true;
-  yAxisLabel: string = 'Month';
-  xAxisLabel1: string = 'Month';
-  yAxisLabel1: string = 'Cost in Dollars';
+  yAxisLabel: string = 'FLEET_MANAGEMENT.DASHBOARD.MONTH';
+  xAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.MONTH';
+  yAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.COST_IN_DOLLARS';
   colorScheme1 = {
     domain: ['#CA6A08'],
   };

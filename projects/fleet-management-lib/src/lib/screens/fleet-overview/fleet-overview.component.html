@@ -233,7 +233,7 @@
             <div>
               <ngx-charts-bar-vertical [view]="[fuelChart.offsetWidth,210]" [scheme]="colorScheme1" [results]="multi2"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1" [showXAxisLabel]="showXAxisLabel"
+                [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
               </ngx-charts-bar-vertical>
 
@@ -249,7 +249,7 @@
             <div>
               <ngx-charts-bar-vertical [view]="[costChart.offsetWidth,210]" [scheme]="colorScheme2" [results]="multi3"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1" [showXAxisLabel]="showXAxisLabel"
+                [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
               </ngx-charts-bar-vertical>
 
@@ -336,7 +336,7 @@
               <ngx-charts-bar-horizontal-2d [view]="[distanceCoveredChart.offsetWidth, 210]" [scheme]="colorScheme"
                 [results]="multi" [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis"
                 [animations]="animations" [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel"
-                [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
+                [xAxisLabel]="(xAxisLabel | translate)" [yAxisLabel]="(yAxisLabel | translate)">
                 <ng-template #tooltipTemplate let-model="model">
                   <div style="padding: 10px 10px 0px 10px;" *ngIf="model.name === 'Distance'">
                     <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}} {{'FLEET_MANAGEMENT.DASHBOARD.MILES' | translate}}</h3>
