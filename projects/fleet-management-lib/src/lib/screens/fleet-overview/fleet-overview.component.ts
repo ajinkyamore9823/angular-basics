@@ -181,7 +181,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'FLEET_MANAGEMENT.DASHBOARD.TOTAL_FLEET',
+        title: 'Stop Tracking',
         message: 'Do you want to stop the tracking? Please click yes to proceed.',
         popupType: 'stop'
       }

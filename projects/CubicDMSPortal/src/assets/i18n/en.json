@@ -41,7 +41,8 @@
       "STOP": "Stop",
       "TRIP_COUNT_AND_DISTANCE": "Trip Count & Distance",
       "MONTH": "Month",
-      "COST_IN_DOLLARS": "Cost in Dollars"
+      "COST_IN_DOLLARS": "Cost in Dollars",
+      "STOP_TRACKING":"Stop Tracking"
     }
   },
   "USER_MANAGEMENT": {

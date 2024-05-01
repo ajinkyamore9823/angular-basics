@@ -4,7 +4,6 @@ import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
 import { MenuService } from '../services/menu.service';
 import { CdkAccordion } from '@angular/cdk/accordion';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-nav-sidebar',
