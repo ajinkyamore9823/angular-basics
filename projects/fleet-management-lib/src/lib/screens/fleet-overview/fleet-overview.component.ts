@@ -49,7 +49,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
-  xAxisLabel: string = 'TOTAL_FLEET';
+  xAxisLabel: string = 'Trip Count & Distance';
   showYAxisLabel: boolean = true;
   yAxisLabel: string = 'Month';
   xAxisLabel1: string = 'Month';

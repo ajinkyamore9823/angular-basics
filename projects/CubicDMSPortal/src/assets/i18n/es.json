@@ -1,7 +1,11 @@
 {
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
-      "TOTAL_FLEET": "Flotas totales"
+      "TOTAL_FLEET": "Flotas totales",
+      "OVERVIEW": "Descripción general",
+      "NO_FLEET_DATA":"",
+      "CHECK_VEHICLES_ON_MAP": "",
+      "TOTAL_VEHICLES":""
     }
   },
   "USER_MANAGEMENT": {
