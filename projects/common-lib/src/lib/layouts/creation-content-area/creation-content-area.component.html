@@ -1,8 +1,8 @@
 <div style="position: relative;" >
 
   <div class="cmnStyle" >
-    <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
-    <app-button style="margin-left: 10px;" (click)="onCreateClicked()"  [isDisabled] = "contentOptions.isDisabled">{{ contentOptions.createBtn }}</app-button>
+    <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn | translate }}</app-button>
+    <app-button style="margin-left: 10px;" (click)="onCreateClicked()"  [isDisabled] = "contentOptions.isDisabled">{{ contentOptions.createBtn | translate }}</app-button>
     
   </div>
 

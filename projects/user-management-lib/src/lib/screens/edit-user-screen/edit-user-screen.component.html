@@ -7,7 +7,7 @@
           <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 0.8em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">First Name <span style="color: red;">*</span></label>
+            <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.FIRST_NAME' | translate}}<span style="color: red;">*</span></label>
             <input placeholder="John" id="first_name" formControlName="firstName" style="width: 90%;"
               class="form-control" autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -17,7 +17,7 @@
           </div>
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="last_name">Last Name <span style="color: red;">*</span></label>
+            <label for="last_name">{{ 'USER_MANAGEMENT.EDIT_USER.LAST_NAME' | translate}} <span style="color: red;">*</span></label>
             <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text"
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -31,7 +31,7 @@
           <img src="assets/img/email-icon.svg" alt="user-icon" style="margin-top: 0.8em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Email ID <span style="color: red;">*</span></label>
+            <label for="email">{{ 'USER_MANAGEMENT.EDIT_USER.EMAIL_ID' | translate}} <span style="color: red;">*</span></label>
             <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text"
               autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -45,7 +45,7 @@
           <img src="assets/img/phone-icon.svg" alt="user-icon" style="margin-top: 0.8em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="phone">Phone</label>
+            <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.PHONE' | translate}}</label>
             <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text"
               autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -59,7 +59,7 @@
           <img src="assets/img/phone-icon.svg" alt="user-icon" >
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="userDetails">User Details <span style="color: red;">*</span></label>
+            <label for="userDetails">{{ 'USER_MANAGEMENT.EDIT_USER.USER_DETAILS' | translate}} <span style="color: red;">*</span></label>
             <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
               type="text">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -74,7 +74,7 @@
           <img src="assets/img/role-icon.svg" alt="user-icon" style="margin-top: 2em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">Role <span style="color: red;">*</span></label>
+            <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.ROLE' | translate}} <span style="color: red;">*</span></label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" id="roles" style="border-right: none;" formControlName="roles" class="form-control"
                 type="text" placeholder="Select User Role" autocomplete="off">
@@ -94,7 +94,7 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 0.3em;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="customers">Customers <span style="color: red;">*</span></label>
+            <label for="customers">{{ 'USER_MANAGEMENT.EDIT_USER.CUSTOMERS' | translate}}<span style="color: red;">*</span></label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input disabled="true" id="customers" style="border-right: none;" formControlName="customers"
                 class="form-control" type="text" placeholder="Select Customers" autocomplete="off">
@@ -121,7 +121,7 @@
             <img src="assets/img/setting-icon.svg" alt="user-icon" style="margin-top: 0.3em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Account Status:</label>
+              <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.ACCOUNT_STATUS' | translate}}:</label>
               <div style="font-size: 16px;font-family: 'Helvetica Neue';">{{userModel?.active ? "Active" : "Inactive"}}</div>
 
 
@@ -134,7 +134,7 @@
             <img src="assets/img/date-of-creation-icon.svg" alt="user-icon" style="margin-top: 0.3em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Date of Creation:</label>
+              <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.DATE_OF_CREATION' | translate}}:</label>
               <div style="font-size: 16px;font-family: 'Helvetica Neue';">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' ||
                 "NA"}}
               </div>

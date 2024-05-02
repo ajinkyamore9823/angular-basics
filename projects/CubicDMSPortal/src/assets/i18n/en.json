@@ -48,10 +48,38 @@
   "USER_MANAGEMENT": {
     "DASHBOARD": {
       "USER_NAME": "User Name",
-      "ROLE": "Role"
+      "ROLE": "Role",
+      "EMAIL": "Email",
+      "PHONE" : "Phone",
+      "ACCOUNT_STATUS": "Account Status",
+      "DATE_OF_CREATION": "Date of Creation",
+      "NEW_USER":"New User",
+      "EDIT_USER":"Edit User"
     },
-    "NEW_USER": {},
-    "EDIT_USER": {}
+    "NEW_USER": {
+      "FIRST_NAME": "First Name",
+      "LAST_NAME": "Last Name",
+      "EMAIL_ID": "Email ID",
+      "PHONE": "Phone",
+      "USER_DETAILS": "User Details",
+      "ROLE":"Role",
+      "CUSTOMERS": "Customers",
+      "CREATE_USER":"Create User",
+      "CANCEL":"Cancel"
+    },
+    "EDIT_USER": {
+      "FIRST_NAME":"First Name",
+      "LAST_NAME":"Last Name",
+      "EMAIL_ID":"Email ID",
+      "PHONE":"Phone",
+      "USER_DETAILS":"User Details",
+      "ROLE":"Role",
+      "CUSTOMERS":"Customers",
+      "ACCOUNT_STATUS":"Account Status",
+      "DATE_OF_CREATION":"Date of Creation",
+      "SAVE":"Save",
+      "CANCEL":"Cancel"
+    }
   },
   "ROLE_MANAGEMENT": {
     "DASHBOARD": {},
@@ -97,8 +125,46 @@
     }
   },
   "CUSTOMER_MANAGEMENT": {
-    "DASHBOARD": {},
-    "NEW_CUSTOMER": {}
+    "CUSTOMER_DETAILS":{
+      "NEW_CUSTOMER":"New Customer",
+      "CUSTOMER_NAME":"Customer Name",
+      "USERS": "Users",
+      "DEVICES":"Devices",
+      "EMAIL": "Email",
+      "LOCATION":"Location",
+      "CONTACT_NUMBER": "Contact Number",
+      "VIEW_LIST_FOR": "View List for",
+      "UPLOAD NEW FILE +": "UPLOAD NEW FILE +",
+      "VIEW PREVIOUS FILES":"VIEW PREVIOUS FILES",
+      "TOTAL":"Total",
+      "VIEW_SELECTED":"View Selected",
+      "FILES_FOUND": "Files Found"
+    },
+    "NEW_CUSTOMER":{
+      "CUSTOMER_NAME":"Customer Name",
+      "EMAIL_ID":"Email ID",
+      "PHONE":"Phone",
+      "LOCATION":"Location"
+    },
+    "NEW_CUSTOMER_PACKAGE_SCREEN":{
+      "UPLOAD_AN_ATTACHMENT":"Upload an attachment",
+      "UPLOAD_THE_COMPONENTS":"Upload the Components",
+      "UPLOAD":"Upload",
+      "CANCEL":"Cancel"
+    },
+    "CUSTOMER_SELECTION_SCREEN":{
+      "SELECT_A_CUSTOMER":"Select a Customer",
+      "NUMBER_OF_USERS": "Number of Users",
+      "NUMBER_OF_DEVICES":"Number of Devices",
+      "CUSTOMER_COUNT": "Customer Count",
+      "SELECT_CUSTOMER":"SELECT CUSTOMER"
+    },
+    "CUSTOMER_SELECTION_POPUP":{
+      "CUSTOMERS":"CUSTOMERS"
+    },
+    "ROLES_SELECTION_POPUP":{
+      "ROLES":"ROLES"
+    }
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {},

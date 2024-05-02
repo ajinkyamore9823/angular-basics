@@ -46,9 +46,40 @@
     }
   },
   "USER_MANAGEMENT": {
-    "DASHBOARD": {},
-    "NEW_USER": {},
-    "EDIT_USER": {}
+    "DASHBOARD": {
+      "USER_NAME": "",
+      "ROLE": "",
+      "EMAIL": "",
+      "PHONE" : "",
+      "ACCOUNT_STATUS": "",
+      "DATE_OF_CREATION": "",
+      "NEW_USER":"",
+      "EDIT_USER":""
+    },
+    "NEW_USER": {
+      "FIRST_NAME": "",
+      "LAST_NAME": "",
+      "EMAIL_ID": "",
+      "PHONE": "",
+      "USER_DETAILS": "",
+      "ROLE":"",
+      "CUSTOMERS": "",
+      "CREATE_USER":"",
+      "CANCEL":""
+    },
+    "EDIT_USER": {
+      "FIRST_NAME":"",
+      "LAST_NAME":"",
+      "EMAIL_ID":"",
+      "PHONE":"",
+      "USER_DETAILS":"",
+      "ROLE":"",
+      "CUSTOMERS":"",
+      "ACCOUNT_STATUS":"",
+      "DATE_OF_CREATION":"",
+      "SAVE":"",
+      "CANCEL":""
+    }
   },
   "ROLE_MANAGEMENT": {
     "DASHBOARD": {},
@@ -94,8 +125,46 @@
     }
   },
   "CUSTOMER_MANAGEMENT": {
-    "DASHBOARD": {},
-    "NEW_CUSTOMER": {}
+    "CUSTOMER_DETAILS":{
+      "NEW_CUSTOMER":"",
+      "CUSTOMER_NAME":"",
+      "USERS": "",
+      "DEVICES":"",
+      "EMAIL": "",
+      "LOCATION":"",
+      "CONTACT_NUMBER": "",
+      "VIEW_LIST_FOR": "",
+      "UPLOAD NEW FILE +": "",
+      "VIEW PREVIOUS FILES":"",
+      "TOTAL":"",
+      "VIEW_SELECTED":"",
+      "FILES_FOUND": ""
+    },
+    "NEW_CUSTOMER":{
+      "CUSTOMER_NAME":"",
+      "EMAIL_ID":"",
+      "PHONE":"",
+      "LOCATION":""
+    },
+    "NEW_CUSTOMER_PACKAGE_SCREEN":{
+      "UPLOAD_AN_ATTACHMENT":"",
+      "UPLOAD_THE_COMPONENTS":"",
+      "UPLOAD":"",
+      "CANCEL":""
+    },
+    "CUSTOMER_SELECTION_SCREEN":{
+      "SELECT_A_CUSTOMER":"",
+      "NUMBER_OF_USERS": "",
+      "NUMBER_OF_DEVICES":"",
+      "CUSTOMER_COUNT": "",
+      "SELECT_CUSTOMER":""
+    },
+    "CUSTOMER_SELECTION_POPUP":{
+      "CUSTOMERS":""
+    },
+    "ROLES_SELECTION_POPUP":{
+      "ROLES":""
+    }
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {},

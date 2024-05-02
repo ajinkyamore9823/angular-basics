@@ -3,7 +3,7 @@
   <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
       <ng-container *hasPermission="createPermission">
-        <app-button *ngIf = "showNewCustomer" style="margin-left: 10px;" (click)="onCreateClicked()">New Customer</app-button>
+        <app-button *ngIf = "showNewCustomer" style="margin-left: 10px;" (click)="onCreateClicked()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.NEW_CUSTOMER' | translate}}</app-button>
       </ng-container>
     </div>
     <tabs [tabs]='["Customer Details"]' style="display: block;margin: 0 10px;"></tabs>
@@ -16,16 +16,16 @@
       <div class="field-container">
         <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
           <div class="device-name col-md-4">
-            <h5 class="mb-1 content-heading">Customer Name:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_NAME' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3>
           </div>
 
           <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Users:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.USERS' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.userCount}}">{{selectionCustomer?.userCount}}</h3>
           </div>
           <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Devices:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.DEVICES' | translate}}:</h5>
             <h3 class="text-ellipses" style="width:225px ;" title="{{selectionCustomer?.deviceCount}}">
               {{selectionCustomer?.deviceCount}}</h3>
           </div>
@@ -36,15 +36,15 @@
         </div>
         <div class="content-1 col-md-12" style="width: -webkit-fill-available">
           <div class="device-name col-md-4">
-            <h5 class="mb-1 content-heading">Email:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.EMAIL' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
           </div>
           <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Location:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOCATION' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.location}}">{{selectionCustomer?.location}}</h3>
           </div>
           <div class="device-type col-md-4" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading" style="width:225px ;">Contact Number:</h5>
+            <h5 class="mb-1 content-heading" style="width:225px ;"> {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CONTACT_NUMBER' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.contactNo}}">{{selectionCustomer?.contactNo}}</h3>
           </div>
         </div>
@@ -55,14 +55,14 @@
     <div class="col-md-6" style="display: inline-flex;
     justify-content: flex-start;
     align-items: center;">
-      View List for &nbsp;
+      {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_LIST_FOR' | translate}} &nbsp;
       <app-dropdown id="refDataTyoe" style="display: block;" [options]="refDataTyoe" [key]="'key'"
         (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
       </app-dropdown>
     </div>
     <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
-      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS FILES</button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD NEW FILE +' | translate}} </button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW PREVIOUS FILES' | translate}}</button>
     </div>
     <!-- <div class="col-md-3"> -->
     <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
@@ -103,7 +103,7 @@
     </div>
     <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
       <h2 style="display: flex;flex: 2;justify-content: start;color: #FFFFFF;
-      font-family: 'Helvetica Neue Medium';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">Total {{totalItems}} {{getLabel(totalItems,activeSlide)}}</h2>
+      font-family: 'Helvetica Neue Medium';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.TOTAL' | translate}}  {{totalItems}} {{getLabel(totalItems,activeSlide)}}</h2>
       <div class="filterSelect">
         <app-dropdown #sortRefData style="display: block;justify-content: end;width: 200px; background: #202B38 !important; " [options]="allSortType"
           [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
@@ -111,8 +111,7 @@
       </div>
     </div>
     <button *ngIf="isBtnShow" class="col-md-2" style="height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
-  border-radius: 8px;" mat-stroked-button color="primary">View
-      Selected</button>
+  border-radius: 8px;" mat-stroked-button color="primary">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_SELECTED' | translate}}</button>
     <div class="row p-3" *ngIf="showView == 'grid'">
       <div *ngFor="let one of filteredRefData" style="height: fit-content;" class="col-md-4 mt-2 mb-2">
         <lib-customer-details-hierarchy-screen (openHierarchy)="openHierarchyNav($event)" [one]="one" [dataViewOptions]="cols" [cardKeys]="cardKeys">
@@ -140,7 +139,7 @@
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles}} Files Found</h2>
+              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles}} {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FILES_FOUND' | translate}}</h2>
               <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button"
                 [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close

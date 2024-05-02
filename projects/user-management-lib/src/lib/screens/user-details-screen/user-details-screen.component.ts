@@ -5,6 +5,7 @@ import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 import { UserAuthority } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     private activatedRoute: ActivatedRoute,
     private userService: UserResourceService,
     private router: Router,
+    private translateService: TranslateService,
     public menuService: MenuService
   ) { }
 
@@ -37,8 +39,8 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   };
 
   mainContentOptions = {
-    createBtn: 'New User',
-    cancleBtn: 'Edit User',
+    createBtn: 'USER_MANAGEMENT.DASHBOARD.NEW_USER',
+    cancleBtn: 'USER_MANAGEMENT.DASHBOARD.EDIT_USER',
     tabs: ['User Details', 'Customer Account'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),

@@ -38,8 +38,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   public loading = false;
   public data: any = null;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
+    createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD',
+    cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL',
     tab: ['New Facilities List'],
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
