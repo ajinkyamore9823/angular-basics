@@ -1,7 +1,48 @@
 {
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
-      "TOTAL_FLEET": "Total Fleets"
+      "TOTAL_FLEET": "Total Fleets",
+      "OVERVIEW": "Overview",
+      "NO_FLEET_DATA": "No fleet data available.",
+      "CHECK_VEHICLES_ON_MAP": "Check vehicles on map",
+      "TOTAL_VEHICLES": "Total Vehicles",
+      "VEHICLE_STATUS": "Vehicle Status",
+      "ACTIVE_DUTY": "Active Duty",
+      "AVAILABLE_FOR_DUTY": "Available for Duty",
+      "NOT_AVAILABLE_FOR_DUTY": "Not Available for Duty",
+      "MAINTENANCE_STATUS": "Maintenance Status",
+      "UP_TO_DATE": "Up to Date",
+      "SCHEDULED": "Scheduled",
+      "MAINTENANCE_DUE": "Maintenance Due",
+      "OVER_DUE": "Over Due",
+      "FUEL_COSTS": "Fuel Costs",
+      "SERVICE_COSTS": "Service Costs",
+      "VEHICLE_PERFORMANCE": "Vehicle Performance",
+      "PREDICTIVE_FLEET_ANALYTCIS": "Predictive Fleet Analytics",
+      "DISTANCE_AND_TRIPS": "Distance and Trips",
+      "TOTAL_MILES": "Total Miles",
+      "TOTAL_TRIPS": "Total Trips",
+      "TRIPS_COUNT": "Trips Count",
+      "DISTANCE_COVERED": "Distance Covered",
+      "MILES": "miles",
+      "QUICK_LINKS": "Quick Links",
+      "VEHICLE_MONITORING": "Vehicle Monitoring",
+      "VEHICLE_GEOFENCE": "Vehicle Geofence",
+      "DRIVER_MANAGEMENT": "Driver Management",
+      "ALERTS_AND_NOTIFICATIONS": "Alerts and Notifications",
+      "VEHICLE_VIN": "Vehicle vin",
+      "NO_ALERTS_AND_NOTIFICATIONS_FOUND": "No alerts and notifications found",
+      "VIN": "Vin",
+      "LATITUDE": "Latitude",
+      "LONGITUDE": "Longitude",
+      "LAST_UPDATED_ON": "Last updated on",
+      "MONITOR": "Monitor",
+      "VIEW_TRACKING": "View Tracking",
+      "STOP": "Stop",
+      "TRIP_COUNT_AND_DISTANCE": "Trip Count & Distance",
+      "MONTH": "Month",
+      "COST_IN_DOLLARS": "Cost in Dollars",
+      "STOP_TRACKING":"Stop Tracking"
     }
   },
   "USER_MANAGEMENT": {
@@ -101,6 +142,7 @@
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "UPDATE": "Update",
-    "NEXT": "Next"
+    "NEXT": "Next",
+    "STATUS": "Status"
   }
 }

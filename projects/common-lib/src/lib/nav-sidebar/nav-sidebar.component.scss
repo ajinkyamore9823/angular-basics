@@ -77,13 +77,14 @@ a:hover {
 
 .backdrop-menu {
   position: fixed;
-  left:0;
+  left: 0;
   right: 0;
   top: 0;
   height: 100%;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.7);
   z-index: 1111;
+  backdrop-filter: blur(2px);
 }
 
 .main-nav-wrapper {
@@ -137,15 +138,17 @@ a:hover {
   }
 
   .sub-menu-area {
+    padding: 5px 0;
+
     a {
       text-decoration: none;
-        color: #fff;
-        display: block;
-        padding-left: 55px;
-        padding-right: 10px;
-        font-family: "Work Sans";
-        font-size: 15px;
-        font-weight: 400;
+      color: #fff;
+      display: block;
+      padding-left: 55px;
+      padding-right: 10px;
+      font-family: "Work Sans";
+      font-size: 15px;
+      font-weight: 400;
 
       div {
         padding: 10px 10px;
@@ -182,13 +185,17 @@ a:hover {
     background: #2A2B2D;
   }
 
-    .example-accordion-item-header {
-      padding: 20px 21px;
-      height: 60px;
-      position: relative;
-      font-family: "Work Sans";
-      font-size: 16px;
-      font-weight: 500;
+  .example-accordion-item-header:hover {
+    background: #2A2B2D;
+  }
+
+  .example-accordion-item-header {
+    padding: 20px 21px;
+    height: 60px;
+    position: relative;
+    font-family: "Work Sans";
+    font-size: 16px;
+    font-weight: 500;
 
     .active-menu {
       background-color: #C1D82F;
