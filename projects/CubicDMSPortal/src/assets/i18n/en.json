@@ -46,7 +46,10 @@
     }
   },
   "USER_MANAGEMENT": {
-    "DASHBOARD": {},
+    "DASHBOARD": {
+      "USER_NAME": "User Name",
+      "ROLE": "Role"
+    },
     "NEW_USER": {},
     "EDIT_USER": {}
   },
