@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input, OnDestroy } from '@angular/core';
 import {FormBuilder, FormGroup, FormControl, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
@@ -11,6 +11,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import * as moment_ from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
+import { Subscription } from 'rxjs';
 
 const moment = moment_;
 
@@ -42,7 +43,7 @@ declare let FullscreenControl;
   ],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class GeofenceCreateComponent implements OnInit {
+export class GeofenceCreateComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') private myStepper: MatStepper;
   @ViewChild('dgnShape') elShape: any;
   @ViewChild('dgnViolation') elViolation: any;
@@ -430,7 +431,12 @@ export class GeofenceCreateComponent implements OnInit {
   mapPopup: any;
   mapSearchResults = [];
   shapeType: any;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
+  // selectedCustomerSubscription: Subscription;
+  // selectedCustomerId;
+  
   constructor(
     private router: Router,
     private _formBuilder: FormBuilder, 
@@ -457,10 +463,21 @@ export class GeofenceCreateComponent implements OnInit {
       this.vehicleCols = ['vin'];
     }
 
+
+    ngOnDestroy(): void {
+      this.selectedCustomerSubscription.unsubscribe();
+    }
+  
   ngOnInit(): void {
     this.getDeviceTypes();
     this.fetchMap();
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+    //customer Id integration
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+        this.selectedCustomerId = data.customerId;
+      }
+    });
     this.editPageOpen = this.checkEditPageOpen();
     if(this.editPageOpen) {
       this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
@@ -478,6 +495,10 @@ export class GeofenceCreateComponent implements OnInit {
       }
     });
   }
+
+  // ngOnDestroy(): void {
+  //   this.selectedCustomerSubscription.unsubscribe();
+  // }
 
   ngAfterViewInit() {
     //Set stepper header width
@@ -1417,7 +1438,8 @@ export class GeofenceCreateComponent implements OnInit {
           geofenceShapeJson: this.mapShapeJSON,
           location: location,
           zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
-          mapThemeStyle: this.selectedMapStyle // added theme style
+          mapThemeStyle: this.selectedMapStyle, // added theme style
+          customerId: this.selectedCustomerId,
 
         }
         this.updateGeoFenceConfigDetails(requestJSON);
@@ -1437,7 +1459,8 @@ export class GeofenceCreateComponent implements OnInit {
           startDate: startDate,
           violationType: this.getFormattedDropdownValue('violation', this.selectedViolationTypeOption),
           zoomLevel: this.mapZoom ? Math.round(this.mapZoom) : this.defaultMapZoom,
-          mapThemeStyle: this.selectedMapStyle // added theme style
+          mapThemeStyle: this.selectedMapStyle, // added theme style
+          customerId: this.selectedCustomerId,
         }
         this.saveGeoFenceConfigDetails(requestJSON);
       }
@@ -1665,10 +1688,15 @@ export class GeofenceCreateComponent implements OnInit {
   }
   
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypeOptions = x.content;
-      console.log("device Types", this.deviceTypeOptions);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypeOptions = x.content;
+          console.log("device Types", this.deviceTypeOptions);
+        });
+      }
+    });
   }
 
   afterSelectingAgency(event) {
@@ -1712,7 +1740,7 @@ export class GeofenceCreateComponent implements OnInit {
 
   createFilterCriteria(){
     let filter = {
-      "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}}]}`
+      "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomerId}}]}`
     }
     const queryParms = []
       if(this.filterCriteriaForDevices.deviceTypeId){
@@ -1765,7 +1793,7 @@ export class GeofenceCreateComponent implements OnInit {
 
     if(queryParms.length) {
       filter = {
-        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomer.customerId}},${queryParms}]}`
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedCustomerId}},${queryParms}]}`
       }
     }
     return filter;

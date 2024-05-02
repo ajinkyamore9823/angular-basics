@@ -13,6 +13,7 @@
 
 export interface CreateRoleDTO { 
     authorities: Array<string>;
+    customerId: number;
     description: string;
     name: string;
 }

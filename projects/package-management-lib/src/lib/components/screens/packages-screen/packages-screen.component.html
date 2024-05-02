@@ -1,8 +1,8 @@
 <base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package ">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
-    <div style="position: relative;">
+    <div class="content" style="position: relative;">
 
-      <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
+      <div style="top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
         
         <tabs [tabs]='["Package "]' style="display: block;margin: 0 10px;"></tabs>
         <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
@@ -35,7 +35,7 @@
       </div>
 
       <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
 
           <div class="row-sb p-3  vcenter">
             
@@ -144,7 +144,7 @@
                 
                       <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)" [isCompValid]="isCompValid"
                         description="Are you sure, do you want to change the package effective date?"
-                        style="display: block; position: absolute; bottom: 0px; z-index: 5; top: 55px; font-family: 'Helvetica Neue';"
+                        style="display: block; position: absolute; bottom: 0px; z-index: 5;  font-family: 'Helvetica Neue';"
                         (afterDateSelected)="afterDateSelected($event)">
                       </calender>
                     </div>
@@ -233,7 +233,7 @@
           
 
           <div class="row-sb p-3 mt-3 vcenter">
-            <div class="container">
+            <!-- <div class="container"> -->
              
             
               <div class="page-size-container">
@@ -242,7 +242,7 @@
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
               </div>
-            </div>
+            <!-- </div> -->
               <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0" >
                 <button *ngIf="showMenuButtons" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">APPROVE</button>
                 <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">REJECT</button>

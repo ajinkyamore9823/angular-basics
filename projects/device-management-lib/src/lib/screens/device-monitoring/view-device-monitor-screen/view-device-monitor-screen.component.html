@@ -1,7 +1,8 @@
 <listing-content-area [forDeviceMonitoring]="true" (mapClicked)="mapClickedEvent($event)"
   (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
-  [listOptions]="listOptions" pageTitle="Device Monitoring"
-  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged" (viewDevicesClicked)="viewDevicesSelected($event)">
+  [listOptions]="listOptions" pageTitle="Device Monitoring" (getAllDevices)="refreshDeviceList()"
+  [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged"
+  (viewDevicesClicked)="viewDevicesSelected($event)">
   <tabs-content-area *ngIf="showFilter" [mainContentOptions]="mainContentOptionsForFilter">
     <lib-device-monitoring-filter [devices]="devices" (afterSortClicked)="afterSortClickedFun($event)" [selectedViewDevicesOption]="selectedViewDevicesOption"></lib-device-monitoring-filter>
 
@@ -54,7 +55,7 @@
         <div class="device-type col-md-3" style="border-left: 1px solid #636465; ">
           <h5 class="mb-1 content-heading" style="white-space: nowrap;">Neighbouring Devices:</h5>
           <ng-container *hasPermission="viewPermission"> 
-            <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices()">View Devices
+            <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">View Devices
           </h3>
         </ng-container>
         </div>
@@ -68,7 +69,7 @@
                 <div class="devices-count"  style="padding:10px">
                   <span class="toolbar-filler" style="flex: 1 1 auto;font-size: 32px;
                   font-family: 'Helvetica Neue ';font-weight: 400;"> {{deviceCount}} Devices Found</span>
-                  <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
+                  <button mat-icon-button (click)="snav.toggle();clearSearchText(); searchInput.value=''" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>
@@ -79,7 +80,7 @@
                     <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
-                      " />
+                      "#searchInput />
                       
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                   </div>
@@ -110,7 +111,7 @@
       <!-- Upper Container -->
       <div>
 
-        <tabs *ngIf="listOptions['list'].length > 0" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
+        <tabs [activeSlide]="activeSlide" *ngIf="listOptions['list'].length > 0" [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)">
         </tabs> 
         
 

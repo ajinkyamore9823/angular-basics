@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
-import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, LocalStorageService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
@@ -44,10 +44,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
   showPrevious = false;
   totalHierarchy = 0;
   permission:string = UserAuthority.CUSTOMER.CREATE_CUSTOMER;
+  loggedUser;
+
 
   constructor(private profileService: UserResourceService, private intercom: IntercomService, private router: Router, private deviceControllerService: DeviceControllerService,
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2,
     public menuService: MenuService,
+    private userResourceService: UserResourceService,
+    private localStorageService: LocalStorageService
     ) {
     // this.activeSlide = this.tabs[0];
     // console.log('active tabs--->', this.activeSlide);
@@ -189,8 +193,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       value: 'operator_id'
     },
     {
-      key: 'Sort by Agency Id',
-      value: 'agency_id'
+      key: 'Sort by Customer Id',
+      value: 'customer_id'
     },
     {
       key: 'Sort by Operator Name',
@@ -413,8 +417,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
       selected: false
     },
     {
-      name: 'Agency Id',
-      value: 'agencyId',
+      name: 'Customer Id',
+      value: 'customerId',
       selected: true
     },
     {
@@ -447,6 +451,11 @@ export class CustomerDetailsScreenComponent implements OnInit {
     {
       name: 'Geographical Area',
       value: 'geograpichalArea',
+      selected: true
+    },
+    {
+      name: 'Operator Id',
+      value: 'operatorId',
       selected: true
     },
     {
@@ -1132,8 +1141,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
   RefDataVieCols = {
     'Agency': ['agencyName', 'geographicalArea', 'customerId', 'agencyId'],
     'Operator': ['operatorName', 'geographicalArea', 'customerId', 'operatorTypeStatus', 'operatorId'],
-    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'facilityId'],
-    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'latitude', 'stationId'],
+    'Facility': ['facilityName', 'geographicalArea', 'operatorId', 'latitude', 'longitude', 'facilityId'],
+    'Station': ['stationName', 'geographicalArea', 'operatorId', 'latitude', 'longitude', 'stationId'],
     'Sub Station': ['subStationName', 'stationId', 'subStationId'],
     'Gate Array': ['arrayName', 'stationId', 'subStationId', 'arrayId'],
     'Vehicle': ['vehicleId', 'facilityId', 'operatorId'],
@@ -1170,6 +1179,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     if (customer.customerId) {
       this.profileService.getCustomersByIdUsingGET(customer.customerId).subscribe((customerDetails: any) => {
         this.intercom.setPersist('selectionCustomer', customerDetails);
+        customer['contactNo']= customerDetails?.contactNo;
         this.updateCustomerContent(customer);
       });
     } else {
@@ -1190,32 +1200,35 @@ export class CustomerDetailsScreenComponent implements OnInit {
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
       this.updateCustomerContent(this.selectionCustomer);
     }
-    this.profileService.getCustomersUsingGET().subscribe((customers: CustomerInfoDTO[]) => {
-      const customerList = customers;
-      customerList.map((cust: any) => {
-        if (!cust.imageUrl) {
-          cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
-        }
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+  }
+  
+  if (this.loggedUser) {
+      this.userResourceService.getSpecificDetailsForCustomerUsingGET(this.loggedUser.id).subscribe((customerDTO) => {
+          const customerList = customerDTO.content;
+          customerList.map((cust: any) => {
+            if (!cust.imageUrl) {
+              cust.imageUrl = Utility.getCustomerProfileLetters(cust.name);
+            }
+          });
+          this.listOptions = { ...this.listOptions, list: customerList };
+          if (!this.selectionCustomer || Object.keys(this.selectionCustomer).length == 0) {
+              this.selectionCustomer = customerList[0];
+              this.updateCustomerContent(customerList[0]);
+          }
+  
+          // Fetch agency data for the selected customer
+          this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer.customerId, this.CURR_PAGE - 1, this.PER_PAGE).subscribe((data: any) => {
+              this.agencyData = [...data?.content];
+              this.PAGES = data?.totalPages;
+              this.totalItems = data?.totalElements;
+              this.updateRefDataView('Agency');
+              this.getHierarchyData(this.agencyData[0].agencyId);
+          });
       });
-      this.listOptions = { ...this.listOptions, list: customerList };
-      if (!this.selectionCustomer || Object.keys(this.selectionCustomer).length == 0) {
-        // this.intercom.setPersist('selectionCustomer', customerList[0]);
-        // this.intercom.selectionCustomer = customerList[0];
-        this.selectionCustomer = customerList[0];
-        this.updateCustomerContent(customerList[0]);
-      }
-      // console.log('all customers', customers);
-
-      this.deviceControllerService.getAllAgencyByCustomerIdUsingGET(this.selectionCustomer?.customerId, this.CURR_PAGE - 1, this.PER_PAGE).subscribe((data: any) => {
-        this.agencyData = [...data?.content];
-        this.PAGES = data?.totalPages;
-        this.totalItems = data?.totalElements;
-        this.updateRefDataView('Agency');
-        this.getHierarchyData(this.agencyData[0].agencyId);
-      }
-      );
-
-    });
+  }
+  
     this.selectedCustomerView = [
       {
         "deviceId": 129,
@@ -1607,6 +1620,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
+      console.log("customers",this.selectionCustomer)
       this.getRefDataForKey(this.activeSlide);
     });
   }

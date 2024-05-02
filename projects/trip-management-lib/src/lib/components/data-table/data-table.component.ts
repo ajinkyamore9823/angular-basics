@@ -179,9 +179,7 @@ export class DataTableComponent implements OnInit {
     this.selected.push(...selected);
   }
 
-  onActivate(event) {
-    console.log('Activate Event', event);
-  }
+
 
   sendRowDetails(event: any) {
     console.log(event);

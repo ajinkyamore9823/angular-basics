@@ -1,4 +1,4 @@
-<div class="nav-sidebar" #nav>
+<!-- <div class="nav-sidebar" #nav>
 
   <div *ngFor="let group of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == group.mode" [routerLink]="group.children ? [] : [group.link]">
     <div #menu
@@ -19,5 +19,61 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
+<div class="main-nav-wrapper">
+  <mat-drawer #drawer mode="side" disableClose="true" opened="true">
+    <div *ngIf="!openSidebarBool" class="sidebar-open-close-btn-area" (click)="openSideBar()">
+      <span class="material-icons">density_medium</span>
+    </div>
+    <div *ngIf="openSidebarBool" class="sidebar-open-close-btn-area" (click)="closeSideBar();sideNavBar.closeAll();">
+      <span class="material-icons">close</span>
+      <span class="sidebar-close-btn">Close</span>
+    </div>
+    
+    <cdk-accordion class="example-accordion" [ngClass]="{'open-sidebar': openSidebarBool}" #sideNavBar="cdkAccordion">
+      
+      <cdk-accordion-item *ngFor="let group of navItems; let index = index;" #accordionItem="cdkAccordionItem"
+        class="example-accordion-item" role="button" tabindex="0" [attr.id]="'accordion-header-' + index"
+        [attr.aria-expanded]="accordionItem.expanded" [attr.aria-controls]="'accordion-body-' + index">
+        
+        <div [ngClass]="{'change-main-menu-bg': accordionItem.expanded}">
 
+          <div class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group)}"
+            (click)="group.children.length === 1  ? checkLocalStorage(group.children[0]) : ''"
+            (click)="group.children.length > 1 && !openSidebarBool ? openSideBar() : '' "
+            (click)="group.children.length > 1 && openSidebarBool ? accordionItem.toggle() : '' " [routerLink]="group.children.length === 1 ? group.children[0].link : null " >
+
+            <div class="active-menu" *ngIf="isActiveGroup(group)"></div>
+
+            <span class="main-menu-icon" [ngClass]="{'open-sidebar': openSidebarBool}">
+              <img [src]="group.img" [attr.alt]="group.tooltip" />
+            </span>
+
+            <span class="main-menu-name" [ngClass]="{'open-sidebar': openSidebarBool}">
+              {{group?.menu_name}}
+            </span>
+
+            <span *ngIf="group.children.length > 1" class="menu-plus-minus-icon"
+              [ngClass]="{'open-sidebar': openSidebarBool}">
+              {{ accordionItem.expanded ? '-' : '+' }}
+            </span>
+
+          </div>
+
+          <div class="example-accordion-item-body" role="region" [style.display]="accordionItem.expanded ? '' : 'none'"
+            [attr.id]="'accordion-body-' + index" [attr.aria-labelledby]="'accordion-header-' + index">
+            <div #menu class="sub-menu-area">
+
+              <a *ngFor="let childItem of group.children" [routerLink]="childItem.link" class="link-style"
+                (click)="checkLocalStorage(childItem)">
+                <div>{{ childItem.tooltip }}</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </cdk-accordion-item>
+    </cdk-accordion>
+  </mat-drawer>
+</div>
+<div *ngIf="openSidebarBool" class="backdrop-menu" (click)="closeSideBar();sideNavBar.closeAll();"></div>

@@ -1,15 +1,17 @@
-import { Component, Input, OnChanges, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 import { DeviceGroupControllerService,DeviceTypeControllerService } from 'api-lib';
-import { PaginationComponent } from 'common-lib';
+import { IntercomService, PaginationComponent } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-device-monitoring-filter',
   templateUrl: './device-monitoring-filter.component.html',
   styleUrls: ['./device-monitoring-filter.component.scss']
 })
-export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
+export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDestroy {
 
-  constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService) {
+  constructor(private deviceGroupControllerService : DeviceGroupControllerService,private deviceTypeControllerService :DeviceTypeControllerService,    private intercom: IntercomService,
+  ) {
     this.cols = [ 'operationalStatus',  'activeFaults'];
    }
 
@@ -165,6 +167,12 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
   isSortViewClicked = false;
   devicesFound = 0;
   @Input() selectedViewDevicesOption: any;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
     this.devicesForFilter = this.devices;
@@ -215,12 +223,17 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges {
     this.cols = [...event.split(',')];
   }
   
-  getDeviceTypes(){
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1,100).subscribe((x:any)=>{
-      this.deviceTypes = x.content;
-            console.log("deviceTypes",this.deviceTypes);
+  getDeviceTypes() {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log("deviceTypes", this.deviceTypes);
 
-    })
+        });
+      }
+    });
   }
 
 

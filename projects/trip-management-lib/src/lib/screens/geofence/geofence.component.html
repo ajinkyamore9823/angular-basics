@@ -4,15 +4,22 @@
 
     <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
         <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10">
-            <button *hasPermission="deletePermission" class="btn btn-danger" style="margin-left: 10px; font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;" (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence" [disabled]="!selectedGeofence?.geofenceBaseConfig">
+            <button *ngIf="isDelete" class="btn btn-danger"
+                style="margin-left: 10px; font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;"
+                (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
+                [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 <i class="fa fa-trash"></i></button>
             <button type="button" class="btn btn-primary"
                 style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;"
-                (click)="snav4.toggle();">
+                (click)="snav4.toggle();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 VIEW ALL GEOFENCE</button>
-            <button *hasPermission="editGeofencePermission" type="button" class="btn btn-primary" style="background-color: #2695DF;margin-left: 10px;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;" (click)="redirectToEditGeofence();">
+            <button *ngIf="isEdit" type="button" class="btn btn-primary"
+                style="background-color: #2695DF;margin-left: 10px;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;"
+                (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 EDIT GEOFENCE</button>
-            <button *hasPermission="createGeofencePermission" type="button" class="btn btn-primary" style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;" (click)="redirectToCreateGeofence();">
+            <button *ngIf="isCreate" type="button" class="btn btn-primary"
+                style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;"
+                (click)="redirectToCreateGeofence();">
                 NEW GEOFENCE</button>
         </div>
         <!-- <div class="row">
@@ -47,7 +54,7 @@
         <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)"></tabs>
     </div>
-    <div class="tab-container" style="background-color: #1e232700;">
+    <div *ngIf="geoFenceList.length!=0" class="tab-container" style="background-color: #1e232700;">
         <ng-container *ngIf="activeSlide == 'Geofence Details'">
             <div id="geofencedetails" style="background: #202C33; border-radius: 8px; padding: 0px 12px;">
                 <div class="row" style="border-bottom: .2px solid #4e5458;">
@@ -253,6 +260,7 @@
             </div>
         </ng-container>
         <ng-container *ngIf="activeSlide == 'Violation Report'">
+            <div *ngIf="geoFenceList.length!=0">
             <div class="report-title-container">
                 <p style="font-size: 16px;">{{violationReportSummary.length}} Violation Reports Generated</p>
                 <p style="color: #dadde0;">All reports are generated daily basis as per default schedule. <span style="color: #c1d82f;cursor: pointer;" (click)="openHierarchyNav()">Modify Schedule</span></p>
@@ -265,6 +273,7 @@
                 </div>
             </div>
             <lib-data-table id="file-table" [rows]="violationReportSummary" [violationReport]="true" (setSelected)="downloadReport($event)"></lib-data-table>
+        </div>
         </ng-container>
     </div>
 
@@ -276,7 +285,7 @@
               <div id="test1">
                 <div class="devices-count">
                   <h2 class="toolbar-filler">Schedule Report</h2>
-                  <button mat-icon-button (click)="snav.toggle();clearSearchText();"
+                  <button mat-icon-button (click)="snav.toggle();clearSearchText();hideCalender();"
                     class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
                     style="float: right; top: 0;margin-bottom: 6px;">
                     <mat-icon aria-label="Menu" class="material-icons">close
@@ -327,7 +336,7 @@
                                 </div>
                             </div>
                           </div>
-                          <div class="form-group form-flat" style="padding-bottom: 10px;">
+                          <div class="form-group form-flat" style="padding-bottom: 10px;position: relative;">
                             <div class="w-100 row">
                                 <div class="col-md-3">
                                     <label>Start Date:</label>
@@ -346,12 +355,12 @@
                  
                                     <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
                                       description="Are you sure for selecting the Start date & time to Add New Schedule?"
-                                      style="display: block; position: absolute; left: 25vw; top: 30vh;z-index: 10000;">
+                                      style="display: block; position: absolute; right: 5rem; top: 0;z-index: 10000;">
                                     </calender>
                                 </div>
                             </div>
                           </div>
-                          <div class="form-group form-flat" style="padding-bottom: 10px;">
+                          <div class="form-group form-flat" style="padding-bottom: 10px; position: relative;">
                             <div class="w-100 row">
                                 <div class="col-md-3">
                                     <label>End Date:</label>
@@ -370,7 +379,7 @@
                 
                                     <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
                                         description="Are you sure for selecting the End date & time to Add New Schedule?"
-                                        style="display: block; position: absolute; left: 25vw; top: 30vh;z-index: 10000;">
+                                        style="display: block; position: absolute; right: 5rem; top: 0px;z-index: 10000;">
                                     </calender>
                                 </div>
                             </div>

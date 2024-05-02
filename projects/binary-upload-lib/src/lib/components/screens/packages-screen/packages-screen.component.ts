@@ -129,6 +129,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   getPackageData() {
+    this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((data: any) => {
       this.content = data.map(x => {

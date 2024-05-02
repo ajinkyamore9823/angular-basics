@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { MenuService, Page, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 import { COMPONENT_STATE } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 
 declare let FullscreenControl;
@@ -20,7 +21,7 @@ declare let FullscreenControl;
   templateUrl: './view-device-group.component.html',
   styleUrls: ['./view-device-group.component.scss']
 })
-export class ViewDeviceGroupComponent implements OnInit {
+export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   breadHeight: 0;
 
   constructor(
@@ -64,7 +65,7 @@ export class ViewDeviceGroupComponent implements OnInit {
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
   private deviceTypeList: Array<DeviceGroupResponseDTO> | any = [];
-
+  selectedCustomerSubscription: Subscription;
   searchModel: string;
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
@@ -131,7 +132,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   };
 
   colorScheme2 = {
-    domain: ['#5AAA54', '#F77C00']
+    domain: ['#5AAA54', '#F77C00', '#DF1E16']
   };
 
   colorScheme3 = {
@@ -160,6 +161,56 @@ export class ViewDeviceGroupComponent implements OnInit {
     value: 6200000
   }
   ];
+  dummyDeviceGroup={
+    "id": null,
+    "customerId": 0,
+    "customerName": "",
+    "groupName": "",
+    "description": "",
+    "createdBy": "",
+    "createdOn": "",
+    "updatedBy": "",
+    "updatedOn": "",
+    "totalDeviceCount": 0,
+    "countByConnectionState": [
+      {
+        "connectionState": "Connected",
+        "deviceCount": 0
+      },
+      {
+        "connectionState": "Offline",
+        "deviceCount": 0
+      }
+    ],
+    "countByOpearationalStatus": [
+      {
+        "operationalStatus": "In Operation",
+        "deviceCount": 0
+      }
+    ],
+    "countByFaultStatus": [
+      {
+        "faultStatus": "Degraded",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "Out of Service",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "None",
+        "deviceCount": 0
+      }
+    ],
+    "deviceTypeId": 0,
+    "deviceTypeName": "",
+    "searchCritera": {
+      "customerId": 0,
+      "deviceTypeId": 0
+    },
+    "protocolSupport": 0,
+    "otaType": 0
+  }
 
   device: any;
   displayedColumns: string[] = ['command', 'description', 'action','#'];
@@ -177,6 +228,10 @@ export class ViewDeviceGroupComponent implements OnInit {
   createPermission:string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
   editPermission:string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   onSelectItem(deviceGroup) {
     this.selectedDeviceGroup = deviceGroup;
     this.intercom.publish('selectedDeviceGroup', deviceGroup);
@@ -189,7 +244,18 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   onEditClicked() {
-    if(this.isEdit){
+    if (this.deviceGroupList.length === 0) {
+      // Display a message or popup when no roles are available
+      this.listOptions.list = [];
+      this.selectedDeviceGroup = null;
+      const nodevicesPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "No Devices Groups Available",
+          description: "There are no devices groups associated with the selected customer.",
+          type: "WARNING",
+        },
+      });
+    } else {
       this.router.navigateByUrl('/screens/device-mgmt/edit-device-group');
     }
   }
@@ -243,7 +309,7 @@ export class ViewDeviceGroupComponent implements OnInit {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-     this.intercom.getISub('selectedCustomer').subscribe(customer => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
        this.selectedCustomer = customer;
        this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
     });
@@ -258,7 +324,7 @@ export class ViewDeviceGroupComponent implements OnInit {
   updateDeviceGroupListing(customerId: number){
     let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
-      this.isEdit = resp.content && resp.content.length > 0 ? true : false
+      //this.isEdit = resp.content && resp.content.length > 0 ? true : false
       this.listOptions = { ...this.listOptions, list: resp.content };
       resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
@@ -294,6 +360,12 @@ export class ViewDeviceGroupComponent implements OnInit {
   }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
+    if (this.deviceGroupList.length == 0)
+    {
+      this.selectedDeviceGroup=this.dummyDeviceGroup;      
+    }
+    else
+    {
     this.clearData();
     this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
       this.selectedDeviceGroup = resp;
@@ -307,17 +379,17 @@ export class ViewDeviceGroupComponent implements OnInit {
             name: 'Connected',
             value: this.graphSummary.connected
           }, {
-            name: 'Not Connected',
+            name: 'Offline',
             value: this.graphSummary.notConnected
           });
         } else {
-          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount ? this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount : 0;
+          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount;
           chartData.push({
             name: 'Connected',
             value: this.graphSummary.connected
           }, {
-            name: 'Not Connected',
+            name: 'Offline',
             value: this.graphSummary.notConnected
           });
         }
@@ -326,10 +398,10 @@ export class ViewDeviceGroupComponent implements OnInit {
       if (this.selectedDeviceGroup.countByOpearationalStatus != null) {
         chartData.length = 0;
         if (this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == 'In Operation') {
-          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount : 0;
+          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount;
           chartData.push({
-            name: 'Operational',
+            name: 'In Operational',
             value: this.graphSummary.operational
           }, {
             name: 'Not In Operation',
@@ -339,7 +411,7 @@ export class ViewDeviceGroupComponent implements OnInit {
           this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
           chartData.push({
-            name: 'Operational',
+            name: 'In Operational',
             value: this.graphSummary.operational
           }, {
             name: 'Not In Operation',
@@ -350,24 +422,29 @@ export class ViewDeviceGroupComponent implements OnInit {
       }
       if (this.selectedDeviceGroup.countByFaultStatus != null) {
         chartData.length = 0;
-        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'None') {
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          this.graphSummary.faulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
+        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'Degraded') {
+          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount : 0;
+          this.graphSummary.degraded = this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount : 0;
+          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount : 0;
           chartData.push({
-            name: 'Not Faulty',
+            name: 'None',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Fault',
+            name: 'Out Of Service',
             value: this.graphSummary.faulty
+          },
+          {
+            name: 'Degraded',
+            value: this.graphSummary.degraded
           });
         } else {
           this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
           chartData.push({
-            name: 'Not Faulty',
+            name: 'None',
             value: this.graphSummary.notFaulty
           }, {
-            name: 'Fault',
+            name: 'Out Of Service',
             value: this.graphSummary.faulty
           });
         }
@@ -391,6 +468,7 @@ export class ViewDeviceGroupComponent implements OnInit {
         this.getDevicessByGeofence();        
       });
     });
+  }
   }
 
   updateDeviceList(text: string, isInitialized = false) {

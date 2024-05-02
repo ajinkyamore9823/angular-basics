@@ -1,20 +1,17 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { emailValidator, IntercomService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
-import { timeout } from 'rxjs/operators';
+import {  IntercomService, MenuService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, TblViolationDetailsResourceService, TblViolationDetailsControllerService, TblScheduleControllerService, TblViolationReportControllerService, GeofenceAssetMappingControllerService, GeofenceAssetMapppingReqDTO, UserResourceService, GeofenceUserMappingControllerService, GeofenceReportGeneratorControllerService } from 'api-lib';
-import * as moment_ from 'moment';
 
-import { param } from 'jquery';
-import { NumberCardComponent } from '@swimlane/ngx-charts';
 import { Utility } from '../../utility';
 import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqDTO';
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
+import { Subscription } from 'rxjs';
 declare var require: any
 const moment = require('moment-timezone');
 
@@ -56,7 +53,7 @@ declare let FullscreenControl;
   styleUrls: ['./geofence.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default
 })
-export class GeofenceComponent implements OnInit {
+export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;
@@ -373,10 +370,15 @@ export class GeofenceComponent implements OnInit {
   searchQuery: string = '';
   filteredUsersList: any[] = [];
   displayViolationMap = false;
-
+  authorities = [];
   editGeofencePermission:string = UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG;
   createGeofencePermission:string = UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG;
   deletePermission:string = UserAuthority.GEOFENCE.DELETE_GEOFENCE_CONFIG;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  isDelete = false;
+  isCreate = false;
+  isEdit = false;
 
   constructor(
     private router: Router,
@@ -395,9 +397,21 @@ export class GeofenceComponent implements OnInit {
     private userService: UserResourceService,
     private geofenceUserMappingController: GeofenceUserMappingControllerService,
     public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
+    public menuService : MenuService,
     private userPermission:UserPermissionService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
+  }
+  
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+  
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.isDelete = this.authorities.includes(this.deletePermission);
+    this.isEdit = this.authorities.includes(this.editGeofencePermission);
+    this.isCreate = this.authorities.includes(this.createGeofencePermission);
   }
 
   ngOnInit(): void {
@@ -409,9 +423,19 @@ export class GeofenceComponent implements OnInit {
     this.intercom.setSelectedModule('geofence');
     this.intercom.setPersist('selectedGeofence', {});
 
+    //customer Id integration
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
+      this.selectedCustomerId = data.customerId;
+        if (this.selectedCustomerId) {
+          this.getAllGeofences();
+        }
+      }
+    });
+
     // this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
     this.getVehicleList();
-    this.getAllGeofences();
+    // this.getAllGeofences();
     this.getAllTimezones();
     this.setAllGeofences();
 
@@ -426,6 +450,10 @@ export class GeofenceComponent implements OnInit {
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
   }
   
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   getAllTimezones() {
     moment.tz.names().forEach(data => this.timezoneOptions.push({ name: data }));
   }
@@ -452,6 +480,7 @@ export class GeofenceComponent implements OnInit {
   }
 
   setDefaultGeofenceDetails() {
+    this.geoFenceList = [];
     this.listOptions = {
       ...this.listOptions,
       list: []
@@ -505,7 +534,7 @@ export class GeofenceComponent implements OnInit {
   }
   // All data of geofence map
   setAllGeofences() {
-    this.geofenceConfigControllerService.getAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
+    this.geofenceConfigControllerService.getAllNonDeletedGeofenceConfigurationUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
       const allgeofenceList = resp;
       allgeofenceList.forEach(dataa => {
         let geoId = dataa.geofenceId;
@@ -565,13 +594,14 @@ export class GeofenceComponent implements OnInit {
   }
 
   getAllGeofences() {
-    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationUsingGET().subscribe((resp: any) => {
-      if (resp && resp.length) {
+    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
+      if (resp && resp?.length) {
         this.setGeofenceDetails(resp);
       } else {
         this.setDefaultGeofenceDetails();
       }
     }, (err) => {
+      this.setDefaultGeofenceDetails();
       let title = 'GeoFence Fetch Failed';
       let desc = `GeoFence details fetch failed due to "${err?.error?.detail}"`;
       if (err.status === 403) {

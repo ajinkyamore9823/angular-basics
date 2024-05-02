@@ -1,6 +1,6 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Vehicle Monitoring" id="setPgeWdt"
+<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="Vehicle Monitoring" id="setPgeWdt"
   breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedVehicle"
-  [isCardSideBar]="true">
+  [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
 
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
@@ -25,7 +25,7 @@
 
   </div>
 
-  <div class="tab-container">
+  <div class="tab-container" *ngIf="listOptions?.list?.length">
     <ng-container *ngIf="activeSlide == 'Status'">
       <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
         <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
@@ -37,7 +37,7 @@
                     src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
                   <div class="firendly-name"
                     style="margin-left: 4em;margin-top:2.5em;font-size: 16px;font-weight: 700;">
-                    {{selectedVehicle.friendlyName ? selectedVehicle.friendlyName: ''}}</div>
+                    {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}</div>
                 </div>
                 <div class="field-container  col-md-6"
                   style="width:auto;height: 100%;display: -webkit-box;border-left: 1px solid #636465;">
@@ -50,8 +50,8 @@
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{
-                          selectedVehicle.tblVehicleModel&&selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
-                          || 'NA'}}</div>
+                          selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
+                          || ''}}</div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -62,7 +62,7 @@
                           number</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle.licenceNo ? selectedVehicle.licenceNo:selectedVehicle.chassisNo}}</div>
+                          {{selectedVehicle?.licenceNo ? selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="onEditClicked()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
@@ -77,7 +77,7 @@
                           Trips</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ content.length}}</div>
+                          {{ selectedVehicle? content.length : 0 }}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">View
@@ -93,7 +93,7 @@
                           Type</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{getVehicleType(selectedVehicle.vin) }}</div>
+                          {{getVehicleType(selectedVehicle?.vin) }}</div>
 
                       </div>
                     </div>
@@ -106,7 +106,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle.vin}}</div>
+                          {{selectedVehicle?.vin}}</div>
                       </div>
                     </div>
                     <div class="col-md-4"
@@ -117,7 +117,7 @@
                         <div style="display: -webkit-box;">
                           <div
                             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                            {{ 5 }}</div>
+                            {{selectedVehicle? 5 : 0}}</div>
                           <span (click)="showTripsTab()"
                             style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">View
                             Trips</span>
@@ -133,17 +133,17 @@
                         </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{content.length * 45.4 }} </div>
+                          {{selectedVehicle? content.length * 45.4 : 0}} </div>
                       </div>
                     </div>
                     <div class="col-md-4"
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{getVehicleType(selectedVehicle.vin)}}</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{getVehicleType(selectedVehicle?.vin)}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{getBatteryFuelVal(selectedVehicle.vin)}} </div>
+                          {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
                       </div>
                     </div>
                   </div>
@@ -164,7 +164,7 @@
                 <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div border-red">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
 
                       <div class="card-header-left left-10">
                         <span class="text-span">
@@ -181,6 +181,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="faultArray.length > 0">
                       <div *ngFor="let item of faultArray" class="w-100">
                         <div class="card-data-div">
 
@@ -200,12 +201,13 @@
                           </div>
                         </div>
                       </div>
-                      
-                      <div class="w-100" *ngIf="!faultArray.length">
+                    </ng-container>
+
+                      <div class="w-100" *ngIf="faultArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                No active fault found.
+                              No active fault found.
                             </span>
                           </div>
                         </div>
@@ -216,14 +218,14 @@
 
 
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div">
+                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
 
                       <div class="card-header-left">
                         <span class="text-span">
-                          Good
+                          {{vehicleHealthStatus || 'GOOD'}}
                         </span>
                         <span class="sub-text-span">
-                          Vehicle Health
+                          Vehicle Component Health
                         </span>
                       </div>
 
@@ -233,6 +235,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="vehicleHealthArray.length > 0">
                       <div *ngFor="let item of vehicleHealthArray" class="w-100">
                         <div class="card-data-div">
 
@@ -250,12 +253,13 @@
                           </div>
                         </div>
                       </div>
+                    </ng-container>
 
-                      <div class="w-100" *ngIf="!vehicleHealthArray.length">
+                      <div class="w-100" *ngIf="vehicleHealthArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                Vehicle health data not available.
+                              Vehicle health data not available.
                             </span>
                           </div>
                         </div>
@@ -284,6 +288,7 @@
                     </div>
 
                     <div class="w-100 scroll-div">
+                      <ng-container *ngIf="resolutionArray.length > 0">
                       <div *ngFor="let item of resolutionArray" class="w-100">
                         <div class="card-data-div custom-padding">
 
@@ -315,12 +320,13 @@
                           </div>
                         </div>
                       </div>
+                    </ng-container>
 
-                      <div class="w-100" *ngIf="!resolutionArray.length">
+                      <div class="w-100" *ngIf="resolutionArray.length === 0">
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                                No data found.
+                              No data found.
                             </span>
                           </div>
                         </div>
@@ -348,7 +354,7 @@
                     style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px; cursor: pointer;">
                     View Vehicles on Map </div>
                   <div class="map-container-ota-group" style="padding-right:45px;">
-                    <div id="vehicleLocationMap"></div>
+                    <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
                   </div>
                 </div>
               </div>
@@ -400,7 +406,7 @@
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                  {{selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
+                  {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
               </div>
             </div>
           </div>
@@ -414,7 +420,7 @@
                   No</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                  {{selectedVehicle.chassisNo}}</div>
+                  {{selectedVehicle?.chassisNo}}</div>
               </div>
             </div>
           </div>
@@ -426,7 +432,7 @@
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                  {{selectedVehicle.vin}}</div>
+                  {{selectedVehicle?.vin}}</div>
               </div>
             </div>
           </div>
@@ -574,7 +580,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
+                          {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
                         </div>
                       </div>
                     </div>
@@ -589,7 +595,7 @@
                           No</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle.chassisNo}}</div>
+                          {{selectedVehicle?.chassisNo}}</div>
                       </div>
                     </div>
                   </div>
@@ -602,7 +608,7 @@
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle.vin}}</div>
+                          {{selectedVehicle?.vin}}</div>
                       </div>
                     </div>
                   </div>
@@ -695,69 +701,55 @@
 
 
                 <div class="upper-container trip-5-sections" style="width:100%;height: 95px;border-radius: 8px;">
-                  <div
-                    style="width: 30%;height: 87px;margin: 10px;padding: 15px;background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        0</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Stops</span>
-                      <img style="width: 54px;height: 54px;margin-top: -30px;margin-left: 50px;" class="img-resize"
-                        src="assets\img\icon\Trip.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">0</span>
+                        <span class="trip-label">Stops</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Trip.svg" alt="" height="54px" width="54px" class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{selectedTripDetails.Alerts}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Alerts</span>
-                      <img style="width: 54px;height: 54px;margin-top: -30px;margin-left: 50px;" class="img-resize"
-                        src="assets\img\icon\Alert.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">{{selectedTripDetails.Alerts || 0}}</span>
+                        <span class="trip-label">Alerts</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Alert.svg" alt="" height="54px" width="54px" class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{selectedTripDetails['Avg Speed kph'] || '-'}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Avg
-                        Speed</span>
-                      <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 100px;" class="img-resize"
-                        src="assets\img\icon\Fleet_Management_location.svg" alt="">
+
+                  <div class="trip-overview-card">
+                    <div class="trip-card-inside">
+
+                      <div class="label-value-div">
+                        <span class="trip-value">{{selectedTripDetails['Avg Speed kph'] || '-'}}</span>
+                        <span class="trip-label">Avg speed</span>
+                      </div>
+
+                      <div>
+                        <img src="assets\img\icon\Fleet_Management_location.svg" alt="" height="54px" width="54px"
+                          class="trip-card-img">
+                      </div>
+
                     </div>
                   </div>
-                  <!-- <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                  <div style="text-align: left;padding-left: 10px;">
-                    <div
-                      style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                      59mph</div>
-                    <span
-                      style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Max
-                      Speed</span>
-                    <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 80px;" class="img-resize"
-                      src="assets\img\icon\Trip.svg" alt="">
-                  </div>
-                </div> -->
-                  <!-- <div style="width: 30%;height: 87px;margin: 10px;padding: 15px;
-                background: #212C38;border-radius: 8px;">
-                    <div style="text-align: left;padding-left: 10px;">
-                      <div
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                        {{!isPaccarCard ? uptoTwoDecimalData(selectedTripDetails.FuelConsumption) : 0}}</div>
-                      <span
-                        style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{ isPaccarCard ? 'Gallon' : 'Liter' }}
-                        Fuel</span>
-                      <img style="width: 54px;height: 54px;margin-top: -60px;margin-left: 100px;" class="img-resize"
-                        src="assets\img\icon\Vehicle_fault.svg" alt="">
-                    </div>
-                  </div> -->
+
+
+
                 </div>
 
                 <div *ngIf="routeArr.length === 0" class="upper-container"
@@ -829,15 +821,13 @@
 
             <div class="upper-container row" *ngIf="!showFaults"
               style="width:100%;height: 699px;border-radius: 8px;background: #212C38;display: block;">
-              <div style="display: inline-flex;
-        width: 100%;">
+              <div style="display: inline-flex;width: 100%;">
                 <span
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 24px;line-height: 30px;color: #FFFFFF;padding:15px;width: 80%;">
                   Showing {{content.length}} Trip </span>
 
               </div>
-              <div style="display: inline-flex;
-        width: 100%;">
+              <div style="display: inline-flex;width: 100%;">
                 <searchbar [content]="dataSourceForSort" [searchLabels]="displayedColumns" [(searchModel)]="searchModel"
                   (afterSearch)="afterSearch($event)"
                   style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 79%;font-family: 'Helvetica Neue';font-size: 16px;">
@@ -1056,7 +1046,7 @@
       <div style="padding-left: 10px;">
         <div class="row">
           <div class="col-md-4">
-            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL" ></app-dropdown>
           </div>
           <div class="col-md-3">
             <div>
@@ -1114,7 +1104,7 @@
         </div>
       </div>
 
-      <div class="container">
+      <div class="container" *ngIf="selectedVehicle!==undefined">
         <div class="row">
           <div class="col-md-4">
             <listing-sidebar [listOptions]="listOptionsForFiles">
@@ -1140,7 +1130,7 @@
               </div>
             </div>
             <div class="download-btn-container">
-              <button class="btn btn-primary" type="button" [disabled]="isDownloading"
+              <button class="btn btn-primary" type="button" [disabled]="isDownloading || !filesToDate || !filesFromDate"
                 (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)"
                 style="background-color: var(--primary);">
                 <span *ngIf="!isDownloading">

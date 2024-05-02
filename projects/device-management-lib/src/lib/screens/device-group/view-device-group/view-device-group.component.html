@@ -47,7 +47,7 @@
   <p class="upper-card-text2">{{selectedDeviceGroup.totalDeviceCount}}</p>
   </div>
   </div>
-  <div class="row">
+  <div class="row" *ngIf="selectedDeviceGroup!=undefined && selectedDeviceGroup!=null && selectedDeviceGroup.id!=null">
   <div class="col-md-4">
   <label for="inputPassword5" class="form-label upper-card-text2 pt-1" style="padding-top:20px !important ;">Connection Status</label>
   <div class="row">
@@ -62,13 +62,13 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;Connected</p>
+  <p>&nbsp;Connected - {{ connectedDeviceData[0]?.value ? connectedDeviceData[0]?.value : connectedDeviceData[0]?.value === 0 ? 0 : ''}}  </p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #666666;"></div>
   <div class="ctext">
-  <p>&nbsp;Offline</p>
+  <p>&nbsp;Offline - {{ connectedDeviceData[1]?.value ? connectedDeviceData[1]?.value : connectedDeviceData[1]?.value === 0 ? 0 : ''}}  </p>
   </div>
   </div>
   </div>
@@ -112,7 +112,7 @@
   </div> -->
   </div>
   <div class="col-md-4">
-  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Operational Status</label>
+  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Last Fault Status</label>
   <div class="row">
   <div class="col-xs-12 col-md-5">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
@@ -125,26 +125,26 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;None</p>
+  <p>&nbsp;None - {{faultyDeviceData[0]?.value ? faultyDeviceData[0]?.value : faultyDeviceData[0]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #F77C00;"></div>
   <div class="ctext">
-  <p>&nbsp;Out of Service</p>
+  <p>&nbsp;Out of Service - {{faultyDeviceData[1]?.value ? faultyDeviceData[1]?.value : faultyDeviceData[1]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #DF1E16;"></div>
   <div class="ctext">
-  <p>&nbsp;Degraded</p>
+  <p>&nbsp;Degraded - {{faultyDeviceData[2]?.value ? faultyDeviceData[2]?.value : faultyDeviceData[2]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   </div>
   </div>
   </div>
   <div class="col-xs-12 col-md-4">
-  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Fault Status</label>
+  <label for="inputPassword5" class="form-label upper-card-text2 pt-1"style="padding-top:20px !important ;">Last Operational Status</label>
   <div class="row">
   <div class="col-xs-12 col-md-5">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
@@ -157,13 +157,13 @@
   <div>
   <div class="gcircle"></div>
   <div class="ctext">
-  <p>&nbsp;In Operation</p>
+  <p>&nbsp;In Operation - {{operationalDeviceData[0]?.value ? operationalDeviceData[0]?.value : operationalDeviceData[0]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   <div>
   <div class="gcircle" style="background-color: #DF1E16;"></div>
   <div class="ctext">
-  <p>&nbsp;Not In Opertion</p>
+  <p>&nbsp;Not In Operation - {{operationalDeviceData[1]?.value ? operationalDeviceData[1]?.value : operationalDeviceData[1]?.value === 0 ? 0 : ''}}</p>
   </div>
   </div>
   </div>
@@ -175,7 +175,7 @@
   <tabs-content-area [mainContentOptions]="mainContentOptions">
   <div class="py-2">
   <div *ngIf="activeSlide === 'Group Details'">
-  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
+  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
   <div class="device-group-upper-card">
   <div class="device-name-desc">
   <div class="dg-name" style="padding-top: 1rem;">
@@ -408,7 +408,7 @@
   ]"
   [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"
   style="
-  border-radius: 8px;" class="card bg-primary text-white h-100 m-2">
+  border-radius: 8px;" class="card bg-primary text-white  m-2">
   <div class="card-header"
   style=" font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0;padding: 5px;">
   <div id="content">
@@ -466,7 +466,7 @@
   </div>
   </div>
   <div *ngIf="activeSlide == 'Group Commands'">
-  <div class="device-groups-tabs-container">
+  <div class="device-groups-tabs-container" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
   <div class="device-group-upper-card">
   <div class="device-name-desc">
   <div class="dg-name" style="padding-top: 1rem;">

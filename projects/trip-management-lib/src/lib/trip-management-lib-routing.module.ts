@@ -16,12 +16,13 @@ import { ElectricPowerSteeringComponent } from './screens/electric-power-steerin
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 
 const routes: Routes = [
-  { path: 'vehicle-monitoring/:vin', component: VehicleMonitoringComponent },
+  { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
+  { path: 'vehicle-monitoring/:vin/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
-  { path: 'geofence-create', component: GeofenceCreateComponent, data:{requiredPermission:UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG}, canActivate:[CheckPermissionGuard] },
-  { path: 'geofence-edit', component: GeofenceCreateComponent,data:{requiredPermission:UserAuthority.GEOFENCE.UPDATE_GEOFENCE_CONFIG  }, canActivate:[CheckPermissionGuard] },
+  { path: 'geofence-create', component: GeofenceCreateComponent},
+  { path: 'geofence-edit', component: GeofenceCreateComponent},
   { path: 'edit-vehicle-monitoring', component: EditVehicleMonitoringComponent },
   { path: 'trip-details', component: TripDetailsComponent },
   { path: 'battery-range-prediction', component: EvBatteryComponent },

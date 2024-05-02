@@ -4,6 +4,23 @@
 
 }
 
+.trip-distance{
+  color: white;
+  margin: 15px 15px;
+}
+
+.dashboard-checkbox {
+  position: relative;
+  right: 0px;
+}
+
+.trip-name-style {
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .primary-button {
   color: #ffffff;
@@ -26,13 +43,17 @@
 }
 
 .action-btn-row {
-  display: flex;
-  align-items: center;
-  column-gap: 15px;
+  // display: flex;
+  // align-items: center;
+  // column-gap: 15px;
+  display: block;
+  text-align: center;  
 }
 
 .span-cursor {
   cursor: pointer;
+  position: relative;
+  left: -12px;
 }
 
 .edit-btn {
@@ -180,27 +201,57 @@
 
 .search-section {
   display: flex;
-  flex-direction: row-reverse;
+  position: relative;
+  // flex-direction: row-reverse;
 
   .search-inner-section {
     width: 550px;
   }
+
+  .delete-button {
+    position: absolute;
+    right: 0; 
+    margin-top: 7px; 
+    width: 120px;
+    height: 48px;
+    background-color: transparent;
+    border:1px solid #127ACA;
+    color: #127ACA;
+  }
+}
+
+.trip-heading{
+  padding-left: 17px;
+  font-size: 16px;
+  font-weight: bolder;
+}
+
+.trip-filter-box-menu{
+  background: #00B918;
 }
 
 .search-wrapper {
   display: flex;
+  flex-grow: 1;
   border: 1px solid #7B7B7B;
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
-  width: 100%;
-  height: 40px;
-  margin: 7px 15px 12px 0px;
+  height: 50px;
+  margin-right: 30px;
+
+
+  .trip-filter-button{
+    background: transparent;
+    border: 0;
+
+  }
+  
 
   .search-icon {
     height: 16px;
     width: 16px;
-    margin: 4px 0px 0px;
+    margin: 0px 0px 0px;
   }
 
   .search-input {
@@ -210,7 +261,16 @@
     color: #FFFFFF;
     width: 100%;
     font-size: 16px;
+    margin-left: 10px;
   }
+}
+
+.delete-button {
+  width: 120px;
+  height: 50px;
+  background-color: transparent;
+  border:1px solid #127ACA;
+  color: #127ACA;
 }
 
 .row-class {
@@ -269,6 +329,10 @@
     border-top: 1px solid #7B7B7B;
   }
 
+  .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
+    background-color: #4B5663;
+  }
+
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
     border-top: 0;
     padding-top: 5px;
@@ -287,7 +351,7 @@
   }
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 1rem;
+    padding-left: 12px;
     display: flex;
     align-items: center;
 
@@ -297,15 +361,19 @@
     padding-left: 1px !important;
   }
 
+  .datatable-header-cell:last-child {
+    text-align: center;
+  }
+
   input[type=checkbox]:checked {
-    border-color: #FFAD09 !important;
-    background-color: #FFAD09 !important;
+    border-color:#C1D82F !important;
+    background-color: #C1D82F !important;
   }
 
 
   .form-check-input:checked {
-    background-color: #FFAD09;
-    border-color: #FFAD09;
+    background-color: #C1D82F;
+    border-color: #C1D82F;
   }
 
   .form-check-input {
@@ -325,6 +393,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    width: 100%;
   }
 
   .ind-green:first-child {
@@ -501,4 +570,40 @@
       display: contents !important;
     }
   }
+
+//  /* Apply background color to the checkbox when checked */
+// ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+//   background-color: #C1D82F !important;
+// }
+
+// /* Apply background color to the checkbox's span wrapper when checked */
+// ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+//   background-color: #C1D82F !important;
+// }
+
+// .delete-checkbox{
+//   ::ng-deep input[type=checkbox]:checked {
+//   border-color: #FFAD09 !important;
+//   background-color: #FFAD09 !important;
+// }
+
+// }
+
+}
+
+.checkbox{
+::ng-deep input[type=checkbox]:checked {
+  border-color: #FFAD09 !important;
+  background-color: #FFAD09 !important;
+}
+
+ /* Apply background color to the checkbox when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #C1D82F !important;
+}
+
+/* Apply background color to the checkbox's span wrapper when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+  background-color: #C1D82F !important;
+}
 }

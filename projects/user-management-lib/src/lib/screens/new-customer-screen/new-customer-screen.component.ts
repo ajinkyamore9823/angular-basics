@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { CustomerDTO } from 'api-lib';
-import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
+import { AssignCustomerDTO, CustomerDTO } from 'api-lib';
+import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService, UserAuthority, LocalStorageService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 
@@ -26,22 +26,28 @@ export class NewCustomerScreenComponent implements OnInit {
     permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
   };
   missedFields = [];
+  loggedUser;
 
   constructor(
     private intercom: IntercomService,
     private userResourceService: UserResourceService,
     private dialog: MatDialog,
     public errorHandlingService: ErrorHandlingService, private router: Router,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private localStorageService: LocalStorageService
+
     ) { }
 
   ngOnInit(): void {
     this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
+      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(30), Validators.minLength(3)]),
       email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
       phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      location: new FormControl(null, [Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
+      location: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
     });
+    if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
+      this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
+  }
   }
 
   // hasAuthority(authority: string): boolean {
@@ -86,13 +92,10 @@ export class NewCustomerScreenComponent implements OnInit {
       this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
       return;
     }
-
-
+  
     this.intercom.showToaster('Please wait', `Creating new Customer !`, TOASTER_TYPES.LOADING, 20);
     this.newCustomerForm.markAllAsTouched();
-    if (this.newCustomerForm.invalid) {
-      return;
-    }
+  
     let requestObj: CustomerDTO | any;
     requestObj = {
       name: this.formControls.customerName.value,
@@ -101,6 +104,8 @@ export class NewCustomerScreenComponent implements OnInit {
       isActive: true,
       location: this.formControls.location.value
     };
+  
+    // Create the customer
     this.userResourceService.createCustomerUsingPOST(requestObj).subscribe((resp) => {
       console.log('Customer Created Successfully.', resp);
       let newCustomer;
@@ -112,23 +117,51 @@ export class NewCustomerScreenComponent implements OnInit {
         location: resp.location,
         name: resp.name
       };
-      this.intercom.setPersist('selectionCustomer', newCustomer)
-      // this.intercom.selectionCustomer = newCustomer;
-      this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['screens/user-mgmt/customer-details']);
-    }
-    , (err) => {
-            let title = 'Customer Creation Failed';
-let desc = `Customer creation failed due to "${err?.error?.detail}"`;
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
+     
+  
+      // Get the logged user ID
+      const userId = this.loggedUser.id;
+  
+      // Fetch the existing list of mapped customers for the user
+      this.userResourceService.getSpecificDetailsForCustomerUsingGET(userId).subscribe(customerDTO => {
+        const existingCustomers = customerDTO.content.map(cust => cust.name); // Assuming 'name' is used to identify customers
+  
+        // Add the newly created customer to the list
+        existingCustomers.push(resp.name);
+  
+        // Map the updated list of customers to the user
+        const assignCustomerDTO: AssignCustomerDTO = {
+          customers: existingCustomers
+        };
+        this.userResourceService.updateUserCustomerUsingPUT(assignCustomerDTO, userId).subscribe(
+          () => {
+            console.log('Customer mapped to user successfully');
+            // Handle success scenario here
+            this.intercom.setPersist('selectionCustomer', newCustomer);
+            this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.router.navigate(['screens/user-mgmt/customer-details']);
+          },
+          (err) => {
+            console.error('Failed to map customer to user', err);
+            // Handle error scenario here
+          }
+        );
+      });
+  
+    }, (err) => {
+      let title = 'Customer Creation Failed';
+      let desc = `Customer creation failed due to "${err?.error?.detail}"`;
+      if (err.status === 403) {
+        title = "Access Denied";
+        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator";
+      }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       // console.log("err in creating customer",err)
     });
     console.log('Final object to be sent to backend.', requestObj);
   }
+  
+  
 
 
   onCustomersSelection($event) {

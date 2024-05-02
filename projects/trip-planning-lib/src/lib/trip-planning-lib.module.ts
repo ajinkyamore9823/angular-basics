@@ -30,11 +30,32 @@ import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/
 import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-trip-planning.component';
+import { EditTripDetailsComponent } from './screens/edit-trip-details/edit-trip-details.component';
+import { TripSuccessPopupComponent } from './components/trip-success-popup/trip-success-popup.component';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { EditVehiclesDriverComponent } from './screens/edit-vehicles-driver/edit-vehicles-driver.component';
+import { EditConfirmationPopupComponent } from './components/edit-confirmation-popup/edit-confirmation-popup.component';
+import { DeleteRouteConfirmationComponent } from './components/delete-route-confirmation/delete-route-confirmation.component';
+import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
+import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 @NgModule({
   declarations: [
-    TripPlanningLibComponent,TripPlanningComponent, DashboardPlannedTripComponent, TripAssignDriverComponent
+    TripPlanningLibComponent,
+    TripPlanningComponent, 
+    DashboardPlannedTripComponent, 
+    TripAssignDriverComponent, 
+    TripSuccessPopupComponent,
+    EditTripPlanningComponent,
+    EditTripDetailsComponent,
+    EditVehiclesDriverComponent,
+    EditConfirmationPopupComponent,
+    DeleteRouteConfirmationComponent,
+    TripDeleteSuccessComponent,
+    AssignVehiclesConfirmationComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,
@@ -64,6 +85,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     NgbModule,
     MatTooltipModule,
     MatRadioModule,
+    MatMenuModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
@@ -71,6 +93,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         selectedMessage: 'selected' // Footer selected message
       }
     }),
+
+    MatExpansionModule
   ],
   exports: [
     TripPlanningLibComponent

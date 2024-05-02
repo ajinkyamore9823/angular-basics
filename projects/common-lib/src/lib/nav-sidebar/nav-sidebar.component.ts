@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from '../services/intercom.service';
 import { UserDTO } from 'api-lib';
 import { Router } from '@angular/router';
 import { MenuService } from '../services/menu.service';
+import { CdkAccordion } from '@angular/cdk/accordion';
 
 @Component({
   selector: 'app-nav-sidebar',
@@ -17,7 +18,8 @@ export class NavSidebarComponent implements OnInit {
   children: any = [];
   navItems: any = [];
   showMenuForDashboard: boolean = false;
-
+  openSidebarBool = false;
+  // @ViewChild(CdkAccordion) cdkSideNav = CdkAccordion;
   constructor(
     private intercom: IntercomService,
     public router: Router,
@@ -52,6 +54,7 @@ export class NavSidebarComponent implements OnInit {
         mode: group.menuGroupId,
         tooltip: group.toolTip,
         img: group.imageUrl,
+        menu_name: group.groupName,
         showMenu: false,
         onClick: () => { },
         children: group.menuItems.map((menuItem) => {
@@ -69,6 +72,10 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
+
+    console.log('***************** -> ',this.navItems);
+    
+
   }
 
   checkLocalStorage(item) {
@@ -99,6 +106,14 @@ export class NavSidebarComponent implements OnInit {
         item.showMenu = false;
       }
     });
+  }
+
+  openSideBar() {
+    this.openSidebarBool = true;
+  }
+
+  closeSideBar() {
+    this.openSidebarBool = false;
   }
 
 }

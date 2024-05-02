@@ -43,7 +43,7 @@ export class SlotBookedPopupComponent implements OnInit {
     <div
       style="color: var(--Theme-Text-color---FFFFFF, #FFF);
              font-family: Work Sans;
-             font-size: 30px;
+             font-size: 22px;
              font-style: normal;
              font-weight: 600;
              line-height: 40px;"
@@ -61,9 +61,9 @@ export class SlotBookedPopupComponent implements OnInit {
       <div
         style="color: var(--Theme-Text-color---FFFFFF, #FFF);
              font-family: Work Sans;
-             font-size: 20px;
+             font-size: 16px;
              font-style: normal;
-             font-weight: 600;
+             font-weight: 400;
              line-height: 24px;
              margin-top: 30px;
              margin-bottom: 17px;"

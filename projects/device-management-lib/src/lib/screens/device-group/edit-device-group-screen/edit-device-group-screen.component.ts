@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import * as _ from 'lodash';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
 
 declare let FullscreenControl;
 
@@ -21,7 +22,7 @@ declare let FullscreenControl;
   templateUrl: './edit-device-group-screen.component.html',
   styleUrls: ['../../device-common-screen.scss']
 })
-export class EditDeviceGroupScreenComponent implements OnInit {
+export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
   conectionStatuses = [
@@ -461,6 +462,8 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   CURR_PAGE = 1;
   PER_PAGE = 18;
   PAGES = 0;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   cancleClicked() {
     this.onCancel();
@@ -595,6 +598,11 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   changeView(view: string) {
     this.showView = view;
   }
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     this.getDeviceTypes();
     this.getActiveFaults();
@@ -611,8 +619,13 @@ export class EditDeviceGroupScreenComponent implements OnInit {
     this.deviceType = this.selectedDeviceGroup.deviceType;
     this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
     this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content;
+        });
+      }
     });
     this.editDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
@@ -2131,10 +2144,15 @@ export class EditDeviceGroupScreenComponent implements OnInit {
   }
   deviceTypes: any = []
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-      console.log("deviceTypes", this.deviceTypes);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log("deviceTypes", this.deviceTypes);
+        });
+      }
+    });
   }
 
   getActiveFaults() {

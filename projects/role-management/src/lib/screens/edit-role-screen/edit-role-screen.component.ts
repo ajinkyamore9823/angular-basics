@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -13,7 +13,7 @@ import { RolesSelectionPopupComponent } from '../../components/roles-selection-p
   templateUrl: './edit-role-screen.component.html',
   styleUrls: ['./edit-role-screen.component.scss']
 })
-export class EditRoleScreenComponent implements OnInit {
+export class EditRoleScreenComponent implements OnInit,OnDestroy {
   public tabs = [];
   public tab = null;
   public newRoleForm: FormGroup;
@@ -31,6 +31,9 @@ export class EditRoleScreenComponent implements OnInit {
   public rolesPrivilages: any = {};
 
   allRolesPrivilages: AuthorityGroupDTO | any;
+
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   contentOptions = {
     createBtn: 'Save',
@@ -110,14 +113,21 @@ else if(err.status === 409){
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.userService.getAllRolesUsingGET(this.selectedCustomerId ).subscribe((userRoles) => {
+        this.roles = userRoles;
+      });
+    });
     this.selectedRole = this.intercom.getPersist('selectedRole');
     if (!this.selectedRole.name) {
       this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
     }
-    this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
-      this.roles = userRoles;
-    });
 
     this.newRoleForm = new FormGroup({
       roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
@@ -164,20 +174,23 @@ else if(err.status === 409){
 
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
-      data: { roles: this.roles }
+      data: {
+        roles: this.roles,
+        selectedRole: this.selectedRole
+      }
     });
-    dialogRef.afterClosed().subscribe(selected => {
-      if (selected) {
-        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
-        // call an api here according to role selected (selected.name e.g : dms-admin)
-        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+    dialogRef.afterClosed().subscribe(selectedRole => {
+      if (selectedRole) {
+        this.selectedRole = selectedRole;
+        this.newRoleForm.get('selectedRoleInput').setValue(selectedRole.name);
+        this.userService.authorityGroupsByRoleUsingGET(selectedRole.name).subscribe((userAuthorityGroups) => {
           const l = {};
           userAuthorityGroups.authorities.forEach(roleGroup => {
             if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }
           });
           this.privilegesOptions = _.merge(this.privilegesOptions, l);
         });
-      }
+      } 
     });
   }
 }

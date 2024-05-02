@@ -1,3 +1,8 @@
 @import "../edit-role.scss" ;
 
 @import "../edit-role2.scss" ;
+
+
+::ng-deep #rolemgmtTab .tabs-container{
+    margin-left: 37px;
+  }

@@ -7,21 +7,24 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { Subscription } from 'rxjs';
+import { DeleteRouteConfirmationComponent } from '../../components/delete-route-confirmation/delete-route-confirmation.component';
+import { TripDeleteSuccessComponent } from '../../components/trip-delete-success/trip-delete-success.component';
 declare let FullscreenControl;
+import * as utils from '../../utility'
 
 @Component({
   selector: 'lib-dashboard-planned-trip',
   templateUrl: './dashboard-planned-trip.component.html',
   styleUrls: ['./dashboard-planned-trip.component.scss']
 })
-export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
+export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   @ViewChild('myTable') table: any;
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: ['Trip Overview']
+    tabs: ['Route Dashboard']
   };
-  activeSlide = 'Trip Overview'
+  activeSlide = 'Route Dashboard';
   paginatedRows = [];
   rows = [];
   rows1 = [];
@@ -33,7 +36,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   PAGES = 0;
   selectedPageSize = 10;
   pageSizeOptions = [
-    { value: "5"  },
+    { value: "5" },
     { value: "10" },
     { value: "15" },
     { value: "20" },
@@ -45,8 +48,10 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
-
+  tripDistance;
+  // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
+  sortFilterArray = ['Sort by Start Date', 'Sort by Start Location','None'];
+  activeSortBy = '';
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
@@ -67,24 +72,27 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
   createArrayForTable() {
     this.rows.forEach(ele => {
-      ele['destination'] = ele.destPlaces[0]
+      ele['destination'] = ele.destPlaces[ele.destPlaces.length - 1];
+      ele['location'] = ele.srcPlace.location;
     })
+
+
   }
 
   createPagination() {
-    if(this.rows.length){
+    if (this.rows.length) {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
-    }else{
+    } else {
       this.paginatedRows = [[]];
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
     }
-    
+
   }
 
-  refreshData(){
+  refreshData() {
     this.rows = [];
     this.createPagination();
   }
@@ -152,40 +160,41 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
   }
 
   onEditClick(row) {
+    const reqData = {
+      tripId: row?.tripId,
+
+    };
+    this.route.navigate(
+      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      { queryParams: reqData }
+    );
   }
 
 
-  onDeleteClick(row) {
-    const successPopup = this.dialog.open(PopupComponent, {
+  public onDeleteClick(row) {
+    const dialogRef = this.dialog.open(DeleteRouteConfirmationComponent, {
       data: {
-        title: "Cancel Trip",
-        description: 'Do you really want to cancel this trip?',
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
-      disableClose: true
+        selectedNoOfVehicle: 1,
+      }
     });
-    successPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Trip cancellation in progress !`, TOASTER_TYPES.LOADING, 20);
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
         this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
-          let successMessage = 'Trip cancelled successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.dialog.open(TripDeleteSuccessComponent);
           this.getAllTrips();
         }, (err) => {
-          let title = 'Trip cancellation Failed';
-          let desc = `Trip cancellation failed due to "${err?.error?.detail}"`;
+          let title = 'Route cancellation Failed';
+          let desc = `Route cancellation failed due to "${err?.error?.detail}"`;
           if (err.status === 403) {
             title = "Access Denied"
             desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
-      } else {
       }
-    });
+    })
+
   }
 
   public createRoute() {
@@ -249,6 +258,8 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
       //Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
       dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
     });
 
   }
@@ -258,7 +269,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
 
     this.selectedPickupData = row.srcPlace;
     this.selectedDropData = row.destination;
-    
+
     this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
       center: [parseFloat(this.selectedPickupData.lng), parseFloat(this.selectedPickupData.lat)],
       language: 'en-US',
@@ -324,7 +335,7 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
     this.allGeofenceMap.clear();
   }
 
-  
+
   // when user search trip by trip name
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
@@ -339,9 +350,94 @@ export class DashboardPlannedTripComponent implements OnInit,OnDestroy {
       this.createPagination();
     }
 
+    this.activeSortBy = '';
+
     if (this.elPagination) {
       this.elPagination.resetPage();
     }
+  }
+
+  selectAll(event) {
+    // Iterate through each row and set isSelected to true/false based on the header checkbox status
+    this.rows.forEach(row => row.isSelected = event.checked);
+  }
+
+  isAllSelected() {
+    // Check if all rows are selected
+    return this.rows.every(row => row.isSelected);
+  }
+
+  public deleteSelectedTrips() {
+    let selectedTripArr = [];
+    let selectedTripIds = [];
+
+    selectedTripArr = this.rows.filter(item => item.isSelected);
+    if (selectedTripArr.length > 0) {
+      selectedTripIds = selectedTripArr.map(item => item.tripId);
+    }
+
+    // convert array to string
+    const reqPayload = selectedTripIds.toString();
+
+    if (selectedTripArr.length > 0) {
+      const dialogRef = this.dialog.open(DeleteRouteConfirmationComponent, {
+        data: {
+          selectedNoOfVehicle: selectedTripArr.length,
+        }
+      });
+
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.planTripControllerService.deletePlannedTripsByTripIdsUsingDELETE(reqPayload).subscribe((resp: any) => {
+            this.dialog.open(TripDeleteSuccessComponent);
+            this.getAllTrips();
+          }, (err) => {
+            let title = 'Route cancellation Failed';
+            let desc = `Route cancellation failed due to "${err?.error?.detail}"`;
+            if (err.status === 403) {
+              title = "Access Denied"
+              desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            }
+            this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+          });
+        }
+      });
+    }
+
+  }
+
+  filterClickHandle(e){
+    this.activeSortBy = e;
+    // 'Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location', 'None'
+    let key = '';
+    if (this.activeSortBy === 'Sort by vehicle type') {
+      key = 'vehicleType';
+    } else if (this.activeSortBy === 'Sort by Start Date') {
+      key = "tripStartTime";
+    } else if (this.activeSortBy === 'Sort by Start Location') {
+      key = "location";
+    } else if (this.activeSortBy === 'None') {
+      // this.getAllTrips();
+      this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
+      this.rows1 = [this.rows];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+      this.searchSelectedModel = '';
+      return false;
+    }
+
+    let sortArr = [];
+    sortArr = [...this.rows];
+
+      utils.sortAscTable(sortArr, key);
+      
+      this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
+      this.rows1 = [...sortArr];
+      this.PAGES = this.paginatedRows.length;
+      this.CURR_PAGE = 1;
+      // this.updateSearchModel(this.searchSelectedModel)
+      this.searchSelectedModel = '';
+    
   }
 
 }

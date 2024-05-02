@@ -1,9 +1,9 @@
-<base-layout [pageTitle]="'View Planned trips'" [breadcrumb]="'Trip Management > View Planned trips'">
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="'Route Management > Route Dashboard'">
 
   <div class="tab-outer-div">
     <div class="tab-inner-div">
       <button class="primary-button" (click)="onCreateTripClick()">
-        CREATE TRIP
+        CREATE ROUTE
       </button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -13,8 +13,8 @@
 
   <div class="page-container">
 
-    <div class="table-container-top">
-      <div class="search-section">
+    <div class="table-container-top checkbox">
+      <!-- <div class="search-section">
         <div class="search-inner-section">
           <div class="col search-wrapper">
             <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
@@ -22,6 +22,34 @@
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
           </div>
         </div>
+        <button class="primary-button delete-button" >
+          DELETE 
+        </button>
+      </div> -->
+      <div class="row-sb p-3  vcenter">
+        <div class="search-wrapper">
+
+          <button class="trip-filter-button" [matMenuTriggerFor]="filterMenu" *ngIf="!activeSortBy">
+            <img class="trip-filter-icon" src="assets/img/trip-dashboard-filter.png" alt="Filter">
+          </button>
+
+
+          <button class="trip-filter-button" [matMenuTriggerFor]="filterMenu" *ngIf="activeSortBy">
+            <img class="trip-filter-icon" src="assets/img/trip-filter-selected.png" alt="Filter">
+          </button>
+
+          <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchSelectedModel"
+            (ngModelChange)="updateSearchModel($event)">
+
+          <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+
+        </div>
+        <button class="primary-button delete-button" (click)="deleteSelectedTrips()">
+          DELETE
+        </button>
+      </div>
+      <div class="trip-heading">
+        Total {{rows1?.length || rows?.length}} trips
       </div>
       <div class="table-container">
         <div class="table-wrapper-trip-dashboard" #wrapper>
@@ -84,24 +112,39 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row" class="table-icon">
+                <!-- <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row" class="table-icon">
                   <img src="assets/img/icon/Add-icon.png" alt="">
                 </span>
                 <span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row" class="table-icon">
                   <img src="assets/img/icon/Minus.png" alt="">
-                </span>
+                </span> -->
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripName" name="Trip Name" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+              [canAutoResize]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected"></mat-checkbox>
+              </ng-template>
+              <ng-template ngx-datatable-header-template>
+                <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="tripName" name="Route Name" [draggable]="false" [resizeable]="false"
               [sortable]="false">
+              <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                <div class="col-12 trip-name-style" (click)="onEditClick(row)">
+                  <span> {{value}} </span>
+                </div>
+              </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStatus" name="Trip Status" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStatus" name="Route Status" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 <div class="col-12 dot-status">
@@ -120,7 +163,7 @@
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStartTime" name="Date and time" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStartTime" name="Start Date & Time" [draggable]="false" [resizeable]="false"
               [sortable]="false">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
@@ -134,12 +177,12 @@
               [sortable]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <span class="action-btn-row">
-                  <img (click)="onEditClick(row)" class="span-cursor edit-btn"
-                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+                  <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
+                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
                   <img (click)="onDeleteClick(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png"
                     alt="Delete">
-                  <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
-                    (click)="loadAllGeofenceMap(row); snav4.toggle()">
+                  <!-- <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
+                    (click)="loadAllGeofenceMap(row); snav4.toggle()"> -->
                 </span>
               </ng-template>
 
@@ -278,6 +321,12 @@
             <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
               <div id="allgeofenceMap"></div>
             </div>
+
+            <div class="trip-distance">
+              Distance between "{{selectedPickupData?.location}}" and "{{selectedDropData?.location}}" : {{tripDistance
+              | number : '1.0-2'}} KM
+            </div>
+
           </div>
         </div>
 
@@ -285,3 +334,17 @@
     </mat-sidenav>
   </mat-sidenav-container>
 </div>
+
+
+<mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="after">
+  <div *ngFor="let item of sortFilterArray">
+    <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item" [ngClass]="activeSortBy === item ? 'selected-item': ''" >
+      <span [class]="activeSortBy ? 'select-icon-span' : ''">
+        <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
+      </span>
+      <span class="text-span">
+        {{item}}
+      </span>
+    </div>
+  </div>
+</mat-menu>

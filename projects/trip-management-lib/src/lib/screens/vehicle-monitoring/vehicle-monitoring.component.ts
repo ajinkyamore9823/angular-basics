@@ -30,6 +30,7 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   vehicleHealthArray = [];
+  vehicleHealthStatus;
   resolutionArray = [];
   faultArray = [];
 
@@ -513,6 +514,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paccarVehicleMarker: any;
   faultCount: number;
   enableTrackingPermission: string = UserAuthority.ASSET_TRACKING.START_TRACKING_SESSION;
+  SearchTextVin;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -526,7 +530,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private fleetResourceService: FleetResourceService,
-    private http: HttpClient,) {
+    private http: HttpClient) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -550,41 +554,81 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onEditClicked() {
     this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
   }
+  
 
 
   ngOnInit(): void {
 
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
+      // this.changeDetectorRef.detectChanges();
       this.intercom.setPersist('selectedVIN', vin)
       this.activeSlide = 'Status';
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
       this.breadHeight = this.intercom.getPersist('breadHeight');
+      const fleetId = params.get('fleetId');
 
-
-
-      this.vehicleResourceService.getVehicleUsingGET().subscribe((resp: any) => {
-        let vehicle = resp.filter(item => item.vin === vin)
-        this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-        this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-
-
-        this.listOptions = {
-          ...this.listOptions,
-          list: resp
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        if(data && data?.customerId){
+        this.selectedCustomerId = data.customerId;
+        this.refreshData();
+        this.getVehicles(vin, this.selectedCustomerId, fleetId);
         }
-
-        this.subscribeToVehicleLocation()
-
-        setTimeout(() => {
-          this.loadVehicleLocationMap();
-        }, 3000);
       });
 
-    })
+
+      // this.vehicleResourceService.getVehicleUsingGET(undefined, this.selectedCustomerId , fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
+      //   let vehicle = resp.filter(item => item.vin === vin)
+      //   this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      //   this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+
+
+      //   this.listOptions = {
+      //     ...this.listOptions,
+      //     list: resp
+      //   }
+      //   setTimeout(() => {
+      //     this.SearchTextVin = vin;        
+      //   }, 1000);
+
+      //   this.subscribeToVehicleLocation()
+
+      //   setTimeout(() => {
+      //     this.loadVehicleLocationMap();
+      //   }, 3000);
+      // });
+
+    });
   }
+
+  public getVehicles(vin, customerId, fleetId?: string) {
+    this.vehicleResourceService.getVehicleUsingGET(undefined, customerId, fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
+      let vehicle = resp.filter(item => item.vin === vin)
+      this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+      this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+      this.listOptions = {
+        ...this.listOptions,
+        list: resp
+      }
+      setTimeout(() => {
+        this.SearchTextVin = vin;
+      }, 1000);
+
+      this.subscribeToVehicleLocation()
+
+      setTimeout(() => {
+        this.loadVehicleLocationMap();
+      }, 3000);
+    });
+  }
+  
+  vehicleChange(){
+    const vin = this.intercom.getPersist('selectedVIN');
+    this.getVehicles(vin, this.selectedCustomerId);
+  }
+
   faluts() {
 
   }
@@ -833,8 +877,18 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       // NO_LOCATION_DATA_FOUND_FOR_VEHICLE
     });
   }
+
+  refreshCal(){
+    this.filesFromDate = null;
+    this.filesToDate = null;
+    this.showCal = false;
+    this.showCal2 = false;
+    
+  }
+
   onSelectItem(event) {
-    this.chasis_no = event.chassisNo;
+    this.chasis_no = event?.chassisNo;
+    this.refreshCal();
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
@@ -880,6 +934,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
+    this.selectedTripDetails ={};
   }
 
   getActiveFaultData(vehicleData) {
@@ -895,8 +950,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleHealthData(vehicleData) {
-    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe(res => {
+    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
       this.vehicleHealthArray = res.healthAspects;
+      this.vehicleHealthStatus = res.vehicleHealthStatus
 
     })
   }
@@ -965,6 +1021,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(tab) {
+    this.refreshCal();
     this.activeSlide = tab;
     if (tab === 'Trips') {
       this.getTripSessions();
@@ -1009,6 +1066,46 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.showContents = true;
     }, (error: any) => {
     });
+  }
+
+  onFileTypeFilter(event) {
+    let files = [];
+    switch (event) {
+      case 'Images': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'Videos': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+
+      case 'ALL': {
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: this.blobFilesOfVehicle
+        };
+        break;
+      }
+
+      case 'Others': {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: files
+        };
+        break;
+      }
+    }
   }
 
   getBlobFilesOfVehicle() {
@@ -1096,6 +1193,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadFile(fileUrl: string, fileName: string): void {
+
+    if (moment(this.filesFromDate).isAfter(this.filesToDate)) {
+      const errorMessage = 'Error!';
+      const desc = 'start date & time should occur before end date & time.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      return;
+    }
+
     if (fileUrl) {
       this.isDownloading = true;
       // Use Angular HttpClient to fetch the file as a Blob
@@ -1125,10 +1230,30 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterFromDateSelected(date) {
     this.filesFromDate = date;
+    if (this.filesFromDate > new Date()) {
+      this.intercom.showToaster(
+        "Invalid date",
+        "Future date/time selected!\n Please select a valid start date!",
+        TOASTER_TYPES.ERROR
+      );
+      this.filesFromDate = null;
+      return;
+    }
   }
 
   afterToDateSelected(date) {
+    
     this.filesToDate = date;
+    if (this.filesToDate > new Date()) {
+      this.intercom.showToaster(
+        "Invalid date",
+        "Future date/time selected!\n Please select a valid end date!",
+        TOASTER_TYPES.ERROR
+      );
+      this.filesToDate = null;
+      return;
+    }
+
   }
 
   subscribeToVehicleLocation() {
@@ -1148,6 +1273,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //       });
     //   }
     // });
+    if (this.selectedVehicle && this.selectedVehicle['vin']){
     if (this.selectedVehicle['vin'] != undefined) {
       this.trackDeviceControllerService.subscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
       })
@@ -1169,6 +1295,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         });
     }
   }
+}
 
   afterSelectingTimePeriod(event) {
     this.getToFromDates(event);
@@ -1423,10 +1550,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterSearch({ search, value }) {
     this.searchModel = search;
-    // if (this.listOptions.paginationEnabled) {
     this.sortOrder = true;
     if (this.searchModel === '') {
-      // this.content = this.listOptions.list;
+      this.content = this.dataSourceForSort;
       if (this.displayedColumns.length > 0) {
         this.sortAlphabateically(this.dataSourceForSort, this.displayedColumns[0]);
       } else {
@@ -1701,16 +1827,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   unSubscribeLiveLocation(): void {
+    if (this.selectedVehicle && this.selectedVehicle['vin']){
     if (this.selectedVehicle['vin'] !== undefined) {
       this.trackDeviceControllerService.unSubscribeByTopicUsingPUT(this.selectedVehicle['vin']).subscribe(data => {
       })
     }
     this.topicSubscription.unsubscribe();
   }
+  }
 
   ngOnDestroy(): void {
 
     this.unSubscribeLiveLocation();
+    this.selectedCustomerSubscription.unsubscribe();
   }
 
   handleMsg(msg: any): void {
@@ -1741,18 +1870,24 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       return '4px solid #239237'
     }
   }
+
   getVehicleType(vin) {
-    if (this.high.includes(vin)) {
-      return 'Fuel'
-    } else {
-      return 'Battery'
-    }
+    if (this.selectedVehicle) {
+      if (this.high.includes(vin)) {
+        return 'Fuel'
+      } else {
+        return 'Battery'
+      }
+    } 
   }
+
   getBatteryFuelVal(vin) {
-    if (this.high.includes(vin)) {
-      return 200 - this.content?.length + ' km remaining'
-    } else {
-      return 50 - this.content?.length + '% remaining'
+    if (this.selectedVehicle) {
+      if (this.high.includes(vin)) {
+        return 200 - this.content?.length + ' km remaining'
+      } else {
+        return 50 - this.content?.length + '% remaining'
+      }
     }
   }
 
@@ -1763,6 +1898,26 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   redirectToTripDetails() {
     this.router.navigate(['screens/trip-mgmt/trip-details']);
+  }
+
+  getBorderColorForFault() {
+    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
+  }
+
+  getBorderColorForHealth(item) {
+    if (item?.toLowerCase() === 'LOW'.toLocaleLowerCase()) {
+      return '4px solid #df1e16'
+    } else if (item?.toLowerCase() === 'AVERAGE'.toLocaleLowerCase()) {
+      return '4px solid #ffa400'
+    } else {
+      return '4px solid #239237'
+    }
   }
 }
 

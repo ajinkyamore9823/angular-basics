@@ -31,7 +31,7 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class ReferenceDataFilesControllerService {
 
-    protected basePath = 'https://20.204.137.4:8091';
+    protected basePath = 'https://kamp-backend-demo.azurefd.net';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
@@ -43,7 +43,7 @@ export class ReferenceDataFilesControllerService {
             this.configuration = configuration;
             this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://dms-test-api.z01.azurefd.net/services/device-management';
+        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
     }
 
     /**

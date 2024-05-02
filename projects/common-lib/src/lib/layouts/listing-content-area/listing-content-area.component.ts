@@ -18,6 +18,10 @@ export class ListingContentAreaComponent implements OnInit {
   @Input() selectedDevice;
   @Output() viewDevicesClicked = new EventEmitter<any>();
   @Input() isCardSideBar; 
+  @Input() SearchTextVin;
+  @Output() onGetVehicle: EventEmitter<any> = new EventEmitter<any>();
+  @Output() getAllDevices = new EventEmitter<any>();
+  
   constructor(private intercom: IntercomService) { }
 
   ngOnInit(): void {
@@ -43,4 +47,12 @@ export class ListingContentAreaComponent implements OnInit {
     this.viewDevicesClicked.emit(event)
   }
 
+  vehicleChange() {
+    this.onGetVehicle.emit();
+  }
+
+  emitGetAllDevice(){
+    this.getAllDevices.emit();
+
+  }
 }

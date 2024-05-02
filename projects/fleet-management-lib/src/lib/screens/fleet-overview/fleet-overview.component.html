@@ -9,11 +9,11 @@
             Total Fleets </div>
           <span
             style="width:21px;height:29px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:18px;line-height:23px;color:#FFFFFF;margin-left: 5px;/*Insideautolayout*/flex:none;order:1;flex-grow:0;">{{fleetList?.length}}</span>
-          <div
+          <!-- <div
             style="margin-left:35px;height:20px;font-family:'Work Sans';font-style:normal;font-weight:400;font-size:16px;line-height:16px;/*ActiveSelection*/color:#C1D82F;/*Insideautolayout*/flex:none;order:2;flex-grow:1;">
-            View All</div>
+            View All</div> -->
           <div
-            style="display:flex;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;">
+            style="display:flex;margin-left: auto;flex-direction:row;align-items:center;padding:8px12px;gap:10px;width:250px;height:36px;flex:none;order:3;flex-grow:0;">
             <app-dropdown #trainedModel style="width: 250px;" [options]="fleetList" [key]="'fleetName'"
               [label]="selectedFleet?.fleetName" (afterSelected)="afterSelectingDeviceType($event)"
               [(showMenu)]="showMenu" [value]=""></app-dropdown>
@@ -51,8 +51,8 @@
                 style="font-family:'Roboto';font-style:normal;font-weight:400;font-size:14px;line-height:22px;letter-spacing:0.861588px;color:#BBBDC0;">
                 Total Vehicles
               </div>
-              <div [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
-                style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;">
+              <div [routerLink]="selectedFleet?.vins?.length  ? ['/screens/trip-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null "
+                style="font-family:'Work Sans';font-style:normal;font-weight:500;font-size:40px;line-height:47px;cursor: pointer;">
                 {{fleetList?.length ? selectedFleet?.vins?.length : 0}}</div>
 
               <div>
@@ -339,10 +339,10 @@
                 [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
                 <ng-template #tooltipTemplate let-model="model">
                   <div style="padding: 10px 10px 0px 10px;" *ngIf="model.name === 'Distance'">
-                    <h3>{{model.name}} - {{model.value | number : '1.2-2'}} miles</h3>
+                    <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}} miles</h3>
                   </div>
                   <div style="padding: 10px 10px 0px 10px;" *ngIf="model.name === 'Trip Count'">
-                    <h3>{{model.name}} - {{model.value}}</h3>
+                    <h3>{{model?.name}} - {{model?.value}}</h3>
                   </div>
                 </ng-template>
 
@@ -408,8 +408,8 @@
             style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
             <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"
               style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor: pointer;">
-              Vehicle Management</div>
-            <div style="z-index: 100;margin-top: -5px;width:0;     "><img
+              Vehicle Monitoring</div>
+            <div style="z-index: 100;margin-top: -5px;width:0;" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']"><img
                 style="height: 22px;width: 22px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
                 mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200"></div>
           </div>
@@ -417,8 +417,8 @@
             style="margin:0px 10px;padding:10px 0px;border-bottom:1px solid rgba(109,110,112,0.4);text-align:left;">
             <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']"
               style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
-              GEO Fence</div>
-            <div style="z-index: 100;margin-top: -5px;width:0;     "><img
+              Vehicle Geofence</div>
+            <div style="z-index: 100;margin-top: -5px;width:0;" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']"><img
                 style="height: 22px;width: 22px;cursor:pointer" src="../../../assets/img/icon/logout.svg"
                 mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200"></div>
           </div>
@@ -426,7 +426,7 @@
             <div class="col-md-8 list-heading" [routerLink]="['/screens/driver-mgmt/driver-details']"
               style="margin-left:0px;font-family:'Work Sans';font-style:normal;font-weight:500;font-size:16px;line-height:19px;color:#C1D82F;width:88%;text-align:left;padding-left:3px; cursor:pointer">
               Driver Management</div>
-            <div style="z-index: 100;margin-top: -5px;width:0;"><img style="height: 22px;width: 22px;cursor:pointer"
+            <div style="z-index: 100;margin-top: -5px;width:0;" [routerLink]="['/screens/driver-mgmt/driver-details']"><img style="height: 22px;width: 22px;cursor:pointer"
                 src="../../../assets/img/icon/logout.svg" mattooltip="Redirect to Device Monitoring"
                 mattooltipposition="right" mattooltiphidedelay="200"></div>
           </div>
@@ -444,33 +444,32 @@
 
       <div *ngIf="isAlertsAvailable">
         <div *ngFor="let item of faultDataList">
-          <div *ngFor="let list of item.activeFaultsDTO">
+          
             <div class="card-border">
-              <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin]"
-                [ngClass]="list.severity === 'MEDIUM' ? 'border-yellow': 'border-red' ">
+              <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
+                [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">
-                    {{list.resolution[0] || 'Visit service station'}}
+                    {{item?.resolution[0] || 'Visit service station'}}
                   </div>
                   <div class="fault-description">
-                    {{list.severity || 'HIGH'}} - {{list.reasonCode}} - {{list.description}}
+                    {{item?.severity || 'HIGH'}} - {{item?.reasonCode}} - {{item?.description}}
                   </div>
                   <div class="vin-fault">
-                    Vehicle vin #{{item.vin}}
+                    Vehicle vin #{{item?.vin}}
                   </div>
                 </div>
                 <mat-icon class="mx-1" style="color: #fff; padding: 0; width: 0; margin-top: 30px; cursor: pointer;">
                   chevron_right</mat-icon>
               </div>
             </div>
-          </div>
+          
         </div>
       </div>
 
 
       <div class="card-border" *ngIf="!isAlertsAvailable">
-        <div class="row" [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/ZDMGAHRWXKB000301'"
-          [ngClass]="'border-red'">
+        <div class="row" [ngClass]="'border-red'">
           <div class="col-md-11">
             <div class="fault-description p-top-15">
               No alerts and notifications found
@@ -489,18 +488,18 @@
 
   <div #popupTemp style="visibility: hidden;">
     <div class="customInfobox" style="padding: 10px;">
-      <div class="name">Vin: {{selectedVehicleLocation.vin}}</div>
+      <div class="name">Vin: {{selectedVehicleLocation?.vin}}</div>
       <!-- <div>Location: Hamilton</div> -->
-      <div>Latitude: {{selectedVehicleLocation.latitude}}</div>
+      <div>Latitude: {{selectedVehicleLocation?.lattitude}}</div>
       <div style="border-bottom: 1px solid gray; padding-bottom: 2px;">Longitude:
-        {{selectedVehicleLocation.longitude}}</div>
-      <div>Last updated on {{selectedVehicleLocation.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
+        {{selectedVehicleLocation?.longitude}}</div>
+      <div>Last updated on {{selectedVehicleLocation?.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
       <div *ngIf="!trackingStarted"
         style="display: flex; flex-direction: row; align-items: flex-start; padding: 8px 0px 0px; gap: 0px; width: 183px; height: 33px;">
         <button mat-flat-button
           style="margin-left: 10px;margin-left: 10px;display: flex;flex-direction: row;align-items: flex-start;padding: 5px;gap: 10px;width:60px;height: 28px;background: #2695df;border: 1px solid #2695df;border-radius: 4px;flex: none;order: 1;flex-grow: 0;font-family: 'Helvetica Neue';font-style: normal;font-weight: 400;font-size: 14px;line-height: 17px;color: #ffffff;"
           class="newBtn" id="startTrackingBtn"
-          [routerLink]="'/screens/trip-mgmt/vehicle-monitoring/'+selectedVehicleLocation.vin">
+          [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',selectedVehicleLocation.vin, selectedFleet?.fleetId]">
           Monitor
         </button>
 

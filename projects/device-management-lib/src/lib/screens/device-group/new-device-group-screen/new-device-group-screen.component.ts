@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { PaginationComponent } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
 import { style } from '@angular/animations';
+import { Subscription } from 'rxjs';
 // import { ScrollabelTabsComponent } from '';
 
 
@@ -24,7 +25,7 @@ const ELEMENT_DATA: any[] = [];
   templateUrl: './new-device-group-screen.component.html',
   styleUrls: ['./new-device-group-screen.component.scss'],
 })
-export class NewDeviceGroupScreenComponent implements OnInit {
+export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   // @Input() public options: string[] | object[];
   isHierarchyDisabled = true;
   isDevicePosition = true;
@@ -476,6 +477,8 @@ export class NewDeviceGroupScreenComponent implements OnInit {
   filteredSelectedDevices: any;
   selectedDevicesView: any;
   selectedDevicesForFilter: any = [];
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   createNewGroup() {
 
@@ -518,13 +521,20 @@ export class NewDeviceGroupScreenComponent implements OnInit {
     this.contentOptions.isDisabled = this.isDisabled;
   }
 
-
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
     this.getDeviceTypes();
     this.getActiveFaults();
-    this.deviceTypeController.getDeviceTypesUsingGET(1, 100).subscribe((resp: any) => {
-      this.deviceTypeOptions = resp.content;
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
+          this.deviceTypeOptions = resp.content;
+        });
+      }
     });
     this.newDeviceForm = new FormGroup({
       deviceTypeName: new FormControl(null,
@@ -1227,10 +1237,15 @@ export class NewDeviceGroupScreenComponent implements OnInit {
 
 
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-      console.log("deviceTypes", this.deviceTypes);
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+          console.log("deviceTypes", this.deviceTypes);
+        });
+      }
+    });
   }
 
 

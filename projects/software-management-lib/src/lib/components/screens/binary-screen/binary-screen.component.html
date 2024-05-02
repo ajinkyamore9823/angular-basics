@@ -39,7 +39,7 @@
               <div style="flex: 1;width: 400px;height: 471px;margin-right: 15px;">
             <div class="form-group form-flat" style="display: inline-block; margin-right: 100px;">
               <div class="w-100">
-                <label for="first_name" style="padding-bottom: 9px;">Package name:</label>
+                <label for="first_name" style="padding-bottom: 9px;">Package name <span style="color: red;">*</span></label>
                 <input class="input-field" placeholder="Enter Package Name" formControlName="swName" name="swName"
                   id="first_name" class="form-control" type="text" autocomplete="off"
                   >
@@ -53,7 +53,7 @@
 
             <div class="form-group form-flat" style="display: inline-block; margin-right: 100px;">
               <div class="w-100" style="padding-top: 10px;">
-                <label for="last_name" style="padding-bottom: 9px;">Package description:</label>
+                <label for="last_name" style="padding-bottom: 9px;">Package description <span style="color: red;">*</span></label>
                 <textarea
                     placeholder="Enter Package Description"
                     name="decs"
@@ -74,7 +74,7 @@
 
             <div class="form-group form-flat" style="display: inline-block;margin-right: 100px;">
               <div class="w-100" style="padding-top: 12px;">
-                <label for="last_name" style="padding-bottom: 9px;width: 200px;">Target Device Types:</label>
+                <label for="last_name" style="padding-bottom: 9px;width: 200px;">Target Device Types <span style="color: red;">*</span></label>
                 <div style="width: 400px;">
                 <app-dropdown [key]="'deviceOptions'"
                   [value]="selectedDeviceTypeOption" [label]="deviceType" [options]="deviceTypeOptions"
@@ -90,7 +90,7 @@
             <div class="form-group form-flat " style="display: inline-block;margin-right: 120px;">
               <div class="w-100" style="padding-top: 10px;">
                 <label for="first_name" style="padding-bottom: 9px;">
-                  Effective Date:
+                  Effective Date <span style="color: red;">*</span>
                 </label>
                 <div class="input-group" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;width: 400px;height: 50px;">
@@ -124,7 +124,7 @@
                 <div style="flex: 1;width: 400px;height: 471px;margin-left: 15px;">
                 <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
                   <div class="w-100">
-                    <label for="last_name" style="padding-bottom: 9px;">Package Version:</label>
+                    <label for="last_name" style="padding-bottom: 9px;">Package Version <span style="color: red;">*</span></label>
                     <div style="width: 400px;">
                       <app-select-search [key]="'name'" style="width: 240px;"
                       [value]="selectedPackageVersion" [options]="packageVersionOptions"
@@ -147,7 +147,7 @@
                 <!-- Below the Right Column -->
                 <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
                   <div class="w-100" style="margin-left: auto;padding-top: 10px;">
-                    <label for="last_name" style="padding-bottom: 9px;">Binary File:</label>
+                    <label for="last_name" style="padding-bottom: 9px;">Binary File <span style="color: red;">*</span></label>
                     <div style="width: 400px;">
                       <app-select-search [key]="'binaryFileName'" style="width: 240px;"
                       [value]="selectedBinaryFileOption" [options]="binaryFileOptions"
@@ -230,7 +230,7 @@
   
               <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
                 <div class="w-100" style="padding-top: 10px;">
-                  <label for="last_name" style="padding-bottom: 9px;">Digest Data:</label>
+                  <label for="last_name" style="padding-bottom: 9px;">Digest Data <span style="color: red;">*</span></label>
                   <div style="width: 400px;">
                   <app-dropdown [key]="'key'" style="width: 240px;"
                     [value]="selectedDigestData" [options]="digestDataOptions"
@@ -245,7 +245,7 @@
 
               <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
                 <div class="w-100" style="padding-top: 10px;">
-                  <label for="last_name" style="padding-bottom: 9px;">Digest Method:</label>
+                  <label for="last_name" style="padding-bottom: 9px;">Digest Method <span style="color: red;">*</span></label>
                   <div style="width: 400px;">
                   <app-dropdown [key]="'key'" style="width: 240px;"
                     [value]="selectedDigestMethod" [options]="digestMethodOptions"
@@ -287,7 +287,7 @@
   
               <div class="form-group form-flat" style="display: inline-block; margin-right: 70px;">
                 <div class="w-100" style="padding-top: 10px;">
-                  <label for="second_name" style="padding-bottom: 9px;">Estimate Time (in Minutes):</label>
+                  <label for="second_name" style="padding-bottom: 9px;">Estimate Time (in Minutes) <span style="color: red;">*</span></label>
                   <input placeholder="Enter Estimate Time:" formControlName="esTime" name="esTime"
                     id="second_name" class="form-control" type="text" autocomplete="off"
                     (keypress)="($event.charCode >= 48 && $event.charCode < 58)">

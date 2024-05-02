@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -6,13 +6,14 @@ import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, User
 import { ErrorHandlingService, IntercomService, MenuService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
+import { Subscription } from "rxjs";
 
 @Component({
   selector: 'lib-new-role-screen',
   templateUrl: './new-role-screen.component.html',
   styleUrls: ['./new-role-screen.component.scss']
 })
-export class NewRoleScreenComponent implements OnInit {
+export class NewRoleScreenComponent implements OnInit, OnDestroy {
   public tabs = [];
   public tab = null;
   public newRoleForm: FormGroup;
@@ -33,6 +34,10 @@ export class NewRoleScreenComponent implements OnInit {
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.ROLE.CREATE_ROLE,UserAuthority.ROLE.CREATE_ROLE],
   };
+
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  selectedRole: RoleDTO;
 
   constructor(
     private intercom: IntercomService,
@@ -92,6 +97,7 @@ export class NewRoleScreenComponent implements OnInit {
     let newRole: CreateRoleDTO | any;
     newRole = {
       authorities: acceptedAuthorities,
+      customerId: this.selectedCustomerId,
       description: this.newRoleForm.value.roleInput,
       name: this.newRoleForm.value.roleInput
     };
@@ -126,11 +132,18 @@ if(err.status === 403){
     }
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
     // const createAuthority = 'roles:create-role';
     // this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
-    this.userService.getAllRolesUsingGET().subscribe((userRoles) => {
-      this.roles = userRoles;
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {
+        this.roles = userRoles;
+      });
     });
 
     this.newRoleForm = new FormGroup({
@@ -167,13 +180,15 @@ if(err.status === 403){
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
-        roles: this.roles
+        roles: this.roles,
+        selectedRole: this.selectedRole
       }
     });
-    dialogRef.afterClosed().subscribe(selected => {
-      if (selected) {
-        this.newRoleForm.get('selectedRoleInput').setValue(selected.name);
-        this.userService.authorityGroupsByRoleUsingGET(selected.name).subscribe((userAuthorityGroups) => {
+    dialogRef.afterClosed().subscribe(selectedRole => {
+      if (selectedRole) {
+        this.selectedRole = selectedRole;
+        this.newRoleForm.get('selectedRoleInput').setValue(selectedRole.name);
+        this.userService.authorityGroupsByRoleUsingGET(selectedRole.name).subscribe((userAuthorityGroups) => {
           const l = {};
           userAuthorityGroups.authorities.forEach(roleGroup => {
             if (roleGroup.authorities) { l[roleGroup.name] = roleGroup.authorities; }

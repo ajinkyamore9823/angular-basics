@@ -6,12 +6,13 @@ import { IntercomService } from '../services/intercom.service';
 import * as Atlas from 'azure-maps-control';
 import { Router } from '@angular/router';
 import { ShowHideDirective } from '@angular/flex-layout';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
   styleUrls: ['./listing-sidebar.component.scss']
 })
-export class ListingSidebarComponent implements OnInit, OnChanges {
+export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   conectionStatuses = [
     {
       status: 'Any Status'
@@ -115,6 +116,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   @Output() mapClicked = new EventEmitter<any>();
   @Output() filterClicked = new EventEmitter<any>();
   @Output() updatedDevices = new EventEmitter<any>();
+  @Output() getAllDevices = new EventEmitter<any>();
   @Input() sortOptionChanged: any;
   conStatus: String;
   // Sorting Variables
@@ -199,6 +201,14 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   devicesForFilter: any = [];
   devicesFound = 0;
   map: Atlas.Map;
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  initialData;
+
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
   ngOnChanges(changes: SimpleChanges) {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
@@ -1209,7 +1219,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
       selectedGateArray: "",
       selectedArrayPosition: ""
     }
-    this.devices = []
+    this.devices = [];
+    this.selectedDeviceOption = '';
     this.updatedDevices.emit(this.devices)
     this.selectedDeviceType = undefined;
     // this.filterCriteria.deviceTypeId = "";
@@ -1219,10 +1230,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     this.selectedOperationalStatus = undefined;
     this.filterCriteria.location = {};
     this.faultSelectionType = undefined;
-    this.elDeviceType.resetLabel();
-    this.elConnectionState.resetLabel();
-    this.elFaultSelection.resetLabel();
-    this.elOperationalState.resetLabel();
+    this.elDeviceType?.resetLabel();
+    this.elConnectionState?.resetLabel();
+    this.elFaultSelection?.resetLabel();
+    this.elOperationalState?.resetLabel();
     this.selectedAgency = undefined;
     this.selectedBusId = undefined;
     this.selectedFacility = undefined;
@@ -1294,10 +1305,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
 
   }
   getDeviceTypes() {
-    this.deviceTypeControllerService.getDeviceTypesUsingGET(1, 100).subscribe((x: any) => {
-      this.deviceTypes = x.content;
-
-    })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data?.customerId;
+      this.searchModel = '';
+      this.showFilter = false;
+      this.showMap = false;
+      this.resetFilter();
+      if (this.selectedCustomerId) {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+          this.deviceTypes = x.content;
+        });
+      }
+    });
   }
 
   conStateChange(type: string, data: any) {
@@ -1306,18 +1325,18 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
   }
   getStyle(item) {
     if (Object.keys(item).length > 0) {
-      if (item.operationalStatus.toLowerCase() === 'not in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      if (item?.operationalStatus?.toLowerCase() === 'not in operation' && (item?.faultStatus?.toLowerCase() === 'none')) {
         return 'solid 5px #FFD600';
       }
-      if (item.operationalStatus.toLowerCase() === 'in operation' && (item.faultStatus.toLowerCase() === 'none')) {
+      if (item?.operationalStatus?.toLowerCase() === 'in operation' && (item?.faultStatus?.toLowerCase() === 'none')) {
         return 'solid 5px #00B918';
       }
       // tslint:disable-next-line: max-line-length
-      if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'degraded')) {
+      if ((item?.operationalStatus?.toLowerCase() === 'in operation' || item?.operationalStatus?.toLowerCase() === 'not in operation') && (item?.faultStatus?.toLowerCase() === 'degraded')) {
         return 'solid 5px orange';
       }
       // tslint:disable-next-line: max-line-length
-      if ((item.operationalStatus.toLowerCase() === 'in operation' || item.operationalStatus.toLowerCase() === 'not in operation') && (item.faultStatus.toLowerCase() === 'out of service')) {
+      if ((item?.operationalStatus?.toLowerCase() === 'in operation' || item?.operationalStatus?.toLowerCase() === 'not in operation') && (item?.faultStatus?.toLowerCase() === 'out of service')) {
         return 'solid 5px #DF1E16';
       }
     }
@@ -1342,5 +1361,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges {
     if (this.currentDeviceType && (this.currentDeviceType.deviceTypeName === 'Reversible Gate Barrier' || this.currentDeviceType.deviceTypeName === 'Ticket Vending Machine')) {
       return true;
     }
+  }
+
+  emitGetAllDevice(){
+    this.getAllDevices.emit();
   }
 }

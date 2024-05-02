@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
@@ -10,13 +10,15 @@ import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup
 import { IntercomService, COMPONENT_STATE } from 'common-lib';
 import { Router } from '@angular/router';
 import { TOASTER_TYPES } from 'common-lib';
-
+import { Subscription } from "rxjs";
 @Component({
   selector: 'lib-new-user-screen',
   templateUrl: './new-user-screen.component.html',
   styleUrls: ['./new-user-screen.component.scss']
 })
-export class NewUserScreenComponent implements OnInit {
+export class NewUserScreenComponent implements OnInit, OnDestroy {
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
   showRoles = false;
   showCustomers = false;
   newUserForm: FormGroup;
@@ -117,7 +119,17 @@ if(err.status === 403){
     });
   }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+      this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
+        this.allRoles = [...roles];
+      });
+    });
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     this.newUserForm = new FormGroup({
@@ -136,9 +148,7 @@ if(err.status === 403){
     if (!this.intercom.getPersist('selectedCustomer')) {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
-    this.userResourceService.rolesWithAuthorityGroupsUsingGET().subscribe(roles => {
-      this.allRoles = [...roles];
-    });
+    
   }
 
   checkMultipleSpace(ele) {

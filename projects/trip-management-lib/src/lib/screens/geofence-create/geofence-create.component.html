@@ -10,7 +10,7 @@
   >
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
-        [linear]="true"
+        [linear]="false"
         #stepper
         labelPosition="bottom"
         style="max-width: 100%; flex: 1; margin-top: 20px; margin-bottom: 0px"
@@ -30,7 +30,7 @@
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="geofence_name">GeoFence Name: &nbsp;<span style="color: red;">*</span></label>
+                  <label for="geofence_name">GeoFence Name&nbsp;<span style="color: red;">*</span></label>
                   <input
                     placeholder="Enter Group Name"
                     id="geofence_name"
@@ -59,7 +59,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="group_description">GeoFence Description:</label>
+                  <label for="group_description">GeoFence Description <span style="color: red;">*</span></label>
                   <textarea
                     placeholder="Add Group Description"
                     id="group_description"
@@ -892,9 +892,7 @@
                         visibility:
                           selectedDevices.length > 0 ? 'visible' : 'hidden'
                       }"
-                      (click)="
-                        snav.toggle(); selectedDevicesView = selectedDevices
-                      "
+                      (click)="snav.toggle(); selectedDevicesView = selectedDevices;searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                     >
                       View Selected
                     </button>
@@ -952,7 +950,7 @@
                           selectedVehicles.length > 0 ? 'visible' : 'hidden'
                       }"
                       (click)="
-                        snav.toggle(); selectedVehicleView = selectedVehicles
+                        snav.toggle(); selectedVehicleView = selectedVehicles;searchSelectedDeviceModel='';searchSelectedVehicleModel=''
                       "
                     >
                       View Selected
@@ -1089,7 +1087,7 @@
                             ></span>
                             <button
                               mat-icon-button
-                              (click)="snav.toggle()"
+                              (click)="snav.toggle();searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                               class="mat-icon-button sidenav-toggle-button"
                               [hidden]="!snav.opened"
                               style="float: right; top: 0; margin-bottom: 6px"
@@ -1120,7 +1118,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedDeviceModel"
+                                [(ngModel)]="searchSelectedDeviceModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForDevice($event)
                                 "
@@ -1130,7 +1128,7 @@
                                 class="search-input"
                                 placeholder="Search"
                                 type="search"
-                                [ngModel]="searchSelectedVehicleModel"
+                                [(ngModel)]="searchSelectedVehicleModel"
                                 (ngModelChange)="
                                   updateSelectedSearchModelForVehicle($event)
                                 "

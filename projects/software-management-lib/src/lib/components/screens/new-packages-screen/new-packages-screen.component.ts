@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -8,17 +8,18 @@ import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'a
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, MenuService, UserAuthority } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
-
+import { Subscription } from "rxjs";
 @Component({
   selector: 'lib-new-packages-screen',
   templateUrl: './new-packages-screen.component.html',
   styleUrls: ['./new-packages-screen.component.css']
 })
-export class NewPackagesScreenComponent implements OnInit {
+export class NewPackagesScreenComponent implements OnInit, OnDestroy {
 
   @ViewChild('shlib') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
-
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
 
   constructor(
     private intercom: IntercomService,
@@ -106,7 +107,14 @@ export class NewPackagesScreenComponent implements OnInit {
   }
   updateComponents(str: string) { }
 
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+    });
     console.log('datasource', this.dataSource);
     this.data = [];
     this.intercom.setSelectedModule('software-mgmt');
@@ -222,6 +230,7 @@ export class NewPackagesScreenComponent implements OnInit {
     }
     const uploadReq = {
       blobPath: this.uploadInfo.blobPath,
+      customerId: this.selectedCustomerId,
       createdOn: new Date(),
       fileSize: this.file.size,
       fileType: this.uploadInfo.fileType,
@@ -339,6 +348,7 @@ export class NewPackagesScreenComponent implements OnInit {
     // };
     const createPackagePayload = {
         contentType: this.uploadInfo.contentType,
+        customerId: this.selectedCustomerId,
         metadata: this.uploadInfo.metaData,
         target: 'DEVICE',
         targetType: this.uploadInfo.deviceType,

@@ -1,0 +1,360 @@
+<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
+    <section class="assign-trip">
+        <div class="tab-outer-area">
+            <div class="tab-inner-area">
+                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
+                <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> Save </button>
+            </div>
+            <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+                [activeSlide]="activeSlide">
+            </tabs>
+        </div>
+
+        <div class="border-div">
+            <div class="body-wrap">
+
+                <div class="filter-div">
+                    <div class="filter-heading">
+                      <div class="filter-title">
+                        <span>
+                          <img src="assets/img/trip_planning_filter.png" alt="">
+                        </span>
+                        <span>
+                          FILTERS
+                        </span>
+                      </div>
+                      <div class="filter-search">
+                        <img src="assets/img/search-icon.svg" alt="search-icon" class="search-icon">
+                        <input placeholder="SEARCH" type="search" class="search-input">
+                      </div>
+                    </div>
+                    <div class="filter-select">
+                      <span class="filter-select-head">Select a Vehicle Type*</span>
+                      <span class="filter-select-text">User can select the device type multiple times without being limited
+                        to a single selection
+                      </span>
+                        <mat-form-field class="filter-dropdown-form-field">
+                          <mat-select panelClass="dropdown-with-search filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
+    
+                            <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
+                              <div class="filter-dropdown-options">
+                                <div class="option-name-class">
+                                  <span>
+                                    <img src="assets/img/trip_selected_driver.png" alt="">
+                                  </span>
+                                  {{filter}}
+                                </div>
+                              </div>
+                            </mat-option>
+    
+                          </mat-select>
+                        </mat-form-field>
+                    </div>
+    
+                    <div class="filter-car-type">
+                      <div class="filtered-car" *ngFor="let item of filterApiRes ; let ind = index">
+    
+                        <mat-expansion-panel class="filter-car-type-heading" *ngIf="item.filterName !== 'vehicle_type'"
+                          hideToggle #panel="matExpansionPanel">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title>
+                              <span>
+                                <img src="assets/img/Car.png" alt="" class="car-icon">
+                              </span>
+                              <span> {{item.filterDisplayName}} </span>
+                            </mat-panel-title>
+                            <span>
+                              <img *ngIf="!panel.expanded" class="filter-expansion-icon"
+                                  src="assets/img/icon/Add-icon.png" alt="">
+                            </span>
+                            <span>
+                              <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                                alt="">
+                            </span>
+                          </mat-expansion-panel-header>
+    
+                          <div class="filter-car-type-container">
+                            <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
+                              <div class="checkbox-line" *ngIf="check.isActive">
+                                <div class="checkbox-div">
+                                  <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                                    [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
+                                    (change)="toggleSelection($event,check,item,ind)">
+                                    {{check.paramDisplayName}}
+                                  </mat-checkbox>
+                                </div>
+                                <div>
+                                  <span> ({{check.vehicleCount}}) </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </mat-expansion-panel>
+                      </div>
+                    </div>
+    
+                    <div class="filter-btn-div">
+                      <button (click)="onRestClick()" class="kamp-secondary-button">
+                        RESET
+                      </button>
+                      <button (click)="onApplyFilterClick()" class="kamp-primary-button">
+                        APPLY
+                      </button>
+                    </div>
+                </div>
+
+                <div class="table-div">
+
+                    <mat-button-toggle-group appearance="default"
+                        class="mat-buttons-group" aria-label="Font Style" [(ngModel)]="selectedToggle" name="selectedToggle">
+                        <mat-button-toggle class="mat-buttons left-btn" [value]="needAction">
+                            <div class="toggle-btn-label">
+                                <span class="height-100">
+                                    <img src="assets/img/trip-planning-car.png" alt="">
+                                </span>
+                                <span class="height-100 button-text-class">
+                                    Need Action
+                                </span>
+                            </div>
+
+                        </mat-button-toggle>
+                        <mat-button-toggle class="mat-buttons right-btn" [value]="available">
+                            <div class="toggle-btn-label">
+                                <span class="height-100">
+                                    <img src="assets/img/trip-planning-car.png" alt="">
+                                </span>
+                                <span class="height-100 button-text-class">
+                                    Available
+                                </span>
+                            </div>
+                        </mat-button-toggle>
+                    </mat-button-toggle-group>
+
+                    <div class="option-container">
+
+                        <div class="col search-wrapper">
+                            <input class="search-input" placeholder="Search registration number .." type="search"
+                                (keydown.enter)="searchBtnClick()" (ngModelChange)="onInputChange($event)"
+                                [(ngModel)]="searchText">
+                            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                        </div>
+
+                        <div>
+                            <button (click)="searchBtnClick()" class="kamp-primary-button search-btn">
+                                SEARCH
+                            </button>
+                        </div>
+
+                        <!-- <div>
+                    <span class="toggle-btn">
+                      <img [ngClass]="isListView ? 'inactive-btn' : ''" class="toggle-btn-map" width="48px" src="{{
+                                      isListView
+                                        ? 'assets/img/grid-deselected.png'
+                                        : 'assets/img/grid-selected.png'
+                                    }}" (click)="isListView ? toggleView() : ''" />
+                    </span>
+                    <span class="toggle-btn">
+                      <img [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn-list" width="48px" src="{{
+                                      isListView
+                                        ? 'assets/img/list-selected.png'
+                                        : 'assets/img/list-deselected.png'
+                                    }}" (click)="!isListView ? toggleView() : ''" />
+                    </span>
+        
+                  </div> -->
+                    </div>
+
+                    <div class="selected-text-div">
+                        <div *ngIf="selectedToggle === 'needAction'">
+                            <span class="assign-text">
+                                Assigned
+                            </span>
+                        </div>
+
+                        <div *ngIf="selectedToggle === 'available' && (selectedVins.length && totalDataSize)">
+                            <span class="selected-span-text">
+                                Selected Vehicles ({{selectedVins.length}}/{{totalDataSize}})
+                            </span>
+                        </div>
+
+                        <div *ngIf="!selectedVins.length">
+                            <span class=" Choose-text">
+                                Choose vehicles to plan the journey.
+                            </span>
+                        </div>
+
+                        <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
+                            <button class="kamp-primary-button" (click)="onAssignClick()">
+                                ASSIGN
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+
+                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedPageSize"
+                            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                            columnWidth="30px" [rowClass]="getRowClass">
+
+                            <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
+                                [sortable]="false">
+                                <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                    <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                                        [checked]="selectedVins.includes(row.vin)">
+                                        {{row.make}} {{value}}
+                                    </mat-checkbox>
+
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column prop="registrationNumber" name="Registration Number"
+                                [draggable]="false" [resizeable]="false" [sortable]="false">
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column prop="vin" name="vin" [draggable]="false" [resizeable]="false"
+                                [sortable]="false">
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column prop="driverId" name="Driver Name" [draggable]="false"
+                                [resizeable]="false" [sortable]="false">
+
+                                <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                    <mat-form-field class="driver-dropdown-form-field">
+                                        <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
+                                            (selectionChange)="onDriverSelect($event,row)"
+                                            panelClass="dropdown-with-search" #singleSelect [value]="getValue(row)"
+                                            (closed)="onCloseDriver()">
+
+                                            <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
+
+                                            <div class="col search-wrapper">
+                                                <input class="search-input" placeholder="Search" type="search"
+                                                    [(ngModel)]="driverSearchText"
+                                                    (keyup)="filterDriver($event.target.value)"
+                                                    (keydown)="$event.stopPropagation()">
+                                                <img class="search-icon" src="assets/img/search-icon.svg"
+                                                    alt="search-icon">
+                                            </div>
+
+                                            <div class="options-heading-div" *ngIf="driverList.length">
+                                                <div>
+                                                    Driver name
+                                                </div>
+                                                <div>
+                                                    Driver Rating
+                                                </div>
+                                            </div>
+
+                                            <mat-option *ngIf="!driverList.length" [disabled]="true"> No Driver Found
+                                            </mat-option>
+
+                                            <mat-option *ngFor="let driver of driverList" [value]="driver">
+                                                <div class="driver-dropdown-options">
+                                                    <div class="option-name-class">
+                                                        <span *ngIf="driver === getValue(row)">
+                                                            <img src="assets/img/trip_selected_driver.png" alt="">
+                                                        </span>
+                                                        {{driver.driverName}}
+                                                    </div>
+                                                    <div>
+                                                        {{driver.driverScore | number : '1.0-2'}} / 10
+                                                    </div>
+                                                </div>
+                                            </mat-option>
+
+                                        </mat-select>
+                                    </mat-form-field>
+                                </ng-template>
+
+
+                            </ngx-datatable-column>
+
+                            <!-- <ngx-datatable-column prop="" name="" [draggable]="false" [resizeable]="false" [sortable]="false">
+
+                      <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        <span class="height-100 cursor-pointer" ngbPopover="Chassis no : {{row.chassisNo}}"
+                          popoverClass="ngb-popover-class" [container]="'body'">
+                          <img src="assets/img/Info.png" alt="info">
+                        </span>
+                      </ng-template>
+
+                    </ngx-datatable-column> -->
+
+
+
+                        </ngx-datatable>
+                    </div>
+
+                    <div class="card-view-container" *ngIf="!isListView">
+
+                        <div class="card-box" *ngFor="let item of rows">
+
+                            <div class="card-top-row" (click)="onRowCheckboxClick(item)">
+                                <span class="model-name"> {{item.make}} {{item.model}}</span>
+                                <span>
+                                    <mat-checkbox [disabled]="true" class="card-view-checkbox"
+                                        [checked]="selectedVins.includes(item.vin)">
+
+                                    </mat-checkbox>
+                                </span>
+                            </div>
+
+                            <mat-divider class="card-divider"> </mat-divider>
+
+                            <div class="card-second-row">
+                                <div class="card-vertical-div">
+                                    <span class="label-class">
+                                        Registration Number :
+                                    </span>
+                                    <span class="value-class">
+                                        {{item.registrationNumber}}
+                                    </span>
+                                </div>
+                                <div class="card-vertical-div">
+                                    <span class="label-class">
+                                        Driver :
+                                    </span>
+                                    <span class="value-class">
+                                        {{item.driverName}}
+                                    </span>
+                                </div>
+
+                                <div class="card-vertical-div">
+                                    <span class="cursor-pointer" ngbPopover="Chassis no : {{item.chassisNo}}"
+                                        popoverClass="ngb-popover-class" [container]="'body'">
+                                        <img src="assets/img/Info.png" alt="info">
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                        <div class="page-size-container">
+                            <span class="page-size-title">Row per page</span>
+                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
+                                style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                                [options]="pageSizeOptions" [key]="'value'"
+                                (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                            </app-dropdown>
+                        </div>
+                        <div class="px-3" *ngIf="PAGES > 1">
+                            <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                                (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+                            </pagination>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </section>
+
+</base-layout>

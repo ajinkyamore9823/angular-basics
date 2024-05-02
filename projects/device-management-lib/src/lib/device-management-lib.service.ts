@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { DeviceTypeControllerService, DeviceTypeRequestDTO,
    HardwareManifestJson, OtaTypeResourceService, WriteBackCommandsDTO } from 'api-lib';
 import { ProtocolResourceService } from 'api-lib';
-import { Observable, map, tap } from 'rxjs';
+import { Observable, Subscription, map, tap } from 'rxjs';
+import { IntercomService, MenuService, UserAuthority } from 'common-lib';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -10,13 +12,28 @@ export class DeviceManagementLibService {
 
   constructor(private deviceTypeController: DeviceTypeControllerService,
     private otaTypeResourceService: OtaTypeResourceService,
-              private protocolResourceService: ProtocolResourceService) { }
+              private protocolResourceService: ProtocolResourceService
+            ,    private intercom: IntercomService,
+          ) { }
+
+
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   getDeviceTypeList() {
-    this.deviceTypeController.getDeviceTypesUsingGET().subscribe((resp) => {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId;
+    if (this.selectedCustomerId) {
+    this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp) => {
       console.log('Device Type Controller List from API', resp);
       return resp;
     });
+  }
+});
   }
 
   saveDeviceType(deviceType: string, deviceTypeName: string) {

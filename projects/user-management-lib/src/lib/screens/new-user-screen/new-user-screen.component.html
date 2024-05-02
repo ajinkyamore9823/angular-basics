@@ -7,7 +7,7 @@
           <img src="assets/img/user-icon.svg" alt="user-icon" style="margin-top: 0.5em; height: 44px; width: 22px;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">First Name:</label>
+            <label for="first_name">First Name<span style="color: red;margin-left: 5px; font-size: 20px;">*</span></label>
             <input placeholder="John" id="first_name" formControlName="firstName" class="form-control" type="text"
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
@@ -18,7 +18,7 @@
           </div>
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="last_name">Last Name:</label>
+            <label for="last_name">Last Name<span style="color: red;margin-left: 5px; font-size: 20px;">*</span></label>
             <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text"
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -32,7 +32,7 @@
           <img src="assets/img/email-icon.svg" alt="user-icon" style=" margin-top: 1em; height: 44px; width: 22px;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Email ID:</label>
+            <label for="email">Email ID<span style="color: red;margin-left: 5px; font-size: 20px;">*</span></label>
             <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email"
               autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -47,13 +47,18 @@
           <img src="assets/img/phone-icon.svg" alt="user-icon" style=" margin-top: 1em; height: 44px; width: 22px;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="phone">Phone:</label>
+            <label for="phone">Phone</label>
             <input placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control" 
               autocomplete="off">
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
-              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).getErrorMsg }}
-            </small>
+            &nbsp;
+            <small style="font-size: 12px;" class="form-text text-danger"
+       *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError && 
+              (newUserForm.get('phoneNumber').errors?.pattern || 
+               newUserForm.get('phoneNumber').value?.length > 13)">
+    Only accept '+' and 13 numeric characters
+        </small>
+        
+        
           </div>
         </div>
 
@@ -76,10 +81,10 @@
           <img src="assets/img/role-icon.svg" alt="user-icon" style=" margin-top: 0.5em; height: 44px; width: 22px;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">Role:</label>
+            <label for="first_name">Role<span style="color: red;margin-left: 5px; font-size: 20px;">*</span></label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input disabled="true" id="password_input" style="border-right: none;" formControlName="userRoles"
-                class="form-control" type="text" placeholder="Select User Role" autocomplete="off">
+              <input  id="password_input" style="border-right: none;" formControlName="userRoles"
+                class="form-control" type="text" placeholder="Select User Role" autocomplete="off" >
               <div class="input-group-append" >
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -96,9 +101,9 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" style=" height: 44px; width: 22px;">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="selectedCustomers">Customers:</label>
+            <label for="selectedCustomers">Customers<span style="color: #FF4433;margin-left: 5px; font-size: 20px;">*</span></label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
-              <input disabled="true" id="selectedCustomers" style="border-right: none;"
+              <input  id="selectedCustomers" style="border-right: none;"
                 formControlName="selectedCustomers" class="form-control" type="text" autocomplete="off"
                 placeholder="Select Customers">
               <div class="input-group-append" >

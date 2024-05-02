@@ -87,7 +87,7 @@ export class EpsDataManagementComponent implements OnInit {
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
       } else {
-        this.intercom.showToaster('Vehicle Deletion Failed', 'Vehicle deletion failed due to undefined', TOASTER_TYPES.ERROR);
+        console.log("failure");
       }
     });
   }
@@ -136,7 +136,7 @@ export class EpsDataManagementComponent implements OnInit {
       id: row.dataSetId,
       vehicle_id: row.vehicle_id
     };
-    this.router.navigate([`screens/trip-mgmt/eps-upload-data`],
+    this.router.navigate([`screens/data-science/eps-upload-data`],
       {
         queryParams: {
           dataSet: JSON.stringify(dataSet)

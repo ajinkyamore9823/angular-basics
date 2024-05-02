@@ -66,7 +66,7 @@
                         {{ program.name }}
                       </mat-card-content>
                       <mat-card-footer>
-                        {{ program.description }}
+                        {{ (program.description.length > 35) ? (program.description | slice:0:35)+'...' : (program.description) }}
                       </mat-card-footer>
                     </mat-card>
                   </div>
@@ -74,7 +74,7 @@
               </div>
 
               <!-- View All button should only be visible when there are programs -->
-              <div class="view-all-btn blue-btn" *ngIf="myPrograms.length >= 4 && apiCompleted">
+              <div class="view-all-btn blue-btn" *ngIf="totalMyPrograms > 4 && apiCompleted">
                 <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
               </div>
 
@@ -105,7 +105,7 @@
                       {{ program.name }}
                     </mat-card-content>
                     <mat-card-footer>
-                      {{ program.description }}
+                      {{ (program.description.length > 35) ? (program.description | slice:0:35)+'...' : (program.description) }}
                     </mat-card-footer>
                   </mat-card>
                 </div>
@@ -115,7 +115,7 @@
               </div>
 
 
-              <div class="view-all-btn blue-btn">
+              <div *ngIf="totalJoinPrograms > 4" class="view-all-btn blue-btn">
                 <button mat-raised-button (click)="onViewAllClick()">VIEW ALL</button>
               </div>
             </div>
