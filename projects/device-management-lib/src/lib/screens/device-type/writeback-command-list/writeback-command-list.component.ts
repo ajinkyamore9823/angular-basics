@@ -20,9 +20,9 @@ export class WritebackCommandListComponent implements OnInit {
   public selectedDevice;
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Writeback Commands'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.WRITEBACK_COMMANDS'],
     onCreateClicked: this.uploadWriteBackCommandFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.DEVICE.CREATE_DEVICE_TYPE,UserAuthority.DEVICE.CREATE_DEVICE_TYPE],

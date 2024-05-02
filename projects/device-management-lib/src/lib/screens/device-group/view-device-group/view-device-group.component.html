@@ -9,10 +9,10 @@
   <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
     <ng-container *hasPermission="createPermission">
-    <app-button *ngIf = "showNewGroup" [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">NEW GROUP</app-button>
+    <app-button *ngIf = "showNewGroup" [ngStyle]="" style="margin-right: 10px;"(click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NEW_GROUP' | translate }}</app-button>
   </ng-container>
   <ng-container *hasPermission="editPermission">
-    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup" (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
+    <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup" (click)="onEditClicked()" [isDisabled]="!isEdit">{{ 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.EDIT_GROUP' | translate }}
     </app-button>
   </ng-container>
   </div>
@@ -25,7 +25,7 @@
   ">
   <div class="row" style="border-bottom: .2px solid #4e5458;">
   <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-  <p class="m-0"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">Device Group Name:</label></p>
+  <p class="m-0"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">{{ 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_NAME' | translate }}</label></p>
   <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
   </div>
   <div class="col-xs-12 col-md-6">

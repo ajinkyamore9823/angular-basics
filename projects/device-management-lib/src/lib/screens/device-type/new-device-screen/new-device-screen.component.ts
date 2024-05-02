@@ -27,9 +27,9 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {
     private deviceTypeController: DeviceTypeControllerService) { }
 
   contentOptions = {
-    createBtn: 'Create New Device Type',
-    cancleBtn: 'Cancel',
-    tab: ['New Device Type'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.CREATE_NEW_DEVICE',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.NEW_DEVICE_TYPE'],
     onCreateClicked: this.createNewDeviceType.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION,UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION],
