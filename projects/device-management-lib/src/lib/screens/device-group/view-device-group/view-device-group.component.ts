@@ -309,9 +309,12 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
-       this.selectedCustomer = customer;
-       this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+      if(customer?.customerId){
+        this.selectedCustomer = customer;
+        this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+      }
     });
 
     this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
@@ -350,11 +353,9 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
           this.CURR_PAGE = 1;
-          setTimeout(() => {
             this.loadMap();
-          }, 300);
          // console.log("device list on init>>>>>>>",this.filteredContents)
-          this.getDevicessByGeofence();
+          // this.getDevicessByGeofence();
         });
     });
   }
@@ -465,7 +466,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
           this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
         }
         
-        this.getDevicessByGeofence();        
+        this.loadMap();        
       });
     });
   }
@@ -500,8 +501,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   loadMap() {
-   
- this.map = new Atlas.Map('geoFenceMap', {
+
+    this.map = new Atlas.Map('geoFenceMap', {
       center: [11.267991, 44.514372],
       zoom: 15,
       language: 'en-US',
@@ -514,51 +515,30 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     });
+
     this.map.events.add('load', () => {
       this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
 
-
-      
-      setTimeout(() => {
-        let vaControls = this.map.controls.getControls();
-        this.map.controls.remove(vaControls);
-        setTimeout(() =>{
-          this.map.controls.add(new Atlas.control.ZoomControl(), {
-              position: Atlas.ControlPosition.BottomLeft
-            });
-            this.map.controls.add(new FullscreenControl({
-              style: 'auto'
-            }), {
-              position: Atlas.ControlPosition.BottomLeft
-            });
-        },50)
-      }, 50);
-      
-
-      // Create an instance of the drawing manager and set drawing mode.
-      // this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
-      //   toolbar: new AtlasDrawingTools.control.DrawingToolbar({
-      //     position: 'top-right',
-      //     style: 'light',
-      //     // buttons: ['draw-circle']
-      //     buttons: ['draw-circle', 'edit-geometry']
-      //   })
-      // });
-
-      this.getDevicessByGeofence();
-      // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-      //   if (e.data.geometry.coordinates) {
-      //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
-      //     this.filterCriteria.location.long = e.data.geometry.coordinates[0];
-      //   }
-      //   if (e.data.properties.radius) {
-      //     this.filterCriteria.location.radius = e.data.properties.radius;
-      //   }
-      // });
     });
+
+    this.map.events.add('ready', () => {
+      
+      let vaControls = this.map.controls.getControls();
+      this.map.controls.remove(vaControls);
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.getDevicessByGeofence();
+    });
+
   }
 
   /**
