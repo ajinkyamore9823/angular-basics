@@ -22,40 +22,40 @@
     <div class="field-container">
       <div class="content-1 col-md-12" style="border-bottom: 1px solid #636465; width: -webkit-fill-available;">
           <div class="device-name col-md-3"  >
-        <h5 class="mb-1 content-heading">Device Name:</h5>
+        <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_NAME' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.serialNo}}">{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
         
           <div class="logical-id col-md-3" style="border-left: 1px solid #636465; " >
-            <h5 class="mb-1 content-heading">Logical-Id:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.LOGICAL_ID' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.logicalDeviceId}}">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
       </div>
           <div class="device-type col-md-3" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Serial Number:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SERIAL_NUMBER' | translate }}</h5>
             <h3 style="width:225px ;" title="{{selectedDeviceDetails?.serialNo}}">{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
           <div class="device-type col-md-3" style="border-left: 1px solid #636465; " >
-            <h5 class="mb-1 content-heading">Device Type:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_TYPE' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.deviceTypeName}}">{{selectedDeviceDetails?.deviceTypeName}} </h3>
         </div>
         </div>
       <div class="content-1 col-md-12" style="width: -webkit-fill-available"  >         
           <div class="device-name col-md-3"  >
-            <h5 class="mb-1 content-heading">Device Status:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.connectionState}}">{{selectedDeviceDetails?.connectionState}} </h3>
       </div>
           <div class="logical-id col-md-3"  style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading">Fault Status:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.FAULT_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.faultStatus}}">{{selectedDeviceDetails?.faultStatus}} </h3>
           </div>
           <div class="device-type col-md-3" style="border-left: 1px solid #636465; ">
-            <h5 class="mb-1 content-heading" style="white-space: nowrap;">Operational Status:</h5>
+            <h5 class="mb-1 content-heading" style="white-space: nowrap;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OPERATIONAL_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.operationalStatus}}">{{selectedDeviceDetails?.operationalStatus}}</h3>
           </div>
         <div class="device-type col-md-3" style="border-left: 1px solid #636465; ">
-          <h5 class="mb-1 content-heading" style="white-space: nowrap;">Neighbouring Devices:</h5>
+          <h5 class="mb-1 content-heading" style="white-space: nowrap;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NEIGHBOURING_DEVICES' | translate }}</h5>
           <ng-container *hasPermission="viewPermission"> 
-            <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">View Devices
+            <h3 style="color: #C1D82F;white-space: nowrap; cursor: pointer;" mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.VIEW_DEVICES' | translate }}
           </h3>
         </ng-container>
         </div>
@@ -68,16 +68,16 @@
               <div id="test1">
                 <div class="devices-count"  style="padding:10px">
                   <span class="toolbar-filler" style="flex: 1 1 auto;font-size: 32px;
-                  font-family: 'Helvetica Neue ';font-weight: 400;"> {{deviceCount}} Devices Found</span>
+                  font-family: 'Helvetica Neue ';font-weight: 400;"> {{deviceCount}} {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICES_FOUND' | translate }}</span>
                   <button mat-icon-button (click)="snav.toggle();clearSearchText(); searchInput.value=''" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                    <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                    <mat-icon aria-label="Menu" class="material-icons">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLOSE' | translate }}</mat-icon>
                   </button>
                 </div>
                 <mat-divider></mat-divider>
                 <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
                   <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
-                    <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
+                    <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       "#searchInput />
@@ -86,7 +86,7 @@
                   </div>
                     <app-dropdown style="display: flex; float: right; margin-right: 5px;margin-top:10px;position: absolute; right: 5em;height: 32px !important;width: 120px !important;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="sortby">Sort by
+                                  [value]="'Sort by'" class="sortby">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate }}
                     </app-dropdown>
                   
                 </div>
@@ -94,7 +94,7 @@
                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                  <span *ngIf="deviceCount == 0" style="font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -207,11 +207,11 @@
               <div class="p-3 row-set vcenter"
                 style="margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;">
                   <app-button (click)="deviceMessages()">
-                    DEVICE MESSAGES
+                    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_MESSAGES' | translate }}
                   </app-button>
                   <span class="p-2"></span>
                   <app-button (click)="sendCommand()">
-                    SEND COMMAND
+                    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND_COMMAND' | translate }}
                   </app-button>
                 </div>
 
@@ -229,13 +229,13 @@
                         <div class="col-md-3 listing-timestamp">
                           {{ device.createdOn| date : 'MMM d, y, h:mm:ss a'}}
                       </div>                       
-                      <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>View Details</button></div>  
+                      <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_DETAILS' | translate }}</button></div>  
                     </div>
                   </div>
                 </div>
                     <div class="row">
                       <div class="px-4 pb-4 pt-2" style="flex: 8;">
-                        <div style="margin-left: 1.5%;" class="list-heading">Device Location :</div>
+                        <div style="margin-left: 1.5%;" class="list-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_LOCATION' | translate }}</div>
                   <div class="map-container" style="padding-top: 1%;">                 
                     <div *ngIf="showMap1" class="map-container-ota-group" (resized)="onResized($event)">
                       <div id="geoFenceMap"></div>
