@@ -18,7 +18,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private router: Router) {
     this.type = localStorage.getItem('upload title')
     this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'))
-    this.contentOptions = { ...this.contentOptions, tab: ['New ' + this.type + ' List'] }
+    this.contentOptions = { ...this.contentOptions, tab: 'New ' + this.type + ' List' }
   }
 
   csvData: any;
@@ -40,7 +40,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   contentOptions = {
     createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD',
     cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL',
-    tab: ['New Facilities List'],
+    tab: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW_FACILITIES_LIST',
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled,

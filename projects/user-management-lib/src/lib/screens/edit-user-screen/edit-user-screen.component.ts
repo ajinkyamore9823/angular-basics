@@ -32,7 +32,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
     cancleBtn: 'USER_MANAGEMENT.EDIT_USER.CANCEL',
-    tab: ['Edit User'],
+    tab: 'USER_MANAGEMENT.EDIT_USER.EDIT_USER',
     onCreateClicked: this.updateUser.bind(this),
     onCancleClicked: this.goBack.bind(this),
     permissions:[UserAuthority.USER.UPDATE_USER,UserAuthority.USER.UPDATE_USER],

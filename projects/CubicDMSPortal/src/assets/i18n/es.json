@@ -65,7 +65,8 @@
       "ROLE":"",
       "CUSTOMERS": "",
       "CREATE_USER":"",
-      "CANCEL":""
+      "CANCEL":"",
+      "NEW_USER":""
     },
     "EDIT_USER": {
       "FIRST_NAME":"",
@@ -78,7 +79,8 @@
       "ACCOUNT_STATUS":"",
       "DATE_OF_CREATION":"",
       "SAVE":"",
-      "CANCEL":""
+      "CANCEL":"",
+      "EDIT_USER":""
     }
   },
   "ROLE_MANAGEMENT": {
@@ -150,7 +152,8 @@
       "UPLOAD_AN_ATTACHMENT":"",
       "UPLOAD_THE_COMPONENTS":"",
       "UPLOAD":"",
-      "CANCEL":""
+      "CANCEL":"",
+      "NEW_FACILITIES_LIST":""
     },
     "CUSTOMER_SELECTION_SCREEN":{
       "SELECT_A_CUSTOMER":"",
