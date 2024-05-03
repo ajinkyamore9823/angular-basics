@@ -378,8 +378,8 @@
                       <button (click)="$event.stopPropagation();filterToggle(filter.notConnected,'notConnected')"
                         (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.notConnected,'notConnected')"
-                          [checked]="filter.notConnected" [(ngModel)]="filter.notConnected" class="example-margin">Not
-                          Connected</mat-checkbox>
+                          [checked]="filter.notConnected" [(ngModel)]="filter.notConnected"
+                          class="example-margin">Offline</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.noFaults,'noFaults')"
                         (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
@@ -388,11 +388,18 @@
                           No Faults
                         </mat-checkbox>
                       </button>
+                      <button (click)="$event.stopPropagation();filterToggle(filter.outOfService,'outOfService')"
+                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        <mat-checkbox (change)="filterChanged(filter.outOfService,'outOfService')"
+                          [checked]="filter.outOfService" [(ngModel)]="filter.outOfService" class="example-margin">
+                          Out of Service
+                        </mat-checkbox>
+                      </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.faulty,'faulty')"
                         (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.faulty,'faulty')" [checked]="filter.faulty"
                           [(ngModel)]="filter.faulty" class="example-margin">
-                          Faulty
+                          Degraded
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.inOperation,'inOperation')"
@@ -437,11 +444,12 @@
                             </div>
                           </div>
                           <div id="right" style="text-align: end;">
-                            <div style="z-index: 100;" (click)="redirectToMonitor(item)"><img
-                                style="height: 25px;width: 25px;cursor:pointer"
+                            <div style="z-index: 100;">
+                              <img style="height: 25px;width: 25px;cursor:pointer" (click)="redirectToMonitor(item)"
                                 src="../../../assets/img/icon/logout.svg" #tooltip="matTooltip"
                                 matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
-                                matTooltipHideDelay="200"></div>
+                                matTooltipHideDelay="200">
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -471,7 +479,7 @@
                     </div>
                   </div>
                 </div>
-                <nav class="mx-auto d-flex" *ngIf="PAGES > 1">
+                <nav class="mx-auto d-flex top-padding" *ngIf="PAGES > 1">
                   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                     (afterPageSelected)="afterPageSelected($event)">
                   </pagination>
