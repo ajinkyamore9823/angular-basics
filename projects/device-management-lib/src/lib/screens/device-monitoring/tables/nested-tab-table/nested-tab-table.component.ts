@@ -27,7 +27,7 @@ export class NestedTabTableComponent implements OnInit {
   @Input() activeTab = 'Update';
   @Input() tabs = ['Update', 'Configuration tables'];
 
-  public displayedColumns = ['Software components file name', 'Version No.', 'Collection Name', 'Device Type', '#'];
+  public displayedColumns = ['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_COMPONENTS_FILE_NAME', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VERSION_NO', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COLLECTION_NAME', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_TYPE', '#'];
   public expandedElement: any;
 
   toggleRow(element: any, index: number) {

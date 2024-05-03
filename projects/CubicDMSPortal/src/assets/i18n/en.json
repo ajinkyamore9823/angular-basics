@@ -215,7 +215,22 @@
         "SEND_COMMAND": "SEND COMMAND",
         "VIEW_DETAILS": "View Details",
         "DEVICE_LOCATION": "Device Location :",
-        "ACTIVE_FAULT_CODES": "Active Fault Codes"
+        "ACTIVE_FAULT_CODES": "Active Fault Codes",
+        "COMMAND_NAME": "COMMAND NAME",
+        "COMMAND_DATA": "COMMAND DATA ",
+        "TIMESTAMP": "TIMESTAMP",
+        "NO_RECORDS_FOUND": "No records found",
+        "DATE_TIME": "DATE & TIME",
+        "EVENT": "EVENT",
+        "EVENT_DESCRIPTION": "EVENT DESCRIPTION",
+        "REASON_CODE": "REASON CODE",
+        "HARDWARE_ID": "HARDWARE ID",
+        "HARDWARE_POSITION": "HARDWARE POSITION",
+        "SOFTWARE_COMPONENTS_FILE_NAME": "SOFTWARE COMPONENTS FILE NAME",
+        "VERSION_NO": "VERSION NO.",
+        "COLLECTION_NAME": "COLLECTION NAME",
+        "DEVICE_TYPE": "DEVICE TYPE",
+        "PACKAGE_DETAILS_TEXT": "Pacakge details are available after manifest is downloaded by device."
       },
       "DEVICE_PROPERTIES": {},
       "DEVICE_MANIFEST": {}
