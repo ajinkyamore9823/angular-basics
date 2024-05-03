@@ -103,7 +103,7 @@
     </div>
     <div class="p-3 col-md-12" style="display: inline-flex; padding: 0rem 1rem !important;">
       <h2 style="display: flex;flex: 2;justify-content: start;color: #FFFFFF;
-      font-family: 'Helvetica Neue Medium';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.TOTAL' | translate}}  {{totalItems}} {{getLabel(totalItems,activeSlide)}}</h2>
+      font-family: 'Helvetica Neue Medium';font-style: normal;font-weight: 700;font-size: 16px;line-height: 19px;">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.TOTAL' | translate}}  {{totalItems}} {{getLabel(totalItems,activeSlide) | translate}}</h2>
       <div class="filterSelect">
         <app-dropdown #sortRefData style="display: block;justify-content: end;width: 200px; background: #202B38 !important; " [options]="allSortType"
           [key]="'key'" (afterSelected)="afterSelectingSortKey($event)">
@@ -139,7 +139,7 @@
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles}} {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FILES_FOUND' | translate}}</h2>
+              <h2 class="toolbar-filler"> {{showHierarchy ? totalHierarchy : totalFiles }}</h2>
               <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button"
                 [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close

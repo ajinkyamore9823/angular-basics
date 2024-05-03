@@ -85,7 +85,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   @ViewChild('child') child: CustomerDetailsHierarchyScreenComponent;
   listOptions = {
     sortKeys: ['name'],
-    sortLabels: ['Customer Name'],
+    sortLabels: ["CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_NAME"],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
@@ -171,201 +171,201 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   sortOptionsByAgency = [
     {
-      key: 'Sort by Agency Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_ID'),
       value: 'agency_id'
     },
     {
-      key: 'Sort by Agency Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_NAME'),
       value: 'agency_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Customer Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_CUSTOMER_ID'),
       value: 'customer_id'
     }
   ];
   sortOptionsByOperator = [
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Customer Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_CUSTOMER_ID'),
       value: 'customer_id'
     },
     {
-      key: 'Sort by Operator Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_NAME'),
       value: 'operator_name'
     },
     {
-      key: 'Sort by Operator Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_TYPE'),
       value: 'operator_type'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     }
   ];
   sortOptionsByStations = [
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Station Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_NAME'),
       value: 'station_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Longitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LONGITUDE'),
       value: 'longitute'
     },
     {
-      key: 'Sort by Latitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LATITUDE'),
       value: 'latitute'
     }
   ];
   sortOptionsByFacility = [
     {
-      key: 'Sort by Facility Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_ID'),
       value: 'facility_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Facility Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_NAME'),
       value: 'facility_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Longitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LONGITUDE'),
       value: 'longitute'
     },
     {
-      key: 'Sort by Latitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LATITUDE'),
       value: 'latitute'
     }
   ];
   sortOptionsByListOfVehicles = [
     {
-      key: 'Sort by Facility Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_ID'),
       value: 'facility_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Vehicle Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_VEHICLE_ID'),
       value: 'vehicle_id'
     }
   ];
   sortOptionsByPosition = [
     {
-      key: 'Sort by Logical Device Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LOGICAL_DEVICE_ID'),
       value: 'logical_device_id'
     },
     {
-      key: 'Sort by Device Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_DEVICE_TYPE'),
       value: 'device_type'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Vehicle Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_VEHICLE_ID'),
       value: 'vehicle_id'
     },
     {
-      key: 'Sort by Position',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_POSITION'),
       value: 'position'
     }
   ];
   sortOptionsByGateArrays = [
     {
-      key: 'Sort by Array Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_ID'),
       value: 'array_id'
     },
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Sub Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'sub_station_id'
     },
     {
-      key: 'Sort by Array Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_NAME'),
       value: 'array_name'
     }
   ];
 
   sortOptionsBySubStation = [
     {
-      name: 'Sort by Sub-Station ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'subStationId'
     },
     {
-      name: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'stationId'
     },
     {
-      name: 'Sort by Sub-Station Name',
-      value: 'subStationId'
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_NAME'),
+      value: 'subStationName'
     }
   ]
 
   sortOptionsByStationDevicePosition = [
     {
-      key: 'Sort by Logical Device ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LOGICAL_DEVICE_ID'),
       value: 'logical_device_id'
     },
     {
-      key: 'Sort by Device Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_DEVICE_TYPE'),
       value: 'device_type'
     },
     {
-      key: 'Sort by Host Device',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_HOST_DEVICE'),
       value: 'host_device'
     },
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Sub-Station ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'sub_station_id'
     },
     {
-      key: 'Sort by Array ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_ID'),
       value: 'array_id'
     },
     {
-      key: 'Sort by Position Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_POSITION_NAME'),
       value: 'position_name'
     },
     {
-      key: 'Sort by Host Device ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_HOST_DEVICE_ID'),
       value: 'host_device_id'
     },
     {
-      key: 'Sort by Array Position',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_POSITION'),
       value: 'array_position'
     }
   ]
@@ -390,7 +390,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   ];
   selectColsForAgency = [
     {
-      name: 'Agency Id',
+      name: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_ID",
       value: 'agencyId',
       selected: true
     },

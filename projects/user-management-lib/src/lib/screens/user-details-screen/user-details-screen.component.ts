@@ -32,7 +32,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   // @ViewChild('userSet') userSet : any;
   listOptions = {
     sortKeys: ['firstName', 'userRoles'],
-    sortLabels: ['Name', 'Role'],
+    sortLabels: ['USER_MANAGEMENT.DASHBOARD.NAME', 'USER_MANAGEMENT.DASHBOARD.ROLE'],
     list: [{}],
     onSelectItem: this.onSelectedItem.bind(this),
     paginationEnabled: true

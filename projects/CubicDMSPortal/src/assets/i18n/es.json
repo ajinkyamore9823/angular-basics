@@ -54,7 +54,8 @@
       "ACCOUNT_STATUS": "",
       "DATE_OF_CREATION": "",
       "NEW_USER":"",
-      "EDIT_USER":""
+      "EDIT_USER":"",
+      "NAME":""
     },
     "NEW_USER": {
       "FIRST_NAME": "",
@@ -140,7 +141,32 @@
       "VIEW PREVIOUS FILES":"",
       "TOTAL":"",
       "VIEW_SELECTED":"",
-      "FILES_FOUND": ""
+      "FILES_FOUND": "",
+      "SORT_BY_AGENCY_ID":"",
+      "SORT_BY_AGENCY_NAME": "",
+      "SORT_BY_CUSTOMER_ID":"",
+      "SORT_BY_GEOGRAPHICAL_AREA":"",
+      "SORT_BY_OPERATOR_ID":"",
+      "SORT_BY_OPERATOR_NAME":"",
+      "SORT_BY_OPERATOR_TYPE":"",
+      "SORT_BY_STATION_ID":"",
+      "SORT_BY_STATION_NAME":"",
+      "SORT_BY_LONGITUDE": "",
+      "SORT_BY_LATITUDE":"",
+      "SORT_BY_FACILITY_NAME":"",
+      "SORT_BY_FACILITY_ID":"",
+      "SORT_BY_VEHICLE_ID":"",
+      "SORT_BY_LOGICAL_DEVICE_ID":"",
+      "SORT_BY_POSITION":"",
+      "SORT_BY_DEVICE_TYPE":"",
+      "SORT_BY_ARRAY_ID":"",
+      "SORT_BY_SUB_STATION_ID":"",
+      "SORT_BY_ARRAY_NAME":"",
+      "SORT_BY_SUB_STATION_NAME":"",
+      "SORT_BY_POSITION_NAME":"",
+      "SORT_BY_ARRAY_POSITION":"",
+      "SORT_BY_HOST_DEVICE_ID":"",
+      "SORT_BY_HOST_DEVICE":""
     },
     "NEW_CUSTOMER":{
       "CUSTOMER_NAME":"",
@@ -153,7 +179,10 @@
       "UPLOAD_THE_COMPONENTS":"",
       "UPLOAD":"",
       "CANCEL":"",
-      "NEW_FACILITIES_LIST":""
+      "NEW_FACILITIES_LIST":"",
+      "DRAG_AND_DROP_OR":"",
+      "YOUR_PACKAGE_HERE":"",
+      "BROWSE":""
     },
     "CUSTOMER_SELECTION_SCREEN":{
       "SELECT_A_CUSTOMER":"",
