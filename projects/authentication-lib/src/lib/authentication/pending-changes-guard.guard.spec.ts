@@ -21,11 +21,11 @@ describe('PendingChangesGuardGuard', () => {
   }));
 
   it('should allow deactivation when there are no pending changes', () => {
-    const canDeactivateSpy = jasmine.createSpy('canDeactivate').and.returnValue(false);
+    const canDeactivateSpy = jasmine.createSpy('canDeactivate').and.returnValue(true);
     component.canDeactivate = canDeactivateSpy;
   
     const result = guard.canDeactivate(component);
-    expect(result).toBe(false);
+    expect(result).toBe(true);
     expect(canDeactivateSpy).toHaveBeenCalled();
   });
 

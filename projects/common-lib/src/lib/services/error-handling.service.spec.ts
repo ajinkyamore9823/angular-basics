@@ -110,7 +110,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+    expect(result.getErrorMsg).toBe('Minimum 5 characters required');
   });
 
   it('should return specific error message for minlength with contactNoPattern', () => {
@@ -120,7 +120,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+    expect(result.getErrorMsg).toBe('Minimum 5 characters required');
   });
   
   it('should return specific error message for minlength', () => {
@@ -128,7 +128,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must contain at least 5 characters');
+    expect(result.getErrorMsg).toBe('Minimum 5 characters required');
   });
 
   it('should return specific error message for maxlength with contactNoPattern', () => {
@@ -138,7 +138,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must contain at the most 5 characters');
+    expect(result.getErrorMsg).toBe('Maximum 5 characters allowed');
   });
 
   it('should return "Password mismatch" error message', () => {
