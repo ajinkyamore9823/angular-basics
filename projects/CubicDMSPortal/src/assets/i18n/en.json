@@ -166,7 +166,16 @@
       "SORT_BY_POSITION_NAME":"Sort by Position Name",
       "SORT_BY_ARRAY_POSITION":"Sort by Array Position",
       "SORT_BY_HOST_DEVICE_ID":"Sort by Host Device Id",
-      "SORT_BY_HOST_DEVICE":"Sort by Host Device"
+      "SORT_BY_HOST_DEVICE":"Sort by Host Device",
+      "AGENCY":"Agency",
+      "OPERATOR":"Operator",
+      "STATION":"Station",
+      "SUB_STATION":"Sub Station",
+      "VEHICLE":"Vehicle",
+      "FACILITY":"Facility",
+      "VEHICLE_DEVICE_POSITION":"Vehicle Device Position",
+      "GATE_ARRAY":"Gate Array",
+      "STATION_DEVICE_POSITION":"Station Device Position"
     },
     "NEW_CUSTOMER":{ 
       "CUSTOMER_NAME":"Customer Name",

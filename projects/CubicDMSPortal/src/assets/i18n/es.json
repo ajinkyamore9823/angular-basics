@@ -166,7 +166,16 @@
       "SORT_BY_POSITION_NAME":"",
       "SORT_BY_ARRAY_POSITION":"",
       "SORT_BY_HOST_DEVICE_ID":"",
-      "SORT_BY_HOST_DEVICE":""
+      "SORT_BY_HOST_DEVICE":"",
+      "AGENCY":"",
+      "OPERATOR":"",
+      "STATION":"",
+      "SUB_STATION":"",
+      "VEHICLE":"",
+      "FACILITY":"",
+      "VEHICLE_DEVICE_POSITION":"",
+      "GATE_ARRAY":"",
+      "STATION_DEVICE_POSITION":""
     },
     "NEW_CUSTOMER":{
       "CUSTOMER_NAME":"",

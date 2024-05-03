@@ -97,30 +97,30 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   refDataTyoe = [
     {
-      key: "Agency"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY"
     },
     {
-      key: "Operator"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR"
     },
     {
-      key: "Facility"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY"
     },
     {
-      key: "Station"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION"
     },
     {
-      key: "Sub Station"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION"
     },
     {
-      key: "Vehicle"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE"
     },
     {
-      key: "Vehicle Device Position"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION"
     },
     {
-      key: "Gate Array"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY"
     }, {
-      key: "Station Device Position"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION"
     }
   ];
 
@@ -390,7 +390,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   ];
   selectColsForAgency = [
     {
-      name: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_ID",
+      name: "Agency Id",
       value: 'agencyId',
       selected: true
     },
@@ -861,31 +861,31 @@ export class CustomerDetailsScreenComponent implements OnInit {
   private getRefDataForKey(key: any, sort?: string) {
     this.totalItems = 0;
     switch (key) {
-      case 'Agency': this.getAgencyData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': this.getAgencyData(sort);
         this.allSortType = [...this.sortOptionsByAgency]
         break;
-      case 'Operator': this.getOperatorData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': this.getOperatorData(sort);
         this.allSortType = [...this.sortOptionsByOperator]
         break;
-      case 'Facility': this.getFacilityData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': this.getFacilityData(sort);
         this.allSortType = [...this.sortOptionsByFacility]
         break;
-      case 'Station': this.getStationData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': this.getStationData(sort);
         this.allSortType = [...this.sortOptionsByStations]
         break;
-      case 'Sub Station': this.getSubstationData(sort)
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': this.getSubstationData(sort)
         this.allSortType = [...this.sortOptionsBySubStation]
         break;
-      case 'Vehicle': this.getVehicleData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
-      case 'Vehicle Device Position': this.getVehiclePositonData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': this.getVehiclePositonData(sort);
         this.allSortType = [...this.sortOptionsByPosition]
         break;
-      case 'Gate Array': this.getGateArrayyData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': this.getGateArrayyData(sort);
         this.allSortType = [...this.sortOptionsByGateArrays]
         break;
-      case 'Station Device Position': this.getStationDevicePositionData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': this.getStationDevicePositionData(sort);
         this.allSortType = [...this.sortOptionsByStationDevicePosition]
         break;
     }
