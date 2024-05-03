@@ -410,7 +410,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
