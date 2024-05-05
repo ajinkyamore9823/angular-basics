@@ -40,7 +40,7 @@ export class HeaderComponent implements OnInit {
     let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
     if(userSelectedLanguage){
       this.selectedLanguage = userSelectedLanguage;
-      this.translate.setDefaultLang(this.selectedLanguage.code);
+      this.translate.use(this.selectedLanguage.code);
     }
 
   }
