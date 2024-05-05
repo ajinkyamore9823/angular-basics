@@ -191,6 +191,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   softwareManifestDataSource = new MatTableDataSource<any>();
   hardwareManifestDataSource = [];
   selectedCustomerSubscription: Subscription;
+  translateSubscription: Subscription;
 
   softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
   updateSoftwareItems = [{
@@ -640,7 +641,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   createBreadcrumb(Breadcrumb, activeStatusSlide) {
 
     let updatedBreadcrumb = '';
-    this.translateService.get(Breadcrumb).subscribe((translateRes: string) => {
+    this.translateSubscription = this.translateService.get(Breadcrumb).subscribe((translateRes: string) => {
       updatedBreadcrumb = translateRes;
     })
     if (activeStatusSlide) {
@@ -1359,6 +1360,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.subscription.unsubscribe();
     }
     this.selectedCustomerSubscription.unsubscribe();
+    this.translateSubscription.unsubscribe();
   }
 
   getNeighbouringDevices() {
