@@ -645,7 +645,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       updatedBreadcrumb = translateRes;
     })
     if (activeStatusSlide) {
-      return `Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`;
+      return `Device Monitoring > ${updatedBreadcrumb} > ${activeStatusSlide}`;
     }
     return `Device Monitoring > ${updatedBreadcrumb}`;
   }

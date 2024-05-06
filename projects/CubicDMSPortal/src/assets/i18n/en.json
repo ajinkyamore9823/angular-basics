@@ -82,7 +82,9 @@
         "DEVICE_STATUS_CODES": "Device Status Codes",
         "DEVICE_CONFIGURATION_PARAMETER_HELP": "Device Configuration Parameter Help",
         "DEVICE_TYPE_DETAILS": "Device Type Details",
-        "SEARCH_DEVICE_PLACEHOLDER": "Search Device"
+        "SEARCH_DEVICE_PLACEHOLDER": "Search Device",
+        "INVALID_FILE": "Invalid Files",
+        "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details."
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
