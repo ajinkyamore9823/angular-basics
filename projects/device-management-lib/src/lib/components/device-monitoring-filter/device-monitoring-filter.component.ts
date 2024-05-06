@@ -176,10 +176,16 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
 
   ngOnInit(): void {
     this.devicesForFilter = this.devices;
-    this.getDeviceTypes();
     document.addEventListener('click', (e) => {
       if (this.menu && !this.menu.nativeElement.contains(e.target)) {
         this.showMenu = false;
+      }
+    });
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data?.customerId;
+      if (this.selectedCustomerId) {
+        this.getDeviceTypes();
       }
     });
   }
@@ -224,15 +230,9 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
   }
   
   getDeviceTypes() {
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
-      if (this.selectedCustomerId) {
-        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
-          this.deviceTypes = x.content;
-          console.log("deviceTypes", this.deviceTypes);
-
-        });
-      }
+    this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+      this.deviceTypes = x.content;
+      console.log("deviceTypes", this.deviceTypes);
     });
   }
 

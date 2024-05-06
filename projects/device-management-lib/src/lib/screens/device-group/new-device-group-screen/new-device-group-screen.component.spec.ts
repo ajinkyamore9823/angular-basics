@@ -10,6 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NewDeviceGroupScreenComponent } from './new-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
+import { of } from 'rxjs';
 
 describe('NewDeviceGroupScreenComponent', () => {
   let component: NewDeviceGroupScreenComponent;
@@ -18,6 +19,7 @@ describe('NewDeviceGroupScreenComponent', () => {
   beforeEach(() => {
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       setSelectedModule: string => ({}),
       getPersist: string => ({}),
       showToaster: (string, arg, eRROR) => ({}),

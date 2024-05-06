@@ -13,6 +13,7 @@ import { DeviceTypeScreenComponent } from './device-type-screen.component';
 import { of, throwError } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import {  MatDialog } from '@angular/material/dialog';
 
 
 describe('DeviceTypeScreenComponent', () => {
@@ -83,12 +84,22 @@ describe('DeviceTypeScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
+    // const matDialogStub = () => ({});
+    const matDialogStub = () => ({
+        open: (popupComponent, object) => ({
+        disableClose: {},
+        close: () => ({}),
+        afterClosed: () => ({ subscribe: f => f({}) })
+      })
+    });
+
     TestBed.configureTestingModule({
       imports: [FormsModule,HttpClientTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceTypeScreenComponent],
       providers: [
-        AccountResourceService,
+       AccountResourceService,
+        { provide: MatDialog, useFactory: matDialogStub },
         { provide: Renderer2, useFactory: renderer2Stub },
         {
           provide: DeviceTypeControllerService,
@@ -252,6 +263,7 @@ describe('DeviceTypeScreenComponent', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
       spyOn(routerStub, 'navigateByUrl').and.callThrough();
+      component.deviceTypeListData = ['test'];
       component.onEditClicked();
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });

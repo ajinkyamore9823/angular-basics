@@ -614,7 +614,7 @@ describe('ViewDeviceGroupComponent', () => {
 
     // Set isEdit to true
     component.isEdit = true;
-
+    component.deviceGroupList = ["abc"];
     // Call the function to be tested
     component.onEditClicked();
 
