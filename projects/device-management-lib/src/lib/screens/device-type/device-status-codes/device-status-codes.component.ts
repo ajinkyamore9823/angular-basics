@@ -20,9 +20,9 @@ export class DeviceStatusCodesComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Device Status Codes'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DEVICE_STATUS_CODES'],
     onCreateClicked: this.uploadDSCFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };

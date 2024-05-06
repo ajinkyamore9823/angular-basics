@@ -101,7 +101,37 @@
       "EDIT_GROUP": {}
     },
     "DEVICE_MONITORING": {
-      "STATUS": {},
+      "DASHBOARD": {
+        "DEVICE_NAME": "Device Name:",
+        "LOGICAL_ID": "Logical-Id:",
+        "SERIAL_NUMBER": "Serial Number:",
+        "DEVICE_TYPE": "Device Type:",
+        "DEVICE_STATUS": "Device Status:",
+        "FAULT_STATUS": "Fault Status:",
+        "OPERATIONAL_STATUS": "Operational Status:",
+        "NEIGHBOURING_DEVICES": "Neighbouring Devices:",
+        "VIEW_DEVICES": "View Devices",
+        "DEVICES_FOUND": "Devices Found",
+        "CLOSE": "close",
+        "SEARCH_DEVICE_PLACEHOLDER": "Search Device",
+        "SORT_BY": "Sort by",
+        "NO_DATA_AVAILABLE": "No data available.",
+        "DEVICE_NAME_LABEL": "Device Name",
+        "FAULT_STATUS_LABEL": "Fault Status",
+        "CONNECTION_STATE_LABEL": "Connection State",
+        "STATUS": "Statussss",
+        "SOFTWARE_MANIFEST": "Software Manifestsss",
+        "DEVICE_PROPERTIES":"Device Propertiesssss",
+        "DEVICE_MANIFEST":"Device Manifestssss",
+        "HARDWARE_COMPONENTS": "Hardware Componentsss"
+      },
+      "STATUS": {
+        "DEVICE_MESSAGES": "DEVICE MESSAGES",
+        "SEND_COMMAND": "SEND COMMAND",
+        "VIEW_DETAILS": "View Details",
+        "DEVICE_LOCATION": "Device Location :",
+        "ACTIVE_FAULT_CODES": "Active Fault Codes"
+      },
       "DEVICE_PROPERTIES": {},
       "DEVICE_MANIFEST": {}
     }

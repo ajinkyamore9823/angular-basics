@@ -17,7 +17,7 @@
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
       <span style="font-family: 'Helvetica Neue';" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
       title="{{ title }}">{{
-        title
+        title | translate
         }}</span>
     </div>
     <div *ngIf="showLoading">

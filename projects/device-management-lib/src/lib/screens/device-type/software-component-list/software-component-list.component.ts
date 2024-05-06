@@ -40,11 +40,11 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
   contentOptions = {
 
-    createBtn: 'Upload',
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOAD',
 
-    cancleBtn: 'Cancel',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.CANCLE',
 
-    tab: ['Software Components'],
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.SOFTWARE_COMPONENTS'],
 
     onCreateClicked: this.createNewGroup.bind(this),
 
