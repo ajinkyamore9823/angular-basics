@@ -53,8 +53,8 @@
       "PHONE" : "",
       "ACCOUNT_STATUS": "",
       "DATE_OF_CREATION": "",
-      "NEW_USER":"",
-      "EDIT_USER":"",
+      "NEW_USER":"New Users",
+      "EDIT_USER":"Edit Users",
       "NAME":""
     },
     "NEW_USER": {
