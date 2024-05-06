@@ -64,7 +64,7 @@
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef
           class="mat-header-cell-wrapper" style="color: #FFFFFF;  font-family: 'Helvetica Neue Medium'!important; padding: 10 16px; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-          {{ column | uppercase }}
+          {{ column | translate | uppercase }}
         </mat-header-cell>
         <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
           style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
