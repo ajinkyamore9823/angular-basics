@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 class MockRouter {}
 
@@ -17,6 +18,9 @@ describe('EpsUploadDataComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsUploadDataComponent ],
       imports: [RouterTestingModule,MatDialogModule,HttpClientModule,ReactiveFormsModule],
+      providers: [
+        MatSnackBar 
+      ]
     })
     .compileComponents();
   });
