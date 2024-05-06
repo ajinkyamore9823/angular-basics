@@ -54,9 +54,26 @@
     "EDIT_USER": {}
   },
   "ROLE_MANAGEMENT": {
-    "DASHBOARD": {},
-    "CREATE_ROLE": {},
-    "EDIT_ROLE": {}
+    "DASHBOARD": {
+      "CREATE_ROLE" : "Create Role",
+      "EDIT_ROLE" : "Edit Role"
+    },
+    "CREATE_ROLE": {
+      "ROLE_NAME" : "Role Name",
+      "ASSIGN_PRIVILAGES" : "Assign Privileges",
+      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "Duplicate privileges from existing roles",
+      "CREATE_ROLE" : "Create Role",
+      "CANCEL" : "Cancel",
+      "NEW_ROLE" : "New Role"
+    },
+    "EDIT_ROLE": {
+      "ROLE_NAME": "Role Name",
+      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "Duplicate privileges from existing roles",
+      "ASSIGN_PRIVILAGES" : "Assign Privileges",
+      "SAVE" : "Save",
+      "CANCEL" : "Cancel",
+      "EDIT_ROLE" : "Edit Role"
+    }
   },
   "DEVICE_MANAEMENT": {
     "DEVICE_TYPE_MANAGEMENT": {

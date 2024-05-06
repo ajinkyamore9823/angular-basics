@@ -36,9 +36,9 @@ export class EditRoleScreenComponent implements OnInit,OnDestroy {
   selectedCustomerId;
 
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit Role'],
+    createBtn: 'ROLE_MANAGEMENT.EDIT_ROLE.SAVE',
+    cancleBtn: 'ROLE_MANAGEMENT.EDIT_ROLE.CANCEL',
+    tab: ['ROLE_MANAGEMENT.EDIT_ROLE.EDIT_ROLE'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.ROLE.UPDATE_ROLE,UserAuthority.ROLE.UPDATE_ROLE],

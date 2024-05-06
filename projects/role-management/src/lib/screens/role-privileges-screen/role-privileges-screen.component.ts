@@ -40,9 +40,9 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   };
 
   mainContentOptions = {
-    createBtn: "Create Role",
-    cancleBtn: "Edit Role",
-    tabs: ["Privileges"],
+    createBtn: 'ROLE_MANAGEMENT.DASHBOARD.CREATE_ROLE',
+    cancleBtn: 'ROLE_MANAGEMENT.DASHBOARD.EDIT_ROLE',
+    tabs: ['ROLE_MANAGEMENT.PRIVILAGES'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
