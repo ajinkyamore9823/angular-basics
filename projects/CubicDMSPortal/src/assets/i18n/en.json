@@ -82,7 +82,9 @@
         "DEVICE_STATUS_CODES": "Device Status Codes",
         "DEVICE_CONFIGURATION_PARAMETER_HELP": "Device Configuration Parameter Help",
         "DEVICE_TYPE_DETAILS": "Device Type Details",
-        "SEARCH_DEVICE_PLACEHOLDER": "Search Device"
+        "SEARCH_DEVICE_PLACEHOLDER": "Search Device",
+        "INVALID_FILE": "Invalid Files",
+        "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details."
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
@@ -150,7 +152,9 @@
         "FILE_UPLOAD_MESSAGE":"Device status code commands are not selected please upload Device status commands",
         "DEVICE_STATUS_CODES": "Device Status Codes",
         "UPLOAD": "Upload",
-        "CANCLE": "Cancel"
+        "CANCLE": "Cancel",
+        "NO_FILE_SELECTED": "No file selected",
+        "NO_FILE_SELECTED_MESSAGE": "Please select file"
       },
       "DEVICE_CONFIGURATION_PARAMETER": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -313,7 +317,16 @@
         "SEND": "Send",
         "CANCEL_BUTTON": "Cancel",
         "RESOLUTION_LIST": "Resolution List",
-        "PLEASE_VISIT": "Please visit service center"
+        "PLEASE_VISIT": "Please visit service center",
+        "VALIDATION_ERROR": "Validation Error",
+        "FROM_DATE_MESSAGE": "Please select from date.",
+        "TO_DATE_MESSAGE": "Please select to date.",
+        "INVALID_DATE": "Invalid Date",
+        "INVALID_DATE_ERROR": "Invalid Date Range!\n Please select a valid to date!",
+        "COMMAND_SENT_SUCCESS": "Command sent successfully",
+        "DEVICE_ACCEPTED_COMMAND": "The device has accepted the command for",
+        "COMMAND_FAILED": "Failed to send command",
+        "DEVICE_FAILED_COMMAND": "The device has failed to send the command for"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Device Properties",
@@ -335,7 +348,8 @@
         "REMOVE_PROPERTY": "Remove Property",
         "PROPERTY_MESSAGE": "Are you sure you want to remove this property?",
         "NO": "NO",
-        "REMOVE": "REMOVE"
+        "REMOVE": "REMOVE",
+        "UPDATED_PROPERTIES_TITLE": "Updated properties"
       },
       "DEVICE_MANIFEST": {
         "SOFTWARE_MANIFEST_FILENAME": "SOFTWARE MANIFEST FILENAME",

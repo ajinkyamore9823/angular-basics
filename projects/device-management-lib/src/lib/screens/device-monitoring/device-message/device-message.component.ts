@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as moment_ from 'moment';
@@ -16,7 +17,8 @@ export class DeviceMessageComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     private deviceResourcesService: DeviceResourcesService,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private translateService : TranslateService
   ) { }
   showDeviceMessage = true;
   showC = false;
@@ -24,6 +26,12 @@ export class DeviceMessageComponent implements OnInit {
   dataSource: any [];
 
   @Input() selectedDevice;
+
+  VALIDATION_ERROR = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VALIDATION_ERROR';
+  FROM_DATE_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FROM_DATE_MESSAGE';
+  TO_DATE_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.TO_DATE_MESSAGE';
+  INVALID_DATE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.INVALID_DATE';
+  INVALID_DATE_ERROR = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.INVALID_DATE_ERROR'
 
   messageTypeOptions = [
     {value: 'applicationlogs', messageType: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.APPLICATION_LOGS'},
@@ -64,15 +72,22 @@ export class DeviceMessageComponent implements OnInit {
   }
 
   afterSelectingMessageType(event) {
+    let updated_validation_error_message;
+    let updated_from_date_message;
+    let updated_to_date_message;
+    updated_validation_error_message = this.translateService.instant(this.VALIDATION_ERROR);
+    updated_from_date_message = this.translateService.instant(this.FROM_DATE_MESSAGE);
+    updated_to_date_message = this.translateService.instant(this.TO_DATE_MESSAGE);
+
     this.messageType = event;
     let td = this.toDate;
     let fd = this.fromDate;
     if(fd === undefined || fd === null){
-      this.intercom.showToaster('Validation Error', 'Please select from date.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_validation_error_message, updated_from_date_message, TOASTER_TYPES.ERROR);
       return;
     }
     if(td === undefined || td === null){
-      this.intercom.showToaster('Validation Error', 'Please select to date.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_validation_error_message, updated_to_date_message, TOASTER_TYPES.ERROR);
       return;
     }
     this.checkDateRange();
@@ -87,8 +102,12 @@ export class DeviceMessageComponent implements OnInit {
   }
 
   checkDateRange(){
+    let updated_invalid_date;
+    let updated_invalid_date_error;
+    updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    updated_invalid_date_error = this.translateService.instant(this.INVALID_DATE_ERROR);
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
-      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid to date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_invalid_date_error, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;     

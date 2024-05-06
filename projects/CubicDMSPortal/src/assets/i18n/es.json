@@ -59,7 +59,11 @@
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {},
       "NEW_DEVICE_TYPE": {},
-      "EDIT_DEVICE_TYPE": {}
+      "EDIT_DEVICE_TYPE": {},
+      "DEVICE_STATUS_CODES": {
+        "NO_FILE_SELECTED": "No file selecteddd",
+        "NO_FILE_SELECTED_MESSAGE": "Please select fileee"
+      }
     },
     "DEVICE_GROUP_MANAGEMENT": {
       "DASHBOARD": {},
@@ -191,7 +195,16 @@
         "SEND": "Senddd",
         "CANCEL_BUTTON": "Cancelll",
         "RESOLUTION_LIST": "Resolution Listtt",
-        "PLEASE_VISIT": "Please visit service centerrr"
+        "PLEASE_VISIT": "Please visit service centerrr",
+        "VALIDATION_ERROR": "Validation Errorrr",
+        "FROM_DATE_MESSAGE": "Please select from dateee.",
+        "TO_DATE_MESSAGE": "Please select to dateee.",
+        "INVALID_DATE": "Invalid Dateee",
+        "INVALID_DATE_ERROR": "Invalid Date Range!\n Please select a valid to dateee!",
+        "COMMAND_SENT_SUCCESS": "Command sent successfullyyy",
+        "DEVICE_ACCEPTED_COMMAND": "The device has accepted the command forrr",
+        "COMMAND_FAILED": "Failed to send commanddd",
+        "DEVICE_FAILED_COMMAND": "The device has failed to send the command forrr"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Device Propertiesss",
@@ -213,7 +226,8 @@
         "REMOVE_PROPERTY": "Remove Propertyyy",
         "PROPERTY_MESSAGE": "Are you sure you want to remove this propertyyy?",
         "NO": "NOoo",
-        "REMOVE": "REMOVEee"
+        "REMOVE": "REMOVEee",
+        "UPDATED_PROPERTIES_TITLE": "Updated propertiesss"
       },
       "DEVICE_MANIFEST": {
         "SOFTWARE_MANIFEST_FILENAME": "SOFTWARE MANIFEST FILENAMEee",

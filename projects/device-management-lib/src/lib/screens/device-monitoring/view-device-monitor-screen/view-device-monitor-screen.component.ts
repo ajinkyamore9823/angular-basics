@@ -34,6 +34,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   SOFTWARE_UPDATE_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_UPDATE_HISTORY';
   CONFIG_FILES_UPDATE_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CONFIG_FILES_UPDATE_HISTORY';
   ACTIVE_FAULT_CODES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ACTIVE_FAULT_CODES';
+  UPDATED_PROPERTIES_TITLE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.UPDATED_PROPERTIES_TITLE'
 
   subscription: Subscription;
   timer: any;
@@ -655,7 +656,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       updatedBreadcrumb = translateRes;
     })
     if (activeStatusSlide) {
-      return `Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`;
+      return `Device Monitoring > ${updatedBreadcrumb} > ${activeStatusSlide}`;
     }
     return `Device Monitoring > ${updatedBreadcrumb}`;
   }
@@ -965,6 +966,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
   updateDesiredProperties(updatedPropsJson = null) {
+    let updated_updated_properties_title;
+    updated_updated_properties_title = this.translateService.instant(this.UPDATED_PROPERTIES_TITLE);
     if (updatedPropsJson != null) {
       const updatedProps = []
       this.disableUpdateBtn = true;
@@ -981,7 +984,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
             //     this.disableUpdateBtn = false;
             //   })
             if (o.propertyName === updatedPropsJson[updatedPropsJson.length - 1].propertyName) {
-              this.intercom.showToaster('Updated properties', updatedProps.join(', '), 'INFO');
+              this.intercom.showToaster(updated_updated_properties_title, updatedProps.join(', '), 'INFO');
               this.updateDevicePropertiesJson();
             }
 

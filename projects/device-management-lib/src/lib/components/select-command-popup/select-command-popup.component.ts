@@ -1,5 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 import { CommandExecutionResourceService, CommandResourceService } from 'api-lib';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
@@ -16,12 +17,18 @@ export class SelectCommandPopupComponent implements OnInit {
   commandParams: any;
   commandDetails: any;
 
+  COMMAND_SENT_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_SENT_SUCCESS';
+  DEVICE_ACCEPTED_COMMAND = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_ACCEPTED_COMMAND';
+  COMMAND_FAILED = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_FAILED';
+  DEVICE_FAILED_COMMAND = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_FAILED_COMMAND';
+
   constructor(
     private commandResourceService: CommandResourceService,
     private commandExecutionService: CommandExecutionResourceService,
     private intercom: IntercomService,
     public dialogRef: MatDialogRef<SelectCommandPopupComponent>,
     private dialog: MatDialog,
+    private translateService : TranslateService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
@@ -38,6 +45,15 @@ export class SelectCommandPopupComponent implements OnInit {
   }
 
   onCreateClicked() {
+    let updated_command_sent_success;
+    let updated_device_accepted_command;
+    let updated_command_failed;
+    let updated_device_failed_command;
+    updated_command_sent_success = this.translateService.instant(this.COMMAND_SENT_SUCCESS);
+    updated_device_accepted_command = this.translateService.instant(this.DEVICE_ACCEPTED_COMMAND);
+    updated_command_failed = this.translateService.instant(this.COMMAND_FAILED);
+    updated_device_failed_command = this.translateService.instant(this.DEVICE_FAILED_COMMAND);
+
     let selectedCustomer = this.intercom.getPersist('selectedCustomer');
     let selectedDevice = this.intercom.getPersist('selectedDevice');
     console.log('selected customer is ', selectedCustomer);
@@ -62,11 +78,11 @@ export class SelectCommandPopupComponent implements OnInit {
     this.commandExecutionService.executeCommandUsingPOST(this.commandDetails.id, param, selectedDevice.deviceId).subscribe(resp => {
       console.log('Command Executed successfully', resp);
       dialogRef1.close()
-      this.intercom.showToaster('Command sent successfully', `The device has accepted the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_command_sent_success, `The device has accepted the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
     },
     error =>{
       dialogRef1.close()
-      this.intercom.showToaster('Failed to send command', `The device has failed to send the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_command_failed, `The device has failed to send the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
     });
     this.dialogRef.close(this.command);
   }
