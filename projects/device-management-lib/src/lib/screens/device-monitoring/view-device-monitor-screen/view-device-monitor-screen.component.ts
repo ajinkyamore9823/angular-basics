@@ -29,6 +29,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   CONFIGURATION_FILES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONFIGURATION_FILES';
   SOFTWARE_MANIFEST = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SOFTWARE_MANIFEST';
   HARDWARE_COMPONENTS = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.HARDWARE_COMPONENTS';
+  COMMAND_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_HISTORY';
+  EVENT_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT_HISTORY';
+  SOFTWARE_UPDATE_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_UPDATE_HISTORY';
+  CONFIG_FILES_UPDATE_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CONFIG_FILES_UPDATE_HISTORY';
+  ACTIVE_FAULT_CODES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ACTIVE_FAULT_CODES';
 
   subscription: Subscription;
   timer: any;
@@ -141,7 +146,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   configTablesDataSource = [];
 
-  statusTabs = ['Command History', 'Event History', 'Software Update History', 'Configuration Files Update History', 'Active Fault Codes'];
+  statusTabs = [
+    this.COMMAND_HISTORY, 
+    this.EVENT_HISTORY, 
+    this.SOFTWARE_UPDATE_HISTORY, 
+    this.CONFIG_FILES_UPDATE_HISTORY, 
+    this.ACTIVE_FAULT_CODES];
   activeStatusSlide = '';
 
   commandSelected: boolean = false;
@@ -184,8 +194,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   public expandedElement: any;
 
-  dtabs = ['Update', this.CONFIGURATION_FILES];
-  activeTab = 'Update';
+  dtabs = ['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE', this.CONFIGURATION_FILES];
+  activeTab = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE';
 
   dataSoftwareSource = [];
   softwareManifestDataSource = new MatTableDataSource<any>();
@@ -208,45 +218,45 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
   ];
 
-  softwareTabs = ['Update', 'Software Details'];
-  activeSoftwareTab = 'Update';
+  softwareTabs = ['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE', 'Software Details'];
+  activeSoftwareTab = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE';
   dataSoftwareContent = [];
   disableUpdateBtn = false;
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: '  DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
@@ -488,43 +498,43 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.selectedDeviceDetails = resp;
       this.commandList = [
         {
-          subTitle: 'Fault Status:',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FAULT_STATUS',
           title: this.selectedDeviceDetails.faultStatus,
           createdOn: this.selectedDeviceDetails.faultStatusAt,
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'ActiveFaultHistory'
         },
         {
-          subTitle: 'Latest Event:',
-          title: 'Event Code Hardware ID',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.LATEST_EVENT',
+          title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT_CODE_HARDWARE_ID',
           createdOn: new Date().toDateString(),
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'EventHistory'
         },
         {
-          subTitle: 'Device Groups:',
-          title: 'View Groups',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_GROUPS',
+          title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_GROUPS',
           createdOn: new Date().toDateString(),
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'DeviceGroupList'
         },
         {
-          subTitle: 'Latest Command:',
-          title: 'Command Code',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.LATEST_COMMAND',
+          title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_CODE',
           createdOn: new Date().toDateString(),
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'CommandHistory'
         },
         {
-          subTitle: 'Software Update Status:',
-          title: 'View Updates',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_UPDATE_STATUS',
+          title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_UPDATES',
           createdOn: new Date().toDateString(),
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'SoftwareUpdateHistory'
         },
         {
-          subTitle: 'Configuration Files Update Status:',
-          title: 'View Updates',
+          subTitle: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CONFIG_FILE_UPDATE_STATUS',
+          title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_UPDATES',
           createdOn: new Date().toDateString(),
           link: 'assets/img/Password_check_Icon.svg',
           eventname: 'ConfigurationTableUpdateHistory'
@@ -566,7 +576,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.showDefaultView = false;
     }
     if (item && item.eventname === 'CommandHistory') {
-      this.activeStatusSlide = 'Command History';
+      this.activeStatusSlide = this.COMMAND_HISTORY;
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;
@@ -574,48 +584,48 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.currentActiveTabIndex = 0;
     }
     if (item && item.eventname === 'EventHistory') {
-      this.activeStatusSlide = 'Event History';
+      this.activeStatusSlide = this.EVENT_HISTORY;
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;
       this.showDefaultView = false;
       this.currentActiveTabIndex = 1;
       setTimeout(() => {
-        this.selectedTab("Event History");
+        this.selectedTab(this.EVENT_HISTORY);
       }, 200);
 
     }
     if (item && item.eventname === 'ActiveFaultHistory') {
-      this.activeStatusSlide = 'Active Fault Codes';
+      this.activeStatusSlide = this.ACTIVE_FAULT_CODES;
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;
       this.showDefaultView = false;
       this.currentActiveTabIndex = 4;
       setTimeout(() => {
-        this.selectedTab("Active Fault Codes");
+        this.selectedTab(this.ACTIVE_FAULT_CODES);
       }, 200);
     }
     if (item && item.eventname === 'SoftwareUpdateHistory') {
-      this.activeStatusSlide = 'Software Update History';
+      this.activeStatusSlide = this.SOFTWARE_UPDATE_HISTORY;
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.showDefaultView = false;
       this.commandSelected = true;
       this.currentActiveTabIndex = 2;
       setTimeout(() => {
-        this.selectedTab("Software Update History");
+        this.selectedTab(this.SOFTWARE_UPDATE_HISTORY);
       }, 200);
     }
     if (item && item.eventname === 'ConfigurationTableUpdateHistory') {
-      this.activeStatusSlide = 'Configuration Files Update History';
+      this.activeStatusSlide = this.CONFIG_FILES_UPDATE_HISTORY;
       this.showDeviceMessage = false;
       this.showDeviceGroupsList = false;
       this.commandSelected = true;
       this.showDefaultView = false;
       this.currentActiveTabIndex = 3;
       setTimeout(() => {
-        this.selectedTab("Configuration Files Update History");
+        this.selectedTab(this.CONFIG_FILES_UPDATE_HISTORY);
       }, 200);
     }
   }
@@ -1406,7 +1416,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   
   
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);

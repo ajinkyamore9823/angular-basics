@@ -15,7 +15,7 @@
     border-bottom: 1px solid #7b7b7b;
     padding: 20px;
     width: 100%;">
-      Add New Node
+     {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_NEW_NODE' | translate }}
     </div>
     <div class="roles-select-body" style="padding: 20px;">
       <div style="    height: 70px;">
@@ -25,13 +25,13 @@
         font-size: 16px;
         line-height: 24px;
         color: #FFFFFF;
-        padding-bottom: 5px;">Property Name</label>
+        padding-bottom: 5px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_NAME' | translate }}</label>
         <mat-radio-group [(ngModel)]="selectedType" (change)="packageSelected($event)">
         <mat-radio-button style="
       padding-right: 20px;
-      padding-top: 7px;" [value]="keyvalue">Key Value</mat-radio-button>
+      padding-top: 7px;" [value]="keyvalue">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.KEY_VALUE' | translate }}</mat-radio-button>
       <mat-radio-button style="padding: 0px !important;
-      padding-right: 10px;" [value]="objectKey"> Object</mat-radio-button>
+      padding-right: 10px;" [value]="objectKey"> {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.OBJECT' | translate }}</mat-radio-button>
       </mat-radio-group>
       </div>
       <div>
@@ -39,8 +39,8 @@
         <label style="font-family: Work Sans;
         font-style: normal;font-size: 16px;
         line-height: 24px;
-        color: #FFFFFF;    padding-bottom: 5px;">Add Key</label>
-        <input placeholder="Enter key" [(ngModel)]="Name" style="padding: 8px 12px;
+        color: #FFFFFF;    padding-bottom: 5px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_KEY' | translate }}</label>
+        <input placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.KEY_PLACEHOLDER' | translate }}" [(ngModel)]="Name" style="padding: 8px 12px;
         border-radius: 8px;
         background: #202E38;
         border: 1px solid #7b7b7b;
@@ -53,8 +53,8 @@
         <label style="font-family: Work Sans;
         font-style: normal;font-size: 16px;
         line-height: 24px;
-        color: #FFFFFF;    padding-bottom: 5px;" *ngIf="selectedType === 'keyvalue'">Add Value</label>
-        <input placeholder="Enter value" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'" style="padding: 8px 12px;
+        color: #FFFFFF;    padding-bottom: 5px;" *ngIf="selectedType === 'keyvalue'">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_VALUE' | translate }}</label>
+        <input placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.VALUE_PLACEHOLDER' | translate }}" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'" style="padding: 8px 12px;
         border-radius: 8px;
         background: #202E38;
         border: 1px solid #7b7b7b;
@@ -69,16 +69,16 @@
 
   
       <button mat-flat-button [mat-dialog-close]="{}" color="secondary">
-        CANCEL
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.CANCEL' | translate }}
       </button>
       <span class="p-2"></span>
       <button mat-flat-button [disabled]="!(Name || Description)"
         [mat-dialog-close]="{nodeName: Name, nodeDescription: Description, selectedType: selectedType}" style="background-color: #2695DF;" *ngIf="selectedType === 'keyvalue'">
-        ADD
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD' | translate }}
       </button>
       <button mat-flat-button [disabled]="!(Name)"
         [mat-dialog-close]="{nodeName: Name, selectedType: selectedType}" style="background-color: #2695DF;" *ngIf="selectedType === 'object'">
-        ADD
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD' | translate }}
       </button>
     </div>
   </div>

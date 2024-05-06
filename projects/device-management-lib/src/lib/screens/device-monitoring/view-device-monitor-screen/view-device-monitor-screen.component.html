@@ -148,23 +148,23 @@
               </div>
             </div>
             <div class="p-2" style=" overflow: auto;">
-              <ng-container *ngIf="activeStatusSlide == 'Command History'">
+              <ng-container *ngIf="activeStatusSlide == COMMAND_HISTORY">
                 <lib-device-mon-cmd-hist></lib-device-mon-cmd-hist>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Event History'">
+              <ng-container *ngIf="activeStatusSlide == EVENT_HISTORY">
                 <lib-device-mon-event-hist></lib-device-mon-event-hist>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Software Update History'">
+              <ng-container *ngIf="activeStatusSlide == SOFTWARE_UPDATE_HISTORY">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Configuration Files Update History'">
+              <ng-container *ngIf="activeStatusSlide == CONFIG_FILES_UPDATE_HISTORY">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Active Fault Codes'">
+              <ng-container *ngIf="activeStatusSlide == ACTIVE_FAULT_CODES">
                 <lib-device-active-faults-hist #devActFaults></lib-device-active-faults-hist>
               </ng-container>
             </div>
@@ -222,9 +222,9 @@
                     <div class="container">       
                     <div class="list-item " *ngFor="let device of filteredContents || commandList">
                       <div class="row">
-                        <div (click)='deviceCardClick(device)' class="col-md-2 list-heading">{{ device.subTitle }}                          
+                        <div (click)='deviceCardClick(device)' class="col-md-2 list-heading">{{ device.subTitle | translate }}                          
                           </div>
-                        <div class="col-md-4 listing-head-data" style="margin-left: -2% ;">{{ device.title }}                          
+                        <div class="col-md-4 listing-head-data" style="margin-left: -2% ;">{{ device.title | translate }}                          
                         </div>
                         <div class="col-md-3 listing-timestamp">
                           {{ device.createdOn| date : 'MMM d, y, h:mm:ss a'}}

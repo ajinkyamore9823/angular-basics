@@ -26,12 +26,12 @@ export class DeviceMessageComponent implements OnInit {
   @Input() selectedDevice;
 
   messageTypeOptions = [
-    {value: 'applicationlogs', messageType: 'Application Logs'},
-    {value: 'configuration', messageType: 'Configuration Logs'},
-    {value: 'c3emetrics', messageType: 'C3E Metrics'},
+    {value: 'applicationlogs', messageType: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.APPLICATION_LOGS'},
+    {value: 'configuration', messageType: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CONFIGURATION_LOGS'},
+    {value: 'c3emetrics', messageType: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.C3E_METRICS'},
   ];
-  messageType = {value: 'applicationlogs', messageType: 'Application Logs'};
-  defaultMessageType = 'Application Logs';
+  messageType = {value: 'applicationlogs', messageType: 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.APPLICATION_LOGS'};
+  defaultMessageType = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.APPLICATION_LOGS';
   selectedMessageType = 'applicationlogs';
   fileDetails: any = [];
 
