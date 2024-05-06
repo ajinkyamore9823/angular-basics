@@ -1,6 +1,7 @@
 {
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "FLEET_OVERVIEW": "Fleet Overviewwww",
       "TOTAL_FLEET": "Total Fleets",
       "OVERVIEW": "Overview",
       "NO_FLEET_DATA": "No fleet data available.",
@@ -42,7 +43,10 @@
       "TRIP_COUNT_AND_DISTANCE": "Trip Count & Distance",
       "MONTH": "Month",
       "COST_IN_DOLLARS": "Cost in Dollars",
-      "STOP_TRACKING":"Stop Tracking"
+      "STOP_TRACKING": "Stop Tracking",
+      "PARAMS": "params",
+      "RAMAINING_LIFE": "remaining life %",
+      "VEHICLE_COUNT": "vehicle count"
     }
   },
   "USER_MANAGEMENT": {
