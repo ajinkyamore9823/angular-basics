@@ -21,7 +21,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div style="color: #FFFFFF; font-size: 16px; font-family: 'Helvetica Neue'; letter-spacing: 0.1px; line-height: 19px;">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div style="margin: 10px 4em;">
@@ -31,10 +31,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent">
-                  Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -62,11 +62,11 @@
               </div>
               <div style="margin-right: 2em;">
                 <div class="mb-2" style="color: #BBBDC0;font-size: 16px; font-family: 'Helvetica Neue Medium';letter-spacing: 0.1px;line-height: 19px;">
-                  SELECT SOFTWARE BUNDLE
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.SELET_SOFTWARE_BUNDLE' | translate }}
                 </div>
                 <p style="color: #BBBDC0;font-size: 12px; font-family: 'Helvetica Neue';letter-spacing: 0.07px;line-height: 14px;text-align: center;">
-                  Drag & drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a> your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.BROWSE' | translate }}</a> 
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.FILE_HERE' | translate }}
                 </p>
               </div>
             </div>

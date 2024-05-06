@@ -268,7 +268,7 @@
   <div class="listing" *ngIf="!showFilter">
     <div class="sort-wrapper">
       <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
-        <div>{{ key | translate }}</div>
+        <div>{{ key | translate }} </div>
         <div *ngIf="sortIndex == i"
           style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
           <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
