@@ -207,8 +207,13 @@
         "DEVICE_NAME_LABEL": "Device Name",
         "FAULT_STATUS_LABEL": "Fault Status",
         "CONNECTION_STATE_LABEL": "Connection State",
-        "STATUS": "Statusss",
-        "SOFTWARE_MANIFEST": "Software Manifest"
+        "STATUS": "Status",
+        "SOFTWARE_MANIFEST": "Software Manifest",
+        "DEVICE_PROPERTIES":"Device Properties",
+        "DEVICE_MANIFEST":"Device Manifest",
+        "CONFIGURATION_FILES":"Configuration Files",
+        "DEVICE_HIERARCHY": "Device Hierarchy",
+        "HARDWARE_COMPONENTS": "Hardware Components"
       },
       "STATUS": {
         "DEVICE_MESSAGES": "DEVICE MESSAGES",

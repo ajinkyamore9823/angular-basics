@@ -10,6 +10,7 @@ import { COMPONENT_STATE } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { timer, Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 declare let FullscreenControl;
 
@@ -19,6 +20,15 @@ declare let FullscreenControl;
   styleUrls: ['./view-device-monitor-screen.component.scss']
 })
 export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
+
+
+  STATUS = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS';
+  DEVICE_PROPERTIES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_PROPERTIES';
+  DEVICE_MANIFEST = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_MANIFEST';
+  DEVICE_HIERARCHY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_HIERARCHY';
+  CONFIGURATION_FILES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONFIGURATION_FILES';
+  SOFTWARE_MANIFEST = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SOFTWARE_MANIFEST';
+  HARDWARE_COMPONENTS = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.HARDWARE_COMPONENTS';
 
   subscription: Subscription;
   timer: any;
@@ -39,7 +49,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     private deviceResourceService: DeviceResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
     private packageVersionResourceService: PackageVersionResourceService,
-    private contentDataMappingResourceService: ContentDataMappingResourceService
+    private contentDataMappingResourceService: ContentDataMappingResourceService,
+    private translateService: TranslateService
   ) {
 
   }
@@ -64,7 +75,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   searchDevice: any; a
   listOptions = {
     sortKeys: ['title', 'faultStatus', 'connectionState'],
-    sortLabels: ['Device Name', 'Fault Status', 'Connection State'],
+    sortLabels: [
+      'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_NAME_LABEL',
+      'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.FAULT_STATUS_LABEL',
+      'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONNECTION_STATE_LABEL'
+    ],
     list: [{}],
     onSelectItem: this.selectSidebarItem.bind(this),
     paginationEnabled: true
@@ -77,7 +92,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     createBtn: false,
     cancleBtn: false,
     refreshBtn: true,
-    tabs: ['Status', 'Device Properties', 'Device Manifest'],
+    tabs: [
+      this.STATUS,
+      this.DEVICE_PROPERTIES,
+      this.DEVICE_MANIFEST
+    ],
     // tabs: ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files', 'Device Hierarchy'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
@@ -103,9 +122,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
 
   activeSlide: string;
-  tabs: string[] = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files', 'Device Hierarchy'];
+  tabs: string[] = [
+    this.STATUS,
+    this.DEVICE_PROPERTIES,
+    this.DEVICE_MANIFEST,
+    this.CONFIGURATION_FILES,
+    this.DEVICE_HIERARCHY
+  ];
 
-  deviceConfigurationTabs = ['Software Manifest', 'Hardware Components'];
+  deviceConfigurationTabs = [this.SOFTWARE_MANIFEST, this.HARDWARE_COMPONENTS];
   activeDeviceConfSlide: string;
 
   keyStatusTabs = ['Application Keys', 'p2PEKeys', 'Closed Loop Keys'];
@@ -159,13 +184,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
 
   public expandedElement: any;
 
-  dtabs = ['Update', 'Configuration Files'];
+  dtabs = ['Update', this.CONFIGURATION_FILES];
   activeTab = 'Update';
 
   dataSoftwareSource = [];
   softwareManifestDataSource = new MatTableDataSource<any>();
   hardwareManifestDataSource = [];
   selectedCustomerSubscription: Subscription;
+  translateSubscription: Subscription;
 
   softwareColumns = ['CAMPAIGN NAME AND ID', 'UPDATE STATUS', 'TIMESTAMP', '#'];
   updateSoftwareItems = [{
@@ -239,26 +265,26 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
   refreshContent() {
-    if (!this.activeSlide || this.activeSlide === '' || this.activeSlide === 'Status') {
+    if (!this.activeSlide || this.activeSlide === '' || this.activeSlide === this.STATUS) {
       this.selectSidebarItem(this.selectedDevice);
       this.activeSlide = this.tabs[0];
       this.Breadcrumb = this.tabs[0];
       this.activeStatusSlide = '';
-    } else if (this.activeSlide === 'Device Properties') {
+    } else if (this.activeSlide === this.DEVICE_PROPERTIES) {
       this.selectSidebarItem(this.selectedDevice);
       setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
 
     } else if (this.activeSlide === 'Device Manifest') {
-      if (this.activeDeviceConfSlide === "Software Manifest") {
-        this.selectDeviceConfigurationTab('Software Manifest');
+      if (this.activeDeviceConfSlide === this.SOFTWARE_MANIFEST) {
+        this.selectDeviceConfigurationTab(this.SOFTWARE_MANIFEST);
       } else {
-        this.selectDeviceConfigurationTab('Hardware Components');
+        this.selectDeviceConfigurationTab(this.HARDWARE_COMPONENTS);
       }
 
 
-    } else if (this.activeSlide === 'Configuration Files') {
+    } else if (this.activeSlide === this.CONFIGURATION_FILES) {
       this.afterTabSelected(this.activeSlide);
 
     }
@@ -271,11 +297,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.commandSelected = false;
     this.showDefaultView = true;
     this.deviceGroupDevice = false;
-
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.activeSlide = 'Status';
+      this.activeSlide = this.STATUS;
       this.showFilter = false;
       this.showMap = false;
       let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
@@ -614,17 +639,22 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
   createBreadcrumb(Breadcrumb, activeStatusSlide) {
+
+    let updatedBreadcrumb = '';
+    this.translateSubscription = this.translateService.get(Breadcrumb).subscribe((translateRes: string) => {
+      updatedBreadcrumb = translateRes;
+    })
     if (activeStatusSlide) {
       return `Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`;
     }
-    return `Device Monitoring > ${Breadcrumb}`;
+    return `Device Monitoring > ${updatedBreadcrumb}`;
   }
 
   afterTabSelected(tab: string) {
     this.activeStatusSlide = null;
     this.activeSlide = tab;
     this.Breadcrumb = tab;
-    if (tab === "Status") {
+    if (tab === this.STATUS) {
       this.showDeviceGroupsList = false;
       this.showDeviceMessage = false;
       this.commandSelected = false;
@@ -634,13 +664,13 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.loadMap();
       }, 200);
     }
-    if ('Device Properties' === this.activeSlide) {
+    if (this.DEVICE_PROPERTIES === this.activeSlide) {
       this.activeStatusSlide = null;
       setTimeout(() => {
         this.initJSONEditor();
       }, 1000);
     }
-    if ('Configuration Files' === this.activeSlide) {
+    if (this.CONFIGURATION_FILES === this.activeSlide) {
       this.configTablesDataSource = [];
       const l = [];
       this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'CONFIG', 0, 1000).subscribe(resp => {
@@ -1330,6 +1360,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       this.subscription.unsubscribe();
     }
     this.selectedCustomerSubscription.unsubscribe();
+    this.translateSubscription.unsubscribe();
   }
 
   getNeighbouringDevices() {
