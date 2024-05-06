@@ -55,24 +55,28 @@
   },
   "ROLE_MANAGEMENT": {
     "DASHBOARD": {
-      "CREATE_ROLE" : "",
-      "EDIT_ROLE" : ""
+      "CREATE_ROLE": "Crear Rol",
+      "EDIT_ROLE": "Editar Rol"
     },
     "CREATE_ROLE": {
-      "ROLE_NAME" : "",
-      "ASSIGN_PRIVILAGES" : "",
-      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "",
-      "CREATE_ROLE" : "",
-      "CANCEL" : "",
-      "NEW_ROLE" : ""
+      "ROLE_NAME": "Nombre del Rol",
+      "ASSIGN_PRIVILAGES": "Asignar Privilegios",
+      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES": "Duplicar privilegios de roles existentes",
+      "CREATE_ROLE": "Crear Rol",
+      "CANCEL": "Cancelar",
+      "NEW_ROLE": "Nuevo Rol",
+      "UNABLE_TO_CREATE_NEW_ROLE": "No se puede crear un nuevo rol",
+      "ROLE_NAME_EXISTS": "¡El nombre del rol ya existe!"
     },
     "EDIT_ROLE": {
-      "ROLE_NAME" : "",
-      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "",
-      "ASSIGN_PRIVILAGES" : "",
-      "SAVE" : "",
-      "CANCEL" : "",
-      "EDIT_ROLE" : ""
+      "ROLE_NAME": "Nombre del Rol",
+      "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES": "Duplicar privilegios de roles existentes",
+      "ASSIGN_PRIVILAGES": "Asignar Privilegios",
+      "SAVE": "Guardar",
+      "CANCEL": "Cancelar",
+      "EDIT_ROLE": "Editar Rol",
+      "UNABLE_TO_CREATE_NEW_ROLE": "No se puede crear un nuevo rol",
+      "ROLE_NAME_EXISTS": "¡El nombre del rol ya existe!"
     }
   },
   "DEVICE_MANAEMENT": {
