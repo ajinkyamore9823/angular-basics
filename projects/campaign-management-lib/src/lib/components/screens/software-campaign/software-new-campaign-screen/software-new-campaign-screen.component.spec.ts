@@ -34,7 +34,8 @@ describe('SoftwareNewCampaignScreenComponent', () => {
 
     const dialogDataStub = () => ({});
     const intercomServiceStub = () => ({
-      getISub: string => ({ subscribe: f => f({}) })
+      // getISub: string => ({ subscribe: f => f({}) }),
+      getISub: () => of({ customerId: 'test-customer-id' })
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],

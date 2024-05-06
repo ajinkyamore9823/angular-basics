@@ -71,6 +71,7 @@ describe('UploadTablePackagesComponent', () => {
       parseFileData: (fileList, arg) => ({ subscribe: f => f({}) })
     });
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       setSelectedModule: string => ({}),
       showToaster: (string, string1, wARNING) => ({}),
       model: { customerId: {} }
