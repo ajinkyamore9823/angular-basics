@@ -131,6 +131,7 @@
     "CUSTOMER_DETAILS":{
       "NEW_CUSTOMER":"",
       "CUSTOMER_NAME":"",
+      "CUSTOMER_DETAILS":"",
       "USERS": "",
       "DEVICES":"",
       "EMAIL": "",
@@ -181,7 +182,10 @@
       "CUSTOMER_NAME":"",
       "EMAIL_ID":"",
       "PHONE":"",
-      "LOCATION":""
+      "LOCATION":"",
+      "NEW_CUSTOMER":"",
+      "CREATE_CUSTOMER":"",
+      "CANCEL":""
     },
     "NEW_CUSTOMER_PACKAGE_SCREEN":{
       "UPLOAD_AN_ATTACHMENT":"",
@@ -208,9 +212,45 @@
     }
   },
   "DRIVER_MANAGEMENT": {
-    "DASHBOARD": {},
-    "DRIVER_HISTORY": {},
-    "DRIVER_DETAILS": {}
+    "DASHBOARD": {
+      "VEHICLE_REGISTRATION":"",
+      "FAULTS":"",
+      "DATE_TIME":"",
+      "INFORMATION":"",
+      "ALERTS":"",
+      "TRIPS":"",
+      "TOTAL_DISTANCE":"",
+      "ROW_PER_PAGE":"",
+      "TRIP_DISTANCE":"",
+      "TRIP_VEHICLE":"",
+      "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE":"",
+      "TRIP_":""
+    },
+    "DRIVER_HISTORY": {
+      "TRIPS":"",
+      "VEHICLES":"",
+      "FAULTS":"",
+      "ALERTS":"",
+      "KM":"",
+      "/10_SCORE":"",
+      "NAME":"",
+      "ROLE":"",
+      "DRIVER_SCORE_BREAKUP":""
+    },
+    "DRIVER_DETAILS": {
+      "THIS_MONTH":"",
+      "THIS_WEEK":"",
+      "PAST_6_MONTHS":"",
+      "DRIVER_NAME":"",
+      "CUSTOMER":"",
+      "ROLE":"",
+      "EMAIL":"",
+      "PHONE":"",
+      "ACCOUNT_STATUS":"",
+      "DATE_OF_CREATION":"",
+      "DRIVER_HISTORY":"",
+      "DRIVER_DETAILS":""
+        }
   },
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {

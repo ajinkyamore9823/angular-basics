@@ -131,6 +131,7 @@
     "CUSTOMER_DETAILS":{
       "NEW_CUSTOMER":"New Customer",
       "CUSTOMER_NAME":"Customer Name",
+      "CUSTOMER_DETAILS":"Customer Details",
       "USERS": "Users",
       "DEVICES":"Devices",
       "EMAIL": "Email",
@@ -181,7 +182,10 @@
       "CUSTOMER_NAME":"Customer Name",
       "EMAIL_ID":"Email ID",
       "PHONE":"Phone",
-      "LOCATION":"Location"
+      "LOCATION":"Location",
+      "NEW_CUSTOMER":"New Customer",
+      "CREATE_CUSTOMER":"Create Customer",
+      "CANCEL":"Cancel"
     },
     "NEW_CUSTOMER_PACKAGE_SCREEN":{
       "UPLOAD_AN_ATTACHMENT":"Upload an attachment",
@@ -208,9 +212,45 @@
     }
   },
   "DRIVER_MANAGEMENT": {
-    "DASHBOARD": {},
-    "DRIVER_HISTORY": {},
-    "DRIVER_DETAILS": {}
+    "DASHBOARD": {
+      "VEHICLE_REGISTRATION":"VEHICLE REGISTRATION",
+      "FAULTS":"FAULTS",
+      "DATE_TIME":"DATE TIME",
+      "INFORMATION":"INFORMATION",
+      "ALERTS":"ALERTS",
+      "TRIPS":"TRIPS",
+      "TOTAL_DISTANCE":"TOTAL DISTANCE",
+      "ROW_PER_PAGE":"Row Per Page",
+      "TRIP_DISTANCE":"Trip Distance",
+      "TRIP_VEHICLE":"Trip Vehicle",
+      "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE":"No trip data found for selected vehicle",
+      "HARSH_BREAKING":"Harsh Braking"
+    },
+    "DRIVER_HISTORY": {
+      "TRIPS":"Trips",
+      "VEHICLES":"Vehicles",
+      "FAULTS":"Faults",
+      "ALERTS":"Alerts",
+      "KM":"km",
+      "/10_SCORE":"/10 Score",
+      "NAME":"Name",
+      "ROLE":"Role",
+      "DRIVER_SCORE_BREAKUP":"Driver Score Breakup"
+    },
+    "DRIVER_DETAILS": {
+      "THIS_MONTH":"This Month",
+      "THIS_WEEK":"This Week",
+      "PAST_6_MONTHS":"Past 6 months",
+      "DRIVER_NAME":"Driver Name",
+      "CUSTOMER":"Customer",
+      "ROLE":"Role",
+      "EMAIL":"Email",
+      "PHONE":"Phone",
+      "ACCOUNT_STATUS":"Account Status",
+      "DATE_OF_CREATION":"Date of Creation",
+      "DRIVER_HISTORY":"Driver History",
+      "DRIVER_DETAILS":"Driver Details"
+        }
   },
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {

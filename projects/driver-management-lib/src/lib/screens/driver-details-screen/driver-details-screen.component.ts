@@ -18,7 +18,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   searchModel = '';
   selectedUser: any;
   selectedDriver:any;
-  activeSlide = 'Driver History';
+  activeSlide = 'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY';
   timeSlot = 'WEEK';
   activeOption : DriverDetailsOptions = DriverDetailsOptions.SCORE;
   editPageOpen: boolean = false;
@@ -43,7 +43,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   // @ViewChild('userSet') userSet : any;
   listOptions = {
     sortKeys: ['firstName', 'userRoles'],
-    sortLabels: ['Name', 'Role'],
+    sortLabels: ['DRIVER_MANAGEMENT.DRIVER_HISTORY.NAME', 'DRIVER_MANAGEMENT.DRIVER_HISTORY.ROLE'],
     list: [],
     onSelectItem: this.onSelectedItem.bind(this),
     paginationEnabled: true
@@ -52,7 +52,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   mainContentOptions = {
     createBtn: 'Edit Driver',
     cancleBtn: 'New Driver',
-    tabs: ['Driver History','Driver Details'],
+    tabs: ['DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY','DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_DETAILS'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
