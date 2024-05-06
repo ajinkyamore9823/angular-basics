@@ -41,7 +41,9 @@ describe('NewCustomerScreenComponent', () => {
     });
     const errorHandlingServiceStub = () => ({});
     const userResourceServiceStub = () => ({
-      createCustomerUsingPOST: requestObj => ({ subscribe: f => f({}) })
+      createCustomerUsingPOST: requestObj => ({ subscribe: f => f({}) }),
+      getSpecificDetailsForCustomerUsingGET: userId => ({ subscribe: f => f({ content: [] }) }),
+      updateUserCustomerUsingPUT: (assignCustomerDTO, userId) => ({ subscribe: f => f({}) })
     });
     
     const routerStub = () => ({ navigate: array => ({}) });
@@ -70,6 +72,7 @@ describe('NewCustomerScreenComponent', () => {
       phoneNumber: new FormControl('', Validators.required),
       location: new FormControl('', Validators.required)
     });
+    component.loggedUser = { id: 'user123' }; // Mocked logged in user
   });
 
   it('can load instance', () => {
