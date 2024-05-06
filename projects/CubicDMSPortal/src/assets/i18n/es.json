@@ -1,6 +1,7 @@
 {
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "FLEET_OVERVIEW": "Resumen de Flota",
       "TOTAL_FLEET": "Flotas Totales",
       "OVERVIEW": "Visión General",
       "NO_FLEET_DATA": "No hay datos de flota disponibles.",
