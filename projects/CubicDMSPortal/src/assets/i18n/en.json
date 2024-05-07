@@ -474,6 +474,8 @@
     "NO_DEVICE_FOUND": "No Devices Found with Selected Filter ",
     "OPERATIONAL_STATUS_LABEL": " Operational Status:",
     "FAULT_CODE_LABEL": "Fault Code:",
-    "PENDING": "Pending"
-    }
+    "PENDING": "Pending",
+    "SELECT": "Select",
+    "SEARCH": "Search"
+  }
 }
