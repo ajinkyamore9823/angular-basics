@@ -4,6 +4,9 @@ import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
+import { of } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
 
 describe('SharedTableComponent', () => {
   let component: SharedTableComponent;
@@ -17,6 +20,14 @@ describe('SharedTableComponent', () => {
       getDeviceTypesUsingGET: (number, number1) => ({ subscribe: f => f({}) })
     });
     const errorHandlingServiceStub = () => ({});
+    const matDialogStub = () => ({});
+    const routerStub = () => ({
+      navigateByUrl: string => ({}),
+      navigate: array => ({})
+    });
+    const activatedRouteStub = () => ({
+      queryParams: { subscribe: f => f({}) }
+    });
     TestBed.configureTestingModule({
       imports: [FormsModule],
       schemas: [NO_ERRORS_SCHEMA],
@@ -26,7 +37,11 @@ describe('SharedTableComponent', () => {
           provide: DeviceTypeControllerService,
           useFactory: deviceTypeControllerServiceStub
         },
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub }
+        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: Router, useFactory: routerStub },
+        { provide: ActivatedRoute, useFactory: activatedRouteStub },
+
       ]
     });
     fixture = TestBed.createComponent(SharedTableComponent);
