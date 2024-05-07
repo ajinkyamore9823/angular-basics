@@ -6,7 +6,7 @@
         [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"  (tabValue)="checkTabAfterValue($event)">
       </app-scrollabel-tabs >
 
-      <div *ngIf="activeTab === 'Device Details'">
+      <div *ngIf="activeTab === DEVICE_DETAILS">
         <form [formGroup]="newDeviceForm"  (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
           <div style="padding: 20px 0;">
@@ -15,8 +15,8 @@
                 style="margin-top: 1em; height: 44px; width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Device Group Name <span style="color: red;">*</span></label>
-                <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
+                <label for="email">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME' | translate}} <span style="color: red;">*</span></label>
+                <input placeholder="{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_PLACEHOLDER' | translate}}" formControlName="deviceTypeName" id="deviceTypeName"
                   class="form-control" type="text" autocomplete="off"  >
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
@@ -35,9 +35,9 @@
                 style="margin-top: -2em; height: 44px; width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Device Group Description <span style="color: red;">*</span></label>
+                <label for="email">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GEROUP_DESCRIPTION' | translate}} <span style="color: red;">*</span></label>
                 <div class="textarea-wrapper">
-                  <input [(ngModel)]="value" placeholder="Enter Device Group Description"
+                  <input [(ngModel)]="value" placeholder="{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_PLACEHOLDER' | translate}}"
                     (ngModelChange)="valueChange(value)"
                     formControlName="deviceGroupDescription" id="deviceGroupDescription" class="form-control"
                     autocomplete="off" type="text">
@@ -61,8 +61,8 @@
                 style="margin-top: 1em;  height: 44px; width: 22px;">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="phone">Device Groups Count:</label>
-                <div class="mt-1">0</div>
+                <label for="phone">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUPS_COUNT' | translate}}</label>
+                <div class="mt-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.COUNT_0' | translate}}</div>
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@
       </div>
 
 
-      <div *ngIf="activeTab === 'Select Devices'">
+      <div *ngIf="activeTab === SELECT_DEVICES">
         <div class="">
           <div style="position: relative;">
             <!-- <div style="position: absolute;left: 3em;top: -5.5em;">
@@ -113,7 +113,7 @@
                     <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                       <div
                         style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                        Device Type</div>
+                        {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_TYPE' | translate}}</div>
                       <app-dropdown #dgnDeviceType style="display: block; width: 100%;font-size: 16px;" [options]="deviceTypes" [key]="'deviceType'"
                         (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType" >
                       </app-dropdown>
@@ -122,13 +122,13 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Connection Status</div>
+                          {{'COMMON.CONNECTION_STATUS' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Connection Status
+                          {{'COMMON.CONNECTION_STATUS_FILTER' | translate}}
                         </p>
                         <app-dropdown #dgnConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
                           [key]="'status'" (afterSelected)="afterSelectingConnection($event)"
-                          [value]="selectedConnectionStatus" [label]="connectionLabel">
+                          [value]="selectedConnectionStatus" [label]="(connectionLabel | translate)">
                         </app-dropdown>
                         <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
                           <div>
@@ -163,7 +163,7 @@
                         </app-dropdown>
                       </div>
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-                        *ngIf="faultSelectionType === 'Select Fault Code'">
+                        *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           {{faultSelectionType}}</div>
@@ -171,7 +171,7 @@
                           Filter the Device List based on the Fault Status
                         </p>
 
-                        <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
+                        <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'"
                           [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
                           [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
                           (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
@@ -391,11 +391,11 @@
                           <div class="menu-option-wrapper" *ngIf="showMenu " style="width: auto;position: absolute;top: 37px;">
                             <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                               <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                option['key'] }}</button>
+                                option['key']  | translate}}</button>
                             </div>
                             <ng-template #showSimpleOptions>
                               <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                option }}</button>
+                                option | translate}}</button>
                             </ng-template>
                           </div>
                         </div>
