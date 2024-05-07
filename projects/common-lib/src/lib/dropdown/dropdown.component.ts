@@ -30,7 +30,7 @@ export class DropdownComponent implements OnInit {
       if (this.value) {
         this.label = this.value;
       } else {
-        this.label = 'Select';
+        this.label = 'COMMON.SELECT';
       }
     }
     
@@ -55,7 +55,7 @@ export class DropdownComponent implements OnInit {
   }
 
   resetLabel(){
-    this.label = 'Select';
+    this.label = 'COMMON.SELECT';
   }
 
   setValue(option) {

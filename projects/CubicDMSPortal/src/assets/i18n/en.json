@@ -553,6 +553,8 @@
     "FORM_VALIDATION_FAILED": "Form validation failed",
     "ENTER_VALID_DATA": "Please enter valid data for input fields",
     "NO_DEVICES_SELECTED": "No devices selected",
-    "SELECT_DEVICES_MESSAGE": "Please select devices"
-    }
+    "SELECT_DEVICES_MESSAGE": "Please select devices",
+    "SELECT": "Select",
+    "SEARCH": "Search"
+  }
 }

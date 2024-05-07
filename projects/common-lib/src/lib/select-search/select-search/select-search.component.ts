@@ -63,7 +63,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       if (this.value) {
         this.selectedLabel = this.value;
       } else {
-        this.selectedLabel = 'Select';
+        this.selectedLabel = 'COMMON.SELECT';
       }
     }
 
@@ -84,7 +84,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
 
       this.onSearch('', this.key);
       if (this.optionArray.length === 0) {
-        this.selectedLabel = 'Select';
+        this.selectedLabel = 'COMMON.SELECT';
         this.selectedOptionArr = [];
       } else {
         let newlySelectedArr = []
@@ -96,7 +96,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
           }
         })
         this.selectedOptionArr = newlySelectedArr
-        this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'Select';
+        this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'COMMON.SELECT';
       }
       
       this.checkIfAllSelected();
@@ -146,7 +146,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       }
     });
     str2 = str2 ? str2 : 'Select';
-    this.selectedLabel = count ? `${count} ${this.dropdownName} selected` : 'Select';
+    this.selectedLabel = count ? `${count} ${this.dropdownName} selected` : 'COMMON.SELECT';
     obj.key = str2;
     obj.value = str1;
     this.isSelectAll = count === this.options.length ? true : false;

@@ -1,6 +1,6 @@
 <div #menu style="position: relative;">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div class="dropdownLabel">{{ (dropdownName | translate) === 'Data View' || (dropdownName | translate) === 'Column View'|| (dropdownName | translate) == 'Select Properties' ? (dropdownName | translate) : selectedLabel }}</div>
+    <div class="dropdownLabel">{{ (dropdownName | translate) === ('DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW' | translate) || (dropdownName | translate) === 'Column View'|| (dropdownName | translate) == 'Select Properties' ? (dropdownName | translate) : (selectedLabel | translate) }}</div>
     <mat-icon [ngStyle]="{'color': '#7b7b7b', 'font-weight': '600'}">expand_more</mat-icon>
   </div>
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch &&isCheckbox" >
