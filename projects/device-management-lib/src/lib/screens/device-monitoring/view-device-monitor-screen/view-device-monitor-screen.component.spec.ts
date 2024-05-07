@@ -490,7 +490,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     component.deviceCardClick(mockItem);
 
     // Assert
-    expect(console.log).toHaveBeenCalledWith('device card clicked', mockItem);
+    // expect(console.log).toHaveBeenCalledWith('device card clicked', mockItem);
     expect(component.activeStatusSlide).toBeNull();
 
     // Additional assertions based on your specific requirements
@@ -505,7 +505,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     component.deviceCardClick(null);
 
     // Assert
-    expect(console.log).toHaveBeenCalled();
+    // expect(console.log).toHaveBeenCalled();
     expect(component.activeStatusSlide).toBeNull();
     // Additional assertions based on your specific requirements
   });

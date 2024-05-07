@@ -16,7 +16,7 @@ import { PackageDataResourceService } from 'api-lib';
 import { NewPackagesScreenComponent } from './new-packages-screen.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 import * as service from 'azure-maps-rest';
 
 describe('NewPackagesScreenComponent', () => {
@@ -70,6 +70,7 @@ describe('NewPackagesScreenComponent', () => {
       parseFileData: (fileList, arg) => ({ subscribe: f => ({}) })
     });
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       setSelectedModule: string => ({}),
       showToaster: (string, string1, wARNING) => ({}),
       model: { selectedCustomer: { customerId: {} } }
@@ -122,6 +123,7 @@ describe('NewPackagesScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewPackagesScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     component.child = {
       showC: false
     };
@@ -490,6 +492,12 @@ it('should perform actions after the tab is selected in afterTabSelected', () =>
   
   component.afterTabSelected();
 
+});
+
+it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+  spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+  fixture.destroy();
+  expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
 });
 
 

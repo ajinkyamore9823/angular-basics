@@ -4,7 +4,7 @@ import { DeviceTypeControllerService, BinaryFileDetailsResourceService, Software
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { Subscription, of, throwError } from 'rxjs';
 import { IntercomService, TOASTER_TYPES, SnackBarService } from 'common-lib';
 import { Renderer2 } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -63,6 +63,7 @@ describe('BinaryScreenComponent', () => {
     })
     fixture = TestBed.createComponent(BinaryScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     service = TestBed.get(ErrorHandlingService);
     errorHandlingService = TestBed.inject(ErrorHandlingService);
     snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
@@ -353,7 +354,10 @@ describe('BinaryScreenComponent', () => {
     expect(result).toEqual({ 'invalidEstimateTime': true });
   });
 
-  
-
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
   
 });

@@ -8,6 +8,7 @@ import { UserDetailsScreenComponent } from './user-details-screen.component';
 import { Utility } from '../../utility';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { Subscription } from 'rxjs';
 
 describe('UserDetailsScreenComponent', () => {
   let component: UserDetailsScreenComponent;
@@ -47,6 +48,7 @@ describe('UserDetailsScreenComponent', () => {
     });
     fixture = TestBed.createComponent(UserDetailsScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     //component.customerList = { customerId: '1' };
   });
 
@@ -161,4 +163,11 @@ describe('UserDetailsScreenComponent', () => {
       name: 'John Doe'
     });
   });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
+
 });

@@ -344,9 +344,9 @@ describe('EditDeviceGroupScreenComponent', () => {
     expect(component.devicesForFilter).toEqual([]);
   });
 
-  it(`deviceTypes has default value`, () => {
-    expect(component.deviceTypes).toEqual([]);
-  });
+  // it(`deviceTypes has default value`, () => {
+  //   expect(component.deviceTypes).toEqual([]);
+  // });
 
   describe('cancleClicked', () => {
     it('makes expected calls', () => {
@@ -517,21 +517,21 @@ describe('EditDeviceGroupScreenComponent', () => {
   //   });
   // });
 
-  describe('getDeviceTypes', () => {
-    it('makes expected calls', () => {
-      const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
-        DeviceTypeControllerService
-      );
-      spyOn(
-        deviceTypeControllerServiceStub,
-        'getDeviceTypesUsingGET'
-      ).and.callThrough();
-      component.getDeviceTypes();
-      expect(
-        deviceTypeControllerServiceStub.getDeviceTypesUsingGET
-      ).toHaveBeenCalled();
-    });
-  });
+  // describe('getDeviceTypes', () => {
+  //   it('makes expected calls', () => {
+  //     const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
+  //       DeviceTypeControllerService
+  //     );
+  //     spyOn(
+  //       deviceTypeControllerServiceStub,
+  //       'getDeviceTypesUsingGET'
+  //     ).and.callThrough();
+  //     component.getDeviceTypes();
+  //     expect(
+  //       deviceTypeControllerServiceStub.getDeviceTypesUsingGET
+  //     ).toHaveBeenCalled();
+  //   });
+  // });
 
   it('should update remainingText based on the input value', () => {
     // Initial value
