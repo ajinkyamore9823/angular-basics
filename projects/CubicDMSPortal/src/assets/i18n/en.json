@@ -250,7 +250,11 @@
         "DEVICE_GROUP_NAME_ERROR": "device group name",
         "DEVICE_GROUP_DESCRIPTION_ERROR": "device group description"
       },
-      "EDIT_GROUP": {}
+      "EDIT_GROUP": {
+        "NEXT": "NEXT",
+        "CANCEL": "Cancel",
+        "EDIT_GROUP": "Edit Group"
+      }
     },
     "DEVICE_MONITORING": {
       "DASHBOARD": {
@@ -554,9 +558,21 @@
     "ENTER_VALID_DATA": "Please enter valid data for input fields",
     "NO_DEVICES_SELECTED": "No devices selected",
     "SELECT_DEVICES_MESSAGE": "Please select devices",
-    "SELECT": "Select",
-    "SEARCH": "Search",
-    "SELECT_DEVICE_TYPE_ERROR": "lease select Device Type",
-    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filtering"
+    "SELECT": "Selectt",
+    "SEARCH": "Searchh",
+    "SELECT_DEVICE_TYPE_ERROR": "Please select Device Type",
+    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filtering",
+    "DEVICE_SELECTED": "Device Selected",
+    "DEVICES_SELECTED": "Devices Selected",
+    "OUT_OF": "out of",
+    "VIEW_SELECTED": "View Selected",
+    "FILTER": "Filter",
+    "SORT_BY": "Sort by",
+    "DATA_VIEW": "Data View",
+    "SELECT_MAX_2": "Select max 2 properties",
+    "SELECTED_DEVICES": "selected devices",
+    "CLOSE": "close",
+    "PLEASE_SELECT": "Please select View Devices & Device Type filters to view the device list.",
+    "DEVICES_FOUND": "devices found"
   }
 }

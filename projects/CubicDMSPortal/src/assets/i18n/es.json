@@ -202,7 +202,11 @@
         "DEVICE_GROUP_NAME_ERROR": "device group nameee",
         "DEVICE_GROUP_DESCRIPTION_ERROR": "device group descriptionnn"
       },
-      "EDIT_GROUP": {}
+      "EDIT_GROUP": {
+        "NEXT": "NEXTtt",
+        "CANCEL": "Cancelll",
+        "EDIT_GROUP": "Edit Grouppp"
+      }
     },
     "DEVICE_MONITORING": {
       "DASHBOARD": {
@@ -490,6 +494,24 @@
     "SELECT": "Seleccionar",
     "SEARCH": "Buscar",
     "SELECT_DEVICE_TYPE_ERROR": "Please select Device Typeee",
-    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filteringgg"
+    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filteringgg",
+    "DEVICE_SELECTED": "Device Selecteddd",
+    "DEVICES_SELECTED": "Devices Selecteddd",
+    "OUT_OF": "out offf",
+    "VIEW_SELECTED": "View Selecteddd",
+    "FILTER": "Filterrr",
+    "SORT_BY": "Sort byyy",
+    "DATA_VIEW": "Data Viewww",
+    "SELECT_MAX_2": "Select max 2 propertiesss",
+    "SELECTED_DEVICES": "selected devicesss",
+    "CLOSE": "closeee",
+    "PLEASE_SELECT": "Please select View Devices & Device Type filters to view the device listtt.",
+    "DEVICES_FOUND": "devices founddd",
+    "FILL_MISSING_DETAILS": "Please fill missing detailsss",
+    "FILL_INFO_FOR": "Please fill information forrr",
+    "FORM_VALIDATION_FAILED": "Form validation faileddd",
+    "ENTER_VALID_DATA": "Please enter valid data for input fieldsss",
+    "NO_DEVICES_SELECTED": "No devices selecteddd",
+    "SELECT_DEVICES_MESSAGE": "Please select devicesss"
   }
 }
