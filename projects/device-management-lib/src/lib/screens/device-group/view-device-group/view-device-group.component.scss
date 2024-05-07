@@ -968,9 +968,7 @@
 
 #left,
 #right {
-  flex-grow: 1;
-  color: #fff;
-  
+  flex-grow: 1;  
 }
 .menu-btn {
   background-color: transparent !important;
@@ -1017,13 +1015,21 @@
 
 
 .monitor-card{
- background-color:  #293746 !important
+ background-color:  #13496d !important;
+  color: #fff;
 }
 .disconnected-monitor-card{
- background-color:  rgba(69,69,69,0.5) !important
+ background-color:  rgba(88,85,88,.6) !important;
+ color: #a9a9a9 !important;
+
 }
 .active-monitor-card{
-  background-color: #135686!important;
+  background-color: #006ab7!important;
+  color: #fff ;
+}
+
+.top-padding{
+  padding: 10px 0;
 }
 
 // ::ng-deep .mat-flat-button.mat-primary{
