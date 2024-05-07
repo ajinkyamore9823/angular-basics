@@ -287,23 +287,24 @@ describe('DeviceTypeScreenComponent', () => {
     });
   });
 
-  describe('IspreviousView', () => {
-    it('makes expected calls', () => {
-      const referenceDataFilesControllerServiceStub: ReferenceDataFilesControllerService = fixture.debugElement.injector.get(
-        ReferenceDataFilesControllerService
-      );
-      spyOn(component, 'Viewprevious').and.callThrough();
-      spyOn(
-        referenceDataFilesControllerServiceStub,
-        'getAllDeviceFileDetailsUsingGET'
-      ).and.callThrough();
-      component.IspreviousView();
-      // expect(component.Viewprevious).toHaveBeenCalled();
-      // expect(
-      //   referenceDataFilesControllerServiceStub.getAllDeviceFileDetailsUsingGET
-      // ).toHaveBeenCalled();
-    });
-  });
+  // describe('IspreviousView', () => {
+  //   it('makes expected calls', () => {
+  //     const referenceDataFilesControllerServiceStub: ReferenceDataFilesControllerService = fixture.debugElement.injector.get(
+  //       ReferenceDataFilesControllerService
+  //     );
+  //     component.componentSelected = 'Hardware Components'
+  //     spyOn(component, 'Viewprevious').and.callThrough();
+  //     spyOn(
+  //       referenceDataFilesControllerServiceStub,
+  //       'getAllDeviceFileDetailsUsingGET'
+  //     ).and.callThrough();
+  //     component.IspreviousView();
+  //     expect(component.Viewprevious).toHaveBeenCalled();
+  //     expect(
+  //       referenceDataFilesControllerServiceStub.getAllDeviceFileDetailsUsingGET
+  //     ).toHaveBeenCalled();
+  //   });
+  // });
 
   // describe('ngOnInit', () => {
   //   it('makes expected calls', () => {

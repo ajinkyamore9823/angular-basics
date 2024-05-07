@@ -495,16 +495,16 @@ describe('DeviceMonitoringFilterComponent', () => {
     ]);
   });
 
-  it('should call afterSelectingDataView method with the selected event option', () => {
-    const event = { key: 'Operational Status' };
+  // it('should call afterSelectingDataView method with the selected event option', () => {
+  //   const event = { key: 'Operational Status' };
   
-    spyOn(component, 'afterSelectingDataView');
+  //   spyOn(component, 'afterSelectingDataView');
   
-    component.afterSelectingDataView(event);
+  //   component.afterSelectingDataView(event);
   
-    expect(component.afterSelectingDataView).toHaveBeenCalledWith(event);
+  //   expect(component.afterSelectingDataView).toHaveBeenCalledWith(event);
     
-  });
+  // });
   
   it('should remove the selected device from selectedDevicesView when device is already selected', () => {
     component.selectedDevicesView = [

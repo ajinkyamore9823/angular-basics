@@ -166,7 +166,7 @@ describe('DeviceMessageComponent', () => {
 
   describe('downloadFile', () => {
     it('should call downloadFileUrl for a valid file URL', () => {
-      const file = { url: 'https://example.com/file.txt' };
+      const file = { url: 'https://example.com/file.txt', deviceID: 1, messageType: 'string' };
       spyOn(component, 'downloadFileUrl');
 
       component.downloadFile(file);

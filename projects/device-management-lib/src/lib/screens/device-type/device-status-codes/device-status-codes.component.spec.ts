@@ -78,9 +78,9 @@ xdescribe('DeviceStatusCodesComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // it(`loading has default value`, () => {
-  //   expect(component.loading).toEqual(false);
-  // });
+  it(`loading has default value`, () => {
+    expect(component.loading).toEqual(false);
+  });
 
   // it(`displayedColumns has default value`, () => {
   //   expect(component.displayedColumns).toEqual([
