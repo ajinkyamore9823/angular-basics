@@ -12,7 +12,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 //import { IntercomService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { TOASTER_TYPES } from 'common-lib/common-lib';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 
 let deviceGroupControllerService: DeviceGroupControllerService;
 
@@ -46,6 +46,7 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     });
     fixture = TestBed.createComponent(SoftwareNewCampaignScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService);
     component.drawingManager = drawingManagerMock; // Inject the mock drawingManager
   });
@@ -1226,6 +1227,12 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     // Assert
     expect(component.isHierarchyDisabled).toBe(false);
    // expect(component.gateArray).toEqual(fakeResponse.gateArray.filter(item => item.arrayName !== null));
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
 });

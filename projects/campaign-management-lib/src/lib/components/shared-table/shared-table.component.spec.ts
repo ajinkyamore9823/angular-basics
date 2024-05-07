@@ -6,6 +6,7 @@ import { FormControl, FormGroup, FormsModule } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
+import { Subscription } from 'rxjs';
 
 describe('SharedTableComponent', () => {
   let component: SharedTableComponent;
@@ -34,6 +35,7 @@ describe('SharedTableComponent', () => {
     dialog = TestBed.inject(MatDialog);
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     intercomService = TestBed.inject(IntercomService); // Inject IntercomService
     spyOn(intercomService, 'getISub').and.returnValue(null);
     component.fileData = [
@@ -350,6 +352,12 @@ describe('SharedTableComponent', () => {
 
     // Expect that checkPageValidation method has been called with the correct arguments
     expect(component.checkPageValidation).not.toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
 });

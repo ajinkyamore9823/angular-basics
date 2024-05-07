@@ -14,7 +14,7 @@ import { PackageVersionResourceService } from 'api-lib';
 import { PackageDataResourceService } from 'api-lib';
 import { UploadTablePackagesComponent } from './upload-table-packages.component';
 import { MatTableDataSource } from '@angular/material/table';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 
 describe('UploadTablePackagesComponent', () => {
   let component: UploadTablePackagesComponent;
@@ -121,6 +121,7 @@ describe('UploadTablePackagesComponent', () => {
     });
     fixture = TestBed.createComponent(UploadTablePackagesComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
   });
 
   it('can load instance', () => {
@@ -521,5 +522,11 @@ describe('UploadTablePackagesComponent', () => {
     });
     expect(component.uploadSoftwareFile).toHaveBeenCalled();
   });  
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
 
 });
