@@ -38,7 +38,9 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
   ENTER_VALID_DATA = 'COMMON.ENTER_VALID_DATA';
   NO_DEVICES_SELECTED = 'COMMON.NO_DEVICES_SELECTED';
-  SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE'
+  SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE';
+  SELECT_DEVICE_TYPE_ERROR = 'COMMON.SELECT_DEVICE_TYPE_ERROR';
+  SELECT_DEVICE_TYPE_MESSAGE = 'COMMON.SELECT_DEVICE_TYPE_MESSAGE';
 
 
   isHierarchyDisabled = true;
@@ -608,7 +610,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
           }
         });
 
-        this.intercom.showToaster(updated_fill_missing_details, `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${errText} `, TOASTER_TYPES.ERROR);
         return;
       }
       if (this.newDeviceForm.invalid) {
@@ -647,7 +649,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             }
           });
 
-          this.intercom.showToaster(updated_fill_missing_details, `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${errText} `, TOASTER_TYPES.ERROR);
           return;
         }
         if (this.newDeviceForm.invalid) {
@@ -1956,6 +1958,11 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   }
 
   searchDevices(isSortViewClicked?: boolean) {
+    let updated_select_device_type_error;
+    let updated_select_device_type_message;
+    updated_select_device_type_error = this.translateService.instant(this.SELECT_DEVICE_TYPE_ERROR); 
+    updated_select_device_type_message = this.translateService.instant(this.SELECT_DEVICE_TYPE_MESSAGE);    
+   
     this.mapEnabled = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
@@ -2076,7 +2083,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         }, 500);
       }
     } else {
-      this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_select_device_type_error, updated_select_device_type_message, TOASTER_TYPES.ERROR);
       this.devices = []
     }
 

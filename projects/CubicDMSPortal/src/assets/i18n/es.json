@@ -186,7 +186,22 @@
         "EDIT_GROUP": "EDITAR GRUPO",
         "DEVICE_GROUP_NAME": "Nombre del Grupo de Dispositivos:"
       },
-      "NEW_GROUP": {},
+      "NEW_GROUP": {
+        "NEW_GROUP": "New Grouppp",
+        "CANCEL": "Cancelll",
+        "DEVICE_DETAILS": "Device Detailsss",
+        "SELECT_DEVICES": "Select Devicesss",
+        "DEVICE_GROUP_NAME": "Device Group Nameee",
+        "DEVICE_GEROUP_DESCRIPTION": "Device Group Descriptionnn",
+        "DEVICE_GROUP_NAME_PLACEHOLDER": "Enter Device Group Nameee",
+        "DEVICE_GROUP_DESCRIPTION_PLACEHOLDER": "Enter Device Group Descriptionnn",
+        "DEVICE_GROUPS_COUNT": "Device Groups Counttt:",
+        "COUNT_0": "0",
+        "DEVICE_TYPE": "Device Typeee",
+        "CREATE_NEW_GROUP": "Create New Grouppp",
+        "DEVICE_GROUP_NAME_ERROR": "device group nameee",
+        "DEVICE_GROUP_DESCRIPTION_ERROR": "device group descriptionnn"
+      },
       "EDIT_GROUP": {}
     },
     "DEVICE_MONITORING": {
@@ -473,6 +488,8 @@
     "FAULT_CODE_LABEL": "Código de Falla:",
     "PENDING": "Pendiente",
     "SELECT": "Seleccionar",
-    "SEARCH": "Buscar"
+    "SEARCH": "Buscar",
+    "SELECT_DEVICE_TYPE_ERROR": "Please select Device Typeee",
+    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filteringgg"
   }
 }

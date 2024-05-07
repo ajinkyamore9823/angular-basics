@@ -555,6 +555,8 @@
     "NO_DEVICES_SELECTED": "No devices selected",
     "SELECT_DEVICES_MESSAGE": "Please select devices",
     "SELECT": "Select",
-    "SEARCH": "Search"
+    "SEARCH": "Search",
+    "SELECT_DEVICE_TYPE_ERROR": "lease select Device Type",
+    "SELECT_DEVICE_TYPE_MESSAGE": "Please select Device Type for filtering"
   }
 }
