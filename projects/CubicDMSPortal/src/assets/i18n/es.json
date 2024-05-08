@@ -136,17 +136,86 @@
       "DEVICE_MANIFEST": {}
     }
   },
-  "SOFTWARE_MANAEMENT": {
+  "SOFTWARE_MANAGEMENT": {
     "SOFTWARE_CAMPAIGN_MANAEMENT": {
       "DASHBOARD": {},
       "NEW_CAMPAIGN": {}
     },
-    "PACKAGE_MANAEMENT": {
-      "DASHBOARD": {},
-      "CREATE_PACKAGE": {},
-      "UPLOAD_PACKAGE": {}
-    }
-  },
+    "PACKAGE_MANAGEMENT": {
+      "DASHBOARD": {
+        "PACKAGE":"",
+        "ALL_PACKAGES":"",
+        "MY_PACKAGES":"",
+        "+_CREATE_BUNDLE_PACAKGE":"",
+        "+_UPLOAD_BUNDLE_PACAKGE":"",
+        "DATA_VIEW":"",
+        "TOTAL":"",
+        "PACKAGES":"",
+        "ACTION":"",
+        "NAME":"",
+        "DESCRIPTION":"",
+        "TARGET_DEVICE":"",
+        "STATUS":"",
+        "EFFECTIVE_DATE":"",
+        "UPLOAD_INFORMATION":"",
+        "CREATED_BY":"",
+        "ACTION_TAKEN_BY":"",
+        "DOWNLOAD":"",
+        "SEARCH":"",
+        "ROW_PER_PAGE":"",
+        "APPROVE":"",
+        "REJECT":"",
+        "NO_RECORDS_FOUND":"",
+        "SELECT_MAX_8_PROPERTIES":""
+      },
+      "CREATE_PACKAGE": {
+        "PACKAGE_NAME":" ",
+        "PACKAGE_NAME_IS_REQUIRED":" ",
+        "PACKAGE_DESCRIPTION":" ",
+        "PACKAGE_DESCRIPTION_IS_REQUIRED":" ",
+        "TARGET_DEVICE_TYPES":"",
+        "DEVICE_TYPE_IS_REQUIRED":"",
+        "EFFECTIVE_DATE":"",
+        "ADD_EFFECTIVE_DATE":"",
+        "DATE_IS_REQUIRED":"",
+        "PACKAGE_VERSION":"",
+        "PACKAGE_VERSION_IS_REQUIRED":"",
+        "ADD_NEW_PACKAGE_VERSION":"",
+        "BINARY_FILE":"",
+        "BINARY_FILE_REQUIRED":"",
+        "UPLOAD_NEW_BINARY_FILE":"",
+        "DIGEST_DATA":"",
+        "DIGEST_DATA_IS_REQUIRED":"",
+        "DIGEST_METHOD":"",
+        "DIGEST_METHOD_IS_REQUIRED":"",
+        "ESTIMATED_TIME_IN_MINUTES":"",
+        "ESTIMATED_TIME_IS_REQUIERD":"",
+        "ENTER_PACKAGE_DESCRIPTION":"",
+        "ENTER_PACKAGE_NAME":"",
+        "ENTER_ESTIMATE_TIME":"",
+        "CREATE":"",
+        "CANCEL":"",
+        "CREATE_BUNDLED_PACKAGE":"",
+        "TOTAL":"",
+        "VERSIONS":"",
+        "DEVICE_COUNT":"",
+        "DISABLE":"",
+        "PACKAGE_VERSIONS":"",
+        "PACKAGE_REPOSITORY_MANAGEMENT":""
+      },
+      "UPLOAD_PACKAGE": {
+        "UPLOAD_AN_ATTACHMENT":"",
+        "SELECT_NEW_PACKAGES":"",
+        "DRAG_AND_DROP_OR":"",
+        "BROWSE":"",
+        "YOUR_PACKAGE_HERE":"",
+        "UPLOAD":"",
+        "CANCEL":"",
+        "UPLOAD_BUNDLED_PACKAGE":"",
+        "SOFTWARE_MANAGEMENT":""
+      }
+      }
+    },
   "FILE_MANAEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {},

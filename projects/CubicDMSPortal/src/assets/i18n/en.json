@@ -257,15 +257,84 @@
       "DEVICE_MANIFEST": {}
     }
   },
-  "SOFTWARE_MANAEMENT": {
+  "SOFTWARE_MANAGEMENT": {
     "SOFTWARE_CAMPAIGN_MANAEMENT": {
       "DASHBOARD": {},
       "NEW_CAMPAIGN": {}
     },
-    "PACKAGE_MANAEMENT": {
-      "DASHBOARD": {},
-      "CREATE_PACKAGE": {},
-      "UPLOAD_PACKAGE": {}
+    "PACKAGE_MANAGEMENT": {
+      "DASHBOARD": {
+        "PACKAGE":"Package",
+        "ALL_PACKAGES":"All Packages",
+        "MY_PACKAGES":"My Packages",
+        "+_CREATE_BUNDLE_PACAKGE":"+ Create Bundle Package",
+        "+_UPLOAD_BUNDLE_PACAKGE":"+ Upload Bundle Package",
+        "DATA_VIEWS":"Data View",
+        "TOTAL":"Total",
+        "PACKAGES":"Package",
+        "ACTION":"Action",
+        "NAME":"Name",
+        "DESCRIPTION":"Description",
+        "TARGET_DEVICE":"Target Device",
+        "STATUS":"Status",
+        "EFFECTIVE_DATE":"Effective Date",
+        "UPLOAD_INFORMATION":"Upload Information",
+        "CREATED_BY":"Created by",
+        "ACTION_TAKEN_BY":"Action Taken By",
+        "DOWNLOAD":"Download",
+        "SEARCH":"Search",
+        "ROW_PER_PAGE":"Row Per Page",
+        "APPROVE":"APPROVE",
+        "REJECT":"REJECT",
+        "NO_RECORDS_FOUND":"No Records Found",
+        "SELECT_MAX_8_PROPERTIES":"Select max 8 Properties"
+      },
+      "CREATE_PACKAGE": {
+        "PACKAGE_NAME":"Package Name",
+        "PACKAGE_NAME_IS_REQUIRED":"Package Name is required",
+        "PACKAGE_DESCRIPTION":"Package Description",
+        "PACKAGE_DESCRIPTION_IS_REQUIRED":"Package Description is required",
+        "TARGET_DEVICE_TYPES":"Target Device Types",
+        "DEVICE_TYPE_IS_REQUIRED":"Device type is required",
+        "EFFECTIVE_DATE":"Effective Date",
+        "ADD_EFFECTIVE_DATE":"Add Effective Date",
+        "DATE_IS_REQUIRED":"Date is required",
+        "PACKAGE_VERSION":"Package Version",
+        "PACKAGE_VERSION_IS_REQUIRED":"Package version is required",
+        "ADD_NEW_PACKAGE_VERSION":"add new package version",
+        "BINARY_FILE":"Binary File",
+        "BINARY_FILE_REQUIRED":"Binary file is required",
+        "UPLOAD_NEW_BINARY_FILE":"upload new binary file",
+        "DIGEST_DATA":"Digest data",
+        "DIGEST_DATA_IS_REQUIRED":"Digest data is required",
+        "DIGEST_METHOD":"Digest Method",
+        "DIGEST_METHOD_IS_REQUIRED":"Digest method is required",
+        "ESTIMATED_TIME_IN_MINUTES":"Estimate Time (in Minutes)",
+        "ESTIMATED_TIME_IS_REQUIERD":"Estimate Time is required",
+        "ENTER_PACKAGE_DESCRIPTION":"Enter Package Description",
+        "ENTER_PACKAGE_NAME":"Enter Package Name",
+        "ENTER_ESTIMATE_TIME":"Enter Estimate Time",
+        "CREATE":"Create",
+        "CANCEL":"Cancel",
+        "CREATE_BUNDLED_PACKAGE":"Create Bundled Package",
+        "TOTAL":"Total",
+        "VERSIONS":"Versions",
+        "DEVICE_COUNT":"Device Count",
+        "DISABLE":"DISABLE",
+        "PACKAGE_VERSIONS":"PACKAGE VERSIONS",
+        "PACKAGE_REPOSITORY_MANAGEMENT":"Package Repository Management"
+      },
+      "UPLOAD_PACKAGE": {
+        "UPLOAD_AN_ATTACHMENT":"Upload an attachment",
+        "SELECT_NEW_PACKAGES":"Select New Packages",
+        "DRAG_AND_DROP_OR":"Drag and drop or ",
+        "BROWSE":"browse",
+        "YOUR_PACKAGE_HERE":"your package here",
+        "UPLOAD":"Upload",
+        "CANCEL":"Cancel",
+        "UPLOAD_BUNDLED_PACKAGE":"Upload Bundled Package",
+        "SOFTWARE_MANAGEMENT":"Software Management"
+      }
     }
   },
   "FILE_MANAEMENT": {

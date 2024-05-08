@@ -76,51 +76,51 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   isHierarchyDisabled = false;
   packageOptions = [
     {
-      key: "Action",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION",
       value: 'Action',
       selected: true
     },
     {
-      key: "Name",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME",
       value: 'Name',
       selected: true
     },
     {
-      key: "Description",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION",
       value: 'Description',
       selected: true
     },
     {
-      key: "Target Device",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE",
       value: 'Target Device',
       selected: true
     },
     {
-      key: "Status",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS",
       value: 'Status',
       selected: true
     },
     {
-      key: "Effective Date",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE",
       value: 'Effective Date',
       selected: true
     },
     {
-      key: "Uploaded Info ",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION",
       value: 'Upload Information',
       selected: true
     },
     {
-      key: "Download",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DOWNLOAD",
       value: ' ',
       selected: true
     },
     {
-      key: "Created By",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY",
       value: 'Created By'
     },
     {
-      key: "Action Taken By",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY",
       value: 'Action Taken By'
     }
   ];
