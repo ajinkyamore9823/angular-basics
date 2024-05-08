@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { EditDeviceGroupScreenComponent } from './edit-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 
 describe('EditDeviceGroupScreenComponent', () => {
   let component: EditDeviceGroupScreenComponent;
@@ -73,6 +74,13 @@ describe('EditDeviceGroupScreenComponent', () => {
     });
     fixture = TestBed.createComponent(EditDeviceGroupScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {

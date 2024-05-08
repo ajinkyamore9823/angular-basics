@@ -10,7 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NewDeviceGroupScreenComponent } from './new-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 
 describe('NewDeviceGroupScreenComponent', () => {
   let component: NewDeviceGroupScreenComponent;
@@ -74,6 +74,14 @@ describe('NewDeviceGroupScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewDeviceGroupScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {

@@ -10,7 +10,7 @@ import { IntercomService, MenuService } from 'common-lib';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DeviceTypeScreenComponent } from './device-type-screen.component';
-import { of, throwError } from 'rxjs';
+import { Subscription, of, throwError } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import {  MatDialog } from '@angular/material/dialog';
@@ -130,6 +130,8 @@ describe('DeviceTypeScreenComponent', () => {
     fixture = TestBed.createComponent(DeviceTypeScreenComponent);
     component = fixture.componentInstance;
     debugElement = fixture.debugElement;
+    component.selectedCustomerSubscription = new Subscription();
+
 
     // Initialize your component properties or mock data if needed
     component.data = [
@@ -147,6 +149,12 @@ describe('DeviceTypeScreenComponent', () => {
     component.fitleredRefData = [];
     component.componentSelected = 'software-component';
 
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {

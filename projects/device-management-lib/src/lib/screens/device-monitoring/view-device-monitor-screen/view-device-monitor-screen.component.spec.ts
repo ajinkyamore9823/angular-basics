@@ -12,6 +12,7 @@ import { UpdateResourceService } from 'api-lib';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { ViewDeviceMonitorScreenComponent } from './view-device-monitor-screen.component';
+import { Subscription } from 'rxjs';
 
 
 describe('ViewDeviceMonitorScreenComponent', () => {
@@ -126,6 +127,17 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     });
     fixture = TestBed.createComponent(ViewDeviceMonitorScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+    component.subscription = new Subscription();
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    spyOn(component.subscription, 'unsubscribe');
+
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+    expect(component.subscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {

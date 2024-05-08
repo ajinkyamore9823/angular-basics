@@ -17,6 +17,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { HttpClient } from '@angular/common/http';
+import { Subscription } from 'rxjs';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
@@ -111,7 +112,14 @@ describe('ViewDeviceGroupComponent', () => {
     intercomService = TestBed.inject(IntercomService);
     httpClient = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);
+    component.selectedCustomerSubscription = new Subscription();
 
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {

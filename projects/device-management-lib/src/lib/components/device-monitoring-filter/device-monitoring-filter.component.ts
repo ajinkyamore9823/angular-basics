@@ -171,7 +171,7 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
   selectedCustomerId;
 
   ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
+    this.selectedCustomerSubscription?.unsubscribe();
   }
 
   ngOnInit(): void {

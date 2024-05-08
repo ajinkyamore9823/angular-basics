@@ -6,6 +6,7 @@ import { DeviceMonitoringFilterComponent } from './device-monitoring-filter.comp
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 describe('DeviceMonitoringFilterComponent', () => {
   let component: DeviceMonitoringFilterComponent;
@@ -45,6 +46,8 @@ describe('DeviceMonitoringFilterComponent', () => {
     });
     fixture = TestBed.createComponent(DeviceMonitoringFilterComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+
   });
 
   it('can load instance', () => {
@@ -133,6 +136,13 @@ describe('DeviceMonitoringFilterComponent', () => {
       expect(intercomServiceStub.getISub).toHaveBeenCalled();
     });
   });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription?.unsubscribe).toHaveBeenCalled();
+  });
+  
 
   // describe('ngOnChanges', () => {
   //   it('makes expected calls', () => {
