@@ -88,7 +88,7 @@
                                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                                       [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 25px;">
-                                      <mat-icon aria-label="Menu" class="material-icons">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLOSE' | translate}}</mat-icon>
+                                      <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                     </button>
                                   </div>
                                   <mat-divider></mat-divider>
@@ -100,7 +100,7 @@
                                     </div>
                                     <app-dropdown style="display: block; float: right; margin-right: 5px; width: 25%;margin-top:10px;"
                                       [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                      [value]="'Sort by'" class="">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate}}
+                                      [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate}}
                                     </app-dropdown>
                                   </div>
                                 </div>

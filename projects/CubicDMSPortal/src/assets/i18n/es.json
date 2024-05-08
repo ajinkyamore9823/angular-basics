@@ -416,7 +416,10 @@
         "SOFTWARE_MANIFEST_FILENAME": "NOMBRE DEL ARCHIVO DEL MANIFIESTO DE SOFTWARE",
         "VERSION_NUMBER": "NÚMERO DE VERSIÓN",
         "DEVICE_TYPE": "TIPO DE DISPOSITIVO",
-        "REVISION_NUMBER": "NÚMERO DE REVISIÓN"
+        "REVISION_NUMBER": "NÚMERO DE REVISIÓN",
+        "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DEL SOFTWARE",
+        "VERSION_NO": "NÚMERO DE VERSIÓN.",
+        "DDVERSION": "VERSIÓN DD"
       }
     }
   },
@@ -570,6 +573,18 @@
     "FORM_VALIDATION_FAILED": "La validación del formulario falló",
     "ENTER_VALID_DATA": "Por favor ingrese datos válidos para los campos de entrada",
     "NO_DEVICES_SELECTED": "No hay dispositivos seleccionados",
-    "SELECT_DEVICES_MESSAGE": "Por favor seleccione dispositivos"
+    "SELECT_DEVICES_MESSAGE": "Por favor seleccione dispositivos",
+    "NO_DATA_AVAILABLE": "Datos no disponibles",
+    "AGENCY_NAME_LABEL": "Nombre de agencia:",
+    "OPERATOR_NAME_LABEL": "Nombre del operador:",
+    "FACILITY_NAME_LABEL": "Nombre de la instalación:",
+    "BUS_ID_LABEL": "Identificación del autobús:",
+    "DEVICE_POSITION_LABEL": "Posición del dispositivo:",
+    "FAULT_CODES_LABEL": "Códigos de falla:",
+    "STATION_LABEL": "Estación:",
+    "SUB_STATION_LABEL": "Subestación:",
+    "STATION_DEVICE_POSITION_LABEL": "Posición del dispositivo de estación:",
+    "GATE_ARRAY_LABEL": "Matriz de puertas:",
+    "VIN_LABEL": "Número de bastidor:"
   }
 }

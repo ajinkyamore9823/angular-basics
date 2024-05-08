@@ -71,7 +71,7 @@
                   font-family: 'Helvetica Neue ';font-weight: 400;"> {{deviceCount}} {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICES_FOUND' | translate }}</span>
                   <button mat-icon-button (click)="snav.toggle();clearSearchText(); searchInput.value=''" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                    <mat-icon aria-label="Menu" class="material-icons">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLOSE' | translate }}</mat-icon>
+                    <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>
                 </div>
                 <mat-divider></mat-divider>
@@ -86,7 +86,7 @@
                   </div>
                     <app-dropdown style="display: flex; float: right; margin-right: 5px;margin-top:10px;position: absolute; right: 5em;height: 32px !important;width: 120px !important;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="sortby">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate }}
+                                  [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="sortby">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate }}
                     </app-dropdown>
                   
                 </div>

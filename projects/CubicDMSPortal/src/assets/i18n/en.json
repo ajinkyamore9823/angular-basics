@@ -419,7 +419,10 @@
         "SOFTWARE_MANIFEST_FILENAME": "SOFTWARE MANIFEST FILENAME",
         "VERSION_NUMBER": "VERSION NUMBER",
         "DEVICE_TYPE": "DEVICE TYPE",
-        "REVISION_NUMBER": "REVISION NUMBER"
+        "REVISION_NUMBER": "REVISION NUMBER",
+        "SOFTWARE_COMPONENTS_FILE_NAME": "SOFTWARE COMPONENTS FILE NAME",
+        "VERSION_NO": "VERSION NO.",
+        "DDVERSION": "DDVERSION"
       }
     }
   },
@@ -573,6 +576,18 @@
     "SELECTED_DEVICES": "selected devices",
     "CLOSE": "close",
     "PLEASE_SELECT": "Please select View Devices & Device Type filters to view the device list.",
-    "DEVICES_FOUND": "devices found"
+    "DEVICES_FOUND": "devices found",
+    "NO_DATA_AVAILABLE": "No data available",
+    "AGENCY_NAME_LABEL": "Agency Name:",
+    "OPERATOR_NAME_LABEL": "Operator Name:",
+    "FACILITY_NAME_LABEL": "Facility Name:",
+    "BUS_ID_LABEL": "Bus ID:",
+    "DEVICE_POSITION_LABEL": "Device Position:",
+    "FAULT_CODES_LABEL": "Fault Codes:",
+    "STATION_LABEL": "Station:",
+    "SUB_STATION_LABEL": "Sub Station:",
+    "STATION_DEVICE_POSITION_LABEL": "Station Device Position:",
+    "GATE_ARRAY_LABEL": "Gate Array:",
+    "VIN_LABEL": "VIN:"
   }
 }
