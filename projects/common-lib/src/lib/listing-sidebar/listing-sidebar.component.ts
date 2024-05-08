@@ -7,6 +7,7 @@ import * as Atlas from 'azure-maps-control';
 import { Router } from '@angular/router';
 import { ShowHideDirective } from '@angular/flex-layout';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
@@ -82,7 +83,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   arrayPositions = [];
   selectedArrayPosition: any;
   isdisabled:boolean=true
-  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService,) { }
+  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService,public translateService: TranslateService) { }
 
   sideListOptions = {
     sortKeys: ['groupName', 'deviceCount'],
@@ -384,7 +385,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
         }
         if (this.listOptions.sortLabels[this.sortIndex] == 'Connection State') {
           if (this.sortOrder === true) {
-            sortOrder = ['Offline', 'CCOMMON.CONNECTED'];
+            sortOrder = ['Offline', 'COMMON.CONNECTED'];
           } else {
             sortOrder = ['COMMON.CONNECTED', 'Offline'];
           }
@@ -574,10 +575,15 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
 
   afterSelectingConnection(event) {
+    
     this.currentSelectedFilter = '';
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
     this.selectedConnectionStatus = event.status;
     if (event.status === "COMMON.DISCONNECTED") {
       this.filterCriteria.selectedConnectionStatus = 'Offline';
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteria.selectedConnectionStatus = 'Connected';
     } else {
       this.filterCriteria.selectedConnectionStatus = event.status;
     }
@@ -605,9 +611,20 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
   afterSelectingOperationalStatus(event) {
     this.currentSelectedFilter = '';
-    event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
-    this.filterCriteria.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteria.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
 
@@ -1091,6 +1108,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   searchDevices() {
+    console.log('search devices');
+    
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
