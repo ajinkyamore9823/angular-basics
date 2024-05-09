@@ -26,7 +26,7 @@
     </ngx-datatable-column>
     <!-- <ngx-datatable-column *ngFor="let col of cols.slice(0,3)" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass" [sortable]="false">        
       </ngx-datatable-column> -->
-    <ngx-datatable-column style="font-family: 'Helvetica Neue';" *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
+    <ngx-datatable-column style="font-family: 'Helvetica Neue';" *ngFor="let col of cols" [name]="(keyCol[col] | translate)" [prop]="col" [cellClass]="getCellClass"
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
        <span title="{{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}{{col.includes('hierarchy')? row['hierarchy'][col.slice(col.indexOf('.')+1)]: col !== 'activeFaults' ? row[col]:''}}"> {{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode :
@@ -42,102 +42,90 @@
           placement="left" container="body">info_outlined</mat-icon>
         <ng-template #infoicon>
           <div>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Logical ID</label><br />
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.LOGICAL_ID' | translate}}</label><br />
             <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
-              available'}}">{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
-              available'}}
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.logicalDeviceId ? row.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)
+              }}">{{row.logicalDeviceId ? row.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)
+             }}
               <br /></span>
             <mat-divider style="padding-top: 7px;"></mat-divider>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Agency Name</label><br />
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.AGENCY_NAME_BOX' | translate}}</label><br />
             <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
-              available'}}">{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
-              available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+              }}">{{row.hierarchy.agencyName?row.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+              }} <br /></span>
             <mat-divider style="padding-top: 7px;"></mat-divider>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Operator Name</label><br />
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.OPERATOR_NAME' | translate}}</label><br />
             <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
-              data
-              available'}}">{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
-              data
-              available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+              }}">{{row.hierarchy.operatorName?row.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+              }} <br /></span>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Facility Name</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.FACILITY_NAME_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
-                data
-                available'}}">{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
-                data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.facilityName?row.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vehicle ID</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.VEHICLE_ID' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
-                available'}}">{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
-                available'}}
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}
                 <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Device Position</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.DEVICE_POSITION_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.position?row.hierarchy.position: 'No data
-                available'}}">{{row.hierarchy.position?row.hierarchy.position: 'No data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.position?row.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.position?row.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
 
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.STATION_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
-                data
-                available'}}">{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
-                data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.stationName?row.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.stationName?row.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Sub Station</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.SUB_STATION_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
               text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.subStationName?row.hierarchy.subStationName:
-                'No data
-                available'}}">{{row.hierarchy.subStationName?row.hierarchy.subStationName:
-                'No data
-                available'}} <br /></span>
+                ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.subStationName?row.hierarchy.subStationName:
+                  ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30'">
               <mat-divider style="padding-top: 7px;"></mat-divider>
 
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station Device Position</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.STATION_DEVICE_POSITION_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
-                data
-                available'}}">{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
-                data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.positionName?row.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.positionName?row.hierarchy.positionName:('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
               <mat-divider style="padding-top: 7px;" *ngIf="row.deviceType == '27'"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Array</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.GATE_ARRAY_BOX' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
-                available'}}">{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.arrayName?row.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
               <mat-divider style="padding-top: 7px;" *ngIf="row.deviceType == '27'"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Position</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.GATE_POSITION' | translate}}</label><br />
               <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
-                data
-                available'}}">{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
-                data
-                available'}} <br /></span>
+              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }}">{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)
+                }} <br /></span>
             </div>
           </div>
         </ng-template>

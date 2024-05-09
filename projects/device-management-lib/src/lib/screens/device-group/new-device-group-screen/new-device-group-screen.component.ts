@@ -41,6 +41,15 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE';
   SELECT_DEVICE_TYPE_ERROR = 'COMMON.SELECT_DEVICE_TYPE_ERROR';
   SELECT_DEVICE_TYPE_MESSAGE = 'COMMON.SELECT_DEVICE_TYPE_MESSAGE';
+  DEVICE_GROUP_NAME_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR';
+  DEVICE_GROUP_DESCRIPTION_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR';
+  DEVICE_GROUP_CREATED_TITLE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED_TITLE';
+  DEVICE_GROUP_CREATED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED_MESSAGE';
+  DEVICE_GROUP_CREATION_FAILED_TITLE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATION_FAILED_TITLE';
+  DEVICE_GROUP_CREATION_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATION_FAILED_MESSAGE';
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED';
+  ACCESS_DENIED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED_MESSAGE';
+  CREATE_NEW_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. CREATE_NEW_GROUP'
 
 
   isHierarchyDisabled = true;
@@ -591,6 +600,15 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
     updated_no_device_selected = this.translateService.instant(this.NO_DEVICES_SELECTED);
     updated_select_devices_message = this.translateService.instant(this.SELECT_DEVICES_MESSAGE);
+    const updated_device_group_name = this.translateService.instant(this.DEVICE_GROUP_NAME_ERROR);
+    const updated_device_group_description = this.translateService.instant(this.DEVICE_GROUP_DESCRIPTION_ERROR);
+    const updated_device_group_created_title = this.translateService.instant(this.DEVICE_GROUP_CREATED_TITLE);
+    const updated_device_group_created_message = this.translateService.instant(this.DEVICE_GROUP_CREATED_MESSAGE);
+    const updated_device_group_creation_failed_title = this.translateService.instant(this.DEVICE_GROUP_CREATION_FAILED_TITLE);
+    const updated_device_group_creation_failed_message = this.translateService.instant(this.DEVICE_GROUP_CREATION_FAILED_MESSAGE);
+    const updated_access_denied = this.translateService.instant(this.ACCESS_DENIED);
+    const updated_access_denied_message = this.translateService.instant(this.ACCESS_DENIED_MESSAGE);
+
 
 
     if (this.activeTab === this.DEVICE_DETAILS) {
@@ -598,8 +616,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
       this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
       if (!this.validate()) {
         console.log(this.newDeviceForm.hasError);
-        let errorField1 = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR"
-        let errorField2 = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR"
+        let errorField1 = updated_device_group_name
+        let errorField2 = updated_device_group_description
         let errText = ""
         this.missedFields.forEach(el => {
           if (el === "deviceGroupDescription") {
@@ -617,7 +635,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
         return;
       }
-      this.contentOptions.createBtn = 'Create New Group';
+      this.contentOptions.createBtn = this.CREATE_NEW_GROUP;
       this.child.selectTab(1);
       this.forBtnValue.changeTab();
       this.checkPageValidation();
@@ -637,8 +655,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
         if (!this.validate()) {
           console.log(this.newDeviceForm.hasError);
-          let errorField1 = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR"
-          let errorField2 = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR"
+          let errorField1 = updated_device_group_name
+          let errorField2 = updated_device_group_description
           let errText = ""
           this.missedFields.forEach(el => {
             if (el === "deviceGroupDescription") {
@@ -686,22 +704,22 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             this.intercom.setPersist('selectedDevice', resp);
             // this.intercom.selectedDeviceGroup.next(resp);
             this.intercom.publish('selectedDeviceGroup', resp);
-            let title = "Device Group Created";
-            let desc = `New Device Group created successfully`;
+            let title = updated_device_group_created_title
+            let desc = updated_device_group_created_message
 
             this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
             this.onCancel();
           }, (err) => {
-            let title = "Failed to create Device Group";
-            let desc = `Device creation failed due to`;
+            let title = updated_device_group_creation_failed_title
+            let desc = updated_device_group_creation_failed_message
             if (err?.error.detail) {
               desc = desc + `: "${err?.error?.detail}"`
             } else {
               desc = desc + `: "${err?.error?.message}"`
             }
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = updated_access_denied
+              desc = updated_access_denied_message
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });
@@ -803,9 +821,14 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterSelectingConnection(event) {
     this.selectedConnectionStatus = event.status;
     this.currentSelectedFilter = 'connection';
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
     if (event.status === 'COMMON.DISCONNECTED') {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
-    } else {
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteriaForDevices.selectedConnectionStatus = 'Connected';
+    }
+    else {
       this.filterCriteriaForDevices.selectedConnectionStatus = event.status;
     }
     this.searchDevices();
@@ -878,10 +901,24 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterSelectingDataView(event) {
   }
   afterSelectingOperationalStatus(event) {
-    event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
-    this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+    // event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
+    // this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
+    // this.selectedOperationalStatus = event.status;
     this.currentSelectedFilter = 'operation';
+
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteriaForDevices.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
 

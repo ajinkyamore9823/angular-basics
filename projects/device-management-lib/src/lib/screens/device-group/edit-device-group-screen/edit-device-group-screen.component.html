@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
+<base-layout pageTitle="Device Groups" breadcrumb="{{'COMMON.DEVICE_GROUPS' | translate}} > {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_GROUP' | translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -422,12 +422,12 @@
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked(false)">{{'COMMON.FILTER' | translate}}</button>
                       </div>
                         <app-dropdown  *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;font-family: 'Helvetica Neue';" [options]="sortOptions" [key]="'key'"
-                          (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4">{{'COMMON.SORT_BY' | translate}}
+                          (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
-                          [searchPlaceholder]="'Select max 2 properties'">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
+                          [searchPlaceholder]="'COMMON.SELECT_MAX_2'">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -440,7 +440,7 @@
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                                   [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                                  <mat-icon aria-label="Menu" class="material-icons">{{'COMMON.CLOSE' | translate}}</mat-icon>
+                                  <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
@@ -452,7 +452,7 @@
                                 </div>
                                 <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px; width: 25%;margin-top:10px;font-size: 16px;font-family: 'Helvetica Neue';margin-left: 47%;height: 32px; width: 120px;"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="">{{'COMMON.SORT_BY' | translate}}
+                                  [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="">{{'COMMON.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>

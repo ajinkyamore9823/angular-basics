@@ -248,12 +248,26 @@
         "DEVICE_TYPE": "Device Type",
         "CREATE_NEW_GROUP": "Create New Group",
         "DEVICE_GROUP_NAME_ERROR": "device group name",
-        "DEVICE_GROUP_DESCRIPTION_ERROR": "device group description"
+        "DEVICE_GROUP_DESCRIPTION_ERROR": "device group description",
+        "DEVICE_GROUP_CREATED_TITLE": "Device Group Created",
+        "DEVICE_GROUP_CREATED_MESSAGE": "New Device Group created successfully",
+        "DEVICE_GROUP_CREATION_FAILED_TITLE": "Failed to create Device Group",
+        "DEVICE_GROUP_CREATION_FAILED_MESSAGE": "Device creation failed due to",
+        "ACCESS_DENIED": "Access Denied",
+        "ACCESS_DENIED_MESSAGE": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
+        "DEVICE_GROUP_NAME_TITLE": "Device Group Name:",
+        "DEVICE_GROUP_DESCRIPTION_TITLE": "Device Group Description:",
+        "DEVICE_COUNT_TITLE": "Device Count:",
+        "WANT_TO_CREATE_GROUP": "Do you want to create the new device group from selected devices?",
+        "ARE_YOU_SURE": "Are you sure do you want to edit this device group?",
+        "NEW_DEVICE_GROUP": "New Device Group"
       },
       "EDIT_GROUP": {
         "NEXT": "NEXT",
         "CANCEL": "Cancel",
-        "EDIT_GROUP": "Edit Group"
+        "EDIT_GROUP": "Edit Group",
+        "EDIT_DEVICE_GROUP": "Edit Device Group",
+        "SAVE_GROUP": "Save Group"
       }
     },
     "DEVICE_MONITORING": {
@@ -588,6 +602,39 @@
     "SUB_STATION_LABEL": "Sub Station:",
     "STATION_DEVICE_POSITION_LABEL": "Station Device Position:",
     "GATE_ARRAY_LABEL": "Gate Array:",
-    "VIN_LABEL": "VIN:"
-  }
+    "VIN_LABEL": "VIN:",
+    "COLUMN_VIEW": "Column View",
+    "YES": "Yes",
+    "POSITION": "Posiion",
+    "ARRAY_POSITION": "Array Postiion",
+    "SELECT_ALL": "Select All",
+    "DEVICE_ID_TITLE": "DEVICE ID",
+    "CONNECTION_STATE_TITLE": "CONNECTION STATE",
+    "OPERATIONAL_STATUS_TITLE": "OPERATIONAL STATUS",
+    "FAULT_STATE_TITLE": "FAULT STATE",
+    "FAULT_CODES_TITLE": "FAULT CODES",
+    "AGENCY_NAME_TITLE": "AGENCY NAME",
+    "OPERATOR_NAME_TITLE": "OPERATOR NAME",
+    "FACILITY_NAME_TITLE": "FACILITY NAME",
+    "BUS_ID_TITLE": "BUS ID",
+    "POSITION_TITLE": "POSITION",
+    "STATION_NAME_TITLE": "STATION NAME",
+    "SUB_STATION_NAME_TITLE": "SUB STATION NAME",
+    "STATION_DEVICE_POSITION_TITLE": "STATION DEVICE POSITION",
+    "GATE_ARRAY_TITLE": "GATE ARRAY",
+    "ARRAY_POSITION_TITLE": "ARRAY POSITION",
+    "LOGICAL_ID": "Logical ID",
+    "AGENCY_NAME_BOX": "Agency Name",
+    "OPERATOR_NAME": "Operator Name",
+    "FACILITY_NAME_BOX": "Facility Name",
+    "VEHICLE_ID": "Vehicle ID",
+    "DEVICE_POSITION_BOX": "Device Position",
+    "STATION_BOX": "Station",
+    "SUB_STATION_BOX": "Sub Station",
+    "STATION_DEVICE_POSITION_BOX": "Station Device Position",
+    "GATE_ARRAY_BOX": "Gate Array",
+    "GATE_POSITION": "Gate Position",
+    "ENTER_DEVICE_GROUP_NAME_ERROR": "Please enter device group name",
+    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Please enter device group description"
+    }
 }

@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > New Group">
+<base-layout pageTitle="Device Groups" breadcrumb="{{'COMMON.DEVICE_GROUPS' | translate}} >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_GROUP' | translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -21,7 +21,7 @@
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg ===
-                  'Cannot be left blank' ? 'Please enter device group name' :
+                  'Cannot be left blank' ? ('COMMON.ENTER_DEVICE_GROUP_NAME_ERROR' |translate) :
                   errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
                 </small>
 
@@ -46,7 +46,7 @@
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
-                  === 'Cannot be left blank' ? "Please enter device group description" :
+                  === 'Cannot be left blank' ? ('COMMON.ENTER_DEVICE_GROUP_DESCRIPTION_ERROR' |translate) :
                   errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
                   }}
                 </small>
@@ -422,12 +422,12 @@
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">{{'COMMON.FILTER' | translate}}</button>
                       </div>
                         <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;font-family: 'Helvetica Neue';"  [options]="sortOptions" [key]="'key'"
-                          (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4">{{'COMMON.SORT_BY' | translate}}
+                          (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
-                          [searchPlaceholder]="'Select max 2 properties'">">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
+                          [searchPlaceholder]="'COMMON.SELECT_MAX_2'">">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -440,7 +440,7 @@
                                 <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                                   [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                                  <mat-icon  aria-label="Menu" class="material-icons">{{'COMMON.CLOSE' | translate}}</mat-icon>
+                                  <mat-icon  aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
@@ -452,7 +452,7 @@
                                 </div>
                                 <app-dropdown style="display: block; float: right; margin-right: 5px;margin-top:10px;margin-left: 47%;height: 32px;width: 120px;font-family: 'Helvetica Neue';"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="sortby">{{'COMMON.SORT_BY' | translate}}
+                                  [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="sortby">{{'COMMON.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>

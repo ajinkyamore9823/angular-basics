@@ -25,77 +25,77 @@ export class MultiSelectTableComponent implements OnInit {
   selectedTableColumn: any = "4 : Columns Selected";
 
   keyCol = {
-    serialNo: "DEVICE ID",
-    connectionState: "CONNECTION STATE",
-    operationalStatus: "OPERATIONAL STATUS",
-    faultStatus: "FAULT STATE",
-    "activeFaults": "FAULT CODES",
-    "hierarchy.agencyName": "AGENCY NAME",
-    "hierarchy.operatorName": "OPERATOR NAME",
-    "hierarchy.facilityName": "FACILITY NAME",
-    "hierarchy.busId": "BUS ID",
-    "hierarchy.position": "POSITION",
-    "hierarchy.stationName": "STATION NAME",
-    "hierarchy.subStationName": "SUB STATION NAME",
-    "hierarchy.positionName": "STATION DEVICE POSITION",
-    "hierarchy.arrayName": "GATE ARRAY",
-    "hierarchy.arrayPosition": "ARRAY POSITION"
+    serialNo: "COMMON.DEVICE_ID_TITLE",
+    connectionState: "COMMON.CONNECTION_STATE_TITLE",
+    operationalStatus: "COMMON.OPERATIONAL_STATUS_TITLE",
+    faultStatus: "COMMON.FAULT_STATE_TITLE",
+    "activeFaults": "COMMON.FAULT_CODES_TITLE",
+    "hierarchy.agencyName": "COMMON.AGENCY_NAME_TITLE",
+    "hierarchy.operatorName": "COMMON.OPERATOR_NAME_TITLE",
+    "hierarchy.facilityName": "COMMON.FACILITY_NAME_TITLE",
+    "hierarchy.busId": "COMMON.BUS_ID_TITLE",
+    "hierarchy.position": "COMMON.POSITION_TITLE",
+    "hierarchy.stationName": "COMMON.STATION_NAME_TITLE",
+    "hierarchy.subStationName": "COMMON.SUB_STATION_NAME_TITLE",
+    "hierarchy.positionName": "COMMON.STATION_DEVICE_POSITION_TITLE",
+    "hierarchy.arrayName": "COMMON.GATE_ARRAY_TITLE",
+    "hierarchy.arrayPosition": "COMMON.ARRAY_POSITION_TITLE"
   }
 
   selectCols = [{
-    name: 'Device ID',
+    name: 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_ID',
     value: 'serialNo',
     selected: true
   },
   {
-    name: 'Operational Status',
+    name: 'COMMON.OPERATIONAL_STATUS',
     value: 'operationalStatus',
     selected: true
   },
   {
-    name: 'Fault Codes',
+    name: 'COMMON.FAULT_CODES',
     value: 'activeFaults',
     selected: true
   },
   {
-    name: 'Agency Name',
+    name: 'COMMON.AGENCY_NAME',
     value: 'hierarchy.agencyName',
     selected: true
   },
   {
-    name: 'Operator Name',
+    name: 'COMMON.OPERATIOR_NAME',
     value: 'hierarchy.operatorName'
   },
   {
-    name: 'Facility Name',
+    name: 'COMMON.FACILITY_NAME',
     value: 'hierarchy.facilityName'
   },
   {
-    name: 'Bus ID',
+    name: 'COMMON.BUS_ID',
     value: 'hierarchy.busId'
   },
   {
-    name: 'Position',
+    name: 'COMMON.POSITION',
     value: 'hierarchy.position'
   },
   {
-    name: 'Station Name',
+    name: 'COMMON.STATION_NAME',
     value: 'hierarchy.stationName'
   },
   {
-    name: 'Sub Station Name',
+    name: 'COMMON.SUB_STATION_NAME',
     value: 'hierarchy.subStationName'
   },
   {
-    name: 'Station Device Position',
+    name: 'COMMON.STATION_DEVICE_POSITION',
     value: 'hierarchy.positionName'
   },
   {
-    name: 'Gate Array Name',
+    name: 'COMMON.GATE_ARRAY_NAME',
     value: 'hierarchy.arrayName'
   },
   {
-    name: 'Array Postiion',
+    name: 'COMMON.ARRAY_POSITION',
     value: 'hierarchy.arrayPosition'
   }
   ];

@@ -245,12 +245,27 @@
         "DEVICE_TYPE": "Tipo de dispositivo",
         "CREATE_NEW_GROUP": "Crear nuevo grupo",
         "DEVICE_GROUP_NAME_ERROR": "nombre del grupo de dispositivos",
-        "DEVICE_GROUP_DESCRIPTION_ERROR": "descripción del grupo de dispositivos"
+        "DEVICE_GROUP_DESCRIPTION_ERROR": "descripción del grupo de dispositivos",
+        "DEVICE_GROUP_CREATED_TITLE": "Grupo de dispositivos creado",
+        "DEVICE_GROUP_CREATED_MESSAGE": "Nuevo grupo de dispositivos creado correctamente",
+        "DEVICE_GROUP_CREATION_FAILED_TITLE": "No se pudo crear el grupo de dispositivos",
+        "DEVICE_GROUP_CREATION_FAILED_MESSAGE": "La creación del dispositivo falló debido a",
+        "ACCESS_DENIED": "Acceso denegado",
+        "ACCESS_DENIED_MESSAGE": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
+        "DEVICE_GROUP_NAME_TITLE": "Nombre del grupo de dispositivos:",
+        "DEVICE_GROUP_DESCRIPTION_TITLE": "Descripción del grupo de dispositivos:",
+        "DEVICE_COUNT_TITLE": "Recuento de dispositivos:",
+        "WANT_TO_CREATE_GROUP": "¿Quiere crear el nuevo grupo de dispositivos a partir de los dispositivos seleccionados?",
+        "ARE_YOU_SURE": "¿Está seguro de que desea editar este grupo de dispositivos?",
+        "NEW_DEVICE_GROUP": "Nuevo grupo de dispositivos"
+
       },
       "EDIT_GROUP": {
         "NEXT": "PRÓXIMA",
         "CANCEL": "Cancelar",
-        "EDIT_GROUP": "Editar grupo"
+        "EDIT_GROUP": "Editar grupo",
+        "EDIT_DEVICE_GROUP": "Editar grupo de dispositivos",
+        "SAVE_GROUP": "Guardar grupo"
       }
     },
     "DEVICE_MONITORING": {
@@ -585,6 +600,39 @@
     "SUB_STATION_LABEL": "Subestación:",
     "STATION_DEVICE_POSITION_LABEL": "Posición del dispositivo de estación:",
     "GATE_ARRAY_LABEL": "Matriz de puertas:",
-    "VIN_LABEL": "Número de bastidor:"
+    "VIN_LABEL": "Número de bastidor:",
+    "COLUMN_VIEW": "Vista de columna",
+    "YES": "Sí",
+    "POSITION": "Posición",
+    "ARRAY_POSITION": "Posición de la matriz",
+    "SELECT_ALL": "Seleccionar todo",
+    "DEVICE_ID_TITLE": "ID DEL DISPOSITIVO",
+    "CONNECTION_STATE_TITLE": "ESTADO DE CONEXIÓN",
+    "OPERATIONAL_STATUS_TITLE": "ESTADO OPERATIVO",
+    "FAULT_STATE_TITLE": "ESTADO DE FALLA",
+    "FAULT_CODES_TITLE": "CÓDIGOS DE FALLA",
+    "AGENCY_NAME_TITLE": "NOMBRE DE AGENCIA",
+    "OPERATOR_NAME_TITLE": "NOMBRE DEL OPERADOR",
+    "FACILITY_NAME_TITLE": "NOMBRE DE LA INSTALACIÓN",
+    "BUS_ID_TITLE": "ID DE AUTOBÚS",
+    "POSITION_TITLE": "POSICIÓN",
+    "STATION_NAME_TITLE": "NOMBRE DE ESTACIÓN",
+    "SUB_STATION_NAME_TITLE": "NOMBRE DE LA SUBESTACIÓN",
+    "STATION_DEVICE_POSITION_TITLE": "POSICIÓN DEL DISPOSITIVO DE LA ESTACIÓN",
+    "GATE_ARRAY_TITLE": "DISTRIBUCIÓN DE PUERTA",
+    "ARRAY_POSITION_TITLE": "POSICIÓN DEL DISPOSITIVO",
+    "LOGICAL_ID": "ID lógica",
+    "AGENCY_NAME_BOX": "Nombre de agencia",
+    "OPERATOR_NAME": "Nombre del operador",
+    "FACILITY_NAME_BOX": "Nombre de la instalación",
+    "VEHICLE_ID": "ID del vehículo",
+    "DEVICE_POSITION_BOX": "Posición del dispositivo",
+    "STATION_BOX": "Estación",
+    "SUB_STATION_BOX": "Subestación",
+    "STATION_DEVICE_POSITION_BOX": "Posición del dispositivo de estación",
+    "GATE_ARRAY_BOX": "Matriz de puertas",
+    "GATE_POSITION": "Posición de la puerta",
+    "ENTER_DEVICE_GROUP_NAME_ERROR": "Por favor ingrese el nombre del grupo de dispositivos",
+    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Por favor ingrese la descripción del grupo de dispositivos"
   }
 }

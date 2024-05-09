@@ -25,9 +25,9 @@ declare let FullscreenControl;
 })
 export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
-  NEXT = 'DEVICE_MANAEMENT.DEVICE_GROEP_MANAGEMENT.EDIT_GROUP.NEXT';
-  CANCEL = 'DEVICE_MANAEMENT.DEVICE_GROEP_MANAGEMENT.EDIT_GROUP.CANCEL';
-  EDIT_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROEP_MANAGEMENT.EDIT_GROUP.EDIT_GROUP';
+  NEXT = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.NEXT';
+  CANCEL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.CANCEL';
+  EDIT_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_GROUP';
   DEVICE_DETAILS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS';
   SELECT_DEVICES = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
   FILL_MISSING_DETAILS = 'COMMON.FILL_MISSING_DETAILS';
@@ -38,6 +38,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE';
   SELECT_DEVICE_TYPE_ERROR = 'COMMON.SELECT_DEVICE_TYPE_ERROR';
   SELECT_DEVICE_TYPE_MESSAGE = 'COMMON.SELECT_DEVICE_TYPE_MESSAGE';
+  SAVE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.SAVE_GROUP'
 
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
@@ -545,7 +546,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
         return;
       }
-      this.contentOptions.createBtn = 'Save Group';
+      this.contentOptions.createBtn = this.SAVE_GROUP;
       this.child.selectTab(1);
       this.forBtnValue.changeTab();
       this.checkPageValidation();
@@ -862,9 +863,14 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterSelectingConnection(event) {
     this.selectedConnectionStatus = event.status;
     this.currentSelectedFilter = 'connection';
-    if (event.status === "COMMON.DISCONNECTED") {
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
+    if (event.status === 'COMMON.DISCONNECTED') {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
-    } else {
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteriaForDevices.selectedConnectionStatus = 'Connected';
+    }
+    else {
       this.filterCriteriaForDevices.selectedConnectionStatus = event.status;
     }
     this.searchDevices();
@@ -973,10 +979,24 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
-    event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
-    this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+    // event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
+    // this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
+    // this.selectedOperationalStatus = event.status;
     this.currentSelectedFilter = 'operation';
+
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteriaForDevices.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
 
@@ -1381,12 +1401,12 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   selectedTab(tab) {
     this.activeTab = tab;
     if (this.activeTab == this.SELECT_DEVICES) {
-      this.contentOptions.createBtn = 'Save Group'
+      this.contentOptions.createBtn = this.SAVE_GROUP
       setTimeout(() => {
         this.checkPageValidation();
       }, 500);
     } else {
-      this.contentOptions.createBtn = 'Next';
+      this.contentOptions.createBtn = this.NEXT;
       this.contentOptions.isDisabled = false;
     }
   }
