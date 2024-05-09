@@ -55,7 +55,9 @@
       "DATE_OF_CREATION": "Date of Creation",
       "NEW_USER":"New User",
       "EDIT_USER":"Edit User",
-      "NAME":"Name"
+      "NAME":"Name",
+      "USER_MANAGEMENT":"User Management",
+      "USER_DETAILS":"User Details"
     },
     "NEW_USER": {
       "FIRST_NAME": "First Name",
@@ -350,6 +352,7 @@
   "CUSTOMER_MANAGEMENT": {
     "CUSTOMER_DETAILS":{
       "NEW_CUSTOMER":"New Customer",
+      "CUSTOMER_MANAGEMENT":"Customer Management",
       "CUSTOMER_NAME":"Customer Name",
       "CUSTOMER_DETAILS":"Customer Details",
       "USERS": "Users",
@@ -358,8 +361,8 @@
       "LOCATION":"Location",
       "CONTACT_NUMBER": "Contact Number",
       "VIEW_LIST_FOR": "View List for",
-      "UPLOAD NEW FILE +": "UPLOAD NEW FILE +",
-      "VIEW PREVIOUS FILES":"VIEW PREVIOUS FILES",
+      "UPLOAD_NEW_FILE_+": "UPLOAD NEW FILE +",
+      "VIEW_PREVIOUS_FILES":"VIEW PREVIOUS FILES",
       "TOTAL":"Total",
       "VIEW_SELECTED":"View Selected",
       "FILES_FOUND": "Files Found",
@@ -405,17 +408,22 @@
       "LOCATION":"Location",
       "NEW_CUSTOMER":"New Customer",
       "CREATE_CUSTOMER":"Create Customer",
-      "CANCEL":"Cancel"
+      "CANCEL":"Cancel",
+      "ENTER_CUSTOMER_NAME":"Enter Customer Name",
+      "XYZ@ABCD.COM":"xyz@abcd.com",
+      "SELECT_LOCATION":"Select Location"
     },
     "NEW_CUSTOMER_PACKAGE_SCREEN":{
       "UPLOAD_AN_ATTACHMENT":"Upload an attachment",
       "UPLOAD_THE_COMPONENTS":"Upload the Components",
       "UPLOAD":"Upload",
+      "FILE":"File",
       "CANCEL":"Cancel",
       "NEW_FACILITIES_LIST":"New Facilities List",
       "DRAG_AND_DROP_OR":"Drag and drop or",
       "YOUR_PACKAGE_HERE":"your package here",
-      "BROWSE":"browse"
+      "BROWSE":"browse",
+      "LIST":"List"
     },
     "CUSTOMER_SELECTION_SCREEN":{
       "SELECT_A_CUSTOMER":"Select a Customer",
@@ -444,7 +452,9 @@
       "TRIP_DISTANCE":"Trip Distance",
       "TRIP_VEHICLE":"Trip Vehicle",
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE":"No trip data found for selected vehicle",
-      "HARSH_BREAKING":"Harsh Braking"
+      "HARSH_BREAKING":"Harsh Braking",
+      "NO_DEVICES_FOUND_WITH_SELECTED_FILTER":"No Devices Found with Selected Filter",
+      "DRIVER_MANAGEMENT":"Driver Management"
     },
     "DRIVER_HISTORY": {
       "TRIPS":"Trips",

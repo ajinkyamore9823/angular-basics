@@ -1,5 +1,5 @@
-<listing-content-area [isCardSideBar]="false" [listOptions]="listOptions" pageTitle="User Management"
-  breadcrumb="User Management > User Details">
+<listing-content-area [isCardSideBar]="false" [listOptions]="listOptions" pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}"
+  breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.USER_DETAILS' | translate}}">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-3">
       <div *ngIf="activeSlide == 'User Details'">

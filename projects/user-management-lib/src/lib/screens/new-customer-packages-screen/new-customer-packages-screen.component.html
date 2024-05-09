@@ -1,4 +1,4 @@
-<base-layout pageTitle="Customer Management" breadcrumb="Customer Management > {{type}} List">
+<base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{type}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
@@ -8,7 +8,7 @@
                   <div style="display: flex;">
                     <span class="p-2"
                       style="color: #FFFFFF;font-family: 'Helvetica Neue Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
-                      Upload {{type}} File
+                      {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD' | translate}} {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE' | translate}}
                     </span>
                   </div>
                 </div>

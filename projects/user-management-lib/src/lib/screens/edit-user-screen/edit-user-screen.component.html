@@ -1,4 +1,4 @@
-<base-layout pageTitle="User Management" breadcrumb="User Management > Edit User">
+<base-layout pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}" breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.EDIT_USER' | translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" style="max-width: 60%;flex: 1;margin: 0 auto;">

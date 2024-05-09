@@ -1,5 +1,5 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
-  breadcrumb="Customer Management > Customer Details">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}"
+  breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_DETAILS' | translate}}">
   <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;"[ngStyle]="">
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
       <ng-container *hasPermission="createPermission">
@@ -61,8 +61,8 @@
       </app-dropdown>
     </div>
     <div class="col-md-6" style="display: flex;direction: rtl; align-items: center;">
-      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD NEW FILE +' | translate}} </button>
-      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW PREVIOUS FILES' | translate}}</button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px; margin-right: 0px;" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD_NEW_FILE_+' | translate}} </button>
+      <button class="button" style="font-family: 'Helvetica Neue'; font-size: 16px;"(click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}</button>
     </div>
     <!-- <div class="col-md-3"> -->
     <app-dropdown style="display: none;flex: 2;width: 100%;" [options]="sortOptions2" [key]="'key'"
