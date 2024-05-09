@@ -1048,4 +1048,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       'assigned-row': this.assignedVins.includes(row.vin)
     };
   };
+  clearInputField(field)
+  {
+    this.vehicleForm.get(field).reset();
+  }
 }
