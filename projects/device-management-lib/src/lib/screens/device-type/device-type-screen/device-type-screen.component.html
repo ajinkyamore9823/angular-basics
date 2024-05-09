@@ -1,5 +1,5 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
-  breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'| translate}}" id="setPgeWdt"
+  breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'| translate}} > {{'COMMON.DEVICE_TYPE_DETAILS_TITLE'| translate}}" [selectedDevice]="selectedDevice">
 
   <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;" [ngStyle]="">
     <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
@@ -59,7 +59,7 @@
                                           style="float: right; top: 0;margin-bottom: 6px;"
                                           >
                                           
-                    <mat-icon aria-label="Menu" class="material-icons">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.CLOSE' | translate }}</mat-icon>
+                    <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>                   
                 </div>
                 <mat-divider></mat-divider>
@@ -94,12 +94,12 @@
                   <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{totalFiles}} {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FILE' | translate }}{{totalFiles > 1 ?'s':''}} {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FOUND' | translate }}</h2>
                   <button mat-icon-button (click)="snav1.toggle()" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav1.opened" style="float: right; top: 0;margin-bottom: 6px;">
-                    <mat-icon aria-label="Menu" class="material-icons" (click)="IslatestView(componentSelected);">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.CLOSE' | translate }}</mat-icon>
+                    <mat-icon aria-label="Menu" class="material-icons" (click)="IslatestView(componentSelected);">close</mat-icon>
                   </button>
                 </div>
                 <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
                   <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
-                    <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
+                    <input class="search-input" placeholder="{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_FILE'|translate}}" type="search" [(ngModel)]="searchFile"
                       (ngModelChange)="
                         updateSelectedSearchModel($event)
                       " />
@@ -127,7 +127,7 @@
             <!-- <div class="search"> -->
             <!-- Search Bar -->
             <div class="search-wrapper" >
-              <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+              <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                 (ngModelChange)="updateSearchModel($event)">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>

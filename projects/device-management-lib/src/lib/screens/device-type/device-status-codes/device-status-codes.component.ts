@@ -187,8 +187,8 @@ export class DeviceStatusCodesComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -247,7 +247,7 @@ export class DeviceStatusCodesComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -330,7 +330,7 @@ export class DeviceStatusCodesComponent implements OnInit {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -385,8 +385,8 @@ export class DeviceStatusCodesComponent implements OnInit {
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Data Saved',
-                description: `The ${this.file.name} data was saved sccessfully.`,
+                title: 'COMMON.DATA_SAVED',
+                description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true
@@ -404,8 +404,8 @@ export class DeviceStatusCodesComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+              description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
             }
           });
           failPopup.afterClosed().subscribe(() => {

@@ -81,7 +81,13 @@
         "DEVICE_TYPE_DETAILS": "Detalles del Tipo de Dispositivo",
         "SEARCH_DEVICE_PLACEHOLDER": "Buscar Dispositivo",
         "INVALID_FILE": "Archivos Inválidos",
-        "INVALID_FILE_MESSAGE": "Por favor seleccione un archivo válido de texto/csv que contenga detalles válidos de códigos de estado del dispositivo."
+        "INVALID_FILE_MESSAGE": "Por favor seleccione un archivo válido de texto/csv que contenga detalles válidos de códigos de estado del dispositivo.",
+        "SEARCH_FILE": "Buscar archivo",
+        "FILE_NAME": "NOMBRE DEL ARCHIVO",
+        "TARGET_TYPE": "Tipo de objetivo",
+        "COMMAND": "Dominio",
+        "DESCRIPTION": "Descripción",
+        "PARAMETER_COUNT": "Recuento de parámetros"
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Nombre del Tipo de Dispositivo",
@@ -93,7 +99,11 @@
         "ACRONYM_PLACEHOLDER": "Ingrese el Acrónimo",
         "NEW_DEVICE_TYPE": "Nuevo Tipo de Dispositivo",
         "CREATE_NEW_DEVICE": "Crear Nuevo Tipo de Dispositivo",
-        "CANCLE": "Cancelar"
+        "CANCLE": "Cancelar",
+        "PLEASE_WAIT": "Espere por favor",
+        "CREATING_DEVICE_TYPE": "¡Creando un nuevo tipo de dispositivo !",
+        "DEVICE_TYPE_CREATED_TITLE": "¡Tipo de dispositivo creado!",
+        "DEVICE_TYPE_CREATED_MESSAGE": "El tipo de dispositivo se creó correctamente"
       },
       "EDIT_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Nombre del Tipo de Dispositivo",
@@ -107,7 +117,10 @@
         "NO_DEVICE_POPUP_DESCRIPTION": "No hay dispositivos asociados con el cliente seleccionado.",
         "EDIT_DEVICE_TYPE": "Editar Tipo de Dispositivo",
         "SAVE": "Guardar",
-        "CANCLE": "Cancelar"
+        "CANCLE": "Cancelar",
+        "FAILED_TO_UPDATE_DEVICE_TYPE": "No se pudo actualizar el tipo de dispositivo",
+        "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "Este tipo de dispositivo está asociado con el dispositivo integrado.",
+        "DEVICE_TYPE_ID_NOT_FOUND": "ID de tipo de dispositivo no encontrado"
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": "Subir un Adjunto",
@@ -123,7 +136,12 @@
         "UPLOADING_DESCRIPTION": "El archivo se está subiendo, por favor espere...",
         "SOFTWARE_COMPONENTS": "Componentes de Software",
         "UPLOAD": "Subir",
-        "CANCLE": "Cancelar"
+        "CANCLE": "Cancelar",
+        "PLEASE_SELECT_FILE": "Por favor seleccione un archivo",
+        "DDVERSION": "VERSIÓN DD",
+        "DEVICE_TYPE": "TIPO DE DISPOSITIVO",
+        "VERSION_NUMBER": "NÚMERO DE VERSIÓN",
+        "FILE_NAME": "NOMBRE DEL ARCHIVO"
       },
       "HARDWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": "Subir un Adjunto",
@@ -639,6 +657,38 @@
     "GATE_ARRAY_BOX": "Matriz de puertas",
     "GATE_POSITION": "Posición de la puerta",
     "ENTER_DEVICE_GROUP_NAME_ERROR": "Por favor ingrese el nombre del grupo de dispositivos",
-    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Por favor ingrese la descripción del grupo de dispositivos"
+    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Por favor ingrese la descripción del grupo de dispositivos",
+    "DEVICE_TYPE_MANAGEMENT_TITLE": "Gestión de tipos de dispositivos",
+    "DEVICE_TYPE_DETAILS_TITLE": "Detalles del tipo de dispositivo",
+    "SOFTWARE_COMPONENT_LIST": "Lista de componentes de software",
+    "FILE_UPLOADED_DESCRIPTION": "El archivo se cargó exitosamente…",
+    "FAILED_BACKEND_JOB_TITLE": "No se pudo crear el trabajo de backend",
+    "FAILED_BACKEND_JOB_MESSAGE": "Se produjo un error al crear una entrada de trabajo de backend.",
+    "FAILED_TO_UPLOAD_FILE_TITLE": "No se pudo cargar el archivo",
+    "FAILED_TO_UPLOAD_FILE_MESSAGE": "No fue posible cargar este archivo en este momento. Por favor, inténtelo de nuevo más tarde.",
+    "FAILED_UPLOAD_REQUEST_TITLE": "No se pudo crear la solicitud de carga de archivos",
+    "FAILED_UPLOAD_REQUEST_MESSAGE": "Se produjo un error al crear una solicitud de carga de archivos.",
+    "INVALID_FILE_TITLE": "Archivo inválido",
+    "INVALID_FILE_MESSAGE": "Seleccione un archivo ZIP de paquete de software válido que contenga detalles de manifiesto de software válidos.",
+    "ERROR_TITLE": "Error",
+    "ERROR_MESSAGE": "Se produjo un error al procesar los datos del archivo.",
+    "PLEASE_WAIT_TITLE": "Espere por favor...",
+    "PLEASE_WAIT_MESSAGE": "Espere mientras se carga el archivo",
+    "PROCESSING_TITLE": "Procesando…",
+    "PROCESSING_DESCRIPTION": "El archivo se está extrayendo, espere. No cancelar la acción.",
+    "WRITEBACK_COMMAND_LIST": "Lista de comandos de reescritura",
+    "PLEASE_SELECT_CSV_FILE": "Seleccione un archivo csv válido que contenga detalles válidos del comando de reescritura.",
+    "NO_FILE_SELECTED": "Ningún archivo seleccionado",
+    "NO_FILE_SELECTED_MESSAGE": "Por favor seleccione el archivo",
+    "HARDWARE_COMPONENT_LIST": "Lista de componentes de hardware",
+    "PLEASE_SELECT_VALID_CSV_TEXT": "Seleccione un archivo de texto/csv válido que contenga detalles válidos de la lista de componentes de hardware.",
+    "REF_DATA_FILE_UPLOADING": "Cargando archivo de datos de referencia...",
+    "DATA_SAVED": "Datos guardados",
+    "DATA_SAVED_SUCCESS": "los datos se guardaron correctamente.",
+    "DEVICE_STATUS_CODES": "Códigos de estado del dispositivo",
+    "DEVICE_CONFIGURATION_PARAMETER": "Parámetro de configuración del dispositivo",
+    "PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG": "Seleccione un archivo de texto/csv válido que contenga detalles de ayuda de parámetros de configuración del dispositivo válidos.",
+    "FAILED_TO_SAVE_FILE_DATA": "No se pudieron guardar los datos del archivo",
+    "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "No fue posible guardar los datos de este archivo en este momento. Vuelve a intentarlo más tarde."
   }
 }

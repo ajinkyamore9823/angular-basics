@@ -84,7 +84,13 @@
         "DEVICE_TYPE_DETAILS": "Device Type Details",
         "SEARCH_DEVICE_PLACEHOLDER": "Search Device",
         "INVALID_FILE": "Invalid Files",
-        "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details."
+        "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details.",
+        "SEARCH_FILE": "Search File",
+        "FILE_NAME": "FILE NAME",
+        "TARGET_TYPE": "Target Type",
+        "COMMAND": "Command",
+        "DESCRIPTION": "Description",
+        "PARAMETER_COUNT": "Parameter Count"
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
@@ -96,7 +102,11 @@
         "ACRONYM_PLACEHOLDER": "Enter Acronym",
         "NEW_DEVICE_TYPE": "New Device Type",
         "CREATE_NEW_DEVICE": "Create New Device Type",
-        "CANCLE": "Cancel"
+        "CANCLE": "Cancel",
+        "PLEASE_WAIT": "Please wait",
+        "CREATING_DEVICE_TYPE": "Creating new device type !",
+        "DEVICE_TYPE_CREATED_TITLE": "Device type created!",
+        "DEVICE_TYPE_CREATED_MESSAGE": "Device Type is created successfully"
       },
       "EDIT_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
@@ -110,7 +120,10 @@
         "NO_DEVICE_POPUP_DESCRIPTION": "There are no devices associated with the selected customer.",
         "EDIT_DEVICE_TYPE": "Edit Device Type",
         "SAVE": "Save",
-        "CANCLE": "Cancel"
+        "CANCLE": "Cancel",
+        "FAILED_TO_UPDATE_DEVICE_TYPE": "Failed to update device type",
+        "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "This device type is associated with onboarded device.",
+        "DEVICE_TYPE_ID_NOT_FOUND": "Device Type Id Not Found"
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -126,7 +139,12 @@
         "UPLOADING_DESCRIPTION": "The file is Uploading please wait…",
         "SOFTWARE_COMPONENTS": "Software Components",
         "UPLOAD": "Upload",
-        "CANCLE": "Cancel"
+        "CANCLE": "Cancel",
+        "PLEASE_SELECT_FILE": "Please select a file",
+        "DDVERSION": "DDVERSION",
+        "DEVICE_TYPE": "DEVICE TYPE",
+        "VERSION_NUMBER": "VERSION NUMBER",
+        "FILE_NAME": "FILE NAME"
       },
       "HARDWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -641,6 +659,38 @@
     "GATE_ARRAY_BOX": "Gate Array",
     "GATE_POSITION": "Gate Position",
     "ENTER_DEVICE_GROUP_NAME_ERROR": "Please enter device group name",
-    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Please enter device group description"
+    "ENTER_DEVICE_GROUP_DESCRIPTION_ERROR" : "Please enter device group description",
+    "DEVICE_TYPE_MANAGEMENT_TITLE": "Device Type Management",
+    "DEVICE_TYPE_DETAILS_TITLE": "Device Type Details",
+    "SOFTWARE_COMPONENT_LIST": "Software Component List",
+    "FILE_UPLOADED_DESCRIPTION": "The file is Uploaded Successfully…",
+    "FAILED_BACKEND_JOB_TITLE": "Failed to create backend job",
+    "FAILED_BACKEND_JOB_MESSAGE": "There was an error creating a backend job entry.",
+    "FAILED_TO_UPLOAD_FILE_TITLE": "Failed to upload file",
+    "FAILED_TO_UPLOAD_FILE_MESSAGE": "It was not possible to upload this file at the moment. Please try again later.",
+    "FAILED_UPLOAD_REQUEST_TITLE": "Failed to create file upload request",
+    "FAILED_UPLOAD_REQUEST_MESSAGE": "There was an error creating a file upload request.",
+    "INVALID_FILE_TITLE": "Invalid File",
+    "INVALID_FILE_MESSAGE": "Please select a valid software bundle ZIP file that contains valid software manifest details.",
+    "ERROR_TITLE": "Error",
+    "ERROR_MESSAGE": "An error occurred while processing the file data.",
+    "PLEASE_WAIT_TITLE": "Please wait...",
+    "PLEASE_WAIT_MESSAGE": "Please wait while the file is uploading",
+    "PROCESSING_TITLE": "Processing…",
+    "PROCESSING_DESCRIPTION": "The file is extracting, please wait. Do not cancel the action.",
+    "WRITEBACK_COMMAND_LIST": "Writeback Command List",
+    "PLEASE_SELECT_CSV_FILE": "Please select a valid csv file that contains valid writeback command details.",
+    "NO_FILE_SELECTED": "No file selected",
+    "NO_FILE_SELECTED_MESSAGE": "Please select file",
+    "HARDWARE_COMPONENT_LIST": "Hardware Component List",
+    "PLEASE_SELECT_VALID_CSV_TEXT": "Please select a valid text/csv file that contains valid  hardware component list details.",
+    "REF_DATA_FILE_UPLOADING": "Ref Data file Uploading...",
+    "DATA_SAVED": "Data Saved",
+    "DATA_SAVED_SUCCESS": "data was saved sccessfully.",
+    "DEVICE_STATUS_CODES": "Device Status Codes",
+    "DEVICE_CONFIGURATION_PARAMETER": "Device Configuration Prameter",
+    "PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG": "Please select a valid text/csv file that contains valid  device configuration parameter help details.",
+    "FAILED_TO_SAVE_FILE_DATA": "Failed to save file data",
+    "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "It was not possible to save this file data at moment please try again later."
     }
 }

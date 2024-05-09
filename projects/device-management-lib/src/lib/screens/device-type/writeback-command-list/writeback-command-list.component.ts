@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { DeviceTypeControllerService, CommandResourceService } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
@@ -11,6 +12,13 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, User
   styleUrls: ['../../device-type.scss']
 })
 export class WritebackCommandListComponent implements OnInit {
+
+  INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
+  PLEASE_SELECT_CSV_FILE = 'COMMON.PLEASE_SELECT_CSV_FILE';
+  NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
+
+
   public file: any;
   public loading = false;
   public displayedColumns = ['Target Type', 'Command', 'Description', 'Parameter Count'];
@@ -42,7 +50,8 @@ export class WritebackCommandListComponent implements OnInit {
     private fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
-    private cmdResourceService: CommandResourceService
+    private cmdResourceService: CommandResourceService,
+    private translateService: TranslateService
   ) { }
 
 
@@ -86,10 +95,13 @@ export class WritebackCommandListComponent implements OnInit {
   }
 
   onFileDropped(event) {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
+
     console.log('on file drop', event);
     const fileList = event;
     if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -97,8 +109,8 @@ export class WritebackCommandListComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -109,7 +121,7 @@ export class WritebackCommandListComponent implements OnInit {
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
           this.loading = false;
@@ -131,6 +143,9 @@ export class WritebackCommandListComponent implements OnInit {
 
 
   onUploadClicked() {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
+
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -144,7 +159,7 @@ export class WritebackCommandListComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -156,7 +171,7 @@ export class WritebackCommandListComponent implements OnInit {
             .subscribe(arg => {
               console.log('Arg: ', arg);
               if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
-                this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+                this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
                 this.loading = false;
@@ -179,15 +194,18 @@ export class WritebackCommandListComponent implements OnInit {
   }
 
   public uploadWriteBackCommandFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_no_file_selected_message = this.translateService.instant(this.NO_FILE_SELECTED_MESSAGE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_no_file_selected_message, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.data) {
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.file.name,
-          description: 'The file is Uploading please wait…',
+          description: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOADING_DESCRIPTION',
           progressTitle: '',
           showLoading: true,
         }
@@ -234,7 +252,7 @@ export class WritebackCommandListComponent implements OnInit {
         const successPopup = this.dialog.open(PopupComponent, {
           data: {
             title: this.file.name,
-            description: 'The file is Uploaded Successfully…',
+            description: 'COMMON.FILE_UPLOADED_DESCRIPTION',
             progressTitle: '',
             showLoading: false,
             showCompleted: true
