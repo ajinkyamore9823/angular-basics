@@ -945,6 +945,10 @@ th.mat-header-cell {
     display: flex;
   }
 
+  ::ng-deep .mat-horizontal-content-container{
+    overflow: visible;
+  }
+
   ::ng-deep .mat-step-header .mat-step-label {
     color: rgba(202, 197, 197, 0.54)
   }
