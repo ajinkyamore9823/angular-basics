@@ -35,7 +35,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   CONFIG_FILES_UPDATE_HISTORY = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CONFIG_FILES_UPDATE_HISTORY';
   ACTIVE_FAULT_CODES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ACTIVE_FAULT_CODES';
   UPDATED_PROPERTIES_TITLE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.UPDATED_PROPERTIES_TITLE';
-  SOFTWARE_MANIFEST_FILENAME = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_MANIFEST_FILENAME'
+  SOFTWARE_MANIFEST_FILENAME = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_MANIFEST_FILENAME';
+  DEVICE_MONITORING_TITLE = "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_MONITORING_TITLE";
+  VERSION_NUMBER = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER';
+  DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE';
+  REVISION_NUMBER = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.REVISION_NUMBER';
+
 
   subscription: Subscription;
   timer: any;
@@ -651,15 +656,16 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   }
 
   createBreadcrumb(Breadcrumb, activeStatusSlide) {
-
+    const page_title = this.translateService.instant(this.DEVICE_MONITORING_TITLE);
     let updatedBreadcrumb = '';
     this.translateSubscription = this.translateService.get(Breadcrumb).subscribe((translateRes: string) => {
       updatedBreadcrumb = translateRes;
     })
     if (activeStatusSlide) {
-      return `Device Monitoring > ${updatedBreadcrumb} > ${activeStatusSlide}`;
+      const updatedActiveStatusSlide = this.translateService.instant(activeStatusSlide);
+      return `${page_title} > ${updatedBreadcrumb} > ${updatedActiveStatusSlide}`;
     }
-    return `Device Monitoring > ${updatedBreadcrumb}`;
+    return `${page_title} > ${updatedBreadcrumb}`;
   }
 
   afterTabSelected(tab: string) {
@@ -822,10 +828,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         if (resp.content && resp.content.length > 0) {
           resp.content.forEach(d => {
             const x = {
-              'SOFTWARE MANIFEST FILENAME': d.title,
-              'VERSION NUMBER': d.version,
-              'DEVICE TYPE': d.type,
-              'REVISION NUMBER': d.version,
+              'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_MANIFEST_FILENAME': d.title,
+              'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER': d.version,
+              'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE': d.type,
+              'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.REVISION_NUMBER': d.version,
               children: [
                 { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
               ],
@@ -835,12 +841,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           });
         } else {
           const x = {
-            'SOFTWARE MANIFEST FILENAME': '',
-            'VERSION NUMBER': '',
-            'DEVICE TYPE': '',
-            'REVISION NUMBER': '',
+            'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_MANIFEST_FILENAME': '',
+            'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER': '',
+            'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE': '',
+            'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.REVISION_NUMBER': '',
             children: [
-              { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
+              { "COMPONENT FILE NAME": "", "DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER": "", }
             ],
             data: resp.content,
           };
@@ -849,12 +855,12 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.softwareManifestDataSource.data = l;
       }, error => {
         const x = {
-          'SOFTWARE MANIFEST FILENAME': '',
-          'VERSION NUMBER': '',
-          'DEVICE TYPE': '',
-          'REVISION NUMBER': '',
+          'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_MANIFEST_FILENAME': '',
+          'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER': '',
+          'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE': '',
+          'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.REVISION_NUMBER': '',
           children: [
-            { "COMPONENT FILE NAME": "", "VERSION NUMBER": "", }
+            { "COMPONENT FILE NAME": "", "DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER": "", }
           ],
           data: undefined,
         };

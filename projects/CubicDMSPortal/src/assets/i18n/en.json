@@ -272,6 +272,7 @@
     },
     "DEVICE_MONITORING": {
       "DASHBOARD": {
+        "DEVICE_MONITORING_TITLE": "Device Monitoring",
         "DEVICE_NAME": "Device Name:",
         "LOGICAL_ID": "Logical-Id:",
         "SERIAL_NUMBER": "Serial Number:",

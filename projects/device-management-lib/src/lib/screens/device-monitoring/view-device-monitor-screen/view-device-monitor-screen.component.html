@@ -1,6 +1,6 @@
 <listing-content-area [forDeviceMonitoring]="true" (mapClicked)="mapClickedEvent($event)"
   (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
-  [listOptions]="listOptions" pageTitle="Device Monitoring" (getAllDevices)="refreshDeviceList()"
+  [listOptions]="listOptions" pageTitle="DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_MONITORING_TITLE" (getAllDevices)="refreshDeviceList()"
   [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged"
   (viewDevicesClicked)="viewDevicesSelected($event)">
   <tabs-content-area *ngIf="showFilter" [mainContentOptions]="mainContentOptionsForFilter">
