@@ -150,13 +150,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.vehicleForm = this.formBuilder.group({
       vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
       journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
-      tripName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+      tripName: ["", [Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
+      Validators.minLength(3), Validators.maxLength(20)]],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
-
     this.secondForm = this.formBuilder.group({});
   }
 
