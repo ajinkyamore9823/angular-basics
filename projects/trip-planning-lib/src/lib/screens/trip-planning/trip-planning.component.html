@@ -247,7 +247,7 @@
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/icon/Add-icon.png" alt="">
-                      Add stops
+                      Add stop
                     </button>
 
                     <button class="kamp-secondary-button h-45"
@@ -416,7 +416,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column prop="model" name="Model Id" [draggable]="false" [resizeable]="false"
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
@@ -548,7 +548,7 @@
 
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                <div class="row-sb p-3 mt-3 vcenter mb-30" style="border-top: 1px solid #636465;">
                   <div class="page-size-container">
                     <span class="page-size-title">Row per page</span>
                     <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
