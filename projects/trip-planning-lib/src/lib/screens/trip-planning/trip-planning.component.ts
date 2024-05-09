@@ -820,6 +820,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.allGeofenceMap.events.add('mouseover', marker, () => {
         marker.togglePopup();
     });
+    this.allGeofenceMap.events.add('mouseleave', marker, () => {
+      marker.togglePopup();
+    });
     this.allGeofenceMap.markers.add(marker);
 }
 
@@ -836,9 +839,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.allGeofenceMap.sources.add(dataSource);
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {    
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start Location'
     });
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), { 
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
     });
 
     // Add stops with labels

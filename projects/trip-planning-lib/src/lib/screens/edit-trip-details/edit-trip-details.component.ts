@@ -433,6 +433,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.allGeofenceMap.events.add('mouseover', markers, () => {
       markers.togglePopup();
     });
+    this.allGeofenceMap.events.add('mouseleave', markers, () => {
+      markers.togglePopup();
+    });
     this.allGeofenceMap.markers.add(markers);
   }
 
@@ -450,8 +453,10 @@ export class EditTripDetailsComponent implements OnInit {
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
     let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start Location'
     });
     let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
     });
 
     // Add stops with labels
