@@ -131,6 +131,10 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     component.subscription = new Subscription();
   });
 
+  afterEach(() => {
+    fixture.destroy();
+  });
+
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe');
     spyOn(component.subscription, 'unsubscribe');

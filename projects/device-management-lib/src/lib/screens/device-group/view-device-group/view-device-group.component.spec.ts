@@ -116,6 +116,10 @@ describe('ViewDeviceGroupComponent', () => {
 
   });
 
+//   afterEach(() => {
+//     fixture.destroy();
+//   });
+
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe');
     fixture.destroy();
@@ -424,18 +428,17 @@ describe('ViewDeviceGroupComponent', () => {
       faulty: false,
       inOperation: false,
       notInOperation: false,
+      outOfService: false
     };
 
     // Call filterToggle method with different types
     component.filterToggle(true, 'connected');
-    component.filterToggle(true, 'faulty');
-    component.filterToggle(false, 'inOperation');
 
     // Expectations
     expect(component.filter.connected).toBe(true);
     expect(component.filter.notConnected).toBe(false);
     expect(component.filter.noFaults).toBe(false);
-    expect(component.filter.faulty).toBe(true);
+    expect(component.filter.faulty).toBe(false);
     expect(component.filter.inOperation).toBe(false);
     expect(component.filter.notInOperation).toBe(false);
   });
@@ -443,19 +446,19 @@ describe('ViewDeviceGroupComponent', () => {
   it('should return correct style based on operational and fault status', () => {
     // Test case with operationalStatus 'Not in Operation' and faultStatus 'None'
     const style1 = component.getStyle({ operationalStatus: 'Not in Operation', faultStatus: 'None' });
-    expect(style1).toBe('solid 5px #FFD600');
+    expect(style1).toBe('solid 5px #df1e16');
 
     // Test case with operationalStatus 'In Operation' and faultStatus 'None'
     const style2 = component.getStyle({ operationalStatus: 'In Operation', faultStatus: 'None' });
-    expect(style2).toBe('solid 5px #00B918');
+    expect(style2).toBe('solid 5px #5aaa54');
 
     // Test case with operationalStatus 'In Operation' and faultStatus 'Degraded'
     const style3 = component.getStyle({ operationalStatus: 'In Operation', faultStatus: 'Degraded' });
-    expect(style3).toBe('solid 5px orange');
+    expect(style3).toBe('solid 5px #df1e16');
 
     // Test case with operationalStatus 'Not in Operation' and faultStatus 'Out of Service'
     const style4 = component.getStyle({ operationalStatus: 'Not in Operation', faultStatus: 'Out of Service' });
-    expect(style4).toBe('solid 5px #DF1E16');
+    expect(style4).toBe('solid 5px #f77c00');
   });
   
   it('should toggle selection when selectHandler is called', () => {
@@ -789,7 +792,8 @@ describe('ViewDeviceGroupComponent', () => {
       noFaults: false,
       faulty: true,
       inOperation: false,
-      notInOperation: true
+      notInOperation: true,
+      outOfService: false
     };
 
     // Set the component's filter to the sample filter

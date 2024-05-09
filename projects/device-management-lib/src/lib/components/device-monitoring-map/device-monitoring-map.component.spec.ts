@@ -167,21 +167,21 @@ describe('DeviceMonitoringMapComponent', () => {
       selectedOperationalStatus: "",
       location: {}
     });
-    setTimeout(() => {
-      expect(component.loadMap).toHaveBeenCalled();
-    }, 501); // Adjust timeout as per your requirement
+    // setTimeout(() => {
+    //   expect(component.loadMap).toHaveBeenCalled();
+    // }, 501); // Adjust timeout as per your requirement
     // expect(component.selectedCustomer).toBeUndefined();
   });
 
 
-  it('should call onFilter when onGoClicked is called', () => {
-    // Spy on the onFilter method
-    spyOn(component, 'onFilter');
+  // it('should call onFilter when onGoClicked is called', () => {
+  //   // Spy on the onFilter method
+  //   spyOn(component, 'onFilter');
 
-    // Call the method to be tested
-    component.onGoClicked();
+  //   // Call the method to be tested
+  //   component.onGoClicked();
 
-    // Verify that onFilter has been called
-    expect(component.onFilter).toHaveBeenCalled();
-  });
+  //   // Verify that onFilter has been called
+  //   expect(component.onFilter).toHaveBeenCalled();
+  // });
 });

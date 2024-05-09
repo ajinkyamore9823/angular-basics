@@ -46,6 +46,10 @@ describe('DeviceMessageComponent', () => {
     fixture.detectChanges();
   });
 
+  afterEach(() => {
+    fixture.destroy();
+  });
+
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });

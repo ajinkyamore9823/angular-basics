@@ -64,6 +64,10 @@ describe('SoftwareComponentListComponent', () => {
     component.selectedCustomerSubscription = new Subscription();
   });
 
+  afterEach(() => {
+    fixture.destroy();
+  });
+
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe');
     fixture.destroy();

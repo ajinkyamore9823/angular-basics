@@ -35,6 +35,10 @@ describe('DeviceActiveFaultsHistComponent', () => {
     component = fixture.componentInstance;
   });
 
+  afterEach(() => {
+    fixture.destroy();
+  });
+
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });

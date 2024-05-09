@@ -40,6 +40,10 @@ describe('DeviceHierarchyComponent', () => {
     intercomService = TestBed.inject(IntercomService);
   });
 
+  afterEach(() => {
+    fixture.destroy();
+  });
+
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
