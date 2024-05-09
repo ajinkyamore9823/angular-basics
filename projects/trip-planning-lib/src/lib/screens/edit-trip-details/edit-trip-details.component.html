@@ -31,7 +31,7 @@
                 </small>
               </div>
 
-              <div class="col-3" style="align-self: flex-start;">
+              <div class="col-3" style="align-self: flex-start;position: relative;">
                 <div class="flex-row">
                   <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
 
@@ -56,12 +56,12 @@
                             (afterDateSelected)="afterDateSelected($event)"
                     [isCompValid]="isCompValid" 
                             description="Are you sure for selecting the trip date & time for trip?"
-                    style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
+                    style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
                   </calender>
                 </div>
               </div>
 
-              <div class="col-3" style="align-self: flex-start;">
+              <div class="col-3" style="align-self: flex-start;position: relative;">
                 <div class="flex-row">
                   <label class="row-title">End route date & time <span class="required-fields">*</span></label>
 
@@ -86,7 +86,7 @@
                     (afterDateSelected)="afterDateSelectedForEnd($event)" 
                             [isCompValid]="isCompValidReturn"
                     description="Are you sure for selecting the trip date & time for trip?"
-                    style="display: block;position: absolute;left: 43vw;top: 32vh;z-index: 10000;">
+                    style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
                   </calender>
                 </div>
               </div>

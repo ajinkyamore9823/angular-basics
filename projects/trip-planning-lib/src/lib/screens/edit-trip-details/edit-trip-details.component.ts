@@ -146,10 +146,12 @@ export class EditTripDetailsComponent implements OnInit {
 
   public showFromCalendar() {
     this.showCal = !this.showCal;
+    this.showCalForEndDate = false;
   }
 
   public showFromCalendarForReturn() {
     this.showCalForEndDate = !this.showCalForEndDate;
+    this.showCal = false;
   }
 
   public afterDateSelected(date) {

@@ -194,10 +194,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   showFromCalendar() {
     this.showCal = !this.showCal;
+    this.showCalForEndDate = false;
   }
 
   showFromCalendarForReturn() {
     this.showCalForEndDate = !this.showCalForEndDate;
+    this.showCal = false;
+
   }
 
   afterTabSelected(e) {
@@ -1041,6 +1044,20 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
         }
       });
     
+  }
+
+  isAssignBtnDisabled() {
+    let flag = true;
+    if (this.selectedVins.length !== this.assignedVins.length) {
+      return false;
+    } else {
+      this.selectedVins.forEach(ele => {
+        if (!this.assignedVins.includes(ele)) {
+          flag = false;
+        }
+      });
+    }
+    return flag;
   }
 
   getRowClass = (row: any) => {
