@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ViewChildren, OnChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-select-search',
@@ -28,7 +29,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   dataFound = false;
   @Input() maxSelection: any;
   @Input() showSelectAll = true;
-  constructor() {
+  constructor(private translate:TranslateService) {
     // this.isSelectAll = false;
   }
 
@@ -38,7 +39,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     this.dataFound = this.options.length > 0 ? true : false;
     this.optionArray = this.options ? this.options : [];
     this.optionCheckArr = []
-    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'Search';
+    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'COMMON.SEARCH';
     this.options.forEach((item) => {
       const isAvailable = this.selectedOptionArr.find(el => el[this.key] === item[this.key])
       this.optionCheckArr.push({
@@ -96,6 +97,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
           }
         })
         this.selectedOptionArr = newlySelectedArr
+
+        console.log('*************',this.translate.instant('COMMON.SELECT'));
+
         this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'COMMON.SELECT';
       }
       
@@ -146,7 +150,8 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       }
     });
     str2 = str2 ? str2 : 'Select';
-    this.selectedLabel = count ? `${count} ${this.dropdownName} selected` : 'COMMON.SELECT';
+    console.log(this.dropdownName);
+    this.selectedLabel = count ? `${count} `+ this.translate.instant(this.dropdownName) + ' ' + this.translate.instant('COMMON.SELECT') : 'COMMON.SELECT';
     obj.key = str2;
     obj.value = str1;
     this.isSelectAll = count === this.options.length ? true : false;

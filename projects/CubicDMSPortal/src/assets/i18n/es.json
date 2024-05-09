@@ -528,6 +528,7 @@
     "ELECTRIC_POWER_STEERING": {}
   },
   "COMMON": {
+    "SELECTED":"Seleccionada",
     "SAVE": "Guardar",
     "CANCEL": "Cancelar",
     "DELETE": "Eliminar",

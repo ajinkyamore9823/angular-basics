@@ -424,8 +424,8 @@
                         <app-dropdown *ngIf="showView != 'map'" style="display: block; float: right; margin-right: 10px;  padding-top: 29px; padding-bottom: 24px;font-size: 16px;font-family: 'Helvetica Neue';"  [options]="sortOptions" [key]="'key'"
                           (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
-                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
-                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-4" [maxSelection]="2" [showSelectAll]="false"
                           [searchPlaceholder]="'COMMON.SELECT_MAX_2'">">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
                       </div>
