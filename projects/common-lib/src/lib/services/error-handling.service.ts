@@ -115,7 +115,7 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaNumericSpacePattern) {
         returnValue.getErrorMsg = 'only letters, numbers & spaces';
       } else if (pattern.requiredPattern === startAlphanumericSpace) {
-        returnValue.getErrorMsg = 'only letters, numbers & spaces';
+        returnValue.getErrorMsg = 'Must contain Alphanumeric characters';
       } else if (pattern.requiredPattern === contactNoPattern) {
         returnValue.getErrorMsg = 'only "+", numbers & spaces';
       } else if (pattern.requiredPattern === alphaNumericHyphenSpecialLettersPattern) {
