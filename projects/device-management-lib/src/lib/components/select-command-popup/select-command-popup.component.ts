@@ -68,8 +68,8 @@ export class SelectCommandPopupComponent implements OnInit {
     console.log('Executing commands with payload', param, this.commandParams);
     const dialogRef1 = this.dialog.open(PopupComponent, {
       data: {
-        title: "Command Execution",
-        description: 'Sending command to device...',
+        title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.COMMAND_EXECUTION",
+        description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
         progressTitle: '',
         showLoading: true,
       }

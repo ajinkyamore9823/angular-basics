@@ -271,8 +271,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.selectedDeviceGroup = null;
       const nodevicesPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "No Devices Groups Available",
-          description: "There are no devices groups associated with the selected customer.",
+          title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUPS_TITLE",
+          description: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUP_DESCRIPTION",
           type: "WARNING",
         },
       });
@@ -884,7 +884,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
         const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
           data: {
             options: data,
-            title: 'Send command to the selected Device Group',
+            title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEND_COMMAND',
             showLExecuteCommand: true,
             type: 'EXECUTE_COMMAND',
             executeCommandData: element
@@ -911,8 +911,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             };
             const dialogRef1 = this.dialog.open(PopupComponent, {
               data: {
-                title: "Command Execution",
-                description: 'Sending command to devices...',
+                title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.COMMAND_EXECUTION",
+                description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
                 progressTitle: '',
                 showLoading: true,
               }

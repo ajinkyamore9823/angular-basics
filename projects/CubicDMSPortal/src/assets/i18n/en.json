@@ -334,7 +334,12 @@
         "ASCENDING": "Ascending",
         "DESCENDING": "Descending",
         "LOGICAL_ID_LABEL": "Logical ID",
-        "FILTER": "FILTER"
+        "FILTER": "FILTER",
+        "COMMAND_EXECUTION": "Command Execution",
+        "SENDING_COMMAND_DESCRIPTION": "Sending command to devices...",
+        "NO_GROUPS_TITLE": "No Devices Groups Available",
+        "NO_GROUP_DESCRIPTION": "There are no devices groups associated with the selected customer.",
+        "SEND_COMMAND": "Send command to the selected Device Group"
       },
       "STATUS": {
         "DEVICE_MESSAGES": "DEVICE MESSAGES",

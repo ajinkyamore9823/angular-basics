@@ -332,7 +332,12 @@
         "ASCENDING": "Ascendente",
         "DESCENDING": "Descendente",
         "LOGICAL_ID_LABEL": "ID Lógico",
-        "FILTER": "FILTRAR"
+        "FILTER": "FILTRAR",
+        "COMMAND_EXECUTION": "Ejecución de comandos",
+        "SENDING_COMMAND_DESCRIPTION": "Envío de comandos a dispositivos...",
+        "NO_GROUPS_TITLE": "No hay grupos de dispositivos disponibles",
+        "NO_GROUP_DESCRIPTION": "No hay grupos de dispositivos asociados con el cliente seleccionado.",
+        "SEND_COMMAND": "Enviar comando al grupo de dispositivos seleccionado"
       },
       "STATUS": {
         "DEVICE_MESSAGES": "MENSAJES DEL DISPOSITIVO",
