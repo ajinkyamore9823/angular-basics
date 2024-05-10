@@ -38,7 +38,9 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE';
   SELECT_DEVICE_TYPE_ERROR = 'COMMON.SELECT_DEVICE_TYPE_ERROR';
   SELECT_DEVICE_TYPE_MESSAGE = 'COMMON.SELECT_DEVICE_TYPE_MESSAGE';
-  SAVE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.SAVE_GROUP'
+  SAVE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.SAVE_GROUP';
+  DEVICE_GROUP_NAME_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR';
+  DEVICE_GROUP_DESCRIPTION_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR';
 
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
@@ -523,12 +525,14 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
     updated_no_device_selected = this.translateService.instant(this.NO_DEVICES_SELECTED);
     updated_select_devices_message = this.translateService.instant(this.SELECT_DEVICES_MESSAGE);
+    const updated_device_group_name = this.translateService.instant(this.DEVICE_GROUP_NAME_ERROR);
+    const updated_device_group_description = this.translateService.instant(this.DEVICE_GROUP_DESCRIPTION_ERROR);
     if (this.activeTab === this.DEVICE_DETAILS) {
       if (!this.validate()) {
         console.log(this.editDeviceForm.hasError);
         console.log("missed fields>>>>>>>>>", this.missedFields);
-        let errorField1 = "device group name"
-        let errorField2 = "device group description"
+        let errorField1 = updated_device_group_name
+        let errorField2 = updated_device_group_description
         let errText = ""
         this.missedFields.forEach(el => {
           if (el === "deviceGroupDescription") {
@@ -567,8 +571,8 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         if (!this.validate()) {
           console.log(this.editDeviceForm.hasError);
           console.log("missed fields>>>>>>>>>", this.missedFields);
-          let errorField1 = "device group name"
-          let errorField2 = "device group description"
+          let errorField1 = updated_device_group_name
+          let errorField2 = updated_device_group_description
           let errText = ""
           this.missedFields.forEach(el => {
             if (el === "deviceGroupDescription") {

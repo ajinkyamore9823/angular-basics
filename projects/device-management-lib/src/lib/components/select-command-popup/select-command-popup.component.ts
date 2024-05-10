@@ -78,11 +78,11 @@ export class SelectCommandPopupComponent implements OnInit {
     this.commandExecutionService.executeCommandUsingPOST(this.commandDetails.id, param, selectedDevice.deviceId).subscribe(resp => {
       console.log('Command Executed successfully', resp);
       dialogRef1.close()
-      this.intercom.showToaster(updated_command_sent_success, `The device has accepted the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_command_sent_success, `${updated_device_accepted_command} ${selectedDevice.serialNo} `, TOASTER_TYPES.SUCCESS);
     },
     error =>{
       dialogRef1.close()
-      this.intercom.showToaster(updated_command_failed, `The device has failed to send the command for ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_command_failed, `${updated_device_failed_command} ${selectedDevice.serialNo} `, TOASTER_TYPES.ERROR);
     });
     this.dialogRef.close(this.command);
   }

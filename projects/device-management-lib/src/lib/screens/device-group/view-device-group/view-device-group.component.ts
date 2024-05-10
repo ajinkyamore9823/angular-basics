@@ -924,7 +924,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             },
               error => {
                 dialogRef1.close();
-                this.intercom.showToaster(updated_command_failed, `Failed to send command to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
+                this.intercom.showToaster(updated_command_failed, `${updated_command_failed_message} ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
               });
             // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
             //   console.log(a);
