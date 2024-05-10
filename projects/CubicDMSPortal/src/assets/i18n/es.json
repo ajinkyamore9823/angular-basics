@@ -79,6 +79,7 @@
   "DEVICE_MANAEMENT": {
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {},
+      
       "NEW_DEVICE_TYPE": {},
       "EDIT_DEVICE_TYPE": {}
     },
