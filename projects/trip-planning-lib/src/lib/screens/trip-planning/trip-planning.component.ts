@@ -1051,5 +1051,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   clearInputField(field)
   {
     this.vehicleForm.get(field).reset();
+    if(field=='pickUpName') this.selectedPickupData=null;
+    else if(field=='dropName') this.selectedDropData=null;
   }
 }
