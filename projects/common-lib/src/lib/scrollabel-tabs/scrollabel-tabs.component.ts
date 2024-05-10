@@ -119,7 +119,7 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
 
     }
     else if (this.selectedIndex == 2) {
-      this.contentOptions.createBtn = 'Create Campaign'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATE_CAMPAIGN'
       this.contentOptions.isDisabled = false;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
       

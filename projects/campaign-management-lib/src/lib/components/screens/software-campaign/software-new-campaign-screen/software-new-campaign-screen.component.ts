@@ -27,8 +27,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   createDBtn = 'Create Campaign'
   contentOptions = {
     createBtn: this.createDBtn,
-    cancleBtn: 'Cancel',
-    tab: ['New Campaign'],
+    cancleBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN'],
     onCreateClicked: this.createCampaign.bind(this), // Bind the method here
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
