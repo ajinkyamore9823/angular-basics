@@ -3,7 +3,7 @@
     style="padding-top: 10px">
     <ng-container *ngFor="let col of alertsDisplayedColumns" [matColumnDef]="col">
       <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' ' ? 'switch-option-header' : ''">
-        <div>{{ col | uppercase }}</div>
+        <div>{{ col | uppercase | translate}}</div>
 
         <img *ngIf="col === ' '" [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn toggle-btn-list"
           width="48px" src="{{
@@ -39,7 +39,7 @@
 
   <div class="row-sb p-3 vcenter page-container-top border-none" *ngIf="isListView">
     <div class="page-size-container padding-30">
-      <span class="page-size-title">Row per page</span>
+      <span class="page-size-title">{{'DRIVER_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
       <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions" [key]="'value'"
         (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
       </app-dropdown>

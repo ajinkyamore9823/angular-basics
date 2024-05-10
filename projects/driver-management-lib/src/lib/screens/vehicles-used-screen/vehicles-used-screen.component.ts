@@ -22,7 +22,7 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
     { value: "25" },
   ];
 
-  vehiclesDisplayedColumns: string[] = ['VEHICLE REGISTRATION', 'TRIPS', 'TOTAL DISTANCE', 'FAULTS', 'ALERTS',' '];
+  vehiclesDisplayedColumns: string[] = ['DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION', 'DRIVER_MANAGEMENT.DASHBOARD.TRIPS', 'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE', 'DRIVER_MANAGEMENT.DASHBOARD.FAULTS', 'DRIVER_MANAGEMENT.DASHBOARD.ALERTS',' '];
 
   vehicleDataSource = [];
   paginatedRows = [[]];
@@ -45,11 +45,11 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
   createTableArray(res){
     this.vehicleDataSource = res.vehicleDetails.map(ele => {
       return {
-        'VEHICLE REGISTRATION' : ele.regNumber,
-        TRIPS:ele.tripCount,
-        'TOTAL DISTANCE':ele.totalDistance,
-        FAULTS:ele.faultCount,
-        ALERTS:ele.alertCount
+        'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION' : ele.regNumber,
+        'DRIVER_MANAGEMENT.DASHBOARD.TRIPS':ele.tripCount,
+        'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE':ele.totalDistance,
+        'DRIVER_MANAGEMENT.DASHBOARD.FAULTS':ele.faultCount,
+        'DRIVER_MANAGEMENT.DASHBOARD.ALERTS':ele.alertCount
       };
     })
     this.createPagination();

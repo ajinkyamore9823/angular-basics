@@ -5,7 +5,7 @@
 
       <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' '?'icon-header':''">
 
-        <div>{{ col | uppercase }}</div>
+        <div>{{ col | uppercase | translate}}</div>
 
       </mat-header-cell>
 
@@ -37,7 +37,7 @@
 
   <div class="row-sb p-3 vcenter page-container-top border-none">
     <div class="page-size-container padding-30">
-      <span class="page-size-title">Row per page</span>
+      <span class="page-size-title">{{'DRIVER_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
       <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions" [key]="'value'"
         (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
       </app-dropdown>

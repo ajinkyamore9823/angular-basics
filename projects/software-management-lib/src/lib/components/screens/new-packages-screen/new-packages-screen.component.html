@@ -1,4 +1,4 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Upload Bundled Package">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_BUNDLED_PACKAGE' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <div *ngIf="!fileData">
@@ -8,7 +8,7 @@
                             <img src="assets/img/header.svg" />
                         </div>
                         <div style="color: #FFFFFF;font-family: 'Helvetica Neue';font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
-                            Upload an attachment
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_AN_ATTACHMENT'| translate}}
                         </div>
                     </div>
 
@@ -18,11 +18,11 @@
                             <img src="assets/img/upload-doc.svg">
                         </div>
                         <div style="color: #BBBDC0;">
-                            <h3 class="mb-1" style="font-family: 'Helvetica Neue';">Select New Packages</h3>
-                            <p style="font-family: 'Helvetica Neue';">Drag and drop or <a (click)="onUploadClicked()"
-                                    style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a> your
-                                package
-                                here</p>
+                            <h3 class="mb-1" style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SELECT_NEW_PACKAGES'| translate}}</h3>
+                            <p style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.DRAG_AND_DROP_OR'| translate}}<a (click)="onUploadClicked()"
+                                    style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.BROWSE'| translate}}</a>
+                                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.YOUR_PACKAGE_HERE'| translate}}
+                                </p>
                         </div>
                     </div>
 

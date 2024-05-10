@@ -89,9 +89,9 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
   };
 
   contentOptions = {
-    createBtn: 'Create',
-    cancleBtn: 'Cancel',
-    tab: ['Create Bundled Package'],
+    createBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE',
+    cancleBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE_BUNDLED_PACKAGE'],
     onCreateClicked: this.binaryMappingSubmit.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled,

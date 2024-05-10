@@ -28,9 +28,9 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   isBusy = false;
   allRoles: any;
   contentOptions = {
-    createBtn: 'Create User',
-    cancleBtn: 'Cancel',
-    tab: ['New User'],
+    createBtn: 'USER_MANAGEMENT.NEW_USER.CREATE_USER',
+    cancleBtn: 'USER_MANAGEMENT.NEW_USER.CANCEL',
+    tab: ['USER_MANAGEMENT.NEW_USER.NEW_USER'],
     onCreateClicked: this.saveUser.bind(this),
     onCancleClicked: this.goBack.bind(this),
     permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.CREATE_USER],

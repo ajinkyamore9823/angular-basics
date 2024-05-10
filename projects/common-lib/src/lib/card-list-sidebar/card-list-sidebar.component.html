@@ -91,7 +91,7 @@
       </div>
 
       <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
-        No Devices Found with Selected Filter <br /> <b>{{ searchVinModel }}</b>
+      {{'DRIVER_MANAGEMENT.DASHBOARD.NO_DEVICES_FOUND_WITH_SELECTED_FILTER' | translate}} <br /> <b>{{ searchVinModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" style="background: #293746;" *ngIf="content.length>PER_PAGE && PAGES>1">

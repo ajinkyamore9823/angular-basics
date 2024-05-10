@@ -1,4 +1,4 @@
-<base-layout pageTitle="Customer Management" breadcrumb="Customer Management > {{type}} List">
+<base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{type}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
@@ -8,7 +8,7 @@
                   <div style="display: flex;">
                     <span class="p-2"
                       style="color: #FFFFFF;font-family: 'Helvetica Neue Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
-                      Upload {{type}} File
+                      {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD' | translate}} {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE' | translate}}
                     </span>
                   </div>
                 </div>
@@ -19,7 +19,7 @@
                       <img src="assets/img/header.svg" />
                     </div>
                     <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
-                      Upload an attachment
+                    {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD_AN_ATTACHMENT' | translate}}
                     </div>
                   </div>
                   <div style="margin: 10px 4em;">
@@ -29,10 +29,10 @@
                         <img src="assets/img/upload-doc.svg">
                       </div>
                       <div>
-                        <h3 class="mb-1 uploadContent" >Upload the Components</h3>
+                        <h3 class="mb-1 uploadContent" >{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD_THE_COMPONENTS' | translate}}</h3>
                         <p class="dragDropcontent">
-                          Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
-                          your package here
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DRAG_AND_DROP_OR' | translate}} <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.BROWSE' | translate}}</a>
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.YOUR_PACKAGE_HERE' | translate}}
                         </p>
                       </div>
                     </div>

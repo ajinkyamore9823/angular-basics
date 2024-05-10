@@ -20,7 +20,7 @@
       </button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate}}</button>
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate }}</button>
     </ng-template>
   </div>
 
@@ -51,12 +51,12 @@
       </mat-checkbox>
     </button>
     <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onClick(option, $event)">
-      <mat-checkbox  [checked]="option.selected" [disabled]="true">{{ option['reasonCode']}} - {{ option['description'] | translate}}
+      <mat-checkbox  [checked]="option.selected" [disabled]="true">{{ option['reasonCode'] | translate}} - {{ option['description']| translate }}
       </mat-checkbox>
       </button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate }}</button>
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate}}</button>
     </ng-template>
   </div>
 

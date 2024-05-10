@@ -1,31 +1,31 @@
-<base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package ">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE' | translate}} ">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div class="content" style="position: relative;">
 
       <div style="top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
         
-        <tabs [tabs]='["Package "]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE"]' style="display: block;margin: 0 10px;"></tabs>
         <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
           <div class="main-container">
             <div class="radio-group">
-                <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">All Packages</mat-radio-button>
-                <mat-radio-button *ngIf="showPackageButton" (click) = "onMypkgclicked()"style="margin-left: 20px;">My Packages</mat-radio-button>
+                <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ALL_PACKAGES' | translate}}</mat-radio-button>
+                <mat-radio-button *ngIf="showPackageButton" (click) = "onMypkgclicked()"style="margin-left: 20px;">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.MY_PACKAGES' | translate}}</mat-radio-button>
             </div>
           
             <div class="button-container" style=" display: flex;justify-content: flex-end; align-items: center; ">
               <div style="margin-right: 30px; min-width: 200px; max-height: 600px;">
-                <app-select-search [dropdownName]="'Data View'"
+                <app-select-search [dropdownName]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS'"
                                   [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                                   (afterSelected)="afterSelectingDropdown($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
                                   class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
-                              [searchPlaceholder]="'Select max 8 properties'">Data View>
+                              [searchPlaceholder]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SELECT_MAX_8_PROPERTIES'">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS' | translate}}>
                 </app-select-search>
               </div>
               <ng-container *hasPermission="createPermission">
-                <app-button *ngIf="showCreateButton" style="margin-right: 10px;" (click)="onCreateBundleClicked()"> + Create Bundle Package</app-button>
+                <app-button *ngIf="showCreateButton" style="margin-right: 10px;" (click)="onCreateBundleClicked()">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_CREATE_BUNDLE_PACAKGE' | translate}}</app-button>
               </ng-container>
               <ng-container *hasPermission="uploadPermission">
-                <app-button *ngIf="showUploadButton" style="margin-right: 10px;" (click)="onUploadFileClicked()">+ Upload Bundle Package</app-button>
+                <app-button *ngIf="showUploadButton" style="margin-right: 10px;" (click)="onUploadFileClicked()">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_UPLOAD_BUNDLE_PACAKGE' | translate}}</app-button>
               </ng-container>
             </div>
           </div>
@@ -40,11 +40,11 @@
           <div class="row-sb p-3  vcenter">
             
             <div class="total-packages">
-              Total {{totalPackage}} Packages
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGES' | translate}}
             </div>
          
           <div class="search-wrapper mt-3">
-            <input class="search-input" placeholder="Search" type="search"
+            <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search"
                 [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -61,7 +61,7 @@
 
                 <ng-container [matColumnDef]="'Action'">
                   <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;max-width: 70px;">
-                    {{ 'Action' | uppercase }}&nbsp; 
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION' | translate | uppercase }}&nbsp; 
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important; max-width: 70px;" class="mat-column-firstColumn">
                     <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
@@ -76,7 +76,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                       font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 30px;">
-                    {{ 'Name' | uppercase}} &nbsp; <img (click)="sort('Name')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp; <img (click)="sort('Name')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
@@ -91,7 +91,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Description' | uppercase}} &nbsp; <img (click)="sort('Description')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
@@ -104,7 +104,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Target Device' | uppercase}}&nbsp; <img (click)="sort('Target Device')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
@@ -117,7 +117,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Status' | uppercase}}&nbsp; <img (click)="sort('Status')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
@@ -130,7 +130,7 @@
                 <ng-container [matColumnDef]="'Effective Date'">
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Effective Date' | uppercase }}&nbsp;
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate | uppercase }}&nbsp;
                     <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
@@ -156,7 +156,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Upload Information' | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
@@ -184,7 +184,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Created By' | uppercase}}&nbsp; <img (click)="sort('Created By')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Created By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
@@ -199,7 +199,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF; 
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'Action Taken By' | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
@@ -226,8 +226,8 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">
+        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}
           </h3>
         
           
@@ -237,15 +237,15 @@
              
             
               <div class="page-size-container">
-                <span class="page-size-title">Row per page</span>
+                <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
                 <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
               </div>
             <!-- </div> -->
               <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0" >
-                <button *ngIf="showMenuButtons" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">APPROVE</button>
-                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">REJECT</button>
+                <button *ngIf="showMenuButtons" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.APPROVE' | translate}}</button>
+                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.REJECT' | translate}}</button>
               </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">

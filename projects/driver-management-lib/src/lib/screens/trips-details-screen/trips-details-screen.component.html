@@ -14,15 +14,15 @@
                     [ngClass]="trip.tripId === selectedTripId ? 'active-trip':'trip-item'"
                     (click)="trip.tripId !== selectedTripId ? getTripDetails(trip.tripId):''">
                     
-                    <div class="trip-name"> {{trip.tripName}} </div>
+                    <div class="trip-name"> {{trip.tripName | translate}} </div>
                     
                     <div class="d-flex flex-row justify-content-between">
                         <div class="trip-data">
-                            <label>Trip Distance</label>
+                            <label>{{'DRIVER_MANAGEMENT.DASHBOARD.TRIP_DISTANCE' | translate}}</label>
                             <p>{{trip.distance}}</p>
                         </div>
                         <div class="trip-data">
-                            <label>Trip Vehicle</label>
+                            <label>{{'DRIVER_MANAGEMENT.DASHBOARD.TRIP_VEHICLE' | translate}}</label>
                             <p>{{trip.vehicle}}</p>
                         </div>
                     </div>
@@ -40,6 +40,6 @@
     </div>
 
     <div *ngIf="!totalTrips?.length">
-        No trip data found for selected vehicle
+    {{'DRIVER_MANAGEMENT.DASHBOARD.NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE' | translate}}
     </div>
 </div>

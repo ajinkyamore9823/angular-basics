@@ -51,7 +51,7 @@ export class PackagesScreenComponent implements OnInit {
 
  
   @ViewChild('dgnPagination') elPagination: any
-  displayedColumns: string[] = ['Package Versions', 'Description','Created By','Action'];
+  displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS', 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION'];
 
   moment: any = moment_;
 
@@ -197,10 +197,10 @@ export class PackagesScreenComponent implements OnInit {
     this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((data: any) => {
       this.content = data.map(x => {
         return {
-          'Package Versions': x.name,
-          'Description': x.description,
-          'Created By': x.createdBy,
-          'Action': 'ACTION',
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS': x.name,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION': x.description,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY': x.createdBy,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION': 'ACTION',
           data: x
         };
       });
