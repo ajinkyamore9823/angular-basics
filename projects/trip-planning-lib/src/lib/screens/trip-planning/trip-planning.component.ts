@@ -367,6 +367,10 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.stopsArr.push(obj);
   }
 
+  preventKeyEvents(event: KeyboardEvent) {
+    event.preventDefault();   
+  }
+
   public deleteStop(index) {
     this.stopsArr.splice(index, 1);
     if(this.isMapView){

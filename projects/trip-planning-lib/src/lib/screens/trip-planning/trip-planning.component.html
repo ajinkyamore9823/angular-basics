@@ -245,7 +245,7 @@
 
                     <button class="kamp-secondary-button h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
-                      (click)="onAddStopsBtnClick()">
+                      (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                       Add stop
                     </button>
