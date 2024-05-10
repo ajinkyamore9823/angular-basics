@@ -3,7 +3,7 @@
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
       <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Helvetica Neue Medium';font-size: 12px;">
-        {{ column | uppercase }}
+        {{ column | uppercase | translate}}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}"
         style="font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';;padding: 10px;">
@@ -62,7 +62,7 @@
             style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
             <div class="p-3">
               <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
-                Pacakge details are available after manifest is downloaded by device.
+                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.PACKAGE_DETAILS_TEXT' | translate }}
               </div>
             </div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement].children[activeTab] || []">
@@ -94,5 +94,5 @@
   </mat-row>
 </mat-table>
 
-<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}</h3>
 </div>

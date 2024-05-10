@@ -4,7 +4,7 @@
     <ng-container matColumnDef="dateTime">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        DATE & TIME </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.dateTime | date : 'MMM d, y, h:mm:ss a'}}"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
         <span class="ellipses">{{element.dateTime | date : 'MMM d, y, h:mm:ss a'}}</span> </mat-cell>
@@ -13,7 +13,7 @@
     <ng-container matColumnDef="eventCode">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        EVENT </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.eventCode}}"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
         <span class="ellipses">{{element.eventCode}}</span> </mat-cell>
@@ -22,7 +22,7 @@
     <ng-container matColumnDef="message">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        EVENT DESCRIPTION </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT_DESCRIPTION' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.data}}"
       style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
       <span class="ellipses">{{element.data}}</span></mat-cell>
@@ -32,7 +32,7 @@
     <ng-container matColumnDef="reasonCode">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        REASON CODE </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.reasonCode}}"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
         <span class="ellipses">{{element.reasonCode}}</span> </mat-cell>
@@ -41,7 +41,7 @@
     <ng-container matColumnDef="hardwareId">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        HARDWARE ID </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.hardwareId}}"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
         <span class="ellipses">{{element.hardwareId}}</span> </mat-cell>
@@ -51,7 +51,7 @@
     <ng-container matColumnDef="hardwarePosition">
       <mat-header-cell *matHeaderCellDef
         style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-        HARDWARE POSITION </mat-header-cell>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_POSITION' | translate }} </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{element.hardwarePosition}}"
         style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
         <span class="ellipses">{{element.hardwarePosition}}</span> </mat-cell>
@@ -63,6 +63,6 @@
     <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
   </mat-table>
 
-  <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
+  <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}</h3>
 
 </div>

@@ -10,13 +10,25 @@ import { ProtocolDTO } from 'api-lib/model/protocolDTO';
 import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
 import { DeviceManagementLibService } from '../../../device-management-lib.service';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-new-device-screen',
   templateUrl: './new-device-screen.component.html',
   styleUrls: ['./new-device-screen.component.scss']
 })
-export class NewDeviceScreenComponent implements OnInit, OnDestroy {
+export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
+
+  FILL_MISSING_DETAILS = 'COMMON.FILL_MISSING_DETAILS';
+  FILL_INFO_FOR = 'COMMON.FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'COMMON.ENTER_VALID_DATA';
+  PLEASE_WAIT = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.PLEASE_WAIT';
+  CREATING_DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.CREATING_DEVICE_TYPE';
+  DEVICE_TYPE_CREATED_TITLE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_CREATED_TITLE';
+  DEVICE_TYPE_CREATED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_CREATED_MESSAGE';
+
+
   constructor(
     private intercom: IntercomService,
     private protocolResourceService: ProtocolResourceService,
@@ -24,7 +36,9 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private http: HttpClient,
-    private deviceTypeController: DeviceTypeControllerService) { }
+    private deviceTypeController: DeviceTypeControllerService,
+    private translateService : TranslateService
+  ) { }
 
   contentOptions = {
     createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.CREATE_NEW_DEVICE',
@@ -65,13 +79,22 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {
   }
 
   saveDevice() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_fill_info_for = this.translateService.instant(this.FILL_INFO_FOR);
+    const updated_form_validation_failed = this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_creating_device_type = this.translateService.instant(this.CREATING_DEVICE_TYPE);
+    const updated_device_type_created_title = this.translateService.instant(this.DEVICE_TYPE_CREATED_TITLE);
+    const updated_device_type_created_message = this.translateService.instant(this.DEVICE_TYPE_CREATED_MESSAGE);
+
     if (!this.validate()) {
       console.log(this.newDeviceForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.newDeviceForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -86,7 +109,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {
         'customerId':this.selectedCustomerId
       };
       this.deviceTypeController.createDeviceTypeUsingPOST(newDeviceType).subscribe((resp) => {
-        this.intercom.showToaster('Please wait', `Creating new device type !`, TOASTER_TYPES.LOADING, 30);
+        this.intercom.showToaster(updated_please_wait, updated_creating_device_type, TOASTER_TYPES.LOADING, 30);
 
         const createdDeviceType = {
           deviceType: resp.deviceType,
@@ -98,7 +121,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {
           otaTypeId: this.selectedOTAId ,
           customerId:this.selectedCustomerId
         };
-        this.intercom.showToaster('Device type created!', `Device Type is created successfully`, TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster(updated_device_type_created_title, updated_device_type_created_message, TOASTER_TYPES.SUCCESS);
         this.intercom.publish('selectedDevice', createdDeviceType);
         this.intercom.setPersist('selectedDevice', createdDeviceType);
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);

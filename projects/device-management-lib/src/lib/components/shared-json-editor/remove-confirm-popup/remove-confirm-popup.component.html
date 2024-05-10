@@ -1,7 +1,7 @@
 <div style="color: white;" class="roles-select-wrapper">
     <div class="roles-select-header">
       <div>
-        <label style="margin-left: 8px;font-weight: bolder;">Remove Property</label>
+        <label style="margin-left: 8px;font-weight: bolder;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE_PROPERTY' | translate }}</label>
       </div>
       <!-- <div style="display: flex;">
         <div class="x-icon-wrapper" (click)="onClose()">
@@ -22,15 +22,15 @@
       font-weight: 500;
       font-size: 16px;
       line-height: 19px;
-      color: #FFFFFF;">Are you sure you want to remove this property?</div>
+      color: #FFFFFF;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_MESSAGE' | translate }}</div>
     </div>
       <div class="roles-select-footer">
         <button mat-flat-button (click)="onClose()"  color="secondary">
-          NO
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.NO' | translate }}
         </button>
         <span class="p-2"></span>
         <button  mat-flat-button (click)="onConfirm()" style="background-color: #2695DF;">
-          REMOVE
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE' | translate }}
         </button>
       </div>
   </div>
