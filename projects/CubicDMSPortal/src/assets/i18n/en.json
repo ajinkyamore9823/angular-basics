@@ -59,10 +59,15 @@
   },
   "ROLE_MANAGEMENT": {
     "DASHBOARD": {
+      "ROLE_MANAGEMENT":"Role Management",
+      "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privilages",
+      "NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER":"No roles found for the selected customer",
       "CREATE_ROLE" : "Create Role",
       "EDIT_ROLE" : "Edit Role"
     },
     "CREATE_ROLE": {
+      "ROLE_MANAGEMENT": "Role Management",
+      "ROLE_MANAGEMENT > NEW_ROLE": "Role Management > New Role",
       "ROLE_NAME" : "Role Name",
       "ASSIGN_PRIVILAGES" : "Assign Privileges",
       "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "Duplicate privileges from existing roles",
@@ -71,6 +76,8 @@
       "NEW_ROLE" : "New Role"
     },
     "EDIT_ROLE": {
+      "ROLE_MANAGEMENT": "Role Management",
+      "ROLE_MANAGEMENT > EDIT_ROLE": "Role Management > Edit Role",
       "ROLE_NAME": "Role Name",
       "DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES" : "Duplicate privileges from existing roles",
       "ASSIGN_PRIVILAGES" : "Assign Privileges",
@@ -215,10 +222,62 @@
       "DEVICE_MANIFEST": {}
     }
   },
-  "SOFTWARE_MANAEMENT": {
-    "SOFTWARE_CAMPAIGN_MANAEMENT": {
-      "DASHBOARD": {},
-      "NEW_CAMPAIGN": {}
+  "SOFTWARE_MANAGEMENT": {
+    "SOFTWARE_CAMPAIGN_MANAGEMENT": {
+      "DASHBOARD": {
+        "SOFTWARE_CAMPAIGN_MANAGEMENT": "Software Campaign Management",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Software Campaign Management > Campaign",
+        "NEW_CAMPAIGN": "New Campaign",
+        "ROW_PER_PAGE":"Row per page"
+      },
+      "NEW_CAMPAIGN": {
+        "SOFTWARE_CAMPAIGN_MANAGEMENT":"Software Campaign Component",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > NEW_CAMPAIGN": "Software Campaign Management > New Campaign",
+        "TARGET_PACKAGE_DETAILS" : "Target Package Details",
+        "PLEASE_SELECT_PACKAGE": "Please Select Package",
+        "PLEASE_SELECT_DEVICE": "Please Select Device",
+        "DEVICE_COUNT": "Device count",
+        "CAMPAIGN_NAME": "Campaign Name",
+        "CAMPAIGN_DESCRIPTION": "Campaign Description",
+        "NEW_CAMPAIGN": "New Campaign",
+        "CANCEL" : "Cancel",
+        "CREATE_CAMPAIGN":"Create Campaign",
+        "BATCH_ORCHESTRATION_STRATEGY": "Batch Orchestration Strategy",
+        "BATCH_ORCHESTRATION_TYPE": "Batch Orchestration Type",
+        "DEVICE_COUNT_PER_BATCH" : "Device Count Per Batch",
+        "BATCH_EXECUTION_PERCENTAGE": "Batch Execution Percentage",
+        "MANUAL": "Manual",
+        "AUTOMATIC": "Automatic",
+        "PRIORITY": "Priority",
+        "NUMBER_OF_RE-TRIES": "Number of Re-tries",
+        "PLEASE_SELECT_THE_PACKAGE_AND_DEVICES_TO_CREATE_A_CAMPAIGN": "Please Select The Package And Devices To Create A Campaign",
+        "PLEASE_WAIT, CURRENTLY_FETCHING_SOFTWARE_PACKAGES_FROM_THE_SERVER": "Please wait, currently fetching software packages from the server",
+        "VIEW_DEVICES": "View Devices",
+        "DEVICE_TYPE" : "Device Type",
+        "CONNECTION_STATUS" : "Connection Status",
+        "FAULT_CODE": "Fault Code",
+        "OPERATIONAL_STATUS": "Operational Status",
+        "AGENCY_NAME":"Agency Name",
+        "OPERATOR_NAME": "Operator Name",
+        "FACILITY_NAME": "Facility Name",
+        "BUS_ID": "Bus Id",
+        "DEVICE_POSITION": "Device Position",
+        "RESET": "Reset",
+        "PLEASE_SELECT_VIEW_DEVICES_&_DEVICE_TYPE_FILTERS_TO_VIEW_THE_DEVICE_LIST":"Please select View Devices & Device Type filters to view the device list",
+        "EFFECTIVE_DATE": "Effective Date",
+        "DESCRIPTION": "Description",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_CONNECTION_STATUS":"Filter the Device List based on the Connection Status",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS":"Filter the Device List based on the Fault Status",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATIONAL_STATUS":"Filter the Device List based on the Operational Status",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_AGENCIES":"Filter the Device List based on the Agencies",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATORS":"Filter the Device List based on the Operators",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_FACILITIES":"Filter the Device List based on the Facilities",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_BUS_IDS":"Filter the Device List based on the Bus IDs",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_DEVICE_POSITIONS":"Filter the Device List based on the Device Positions",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATIONS":"Filter the Device List based on the Stations",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_SUB_STATIONS":"Filter the Device List based on the Sub Stations",
+        "FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATION_DEVICE_POSITIONS":"Filter the Device List based on the Station Device Positions"
+      }
     },
     "PACKAGE_MANAEMENT": {
       "DASHBOARD": {},

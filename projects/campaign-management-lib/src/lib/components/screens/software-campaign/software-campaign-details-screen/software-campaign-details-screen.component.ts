@@ -57,7 +57,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   otaStatus: string;
   campaignID: any
   mainContentOptions = {
-    createBtn: 'New Campaign',
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN',
     tabs: ['Campaign Details'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
