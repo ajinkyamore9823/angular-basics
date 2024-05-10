@@ -704,22 +704,22 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             this.intercom.setPersist('selectedDevice', resp);
             // this.intercom.selectedDeviceGroup.next(resp);
             this.intercom.publish('selectedDeviceGroup', resp);
-            let title = updated_device_group_created_title
-            let desc = updated_device_group_created_message
+            let title = "Device Group Created";
+            let desc = `New Device Group created successfully`;
 
             this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
             this.onCancel();
           }, (err) => {
-            let title = updated_device_group_creation_failed_title
-            let desc = updated_device_group_creation_failed_message
+            let title = "Failed to create Device Group";
+            let desc = `Device creation failed due to`;
             if (err?.error.detail) {
               desc = desc + `: "${err?.error?.detail}"`
             } else {
               desc = desc + `: "${err?.error?.message}"`
             }
             if (err.status === 403) {
-              title = updated_access_denied
-              desc = updated_access_denied_message
+              title = "Access Denied"
+              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

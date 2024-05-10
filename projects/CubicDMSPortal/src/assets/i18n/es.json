@@ -103,7 +103,8 @@
         "PLEASE_WAIT": "Espere por favor",
         "CREATING_DEVICE_TYPE": "¡Creando un nuevo tipo de dispositivo !",
         "DEVICE_TYPE_CREATED_TITLE": "¡Tipo de dispositivo creado!",
-        "DEVICE_TYPE_CREATED_MESSAGE": "El tipo de dispositivo se creó correctamente"
+        "DEVICE_TYPE_CREATED_MESSAGE": "El tipo de dispositivo se creó correctamente",
+        "FAILED_TO_CREATE_DEVICE_TYPE": "No se pudo crear el tipo de dispositivo"
       },
       "EDIT_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Nombre del Tipo de Dispositivo",
