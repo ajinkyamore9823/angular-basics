@@ -285,7 +285,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onFindCarBtnClick() {
-
+    
     if (this.checkValidation()) {
       // this will return and API call code will not execute.
       return;
@@ -376,6 +376,16 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     if(this.isMapView){
       this.loadAllGeofenceMap();
     }
+  }
+
+  public emptyStop(index) {
+    let obj = {
+      position: {},
+      name: '',
+      options: [],
+    }
+    this.stopsArr[index] = obj;
+    // this.loadAllGeofenceMap();
   }
 
 
@@ -479,6 +489,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     let query;
     let ele:any = document.getElementById(`mapSearchInput-${ind}`)
     query = ele.value;
+
+    // if user enter blank spaces instead of characters
+    // then we need to remove/empty respective index objec, so validation will get added for add stops
+    if (query.trim() === '') {
+      this.emptyStop(ind);
+    }
+    
 
     if (!query) {
       return;
@@ -1051,11 +1068,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     return {
       'assigned-row': this.assignedVins.includes(row.vin)
     };
-  };
-  clearInputField(field)
-  {
+  }
+
+  clearInputField(field) {
     this.vehicleForm.get(field).reset();
-    if(field=='pickUpName') this.selectedPickupData=null;
-    else if(field=='dropName') this.selectedDropData=null;
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
   }
 }
