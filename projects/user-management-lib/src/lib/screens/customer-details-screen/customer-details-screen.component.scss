@@ -27,6 +27,10 @@
   text-align: center;
 }
 
+h5.content-heading {
+  width: 145px;
+}
+
 ::ng-deep .list-wrapper{
   height: 100vh !important;
 }
@@ -310,7 +314,7 @@ width: 260px;
 .button{
     background: 0 0;
     color: #ffff;
-    width: 201px !important;
+    width: auto !important;
     height: 40px;
     margin-right: 16px;
     border: 1px solid #fff;

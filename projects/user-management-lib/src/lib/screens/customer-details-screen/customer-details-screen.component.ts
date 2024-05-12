@@ -7,6 +7,7 @@ import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 import { DatePipe } from '@angular/common';
 import { MatSidenav } from '@angular/material/sidenav';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -51,7 +52,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2,
     public menuService: MenuService,
     private userResourceService: UserResourceService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    private translateService: TranslateService
     ) {
     // this.activeSlide = this.tabs[0];
     // console.log('active tabs--->', this.activeSlide);
@@ -124,7 +126,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
     }
   ];
 
-  selectedRefDataType = 'Agency';
+  selectedRefDataType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
 
 
   selectColsHierarchy = []
@@ -661,188 +663,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
   showNewCustomer = false;
   authorities: any;
 
-
-  // agencyData = [
-  //   {
-  //     "agencyId": 1,
-  //     "agencyName": "Victoria Regional Transit System System",
-  //     "geographicalArea": "Greater Victoria",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 4,
-  //     "agencyName": "Whistler Transit System",
-  //     "geographicalArea": " Southwest British Columbia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 6,
-  //     "agencyName": "Campbell River Transit System",
-  //     "geographicalArea": "Southwest British Columbia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 7,
-  //     "agencyName": "Sydney Trains",
-  //     "geographicalArea": "Australia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 2,
-  //     "agencyName": "Cowichan Valley Regional Transit DMS ",
-  //     "geographicalArea": "Cowichan Valley",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   }
-  // ]
-
-  // operatorData = [
-  //   {
-  //     "agencyId": 0,
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "G1",
-  //     "operatorId": 0,
-  //     "operatorName": "O1",
-  //     "operatorTypeStatus": "VEHICLE"
-  //   },
-  //   {
-  //     "agencyId": 1,
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "G2",
-  //     "operatorId": 1,
-  //     "operatorName": "O2",
-  //     "operatorTypeStatus": "VEHICLE"
-  //   }
-  // ]
-
-
-  // facilityData = [
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "facilityName": "F1",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "operatorId": 0
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "facilityName": "F2",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "operatorId": 0
-  //   }
-  // ]
-
-  // stationData = [
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "stationId": 0,
-  //     "stationName": "S1"
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "stationId": 0,
-  //     "stationName": "S2"
-  //   }
-  // ]
-
-  // subStationData = [
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0,
-  //     "subStationName": "Sub1"
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0,
-  //     "subStationName": "Sub2"
-  //   }
-  // ]
-
-  // arrayData = [
-  //   {
-  //     "arrayId": 0,
-  //     "arrayName": "A1",
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0
-  //   },
-  //   {
-  //     "arrayId": 0,
-  //     "arrayName": "A2",
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0
-  //   }
-  // ]
-
-  // vehicleData = [
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "operatorId": 0,
-  //     "vehicleId": 'V1'
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "operatorId": 0,
-  //     "vehicleId": 'V2'
-  //   }
-  // ]
-
-  // positionData = [
-  //   {
-
-  //     "customerId": 0,
-  //     "devcieType": "string",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "id": 0,
-  //     "logicalDeviceId": "string",
-  //     "operatorId": 0,
-  //     "position": 0,
-  //     "vehicleId": 0
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "devcieType": "string",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "id": 0,
-  //     "logicalDeviceId": "string",
-  //     "operatorId": 0,
-  //     "position": 0,
-  //     "vehicleId": 0
-  //   }
-  // ]
-
   cardKeys = [];
   selectableCols = [];
   cardKeys1 = []
@@ -860,6 +680,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   private getRefDataForKey(key: any, sort?: string) {
     this.totalItems = 0;
+    if(key === 'Agency') {
+      key = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
+    }
+
     switch (key) {
       case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': this.getAgencyData(sort);
         this.allSortType = [...this.sortOptionsByAgency]
@@ -905,7 +729,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = data?.totalElements;
           //this.agencyData = [...data.content];
-          this.updateRefDataView('Agency')
+          this.updateRefDataView('Agency');
         }
       })
     }
@@ -1170,7 +994,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else {
       this.isActiveAgency = false;
     }
-    // console.log('slide', this.activeSlide);
     this.checkSortOptions();
     this.checkDataView();
   }
@@ -1194,7 +1017,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.breadHeight = this.intercom.getPersist('breadHeight');
 
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
-    // console.log(1111111111111133333, this.selectionCustomer)
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('customer-mgmt');
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
@@ -1620,12 +1442,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
-      console.log("customers",this.selectionCustomer)
       this.getRefDataForKey(this.activeSlide);
     });
   }
   afterSelectingSortKey(key) {
-    // console.log("sort key selected", key)
     if (this.currentSortKey === key?.value && this.currentSortOrder === ',asc') {
       this.getRefDataForKey(this.activeSlide, key?.value + ',desc')
       this.currentSortKey = key?.value;
@@ -1664,7 +1484,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.sortOptionsByStationDevicePosition);
     }
-    // console.log('allSortType', this.allSortType);
   }
   checkDataView() {
     this.allDataView = [];
@@ -1692,7 +1511,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.selectColsForStationDevicePosition);
     }
-    // console.log('allDataView', this.allDataView);
   }
   onHumbergClick() {
     // console.log('clicked from cusotmer');
@@ -1720,7 +1538,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('position,asc');
     }
-    // console.log('event.key--->', event.key);
     this.isSortViewClicked = true;
     this.afterSortClicked.emit(this.sortType);
   }
@@ -1738,7 +1555,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.selectedDevices.push(device);
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    // console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
   }
   changeView(view: string) {
     this.showView = view;
@@ -1774,14 +1590,12 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   downloadFile(event: any) {
-    // console.log(event);
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
         const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
         link.setAttribute('href', data['downloadUrl']);
         window.open(data['downloadUrl'], "_blank");
-        // console.log('File download completed');
       }
         , error => {
           if (error?.url) {
@@ -1789,7 +1603,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
             link.setAttribute('target', '_blank');
             link.setAttribute('href', error['error']['text']);
             window.open(error['error']['text'], "_blank");
-            // console.log('File download completed');
           }
         })
     }

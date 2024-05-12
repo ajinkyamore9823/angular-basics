@@ -20,7 +20,7 @@ export class NewCustomerScreenComponent implements OnInit {
   contentOptions = {
     createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NEW_CUSTOMER',
     cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CANCEL',
-    tab: "CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NEW_CUSTOMER",
+    tab: ["CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NEW_CUSTOMER"],
     onCreateClicked: this.saveCustomer.bind(this),
     onCancleClicked: this.goBack.bind(this),
     permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
