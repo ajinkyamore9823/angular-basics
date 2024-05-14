@@ -194,10 +194,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   showFromCalendar() {
     this.showCal = !this.showCal;
+    this.showCalForEndDate = false;
   }
 
   showFromCalendarForReturn() {
     this.showCalForEndDate = !this.showCalForEndDate;
+    this.showCal = false;
+
   }
 
   afterTabSelected(e) {
@@ -838,6 +841,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.allGeofenceMap.events.add('mouseover', marker, () => {
         marker.togglePopup();
     });
+    this.allGeofenceMap.events.add('mouseleave', marker, () => {
+      marker.togglePopup();
+    });
     this.allGeofenceMap.markers.add(marker);
 }
 
@@ -854,9 +860,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.allGeofenceMap.sources.add(dataSource);
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {    
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start Location'
     });
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), { 
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
     });
 
     // Add stops with labels
@@ -1062,6 +1070,20 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
         }
       });
     
+  }
+
+  isAssignBtnDisabled() {
+    let flag = true;
+    if (this.selectedVins.length !== this.assignedVins.length) {
+      return false;
+    } else {
+      this.selectedVins.forEach(ele => {
+        if (!this.assignedVins.includes(ele)) {
+          flag = false;
+        }
+      });
+    }
+    return flag;
   }
 
   getRowClass = (row: any) => {

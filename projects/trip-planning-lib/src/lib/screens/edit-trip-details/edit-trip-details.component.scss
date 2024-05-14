@@ -104,6 +104,10 @@
     width: 80%;
     min-height: 500px;
 
+    ::ng-deep .popup-close {
+      display: none;
+    }
+
     .round-border {
       border-radius: 8px;
       // margin-top: 20px;

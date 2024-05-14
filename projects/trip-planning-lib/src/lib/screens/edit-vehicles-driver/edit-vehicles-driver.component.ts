@@ -278,6 +278,20 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       });
   }
 
+  isAssignBtnDisabled() {
+    let flag = true;
+    if (this.selectedVins.length !== this.assignedVins.length) {
+      return false;
+    } else {
+      this.selectedVins.forEach(ele => {
+        if (!this.assignedVins.includes(ele)) {
+          flag = false;
+        }
+      });
+    }
+    return flag;
+  }
+
   getRowClass = (row: any) => {
     return {
       'assigned-row': this.assignedVins.includes(row.vin) && this.selectedToggle === 'available'

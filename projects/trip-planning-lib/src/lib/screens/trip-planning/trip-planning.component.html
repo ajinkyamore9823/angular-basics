@@ -73,7 +73,7 @@
                     </small>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;">
+                  <div class="col-3" style="align-self: flex-start; position: relative;">
                     <div class="flex-row">
                       <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
 
@@ -112,15 +112,15 @@
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;
                                                 position: absolute;
-                                                left: 43vw;
-                                                top: 32vh;
+                                                left: 10px;
+                                                top: 80px;
                                                 z-index: 10000;
                                               ">
                       </calender>
                     </div>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;">
+                  <div class="col-3" style="align-self: flex-start;position: relative;">
                     <div class="flex-row">
                       <label class="row-title">End route date & time <span class="required-fields">*</span></label>
 
@@ -159,8 +159,8 @@
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;
                                                 position: absolute;
-                                                left: 43vw;
-                                                top: 32vh;
+                                                left: 0;
+                                                top: 80px;
                                                 z-index: 10000;
                                               ">
                       </calender>
@@ -401,8 +401,7 @@
                   </div>
 
                   <div style="margin-left: auto;">
-                    <button class="kamp-primary-button"
-                      (click)="onAssignClick()">
+                    <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()" >
                       ASSIGN
                     </button>
                   </div>
@@ -594,7 +593,16 @@
                     <span class="label">Destination</span><br> <b> {{ selectedDropData?.name }} </b>
                   </div>
                 </div>
+
+                <!-- <div style="display: flex;flex-wrap: wrap;">
+                  <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
+                    <span class="label">Stop {{ind+1}}</span><br>
+                    <b>{{ stop.name }}</b><br>
+                  </div>
+                </div> -->
+
               </div>
+
               <div class="map-container">
                 <div id="allgeofenceMap"></div>
               </div>
