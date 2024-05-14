@@ -1,20 +1,100 @@
-@import "../../../../../common-lib/src/lib/card-screen.scss" ;
+@import "../../../../../common-lib/src/lib/card-screen.scss";
 
 .card-bg {
-    background-color: #293746;
-    color: #FFFFFF !important;
-  }
+  background-color: #293746;
+  color: #FFFFFF !important;
+}
 
-  .card-class{
-transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
-display: block;
-position: relative;
-  }
+.card-class {
+  transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+  position: relative;
+  padding: 0px;
+  border-radius: 8px;
+}
 
-  ::ng-deep .popover {
-    background-color: #212529;
+::ng-deep .popover {
+  background-color: #212529;
+}
+
+::ng-deep .popover-body {
+  color: #fff;
+}
+
+.card-top-div {
+  padding: 10px;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 30px;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-wrap {
+  white-space: nowrap !important;
+}
+
+.card-second-div {
+  padding-left: 10px;
+  display: flex;
+  align-items: center;
+  text-align: start;
+  border-bottom-left-radius: 8px;
+}
+
+.flex-wrap-div {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ml-10 {
+  margin-left: 10px;
+}
+
+.card-third-div {
+  font-family: 'Helvetica Neue';
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
+.card-fourth-div {
+  font-family: 'Helvetica Neue';
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
+.float-left {
+  float: left;
+}
+
+.padding-btn {
+  padding: 0;
+  color: #FFFFFF;
+
+  .white-icon {
+    margin-right: 5px;
+    margin-top: 5px;
   }
-  
-  ::ng-deep .popover-body {
-    color: #fff;
-  }
+}
+
+.infoicon-label {
+  font-weight: 100;
+  font-size: 10px;
+  font-family: 'Helvetica Neue'
+}
+
+.infoicon-span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-family: 'Helvetica Neue';
+}
+
+.pt-7{
+  padding-top: 7px;
+}
