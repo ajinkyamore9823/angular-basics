@@ -150,13 +150,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.vehicleForm = this.formBuilder.group({
       vehicleType: [{ value: this.typeCar, disabled: true }, Validators.required],
       journeyType: [{ value: this.typeOneWay, disabled: true }, Validators.required],
-      tripName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+      tripName: ["", [Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
+      Validators.minLength(3), Validators.maxLength(20)]],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
       returnDropName: [{ value: "", disabled: true }],
     });
-
     this.secondForm = this.formBuilder.group({});
   }
 
@@ -285,7 +285,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onFindCarBtnClick() {
-
+    
     if (this.checkValidation()) {
       // this will return and API call code will not execute.
       return;
@@ -367,11 +367,25 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     this.stopsArr.push(obj);
   }
 
+  preventKeyEvents(event: KeyboardEvent) {
+    event.preventDefault();   
+  }
+
   public deleteStop(index) {
     this.stopsArr.splice(index, 1);
     if(this.isMapView){
       this.loadAllGeofenceMap();
     }
+  }
+
+  public emptyStop(index) {
+    let obj = {
+      position: {},
+      name: '',
+      options: [],
+    }
+    this.stopsArr[index] = obj;
+    // this.loadAllGeofenceMap();
   }
 
 
@@ -475,6 +489,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     let query;
     let ele:any = document.getElementById(`mapSearchInput-${ind}`)
     query = ele.value;
+
+    // if user enter blank spaces instead of characters
+    // then we need to remove/empty respective index objec, so validation will get added for add stops
+    if (query.trim() === '') {
+      this.emptyStop(ind);
+    }
+    
 
     if (!query) {
       return;
@@ -1047,5 +1068,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     return {
       'assigned-row': this.assignedVins.includes(row.vin)
     };
-  };
+  }
+
+  clearInputField(field) {
+    this.vehicleForm.get(field).reset();
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
+  }
 }
