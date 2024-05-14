@@ -3,7 +3,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { MenuService, Page, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { IMapEvent, SearchService, WeatherService } from 'ng-azure-maps';
-import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService} from 'api-lib';
+import { CommandExecutionResourceService, DeviceGroupControllerService, DeviceGroupResponseDTO, DeviceTypeControllerService, CommandResourceService } from 'api-lib';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { IntercomService, PopupComponent } from 'common-lib';
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 declare let FullscreenControl;
@@ -24,6 +25,15 @@ declare let FullscreenControl;
 export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   breadHeight: 0;
 
+  GROUP_DETAILS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_DETAILS';
+  GROUP_COMMANDS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_COMMANDS';
+  DEVICE_GROUP_NAME_LABEL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_NAME_LABEL';
+  DEVICE_COUNT = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_COUNT';
+  COMMAND_SENT_SUCCESSFULL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_SUCCESSFULL';
+  COMMAND_SENT_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_MESSAGE';
+  COMMAND_FAILED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED';
+  COMMAND_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED_MESSAGE'
+
   constructor(
     private dialog: MatDialog,
     private deviceTypeController: DeviceTypeControllerService,
@@ -34,7 +44,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     private deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router,
     private cmdResourceService: CommandResourceService,
-    public menuService: MenuService
+    public menuService: MenuService,
+    public translateService: TranslateService
 
   ) {
     Object.assign(this, {
@@ -45,22 +56,22 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
   }
   activeSlide: string;
-  tabs: string[] = ['Group Details', 'Group Commands'];
+  tabs: string[] = [this.GROUP_DETAILS, this.GROUP_COMMANDS];
 
   listOptions = {
     sortKeys: ['groupName', 'deviceCount'],
-    sortLabels: ['Device Group Name','Device Count'],
+    sortLabels: [this.DEVICE_GROUP_NAME_LABEL, this.DEVICE_COUNT],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
 
   mainContentOptions = {
-    tabs: ['Group Details', 'Group Commands'],
+    tabs: [this.GROUP_DETAILS, this.GROUP_COMMANDS],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
-    permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
+    permissions: [UserAuthority.USER.CREATE_USER, UserAuthority.USER.UPDATE_USER],
   };
 
   private deviceTypeListData: Array<DeviceGroupResponseDTO> | any;
@@ -70,7 +81,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   filteredDeviceGroupList: any = [];
   deviceGroupList: any = [];
   selectedDeviceGroupId: any;
-  selectedDeviceGroup: any ;
+  selectedDeviceGroup: any;
   graphSummary: any = {};
   devicesList: any = [];
   paginatedDeviceList: any = [];
@@ -78,7 +89,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   searchCommand: any;
   selectedCustomer = {};
   content = [];
-  filteredDevices : any =[];
+  filteredDevices: any = [];
   map: Atlas.Map;
   mapKey: string;
   mapCenter: any;
@@ -161,7 +172,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     value: 6200000
   }
   ];
-  dummyDeviceGroup={
+  dummyDeviceGroup = {
     "id": null,
     "customerId": 0,
     "customerName": "",
@@ -213,7 +224,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   device: any;
-  displayedColumns: string[] = ['command', 'description', 'action','#'];
+  displayedColumns: string[] = ['command', 'description', 'action', '#'];
   dataSource = new MatTableDataSource<any>([]);
   filteredContents: any = [];
 
@@ -225,8 +236,18 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   showNewGroup = false;
   showEditGroup = false;
   authorities: any;
-  createPermission:string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
-  editPermission:string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
+  createPermission: string = UserAuthority.DEVICE.CREATE_DEVICE_GROUP;
+  editPermission: string = UserAuthority.DEVICE.UPDATE_DEVICE_GROUP;
+
+  filter = {
+    connected: false,
+    notConnected: false,
+    noFaults: false,
+    faulty: false,
+    inOperation: false,
+    notInOperation: false,
+    outOfService: false
+  }
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -250,8 +271,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.selectedDeviceGroup = null;
       const nodevicesPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "No Devices Groups Available",
-          description: "There are no devices groups associated with the selected customer.",
+          title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUPS_TITLE",
+          description: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUP_DESCRIPTION",
           type: "WARNING",
         },
       });
@@ -261,16 +282,15 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   redirectToMonitor(item: any) {
-    console.log('Deivce: ', item);
-    this.intercom.setPersist('selectedDevice',item);
-    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`); 
+    this.intercom.setPersist('selectedDevice', item);
+    this.router.navigateByUrl(`/screens/device-mgmt/view-device-monitoring?deviceId=${item.deviceId}`);
   }
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    if (tab === 'Group Details') {
-          console.log('selected tab and loading map', tab);
-          setTimeout(() => {
+    if (tab === this.GROUP_DETAILS) {
+      console.log('selected tab and loading map', tab);
+      setTimeout(() => {
         this.loadMap();
       }, 500);
     }
@@ -281,7 +301,6 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     const newList = [];
     this.PAGES = Math.ceil(list.length / this.PER_PAGE);
     Array.from(Array(this.PAGES).keys()).forEach((d, i) => {
-      console.log('Frag: ', list.slice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
       newList.push(list.slice(this.PER_PAGE * i, this.PER_PAGE * (i + 1)));
     });
     return newList;
@@ -309,27 +328,29 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.selectedDeviceGroup = d;
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
+
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
-       this.selectedCustomer = customer;
-       this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+      if (customer?.customerId) {
+        this.selectedCustomer = customer;
+        this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+      }
     });
 
-    this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
-    
+    // this.updateDeviceGroupListing(this.selectedCustomer["customerId"]);
+
 
   }
 
   updateList(event: any) { }
 
-  updateDeviceGroupListing(customerId: number){
-    let dgSearchCriteria = "{\"customer_id\":"+customerId+"}";
-    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({filterCriteria:dgSearchCriteria} as any,0, 1000).subscribe((resp) => {
+  updateDeviceGroupListing(customerId: number) {
+    let dgSearchCriteria = "{\"customer_id\":" + customerId + "}";
+    this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((resp) => {
       //this.isEdit = resp.content && resp.content.length > 0 ? true : false
       this.listOptions = { ...this.listOptions, list: resp.content };
-      resp.content.sort((a,b) => a.groupName.localeCompare(b.groupName));
+      resp.content.sort((a, b) => a.groupName.localeCompare(b.groupName));
       this.deviceGroupList = [...resp.content];
       if (this.deviceGroupList.length > 0) {
-        console.log('DS:', this.deviceGroupList[0]);
         this.intercom.publish('selectedDeviceGroup', this.deviceGroupList[0]);
         // this.intercom.selectedDeviceGroup.next(this.deviceGroupList[0]);
         this.selectDeviceGroup(this.deviceGroupList[0], 0);
@@ -342,133 +363,122 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
           } else {
             this.devicesList = [...resp];
           }
-          if(this.devicesList != undefined && this.devicesList.length>0){
+          if (this.devicesList != undefined && this.devicesList.length > 0) {
             this.deviceTypeController.getWbCommandsForDeviceTypeUsingGET(this.devicesList[0].deviceTypeId).subscribe((data: any) => {
               this.dataSource.data = data;
             });
-          }          
+          }
           this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
           this.PAGES = this.filteredContents.length;
           this.CURR_PAGE = 1;
-          setTimeout(() => {
-            this.loadMap();
-          }, 300);
-         // console.log("device list on init>>>>>>>",this.filteredContents)
-          this.getDevicessByGeofence();
+          this.loadMap();
+          // console.log("device list on init>>>>>>>",this.filteredContents)
+          // this.getDevicessByGeofence();
         });
     });
   }
 
   selectDeviceGroup(deviceGroup: any, index: number) {
-    if (this.deviceGroupList.length == 0)
-    {
-      this.selectedDeviceGroup=this.dummyDeviceGroup;      
+    if (this.deviceGroupList.length == 0) {
+      this.selectedDeviceGroup = this.dummyDeviceGroup;
     }
-    else
-    {
-    this.clearData();
-    this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
-      this.selectedDeviceGroup = resp;
-      this.intercom.publish('selectedDeviceGroup', this.selectedDeviceGroup);
-      const chartData: any = [];
-      if (this.selectedDeviceGroup.countByConnectionState != null) {
-        if (this.selectedDeviceGroup.countByConnectionState[0].connectionState != undefined && this.selectedDeviceGroup.countByConnectionState[0].connectionState !== "Connected") {
-          this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
-          chartData.push({
-            name: 'Connected',
-            value: this.graphSummary.connected
-          }, {
-            name: 'Offline',
-            value: this.graphSummary.notConnected
-          });
-        } else {
-          this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount ? this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount : 0;
-          this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount;
-          chartData.push({
-            name: 'Connected',
-            value: this.graphSummary.connected
-          }, {
-            name: 'Offline',
-            value: this.graphSummary.notConnected
-          });
+    else {
+      this.clearData();
+      this.deviceGroupControllerService.getDeviceGroupByIdUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
+        this.selectedDeviceGroup = resp;
+        this.intercom.publish('selectedDeviceGroup', this.selectedDeviceGroup);
+        const chartData: any = [];
+        if (this.selectedDeviceGroup.countByConnectionState != null) {
+          if (this.selectedDeviceGroup.countByConnectionState[0].connectionState != undefined && this.selectedDeviceGroup.countByConnectionState[0].connectionState !== "Connected") {
+            this.graphSummary.connected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+            this.graphSummary.notConnected = this.selectedDeviceGroup.countByConnectionState[0].deviceCount;
+            chartData.push({
+              name: 'Connected',
+              value: this.graphSummary.connected
+            }, {
+              name: 'Offline',
+              value: this.graphSummary.notConnected
+            });
+          } else {
+            this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount ? this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount : 0;
+            this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount;
+            chartData.push({
+              name: 'Connected',
+              value: this.graphSummary.connected
+            }, {
+              name: 'Offline',
+              value: this.graphSummary.notConnected
+            });
+          }
+          this.connectedDeviceData = [...chartData];
         }
-        this.connectedDeviceData = [...chartData];
-      }
-      if (this.selectedDeviceGroup.countByOpearationalStatus != null) {
-        chartData.length = 0;
-        if (this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == 'In Operation') {
-          this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount : 0;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount;
-          chartData.push({
-            name: 'In Operational',
-            value: this.graphSummary.operational
-          }, {
-            name: 'Not In Operation',
-            value: this.graphSummary.notOperational
-          });
-        } else {
-          this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
-          chartData.push({
-            name: 'In Operational',
-            value: this.graphSummary.operational
-          }, {
-            name: 'Not In Operation',
-            value: this.graphSummary.notOperational
-          });
+        if (this.selectedDeviceGroup.countByOpearationalStatus != null) {
+          chartData.length = 0;
+          if (this.selectedDeviceGroup.countByOpearationalStatus[0].operationalStatus == 'In Operation') {
+            this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount : 0;
+            this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount;
+            chartData.push({
+              name: 'In Operational',
+              value: this.graphSummary.operational
+            }, {
+              name: 'Not In Operation',
+              value: this.graphSummary.notOperational
+            });
+          } else {
+            this.graphSummary.operational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+            this.graphSummary.notOperational = this.selectedDeviceGroup.countByOpearationalStatus[0].deviceCount;
+            chartData.push({
+              name: 'In Operational',
+              value: this.graphSummary.operational
+            }, {
+              name: 'Not In Operation',
+              value: this.graphSummary.notOperational
+            });
+          }
+          this.operationalDeviceData = [...chartData];
         }
-        this.operationalDeviceData = [...chartData];
-      }
-      if (this.selectedDeviceGroup.countByFaultStatus != null) {
-        chartData.length = 0;
-        if (this.selectedDeviceGroup.countByFaultStatus[0].faultStatus == 'Degraded') {
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[2]?.deviceCount : 0;
-          this.graphSummary.degraded = this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[0]?.deviceCount : 0;
-          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount ? this.selectedDeviceGroup.countByFaultStatus[1]?.deviceCount : 0;
-          chartData.push({
-            name: 'None',
-            value: this.graphSummary.notFaulty
-          }, {
-            name: 'Out Of Service',
-            value: this.graphSummary.faulty
-          },
-          {
-            name: 'Degraded',
-            value: this.graphSummary.degraded
-          });
-        } else {
-          this.graphSummary.notFaulty = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus[0].deviceCount;
-          chartData.push({
-            name: 'None',
-            value: this.graphSummary.notFaulty
-          }, {
-            name: 'Out Of Service',
-            value: this.graphSummary.faulty
-          });
+        if (this.selectedDeviceGroup.countByFaultStatus != null) {
+          chartData.length = 0;
+          this.graphSummary.notFaulty = this.selectedDeviceGroup.countByFaultStatus.find(ele => ele.faultStatus === 'None')?.deviceCount || 0;
+          this.graphSummary.degraded = this.selectedDeviceGroup.countByFaultStatus.find(ele => ele.faultStatus === 'Degraded')?.deviceCount || 0;
+          this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus.find(ele => ele.faultStatus === 'Out of Service')?.deviceCount || 0;
+          chartData.push(
+            {
+              name: 'None',
+              value: this.graphSummary.notFaulty
+            },
+            {
+              name: 'Out Of Service',
+              value: this.graphSummary.faulty
+            },
+            {
+              name: 'Degraded',
+              value: this.graphSummary.degraded
+            }
+          );
+          this.faultyDeviceData = [...chartData];
+          this.faultyDeviceData = [...chartData];
+          console.log(this.faultyDeviceData);
+          this.faultyDeviceData = [...chartData];
+          console.log(this.faultyDeviceData);
         }
-        this.faultyDeviceData = [...chartData];
-        console.log(this.faultyDeviceData);
-      }
-      this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
-        if (resp.content != null) {
-          this.devicesList = [...resp.content];
-        } else {
-          this.devicesList = [...resp];
-        }
-        this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
-        this.PAGES = this.filteredContents.length;
-        this.CURR_PAGE = 1;
-        //console.log("on device selected devices>>>>>>>",this.filteredContents)
-        if(this.devicesList != undefined && this.devicesList.length>0){
-          this.getWriteBackCommands(this.devicesList[0].deviceTypeId);
-        }
-        
-        this.getDevicessByGeofence();        
+        this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
+          if (resp.content != null) {
+            this.devicesList = [...resp.content];
+          } else {
+            this.devicesList = [...resp];
+          }
+          this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+          this.PAGES = this.filteredContents.length;
+          this.CURR_PAGE = 1;
+          if (this.devicesList != undefined && this.devicesList.length > 0) {
+            this.getWriteBackCommands(deviceGroup.deviceGroupId);
+          }
+
+          this.loadMap();
+        });
       });
-    });
-  }
+    }
   }
 
   updateDeviceList(text: string, isInitialized = false) {
@@ -477,7 +487,6 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
       this.CURR_PAGE = 1;
-      //console.log("on device update devices>>>>>>>",this.filteredContents)
 
     } else {
       const filteredContent = this.devicesList.filter(user => {
@@ -490,7 +499,6 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.filteredContents = PaginationComponent.processPages(filteredContent, this.PAGES, this.PER_PAGE);
       this.PAGES = this.filteredContents.length;
       this.CURR_PAGE = 1;
-                    //console.log("on device update devices else>>>>>>>",this.filteredContents)
 
     }
   }
@@ -500,8 +508,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   loadMap() {
-   
- this.map = new Atlas.Map('geoFenceMap', {
+
+    this.map = new Atlas.Map('geoFenceMap', {
       center: [11.267991, 44.514372],
       zoom: 15,
       language: 'en-US',
@@ -514,51 +522,30 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
         subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
       }
     });
+
     this.map.events.add('load', () => {
       this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
 
-
-      
-      setTimeout(() => {
-        let vaControls = this.map.controls.getControls();
-        this.map.controls.remove(vaControls);
-        setTimeout(() =>{
-          this.map.controls.add(new Atlas.control.ZoomControl(), {
-              position: Atlas.ControlPosition.BottomLeft
-            });
-            this.map.controls.add(new FullscreenControl({
-              style: 'auto'
-            }), {
-              position: Atlas.ControlPosition.BottomLeft
-            });
-        },50)
-      }, 50);
-      
-
-      // Create an instance of the drawing manager and set drawing mode.
-      // this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
-      //   toolbar: new AtlasDrawingTools.control.DrawingToolbar({
-      //     position: 'top-right',
-      //     style: 'light',
-      //     // buttons: ['draw-circle']
-      //     buttons: ['draw-circle', 'edit-geometry']
-      //   })
-      // });
-
-      this.getDevicessByGeofence();
-      // this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-      //   if (e.data.geometry.coordinates) {
-      //     this.filterCriteria.location.lat = e.data.geometry.coordinates[1];
-      //     this.filterCriteria.location.long = e.data.geometry.coordinates[0];
-      //   }
-      //   if (e.data.properties.radius) {
-      //     this.filterCriteria.location.radius = e.data.properties.radius;
-      //   }
-      // });
     });
+
+    this.map.events.add('ready', () => {
+
+      let vaControls = this.map.controls.getControls();
+      this.map.controls.remove(vaControls);
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.getDevicessByGeofence();
+    });
+
   }
 
   /**
@@ -587,7 +574,6 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     // Remove custom map layers if exists
     this.removeMapLayers();
     this.isLoading = true;
-    console.log(this.filterCriteria);
     const responseData = [...this.devicesList];
     const response = {};
     if (responseData && (responseData.length > 0)) {
@@ -620,20 +606,28 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
         let iconName = '';
         let status = '';
-        // if(f>no>nc>healty)
-        if (device.faultStatus != 'None') {
-          iconName = 'orange-vehicle-icon';
-          status = 'Faulty';
-        } else if (device.operationalStatus != 'In Operation') {
+
+        if (device.faultStatus !== 'None') {
+          if (device.faultStatus === 'Degraded') {
+            iconName = 'red-vehicle-icon';
+            status = 'Degraded';
+          } else if (device.faultStatus === 'Out of Service') {
+            iconName = 'orange-vehicle-icon';
+            status = 'Out of Service';
+          }
+        } else if (device.operationalStatus === 'Not in Operation') {
           iconName = 'red-vehicle-icon';
-          status = 'Not In Operation';
-        } else if (device.connectionState != 'Connected') {
+          status = 'Not in Operation';
+        } else if (device.connectionState === 'Offline') {
           iconName = 'grey-vehicle-icon';
-          status = 'Disconnected';
+          status = 'Offline';
         } else {
           iconName = 'green-vehicle-icon';
           status = 'Healthy';
         }
+
+        console.log('longitude  ---> ', longitude, ' latitude ---> ', latitude);
+
         const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
           id: device.deviceId,
           icon: iconName,
@@ -704,7 +698,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     const map2 = this.map;
 
     // Add a hover event to the symbol layer.
-    this.map.events.add('mouseover', symbolLayer, function(e: any) {
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
       // Make sure that the point exists.
       if (e.shapes && e.shapes.length > 0) {
         let content, coordinate;
@@ -725,14 +719,14 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.map.events.add('mouseleave', symbolLayer, function() {
+    this.map.events.add('mouseleave', symbolLayer, function () {
       popup.close();
     });
     this.updateMapCenter();
   }
 
   removeMapLayers() {
-    if(this.map != undefined && this.map.layers != undefined){
+    if (this.map != undefined && this.map.layers != undefined) {
       if (this.map.layers.getLayerById('icon-marker')) {
         this.map.layers.remove('icon-marker');
       }
@@ -742,7 +736,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       if (this.map.layers.getLayerById('cluster-bubble')) {
         this.map.layers.remove('cluster-bubble');
       }
-    }    
+    }
   }
 
   updateMapCenter() {
@@ -815,16 +809,16 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   onClear(isIdle?: boolean) {
     // code to clear drawn shapes
     //if (this.drawingManager) {
-      // if (isIdle) {
-      //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
-      // } else {
-      //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.drawCircle });
-      // }
-      // this.drawingManager.setOptions({
-      //   mode: AtlasDrawingTools.drawing.DrawingMode.idle
-      // });
-      // this.drawingManager.getSource().clear();
-   // }
+    // if (isIdle) {
+    //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+    // } else {
+    //   this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.drawCircle });
+    // }
+    // this.drawingManager.setOptions({
+    //   mode: AtlasDrawingTools.drawing.DrawingMode.idle
+    // });
+    // this.drawingManager.getSource().clear();
+    // }
   }
 
   onResized(event) {
@@ -868,69 +862,77 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     //   this.content = this.dataSource.data;
     //   console.log('writeback commands', data);
     // });
+    this.content = [];
     this.cmdResourceService.getByDeviceTypeIDUsingGET(deviceTypeId).subscribe((data: any) => {
       this.dataSource = new MatTableDataSource<any>(data);
       this.content = this.dataSource.data;
-      console.log('writeback commands', data);
     });
   }
 
   executeCommand(element: any) {
-    console.log('execute command', element, this.selectedDeviceGroup.deviceTypeId);
+    let updated_command_sent_successful;
+    let updated_command_sent_message;
+    let updated_command_failed;
+    let updated_command_failed_message;
+    updated_command_sent_successful = this.translateService.instant(this.COMMAND_SENT_SUCCESSFULL);
+    updated_command_sent_message = this.translateService.instant(this.COMMAND_SENT_MESSAGE);
+    updated_command_failed = this.translateService.instant(this.COMMAND_FAILED);
+    updated_command_failed_message = this.translateService.instant(this.COMMAND_FAILED_MESSAGE);
+
     this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe(data => {
-      if (this.dialog.openDialogs.length==0){
-      const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {   
-        data: {
-          options: data,
-          title: 'Send command to the selected Device Group',
-          showLExecuteCommand: true,
-          type: 'EXECUTE_COMMAND',
-          executeCommandData: element
-        }
-      });
-      dialogRef.afterClosed().subscribe(d => {
-        if (d) {
-          console.log(d.executeCommandData);
-          d = d.executeCommandData;
-          const params = {
-            deviceTypeId: d.deviceTypeId,
-            customerId: this.selectedDeviceGroup.customerId,
-            filterCriteria: 
-              JSON.stringify({              
-                device_group_id: this.selectedDeviceGroup.id
+      if (this.dialog.openDialogs.length == 0) {
+        const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
+          data: {
+            options: data,
+            title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEND_COMMAND',
+            showLExecuteCommand: true,
+            type: 'EXECUTE_COMMAND',
+            executeCommandData: element
+          }
+        });
+        dialogRef.afterClosed().subscribe(d => {
+          if (d) {
+            d = d.executeCommandData;
+            const params = {
+              deviceTypeId: d.deviceTypeId,
+              customerId: this.selectedDeviceGroup.customerId,
+              filterCriteria:
+                JSON.stringify({
+                  device_group_id: this.selectedDeviceGroup.id
+                })
+              ,
+              commandParam: d.commandParam.map(s => {
+                return {
+                  paramName: s.paramName,
+                  paramType: s.paramType,
+                  defaultValue: s.defaultValue
+                };
               })
-            ,
-            commandParam: d.commandParam.map(s => { return {
-              paramName: s.paramName,
-              paramType: s.paramType,
-              defaultValue: s.defaultValue
-              };
-            })
-          };
-          console.log("SSS: ", params, this.selectedDeviceGroup, params);
-          const dialogRef1 = this.dialog.open(PopupComponent, {
-            data: {
-              title: "Command Execution",
-              description: 'Sending command to devices...',
-              progressTitle: '',
-              showLoading: true,
-            }
-          });
-          dialogRef1.disableClose = true;
-          this.commandExceService.executeCommandOnDevicesUsingPOST(params as any,d.id).subscribe(data =>{
-            dialogRef1.close();
-            this.intercom.showToaster('Command sent successfully', `Command sent to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
-          },
-          error =>{
-            dialogRef1.close();
-            this.intercom.showToaster('Failed to send command', `Failed to send command to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
-          });
-          // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
-          //   console.log(a);
-          // });
-        }
-      });
-    }});
+            };
+            const dialogRef1 = this.dialog.open(PopupComponent, {
+              data: {
+                title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.COMMAND_EXECUTION",
+                description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
+                progressTitle: '',
+                showLoading: true,
+              }
+            });
+            dialogRef1.disableClose = true;
+            this.commandExceService.executeCommandOnDevicesUsingPOST(params as any, d.id).subscribe(data => {
+              dialogRef1.close();
+              this.intercom.showToaster(updated_command_sent_successful, `${updated_command_sent_message} ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
+            },
+              error => {
+                dialogRef1.close();
+                this.intercom.showToaster(updated_command_failed, `${updated_command_failed_message} ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
+              });
+            // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
+            //   console.log(a);
+            // });
+          }
+        });
+      }
+    });
   }
 
   afterPageSelected(page: any) {
@@ -962,7 +964,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   selectedItem = {};    // Selected Item
 
   zoomCamera(device: any) {
-        this.selectedItem = device;
+    this.selectedItem = device;
 
     this.selectedDevice = { ...device };
     this.map.setCamera({
@@ -974,230 +976,271 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   filterCriteriaForDevices = {
-  selectedConnectionStatus : "",
-  selectedFaultsStatus : "",
-  selectedOperationalStatus : ""
+    selectedConnectionStatus: "",
+    selectedFaultsStatus: "",
+    selectedOperationalStatus: ""
   };
 
-  filter = {
-    connected : false,
-    notConnected : false,
-    noFaults : false,
-    faulty : false,
-    inOperation : false,
-    notInOperation : false
-  }
-  filterChanged(val,type){
+  filterChanged(val, type) {
 
-const isFilterNotAvailable = Object.values(this.filter).every(
-  value => value === false
-);
-if(isFilterNotAvailable){
-    this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
-    this.PAGES = this.filteredContents.length;
-    this.CURR_PAGE = 1;
-    //console.log("no filter available",this.filteredContents,this.devicesList);
-}
-  }
-
-joinArrWithoutDupes = (A, B) => {
-  const a = new Set(A.map(x => x.deviceId))
-  return [...A, ...B.filter(x => !a.has(x.deviceId))]
-}
-
-filterToggle(val,type){
-
-  if(type === "connected"){
-    this.filter.connected = val
-  }
-  else if(type === "notConnected"){
-    this.filter.notConnected = val
-  }
-  else if(type === "noFaults"){
-    this.filter.noFaults = val
-  }
-  else if(type === "faulty"){
-    this.filter.faulty = val
-  }
-  else if(type === "inOperation"){
-    this.filter.inOperation = val
-  }
-  else if(type === "notInOperation"){
-    this.filter.notInOperation = val
-  }else{
-    console.log("no filter")
-  }
-
-setTimeout(() => {
-     for (const property in this.filter) {
-    if(this.filter[property] !== false){
- 
-let filteredData: any;
-
-  if(property === "connected"){
-    if(this.filteredDevices.length){
-    filteredData = this.devicesList.filter((x:any)=>{
-      if(x.connectionState === "Connected"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.connectionState === "Connected"){
-        return x;
-      }
-    }) ,filteredData)  
-  }else{
-      this.filteredDevices = this.devicesList.filter((x:any)=>{
-      if(x.connectionState === "Connected"){
-        return x;
-      }
-    }) 
-  }
-
-  }
-   if(property === "notConnected"){
-     if(this.filteredDevices.length){
-    filteredData = this.devicesList.filter((x:any)=>{
-      if(x.connectionState === "Disconnected"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.connectionState === "Disconnected"){
-        return x;
-      }
-    }) ,filteredData) 
-     }else{
-       this.filteredDevices = this.devicesList.filter((x:any)=>{
-       if(x.connectionState === "Disconnected"){
-         return x;
-       }
-     })
-     }
-  }
-   if(property === "noFaults"){
-     if(this.filteredDevices.length){
-    filteredData = this.devicesList.filter((x:any)=>{
-      if(x.faultStatus === "None"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.faultStatus === "None"){
-        return x;
-      }
-    })  ,filteredData) 
-     }else{
-       this.filteredDevices = this.devicesList.filter((x:any)=>{
-       if(x.faultStatus === "None"){
-         return x;
-       }
-     })
-     }
-  }
-   if(property === "faulty"){
-     if(this.filteredDevices.length){
-    filteredData = this.devicesList.filter((x:any)=>{
-      if(x.faultStatus === "Fault"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.faultStatus === "Fault"){
-        return x;
-      }
-    })  ,filteredData) 
-     }else{
-       this.filteredDevices = this.devicesList.filter((x:any)=>{
-       if(x.faultStatus === "Fault"){
-         return x;
-       }
-     })
-     }
-  }
-   if(property === "inOperation"){
-     if(this.filteredDevices.length){
-    filteredData = this.devicesList.filter((x:any)=>{
-      if(x.operationalStatus === "In Operation"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.operationalStatus === "In Operation"){
-        return x;
-      }
-    })  ,filteredData) 
-     }else{
-       this.filteredDevices = this.devicesList.filter((x:any)=>{
-       if(x.operationalStatus === "In Operation"){
-         return x;
-       }
-     })
-     }
-  }
-   if(property === "notInOperation"){
-     if(this.filteredDevices.length){
-  filteredData = this.devicesList.filter((x:any)=>{
-      if(x.operationalStatus === "Not in Operation"){
-        return x;
-      }
-    })  
-    this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x:any)=>{
-      if(x.operationalStatus === "Not in Operation"){
-        return x;
-      }
-    })  ,filteredData) 
-     }else{
-       this.filteredDevices = this.devicesList.filter((x:any)=>{
-           if(x.operationalStatus === "Not in Operation"){
-             return x;
-           }
-         })  }
-     }
-
-       this.filteredContents = PaginationComponent.processPages(this.filteredDevices, this.PAGES, this.PER_PAGE);
-       this.PAGES = this.filteredContents.length;
-       this.CURR_PAGE = 1;
-   // console.log("filter toggle >>>>>>>>>>>>>>",this.filteredDevices,this.devicesList);
+    const isFilterNotAvailable = Object.values(this.filter).every(
+      value => value === false
+    );
+    if (isFilterNotAvailable) {
+      this.filteredContents = PaginationComponent.processPages(this.devicesList, this.PAGES, this.PER_PAGE);
+      this.PAGES = this.filteredContents.length;
+      this.CURR_PAGE = 1;
+      //console.log("no filter available",this.filteredContents,this.devicesList);
     }
   }
-}, 50);
 
-}
-
-
-getStyle(one) {
-  if (one && one.operationalStatus && one.faultStatus) {
-    if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
-      return 'solid 5px #FFD600';
-    }
-    if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
-      return 'solid 5px #00B918';
-    }
-    // tslint:disable-next-line: max-line-length
-    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
-      return 'solid 5px orange';
-    }
-    // tslint:disable-next-line: max-line-length
-    if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
-      return 'solid 5px #DF1E16';
-    }
+  joinArrWithoutDupes = (A, B) => {
+    const a = new Set(A.map(x => x.deviceId))
+    return [...A, ...B.filter(x => !a.has(x.deviceId))]
   }
-}
 
-getConenctionColor(one) {
-  return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
-}
+  filterToggle(val, type) {
+    this.filter = {
+      connected: false,
+      notConnected: false,
+      noFaults: false,
+      faulty: false,
+      inOperation: false,
+      notInOperation: false,
+      outOfService: false
+    }
+    if (type === "connected") {
+      this.filter.connected = val
+    }
+    else if (type === "notConnected") {
+      this.filter.notConnected = val
+    }
+    else if (type === "noFaults") {
+      this.filter.noFaults = val
+    }
+    else if (type === "outOfService") {
+      this.filter.outOfService = val
+    }
+    else if (type === "faulty") {
+      this.filter.faulty = val
+    }
+    else if (type === "inOperation") {
+      this.filter.inOperation = val
+    }
+    else if (type === "notInOperation") {
+      this.filter.notInOperation = val
+    } else {
+      console.log("no filter")
+    }
 
-ngAfterViewInit(): void {
-  this.checkAuthorities();
-}
+    setTimeout(() => {
+      for (const property in this.filter) {
+        if (this.filter[property] !== false) {
 
-checkAuthorities() {
-  this.authorities = this.menuService.getClickedMenuItemAuthorities();
-  this.showNewGroup = this.authorities.includes('device-groups:create-device-group');
-  this.showEditGroup = this.authorities.includes('device-groups:update-device-group');
+          let filteredData: any;
 
-}
+          if (property === "connected") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.connectionState === "Connected") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.connectionState === "Connected") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.connectionState === "Connected") {
+                  return x;
+                }
+              })
+            }
+
+          }
+          if (property === "notConnected") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.connectionState === "Offline") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.connectionState === "Offline") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.connectionState === "Offline") {
+                  return x;
+                }
+              })
+            }
+          }
+          if (property === "noFaults") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "None") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.faultStatus === "None") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "None") {
+                  return x;
+                }
+              })
+            }
+          }
+          if (property === "faulty") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "Degraded") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.faultStatus === "Degraded") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "Degraded") {
+                  return x;
+                }
+              })
+            }
+          }
+
+          if (property === "outOfService") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "Out of Service") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.faultStatus === "Out of Service") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.faultStatus === "Out of Service") {
+                  return x;
+                }
+              })
+            }
+          }
+
+          if (property === "inOperation") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.operationalStatus === "In Operation") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.operationalStatus === "In Operation") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.operationalStatus === "In Operation") {
+                  return x;
+                }
+              })
+            }
+          }
+          if (property === "notInOperation") {
+            if (this.filteredDevices.length) {
+              filteredData = this.devicesList.filter((x: any) => {
+                if (x.operationalStatus === "Not in Operation") {
+                  return x;
+                }
+              })
+              this.filteredDevices = this.joinArrWithoutDupes(this.filteredDevices.filter((x: any) => {
+                if (x.operationalStatus === "Not in Operation") {
+                  return x;
+                }
+              }), filteredData)
+            } else {
+              this.filteredDevices = this.devicesList.filter((x: any) => {
+                if (x.operationalStatus === "Not in Operation") {
+                  return x;
+                }
+              })
+            }
+          }
+
+          this.filteredContents = PaginationComponent.processPages(this.filteredDevices, this.PAGES, this.PER_PAGE);
+          this.PAGES = this.filteredContents.length;
+          this.CURR_PAGE = 1;
+          // console.log("filter toggle >>>>>>>>>>>>>>",this.filteredDevices,this.devicesList);
+        }
+      }
+    }, 50);
+
+  }
+
+
+  getStyle(one) {
+    // if (one && one.operationalStatus && one.faultStatus) {
+    //   if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+    //     return 'solid 5px #FFD600';
+    //   }
+    //   if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
+    //     return 'solid 5px #00B918';
+    //   }
+    //   // tslint:disable-next-line: max-line-length
+    //   if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
+    //     return 'solid 5px #DF1E16';
+    //   }
+    //   // tslint:disable-next-line: max-line-length
+    //   if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
+    //     return 'solid 5px orange';
+    //   }
+    // }
+
+    if (one?.faultStatus !== 'None') {
+      if (one?.faultStatus === 'Degraded') {
+        return 'solid 5px #df1e16';
+      } else if (one?.faultStatus === 'Out of Service') {
+        return 'solid 5px #f77c00'
+      }
+    } else if (one?.operationalStatus === 'Not in Operation') {
+      return 'solid 5px #df1e16';
+    } else if (one?.connectionState === 'Offline') {
+      return 'solid 5px #666666'
+    } else {
+      return 'solid 5px #5aaa54'
+    }
+
+  }
+
+  getConenctionColor(one) {
+    return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+  }
+
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
+
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    this.showNewGroup = this.authorities.includes('device-groups:create-device-group');
+    this.showEditGroup = this.authorities.includes('device-groups:update-device-group');
+
+  }
 
 }

@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-<base-layout pageTitle="Package Repository Management" breadcrumb="Package Repository Management > Versions">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}}> {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS' | translate}}">
   <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
     <div style="position: relative;">
 
@@ -10,7 +10,7 @@
           </ng-container>
         </div>
 
-        <tabs [tabs]='["Versions"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS"]' style="display: block;margin: 0 10px;"></tabs>
       </div>
 
       <div class="py-3">
@@ -19,7 +19,7 @@
           <div class="row-sb p-3  vcenter">
 
             <div class="total-packages">
-              Total {{totalPackage}} Versions
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS' | translate}}
             </div>
 
           <div class="search-wrapper mt-3">
@@ -35,7 +35,7 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2 style="font-family: 'Helvetica Neue';">Device Count</h2>
+                    <h2 style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DEVICE_COUNT' | translate}}</h2>
                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                       [hidden]="!snav.opened" style="float: right; top: 0;">
@@ -74,14 +74,14 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                       font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
+                    {{ displayedColumns[0] | uppercase | translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div
                       style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; cursor: pointer;"
                       (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
-                      element[displayedColumns[0]] }}</div>
+                      element[displayedColumns[0]] | translate }}</div>
                   </mat-cell>
                 </ng-container>
 
@@ -89,12 +89,12 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
+                    {{ displayedColumns[1] | uppercase | translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
+                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]]| translate }}</div>
                   </mat-cell>
                 </ng-container>
 
@@ -102,12 +102,12 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
+                    {{ displayedColumns[2] | uppercase| translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
+                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] | translate}}</div>
                   </mat-cell>
                 </ng-container>
 
@@ -115,14 +115,14 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[3] | uppercase}}
+                    {{ displayedColumns[3] | uppercase | translate}}
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element; let i = index">
                     <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
                       title="{{element[displayedColumns[3]]}}">
                       <img *ngIf="displayDisableBtn != (i+1)" src="assets/img/Union.svg" class="action-btn" (click)="disableBtnDisplay(i+1)" />
                       <div *ngIf="displayDisableBtn == (i+1)" class="disable-btn-container">
-                        <button type="button" mat-flat-button class="disable-version-btn" (click)="disableVersion(element)">DISABLE</button>
+                        <button type="button" mat-flat-button class="disable-version-btn" (click)="disableVersion(element)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DISABLE' | translate}}</button>
                         <mat-icon class="cancle-btn" (click)="disableBtnHide()">highlight_off</mat-icon>
                       </div>
                     </div>
@@ -143,8 +143,8 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">
+          {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}
           </h3>
 
 
@@ -154,7 +154,7 @@
 
 
               <div class="page-size-container">
-                <span class="page-size-title">Row per page</span>
+                <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
                 <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
                   (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                 </app-dropdown>

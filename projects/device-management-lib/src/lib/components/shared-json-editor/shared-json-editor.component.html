@@ -9,14 +9,14 @@
       line-height: 24px;
       display: flex;
       align-items: center;
-      color: #FFFFFF;">Device Properties</div>
+      color: #FFFFFF;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.DEVICE_PROPERTIES' | translate }}</div>
       <div class="col-md-4" style="width: 18%;">
         <!-- <app-button (click)="save()" color="secondary">
           CANCEL
         </app-button> -->
         <span class="p-2"></span>
         <app-button (click)="save()" [isDisabled]="disableUpdateBtn">
-          UPDATE
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.UPDATE' | translate }}
         </app-button>
       </div>
     </div>
@@ -35,7 +35,7 @@
         flex: none;
         order: 0;
         flex-grow: 0;
-        opacity: 0.5;letter-spacing: 1px;">ITEMS</span>
+        opacity: 0.5;letter-spacing: 1px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ITEMS' | translate }}</span>
         <span class="col-md-2" style="margin-right: 14px;font-weight: 400;
         font-size: 12px;
         font-family: 'Helvetica Neue';
@@ -45,7 +45,7 @@
         flex: none;
         order: 0;
         flex-grow: 0;
-        opacity: 0.5;letter-spacing: 1px;">REPORTED VALUES</span>
+        opacity: 0.5;letter-spacing: 1px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REPORTED_VALUES' | translate }}</span>
         <span class="col-md-2" style="font-weight: 400;
         font-size: 12px;
         font-family: 'Helvetica Neue';
@@ -55,7 +55,7 @@
         flex: none;
         order: 0;
         flex-grow: 0;
-        opacity: 0.5;letter-spacing: 1px;">DESIRED VALUES</span>
+        opacity: 0.5;letter-spacing: 1px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.DESIRED_VALUES' | translate }}</span>
       </div>
 
       <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
@@ -128,7 +128,7 @@
     <div style="border-top: 1px solid gray;display: flex;width: 100%;padding: 15px;">
       <div>
         <app-button class="newProp" [currentNode]="" (click)="addClick(true)" (selectedItem)="onSelect($event)">
-          ADD NEW PROPERTY
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_NEW_PROPERTY' | translate }}
         </app-button>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
 import { DatePipe } from '@angular/common';
 import { MatSidenav } from '@angular/material/sidenav';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-customer-details-screen',
@@ -51,7 +52,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private renderer: Renderer2,
     public menuService: MenuService,
     private userResourceService: UserResourceService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    private translateService: TranslateService
     ) {
     // this.activeSlide = this.tabs[0];
     // console.log('active tabs--->', this.activeSlide);
@@ -85,7 +87,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   @ViewChild('child') child: CustomerDetailsHierarchyScreenComponent;
   listOptions = {
     sortKeys: ['name'],
-    sortLabels: ['Customer Name'],
+    sortLabels: ["CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_NAME"],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
@@ -97,34 +99,34 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   refDataTyoe = [
     {
-      key: "Agency"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY"
     },
     {
-      key: "Operator"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR"
     },
     {
-      key: "Facility"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY"
     },
     {
-      key: "Station"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION"
     },
     {
-      key: "Sub Station"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION"
     },
     {
-      key: "Vehicle"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE"
     },
     {
-      key: "Vehicle Device Position"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION"
     },
     {
-      key: "Gate Array"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY"
     }, {
-      key: "Station Device Position"
+      key: "CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION"
     }
   ];
 
-  selectedRefDataType = 'Agency';
+  selectedRefDataType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
 
 
   selectColsHierarchy = []
@@ -171,201 +173,201 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   sortOptionsByAgency = [
     {
-      key: 'Sort by Agency Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_ID'),
       value: 'agency_id'
     },
     {
-      key: 'Sort by Agency Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_AGENCY_NAME'),
       value: 'agency_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Customer Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_CUSTOMER_ID'),
       value: 'customer_id'
     }
   ];
   sortOptionsByOperator = [
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Customer Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_CUSTOMER_ID'),
       value: 'customer_id'
     },
     {
-      key: 'Sort by Operator Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_NAME'),
       value: 'operator_name'
     },
     {
-      key: 'Sort by Operator Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_TYPE'),
       value: 'operator_type'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     }
   ];
   sortOptionsByStations = [
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Station Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_NAME'),
       value: 'station_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Longitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LONGITUDE'),
       value: 'longitute'
     },
     {
-      key: 'Sort by Latitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LATITUDE'),
       value: 'latitute'
     }
   ];
   sortOptionsByFacility = [
     {
-      key: 'Sort by Facility Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_ID'),
       value: 'facility_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Facility Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_NAME'),
       value: 'facility_name'
     },
     {
-      key: 'Sort by Geographical Area',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_GEOGRAPHICAL_AREA'),
       value: 'geographical_area'
     },
     {
-      key: 'Sort by Longitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LONGITUDE'),
       value: 'longitute'
     },
     {
-      key: 'Sort by Latitute',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LATITUDE'),
       value: 'latitute'
     }
   ];
   sortOptionsByListOfVehicles = [
     {
-      key: 'Sort by Facility Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_FACILITY_ID'),
       value: 'facility_id'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Vehicle Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_VEHICLE_ID'),
       value: 'vehicle_id'
     }
   ];
   sortOptionsByPosition = [
     {
-      key: 'Sort by Logical Device Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LOGICAL_DEVICE_ID'),
       value: 'logical_device_id'
     },
     {
-      key: 'Sort by Device Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_DEVICE_TYPE'),
       value: 'device_type'
     },
     {
-      key: 'Sort by Operator Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_OPERATOR_ID'),
       value: 'operator_id'
     },
     {
-      key: 'Sort by Vehicle Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_VEHICLE_ID'),
       value: 'vehicle_id'
     },
     {
-      key: 'Sort by Position',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_POSITION'),
       value: 'position'
     }
   ];
   sortOptionsByGateArrays = [
     {
-      key: 'Sort by Array Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_ID'),
       value: 'array_id'
     },
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Sub Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'sub_station_id'
     },
     {
-      key: 'Sort by Array Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_NAME'),
       value: 'array_name'
     }
   ];
 
   sortOptionsBySubStation = [
     {
-      name: 'Sort by Sub-Station ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'subStationId'
     },
     {
-      name: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'stationId'
     },
     {
-      name: 'Sort by Sub-Station Name',
-      value: 'subStationId'
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_NAME'),
+      value: 'subStationName'
     }
   ]
 
   sortOptionsByStationDevicePosition = [
     {
-      key: 'Sort by Logical Device ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_LOGICAL_DEVICE_ID'),
       value: 'logical_device_id'
     },
     {
-      key: 'Sort by Device Type',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_DEVICE_TYPE'),
       value: 'device_type'
     },
     {
-      key: 'Sort by Host Device',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_HOST_DEVICE'),
       value: 'host_device'
     },
     {
-      key: 'Sort by Station Id',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_STATION_ID'),
       value: 'station_id'
     },
     {
-      key: 'Sort by Sub-Station ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_SUB_STATION_ID'),
       value: 'sub_station_id'
     },
     {
-      key: 'Sort by Array ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_ID'),
       value: 'array_id'
     },
     {
-      key: 'Sort by Position Name',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_POSITION_NAME'),
       value: 'position_name'
     },
     {
-      key: 'Sort by Host Device ID',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_HOST_DEVICE_ID'),
       value: 'host_device_id'
     },
     {
-      key: 'Sort by Array Position',
+      key: ('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SORT_BY_ARRAY_POSITION'),
       value: 'array_position'
     }
   ]
@@ -390,7 +392,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   ];
   selectColsForAgency = [
     {
-      name: 'Agency Id',
+      name: "Agency Id",
       value: 'agencyId',
       selected: true
     },
@@ -661,188 +663,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
   showNewCustomer = false;
   authorities: any;
 
-
-  // agencyData = [
-  //   {
-  //     "agencyId": 1,
-  //     "agencyName": "Victoria Regional Transit System System",
-  //     "geographicalArea": "Greater Victoria",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 4,
-  //     "agencyName": "Whistler Transit System",
-  //     "geographicalArea": " Southwest British Columbia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 6,
-  //     "agencyName": "Campbell River Transit System",
-  //     "geographicalArea": "Southwest British Columbia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 7,
-  //     "agencyName": "Sydney Trains",
-  //     "geographicalArea": "Australia",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   },
-  //   {
-  //     "agencyId": 2,
-  //     "agencyName": "Cowichan Valley Regional Transit DMS ",
-  //     "geographicalArea": "Cowichan Valley",
-  //     "customerId": 68,
-  //     "fileId": null
-  //   }
-  // ]
-
-  // operatorData = [
-  //   {
-  //     "agencyId": 0,
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "G1",
-  //     "operatorId": 0,
-  //     "operatorName": "O1",
-  //     "operatorTypeStatus": "VEHICLE"
-  //   },
-  //   {
-  //     "agencyId": 1,
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "G2",
-  //     "operatorId": 1,
-  //     "operatorName": "O2",
-  //     "operatorTypeStatus": "VEHICLE"
-  //   }
-  // ]
-
-
-  // facilityData = [
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "facilityName": "F1",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "operatorId": 0
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "facilityName": "F2",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "operatorId": 0
-  //   }
-  // ]
-
-  // stationData = [
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "stationId": 0,
-  //     "stationName": "S1"
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "geographicalArea": "string",
-  //     "latitude": 0,
-  //     "longitude": 0,
-  //     "stationId": 0,
-  //     "stationName": "S2"
-  //   }
-  // ]
-
-  // subStationData = [
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0,
-  //     "subStationName": "Sub1"
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0,
-  //     "subStationName": "Sub2"
-  //   }
-  // ]
-
-  // arrayData = [
-  //   {
-  //     "arrayId": 0,
-  //     "arrayName": "A1",
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0
-  //   },
-  //   {
-  //     "arrayId": 0,
-  //     "arrayName": "A2",
-  //     "customerId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "stationId": 0,
-  //     "subStationId": 0
-  //   }
-  // ]
-
-  // vehicleData = [
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "operatorId": 0,
-  //     "vehicleId": 'V1'
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "facilityId": 0,
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "operatorId": 0,
-  //     "vehicleId": 'V2'
-  //   }
-  // ]
-
-  // positionData = [
-  //   {
-
-  //     "customerId": 0,
-  //     "devcieType": "string",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "id": 0,
-  //     "logicalDeviceId": "string",
-  //     "operatorId": 0,
-  //     "position": 0,
-  //     "vehicleId": 0
-  //   },
-  //   {
-  //     "customerId": 0,
-  //     "devcieType": "string",
-  //     "fileId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  //     "id": 0,
-  //     "logicalDeviceId": "string",
-  //     "operatorId": 0,
-  //     "position": 0,
-  //     "vehicleId": 0
-  //   }
-  // ]
-
   cardKeys = [];
   selectableCols = [];
   cardKeys1 = []
@@ -860,32 +680,36 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   private getRefDataForKey(key: any, sort?: string) {
     this.totalItems = 0;
+    if(key === 'Agency') {
+      key = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
+    }
+
     switch (key) {
-      case 'Agency': this.getAgencyData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': this.getAgencyData(sort);
         this.allSortType = [...this.sortOptionsByAgency]
         break;
-      case 'Operator': this.getOperatorData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': this.getOperatorData(sort);
         this.allSortType = [...this.sortOptionsByOperator]
         break;
-      case 'Facility': this.getFacilityData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': this.getFacilityData(sort);
         this.allSortType = [...this.sortOptionsByFacility]
         break;
-      case 'Station': this.getStationData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': this.getStationData(sort);
         this.allSortType = [...this.sortOptionsByStations]
         break;
-      case 'Sub Station': this.getSubstationData(sort)
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': this.getSubstationData(sort)
         this.allSortType = [...this.sortOptionsBySubStation]
         break;
-      case 'Vehicle': this.getVehicleData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': this.getVehicleData(sort);
         this.allSortType = [...this.sortOptionsByListOfVehicles]
         break;
-      case 'Vehicle Device Position': this.getVehiclePositonData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': this.getVehiclePositonData(sort);
         this.allSortType = [...this.sortOptionsByPosition]
         break;
-      case 'Gate Array': this.getGateArrayyData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': this.getGateArrayyData(sort);
         this.allSortType = [...this.sortOptionsByGateArrays]
         break;
-      case 'Station Device Position': this.getStationDevicePositionData(sort);
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': this.getStationDevicePositionData(sort);
         this.allSortType = [...this.sortOptionsByStationDevicePosition]
         break;
     }
@@ -905,7 +729,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
           this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
           this.totalItems = data?.totalElements;
           //this.agencyData = [...data.content];
-          this.updateRefDataView('Agency')
+          this.updateRefDataView('Agency');
         }
       })
     }
@@ -1170,7 +994,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else {
       this.isActiveAgency = false;
     }
-    // console.log('slide', this.activeSlide);
     this.checkSortOptions();
     this.checkDataView();
   }
@@ -1194,7 +1017,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.breadHeight = this.intercom.getPersist('breadHeight');
 
     this.selectionCustomer = this.intercom.getPersist('selectionCustomer');
-    // console.log(1111111111111133333, this.selectionCustomer)
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('customer-mgmt');
     if (this.selectionCustomer && Object.keys(this.selectionCustomer).length > 0) {
@@ -1620,12 +1442,10 @@ export class CustomerDetailsScreenComponent implements OnInit {
       if (!this.selectionCustomer.imageUrl) {
         this.selectionCustomer.imageUrl = Utility.getCustomerProfileLetters(this.selectionCustomer.name);
       }
-      console.log("customers",this.selectionCustomer)
       this.getRefDataForKey(this.activeSlide);
     });
   }
   afterSelectingSortKey(key) {
-    // console.log("sort key selected", key)
     if (this.currentSortKey === key?.value && this.currentSortOrder === ',asc') {
       this.getRefDataForKey(this.activeSlide, key?.value + ',desc')
       this.currentSortKey = key?.value;
@@ -1664,7 +1484,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.sortOptionsByStationDevicePosition);
     }
-    // console.log('allSortType', this.allSortType);
   }
   checkDataView() {
     this.allDataView = [];
@@ -1692,7 +1511,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     else if (this.activeSlide === 'Station Device Position') {
       this.allDataView.push(this.selectColsForStationDevicePosition);
     }
-    // console.log('allDataView', this.allDataView);
   }
   onHumbergClick() {
     // console.log('clicked from cusotmer');
@@ -1720,7 +1538,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
     } else if (event.key === 'Sort by Device Position') {
       this.sortType.push('position,asc');
     }
-    // console.log('event.key--->', event.key);
     this.isSortViewClicked = true;
     this.afterSortClicked.emit(this.sortType);
   }
@@ -1738,7 +1555,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
       this.selectedDevices.push(device);
     }
     this.selectedDevicesForFilter = this.selectedDevices;
-    // console.log('selectedDevicesForFilter from customer', this.selectedDevicesForFilter)
   }
   changeView(view: string) {
     this.showView = view;
@@ -1774,14 +1590,12 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   downloadFile(event: any) {
-    // console.log(event);
     if (event?.fileId) {
       this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
         const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
         link.setAttribute('href', data['downloadUrl']);
         window.open(data['downloadUrl'], "_blank");
-        // console.log('File download completed');
       }
         , error => {
           if (error?.url) {
@@ -1789,7 +1603,6 @@ export class CustomerDetailsScreenComponent implements OnInit {
             link.setAttribute('target', '_blank');
             link.setAttribute('href', error['error']['text']);
             window.open(error['error']['text'], "_blank");
-            // console.log('File download completed');
           }
         })
     }

@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-device-status-codes',
@@ -20,9 +22,9 @@ export class DeviceStatusCodesComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Device Status Codes'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DEVICE_STATUS_CODES'],
     onCreateClicked: this.uploadDSCFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -36,7 +38,12 @@ export class DeviceStatusCodesComponent implements OnInit {
   description: string = "";
   referenceDataFileType: string = "device-status-code"
   invalidFile: boolean;
+  translateSubscription: Subscription;
 
+  INVALID_FILES = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.INVALID_FILE';
+  INVALID_FILE_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.INVALID_FILE_MESSAGE';
+  NO_FILE_SELECTED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.NO_FILE_SELECTED_MESSAGE'
 
 
 
@@ -60,6 +67,7 @@ export class DeviceStatusCodesComponent implements OnInit {
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
+    private translateService: TranslateService
 
   ) {
     this.type = localStorage.getItem('upload title')
@@ -160,10 +168,18 @@ export class DeviceStatusCodesComponent implements OnInit {
   }
 
   onFileDropped(event) {
+    
+    // translate into selected language
+    let updated_invalid_file_title;
+    let updated_invalid_file_message;
+    updated_invalid_file_title = this.translateService.instant(this.INVALID_FILES);
+    updated_invalid_file_message = this.translateService.instant(this.INVALID_FILE_MESSAGE);
+
+
     console.log('on file drop', event);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -171,8 +187,8 @@ export class DeviceStatusCodesComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -183,7 +199,7 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0])) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           this.invalidFile = true;
           dialogRef.close();
@@ -207,11 +223,18 @@ export class DeviceStatusCodesComponent implements OnInit {
 
 
   onUploadClicked() {
+    
+     // translate into selected language
+     let updated_invalid_file_title;
+     let updated_invalid_file_message;
+     updated_invalid_file_title = this.translateService.instant(this.INVALID_FILES);
+     updated_invalid_file_message = this.translateService.instant(this.INVALID_FILE_MESSAGE);
+
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
       if (inp.files !== undefined && inp.files[0].type !== "text/csv") {
-        this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
         return false;
       }
 
@@ -224,7 +247,7 @@ export class DeviceStatusCodesComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -237,7 +260,7 @@ export class DeviceStatusCodesComponent implements OnInit {
               console.log('Arg: ', arg);
               if (arg != undefined && arg.length > 0) {
                 if (!this.checkProps(arg[0])) {
-                  this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                  this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   this.invalidFile = true;
                   dialogRef.close();
@@ -258,7 +281,7 @@ export class DeviceStatusCodesComponent implements OnInit {
                 dialogRef.close();
                 if (this.invalidFile == true) {
                   setTimeout(() => {
-                    this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                    this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
                   }, 1000)
                 }
               }, 1000);
@@ -274,9 +297,13 @@ export class DeviceStatusCodesComponent implements OnInit {
 
   public uploadDSCFile() {
     // debugger;
+    let updated_no_file_selected_title;
+     let updated_no_file_selected_message;
+     updated_no_file_selected_title = this.translateService.instant(this.NO_FILE_SELECTED);
+     updated_no_file_selected_message = this.translateService.instant(this.NO_FILE_SELECTED_MESSAGE);
 
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected_title, updated_no_file_selected_message, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -303,7 +330,7 @@ export class DeviceStatusCodesComponent implements OnInit {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -358,8 +385,8 @@ export class DeviceStatusCodesComponent implements OnInit {
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Data Saved',
-                description: `The ${this.file.name} data was saved sccessfully.`,
+                title: 'COMMON.DATA_SAVED',
+                description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true
@@ -377,8 +404,8 @@ export class DeviceStatusCodesComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+              description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
             }
           });
           failPopup.afterClosed().subscribe(() => {

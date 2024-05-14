@@ -17,6 +17,14 @@ import { DatePipe } from '@angular/common';
   // providers:[ReferenceDataFilesControllerService]
 })
 export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
+
+  FILE_NAME = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FILE_NAME';
+  TARGET_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.TARGET_TYPE';
+  COMMAND = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.COMMAND';
+  DESCRIPTION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DESCRIPTION';
+  PARAMETER_COUNT = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.PARAMETER_COUNT';
+
+
   filteredContents: any;
   activeSlide: string;
   isLatestView: boolean = false;
@@ -53,21 +61,21 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
   listOptions = {
     sortKeys: ['deviceTypeName', 'deviceType'],
-    sortLabels: ['Device Type Name', 'Device Type'],
+    sortLabels: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE_NAME', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: false
   };
 
   //'Hardware Components'
-  tabs = ['Software Components', 'Writeback Commands', 'Hardware Components', 'Device Status Codes', 'Device Configuration Parameter Help'];
+  tabs = ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP'];
   curActiveTabIndex: number;
   eventsSubject: Subject<number> = new Subject<number>();
 
   mainContentOptions = {
     createBtn: 'New Device Type',
     cancleBtn: 'Edit Device Type',
-    tabs: ['Device Type Details'],
+    tabs: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE_DETAILS'],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -86,7 +94,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   SWColumns = ['Component File Name', 'Version'];
   DSCColumns = ['Status Code', 'Description', 'type'];
   EPColumns = ['Device type', 'Configuration label', 'Description'];
-  ViewPreviousColumns = ['file name', 'date & time', 'uploaded by', 'download']
+  ViewPreviousColumns = [this.FILE_NAME, 'date & time', 'uploaded by', 'download']
   selectColsForFile = [{
     name: "File Id",
     value: "File Id",
@@ -217,7 +225,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.isLatestView = true;
     this.selectedFilesView = "";
     this.displayedColumns = this.ViewPreviousColumns;
-    if (this.componentSelected === 'Hardware Components') {
+    if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS') {
       this.selectedFilesView = "device-logical-component"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType, 'device-logical-component')
@@ -226,7 +234,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           this.filteredFileData = [...this.data]
         });
 
-    } else if (this.componentSelected === 'Device Status Codes') {
+    } else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES') {
       this.selectedFilesView = "device-status-code"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType, 'device-status-code')
@@ -235,7 +243,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           this.filteredFileData = [...this.data]
           console.log(this.data, d);
         });
-    } else if (this.componentSelected === 'Device Configuration Parameter Help') {
+    } else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP') {
       this.selectedFilesView = "device-config-property"
       this.referencedatatypecontrollerservice
         .getAllDeviceFileDetailsUsingGET(this.selectedDevice.deviceType, 'device-config-property')
@@ -408,7 +416,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   setUpHWComponents() {
     this.displayedColumns = this.HWColumns;
     this.componentFileUploadMessage = 'Upload Hardware Components list';
-    this.fileUploadMessage = 'Hardware components are not selected please upload Hardware components files';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.FILE_UPLOAD_MESSAGE';    
     this.fileUploadLink = '/screens/device-mgmt/hardware-component-list';
     this.deviceControllerService
       .getDeviceLogicalComponentByDeviceTypeUsingGET(this.selectedDevice.deviceType, this.CURR_PAGE - 1, this.PER_PAGE)
@@ -424,7 +432,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   setUpWBCommands() {
     this.displayedColumns = this.WBColumns;
     this.componentFileUploadMessage = 'Upload Writeback Commands list';
-    this.fileUploadMessage = 'Writeback commands are not selected please upload Writeback commands';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/writeback-commands-list';
     this.deviceTypeController
       .getWbCommandsForDeviceTypeUsingGET(this.selectedDevice.deviceTypeId)
@@ -439,7 +447,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
     this.displayedColumns = this.DSCColumns;
     this.componentFileUploadMessage = 'Upload Device status code Commands list';
-    this.fileUploadMessage = 'Device status code commands are not selected please upload Device status commands';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/device-status-codes';
     this.deviceControllerService
       .getDeviceStatusCodesByDeviceTypeUsingGET(this.selectedDevice.deviceType, this.CURR_PAGE - 1, this.PER_PAGE)
@@ -456,7 +464,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   setUpEPCommands() {
     this.displayedColumns = this.EPColumns;
     this.componentFileUploadMessage = 'Upload Device Configuration Parameter Help list';
-    this.fileUploadMessage = 'Device Configuration Parameter Help are not selected please upload Device Configuration Parameter Help';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/editable-parameter';
     this.deviceControllerService
       .getAllToolTipByDeviceTypeUsingGET(this.selectedDevice.deviceType, this.CURR_PAGE - 1, this.PER_PAGE)
@@ -472,7 +480,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   setUpSoftwareComponents() {
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
-    this.fileUploadMessage = 'Software Components are not selected please upload Software component files';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
     if (this.selectedDevice != null && this.selectedDevice.packageVersionId != null) {
       let packageData = {};
@@ -497,13 +505,13 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.data = [];
     this.fitleredRefData = []
     this.componentSelected = name;
-    if (name === 'Hardware Components') {
+    if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS') {
       this.setUpHWComponents();
-    } else if (name === 'Writeback Commands') {
+    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS') {
       this.setUpWBCommands();
-    } else if (name === 'Device Status Codes') {
+    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES') {
       this.setUpDevicestatusCodes();
-    } else if (name === 'Device Configuration Parameter Help') {
+    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP') {
       this.setUpEPCommands()
     }
     else {
@@ -516,7 +524,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'my-comp'
     }
-    else if (this.componentSelected === 'Writeback Commands') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS') {
       console.log('comp--', this.componentSelected);
       return 'my-component'
     }
@@ -528,7 +536,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'my-DSCcomp'
     }
-    else if (this.componentSelected === 'Device Configuration Parameter Help') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP') {
       console.log('comp--', this.componentSelected);
       return 'my-EPcomp'
     }
@@ -539,7 +547,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'forSoftComp'
     }
-    else if (this.componentSelected === 'Writeback Commands') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS') {
       console.log('comp--', this.componentSelected);
       return 'forWriteComp'
     }
@@ -551,7 +559,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'for-DSCcomp'
     }
-    else if (this.componentSelected === 'Device Configuration Parameter Help') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP') {
       console.log('comp--', this.componentSelected);
       return 'for-EPcomp'
     }

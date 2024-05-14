@@ -160,6 +160,11 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   onEditClick(row) {
+    // if status is "In-Progress" or "Completed" then do not redirect user to edit page
+    if (row?.tripStatus === 'In-Progress' || row?.tripStatus === 'Completed') {
+      return false;
+    }
+    
     const reqData = {
       tripId: row?.tripId,
 

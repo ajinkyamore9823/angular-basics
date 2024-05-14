@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-editable-parameter',
@@ -11,6 +12,11 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } fro
   styleUrls: ['../../device-type.scss']
 })
 export class EditableParameterComponent implements OnInit {
+
+  INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
+  PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG = 'COMMON.PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG';
+  NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
 
   public file: any;
   public loading = false;
@@ -20,9 +26,9 @@ export class EditableParameterComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Device configuration parameter help'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.DEVICE_CONFIGURATION_PARAMETER_HELP'],
     onCreateClicked: this.uploadEPFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -53,6 +59,7 @@ export class EditableParameterComponent implements OnInit {
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
+    private translateService: TranslateService
   ) {
     this.type = localStorage.getItem('upload title')
     this.activeCustomerId = parseInt(JSON.parse(localStorage.getItem('selectedCustomer'))['customerId'])
@@ -132,9 +139,12 @@ export class EditableParameterComponent implements OnInit {
   }
 
   onFileDropped(event) {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_valis_text_for_config = this.translateService.instant(this.PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG);
+
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device configuration parameter help details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valis_text_for_config, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -142,8 +152,8 @@ export class EditableParameterComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -154,7 +164,7 @@ export class EditableParameterComponent implements OnInit {
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device configuration parameter help details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valis_text_for_config, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
           this.loading = false;
@@ -175,6 +185,8 @@ export class EditableParameterComponent implements OnInit {
 
 
   onUploadClicked() {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_valis_text_for_config = this.translateService.instant(this.PLEASE_SELECT_VALIS_TEXT_FOR_CONFIG);
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -187,7 +199,7 @@ export class EditableParameterComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -199,7 +211,7 @@ export class EditableParameterComponent implements OnInit {
             .subscribe(arg => {
               console.log('Arg: ', arg);
               if (!this.checkProps(arg[0]) ) {
-                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid device configuration parameter help details.', TOASTER_TYPES.ERROR);
+                this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valis_text_for_config, TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
                 this.loading = false;
@@ -222,8 +234,11 @@ export class EditableParameterComponent implements OnInit {
   }
 
   public uploadEPFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_no_file_selected_message = this.translateService.instant(this.NO_FILE_SELECTED_MESSAGE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_no_file_selected_message, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -250,7 +265,7 @@ export class EditableParameterComponent implements OnInit {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -307,8 +322,8 @@ export class EditableParameterComponent implements OnInit {
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Data Saved',
-                description: `The ${this.file.name} data was saved sccessfully.`,
+                title: 'COMMON.DATA_SAVED',
+                description: `${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true
@@ -322,8 +337,8 @@ export class EditableParameterComponent implements OnInit {
           }, (error) => {
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Failed to save file data',
-                description: `It was not possible to save this file data at moment please try again later.`,
+                title: 'COMMON.FAILED_TO_SAVE_FILE_DATA',
+                description: `COMMON.FAILED_TO_SAVE_FILE_DATA_MESSAGE`,
               }
             });
             failPopup.afterClosed().subscribe(() => {
@@ -339,8 +354,8 @@ export class EditableParameterComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+              description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
             }
           });
           failPopup.afterClosed().subscribe(() => {

@@ -7,16 +7,16 @@
   </div>
 
   <div class="container px-5 mb-4 py-2" style="margin: 1em">
-    <h2 class="mb-3" style="font-family: 'Helvetica Neue Medium'; font-size: 16px;">Send command to Selected Device</h2>
+    <h2 class="mb-3" style="font-family: 'Helvetica Neue Medium'; font-size: 16px;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND_COMMAND_MESSAGE' | translate }}</h2>
     <div class="mb-3">
-      <div style="font-size: 14px;font-family: 'Helvetica Neue';color:#DADDE0">Select Command:</div>
+      <div style="font-size: 14px;font-family: 'Helvetica Neue';color:#DADDE0">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SELECT_COMMAND' | translate }}</div>
       <app-dropdown class="select-command" style="display: block; width: 100%; font-size: 14px !important;" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
   </div>
 
   <div class="container px-5 mb-4 py-2" style="margin: 1em" *ngIf="commandParams?.length > 0">
-    <h2 class="mb-3" style="font-family: 'Helvetica Neue';">Command Parameters</h2>
+    <h2 class="mb-3" style="font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_PARAMETERS' | translate }}</h2>
     <div class="mb-3" *ngFor="let param of commandParams;">
       <div class="w-100" style="font-family: 'Helvetica Neue';">
         {{param.paramName}}:
@@ -27,8 +27,8 @@
 
   <div style="text-align: right;">
     <div style="display: inline-block;">
-      <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">Send</app-button>
+      <app-button color="secondary" (click)="onCancleClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CANCEL_BUTTON' | translate }}</app-button>
+      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND' | translate }}</app-button>
     </div>
   </div>
 

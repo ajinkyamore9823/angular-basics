@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Device Configuration Prameter">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.DEVICE_CONFIGURATION_PARAMETER'|translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
@@ -19,7 +19,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div style="color: #FFFFFF; font-size: 16px; font-family: 'Helvetica Neue'; letter-spacing: 0.1px; line-height: 19px;">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div style="margin: 10px 4em;">
@@ -29,10 +29,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent">
-                  Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -60,13 +60,12 @@
               </div>
               <div style="margin-right: 2em;">
                 <div class="mb-2" style="color: #BBBDC0;font-size: 16px; font-family: 'Helvetica Neue Medium';letter-spacing: 0.1px;line-height: 19px;">
-                  SELECT DEVICE CONFIGURATION PRAMETER
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.SELET_DEVICE_CONFIGURATION_PARAMETER' | translate }}
                 </div>
                 <span
                   style="color: #BBBDC0;font-size: 12px; font-family: 'Helvetica Neue';letter-spacing: 0.07px;line-height: 14px;text-align: center;">
-                  Drag & drop or <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</span>
-                  your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.BROWSE' | translate }}</span>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>

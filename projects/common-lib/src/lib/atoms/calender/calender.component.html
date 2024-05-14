@@ -11,7 +11,7 @@
       </div>
       <div>
         <button class="calender-btn" (click)="onPrev()">
-          < </button> <button class="calender-btn" (click)="onNext()">
+           </button> <button class="calender-btn" (click)="onNext()">
             >
         </button>
       </div>
@@ -46,12 +46,12 @@
 </div> 
   <div class="calendar-bottom-wrapper" *ngIf="!viewOnly">
     <p>
-      {{ description }}
+      {{ description | translate}}
     </p>
     <div style="display: flex;flex-direction: row;align-items: center;justify-content: flex-end;">
-      <app-button color='secondary' (click)="onCancleClicked()">CANCEL</app-button>
+      <app-button color='secondary' (click)="onCancleClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CANCEL' | translate}}</app-button>
       <div class="p-2"></div>
-      <app-button (click)="afterDateSaved()">SAVE</app-button>
+      <app-button (click)="afterDateSaved()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SAVE' | translate}}</app-button>
     </div>
   </div>
 </div>

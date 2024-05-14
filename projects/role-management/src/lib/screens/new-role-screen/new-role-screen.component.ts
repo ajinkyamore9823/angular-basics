@@ -27,9 +27,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   allRolesPrivilages: AuthorityGroupDTO | any;
 
   contentOptions = {
-    createBtn: 'Create Role',
-    cancleBtn: 'Cancel',
-    tab: ['New Role'],
+    createBtn: 'ROLE_MANAGEMENT.CREATE_ROLE.CREATE_ROLE',
+    cancleBtn: 'ROLE_MANAGEMENT.CREATE_ROLE.CANCEL',
+    tab: ['ROLE_MANAGEMENT.CREATE_ROLE.NEW_ROLE'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.ROLE.CREATE_ROLE,UserAuthority.ROLE.CREATE_ROLE],

@@ -1,4 +1,4 @@
-<base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT'| translate}}" [breadcrumb]="breadcrumb | translate">
     <div class="container-fluid py-4 px-4" style="padding-top: 0px !important;">
         <tabs-content-area [mainContentOptions]="mainContentOptions" id="setMrgnRgt">
             
@@ -78,7 +78,7 @@
              
             
               <div class="page-size-container">
-                <span class="page-size-title">Row per page</span>
+                <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ROW_PER_PAGE'| translate}}</span>
                 <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>

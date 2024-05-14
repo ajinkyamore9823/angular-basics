@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > New Device Type">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.NEW_DEVICE_TYPE'|translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -9,8 +9,8 @@
               style="margin-top: 0.25em; height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="email" class="devLabel">Device Type Name <span style="color: red;">*</span></label>
-              <input placeholder="Enter Device Type Name, eg : Bus Validator" formControlName="deviceTypeName"
+              <label for="email" class="devLabel">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_NAME' | translate }} <span style="color: red;">*</span></label>
+              <input placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_NAME_PLACEHOLDER' | translate }}" formControlName="deviceTypeName"
                 id="deviceTypeName" class="form-control" type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
@@ -26,8 +26,8 @@
               style="margin-top: 0.25em;  height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone" class="devLabel">Device Type <span style="color: red;">*</span></label>
-              <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType" class="form-control"
+              <label for="phone" class="devLabel">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE' | translate }}<span style="color: red;">*</span></label>
+              <input placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_PLACEHOLDER' | translate }}" formControlName="deviceType" id="deviceType" class="form-control"
                 type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).hasError">
@@ -43,8 +43,8 @@
               style="margin-top: 0.25em;  height: 44px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone" class="devLabel">Acronym <span style="color: red;">*</span></label>
-              <input placeholder="Enter Acronym" formControlName="acronym" id="acronym" class="form-control"
+              <label for="phone" class="devLabel">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.ACRONYM' | translate }} <span style="color: red;">*</span></label>
+              <input placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.ACRONYM_PLACEHOLDER' | translate }}" formControlName="acronym" id="acronym" class="form-control"
                 type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).hasError">
@@ -60,7 +60,7 @@
                  style="margin-top: -2em; height: 33px; width: 22px;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="email">Protocol</label>
+              <label for="email">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.PROTOCOL' | translate }}</label>
               <app-dropdown id="protocolId"
               style="display: block;line-height: 1.5;background-color: transparent;"
               [options]="protolOption" [key]="'protocolName'"

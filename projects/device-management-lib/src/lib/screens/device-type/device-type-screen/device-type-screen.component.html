@@ -1,11 +1,11 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
-  breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'| translate}}" id="setPgeWdt"
+  breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'| translate}} > {{'COMMON.DEVICE_TYPE_DETAILS_TITLE'| translate}}" [selectedDevice]="selectedDevice">
 
   <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;" [ngStyle]="">
     <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
     <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      <app-button *ngIf="showNewDeviceButton" style="margin-left: 10px;" (click)="onCreateClicked()">New Device Type</app-button>
-      <app-button *ngIf="showEditDeviceButton" style="margin-left: 10px;" (click)="onEditClicked()">Edit Device Type</app-button>
+      <app-button *ngIf="showNewDeviceButton" style="margin-left: 10px;" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NEW_DEVICE_TYPE' | translate }}</app-button>
+      <app-button *ngIf="showEditDeviceButton" style="margin-left: 10px;" (click)="onEditClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE' | translate }}</app-button>
     </div>
     <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
   </div>
@@ -14,28 +14,28 @@
       style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 100%; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);margin-top: 15px;">
       <div class="col" style="border-right: 1px solid #4E5458;height: 64px;">
         <p class="m-0 pt-1"><label for="inputPassword5" style="white-space: nowrap;padding-top: 4px;"
-            class="form-label upper-card-labels">Device Type Name</label></p>
+            class="form-label upper-card-labels">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE_NAME' | translate }}</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceTypeName}}">
           {{selectedDevice?.deviceTypeName}}</p>
       </div>
       <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
         <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
-            class="form-label upper-card-labels">Device Type</label></p>
+            class="form-label upper-card-labels">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE' | translate }}</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
       </div>
       <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
         <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
-            class="form-label upper-card-labels">Acronym</label></p>
+            class="form-label upper-card-labels">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.ACRONYM' | translate }}</label></p>
         <p class="upper-card-text2 bindWordForAsgnDvce" title="{{selectedDevice?.acronym}}">
           {{selectedDevice?.acronym == null ? '-' : selectedDevice?.acronym}}</p>
 
   
       </div>
       <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
-        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">Protocol</label></p>
+        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.PROTOCOL' | translate }}</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.protocolSupport?.protocolName}}</p>
        <ng-container *hasPermission="viewPermission">
-        <h3 class="col-md-2" style="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">View Devices</h3>
+        <h3 class="col-md-2" style="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_DEVICES' | translate }}</h3>
        </ng-container>
      
       </div>
@@ -51,7 +51,7 @@
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count" >
-                  <span class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{deviceCount}} Devices Found</span>                                
+                  <span class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{deviceCount}} {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICES_FOUND' | translate }}</span>                                
                  <button mat-icon-button (click)=
                                           "snav.toggle(); clearSearchText(); searchInput.value=''"                                           
                                            class="mat-icon-button sidenav-toggle-button"                                    
@@ -65,7 +65,7 @@
                 <mat-divider></mat-divider>
                 <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
                   <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
-                              <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
+                              <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       " #searchInput/>
@@ -76,7 +76,7 @@
                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0" style=" font-family: 'Helvetica Neue';">No data available.</span>
+                  <span *ngIf="deviceCount == 0" style=" font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -91,7 +91,7 @@
                 display: flex;
                 justify-content: space-between;
             ">
-                  <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{totalFiles}} File{{totalFiles > 1 ?'s':''}} Found</h2>
+                  <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{totalFiles}} {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FILE' | translate }}{{totalFiles > 1 ?'s':''}} {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FOUND' | translate }}</h2>
                   <button mat-icon-button (click)="snav1.toggle()" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav1.opened" style="float: right; top: 0;margin-bottom: 6px;">
                     <mat-icon aria-label="Menu" class="material-icons" (click)="IslatestView(componentSelected);">close</mat-icon>
@@ -99,7 +99,7 @@
                 </div>
                 <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
                   <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
-                    <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
+                    <input class="search-input" placeholder="{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_FILE'|translate}}" type="search" [(ngModel)]="searchFile"
                       (ngModelChange)="
                         updateSelectedSearchModel($event)
                       " />
@@ -127,7 +127,7 @@
             <!-- <div class="search"> -->
             <!-- Search Bar -->
             <div class="search-wrapper" >
-              <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+              <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                 (ngModelChange)="updateSearchModel($event)">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
@@ -137,15 +137,15 @@
                 FILES</button>
             </div> -->
             <div>
-              <button class="button" style="width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
-                FILES</button>
+              <button class="button" style="width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_PREVIOUS_FILES' | translate }}
+                </button>
             </div>
-            <div class="upload" style="font-family: 'Helvetica Neue';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            <div class="upload" style="font-family: 'Helvetica Neue';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.UPLOAD_NEW_FILE' | translate }}</button></div>
           </div>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
               <p class="pt-3 toggleText">
-                {{ fileUploadMessage }}
+                {{ fileUploadMessage | translate}}
               </p>
             </div>
             <div>
@@ -155,7 +155,7 @@
                   <img src="assets/img/upload-cloud2.svg">
                 </div>
                 <div>
-                  <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                  <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.UPLOAD_THE_COMPONENTS' | translate }}</h3>
                 </div>
               </div>
             </div>

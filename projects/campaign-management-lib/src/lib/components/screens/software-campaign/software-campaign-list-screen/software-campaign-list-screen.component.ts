@@ -60,10 +60,10 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     }
   ]
 
-  breadcrumb = "Software Campaign Management > Campaign"
+  breadcrumb = "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN"
 
   mainContentOptions = {
-    createBtn: 'New Campaign',
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.NEW_CAMPAIGN',
     tabs: ['Campaigns'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),

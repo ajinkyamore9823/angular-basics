@@ -1,7 +1,7 @@
 <listing-content-area
   [listOptions]="listOptions"
-  pageTitle="Driver Management"
-  breadcrumb="Driver Management > {{activeSlide}}"
+  pageTitle="{{'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_MANAGEMENT' | translate}}"
+  breadcrumb="{{'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_MANAGEMENT' | translate}} > {{activeSlide | translate}}"
   [isCardSideBar]="false"
   
 >
@@ -80,25 +80,25 @@
           top: 0;
         "
       ></tabs>
-      <ng-container *ngIf="activeSlide === 'Driver History'">
+      <ng-container *ngIf="activeSlide === 'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY'">
         <div class="time-slot-container">
           <div
             class="time-slot"
             [ngClass]="{ 'active-time-slot': timeSlot === 'WEEK' }"
           >
-            This Week
+            {{'DRIVER_MANAGEMENT.DRIVER_DETAILS.THIS_WEEK' | translate}}
           </div>
           <div
             class="time-slot"
             [ngClass]="{ 'active-time-slot': timeSlot === 'MONTH' }"
           >
-            This Month
+          {{'DRIVER_MANAGEMENT.DRIVER_DETAILS.THIS_MONTH' | translate}}
           </div>
           <div
             class="time-slot"
             [ngClass]="{ 'active-time-slot': timeSlot === 'MONTH_6' }"
           >
-            Past 6 months
+          {{'DRIVER_MANAGEMENT.DRIVER_DETAILS.PAST_6_MONTHS' | translate}}
           </div>
         </div>
         <br />
@@ -142,7 +142,7 @@
       </ng-container>
 
 
-      <ng-container *ngIf="activeSlide == 'Driver Details'">
+      <ng-container *ngIf="activeSlide == 'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_DETAILS'">
         <div class="tab-container">
           <!-- 1st row -->
           <div class="flex-row">
@@ -158,7 +158,7 @@
                   <div
                     class="d-flex flex-column justify-content-center align-items-start"
                   >
-                    <label class="data-label">Driver Name:</label>
+                    <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_NAME' | translate}}:</label>
 
                     <label style="font-size: 12px; color: #dadde0">{{
                       driverList?.length > 0 ? selectedDriver?.login : ''
@@ -188,7 +188,7 @@
                   <div
                     class="d-flex flex-column justify-content-center align-items-start"
                   >
-                    <label class="data-label">Customer:</label>
+                    <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.CUSTOMER' | translate}}:</label>
                     <h3 class="data-value">
                       {{ driverList?.length > 0 ? selectedDriver?.customerName : '' }}
                     </h3>
@@ -207,7 +207,7 @@
                   <div
                     class="d-flex flex-column justify-content-center align-items-start"
                   >
-                    <label class="data-label">Role:</label>
+                    <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.ROLE' | translate}}:</label>
                     <h3 title="{{ selectedDriver?.role }}" class="data-value">
                       {{ driverList?.length > 0 ? selectedDriver?.role : '' }}
                     </h3>
@@ -231,7 +231,7 @@
                 <div
                   class="d-flex flex-column justify-content-center align-items-start"
                 >
-                  <label class="data-label">Email:</label>
+                  <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.EMAIL' | translate}}:</label>
                   <h3 class="data-value">
                     {{ driverList?.length > 0 ? selectedDriver?.emailId || "NA" : '' }}
                   </h3>
@@ -250,7 +250,7 @@
                 <div
                   class="d-flex flex-column justify-content-center align-items-start"
                 >
-                  <label class="data-label">Phone:</label>
+                  <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.PHONE' | translate}}:</label>
                   <h3 class="data-value">
                     {{ driverList?.length > 0 ? selectedDriver?.phoneNumber || "NA" : '' }}
                   </h3>
@@ -279,7 +279,7 @@
                 <div
                   class="d-flex flex-column justify-content-center align-items-start"
                 >
-                  <label class="data-label">Account Status:</label>
+                  <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.ACCOUNT_STATUS' | translate}}:</label>
                   <h3 class="data-value">
                     {{ driverList?.length > 0 ? selectedDriver?.status : '' }}
                   </h3>
@@ -299,7 +299,7 @@
                 <div
                   class="d-flex flex-column justify-content-center align-items-start"
                 >
-                  <label class="data-label">Date of Creation:</label>
+                  <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.DATE_OF_CREATION' | translate}}:</label>
                   <h3 class="data-value">
                     {{ driverList?.length > 0 ? (selectedDriver?.createdDate | date : "MMM d, y, h:mm:ss a" || "NA") : ''}}
                   </h3>

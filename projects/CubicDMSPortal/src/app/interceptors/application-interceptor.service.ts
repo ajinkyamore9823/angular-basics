@@ -5,7 +5,7 @@ import { map, mergeMap, catchError, timeout } from 'rxjs/operators';
 import { CognitoUserSession } from 'amazon-cognito-identity-js';
 import Auth from '@aws-amplify/auth';
 import { environment } from '../../environments/environment';
-import { ErrorHandlingService, ErrorType, LocalStorageService } from 'common-lib';
+import { ErrorHandlingService, ErrorType, IntercomService, LocalStorageService } from 'common-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { Router } from '@angular/router';
 
@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
 export class ApplicationInterceptor implements HttpInterceptor {
 
   constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
-    private router: Router, private localStorageService: LocalStorageService) { }
+    private router: Router, private localStorageService: LocalStorageService,private intercom: IntercomService,) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -36,12 +36,15 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.errorHandlingService.goToErrorPage(ErrorType.UNABLE_TO_CONNECT);
       return throwError(new HttpErrorResponse({ error: 'Internet is required.', status: 523 }));
     } else {
+      let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
+
       const request = req.clone({
         headers: req.headers. /*  append('Content-Type', 'application/json').*/
           append('Cache-control', 'no-cache').
           append('Cache-control', 'no-store').
           append('Expires', '0').
           append('Pragma', 'no-cache').
+          append('Accept-Language', userSelectedLanguage.code).
           delete('Authorization')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.

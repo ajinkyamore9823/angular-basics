@@ -31,26 +31,26 @@
       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          View Devices</div>
+          {{'COMMON.VIEW_DEVICES' | translate}}</div>
         <app-dropdown style="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
           (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
         </app-dropdown>
       </div>
 
-      <div  *ngIf="selectedDevice === 'Devices'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
+      <div  *ngIf="selectedDevice === 'COMMON.DEVICE'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Device Type</div>
+          {{'COMMON.DEVICE_TYPE' | translate}}</div>
         <app-dropdown #lsDeviceType style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
           (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
         </app-dropdown>
       </div>
 
-      <div *ngIf="selectedDevice === 'Devices'">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE'">
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Connection Status</div>
+            {{'COMMON.CONNECTION_STATUS' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Connection Status
+            {{'COMMON.CONNECTION_STATUS_FILTER' | translate}}
           </p>
           <app-dropdown #lsConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
             [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
@@ -78,24 +78,24 @@
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Fault Code</div>
+            {{'COMMON.FAULT_CODE' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Fault Status
+            {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
           <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
             (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
           </app-dropdown>
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-          *ngIf="faultSelectionType === 'Select Fault Code'">
+          *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
             {{faultSelectionType}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Fault Status
+            {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
 
-          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'"
             [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
             [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
             (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
@@ -103,9 +103,9 @@
         </div>
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Operational Status</div>
+            {{'COMMON.OPERATIONAL_STATUS' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Operational Status
+            {{'COMMON.OPEARTIONAL_STATUS_FILTER' | translate}}
           </p>
           <app-dropdown #lsOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
             [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
@@ -116,9 +116,9 @@
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Agency Name</div>
+            {{'COMMON.AGENCY_NAME' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Agencies
+            {{'COMMON.AGENCY_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
             [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
@@ -129,9 +129,9 @@
         <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Operator Name</div>
+            {{'COMMON.OPERATIOR_NAME' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Operators
+            {{'COMMON.OPERATOR_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
             [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
@@ -142,9 +142,9 @@
         <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Facility Name</div>
+            {{'COMMON.FACILITY_NAME' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Facilities
+            {{'COMMON.FACILITY_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
             [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
@@ -156,9 +156,9 @@
         <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Bus ID</div>
+            {{'COMMON.BUS_ID' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Bus IDs
+            {{'COMMON.BUS_ID_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
             [key]="'busId'" [isSelectAll]="false" [options]="busIds"
@@ -170,9 +170,9 @@
         <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
           <div
             style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-            Device Position</div>
+            {{'COMMON.DEVICE_POSITION' | translate}}</div>
           <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-            Filter the Device List based on the Device Positions
+            {{'COMMON.DEVICE_POSITION_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
             [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
@@ -185,9 +185,9 @@
       <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Station</div>
+          {{'COMMON.STATION' | translate}}</div>
         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-          Filter the Device List based on the Stations
+          {{'COMMON.STATION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
           [key]="'stationName'" [isSelectAll]="false" [options]="stations"
@@ -199,9 +199,9 @@
       <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Sub Station</div>
+          {{'COMMON.SUB_STATION' | translate}}</div>
         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-          Filter the Device List based on the Sub Stations
+          {{'COMMON.SUB_STATION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'" style="display: block; width: 100%;"
           [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
@@ -213,9 +213,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Station Device Position</div>
+          {{'COMMON.STATION_DEVICE_POSITION' | translate}}</div>
         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-          Filter the Device List based on the Station Device Positions
+          {{'COMMON.STATION_DEVICE_POSITION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
           [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
@@ -227,9 +227,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Gate Array</div>
+          {{'COMMON.GATE_ARRAY' | translate}}</div>
         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-          Filter the Device List based on the Gate Array
+          {{'COMMON.GATE_ARRAY_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
@@ -241,9 +241,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
         <div
           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          Array Position Name</div>
+          {{'COMMON.ARRAY_POSITION_NAME' | translate}}</div>
         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-          Filter the Device List based on the Array Position Name
+          {{'COMMON.ARRAY_POSITION_NAME_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
           [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
@@ -252,7 +252,7 @@
         </app-select-search>
       </div>
    
-      <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE_GROUPS'" style="background-color: #24354A;">
         <div>
           <!-- <div>hiiiiiiii</div> -->
           <lib-config-listing-sidebar [listOptions]="sideListOptions">
@@ -261,14 +261,14 @@
         </div>
       </div>   
     </div>
-    <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'Device Groups'">
-      <app-button (click)="resetFilter();emitGetAllDevice()">RESET</app-button>
+    <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'COMMON.DEVICE_GROUPS'">
+      <app-button (click)="resetFilter();emitGetAllDevice()">{{'COMMON.RESET_BUTTON' | translate}}</app-button>
     </div>
   </div>
   <div class="listing" *ngIf="!showFilter">
     <div class="sort-wrapper">
       <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
-        <div>{{ key }} </div>
+        <div>{{ key | translate }} </div>
         <div *ngIf="sortIndex == i"
           style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
           <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
@@ -295,10 +295,10 @@
             style="font-size: 14px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;"
             title="{{ item[listOptions.sortKeys[1]] }}">{{ item[listOptions.sortKeys[1]] }}</span>
           <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;">Pending</span>
+      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;">{{'COMMON.PENDING' | translate}}</span>
           <span class="hide" *ngIf="listOptions.showDelete" style="display: flex; align-items: center; justify-content: center; height: 50%;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
       background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;"
-            (click)="deleteSidebarItem(item)">Delete</span>
+            (click)="deleteSidebarItem(item)">{{'COMMON.DELETE' | translate}}</span>
         </div>
       </div>
       <div *ngIf="forDeviceMonitoring">     
@@ -317,13 +317,13 @@
               style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
               <div style="flex: 1;">
                 <div style="font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
-                  Operational Status: </div>
+                  {{'COMMON.OPERATIONAL_STATUS_LABEL' | translate}} </div>
                 <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                   {{item.operationalStatus || "NA"}}</div>
               </div>
               <div style="flex: 1;margin-left: 10px;">
                 <div style=" font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
-                  Fault Code:
+                  {{'COMMON.FAULT_CODE_LABEL' | translate}}
                 </div>
                 <div>
                   <div
@@ -338,7 +338,7 @@
         </div>
 
       <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
-        No Devices Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+        {{'COMMON.NO_DEVICE_FOUND' | translate}} <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled && PAGES>1">

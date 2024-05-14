@@ -66,9 +66,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   };
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Upload Bundled Package'],
+    createBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD',
+    cancleBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_BUNDLED_PACKAGE' ],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled,
