@@ -615,3 +615,27 @@
   background-color: #C1D82F !important;
 }
 }
+
+::ng-deep .datatable-header-cell[title="Route Name"] {
+  width: 195px !important; 
+}
+
+::ng-deep .datatable-header-cell[title="Vehicles"] {
+  width: 155px !important; 
+}
+
+::ng-deep .datatable-header-cell[title="Route Status"] {
+  width: 210px !important; 
+}
+
+::ng-deep .datatable-header-cell[title="Start Location"] {
+  width: 290px !important; 
+}
+
+::ng-deep .datatable-header-cell[title="Start Date & Time"] {
+  width: 235px !important; 
+}
+
+::ng-deep .datatable-body-cell {
+  width: 50px ; 
+}

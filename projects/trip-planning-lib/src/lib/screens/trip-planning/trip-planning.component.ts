@@ -288,6 +288,14 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onFindCarBtnClick() {
+
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
+      return; 
+  }
     
     if (this.checkValidation()) {
       // this will return and API call code will not execute.
@@ -533,6 +541,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onStopSelect(item,ind) {
+    const existingStop = this.stopsArr.find(stop => stop.name === item.name);
+    if (existingStop) {
+        this.intercom.showToaster('Error!',  'Stop name already exists.', TOASTER_TYPES.ERROR);
+        return; 
+    }
     this.stopsArr[ind]=item;
     if(this.isMapView){
       this.loadAllGeofenceMap();

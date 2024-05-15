@@ -687,4 +687,10 @@ export class EditTripDetailsComponent implements OnInit {
       this.loadAllGeofenceMap();
     }
   }
+
+  clearInputField(field) {
+    this.vehicleForm.get(field).reset();
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
+  }
 }
