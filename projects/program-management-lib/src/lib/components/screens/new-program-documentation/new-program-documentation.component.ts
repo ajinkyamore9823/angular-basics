@@ -47,9 +47,9 @@ export class NewProgramDocumentationComponent implements OnInit {
    }
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['New Document'],
+    createBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.UPLOAD',
+    cancleBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CANCEL',
+    tab: ['INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.NEW_DOCUMENT'],
     onCreateClicked: this.saveDocument.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };

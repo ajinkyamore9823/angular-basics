@@ -1,4 +1,4 @@
-	<base-layout pageTitle="Program Management" breadcrumb="Program Management >  Projects">
+	<base-layout pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MANAGEMENT' | translate}}" breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MANAGEMENT' | translate}} >  {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROJECTS' | translate}}">
 		<div class="container-fluid py-4 " style="width: 93vw;padding-top: 0px !important;">
 			<div style="position: relative;">
 
@@ -8,11 +8,11 @@
 						<div class="row-vc" style="background-color:rgba(41,61,74,0.46); border-radius: 10px; padding: 10px;">
 							<div style="flex: 1; display: flex; align-items: center; padding: 1.5em 1em; gap: 25px;">
 								<div class="create-project-title">
-									Create Project
+								{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CREATE_PROJECT' | translate}}
 								</div>
 								<div class="button-container">
 									<button mat-raised-button (click)="createProject()" class="new-application-button">
-										NEW APPLICATION
+									{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.NEW_APPLICATION' | translate}}
 									</button>
 								</div>
 							</div>
@@ -20,7 +20,7 @@
 					</div>
 				</div>
 				<div>
-					<p style="margin-left: 20px;height: 19px;">OVERALL STATUS</p>
+					<p style="margin-left: 20px;height: 19px;"> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.OVERALL_STATUS' | translate}}</p>
 					<!-- <div style="padding-left: 3em; padding-top: 1.5em; padding-bottom: 1.5em; border-right: solid 1px #e4e7e9; padding-right: 1em; height: 100px;">
                     <p style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 18px; letter-spacing: 0.86px; line-height: 22px;">
                       Total Projects
@@ -38,7 +38,7 @@
 										<!-- <div class="row-sb p-3 vcenter"> -->
 										<div class="total-projects-div">
 											<div class="total-projects">
-												<p class="total-projects-title">Total Projects</p>
+												<p class="total-projects-title">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.TOTAL_PROJECTS' | translate}}</p>
 												<div class="total-projects-value">{{ totalProjects }}</div>
 											</div>
 										</div>
@@ -46,28 +46,28 @@
 										<div class="charts-container">
 											<div class="chart submitted">
 												<a>
-													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Opelabel"
+													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Opelabel | translate"
 														[designatedTotal]="designatedTotal" [scheme]="colorScheme3" [results]="single3">
 													</ngx-charts-pie-grid>
-													<div class="chart-label">Submitted</div>
+													<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMITTED' | translate}}</div>
 												</a>
 											</div>
 											<hr class="divider">
 											<div class="chart approved">
 												<a>
-													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Connlabel"
+													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Connlabel | translate"
 														[designatedTotal]="designatedTotal" [scheme]="colorScheme1" [results]="single1">
 													</ngx-charts-pie-grid>
-													<div class="chart-label">Approved</div>
+													<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APPROVED' | translate}}</div>
 												</a>
 											</div>
 											<hr class="divider">
 											<div class="chart rejected">
 												<a>
-													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel"
+													<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel | translate"
 														[designatedTotal]="designatedTotal" [scheme]="colorScheme2" [results]="single2">
 													</ngx-charts-pie-grid>
-													<div class="chart-label">Rejected</div>
+													<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.REJECTED' | translate}}</div>
 												</a>
 											</div>
 						
@@ -80,21 +80,21 @@
 					<!-- </div> -->
 				</div>
 				<div *ngIf ="projects.length > 0" style="height: 60px; gap: 16px;">
-					<p style="margin-left: 20px;gap: 16px;">MY PROJECTS</p>
+					<p style="margin-left: 20px;gap: 16px;">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.MY_PROJECTS' | translate}}</p>
 					<div class="row-sb p-3 vcenter" style="margin-left: 70px;">
 						<div class="text-container"
 							style="display: flex; align-items: center;margin-right: 600px;gap: 40px;height: 21px;">
 							<p
 								style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 4px;">
-								APP NAME
+								{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APP_NAME' | translate}}
 							</p>
 							<p
 								style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 70px;">
-								VERSION
+								{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.VERSION' | translate}}
 							</p>
 							<p
 								style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 10px;">
-								PROGRESS
+								{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRESS' | translate}}
 							</p>
 						</div>
 					</div>
@@ -117,13 +117,13 @@
 													[selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
 													style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
 													<!-- <mat-step label="Submitted"></mat-step> -->
-													<mat-step label="Submitted"
+													<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMITTED' | translate}}"
 														[state]="project.status === 'SUBMITTED' ||
                                              project.status === 'REVIEWED' || project.status === 'Published' ? 'done' : 'number' ">
 													</mat-step>
-													<mat-step label="Reviewed"
+													<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.REVIEWED' | translate}}"
 														[state]="project.status === 'REVIEWED' || project.status === 'Published' ? 'done' : 'number' "></mat-step>
-													<mat-step label="Published"
+													<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PUBLISHED' | translate}}"
 														[state]="project.status === 'Published' ? 'done' : 'number' "></mat-step>
 
 													<ng-template matStepperIcon="edit" let-index="index">
@@ -157,7 +157,7 @@
 														{{ mappedProgramName || 'ADD TO PROGRAM' }}
 													</button> -->
 													<button class="create-new-version-button" (click)="onCreateNewVersionClicked(project.id)">
-														CREATE NEW VERSION
+														{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CREATE_NEW_VERSION' | translate}}
 													</button>
 												</div>
 
@@ -171,18 +171,18 @@
 													<button mat-raised-button
 														style="background-color: transparent; color: #F67570; margin-right: auto; border-radius: 5px; height: 40px; width: 136px; border: 1px solid #F67570; gap: 10px;"
 														(click)="onDeleteClick(project)">
-														<img src="/assets/img/Delete1.svg">&nbsp;&nbsp; DELETE
+														<img src="/assets/img/Delete1.svg">&nbsp;&nbsp; {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DELETE' | translate}}
 													</button>
 													<button mat-raised-button
 														style="background-color: transparent; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 111px; border: 1px solid white; gap: 10px;"
 														(click)="redirectToEditProject(project.id)">
-														<img src="/assets/img/Edit.svg">&nbsp;&nbsp; EDIT
+														<img src="/assets/img/Edit.svg">&nbsp;&nbsp; {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.EDIT' | translate}}
 													</button>
 													<button mat-raised-button [disabled]="project.status === 'SUBMITTED'"
 														[ngClass]="{'disabled-button': project.status === 'SUBMITTED'}"
 														style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"
 														(click)="submitProject(project, programId)">
-														SUBMIT
+														{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMIT' | translate}}
 													</button>
 												</div>
 											</div>
@@ -208,7 +208,7 @@
 							<div class="row"
 								style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; ">
 								<div>
-									My Program
+								{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.MY_PROGRAM' | translate}}
 								</div>
 							</div>
 						</div>

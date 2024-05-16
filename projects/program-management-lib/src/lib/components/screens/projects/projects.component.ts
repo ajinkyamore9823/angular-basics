@@ -49,9 +49,9 @@ export class ProjectsComponent implements OnInit {
   selectedPageSize: number = 10; 
   CURR_PAGE: number = 1; 
   designatedTotal: number;
-  Connlabel = 'Approved';
-  Faultlabel = 'Rejected';
-  Opelabel = 'Submitted';
+  Connlabel = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APPROVED';
+  Faultlabel = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.REJECTED';
+  Opelabel = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMITTED';
   colorScheme1 = {
     domain: ['#15CB35']
   };
