@@ -152,3 +152,172 @@ h3{
   position: absolute !important;
   right: 1px;
 }
+ .nd-list-option {
+  padding: right 50px !important;
+  overflow-x: hidden;
+ }
+
+.nd-upper-container{
+  width:100% !important; 
+  background: rgba(41, 61, 74, 0.457425);
+ }
+ .nd-frame {
+  border-right: 1px solid #636465;  
+ }
+ .nd-content2{
+  border-bottom: 1px solid #636465; 
+  width: -webkit-fill-available;
+ }
+ .nd-logical-id {
+  border-left: 1px solid #636465; 
+ }
+ .nd-device-type {
+  border-left: 1px solid #636465; 
+ }
+ .nd-serial{
+  width:225px ;
+ }
+
+ .nd-content2{
+  width: -webkit-fill-available
+ }
+
+ .nd-h5 {
+  white-space: nowrap;
+ }
+
+ .view-devices{
+  color: #C1D82F;
+  white-space: nowrap; 
+  cursor: pointer;
+ }
+
+ .nd-count{
+  padding:10px
+ }
+
+ .nd-toolbar{
+  flex: 1 1 auto;
+  font-size: 32px;
+  font-family: 'Helvetica Neue ';
+  font-weight: 400;
+ }
+ .nd-button{
+  float: right; top: 0;margin-bottom: 6px;
+ }
+ .nd-search{
+  display: inline-flex; 
+  width: 100%;
+  padding: 20px 22px;
+ }
+ .nd-search-wrapper{
+  height: 39px;
+  width: 394px;
+  margin-top: 10px;
+ }
+ .nd-dropdown{
+  display: flex;
+  float: right; 
+  margin-right: 5px;
+  margin-top:10px;
+  position: absolute; 
+  right: 5em;
+  height: 32px !important;
+  width: 120px !important;
+ }
+
+ .nd-row{
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%; 
+  max-height: 100vh;
+  padding: 22px 20px
+ }
+
+ .device-card{
+  height: fit-content; 
+ }
+
+.nd-device-count{
+  font-family: 'Helvetica Neue';
+ }
+
+.nd-container{
+  padding: right 50px;
+ }
+.command{
+  display: flex;
+  background-color: rgba(41,61,74,0.46); 
+  border-radius: 8px; 
+  margin: 2em 0;
+  flex-direction: column;
+}
+.nd-test-tab {
+  display: flex;
+  padding-left: 0%;
+  padding-top: 3%;
+  padding-bottom: 3%;
+  padding-right: 0%;
+}
+.nd-active {
+  overflow: auto;
+}
+
+.nd-vcenter{
+  border-top: 1px solid #636465;
+}
+
+.nd-mat-icon{
+  color: #7B7B7B;
+}
+.nd-show-default{
+  background-color: rgba(41,61,74,0.46);
+  border-radius: 8px;
+  margin: 2em 0; padding: 0;
+}
+
+.nd-row-centre{
+  margin: 0; 
+  background: transparent; 
+  border-bottom: 1px solid #636465; 
+  z-index: 1000;
+}
+
+.nd-pb-2{
+  flex: 4;background: transparent;
+}
+
+.nd-heading{
+  margin-left: -2% 
+}
+.nd-pt2-2{
+  flex: 8;
+}
+
+.nd-list-heading{
+  margin-left: 1.5%;
+}
+
+.nd-map-container{
+  padding-top: 1%;
+}
+.nd-device-tab{
+  border-bottom: 2px solid #15191C !important;
+}
+
+.software-manifest{
+  background: rgba(0,169,255,0.06); 
+  padding: 1em; 
+  border-radius: 8px;font-family: 'Helvetica Neue';
+}
+
+.nd-device-properties{
+  margin: 2em 0;
+}
+.nd-width {
+width: 100%;
+}
+
+.nd-map-grid{
+  display: flow-root
+}
