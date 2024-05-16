@@ -1,3 +1,13 @@
+.popup-outer-container{
+    position: relative;
+    border: solid 1px#009AFF;
+    border-radius: 20px; 
+    background-color: #202E38; 
+    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    padding: 2em 2em;
+    color: #FFF; 
+    position: relative;
+}
 .label{
     font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
 }
@@ -11,4 +21,21 @@
     width: 100%;
     left: -8px;
     color: rgba(109,110,112,0.33);
+}
+.secondary-header{
+    font-family: 'Helvetica Neue Bold';
+    font-size: 18px;
+}
+.confirm-msg-div{
+    font-size: 16px; 
+    font-family: 'Helvetica Neue Medium';
+}
+.confirm-btns-div{
+    display: inline-block;
+}
+.confirm-btn{
+    margin-left: 10px;
+}
+.confirm-btns-outer-div{
+    text-align: right;
 }
