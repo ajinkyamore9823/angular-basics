@@ -6,7 +6,7 @@
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
         <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
           <ng-container *hasPermission="newVersionPermission">
-            <app-button *ngIf = "showNewVersion" style="margin-left: 10px;" (click)="onVersionClick()">+&nbsp;&nbsp;New Version</app-button>
+            <app-button *ngIf = "showNewVersion" style="margin-left: 10px;" (click)="onVersionClick()">+&nbsp;&nbsp;{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.NEW_VERSION' | translate}}</app-button>
           </ng-container>
         </div>
 
@@ -23,7 +23,7 @@
             </div>
 
           <div class="search-wrapper mt-3">
-            <input class="search-input" placeholder="Search" type="search"
+            <input class="search-input" placeholder="{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search"
                 [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

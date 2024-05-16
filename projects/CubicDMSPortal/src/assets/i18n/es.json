@@ -661,14 +661,26 @@
       }
     }
   },
-  "FILE_MANAEMENT": {
+  "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {},
       "NEW_FILE": {}
     },
     "PACKAGE_VERSION_MANAGEMENT": {
-      "DASHBOARD": {},
-      "NEW_VERSION": {}
+      "DASHBOARD": {
+        "NEW_VERSION":"Nueva versión",
+        "SEARCH":"Buscar"
+      },
+      "NEW_VERSION": {
+        "VERSION_NAME":"Nombre de la versión",
+        "ENTER_VERSION_NAME":"Introduzca el nombre de la versión",
+        "VERSION_DESCRIPTION":"Descripción de la versión",
+        "ENTER_VERSION_DESCRIPTION":"Ingrese la descripción de la versión",
+        "DO_YOU_WANT_TO_CREATE":"¿Quieres crear esta versión del paquete?",
+        "CANCEL":"Cancelar",
+        "SAVE":"Ahorrar",
+        "CREATE_NEW_PACKAGE_VERSION":"Crear nueva versión del paquete"
+      }
     }
   },
   "CUSTOMER_MANAGEMENT": {

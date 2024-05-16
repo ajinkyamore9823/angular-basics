@@ -661,14 +661,26 @@
       }
     }
   },
-  "FILE_MANAEMENT": {
+  "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {},
       "NEW_FILE": {}
     },
     "PACKAGE_VERSION_MANAGEMENT": {
-      "DASHBOARD": {},
-      "NEW_VERSION": {}
+      "DASHBOARD": {
+        "NEW_VERSION":"New Version",
+        "SEARCH":"Search"
+      },
+      "NEW_VERSION": {
+        "VERSION_NAME":"Version Name",
+        "ENTER_VERSION_NAME":"Enter Version Name",
+        "VERSION_DESCRIPTION":"Version Description",
+        "ENTER_VERSION_DESCRIPTION":"Enter Version Description",
+        "DO_YOU_WANT_TO_CREATE":"Do you want to create this package version?",
+        "CANCEL":"Cancel",
+        "SAVE":"Save",
+        "CREATE_NEW_PACKAGE_VERSION":"Create New Package Version"
+      }
     }
   },
   "CUSTOMER_MANAGEMENT": {
