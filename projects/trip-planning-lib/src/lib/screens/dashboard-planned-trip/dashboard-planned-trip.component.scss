@@ -95,6 +95,10 @@
   border-radius: 8px;
 }
 
+.table-container{
+  padding-left: 18px;
+}
+
 .trip-dashboard-bottom-container {
   margin-top: 20px;
   padding-right: 20px;
@@ -404,6 +408,41 @@
     width: 100%;
   }
 
+  .vehicle-count-class{
+    display: flex;
+    justify-content: center;
+  
+    .datatable-body-cell-label{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+ 
+    .datatable-header-cell-template-wrap{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .action-class{
+    display: flex;
+    justify-content: center;
+  
+    .datatable-body-cell-label{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      padding-left: 40px;
+    }
+ 
+    .datatable-header-cell-template-wrap{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
   .ind-green:first-child {
     border-left: 5px solid #00B918;
   }
@@ -614,28 +653,4 @@
 ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
   background-color: #C1D82F !important;
 }
-}
-
-::ng-deep .datatable-header-cell[title="Route Name"] {
-  width: 195px !important; 
-}
-
-::ng-deep .datatable-header-cell[title="Vehicles"] {
-  width: 155px !important; 
-}
-
-::ng-deep .datatable-header-cell[title="Route Status"] {
-  width: 210px !important; 
-}
-
-::ng-deep .datatable-header-cell[title="Start Location"] {
-  width: 290px !important; 
-}
-
-::ng-deep .datatable-header-cell[title="Start Date & Time"] {
-  width: 235px !important; 
-}
-
-::ng-deep .datatable-body-cell {
-  width: 50px ; 
 }

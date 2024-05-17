@@ -50,8 +50,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     { hour12: true }
   );
   tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-  isCompValid: boolean = false;
-  isCompValidReturn = false;
+  isCompValid: boolean = true;
+  isCompValidReturn = true;
   filterCarType = false;
   isListView: boolean = true;
   mainContentOptions = {
@@ -289,6 +289,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   onFindCarBtnClick() {
 
+    if (!this.isDatesValid()) {
+      return; 
+  }
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
 
@@ -310,6 +313,18 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       this.vehicleForm.markAllAsTouched();
     }
   }
+
+  isDatesValid() {
+   
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+        
+        const errorMessage = 'Error!';
+        const desc = 'Please select valid start and end dates.';
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   onBackClick() {
     this.myStepper.previous();

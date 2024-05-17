@@ -160,7 +160,9 @@
             </div>
             <div class="trip-inp-div-no-center">
               <div class="col-3 add-stop-button-div">
-                <button class="kamp-secondary-button h-45 pd-0" (click)="onAddStopsBtnClick()">
+                <button class="kamp-secondary-button h-45 pd-0" 
+                [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
+                (click)="onAddStopsBtnClick()">
                   <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                   Add stop
                 </button>

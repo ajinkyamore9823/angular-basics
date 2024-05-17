@@ -244,7 +244,7 @@
                   <div class="col-3 add-stop-button-div">
 
                     <button class="kamp-secondary-button h-45 pd-0" 
-                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
+                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                       Add stop
@@ -569,69 +569,78 @@
           </div>
         </mat-step>
 
-        <mat-step>
-          <ng-template matStepLabel>Summary</ng-template>
-          <div class="summary-container">
-            <div class="summary-details">
-              <div>
-                <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
-                <div class="date-time-row">
-                  <div style="flex: 1;">
-                    <span class="label">Start Route Date & Time</span><br>
-                    <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+          <mat-step>
+            <ng-template matStepLabel>Summary</ng-template>
+            <div class="summary-container">
+              <div class="summary-details">
+                <div>
+                  <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
+                  <div class="date-time-row">
+                    <div style="flex: 1;">
+                      <span class="label">Start Route Date & Time</span><br>
+                      <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+                    </div>
+                    <div style="flex: 1;">
+                      <span class="label">End Route Date & Time</span><br>
+                      <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                    </div>
                   </div>
-                  <div style="flex: 1;">
-                    <span class="label">End Route Date & Time</span><br>
-                    <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                  <div class="location-row">
+                    <div class="location-item">
+                      <span class="label">Start Location</span><br>
+                      <b>{{ selectedPickupData?.name }}</b>
+                    </div>
+          
+                  
+                    <div *ngFor="let stop of stopsArr; let ind = index" class="location-item">
+                      <span class="label">Stop {{ ind + 1 }}</span><br>
+                      <b>{{ stop.name }}</b><br>
+                    </div>
+          
+                    <div class="location-item">
+                      <span class="label">Destination</span><br>
+                      <b>{{ selectedDropData?.name }}</b>
+                    </div>
                   </div>
-                </div>
-                <div class="location-row">
-                  <div style="flex: 1;">
-                    <span class="label">Start Location</span><br> <b> {{ selectedPickupData?.name }} </b>
-                  </div>
-                  <div style="flex: 1;">
-                    <span class="label">Destination</span><br> <b> {{ selectedDropData?.name }} </b>
-                  </div>
+
+                  <!-- <div style="display: flex;flex-wrap: wrap;">
+                    <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
+                      <span class="label">Stop {{ind+1}}</span><br>
+                      <b>{{ stop.name }}</b><br>
+                    </div>
+                  </div> -->
+
                 </div>
 
-                <!-- <div style="display: flex;flex-wrap: wrap;">
-                  <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
-                    <span class="label">Stop {{ind+1}}</span><br>
-                    <b>{{ stop.name }}</b><br>
-                  </div>
-                </div> -->
-
+                <div class="map-container">
+                  <div id="allgeofenceMap"></div>
+                </div>
               </div>
 
-              <div class="map-container">
-                <div id="allgeofenceMap"></div>
+              <div style="flex: 1.5; padding: 0 20px;">
+                <div class="vehicles-header">
+                  <img src="assets/img/Car.png" class="car-icon" alt="" />
+                  {{assignedVehicles.length}} Cars</div>
+
+                <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
+                  <table>
+                    <tbody>
+                      <tr *ngFor="let data of assignedVehicles" class="vehicle-data-row">
+                        <td>
+                          <div class="status-indicator"></div>
+                        </td>
+                        <td>{{ data.vehicleName }}</td>
+                        <td>{{ data.registrationNumber }}</td>
+                        <td>{{ data.vin }}</td>
+                        <td>{{ data.driverName }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
               </div>
             </div>
-
-            <div style="flex: 1.5; padding: 0 20px;">
-              <div class="vehicles-header">
-                <img src="assets/img/Car.png" class="car-icon" alt="" />
-                {{assignedVehicles.length}} Cars</div>
-
-              <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
-                <table>
-                  <tbody>
-                    <tr *ngFor="let data of assignedVehicles" class="vehicle-data-row">
-                      <td>
-                        <div class="status-indicator"></div>
-                      </td>
-                      <td>{{ data.vehicleName }}</td>
-                      <td>{{ data.registrationNumber }}</td>
-                      <td>{{ data.vin }}</td>
-                      <td>{{ data.driverName }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-            </div>
-          </div>
-        </mat-step>
+          </mat-step>
 
         <!-- Icon overrides. -->
         <ng-template matStepperIcon="edit">
