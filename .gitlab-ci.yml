@@ -31,7 +31,7 @@ build:
     - shell_fmp_04
 
 # Test job using karma framework
-test:
+test:karma:
   image: node:14.15.0-alpine
   stage: test
   before_script:
