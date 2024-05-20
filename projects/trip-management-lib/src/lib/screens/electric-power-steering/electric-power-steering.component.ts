@@ -38,6 +38,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     private epsDataService: EpsDataService,
     private translateservice: TranslateService,
     private dataTransferService: DataTransferService,
+    private translateService: TranslateService
   ) { }
 
   ngOnInit(): void {
