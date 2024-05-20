@@ -10,3 +10,59 @@
   background: #202E38;
   color: #FFFF;
 }
+.popup-outer-container{
+  border-radius: 20px;
+  background-color: #202E38;
+  box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
+  padding: 2em 4em;
+  color: #FFF;
+  position: relative;
+}
+.cancel-icon{
+  height: 25px;
+  width: 25px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.popup-title {
+  font-family: 'Helvetica Neue Bold';
+  font-size: 16px;
+}
+
+.command-div {
+  font-size: 14px;
+  font-family: 'Helvetica Neue';
+}
+
+.command-id {
+  font-family: 'Helvetica Neue Bold';
+  font-size: 16px;
+}
+
+.command-param-head {
+  font-family: 'Helvetica Neue Bold';
+  font-size: 16px"
+
+}
+
+.command-param-name {
+  font-family: 'Helvetica Neue';
+}
+
+.command-param-input {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+}
+
+.buttons-outer-div {
+  text-align: right;
+}
+
+.buttons-inner-div {
+  display: inline-block;
+}
+
+.confirm-btn {
+  margin-left: 10px;
+}

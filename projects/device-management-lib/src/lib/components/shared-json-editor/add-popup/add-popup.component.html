@@ -1,83 +1,40 @@
 <!-- <p>add-popup works!</p> -->
 
-<div mat-dialog-content class="">
-    <div class="roles-select-header" style="display: flex;
-    align-items: center;
-    padding: 1em;
-    padding-top: 0px;
-    justify-content: space-between;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 21px;
-    letter-spacing: 0.633333px;
-    color: #FFFFFF;
-    border-bottom: 1px solid #7b7b7b;
-    padding: 20px;
-    width: 100%;">
+<div mat-dialog-content class="dialog-container">
+    <div class="roles-select-header">
       Add New Node
     </div>
-    <div class="roles-select-body" style="padding: 20px;">
-      <div style="    height: 70px;">
+    <div class="roles-select-body">
+      <div class="roles-select-radio">
         
-        <label style="width: 100%;font-family: Work Sans;
-        font-style: normal;
-        font-size: 16px;
-        line-height: 24px;
-        color: #FFFFFF;
-        padding-bottom: 5px;">Property Name</label>
+        <label class="radio-label">Property Name</label>
         <mat-radio-group [(ngModel)]="selectedType" (change)="packageSelected($event)">
-        <mat-radio-button style="
-      padding-right: 20px;
-      padding-top: 7px;" [value]="keyvalue">Key Value</mat-radio-button>
-      <mat-radio-button style="padding: 0px !important;
-      padding-right: 10px;" [value]="objectKey"> Object</mat-radio-button>
+        <mat-radio-button class="radio-key-button" [value]="keyvalue">Key Value</mat-radio-button>
+      <mat-radio-button class="radio-object-button" [value]="objectKey"> Object</mat-radio-button>
       </mat-radio-group>
       </div>
-      <div>
-        <div style="margin-bottom: 15px;">
-        <label style="font-family: Work Sans;
-        font-style: normal;font-size: 16px;
-        line-height: 24px;
-        color: #FFFFFF;    padding-bottom: 5px;">Add Key</label>
-        <input placeholder="Enter key" [(ngModel)]="Name" style="padding: 8px 12px;
-        border-radius: 8px;
-        background: #202E38;
-        border: 1px solid #7b7b7b;
-        color: #fff;
-        padding: 19px;
-        max-height: 15px;
-        width: 100%;">
+      <div class="inputs-div">
+        <div class="key-input-div">
+        <label class="key-label">Add Key</label>
+        <input class="key-input" placeholder="Enter key" [(ngModel)]="Name">
         </div>
-      <div>
-        <label style="font-family: Work Sans;
-        font-style: normal;font-size: 16px;
-        line-height: 24px;
-        color: #FFFFFF;    padding-bottom: 5px;" *ngIf="selectedType === 'keyvalue'">Add Value</label>
-        <input placeholder="Enter value" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'" style="padding: 8px 12px;
-        border-radius: 8px;
-        background: #202E38;
-        border: 1px solid #7b7b7b;
-        color: #fff;
-        padding: 19px;
-        max-height: 15px;
-        width: 100%;">
+      <div class="value-input-div">
+        <label class="value-label" *ngIf="selectedType === 'keyvalue'">Add Value</label>
+        <input class="value-input" placeholder="Enter value" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'">
         </div>
       </div>
     </div>
-    <div class="" style="margin-top: 15px;padding: 20px;border-top: 1px solid #7b7b7b;padding-left: 88px;">
-
-  
+    <div class="buttons-container">
       <button mat-flat-button [mat-dialog-close]="{}" color="secondary">
         CANCEL
       </button>
       <span class="p-2"></span>
-      <button mat-flat-button [disabled]="!(Name || Description)"
-        [mat-dialog-close]="{nodeName: Name, nodeDescription: Description, selectedType: selectedType}" style="background-color: #2695DF;" *ngIf="selectedType === 'keyvalue'">
+      <button mat-flat-button class="key-value-addbtn" [disabled]="!(Name || Description)"
+        [mat-dialog-close]="{nodeName: Name, nodeDescription: Description, selectedType: selectedType}" *ngIf="selectedType === 'keyvalue'">
         ADD
       </button>
-      <button mat-flat-button [disabled]="!(Name)"
-        [mat-dialog-close]="{nodeName: Name, selectedType: selectedType}" style="background-color: #2695DF;" *ngIf="selectedType === 'object'">
+      <button mat-flat-button class="object-addbtn" [disabled]="!(Name)"
+        [mat-dialog-close]="{nodeName: Name, selectedType: selectedType}" *ngIf="selectedType === 'object'">
         ADD
       </button>
     </div>
