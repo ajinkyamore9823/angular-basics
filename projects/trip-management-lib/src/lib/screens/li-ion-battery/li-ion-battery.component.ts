@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { DataTransferService } from '../../service/data-transfer.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-li-ion-battery',
@@ -17,10 +18,10 @@ export class LiIonBatteryComponent implements OnInit {
   datasetId: any;
   selectedBatteryTitle: any;
 
-  tabDataManagement = 'Data Management';
-  tabModelTraining = 'Model Training';
-  tabModelList = 'Predictions';
-  tabStatus = 'Status';
+  tabDataManagement = 'DATA_SCIENCE.LI_ION_BATTERY.DATA_MANAGEMENT';
+  tabModelTraining = 'DATA_SCIENCE.LI_ION_BATTERY.MODEL_TRAINING';
+  tabModelList = 'DATA_SCIENCE.LI_ION_BATTERY.PREDICTION';
+  tabStatus = 'DATA_SCIENCE.LI_ION_BATTERY.STATUS';
 
 
   mainContentOptions = {
@@ -28,23 +29,25 @@ export class LiIonBatteryComponent implements OnInit {
   };
   activeSlide = 'Data Management';
   breadcrumb = 'Data Science > Li-ion Battery > Data Management';
-  pageTitle = 'Li-ion Battery';
+  pageTitle = 'DATA_SCIENCE.LI_ION_BATTERY.LI_ION_BATTERY';
   routeSubscribe: Subscription;
 
   constructor(private route: ActivatedRoute,
     private dataTransferService: DataTransferService,
     private router: Router,
+    private translateservice: TranslateService,
     private batteryRangeControllerService: BatteryRangeControllerService) { }
 
 
   ngOnInit(): void {
-
+    this.breadcrumb = '$(Data Science) > $(Li-ion Battery) > $(Data Management)';
     this.getDataSets();
-
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
-        this.activeSlide = selectedTab;
+        const tempUpdatedActiveSlide =  this.translateservice.instant(selectedTab);
+        this.activeSlide = tempUpdatedActiveSlide;
+        console.log("this.activeSlide",this.activeSlide);
         this.breadcrumb = 'Data Science > Li-ion Battery > ' + this.activeSlide;
         // this.pageTitle = this.activeSlide;
       }

@@ -13,9 +13,9 @@ import { MatDialog } from '@angular/material/dialog';
 export class EpsUploadDataComponent implements OnInit {
 
   selectedDataType: string;
-  activeSlide = 'Upload Data';
+  activeSlide = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOAD_DATA';
   mainContentOptions = {
-    tabs: ['Upload Data']
+    tabs: ['DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOAD_DATA']
   };
 
   totalFiles: any = 0;

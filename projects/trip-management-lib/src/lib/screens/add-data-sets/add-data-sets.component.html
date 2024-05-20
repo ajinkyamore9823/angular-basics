@@ -5,9 +5,9 @@
         <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
             <button
                 style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;"
-                (click)="onCancelClick()"> CANCEL </button>
+                (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}}</button>
             <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-                    margin-left: 5px;" (click)="submitCall()">SAVE</button>
+                    margin-left: 5px;" (click)="submitCall()">{{'DATA_SCIENCE.LI_ION_BATTERY.SAVE' | translate}}</button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)">
@@ -19,9 +19,9 @@
             <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
 
 
-                <label class="forLabel">Title <span style="color: red;">*</span></label>
+                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.TITLE' | translate}}<span style="color: red;">*</span></label>
                 <mat-form-field appearance="outline">
-                    <input matInput type="text" formControlName="dataSetTitle" placeholder="Enter the Title"
+                    <input matInput type="text" formControlName="dataSetTitle" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_THE_TITLE' | translate}}"
                         autocomplete="off" name="dataSetTitle" [errorStateMatcher]="matcher">
                     <mat-icon [inline]="true"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
@@ -34,9 +34,9 @@
                 </mat-form-field>
 
 
-                <label class="forLabel">Vehicle ID <span style="color: red;">*</span></label>
+                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE_ID' | translate}}<span style="color: red;">*</span></label>
                 <mat-form-field appearance="outline">
-                    <input matInput type="text" placeholder="Enter the Vehicle ID" formControlName="vin"
+                    <input matInput type="text" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_VEHICLE_ID' | translate}}" formControlName="vin"
                         autocomplete="off" name="vin" [readonly]="editMode" [errorStateMatcher]="matcher">
                     <mat-icon [inline]="true"
            *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError" matSuffix
@@ -48,7 +48,7 @@
                 </mat-form-field>
 
                 <div *ngIf="!editMode" class="upload-box">
-                    <label class="for-label-upload">Upload file </label>
+                    <label class="for-label-upload">{{'DATA_SCIENCE.LI_ION_BATTERY.UPLOAD_FILE' | translate}}</label>
                     <lib-upload-file [apiUrl]="apiUrlList" [fileType]="docType" [selectedAlgorithm]="selectedAlgorithm" (submitSuccessEvent)="fileSubmittedSuccessfully($event)"
                     (submitErrorEvent)="fileSubmittedFailed($event)"
                     (filesAdded)="filesChanged($event)">></lib-upload-file>

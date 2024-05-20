@@ -15,9 +15,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class AddDataSetsComponent implements OnInit, OnDestroy {
   @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;
-  activeSlide = 'Add Data';
+  activeSlide = 'DATA_SCIENCE.LI_ION_BATTERY.ADD_DATA';
   mainContentOptions = {
-    tabs: ['Add Data']
+    tabs: ['DATA_SCIENCE.LI_ION_BATTERY.ADD_DATA']
   };
   pageTitle = '';
   breadCrumb = '';
