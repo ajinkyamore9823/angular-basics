@@ -1,169 +1,142 @@
-<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="Vehicle Monitoring" id="setPgeWdt"
-  breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedVehicle"
-  [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
+<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="Vehicle Monitoring"
+  id="setPgeWdt" breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}"
+  [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
 
-  <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
-    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+  <div class="sticky-container">
 
+    <div class="sticky-inner-container">
       <ng-container *hasPermission="enableTrackingPermission">
-        <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;" style="margin-left: 10px;"
-          class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
+        <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
+          (click)="openConfirmPopup();">Enable Tracking</app-button>
       </ng-container>
-
     </div>
-    <ng-container #isDisable>
-      <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
 
-        <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
-          style="margin-left: 10px;float: right;background-color: #E76C6C !important;" (click)="openStopConfirmPopup();"
-          [color]="'#E76C6C'">Disable Tracking</app-button>
+    <ng-container #isDisable>
+      <div class="sticky-inner-container">
+        <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
+          (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking</app-button>
       </div>
     </ng-container>
+
     <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
       (afterTabSelected)="afterTabSelected($event)"></tabs>
 
-
   </div>
 
+
   <div class="tab-container" *ngIf="listOptions?.list?.length">
+
     <ng-container *ngIf="activeSlide == 'Status'">
-      <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
-        <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
-          <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);height: auto;">
-            <div class="field-container" style="height: auto;">
-              <div class="content-1 col-md-12" style="width: -webkit-fill-available;height: 100%;">
-                <div class="frame  col-md-4" style="width: 275px; height: 100%;">
-                  <img style="width: 215px;height: 158px;margin-top: 65px;margin-left: 20px;" class="img-resize"
-                    src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
-                  <div class="firendly-name"
-                    style="margin-left: 4em;margin-top:2.5em;font-size: 16px;font-weight: 700;">
-                    {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}</div>
+      <div>
+        <div class="py-3 vm-details-div">
+          <div class="upper-container vm-details-inner">
+            <div class="field-container h-auto">
+              <div class="content-1 col-md-12">
+                <div class="frame  col-md-4">
+                  <img class="img-resize friendly-name-img" src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
+                  <div class="friendly-name">
+                    {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}
+                  </div>
                 </div>
-                <div class="field-container  col-md-6"
-                  style="width:auto;height: 100%;display: -webkit-box;border-left: 1px solid #636465;">
-                  <div class=" col-md-6" style="border-right: 1px solid #636465;">
-                    <div class="col-md-4"
-                      style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+
+                <div class="field-container col-md-6 vehicle-detail-box">
+
+                  <div class=" col-md-6 vehicle-card-border-right">
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">Model</span>
+                        <div class="card-value-div">
                           {{
                           selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
                           || ''}}</div>
                       </div>
                     </div>
-                    <div class="col-md-4"
-                      style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Licence
-                          number</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle?.licenceNo ? selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
-                        <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
-                          <span (click)="onEditClicked()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4"
-                      style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;    border-bottom: 1px solid #636465;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          Trips</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ selectedVehicle? content.length : 0 }}</div>
-                        <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
-                          <span (click)="showTripsTab()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">View
-                            Trips</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4"
-                      style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Vehicle
-                          Type</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{getVehicleType(selectedVehicle?.vin) }}</div>
 
-                      </div>
-                    </div>
-                  </div>
-                  <div class=" col-md-6">
-                    <div class="col-md-4"
-                      style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle?.vin}}</div>
-                      </div>
-                    </div>
-                    <div class="col-md-4"
-                      style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Drivers</span>
-                        <div style="display: -webkit-box;">
-                          <div
-                            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                            {{selectedVehicle? 5 : 0}}</div>
-                          <span (click)="showTripsTab()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">View
-                            Trips</span>
+
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">number</span>
+                        <div class="card-value-div">{{selectedVehicle?.licenceNo ?
+                          selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
+                        <div class="card-btn-div">
+                          <span (click)="onEditClicked()" class="card-btn-span">Edit</span>
                         </div>
                       </div>
                     </div>
-                    <div class="col-md-4"
-                      style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;border-bottom: 1px solid #636465;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          {{ 'Km' }}
-                        </span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">Total Trips</span>
+                        <div class="card-value-div"> {{ selectedVehicle? content.length : 0 }} </div>
+                        <div class="card-btn-div">
+                          <span (click)="showTripsTab()" class="card-btn-span">View Trips</span>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">Vehicle Type</span>
+                        <div class="card-value-div"> {{getVehicleType(selectedVehicle?.vin) }} </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class=" col-md-6">
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">VIN</span>
+                        <div class="card-value-div"> {{selectedVehicle?.vin}} </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">Drivers</span>
+                        <div class="card-value-div"> {{selectedVehicle? 5 : 0}} </div>
+                        <div class="card-btn-div">
+                          <span (click)="showTripsTab()" class="card-btn-span">View Trips</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">Total {{ 'Km' }} </span>
+                        <div class="card-value-div">
                           {{selectedVehicle? content.length * 45.4 : 0}} </div>
                       </div>
                     </div>
-                    <div class="col-md-4"
-                      style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{getVehicleType(selectedVehicle?.vin)}}</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
+
+                    <div class="col-md-4 card1">
+                      <div class="card-inner-div">
+                        <span class="card-span">{{getVehicleType(selectedVehicle?.vin)}}</span>
+                        <div class="card-value-div"> {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
                       </div>
                     </div>
-                  </div>
-                </div>
 
+                  </div>
+
+                </div>
 
               </div>
             </div>
           </div>
         </div>
 
-        <div class="py-3" style="padding: right 50px;overflow-x: hidden;padding-top: 0px !important;">
-          <div class="upper-container row" style="width:100% ;height: 705px;">
-            <div
-              style="width: 100%;height: 340px;display: flex;flex-direction: row;align-items: flex-start;border-bottom: 1px solid #636465;padding:0px">
-
-              <div class="field-container" style="height: 100%;">
-                <div class="content-1 col-md-12" style=" width: -webkit-fill-available;height: 100%;gap: 0px;">
-
+        <div class="py-3 vm-health-card-container">
+          <div class="upper-container row inner-container-div">
+            <div class="inner-container-div-2">
+              <div class="field-container h-full">
+                <div class="content-1 col-md-12">
                   <div class="emailDiv col-md-4 vehicle-data-card">
+
                     <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
 
                       <div class="card-header-left left-10">
@@ -182,26 +155,25 @@
 
                     <div class="w-100 scroll-div">
                       <ng-container *ngIf="faultArray.length > 0">
-                      <div *ngFor="let item of faultArray" class="w-100">
-                        <div class="card-data-div">
+                        <div *ngFor="let item of faultArray" class="w-100">
+                          <div class="card-data-div">
 
-                          <div class="card-header-left left-10">
-                            <span class="text-span text-uppercase">
-                              {{item.severity || 'HIGH'}} - {{item.reasonCode}}
-                            </span>
-                            <span class="sub-text-span">
-                              {{item.description}}
-                            </span>
-                          </div>
+                            <div class="card-header-left left-10">
+                              <span class="text-span text-uppercase">
+                                {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                              </span>
+                              <span class="sub-text-span">
+                                {{item.description}}
+                              </span>
+                            </div>
 
-                          <div class="card-header-right">
-                            <mat-icon class="mx-1"
-                              style=" display: inline;color: #fff;padding: 0;width: 0;margin-top: 2px;">
-                              chevron_right</mat-icon>
+                            <div class="card-header-right">
+                              <mat-icon class="mx-1">
+                                chevron_right</mat-icon>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </ng-container>
+                      </ng-container>
 
                       <div class="w-100" *ngIf="faultArray.length === 0">
                         <div class="card-data-div">
@@ -216,9 +188,9 @@
 
                   </div>
 
-
                   <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
+                    <div class="card-header-div"
+                      [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
 
                       <div class="card-header-left">
                         <span class="text-span">
@@ -236,24 +208,24 @@
 
                     <div class="w-100 scroll-div">
                       <ng-container *ngIf="vehicleHealthArray.length > 0">
-                      <div *ngFor="let item of vehicleHealthArray" class="w-100">
-                        <div class="card-data-div">
+                        <div *ngFor="let item of vehicleHealthArray" class="w-100">
+                          <div class="card-data-div">
 
-                          <div class="card-header-left">
-                            <span class="text-span text-uppercase">
-                              {{item.type}}
-                            </span>
-                            <span class="sub-text-span">
-                              {{item.km}} KM remaining
-                            </span>
-                          </div>
+                            <div class="card-header-left">
+                              <span class="text-span text-uppercase">
+                                {{item.type}}
+                              </span>
+                              <span class="sub-text-span">
+                                {{item.km}} KM remaining
+                              </span>
+                            </div>
 
-                          <div class="card-header-right">
-                            {{item.percentage}} %
+                            <div class="card-header-right">
+                              {{item.percentage}} %
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </ng-container>
+                      </ng-container>
 
                       <div class="w-100" *ngIf="vehicleHealthArray.length === 0">
                         <div class="card-data-div">
@@ -289,38 +261,38 @@
 
                     <div class="w-100 scroll-div">
                       <ng-container *ngIf="resolutionArray.length > 0">
-                      <div *ngFor="let item of resolutionArray" class="w-100">
-                        <div class="card-data-div custom-padding">
+                        <div *ngFor="let item of resolutionArray" class="w-100">
+                          <div class="card-data-div custom-padding">
 
-                          <div class="card-header-left">
-                            <div>
-                              <span class="text-span text-uppercase">
-                                {{item.reasonCode}}
-                              </span>
-                              -
-                              <span *ngIf="item.resolution[0]" class="text-span">
-                                {{item.resolution[0]}}
-                              </span>
+                            <div class="card-header-left">
+                              <div>
+                                <span class="text-span text-uppercase">
+                                  {{item.reasonCode}}
+                                </span>
+                                -
+                                <span *ngIf="item.resolution[0]" class="text-span">
+                                  {{item.resolution[0]}}
+                                </span>
 
-                              <span *ngIf="!item.resolution[0]" class="text-span">
-                                please visit service station.
-                              </span>
+                                <span *ngIf="!item.resolution[0]" class="text-span">
+                                  please visit service station.
+                                </span>
+                              </div>
+
+                              <div>
+                                <span class="schedule-now-span" (click)="openDialog()">
+                                  Schedule Now
+                                </span>
+                              </div>
+
                             </div>
 
-                            <div>
-                              <span class="schedule-now-span" (click)="openDialog()">
-                                Schedule Now
-                              </span>
+                            <div class="card-header-right">
+                              <!-- {{item.percentage}} % -->
                             </div>
-
-                          </div>
-
-                          <div class="card-header-right">
-                            <!-- {{item.percentage}} % -->
                           </div>
                         </div>
-                      </div>
-                    </ng-container>
+                      </ng-container>
 
                       <div class="w-100" *ngIf="resolutionArray.length === 0">
                         <div class="card-data-div">
@@ -336,54 +308,43 @@
 
                   </div>
 
-
-
                 </div>
               </div>
             </div>
 
-            <div style="height: 365px;display: -webkit-inline-flex;">
+            <div class="div-map-container">
 
-              <div class="py-3" style="overflow-x: hidden;overflow-x: hidden;
-        width: 70%;
-        height: 100%;
-        ">
-                <div style="border-radius: 8px;background: #293746;
-        height: 100%;">
-                  <div
-                    style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px; cursor: pointer;">
-                    View Vehicles on Map </div>
-                  <div class="map-container-ota-group" style="padding-right:45px;">
+              <div class="py-3 div-map-container-2">
+                <div class="map-box-div">
+                  <div class="map-heading-div">
+                    View Vehicles on Map
+                  </div>
+                  <div class="map-container-ota-group padding-r-45">
                     <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
                   </div>
                 </div>
               </div>
-              <div class="py-3" style="
-        height: 100%;margin-left: 10px; width: 30%;">
-                <div style="border-radius: 8px;background: #293746;
-        height: 100%;background: #293746;
-        height: 100%;
-        border-radius: 8px;">
-                  <div
-                    style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px;">
-                    Vehicle OTA updates</div>
-                  <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
-                    <div class="row" style="margin: 10px;text-align: left;">
-                      <div class="col-md-11" style="padding-left:0px;">
-                        <div
-                          style="height:14px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;text-transform:uppercase;flex:none;order:0;flex-grow:0;">
+
+              <div class="py-3 ota-div-container">
+                <div class="ota-div-container-inner">
+                  <div class="ota-div-heading">
+                    Vehicle OTA updates
+                  </div>
+
+                  <div class="ota-data-div">
+                    <div class="row ota-inner-div">
+                      <div class="col-md-11 padding-left-0">
+                        <div class="ota-data-label">
                           C1046-92
                         </div>
-                        <div
-                          style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                          Due in: 4500 {{'km'}}</div>
-                        <div
-                          style="margin-top:5px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                          Due on: Aug 25, 2023</div>
+                        <div class="ota-due-label">
+                          Due in: 4500 {{'km'}}
+                        </div>
+                        <div class="ota-due-label">
+                          Due on: Aug 25, 2023
+                        </div>
                       </div>
-                      <span
-                        style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;">Schedule
-                        Now</span>
+                      <span class="schedule-now-span">Schedule Now</span>
                     </div>
                   </div>
                 </div>
@@ -395,312 +356,223 @@
     </ng-container>
 
     <ng-container *ngIf="activeSlide == 'Trips'">
-      <div class="py-3" style="padding: right 50px;">
-        <div class="upper-container col-md-12 " style="width:100%;height: 95px;background: #212C38;
-      border-radius: 8px;">
-          <div class="col-md-4" style="border-right: 1px solid #636465;">
-            <div class="col-md-4"
-              style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-              <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
-                <div
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+      <div class="py-3 padding-r-50">
+        <div class="upper-container col-md-12 vm-trip-data-container">
+
+
+          <div class="col-md-4 vm-trip-data-card">
+            <div class="col-md-4 vm-trip-inner-div">
+              <div class="card-last-div">
+                <span class="vm-trip-card-span">Model</span>
+                <div class="vm-trip-card-div">
                   {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
               </div>
             </div>
           </div>
 
-          <div class="col-md-4" style="border-right: 1px solid #636465;">
-            <div class="col-md-4"
-              style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-              <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Registration
-                  No</span>
-                <div
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+          <div class="col-md-4 vm-trip-data-card">
+            <div class="col-md-4 vm-trip-inner-div">
+              <div class="card-last-div">
+                <span class="vm-trip-card-span">Registration No</span>
+                <div class="vm-trip-card-div">
                   {{selectedVehicle?.chassisNo}}</div>
               </div>
             </div>
           </div>
-          <div class="col-md-4">
-            <div class="col-md-4"
-              style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-              <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
-                <div
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+
+          <div class="col-md-4 ">
+            <div class="col-md-4 vm-trip-inner-div">
+              <div class="card-last-div">
+                <span class="vm-trip-card-span">VIN</span>
+                <div class="vm-trip-card-div">
                   {{selectedVehicle?.vin}}</div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
 
-      <div class="py-3" style="padding: right 50px;display: none;">
-        <div
-          style="display: flex;flex-direction: row;align-items: center;padding: 0px;gap: 16px;width: 923px;height: 48px;">
+      <div class="py-3 padding-r-50 display-none">
+        <div class="flex-inner-box">
           <span> View trips for</span>
-          <!-- <app-select-search [dropdownName]="'This week'" id="tripDrowpdown" style="margin-top: 15px;width: 165px;
-  height: 48px;" [options]="fromDateOptions" [key]="'key'" [label]="'key'"
-          (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu" [value]="'value'"></app-select-search> -->
 
-          <app-select-search class="filterSelect" [dropdownName]="'This week'" style="margin-top: 15px;width: 165px;
-          height: 48px;" [options]="fromDateOptions" [key]="'keys'" [isSelectAll]="false" [valueKey]="'values'"
+          <app-select-search class="filterSelect" [dropdownName]="'This week'" [options]="fromDateOptions"
+            [key]="'keys'" [isSelectAll]="false" [valueKey]="'values'"
             (afterSelected)="afterSelectingTimePeriod($event)" [value]="'week'" [isSearch]="true" [isCheckbox]="false">
           </app-select-search>
 
-          <span
-            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;opacity: 0.5;margin-left:30px;">{{this.fromDate
-            | date: 'MM/dd/YYYY'}}
-            to {{this.toDate | date: 'MM/dd/YYYY'}}</span>
+          <span class="from-date-span">{{this.fromDate | date: 'MM/dd/YYYY'}} to {{this.toDate | date:
+            'MM/dd/YYYY'}}</span>
         </div>
       </div>
 
-      <div class="py-3" style="padding: right 50px;">
-        <div class="upper-container trip-5-sections col-md-12" style="width:100%;height: 95px;border-radius: 8px;">
-          <div class="col-md-4"
-            style="height: 87px;padding: 15px;border-radius: 8px; margin-right: 0px;padding-left: 0px;">
-            <div style="text-align: left;padding: 10px;background: #212C38;">
-              <div
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;padding-left: 25px;">
-                {{content.length}}</div>
-              <span
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">Trips</span>
-              <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
-                src="assets\img\icon\Trip.svg" alt="">
-            </div>
-          </div>
-          <div class="col-md-4" style="height: 87px;padding: 15px;
-        border-radius: 8px; margin-right: 0px;padding-left: 0px;">
-            <div style="text-align: left;padding: 10px;background: #212C38;">
-              <div
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;padding-left: 25px;">
-                0</div>
-              <span
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">Alerts</span>
-              <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
-                src="assets\img\icon\Alert.svg" alt="">
-            </div>
-          </div>
-          <!-- <div style="width: 25%;height: 87px;padding: 15px;
-        background: #212C38;border-radius: 8px; margin-right: 0px;">
-          <div style="text-align: left;padding-left: 10px;">
-            <div
-              style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-              5000</div>
-            <span
-              style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">KM
-              Drive</span>
-            <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 70px;" class="img-resize"
-              src="assets\img\icon\Fleet_Management_location.svg" alt="">
-          </div>
-        </div>
-        <div style="width: 25%;height: 87px;padding: 15px;
-        background: #212C38;border-radius: 8px; margin-right: 0px;">
-          <div style="text-align: left;padding-left: 10px;">
-            <div
-              style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-              300</div>
-            <span
-              style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Hours
-              Drive</span>
-            <img style="width: 54px;height: 54px;margin-top: -62px;margin-left: 70px;" class="img-resize"
-              src="assets\img\icon\Trip.svg" alt="">
-          </div>
-        </div> -->
-          <!-- <div class="col-md-4"
-            style="height: 87px;padding: 15px;border-radius: 8px; margin-right: 0px;padding-left: 0px;"
-            >
-            <div style="text-align: left;padding: 10px;background: #212C38;"(click)="toggleShowFaults()">
-              <div
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;padding-left: 25px;">
-                {{faultCount}}</div>
-              <span
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">Faults</span>
-              <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
-                src="assets\img\icon\Vehicle_fault.svg" alt="">
-            </div>
-          </div> -->
+      <div class="py-3 padding-r-50">
+        <div class="upper-container trip-5-sections col-md-12">
 
+          <div class="col-md-4 trip-section-inner">
+            <div class="data-div">
+              <div class="data-label"> {{content.length}} </div>
+              <span class="data-label-static">Trips</span>
+              <img class="img-resize data-img" src="assets\img\icon\Trip.svg" alt="">
+            </div>
+          </div>
+
+          <div class="col-md-4 trip-section-inner">
+            <div class="data-div">
+              <div class="data-label"> 0 </div>
+              <span class="data-label-static">Alerts</span>
+              <img class="img-resize data-img" src="assets\img\icon\Alert.svg" alt="">
+            </div>
+          </div>
 
         </div>
       </div>
 
       <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
         <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
-          position="end" class="row" style="width: 972px;">
+          position="end" class="row w-972">
           <mat-nav-list>
             <div id="test1">
               <div>
-                <div class="devices-count"
-                  style="height: 88px;border-bottom: 1px solid rgba(109, 110, 112, 0.4);font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 30px;line-height: 40px;padding-top: 0px;">
+                <div class="devices-count trip-side-heading">
                   <span>{{selectedTripDetails['Trip Name']}}</span>
-
                   <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                    [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                    [hidden]="!snav.opened">
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>
                 </div>
 
-                <div class="devices-count"
-                  style="position: sticky;top: 100px;right:0px; background-color: #1f2327;z-index: 10000;border-bottom: none;">
-                  <!-- > -->
-                  <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;width: 100%;
-              /* text-align: right; */
-              padding-top: 10px;
-    padding-left: 25px;">
-                    <div style="float:left;font-family: 'Work Sans';
-              font-style: normal;
-              font-weight: 500;
-              font-size: 24px;
-              line-height: 24px;">Trip Overview</div>
-                    <app-button style="margin-left: 10px;float: right;" class="newBtn" [isDisabled]="false"
-                      (click)="redirectToTripDetails();">Trip
-                      Details</app-button>
-                    <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
-                      style="margin-left: 10px;float: right;background-color: #E76C6C !important;"
-                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking</app-button>
+                <div class="devices-count trip-overview-sticky">
+                  <div class="trip-overview-div-2">
+
+                    <div class="trip-overview-div-3">Trip Overview</div>
+
+                    <app-button class="newBtn trip-details-btn" [isDisabled]="false" (click)="redirectToTripDetails();">
+                      Trip Details
+                    </app-button>
+
+                    <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
+                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">
+                      Disable Tracking
+                    </app-button>
                   </div>
-                  <!-- <tabs [tabs]='subContentOptions.tabs' [mainContentOptions]="subContentOptions"
-                (afterTabSelected)="afterDrawerTabSelected($event)"></tabs> -->
                 </div>
               </div>
 
-              <div class="py-3" style="padding-top: 0rem !important;width: 100%;">
-                <div class="upper-container row"
-                  style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
+              <div class="py-3 to-data-container">
+                <div class="upper-container row to-data-div">
+
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Model</span>
+                        <div class="to-data-value-div">
                           {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Registration
-                          No</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle?.chassisNo}}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
-                padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedVehicle?.vin}}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="upper-container row"
-                  style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Driver</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedTripDetails['Driver Name']}}</div>
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Registration No</span>
+                        <div class="to-data-value-div">
+                          {{selectedVehicle?.chassisNo}}
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Distance</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
-                padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Duration</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedTripDetails['Duration in Hrs']}} {{"hr"}}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="upper-container row"
-                  style="width:100%;height: 95px;background: #212C38;border-radius: 8px;margin-left:0px;">
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Tripped
-                          on</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedTripDetails['Start Time'] }}</div>
+                  <div class="col-md-4 to-data-div-2-last">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">VIN</span>
+                        <div class="to-data-value-div">
+                          {{selectedVehicle?.vin}}
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <div class="col-md-4" style="border-right: 1px solid #636465;padding-left: 0px;padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Status</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{ selectedTripDetails.Status || '-' }}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-4" style="padding-right:0px;padding-left: 0px;
-                    padding-right: 0px;">
-                    <div
-                      style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
-                      <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
-                        <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Overall
-                          Trip Score</span>
-                        <div
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
-                          {{selectedTripDetails['Trip Score'] !== null? selectedTripDetails['Trip Score'] : '-'}}</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
 
+                <div class="upper-container row to-data-div">
 
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Driver</span>
+                        <div class="to-data-value-div">
+                          {{selectedTripDetails['Driver Name']}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                <div class="upper-container trip-5-sections" style="width:100%;height: 95px;border-radius: 8px;">
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Distance</span>
+                        <div class="to-data-value-div">
+                          {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 to-data-div-2-last">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Duration</span>
+                        <div class="to-data-value-div">
+                          {{selectedTripDetails['Duration in Hrs']}} {{"hr"}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="upper-container row to-data-div">
+
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Tripped on</span>
+                        <div class="to-data-value-div">
+                          {{selectedTripDetails['Start Time']}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 to-data-div-2">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Status</span>
+                        <div class="to-data-value-div">
+                          {{selectedTripDetails.Status || '-'}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 to-data-div-2-last">
+                    <div class="to-data-div-3">
+                      <div class="to-data-div-4">
+                        <span class="to-data-span">Overall Trip Score</span>
+                        <div class="to-data-value-div">
+                          {{selectedTripDetails['Trip Score'] !== null? selectedTripDetails['Trip Score'] : '-'}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="upper-container trip-5-sections">
 
                   <div class="trip-overview-card">
                     <div class="trip-card-inside">
@@ -748,28 +620,24 @@
                     </div>
                   </div>
 
-
-
                 </div>
 
-                <div *ngIf="routeArr.length === 0" class="upper-container"
-                  style="width:100%;height: 323px;border-radius: 8px;margin-top:20px">
-                  <div
-                    style="width: 100%;height: 24px;text-align: center;padding: 30px;background: #212C38;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;padding-bottom: 50px;padding-top: 25px;">
-                    No location data found for this trip.</div>
+                <div *ngIf="routeArr.length === 0" class="upper-container to-location-container">
+                  <div class="to-location-div-1">
+                    No location data found for this trip.
+                  </div>
                 </div>
-                <div *ngIf="routeArr.length>0" class="upper-container"
-                  style="width:100%;height: 323px;border-radius: 8px;">
+
+                <div *ngIf="routeArr.length>0" class="upper-container to-location-div-2">
                   <div class="map-container-ota-group">
                     <div id="geoFenceMap"></div>
                   </div>
                 </div>
 
-                <div *ngIf="routeArr.length>0" class="upper-container row"
-                  style="width:100%;height: 100%;border-radius: 8px;    background: #202e38;">
-                  <div
-                    style="border-bottom: 1px solid rgba(109, 110, 112, 0.4);padding: 24px;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;">
-                    Speed Graph and Events </div>
+                <div *ngIf="routeArr.length>0" class="upper-container row to-graph-container">
+                  <div class="to-graph-div-1">
+                    Speed Graph and Events
+                  </div>
                   <div>
                     <ngx-charts-area-chart #chart [view]="view" [scheme]="colorScheme" [results]="fSpeedArr"
                       [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
@@ -784,244 +652,109 @@
             </div>
           </mat-nav-list>
         </mat-sidenav>
-        <mat-sidenav-content style="width: 100%;overflow: initial;">
+        <mat-sidenav-content class="full-div">
           <!-- overflow-x: hidden; removing the css from bellow to keep entire tab scrollable -->
-          <div class="py-3" style="padding: right 50px;">
-            <div class="upper-container row" *ngIf="showFaults"
-              style="width:100%;height: auto;border-radius: 8px;background: #212C38;display: block;">
-              <mat-table [dataSource]="faultDataSource" class="mat-elevation-z8" style="padding-top: 10px;">
+          <div class="py-3 padding-r-50">
+            <div class="upper-container row to-table-container" *ngIf="showFaults">
+
+              <mat-table [dataSource]="faultDataSource" class="mat-elevation-z8">
                 <ng-container *ngFor="let col of faultdisplayedColumns" [matColumnDef]="col">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef class="to-mat-header-class">
+
                     <div>{{ col | uppercase}} &nbsp;</div>
-                    <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
-                      style="width: auto;height: auto;" />
-                    <button *ngIf="col === ' '" mat-icon-button style="position: absolute;right: 3.5em;"
+                    <img *ngIf="col !== ' '" (click)="sort(col)" class="mat-tab-img" src="assets/img/sort.svg" />
+                    <button *ngIf="col === ' '" mat-icon-button class="to-mat-button"
                       aria-label="Example icon-button with a menu">
                       <mat-icon>more_vert</mat-icon>
                     </button>
+
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div *ngIf="col !== ' '"
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
-                      title="{{element[col]}}"> {{element[col] || '-' }}</div>
+
+                  <mat-cell class="to-mat-cell" *matCellDef="let element">
+                    <div *ngIf="col !== ' '" class="to-mat-cell-div" title="{{element[col]}}">
+                      {{element[col] || '-' }}
+                    </div>
                   </mat-cell>
+
                 </ng-container>
-                <mat-header-row *matHeaderRowDef="faultdisplayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+
+                <mat-header-row *matHeaderRowDef="faultdisplayedColumns" class="to-mat-header-row-class">
                 </mat-header-row>
                 <mat-row class="row-details" *matRowDef="let row; columns: faultdisplayedColumns;"
-                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
-                border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
               </mat-table>
 
             </div>
 
 
-            <div class="upper-container row" *ngIf="!showFaults"
-              style="width:100%;height: 699px;border-radius: 8px;background: #212C38;display: block;">
-              <div style="display: inline-flex;width: 100%;">
-                <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 24px;line-height: 30px;color: #FFFFFF;padding:15px;width: 80%;">
-                  Showing {{content.length}} Trip </span>
+            <div class="upper-container row to-normal-table-container" *ngIf="!showFaults">
 
+              <div class="to-normal-table-div-1">
+                <span class="to-normal-table-span">
+                  Showing {{content.length}} Trip
+                </span>
               </div>
-              <div style="display: inline-flex;width: 100%;">
+
+              <div class="to-normal-table-div-1">
+
                 <searchbar [content]="dataSourceForSort" [searchLabels]="displayedColumns" [(searchModel)]="searchModel"
-                  (afterSearch)="afterSearch($event)"
-                  style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 79%;font-family: 'Helvetica Neue';font-size: 16px;">
+                  (afterSearch)="afterSearch($event)" class="table-search-bar">
                 </searchbar>
-                <app-select-search [dropdownName]="'Column View'" id="tripDrowpdown"
-                  style="width: 165px;height: 48px;text-align: -webkit-right;margin-right: 15px;padding:0.6em;padding-left:0px;"
+
+                <app-select-search [dropdownName]="'Column View'" id="tripDrowpdown" class="view-dropdown"
                   [options]="deviceTypeOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'key'"
                   (afterSelected)="afterSelectingColumns($event)" [value]="" [isSearch]="true" [isCheckbox]="true"
                   [maxSelection]="5">
                 </app-select-search>
-                <button class="button" style="background: #202b37!important;
-                border: 1px solid #6d6e70!important;cursor: pointer;text-align:-webkit-left ;padding-left: 1.2em;
-                border-radius: 4px!important;margin-top: 0.6em;font-size: 16px;font-family: Helvetica Neue"
-                  (click)="downloadTripDetails();">Download
-                  <mat-icon style=" width: 72px; color: rgb(123, 123, 123);
-                padding-left: 40px;padding-top:7px;position: absolute;right: 2em;">download</mat-icon>
+
+                <button class="button download-btn" (click)="downloadTripDetails();">Download
+                  <mat-icon class="download-icon-class">download</mat-icon>
                 </button>
               </div>
+
               <div>
                 <mat-table *ngIf="dataSource.length > 0;else showElse" [dataSource]="dataSource[CURR_PAGE - 1]">
                   <div *ngIf="dataSource.length> 0;else showElse">
 
-
-
-
                     <ng-container *ngFor="let col of selectedCols" [matColumnDef]="col">
-                      <mat-header-cell *matHeaderCellDef
-                        style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                      <mat-header-cell *matHeaderCellDef class="table-header-class">
+                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">
+                          {{ col | uppercase}} &nbsp;
                         </div>
-                        <div *ngIf="col == 'Distance in Km'">{{ col | uppercase}}
-                          &nbsp;</div>
-                        <div *ngIf="col == 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                        <div *ngIf="col == 'Distance in Km'">
+                          {{ col | uppercase}} &nbsp;
                         </div>
-                        <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
-                          style="width: auto;height: auto;" />
+                        <div *ngIf="col == 'Avg Speed kph'">
+                          {{ col | uppercase}} &nbsp;
+                        </div>
+                        <img *ngIf="col !== ' '" class="sort-img" (click)="sort(col)" src="assets/img/sort.svg" />
                       </mat-header-cell>
-                      <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                        <div *ngIf="col !== ' '" (click)="snav.toggle();loadMap($event, element);"
-                          style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
-                          title="{{element[col]}}"> {{element[col] || '-' }}</div>
-                        <!-- <mat-icon *ngIf="col === ' '" style="display:none;cursor: pointer;">open_in_new</mat-icon> -->
+
+                      <mat-cell class="padding-left-1em" *matCellDef="let element">
+                        <div *ngIf="col !== ' '" (click)="snav.toggle();loadMap($event, element);" class="data-div"
+                          title="{{element[col]}}">
+                          {{element[col] || '-' }}
+                        </div>
                         <img *ngIf="col === ' '" (click)="snav.toggle();loadMap($event, element);"
-                          style="width: 24px;height: 24px;" class="img-resize" src="assets\img\icon\Slide-out.svg"
-                          alt="" />
-
+                          class="img-resize open-img" src="assets\img\icon\Slide-out.svg" alt="" />
                       </mat-cell>
+
                     </ng-container>
-
-                    <!-- <ng-container [matColumnDef]="'open '">
-                    <mat-header-cell *matHeaderCellDef
-                      style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                      {{ ' ' }} &nbsp;
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let element"
-                      style="padding-left: 0.5em !important;opacity: 0.5;padding-right:0px;margin-left:15px;">
-                      <mat-icon style="display:none;cursor: pointer;">open_in_new</mat-icon>
-                      <img (click)="snav.toggle();loadMap($event, element);" style="width: 24px;height: 24px;"
-                        class="img-resize" src="assets\img\icon\Slide-out.svg" alt="" />
-                    </mat-cell>
-                  </ng-container> -->
-
-                    <!-- <ng-container [matColumnDef]="displayedColumns[1]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[1] | uppercase}} &nbsp;
-                    <img (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" style="width: auto;height: auto;"/>
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="/*padding-left: 2em !important;*/">
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;margin: 0 25px 0 0;"
-                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] || '-' }}</div>
-                  </mat-cell>
-                </ng-container>
-
-                <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[2] | uppercase}}&nbsp;
-                    <img (click)="sort(displayedColumns[2])"
-                  src="assets/img/sort.svg" style="width: auto;
-                  height: auto;"/>
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 4em !important;">
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;margin: 0 25px 0 0;"
-                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] || '-'  }}</div>
-                  </mat-cell>
-                </ng-container>
-
-                <ng-container [matColumnDef]="displayedColumns[3]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[3] | uppercase}}&nbsp;
-                    <img (click)="sort(displayedColumns[3])"
-                  src="assets/img/sort.svg" style="width: auto;height: auto;"/>
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div style="width: 55%;">
-                      <div style="white-space: nowrap;text-overflow: ellipsis;">
-                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[3]] }}">{{element[displayedColumns[3]] || '-' }}</span>
-                      </div>
-                    </div>
-                  </mat-cell>
-                </ng-container>
-
-                <ng-container [matColumnDef]="displayedColumns[4]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[4] | uppercase}}&nbsp;
-                    <img (click)="sort(displayedColumns[4])"
-                  src="assets/img/sort.svg" style="width: auto;height: auto;" />
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div style="width: 55%;">
-                      <div style="white-space: nowrap;text-overflow: ellipsis;">
-                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[4]] }}">{{element[displayedColumns[4]] || '-' }}</span>
-                      </div>
-                    </div>
-                  </mat-cell>
-                </ng-container>
-                <ng-container [matColumnDef]="displayedColumns[5]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[5] | uppercase}}&nbsp;
-                    <img (click)="sort(displayedColumns[5])"
-                  src="assets/img/sort.svg" style="width: auto;height: auto;" />
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div style="width: 55%;">
-                      <div style="white-space: nowrap;text-overflow: ellipsis;">
-                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[5]] }}">{{element[displayedColumns[5]] || '-' }}</span>
-                      </div>
-                    </div>
-                  </mat-cell>
-                </ng-container>
-                <ng-container [matColumnDef]="displayedColumns[6]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[6] | uppercase}}&nbsp;
-                    <img (click)="sort(displayedColumns[6])"
-                  src="assets/img/sort.svg" style="width: auto;height: auto;" />
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
-                    <div style="width: 55%;">
-                      <div style="white-space: nowrap;text-overflow: ellipsis;">
-                        <span style="padding-right: 12px;padding-left: 1em !important;font-family: 'Helvetica Neue';"
-                          title="{{element[displayedColumns[6]] }}">{{element[displayedColumns[6]] || '-' }}</span>
-                      </div>
-                    </div>
-                  </mat-cell>
-                </ng-container>
-
-
-                <ng-container [matColumnDef]="displayedColumns[7]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                    font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[7] | uppercase}} &nbsp;
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let element"
-                    style="padding-left: 0.5em !important;opacity: 0.5;padding-right:0px;margin-left:15px;">
-                    <mat-icon style="display:none;cursor: pointer;">open_in_new</mat-icon>
-                    <img (click)="snav.toggle();loadMap($event, element);" style="width: 24px;height: 24px;"
-                      class="img-resize" src="assets\img\icon\Slide-out.svg" alt="" />
-                  </mat-cell>
-                </ng-container> -->
-
-
                   </div>
-                  <mat-header-row *matHeaderRowDef="selectedCols"
-                    style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+
+                  <mat-header-row *matHeaderRowDef="selectedCols" class="row-2-class">
                   </mat-header-row>
 
 
                   <mat-row class="row-details" *matRowDef="let row; columns: selectedCols;"
-                    (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
-              border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
+                    (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                   </mat-row>
 
                 </mat-table>
+
                 <ng-template #showElse>
-                  <div class="p-1"
-                    style="align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';margin-left:20px;">
+                  <div class="p-1 no-recore-div">
                     No records found
                   </div>
                 </ng-template>
@@ -1043,60 +776,40 @@
 
     <ng-container *ngIf="activeSlide == 'Data'">
 
-      <div style="padding-left: 10px;">
+      <div class="padding-left-10px">
         <div class="row">
           <div class="col-md-4">
-            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL" ></app-dropdown>
+            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL"></app-dropdown>
           </div>
+
           <div class="col-md-3">
             <div>
-              <div class="input-group mb-2" (click)="showFromCalendar()" style="
-                  display: flex;
-                  flex-direction: row;
-                  align-items: center;
-                  justify-content: space-between;
-                  border: 1px solid #6d6e70;
-                  padding: 0.5em 1em;
-                  border-radius: 8px;
-                ">
+              <div class="input-group mb-2 cal-div" (click)="showFromCalendar()">
                 <div>
                   <span *ngIf="filesFromDate">{{ filesFromDate | date : "MMM d, y, h:mm:ss a" }}</span>
                   <span *ngIf="!filesFromDate">Start Date</span>
                 </div>
-                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+                <img src="assets/img/calender.svg" class="cal-img" alt="" />
               </div>
 
-              <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterFromDateSelected($event)" style="
-                  display: block;
-                  position: absolute;
-                  z-index: 10000;
-                ">
+              <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterFromDateSelected($event)"
+                class="cal-block">
               </calender>
             </div>
           </div>
+
           <div class="col-md-3">
             <div>
-              <div class="input-group mb-2" (click)="showToCalendar()" style="
-                  display: flex;
-                  flex-direction: row;
-                  align-items: center;
-                  justify-content: space-between;
-                  border: 1px solid #6d6e70;
-                  padding: 0.5em 1em;
-                  border-radius: 8px;
-                ">
+              <div class="input-group mb-2 cal-div" (click)="showToCalendar()">
                 <div>
                   <span *ngIf="filesToDate">{{ filesToDate | date : "MMM d, y, h:mm:ss a" }}</span>
                   <span *ngIf="!filesToDate">End Date</span>
                 </div>
-                <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
+                <img src="assets/img/calender.svg" class="cal-img" alt="" />
               </div>
 
-              <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterToDateSelected($event)" style="
-                  display: block;
-                  position: absolute;
-                  z-index: 10000;
-                ">
+              <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterToDateSelected($event)"
+                class="cal-block">
               </calender>
             </div>
           </div>
@@ -1111,12 +824,11 @@
             </listing-sidebar>
           </div>
           <div class="col-md-8">
-            <div class="tab-container"
-              style="background-color: rgba(41, 61, 74, 0.46);height: 70%;margin-top: 0px; position: relative;">
+            <div class="tab-container tab-file-container">
               <div *ngIf="showContents">
                 <div *ngIf="loading" class="loader"></div>
 
-                <pre *ngIf="isOtherFile(selectedBlobFileType)" style="padding: 10px;">{{ otherFileContents }}</pre>
+                <pre *ngIf="isOtherFile(selectedBlobFileType)" class="padding-10">{{ otherFileContents }}</pre>
 
                 <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content"
                   (load)="onImageOrVideoLoad()">
@@ -1130,9 +842,9 @@
               </div>
             </div>
             <div class="download-btn-container">
-              <button class="btn btn-primary" type="button" [disabled]="isDownloading || !filesToDate || !filesFromDate"
-                (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)"
-                style="background-color: var(--primary);">
+              <button class="btn btn-primary download-file-btn" type="button"
+                [disabled]="isDownloading || !filesToDate || !filesFromDate"
+                (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)">
                 <span *ngIf="!isDownloading">
                   Download
                 </span>
@@ -1146,5 +858,6 @@
         </div>
       </div>
     </ng-container>
+
   </div>
 </listing-content-area>

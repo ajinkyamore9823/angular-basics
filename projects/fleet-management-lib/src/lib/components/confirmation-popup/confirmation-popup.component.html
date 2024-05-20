@@ -1,26 +1,26 @@
-<div style="position: relative; border: solid 1px#009AFF; border-radius: 20px; background-color: #202e38; box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32); padding: 1em 2em; color: #fff; position: relative;">
-    <div class="container mb-4" style="width: 410px; height: 169px;">
-        <h2 style="margin: 0 0 10px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 40px;">
+<div class="section">
+    <div class="container mb-4">
+        <h2>
             {{data.title}}
         </h2>
 
         <mat-divider class="divider"></mat-divider>
 
         <div class="mt-4">
-            <div style="font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 23px;">
+            <div class="message">
                 {{data.message}}
             </div>
 
-            <div *ngIf="data.subText" style="padding-top: 35px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 16px; line-height: 19px;">
+            <div *ngIf="data.subText" class="sub-text">
                 {{data.subText}}
             </div>
         </div>
     </div>
 
-    <div style="text-align: right;">
-        <div style="display: inline-block;">
-            <app-button color="secondary" (click)="onCancleClicked()" style="" class="cancelBtn">Cancel</app-button>
-            <app-button style="margin-left: 10px;" (click)="onBtnClicked()">Yes</app-button>
+    <div class="alignment">
+        <div class="btn-position">
+            <app-button color="secondary" (click)="onCancleClicked()" class="cancelBtn">Cancel</app-button>
+            <app-button class="ml-10" (click)="onBtnClicked()">Yes</app-button>
         </div>
     </div>
 </div>

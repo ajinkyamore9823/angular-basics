@@ -1,34 +1,32 @@
-<div
-  style="border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 4em;color: #FFF;position: relative;">
+<div class="popup-outer-container">
 
   <div (click)="onCancleClicked();">
-    <img src="assets/img/delete.svg" alt="Cancel Icon"
-      style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="cancel-icon">
   </div>
 
-  <div class="container px-5 mb-4 py-2" style="margin: 1em">
-    <h2 class="mb-3" style="font-family: 'Helvetica Neue Medium'; font-size: 16px;">Send command to Selected Device</h2>
+  <div class="px-5 mb-4 py-2 popup-inner-container">
+    <h2 class="mb-3 inner-div-header">Send command to Selected Device</h2>
     <div class="mb-3">
-      <div style="font-size: 14px;font-family: 'Helvetica Neue';color:#DADDE0">Select Command:</div>
-      <app-dropdown class="select-command" style="display: block; width: 100%; font-size: 14px !important;" [options]="commandOptions" [key]="'commandName'"
+      <div class="select-command-header">Select Command:</div>
+      <app-dropdown class="select-command" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
   </div>
 
-  <div class="container px-5 mb-4 py-2" style="margin: 1em" *ngIf="commandParams?.length > 0">
-    <h2 class="mb-3" style="font-family: 'Helvetica Neue';">Command Parameters</h2>
+  <div class="px-5 mb-4 py-2 popup-inner-container" *ngIf="commandParams?.length > 0">
+    <h2 class="mb-3 inner-div-header">Command Parameters</h2>
     <div class="mb-3" *ngFor="let param of commandParams;">
-      <div class="w-100" style="font-family: 'Helvetica Neue';">
+      <div class="w-100 command-parameter-header">
         {{param.paramName}}:
-        <input step="font-family: 'Helvetica Neue';" placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control" type="text" autocomplete="off">
+        <input placeholder="Enter Default Value" [(ngModel)]="param.defaultValue" class="form-control command-parameter-input" type="text" autocomplete="off">
       </div>
     </div>
   </div>
 
-  <div style="text-align: right;">
-    <div style="display: inline-block;">
+  <div class="buttons-outer-div">
+    <div class="buttons-inner-div">
       <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button style="margin-left: 10px;" (click)="onCreateClicked()">Send</app-button>
+      <app-button class="confirm-btn" (click)="onCreateClicked()">Send</app-button>
     </div>
   </div>
 

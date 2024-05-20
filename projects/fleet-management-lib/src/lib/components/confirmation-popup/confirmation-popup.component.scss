@@ -1,3 +1,53 @@
+.section {
+    position: relative; 
+    border: solid 1px#009AFF; 
+    border-radius: 20px; 
+    background-color: #202e38; 
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32); 
+    padding: 1em 2em; color: #fff; 
+    position: relative;
+
+    .container {
+        width: 410px; 
+        height: 169px;
+    }
+
+    h2 {
+        margin: 0 0 10px; 
+        font-family: 'Work Sans'; 
+        font-style: normal; 
+        font-weight: 400; 
+        font-size: 20px; 
+        line-height: 40px;
+    }
+
+    .message {
+        font-family: 'Work Sans'; 
+        font-style: normal; 
+        font-weight: 400; 
+        font-size: 20px; 
+        line-height: 23px;
+    }
+
+    .sub-text {
+        padding-top: 35px; 
+        font-family: 'Work Sans'; 
+        font-style: normal; 
+        font-weight: 400; 
+        font-size: 16px; 
+        line-height: 19px;
+    }
+    .alignment {
+        text-align: right;
+    }
+    .btn-position {
+        display: inline-block;
+    }
+    .ml-10 {
+        margin-left: 10px;
+    }
+}
+
 .label{
     font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
 }
