@@ -1,4 +1,45 @@
 .faded-button {
-  opacity: 0.6; /* Adjust the opacity value as needed */
-  cursor: not-allowed; /* Change the cursor style to indicate it's not clickable */
+  opacity: 0.6;
+  /* Adjust the opacity value as needed */
+  cursor: not-allowed;
+  /* Change the cursor style to indicate it's not clickable */
+}
+
+.tab-wrapper {
+  position: relative;
+}
+
+.tab-wrapper-inner {
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 8px;
+  margin: 1em;
+  overflow: auto;
+}
+
+.row1 {
+  padding-bottom: 2em;
+}
+
+.target-msg {
+  font-family: 'Helvetica Neue';
+  font-size: 14px;
+  color: #DADDE0;
+}
+
+.target-msg-1 {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.pagination-wrapper {
+  border-top: 1px solid #636465;
+}
+
+.pagination-wrapper .mat-icon-style {
+  color: #7B7B7B;
+}
+
+.no-records-found {
+  align-content: center;
 }

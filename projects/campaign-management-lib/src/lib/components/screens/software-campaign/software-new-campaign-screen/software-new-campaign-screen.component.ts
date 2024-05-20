@@ -18,7 +18,7 @@ declare let FullscreenControl;
 @Component({
   selector: 'lib-soft-new-campaign-screen',
   templateUrl: './software-new-campaign-screen.component.html',
-  styleUrls: ["../../common-screen.scss"]
+  styleUrls: ["../../common-screen.scss", "./software-new-campaign-screen.component.scss"]
 })
 export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   selectedCustomerSubscription: Subscription;

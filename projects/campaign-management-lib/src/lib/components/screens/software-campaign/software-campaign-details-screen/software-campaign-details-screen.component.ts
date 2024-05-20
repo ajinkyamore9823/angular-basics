@@ -22,7 +22,7 @@ declare var bigInt;
 @Component({
   selector: 'lib-soft-campaign-details-screen',
   templateUrl: './software-campaign-details-screen.component.html',
-  styleUrls: ['../../common5.scss']
+  styleUrls: ['../../common5.scss', 'software-campaign-details-screen.component.scss']
 })
 export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
