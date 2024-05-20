@@ -199,6 +199,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onSelectItem(item) {
+    item['dashboardId'] = 18;
     this.intercom.setPersist("selectedRole", item);
     this.selectedRole = item;
     // console.log('Item: ', item);

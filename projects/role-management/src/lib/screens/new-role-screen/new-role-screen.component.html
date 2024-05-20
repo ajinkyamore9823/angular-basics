@@ -2,11 +2,13 @@
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
-        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
-          <div class="p-2"></div>
-          <div class="w-100">
-            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';" >Role Name <span style="color: red;">*</span></label>
+        <div class="row form-group form-flat-start" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+          <!-- <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
+          <div class="p-2"></div> -->
+          <div class="col-md-6 form-padding">
+            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">
+              Role Name <span style="color: red;">*</span>
+            </label>
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
@@ -17,25 +19,59 @@
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleExistsError">
               Role Name Already exists !!
             </small>
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+            <small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
             </small>
           </div>
+
+          <div class="col-md-6 form-padding dashboard-drop-down-class">
+            <label for="selectedDashboardForm" class="new-role-text-2" style="font-size: 14px;font-family: 'Helvetica Neue';">
+              Select Dashboard <span style="color: red;">*</span>
+            </label>
+            <mat-form-field class="filter-dropdown-form-field"
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
+              <mat-label *ngIf="!selectedDashboard">Select</mat-label>
+              <mat-select formControlName="selectedDashboardForm" id="selectedDashboardForm"
+                (selectionChange)="onDashboardSelect($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
+          
+                <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu">
+                  <div class="filter-dropdown-options">
+                    <div class="option-name-class">
+                      <span *ngIf="menu === selectedDashboard">
+                        <img src="assets/img/trip_selected_driver.png" alt="">
+                      </span>
+                      {{menu.menuName}}
+                    </div>
+                  </div>
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
+              {{
+              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
+            </small>
+          </div>
+
         </div>
         <div class="ribbon-wrapper my-4">
-          <div style="max-width: 60%;flex: 1;margin: auto;color: #DADDE0; font-family: 'Helvetica Neue Bold'; font-size: 16px;">
+          <div
+            style="max-width: 60%;flex: 1;margin: auto;color: #DADDE0; font-family: 'Helvetica Neue Bold'; font-size: 16px;">
             Assign Privileges
           </div>
         </div>
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
-          <div class="p-2"></div>
-          <div class="w-100">
-            <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Duplicate privileges from existing roles
+          <!-- <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
+          <div class="p-2"></div> -->
+          <div class="w-100 form-padding">
+            <label for="first_name" class="new-role-text"
+              style="font-size: 14px;font-family: 'Helvetica Neue';">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
+              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;"
+                class="form-control" type="text" placeholder="Existing Roles" autocomplete="off"
+                [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -64,8 +100,10 @@
             <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
               <mat-checkbox [(ngModel)]="item.enabled">
                 <div>
-                  <div style="font-family: 'Helvetica Neue Bold'; font-size: 16px;">{{ item.authorityName | titlecase }}</div>
-                  <div style="font-size: 14px;line-height: 16px;white-space: pre-wrap;font-weight: 400;font-family: 'Helvetica Neue';">
+                  <div style="font-family: 'Helvetica Neue Bold'; font-size: 16px;">{{ item.authorityName | titlecase }}
+                  </div>
+                  <div
+                    style="font-size: 14px;line-height: 16px;white-space: pre-wrap;font-weight: 400;font-family: 'Helvetica Neue';">
                     {{ item.description }}</div>
                 </div>
               </mat-checkbox>
