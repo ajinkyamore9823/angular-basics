@@ -984,7 +984,13 @@
     "FLEET_INSIGHT_BATTERY": {},
     "VEHICLE_INSIGHT_BATTERY": {},
     "LI_ION_BATTERY": {},
-    "ELECTRIC_POWER_STEERING": {}
+    "ELECTRIC_POWER_STEERING": {
+      "DASHBOARD": {
+        "DATA_MANAGEMENT": "Data Managementt",
+        "EXPLORATORY_ANALYSIS":"Exploratory Analysiss",
+        "MODEL_TRAINING":"Model Trainingg"
+      }
+    }
   },
   "COMMON": {
     "SELECTED": "Selected",

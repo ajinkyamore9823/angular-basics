@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { EpsDataService } from '../../service/eps-data.service';
 import { DataTransferService } from '../../service/data-transfer.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-electric-power-steering',
@@ -17,16 +18,16 @@ export class ElectricPowerSteeringComponent implements OnInit {
   selectedBatteryTitle: any;
   selectedVehicleTitle: any;
 
-  tabDataManagement = 'Data Management';
-  tabExploratoryAnalysis = 'Exploratory Analysis'
-  tabModelTraining = 'Model Training';
+  tabDataManagement = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DASHBOARD.DATA_MANAGEMENT';
+  tabExploratoryAnalysis = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DASHBOARD.EXPLORATORY_ANALYSIS'
+  tabModelTraining = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DASHBOARD.MODEL_TRAINING';
   tabPrediction = 'Predictions';
   tabStatus = 'Status';
 
   mainContentOptions = {
     tabs: [this.tabDataManagement, this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
-  activeSlide = 'Data Management';
+  activeSlide = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DASHBOARD.DATA_MANAGEMENT';
   breadcrumb = 'Data Science > Electric Power Steering > Data Management';
   pageTitle = 'Electric Power Steering';
   routeSubscribe: Subscription;
@@ -36,6 +37,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     private route: ActivatedRoute,
     private epsDataService: EpsDataService,
     private dataTransferService: DataTransferService,
+    private translateService: TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -43,7 +45,9 @@ export class ElectricPowerSteeringComponent implements OnInit {
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
-        this.activeSlide = selectedTab;
+        const tempUpdatedActiveSlide =  this.translateService.instant(selectedTab);
+        this.activeSlide = tempUpdatedActiveSlide;
+        console.log("this.activeSlide",this.activeSlide);
         this.breadcrumb = 'Data Science > Electric Power Steering > ' + this.activeSlide;
         // this.pageTitle = this.activeSlide;
       }

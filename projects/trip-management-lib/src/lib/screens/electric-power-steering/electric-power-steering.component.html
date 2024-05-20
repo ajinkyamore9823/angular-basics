@@ -14,11 +14,11 @@
     </tabs>
   </div>
 
-  <div *ngIf="activeSlide === tabDataManagement">
+  <div *ngIf="(activeSlide | translate) === (tabDataManagement | translate)">
     <lib-eps-data-management> </lib-eps-data-management>
   </div>
 
-  <div *ngIf="activeSlide === tabExploratoryAnalysis">
+  <div *ngIf="activeSlide === (tabExploratoryAnalysis| translate)">
     <eps-exploratory-analysis [dataSetList]="vehicleList" 
                               [datasetId]="datasetId"
                               [selectedBatteryTitle]="selectedBatteryTitle"  
@@ -26,7 +26,7 @@
     </eps-exploratory-analysis>
   </div>
 
-  <div *ngIf="activeSlide === tabModelTraining">
+  <div *ngIf="activeSlide === (tabModelTraining | translate)">
     <lib-eps-model-training [dataSetList]="vehicleList" 
                             [datasetId]="datasetId"
                             [selectedBatteryTitle]="selectedBatteryTitle" 
