@@ -395,5 +395,109 @@ option {
   .filter-div-2{
     border-bottom: solid 0.5px rgba(224,223,223,0.29);
   }
+
+  .filter-div-label-name{
+    color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;
+  }
+
+  .filter-app-dropdown-class{
+    display: block; width: 100%;
+  }
+
+  .filter-div-para-class{
+    color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0
+  }
 }
 
+.bg-color{
+  background-color: #24354A;
+}
+
+.right-float{
+  float: right;
+}
+
+.left-float{
+  float: left;
+}
+
+.listoption-sort-class{
+  display: flex; align-items: center; justify-content: center; margin-left: 5px;
+}
+
+.sort-order-icon{
+  font-size: 14px;height: auto;width: auto;
+}
+
+
+
+.list-wrap-div-1{
+  cursor: pointer; height: 50px;
+
+  .list-wrap-span-1{
+    white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;
+  }
+
+  .list-wrap-span-2{
+    white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+  }
+
+  .list-wrap-span-3{
+    font-size: 14px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;
+  }
+
+
+  .list-wrap-span-4{
+    display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
+    background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;  
+  }
+
+  .list-wrap-span-5{
+    display: flex; align-items: center; justify-content: center; height: 50%;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
+      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;
+  }
+}
+
+.cur-pointer{
+  cursor: pointer;
+}
+
+.mat-card-for-DM{
+  padding: 0px;border-radius: 8px;margin-bottom: 5%;
+
+  .mat-card-header-for-DM{
+    padding: 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+  }
+
+  .mat-card-divider-for-DM{
+    border-color: #7b7b7b !important;
+  }
+
+  .mat-card-div-1-for-DM{
+    padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;
+  }
+
+  .flex-1{
+    flex: 1;
+  }
+
+  .mat-card-div-2-for-DM{
+    font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;
+  }
+
+  .mat-card-div-3-for-DM{
+    font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;
+  }
+
+  .mat-card-div-4-for-DM{
+    flex: 1;margin-left: 10px;
+  }
+}
+
+.no-filter-class{
+  font-family: 'Helvetica Neue';
+}
+
+.pagination-div-bg{
+  background: #293746;
+}
