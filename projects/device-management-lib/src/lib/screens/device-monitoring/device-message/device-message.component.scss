@@ -113,6 +113,7 @@
     font-weight: bold;
     letter-spacing: 0;
     line-height: 24px;  
+    padding-left:1em
   }
   .top-card-div {
     display: flex;
@@ -149,4 +150,150 @@
     line-height: 13px;
     padding-top: 2em;
   }
-  
+  .device-msg{
+    padding-bottom: 1.5em;
+    padding-top: 1.5em;
+  }
+  .filter{
+    display: flex; 
+    height: 36px; 
+    width: 98%; 
+    align-items: stretch;
+    margin-left: 1em; 
+    padding-left: 2em; 
+    flex-wrap: nowrap; 
+    background-color: #004373; 
+    border-radius: 9px;
+  }
+  .filter-class{
+    padding-top: 10px; 
+    width: 50%; 
+    height: 100%; 
+    border-right: 1px solid rgba(0,154,255,0.15);
+  }
+  .nd-filter{
+    font-family: 'Helvetica Neue ';
+  }
+  .file-name{
+    padding-top: 10px;
+    width: 35%; 
+    height: 100%; 
+    padding-left: 1em;
+    border-right: 2px solid rgba(0,154,255,0.15);
+  }
+  .span-file-name{
+    font-family: 'Helvetica Neue ';
+  }
+  .download{
+    padding-top: 10px; 
+    width: 15%; 
+    height: 100%;  
+    padding-left: 1em;
+  }
+  .nd-download{
+    font-family: 'Helvetica Neue ';
+  }
+
+  .row-content{
+    width: 50%; 
+    border: 1px solid #304758; 
+    border-radius: 9px; padding: 1em
+  }
+  .container{
+    margin: 2em 0; 
+    padding: 1.2em; 
+    height: 370px;
+  }
+  .nd-label{
+    padding-bottom: 9px;
+  }
+  .nd-input-class {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6D6E70; 
+    padding: 0.5em 1em;
+    border-radius: 8px;
+  }
+  .form-data{
+    color: #FFF;
+    font-size: 14px;
+    font-family: 'Helvetica Neue ';
+    line-height: 19px;
+  }
+  .nd-span-form{
+    color: #6D6E70;
+    font-size: 14px;
+    font-family: 'Helvetica Neue ';
+    line-height: 19px;
+  }
+  .nd-calender {
+    display: block;
+    position: absolute;
+    left: 30vw;
+    top: 30vh;
+    z-index: 10000;
+  }
+  .first-name{
+    padding-bottom: 9px;
+  }
+  .nd-input-group{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6D6E70; 
+    padding: 0.5em 1em;
+    border-radius: 8px;
+  }
+  .to-date{
+    color: #FFF;
+    font-size: 14px;
+    font-family: 'Helvetica Neue ';
+    line-height: 19px;
+  }
+  .add-effective-date{
+    color: #6D6E70;
+    font-size: 14px;
+    font-family: 'Helvetica Neue ';
+    line-height: 19px;
+  }
+  .nd-div{
+    padding-bottom: 20px;
+  }
+  .nd-message-type{
+    padding-bottom: 25px;
+  }
+  .nd-message-dropdown{
+    width: 20%; height: 41px;
+  }
+  .nd-button{
+    margin-left: 4px;
+  }
+  .div-container{
+    width: 50%;
+    padding: 1em
+  }
+  .nd-div-container {
+    height: 280px;
+    overflow: auto; 
+    display: flex;
+    flex-direction: column; 
+    align-items: stretch;
+  }
+  .image {
+    align-items: flex-end; 
+    padding-right: 15px;cursor: pointer;
+  }
+  .no-records{
+    align-content: center;
+  }
+  .nd-div-container1{
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 20px;
+  }
+  .nd-div-container2{
+    padding-left: 16px; word-wrap: break-word; float: left;
+  }

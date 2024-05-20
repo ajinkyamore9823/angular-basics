@@ -1,43 +1,36 @@
-<div style="padding-top: 1em;">
-  <span class="group-list" style="padding-left: 1em;">Group List</span>
+<div class="main-container">
+  <span class="group-list nd-group-list">Group List</span>
 </div>
 <div>
-    <mat-table [dataSource]="dataSource" style="position: relative;right: 5px;">
+    <mat-table [dataSource]="dataSource" class="mat-table">
   
       <!-- Position Column -->
       <ng-container matColumnDef="groupName">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+        <mat-header-cell *matHeaderCellDef class="mat-cell-header">
           GROUP NAME </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px; padding-left: 1.75em">
+        <mat-cell *matCellDef="let element" class="nd-mat-cell">
           {{element.groupName}} </mat-cell>
       </ng-container>
   
       <!-- Name Column -->
       <ng-container matColumnDef="groupID">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+        <mat-header-cell *matHeaderCellDef class="mat-cell-header">
           GROUP ID </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+        <mat-cell *matCellDef="let element" class="nd-mat-cell2">
           {{element.deviceGroupId}} </mat-cell>
       </ng-container>
   
       <!-- Weight Column -->
       <ng-container matColumnDef="timeStamp">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue '; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+        <mat-header-cell *matHeaderCellDef class="mat-cell-header">
           TIMESTAMP </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+        <mat-cell *matCellDef="let element" class="nd-mat-cell3">
           {{element.updatedOn | date : 'MMM d, y, h:mm:ss a'}} </mat-cell>
       </ng-container>
   
-      <mat-header-row *matHeaderRowDef="displayedColumns"
-        style="background: #004373; border-radius: 8px; margin: 1em; border-bottom: none; font-size: 18px; min-height: 36px;"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+      <mat-header-row *matHeaderRowDef="displayedColumns" class="mat-cell-row"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;" class="nd-mat-row"></mat-row>
     </mat-table>
-    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
+    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" class="nd-h5" >No records found</h3>
   </div>
   

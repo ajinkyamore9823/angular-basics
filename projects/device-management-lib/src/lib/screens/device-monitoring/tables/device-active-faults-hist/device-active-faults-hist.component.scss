@@ -38,3 +38,43 @@ mat-footer-row {
   height: 30px;
   padding: 0 20px;
 }
+.nd-mat-header-cell{
+  color: #FFFFFF; 
+  font-family: 'Helvetica Neue Medium'; 
+  font-size: 12px; 
+  letter-spacing: 0.42px; 
+  line-height: 15px ;  
+  cursor: pointer !important;
+}
+.nd-mat-cell{
+  color: #DADDE0; 
+  font-family: 'Helvetica Neue'; 
+  font-size: 16px; 
+  letter-spacing: 0px; 
+  line-height: 19px
+}
+.reported-on{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.image{
+  cursor: pointer;
+}
+.nd-mat-header-row{
+  background: #004373; 
+  margin: 1em; 
+  border-bottom: none;  
+  font-size: 18px; 
+  border-radius: 8px; 
+  letter-spacing: 0.42px; 
+  line-height: 15px;
+  min-height: 36px;
+}
+.nd-mat-row{
+  padding: 0 1em;
+}
+.nd-h3{
+  align-content: center;
+  font-family: 'Helvetica Neue';
+}
