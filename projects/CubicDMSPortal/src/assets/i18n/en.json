@@ -661,10 +661,39 @@
       }
     }
   },
-  "FILE_MANAEMENT": {
+  "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
-      "DASHBOARD": {},
-      "NEW_FILE": {}
+      "DASHBOARD": {
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Package Repository Management",
+        "BINARY_FILES": "Binary Files",
+        "NEW_FILE": "New File",
+        "ROW_PER_PAGE": "Row Per Page",
+        "TOTAL": "Total",
+        "FILE_NAME": "File Name",
+        "FILE_SIZE": "File Size",
+        "FILE_TYPE": "File Type",
+        "CREATED_BY": "Created By"
+      },
+      "NEW_FILE": {
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Package Repository Management",
+        "UPLOAD_BINARY_PACKAGES": "Upload Binary Packages",
+        "UPLOAD_AN_ATTACHMENT":"Upload an attachment",
+        "SELECT_NEW_BINARY_FILE":"Select New Binary File",
+        "DRAG_AND_DROP_OR":"Drag and drop or ",
+        "BROWSE": "browse",
+        "YOUR_PACKAGE": "your package",
+        "HERE": "here",
+        "FILE_ATTACHED":"File Attached",
+        "YOUR": "your",
+        "PACKAGE_HERE": "package here",
+        "FILE":"File",
+        "BINARY": "Binary",
+        "SIZE": "Size",
+        "MB": "MB",
+        "UPLOAD": "Upload",
+        "BACK": "Back",
+        "BINARY_FILE": "Binary File"
+      }
     },
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {},
@@ -817,10 +846,21 @@
       "DATA": {}
     },
     "VEHICLE_GEOFENCE": {
-      "DASHBOARD": {},
+      "DASHBOARD": {
+        "VIEW_ALL_GEOFENCE": "VIEW ALL GEOFENCE"
+      },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
-      "NEW_GEOFENCE": {},
+      "NEW_GEOFENCE": {
+        "GEOFENCE_MANAGEMENT": "Geofence Management",
+        "DETAILS": "Details",
+        "GEOFENCE_NAME":"Geofence Name",
+        "NEXT":"Next",
+        "CANCEL":"Cancel",
+        "CREATE_GEOFENCE":"Create Geofence",
+        "START_DATE":"Start Date",
+        "RESET_SHAPE":"RESET SHAPE"
+      },
       "EDIT_GEOFENCE": {}
     }
   },
@@ -833,8 +873,20 @@
     }
   },
   "DATA_SCIENCE": {
-    "EV_RANGE_PREDECTION": {},
-    "FLEET_INSIGHT_BATTERY": {},
+    "EV_RANGE_PREDECTION": {
+      "DASHBOARD": {
+        "DATA_MANAGEMENT": "Data Management",
+        "EV_RANGE_PREDICTION": "EV Range Prediction",
+        "RANGE_PREDICTION": "Range Prediction",
+        "NEW_DATA":"NEW DATA",
+        "DATA_SCIENCE":"Data Science"
+      }
+    },
+    "FLEET_INSIGHT_BATTERY": {
+      "DASHBOARD": {
+        "DATA_SCIENCE": "Data Science"
+      }
+    },
     "VEHICLE_INSIGHT_BATTERY": {},
     "LI_ION_BATTERY": {},
     "ELECTRIC_POWER_STEERING": {}

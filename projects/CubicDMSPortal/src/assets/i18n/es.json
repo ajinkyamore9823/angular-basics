@@ -661,10 +661,39 @@
       }
     }
   },
-  "FILE_MANAEMENT": {
+  "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
-      "DASHBOARD": {},
-      "NEW_FILE": {}
+      "DASHBOARD": {
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Gestión del Repositorio de Paquetes",
+        "BINARY_FILES": "Archivos binarios",
+        "NEW_FILE": "Nuevos archivos",
+        "ROW_PER_PAGE": "Fila Por Página",
+        "TOTAL": "Total",
+        "FILE_NAME": "Nombre del Archivo",
+        "FILE_SIZE": "Tamaño del Archivo",
+        "FILE_TYPE": "Tipo de Archivo",
+        "CREATED_BY": "Creado Por"
+      },
+      "NEW_FILE": {
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Gestión del Repositorio de Paquetes",
+        "UPLOAD_BINARY_PACKAGES": "Cargar Paquetes Binarios",
+        "UPLOAD_AN_ATTACHMENT": "Cargar un Archivo Adjunto",
+        "SELECT_NEW_BINARY_FILE": "Seleccionar Nuevo Archivo Binario",
+        "DRAG_AND_DROP_OR": "Arrastrar y Soltar o",
+        "BROWSE": "Navegar",
+        "YOUR_PACKAGE": "Tu Equipaje",
+        "HERE": "Aquí",
+        "FILE_ATTACHED": "Archivo Adjunto",
+        "YOUR": "Su",
+        "PACKAGE_HERE": "Paquete Aquí",
+        "FILE": "Archivo",
+        "BINARY": "Binario",
+        "SIZE": "tamaño",
+        "MB": "MB",
+        "UPLOAD": "Subir",
+        "BACK": "Atrás",
+        "BINARY_FILE": "Archivo Binario"
+      }
     },
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {},
@@ -817,10 +846,20 @@
       "DATA": {}
     },
     "VEHICLE_GEOFENCE": {
-      "DASHBOARD": {},
+      "DASHBOARD": {
+        "VIEW_ALL_GEOFENCE": ""
+      },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
-      "NEW_GEOFENCE": {},
+      "NEW_GEOFENCE": {
+        "GEOFENCE_MANAGEMENT":"",
+        "DETAILS":"",
+        "NEXT":"",
+        "CANCEL":"",
+        "CREATE_GEOFENCE":"",
+        "START_DATE":"",
+        "RESET_SHAPE":""
+      },
       "EDIT_GEOFENCE": {}
     }
   },
@@ -833,8 +872,20 @@
     }
   },
   "DATA_SCIENCE": {
-    "EV_RANGE_PREDECTION": {},
-    "FLEET_INSIGHT_BATTERY": {},
+    "EV_RANGE_PREDECTION": {
+      "DASHBOARD": {
+        "DATA_MANAGEMENT": "Gestión de Datos",
+        "EV_RANGE_PREDICTION": "Predicción del alcance de los vehículos eléctricos",
+        "RANGE_PREDICTION": "Predicción de rango",
+        "NEW_DATA": "NUEVOS DATOS",
+        "DATA_SCIENCE":"Ciencia de los Datos"
+      }
+    },
+    "FLEET_INSIGHT_BATTERY": {
+      "DASHBOARD":{
+        "DATA_SCIENCE":""
+      }
+    },
     "VEHICLE_INSIGHT_BATTERY": {},
     "LI_ION_BATTERY": {},
     "ELECTRIC_POWER_STEERING": {}
