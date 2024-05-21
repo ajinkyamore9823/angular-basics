@@ -1,20 +1,21 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <base-layout pageTitle="Package Repository Management" breadcrumb="Package Repository Management > Binary Files">
-  <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
-    <div style="position: relative;">
+  <div class="container-fluid py-4 px-5 prm-version-screen">
+    <div class="pos-rel">
 
-      <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
-        <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div class="sticky-btn-div">
+        <div class="sticky-btn-div-1">
           <ng-container *hasPermission="createFilePermission">
-            <app-button *ngIf = "createNewFile" style="margin-left: 10px;" (click)="onNewFileClicked()">+&nbsp;&nbsp;New File</app-button>
+            <app-button *ngIf="createNewFile" class="ml-10" (click)="onNewFileClicked()">+&nbsp;&nbsp;New
+              File</app-button>
           </ng-container>
         </div>
 
-        <tabs [tabs]='["Binary Files"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["Binary Files"]' class="prm-tabs"></tabs>
       </div>
 
       <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
+        <div class="top-row-heading">
 
           <div class="row-sb p-3  vcenter">
 
@@ -22,12 +23,12 @@
               Total {{totalPackage}} Binary Files
             </div>
 
-          <div class="search-wrapper mt-3">
-            <input class="search-input" placeholder="Search" type="search"
-                [(ngModel)]="searchQuery"
+            <div class="search-wrapper">
+              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
-            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-        </div></div>
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
+          </div>
 
           <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
             <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
@@ -35,28 +36,28 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2 style="font-family: 'Helvetica Neue';">Device Count</h2>
-                    <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
-                    <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                      [hidden]="!snav.opened" style="float: right; top: 0;">
+                    <h2 class="ff-Helvetica">Device Count</h2>
+                    <span class="toolbar-filler devices-count-span1"></span>
+                    <button mat-icon-button (click)="snav.toggle()"
+                      class="mat-icon-button sidenav-toggle-button right-btn" [hidden]="!snav.opened">
                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                     </button>
                   </div>
                   <mat-divider></mat-divider>
-                  <div class="row" style="display: inline-flex;width: 100%;">
+                  <div class="row inline-full-div">
                     <!-- <span>TITLE OF SIDENAV</span> -->
-                    <div class="col-md-12" style="padding-top: 1em;">
+                    <div class="col-md-12 padding-top-1em">
                       <label class="pckg-label">Packages Name</label>
                       <span class="pckg-span">{{packageName}}</span>
                     </div>
-                    <div class="col-md-12" style="padding-bottom: 2em;">
-                      <label class="pckg-label" style="margin-right: 30px;">Total Devices</label>
+                    <div class="col-md-12 padding-top-2em">
+                      <label class="pckg-label mr-30">Total Devices</label>
                       <span class="pckg-span">{{deviceData.length}}</span>
                     </div>
                   </div>
                 </div>
-                <div *ngIf="true" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
-                  <div *ngFor="let one of deviceData" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
+                <div *ngIf="true" class="row device-card-top-div" id="test2">
+                  <div *ngFor="let one of deviceData" class="col-md-3 mt-2 mb-2 device-card-inner-div">
                     <device-card [one]="one" [allowSelection]="false">
                     </device-card>
                   </div>
@@ -65,84 +66,73 @@
               </mat-nav-list>
             </mat-sidenav>
 
-            <mat-sidenav-content style="width: 100%;">
+            <mat-sidenav-content class="full-w">
 
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                      font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
-                      src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
+                    {{ displayedColumns[0] | uppercase}} &nbsp;
+                    <img class="pb-5px" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; cursor: pointer;"
-                       title="{{element[displayedColumns[0]]}}"> {{
+                    <div class="prm-mat-cell-div pointer-cur" title="{{element[displayedColumns[0]]}}"> {{
                       element[displayedColumns[0]] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
+                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
+                    {{ displayedColumns[1] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
+                    <div class="prm-table-mat-header-cell" title="{{element[displayedColumns[1]]}}"> {{
+                      element[displayedColumns[1]] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
+                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
+                    {{ displayedColumns[2] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-                      title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
+                    <div class="prm-mat-cell-div" title="{{element[displayedColumns[2]]}}"> {{
+                      element[displayedColumns[2]] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[3] | uppercase}}&nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[3])"
+                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
+                    {{ displayedColumns[3] | uppercase}}&nbsp; <img class="pb-5px" (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-                      title="{{element[displayedColumns[3]]}}"> {{ element[displayedColumns[3]] }}</div>
+                    <div class="prm-mat-cell-div" title="{{element[displayedColumns[3]]}}"> {{
+                      element[displayedColumns[3]] }}</div>
                   </mat-cell>
                 </ng-container>
 
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-                        font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
-                    <mat-icon style="display:none;cursor: pointer;" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
-                    <mat-icon class="custom-icon small-icon" style="cursor: pointer; width: 20px;" (click)="downloadPackage(element);">download</mat-icon>
+                  <mat-cell *matCellDef="let element" class="prm-mat-cell-div">
+                    <mat-icon (click)="snav.toggle();getDevicesWithPkgVersionId(element);"
+                      class="open-in-new">open_in_new</mat-icon>
+                    <mat-icon class="custom-icon small-icon download-icon"
+                      (click)="downloadPackage(element);">download</mat-icon>
                     <!-- <span class="custom-download-icon" (click)="downloadPackage(element);"><i class="fas fa-download"></i></span> -->
                   </mat-cell>
                 </ng-container>
 
-                <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+                <mat-header-row *matHeaderRowDef="displayedColumns" class="prm-mat-header-row">
                 </mat-header-row>
                 <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
-                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="padding: 0 1em;">
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
 
               </mat-table>
@@ -152,8 +142,7 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 no-record">No records found
           </h3>
 
 
@@ -162,15 +151,16 @@
             <!-- <div class="container"> -->
 
 
-              <div class="page-size-container">
-                <span class="page-size-title">Row per page</span>
-                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
-                  (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-                </app-dropdown>
-              </div>
+            <div class="page-size-container">
+              <span class="page-size-title">Row per page</span>
+              <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="row-per-page-drop" [options]="pageSizeOptions"
+                [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+              </app-dropdown>
+            </div>
             <!-- </div> -->
             <div class="px-3" *ngIf="PAGES > 1">
-              <pagination #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              <pagination #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                (afterPageSelected)="afterPageSelected($event)">
               </pagination>
             </div>
           </div>
@@ -180,5 +170,3 @@
     </div>
   </div>
 </base-layout>
-
-
