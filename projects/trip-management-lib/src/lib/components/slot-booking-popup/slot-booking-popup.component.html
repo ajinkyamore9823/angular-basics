@@ -1,18 +1,18 @@
 <div class="container1">
   <div class="header-text">
-    Triage System
+   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TRIAGE_SYSTEM'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="text">
-    Based on fault information most probable cause is Purge valve 90%
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BASED_ON'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="txt">
-    Additional - Service Action SA456 to be carried out on window lift system
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ADDITIONAL'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="text-style">
-    Below is workshop availability, please select to create repair order
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BELOW_TXT'|translate}}
   </div>
 
 
@@ -22,15 +22,15 @@
         height: 100%;
         color: #b0c4de;
         margin-top: 15px;">
-      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">1</span>
+      <span style="margin-left: 15px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span style="margin-left: 41px;">1</span>
     </div>
     <div style="width: 497px; height: 100%; margin-top: 21px">
-      <span style="color: white">LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
-        97665</span>
+      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LA_FLEET'|translate}}
+        </span>
     </div>
     <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">Monday 8th Jan <br />
-        Parts to be delivered</span>
+      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MONDAY'|translate}} <br />
+        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_DELIVEF'|translate}}</span>
     </div>
     <div style="width: 65px; height: 100%; margin-top: 15px">
       <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
@@ -41,15 +41,15 @@
       height: 54px;
       color: #b0c4de;
       margin-top: 15px;">
-      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">2</span>
+      <span style="margin-left: 15px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span style="margin-left: 41px;">2</span>
 
     </div>
     <div style="width: 497px; height: 38px; margin-top: 21px">
-      <span style="color: white">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
+      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.JOES'|translate}}
       </span>
     </div>
     <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">Friday 5th Jan <br />Parts available </span>
+      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FRIDAY'|translate}} <br />{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_AVAILABLE'|translate}} </span>
     </div>
     <div style="width: 65px; height: 54px; margin-top: 15px">
       <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
@@ -58,8 +58,8 @@
 
   <div style="text-align: right; margin-top: 20px">
     <div style="display: inline-block">
-      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button style="margin-left: 10px" (click)="onBtnClicked()">Submit</app-button>
+      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
+      <app-button style="margin-left: 10px" (click)="onBtnClicked()">{{'COMMON.SUBMIT'|translate}}</app-button>
     </div>
   </div>
 </div>

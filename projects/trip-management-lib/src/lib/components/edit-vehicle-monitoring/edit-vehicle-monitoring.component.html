@@ -1,4 +1,4 @@
-<base-layout pageTitle="Vehicle Management" breadcrumb="Vehicle Management > Vehicle monitoring > Edit Vehicle">
+<base-layout pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.VEHICLE_MANAGEMENT'|translate}}" breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.BREADCRUMB'|translate}}">
   <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation"  [formGroup]="newVehicleForm" (ngSubmit)='saveDevice()'>
@@ -6,8 +6,8 @@
        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="friendlyName" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Friendly
-                Name:</label>
+              <label for="friendlyName" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FRIENDLY_NAME'|translate}}
+                </label>
                 <input [(ngModel)]="selectedVehicle.friendlyName" placeholder="Enter Vehicle Freiendly Name" formControlName="friendlyName" id="friendlyName"
                 class="form-control" type="text" autocomplete="off" >
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
@@ -19,8 +19,8 @@
         <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="licenceNo" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Licence
-                Number:</label>
+              <label for="licenceNo" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.LICENCE_NUMBER'|translate}}
+                </label>
                 <input [(ngModel)]="selectedVehicle.licenceNo" placeholder="Enter Licence Number" formControlName="licenceNo" id="licenceNo"
                 class="form-control" type="text" autocomplete="off" >
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"

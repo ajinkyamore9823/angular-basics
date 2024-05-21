@@ -21,6 +21,7 @@ import { Message } from '@stomp/stompjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { HttpClient } from '@angular/common/http';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -28,6 +29,20 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
   styleUrls: ['./vehicle-monitoring.component.scss']
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
+
+  STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
+  TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
+  DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
+  ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
+  IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
+  VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
+  OTHERS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.OTHERS';
+  INVALID_DATE = 'COMMON.INVALID_DATE';
+  SELECT_FUTURE_DATE = 'COMMON.SELECT_FUTURE_DATE';
+  DOWNLOAD_COMPLETE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DOWNLOAD_COMPLETE';
+  CSV_DOWNLOAD_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.CSV_DOWNLOAD_SUCCESS';
+  DATA_NOT_FOUND = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DATA_NOT_FOUND';
+  NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA'
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -48,10 +63,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   showContents = false;
   loading: boolean = false;
   isDownloading: boolean = false;
-  filesTypes = ['ALL', 'Images', 'Videos', 'Others'];
+  filesTypes = [this.ALL, this.IMAGES, this.VIDEOS, this.OTHERS];
   listOptionsForFiles = {
     sortKeys: ['extractedFileName'],
-    sortLabels: ['Files'],
+    sortLabels: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.FILES'],
     list: [{}],
     onSelectItem: this.onSelectFileItem.bind(this),
     paginationEnabled: true
@@ -386,8 +401,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   editBtnColor = 'bg-dark';
   // selectedDevice: any;
   mainContentOptions = {
-    createBtn: 'Enable Tracking',
-    tabs: ['Status', 'Trips', 'Data'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
+    tabs: [this.STATUS, this.TRIPS, this.DATA],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -419,52 +434,52 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   @ViewChild('tabsComp') tabsComp: any
   deviceTypeOptions = [
     {
-      key: 'Trip Name',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
       value: 'Trip Name',
       selected: true
     },
     {
-      key: 'Distance in Km',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
       value: 'Distance in Km',
       selected: true
     },
     {
-      key: 'Duration in Hrs',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
       value: 'Duration in Hrs',
       selected: true
     },
     {
-      key: 'Avg Speed kph',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
       value: 'Avg Speed kph',
       selected: true
     },
     {
-      key: 'Status',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
       value: 'Status',
       selected: true
     },
     {
-      key: 'Start Time',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
       value: 'Start Time',
       selected: false
     },
     {
-      key: 'End Time',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
       value: 'End Time',
       selected: false
     },
   ];
   fromDateOptions = [
     {
-      keys: 'This week',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_WEEK',
       values: 'week'
     },
     {
-      keys: 'This month',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_MONTH',
       values: 'month'
     },
     {
-      keys: 'Today',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TODAY',
       values: 'today'
     }
   ];
@@ -530,7 +545,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private fleetResourceService: FleetResourceService,
-    private http: HttpClient) {
+    private http: HttpClient,
+    private translateService: TranslateService) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -563,7 +579,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       const vin = params.get('vin');
       // this.changeDetectorRef.detectChanges();
       this.intercom.setPersist('selectedVIN', vin)
-      this.activeSlide = 'Status';
+      this.activeSlide = this.STATUS;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
@@ -906,14 +922,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.selectedVehicle.licenceNo = respd.licenceNo
 
         });
-        if (this.activeSlide === 'Trips') {
+        if (this.activeSlide === this.TRIPS) {
           this.PAGES = 0;
           this.CURR_PAGE = 1;
-          this.afterTabSelected('Trips');
+          this.afterTabSelected(this.TRIPS);
         }
       });
 
-      if (this.activeSlide === 'Status') {
+      if (this.activeSlide === this.STATUS) {
         this.getVehicleCardsData(event);
         setTimeout(() => {
           this.loadVehicleLocationMap();
@@ -1017,13 +1033,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   showTripsTab() {
-    this.tabsComp.onClick('Trips');
+    this.tabsComp.onClick(this.TRIPS);
   }
 
   afterTabSelected(tab) {
     this.refreshCal();
     this.activeSlide = tab;
-    if (tab === 'Trips') {
+    if (tab === this.TRIPS) {
       this.getTripSessions();
       // this.getFaultCount();
       if (this.topicSubscription) {
@@ -1031,7 +1047,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }
       this.getTripSessions();
     }
-    else if (tab === 'Status') {
+    else if (tab === this.STATUS) {
       this.subscribeToVehicleLocation();
       this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {
@@ -1039,7 +1055,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
       }, 2000);
     }
-    else if (tab === 'Data') {
+    else if (tab === this.DATA) {
       this.getBlobFilesOfVehicle();
     }
   }
@@ -1071,7 +1087,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onFileTypeFilter(event) {
     let files = [];
     switch (event) {
-      case 'Images': {
+      case this.IMAGES: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1080,7 +1096,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'Videos': {
+      case this.VIDEOS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1089,7 +1105,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'ALL': {
+      case this.ALL: {
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
           list: this.blobFilesOfVehicle
@@ -1097,7 +1113,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'Others': {
+      case this.OTHERS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1229,11 +1245,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterFromDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_future_date = this.translateService.instant(this.SELECT_FUTURE_DATE);
+
     this.filesFromDate = date;
     if (this.filesFromDate > new Date()) {
       this.intercom.showToaster(
-        "Invalid date",
-        "Future date/time selected!\n Please select a valid start date!",
+        updated_invalid_date,
+        updated_select_future_date,
         TOASTER_TYPES.ERROR
       );
       this.filesFromDate = null;
@@ -1242,12 +1261,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterToDateSelected(date) {
-    
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_future_date = this.translateService.instant(this.SELECT_FUTURE_DATE);
     this.filesToDate = date;
     if (this.filesToDate > new Date()) {
       this.intercom.showToaster(
-        "Invalid date",
-        "Future date/time selected!\n Please select a valid end date!",
+        updated_invalid_date,
+        updated_select_future_date,
         TOASTER_TYPES.ERROR
       );
       this.filesToDate = null;
@@ -1299,7 +1319,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterSelectingTimePeriod(event) {
     this.getToFromDates(event);
-    this.afterTabSelected('Trips');
+    this.afterTabSelected(this.TRIPS);
 
   }
 
@@ -1340,6 +1360,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadTripDetails() {
+    const updated_download_complete = this.translateService.instant(this.DOWNLOAD_COMPLETE);
+    const updated_csv_download_success = this.translateService.instant(this.CSV_DOWNLOAD_SUCCESS);
+    const data_not_found = this.translateService.instant(this.DATA_NOT_FOUND);
+    const no_data = this.translateService.instant(this.NO_DATA);
+
     this.selectionCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(this.selectedVehicle.vehicleId).subscribe((resp: any) => {
       const headers = Object.keys(resp.content[0]).toString();
@@ -1351,14 +1376,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.startCSVDownload(csv); // Pass the csv data to the startCSVDownload function
       this.intercom
         .showToaster(
-          'Download Complete',
-          `The Trip Details of CSV file Download Successfully`,
+          updated_download_complete,
+          updated_csv_download_success,
           TOASTER_TYPES.SUCCESS);
     },
 
       (error: any) => {
-        this.intercom.showToaster('Data Not Found',
-          'Currently there is no data in Trip Details to download! Please try again later.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(data_not_found,
+          no_data, TOASTER_TYPES.ERROR);
       });
   }
 
@@ -1484,8 +1509,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   openConfirmPopup() {
     this.startDialogRef = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'Enable Tracking',
-        message: 'Do you want to track the selected device? Please click yes to proceed.',
+        title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
+        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_MESSAGE',
         subText: '',
         popupType: 'start'
       }
@@ -1504,8 +1529,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'Disable Tracking',
-        message: 'Do you want to stop the tracking? Please click yes to proceed.',
+        title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING',
+        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_MESSAGE',
         popupType: 'stop'
       }
     });
@@ -1541,7 +1566,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.dialog.open(SuccessPopupComponent, {
           data: {
             isError: true,
-            message: 'Vehicle active track session already exist.'
+            message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VEHICLE_ACTIVE'
           }
         });
       }

@@ -1,5 +1,5 @@
-<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="Vehicle Monitoring" id="setPgeWdt"
-  breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedVehicle"
+<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate}}" id="setPgeWdt"
+  breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}} > {{activeSlide | translate}}" [selectedDevice]="selectedVehicle"
   [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
 
   <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
@@ -7,7 +7,7 @@
 
       <ng-container *hasPermission="enableTrackingPermission">
         <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;" style="margin-left: 10px;"
-          class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
+          class="newBtn" (click)="openConfirmPopup();">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING'|translate}}</app-button>
       </ng-container>
 
     </div>
@@ -16,7 +16,7 @@
 
         <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
           style="margin-left: 10px;float: right;background-color: #E76C6C !important;" (click)="openStopConfirmPopup();"
-          [color]="'#E76C6C'">Disable Tracking</app-button>
+          [color]="'#E76C6C'">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING'|translate}}</app-button>
       </div>
     </ng-container>
     <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
@@ -26,7 +26,7 @@
   </div>
 
   <div class="tab-container" *ngIf="listOptions?.list?.length">
-    <ng-container *ngIf="activeSlide == 'Status'">
+    <ng-container *ngIf="activeSlide == STATUS">
       <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
         <div class="py-3" style="padding: right 50px;overflow-x: hidden;">
           <div class="upper-container" style="width:100% ; background: rgba(41, 61, 74, 0.457425);height: auto;">
@@ -46,7 +46,7 @@
                       style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{
@@ -58,14 +58,14 @@
                       style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Licence
-                          number</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LICENCE_NUMBER'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle?.licenceNo ? selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="onEditClicked()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">Edit</span>
+                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.EDIT'|translate}}</span>
                         </div>
                       </div>
                     </div>
@@ -73,15 +73,15 @@
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;    border-bottom: 1px solid #636465;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
-                          Trips</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL_TRIPS'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{ selectedVehicle? content.length : 0 }}</div>
                         <div style="text-align: end;margin-right: 20px;margin-top: -22px;">
                           <span (click)="showTripsTab()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">View
-                            Trips</span>
+                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_TRIPS'|translate}}
+                            </span>
                         </div>
                       </div>
                     </div>
@@ -89,8 +89,8 @@
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Vehicle
-                          Type</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICEL_TYPE'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{getVehicleType(selectedVehicle?.vin) }}</div>
@@ -103,7 +103,7 @@
                       style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle?.vin}}</div>
@@ -113,14 +113,14 @@
                       style="border-bottom: 1px solid #636465;width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Drivers</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DRIVERS'|translate}}</span>
                         <div style="display: -webkit-box;">
                           <div
                             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                             {{selectedVehicle? 5 : 0}}</div>
                           <span (click)="showTripsTab()"
-                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">View
-                            Trips</span>
+                            style="width: 70px;height: 20px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 16px;color: #C1D82F;margin-left: 150px;margin-top: 10px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_TRIPS'|translate}}
+                            </span>
                         </div>
                       </div>
                     </div>
@@ -128,7 +128,7 @@
                       style="width: 100%;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;border-bottom: 1px solid #636465;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Total
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}}
                           {{ 'Km' }}
                         </span>
                         <div
@@ -171,7 +171,7 @@
                           {{faultArray.length}}
                         </span>
                         <span class="sub-text-span">
-                          Active faults
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ACTIVE_FAULTS'|translate}}
                         </span>
                       </div>
 
@@ -207,7 +207,7 @@
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                              No active fault found.
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_ACTIVE_FAULTS'|translate}}
                             </span>
                           </div>
                         </div>
@@ -225,7 +225,7 @@
                           {{vehicleHealthStatus || 'GOOD'}}
                         </span>
                         <span class="sub-text-span">
-                          Vehicle Component Health
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_COMPONENT_HEALTH'|translate}}
                         </span>
                       </div>
 
@@ -244,7 +244,7 @@
                               {{item.type}}
                             </span>
                             <span class="sub-text-span">
-                              {{item.km}} KM remaining
+                              {{item.km}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.KM_REMAINING'|translate}}
                             </span>
                           </div>
 
@@ -259,7 +259,7 @@
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                              Vehicle health data not available.
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_HEALTH_NOT_FOUND'|translate}}
                             </span>
                           </div>
                         </div>
@@ -275,10 +275,10 @@
 
                       <div class="card-header-left">
                         <span class="text-span">
-                          Resolution
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RESOLUTION'|translate}}
                         </span>
                         <span class="sub-text-span">
-                          Vehicle Maintenance
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_MAINTAINANCE'|translate}}
                         </span>
                       </div>
 
@@ -303,13 +303,13 @@
                               </span>
 
                               <span *ngIf="!item.resolution[0]" class="text-span">
-                                please visit service station.
+                                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VISIT_SERVICE_STATION'|translate}}
                               </span>
                             </div>
 
                             <div>
                               <span class="schedule-now-span" (click)="openDialog()">
-                                Schedule Now
+                                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}
                               </span>
                             </div>
 
@@ -326,7 +326,7 @@
                         <div class="card-data-div">
                           <div class="card-header-left left-10">
                             <span class="text-span text-uppercase">
-                              No data found.
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_DATA_FOUND'|translate}}
                             </span>
                           </div>
                         </div>
@@ -352,7 +352,7 @@
         height: 100%;">
                   <div
                     style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px; cursor: pointer;">
-                    View Vehicles on Map </div>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_ON_MAP'|translate}}</div>
                   <div class="map-container-ota-group" style="padding-right:45px;">
                     <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
                   </div>
@@ -366,7 +366,7 @@
         border-radius: 8px;">
                   <div
                     style="padding:10px;font-family:'Roboto';font-style:normal;font-weight:400;font-size:16px;line-height:22px;align-items:center;text-align:center;letter-spacing:0.861588px;">
-                    Vehicle OTA updates</div>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_OTA_UPDATES'|translate}}</div>
                   <div style="border-bottom:1px solid rgba(109,110,112,0.4);">
                     <div class="row" style="margin: 10px;text-align: left;">
                       <div class="col-md-11" style="padding-left:0px;">
@@ -376,14 +376,14 @@
                         </div>
                         <div
                           style="margin-top:15px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                          Due in: 4500 {{'km'}}</div>
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_IN'|translate}}: 4500 {{'km'}}</div>
                         <div
                           style="margin-top:5px;width:244px;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 15px;color: #FFFFFF;opacity: 0.5;flex:none;order:2;align-self:stretch;flex-grow:0;">
-                          Due on: Aug 25, 2023</div>
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_ON'|translate}}: Aug 25, 2023</div>
                       </div>
                       <span
-                        style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;">Schedule
-                        Now</span>
+                        style="color: #C1D82F;font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;padding-left: 0px;margin-top: 10px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}
+                        </span>
                     </div>
                   </div>
                 </div>
@@ -394,7 +394,7 @@
       </div>
     </ng-container>
 
-    <ng-container *ngIf="activeSlide == 'Trips'">
+    <ng-container *ngIf="activeSlide == TRIPS">
       <div class="py-3" style="padding: right 50px;">
         <div class="upper-container col-md-12 " style="width:100%;height: 95px;background: #212C38;
       border-radius: 8px;">
@@ -403,7 +403,7 @@
               style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
               <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                 <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
+                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                   {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
@@ -416,8 +416,8 @@
               style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
               <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                 <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Registration
-                  No</span>
+                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.REGISTRATION_NO'|translate}}
+                  </span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                   {{selectedVehicle?.chassisNo}}</div>
@@ -429,7 +429,7 @@
               style="width: 324px;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
               <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                 <span
-                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
+                  style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIN'|translate}}</span>
                 <div
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                   {{selectedVehicle?.vin}}</div>
@@ -442,12 +442,12 @@
       <div class="py-3" style="padding: right 50px;display: none;">
         <div
           style="display: flex;flex-direction: row;align-items: center;padding: 0px;gap: 16px;width: 923px;height: 48px;">
-          <span> View trips for</span>
+          <span> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIEW_TRIPS_FOR'|translate}}</span>
           <!-- <app-select-search [dropdownName]="'This week'" id="tripDrowpdown" style="margin-top: 15px;width: 165px;
   height: 48px;" [options]="fromDateOptions" [key]="'key'" [label]="'key'"
           (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu" [value]="'value'"></app-select-search> -->
 
-          <app-select-search class="filterSelect" [dropdownName]="'This week'" style="margin-top: 15px;width: 165px;
+          <app-select-search class="filterSelect" [dropdownName]="'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_WEEK'" style="margin-top: 15px;width: 165px;
           height: 48px;" [options]="fromDateOptions" [key]="'keys'" [isSelectAll]="false" [valueKey]="'values'"
             (afterSelected)="afterSelectingTimePeriod($event)" [value]="'week'" [isSearch]="true" [isCheckbox]="false">
           </app-select-search>
@@ -455,7 +455,7 @@
           <span
             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;opacity: 0.5;margin-left:30px;">{{this.fromDate
             | date: 'MM/dd/YYYY'}}
-            to {{this.toDate | date: 'MM/dd/YYYY'}}</span>
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TO'|translate}} {{this.toDate | date: 'MM/dd/YYYY'}}</span>
         </div>
       </div>
 
@@ -468,7 +468,7 @@
                 style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;padding-left: 25px;">
                 {{content.length}}</div>
               <span
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">Trips</span>
+                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIPS'|translate}}</span>
               <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
                 src="assets\img\icon\Trip.svg" alt="">
             </div>
@@ -480,7 +480,7 @@
                 style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;padding-left: 25px;">
                 0</div>
               <span
-                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">Alerts</span>
+                style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;padding-left: 25px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.ALERTS'|translate}}</span>
               <img style="width: 54px;height: 54px;margin-top: -26px;margin-left: 100px;" class="img-resize"
                 src="assets\img\icon\Alert.svg" alt="">
             </div>
@@ -556,13 +556,13 @@
               font-style: normal;
               font-weight: 500;
               font-size: 24px;
-              line-height: 24px;">Trip Overview</div>
+              line-height: 24px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_OVERVIEW'|translate}}</div>
                     <app-button style="margin-left: 10px;float: right;" class="newBtn" [isDisabled]="false"
-                      (click)="redirectToTripDetails();">Trip
-                      Details</app-button>
+                      (click)="redirectToTripDetails();">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_DETAILS'|translate}}
+                      </app-button>
                     <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn"
                       style="margin-left: 10px;float: right;background-color: #E76C6C !important;"
-                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking</app-button>
+                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISABLE_TRACKING'|translate}}</app-button>
                   </div>
                   <!-- <tabs [tabs]='subContentOptions.tabs' [mainContentOptions]="subContentOptions"
                 (afterTabSelected)="afterDrawerTabSelected($event)"></tabs> -->
@@ -577,7 +577,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Model</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
@@ -591,8 +591,8 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Registration
-                          No</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.REGISTRATION_NO'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle?.chassisNo}}</div>
@@ -605,7 +605,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">VIN</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIN'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedVehicle?.vin}}</div>
@@ -620,7 +620,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Driver</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DRIVER'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedTripDetails['Driver Name']}}</div>
@@ -633,7 +633,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Distance</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{ uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</div>
@@ -646,7 +646,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Duration</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedTripDetails['Duration in Hrs']}} {{"hr"}}</div>
@@ -661,8 +661,8 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Tripped
-                          on</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIPPED_ON'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedTripDetails['Start Time'] }}</div>
@@ -675,7 +675,7 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Status</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'|translate}}</span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{ selectedTripDetails.Status || '-' }}</div>
@@ -688,8 +688,8 @@
                       style="border-bottom: 1px solid #636465;height: 94px;padding: 15px;text-align: center;gap: 0px;padding: 0px;">
                       <div style="padding-top: 20px;text-align: left;margin-left: 35px;">
                         <span
-                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">Overall
-                          Trip Score</span>
+                          style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 14px;line-height: 18px;color: #FFFFFF;opacity: 0.5;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.OVERALL_TRIP_SCORE'|translate}}
+                          </span>
                         <div
                           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 24px;color: #FFFFFF;">
                           {{selectedTripDetails['Trip Score'] !== null? selectedTripDetails['Trip Score'] : '-'}}</div>
@@ -707,7 +707,7 @@
 
                       <div class="label-value-div">
                         <span class="trip-value">0</span>
-                        <span class="trip-label">Stops</span>
+                        <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STOPS'|translate}}</span>
                       </div>
 
                       <div>
@@ -722,7 +722,7 @@
 
                       <div class="label-value-div">
                         <span class="trip-value">{{selectedTripDetails.Alerts || 0}}</span>
-                        <span class="trip-label">Alerts</span>
+                        <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.ALERTS'|translate}}</span>
                       </div>
 
                       <div>
@@ -737,7 +737,7 @@
 
                       <div class="label-value-div">
                         <span class="trip-value">{{selectedTripDetails['Avg Speed kph'] || '-'}}</span>
-                        <span class="trip-label">Avg speed</span>
+                        <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED'|translate}}</span>
                       </div>
 
                       <div>
@@ -756,7 +756,7 @@
                   style="width:100%;height: 323px;border-radius: 8px;margin-top:20px">
                   <div
                     style="width: 100%;height: 24px;text-align: center;padding: 30px;background: #212C38;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;padding-bottom: 50px;padding-top: 25px;">
-                    No location data found for this trip.</div>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_LOCATION_DATA'|translate}}</div>
                 </div>
                 <div *ngIf="routeArr.length>0" class="upper-container"
                   style="width:100%;height: 323px;border-radius: 8px;">
@@ -769,7 +769,7 @@
                   style="width:100%;height: 100%;border-radius: 8px;    background: #202e38;">
                   <div
                     style="border-bottom: 1px solid rgba(109, 110, 112, 0.4);padding: 24px;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;">
-                    Speed Graph and Events </div>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.SPEED_GRAPH_EVENTS'|translate}} </div>
                   <div>
                     <ngx-charts-area-chart #chart [view]="view" [scheme]="colorScheme" [results]="fSpeedArr"
                       [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
@@ -824,7 +824,7 @@
               <div style="display: inline-flex;width: 100%;">
                 <span
                   style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 24px;line-height: 30px;color: #FFFFFF;padding:15px;width: 80%;">
-                  Showing {{content.length}} Trip </span>
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.SHOWING'|translate}} {{content.length}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP'|translate}} </span>
 
               </div>
               <div style="display: inline-flex;width: 100%;">
@@ -832,7 +832,7 @@
                   (afterSearch)="afterSearch($event)"
                   style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 79%;font-family: 'Helvetica Neue';font-size: 16px;">
                 </searchbar>
-                <app-select-search [dropdownName]="'Column View'" id="tripDrowpdown"
+                <app-select-search [dropdownName]="'COMMON.COLUMN_VIEW'" id="tripDrowpdown"
                   style="width: 165px;height: 48px;text-align: -webkit-right;margin-right: 15px;padding:0.6em;padding-left:0px;"
                   [options]="deviceTypeOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'key'"
                   (afterSelected)="afterSelectingColumns($event)" [value]="" [isSearch]="true" [isCheckbox]="true"
@@ -841,7 +841,7 @@
                 <button class="button" style="background: #202b37!important;
                 border: 1px solid #6d6e70!important;cursor: pointer;text-align:-webkit-left ;padding-left: 1.2em;
                 border-radius: 4px!important;margin-top: 0.6em;font-size: 16px;font-family: Helvetica Neue"
-                  (click)="downloadTripDetails();">Download
+                  (click)="downloadTripDetails();">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DOWNLOAD'|translate}}
                   <mat-icon style=" width: 72px; color: rgb(123, 123, 123);
                 padding-left: 40px;padding-top:7px;position: absolute;right: 2em;">download</mat-icon>
                 </button>
@@ -856,11 +856,11 @@
                     <ng-container *ngFor="let col of selectedCols" [matColumnDef]="col">
                       <mat-header-cell *matHeaderCellDef
                         style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                        <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">{{ col | translate}} &nbsp;
                         </div>
-                        <div *ngIf="col == 'Distance in Km'">{{ col | uppercase}}
+                        <div *ngIf="col == 'Distance in Km'">{{ col | translate}}
                           &nbsp;</div>
-                        <div *ngIf="col == 'Avg Speed kph'">{{ col | uppercase}} &nbsp;
+                        <div *ngIf="col == 'Avg Speed kph'">{{ col | translate}} &nbsp;
                         </div>
                         <img *ngIf="col !== ' '" (click)="sort(col)" src="assets/img/sort.svg"
                           style="width: auto;height: auto;" />
@@ -1022,7 +1022,7 @@
                 <ng-template #showElse>
                   <div class="p-1"
                     style="align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';margin-left:20px;">
-                    No records found
+                    {{'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND'|translate}}
                   </div>
                 </ng-template>
               </div>
@@ -1041,12 +1041,12 @@
       </div>
     </ng-container>
 
-    <ng-container *ngIf="activeSlide == 'Data'">
+    <ng-container *ngIf="activeSlide == DATA">
 
       <div style="padding-left: 10px;">
         <div class="row">
           <div class="col-md-4">
-            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="ALL" ></app-dropdown>
+            <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL'|translate}}" ></app-dropdown>
           </div>
           <div class="col-md-3">
             <div>
@@ -1061,7 +1061,7 @@
                 ">
                 <div>
                   <span *ngIf="filesFromDate">{{ filesFromDate | date : "MMM d, y, h:mm:ss a" }}</span>
-                  <span *ngIf="!filesFromDate">Start Date</span>
+                  <span *ngIf="!filesFromDate">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.START_DATE'|translate}}</span>
                 </div>
                 <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
               </div>
@@ -1087,7 +1087,7 @@
                 ">
                 <div>
                   <span *ngIf="filesToDate">{{ filesToDate | date : "MMM d, y, h:mm:ss a" }}</span>
-                  <span *ngIf="!filesToDate">End Date</span>
+                  <span *ngIf="!filesToDate">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.END_DATE'|translate}}</span>
                 </div>
                 <img src="assets/img/calender.svg" style="width: auto;height: auto;" alt="" />
               </div>
@@ -1125,7 +1125,7 @@
                   (loadedmetadata)="onImageOrVideoLoad()">
                   <source [src]="selectedBlobFileUrl" type="video/mp4">
                   <source [src]="selectedBlobFileUrl" type="video/mkv">
-                  Your browser does not support the video tag.
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.BROWSER_WARNING'|translate}}
                 </video>
               </div>
             </div>
@@ -1134,11 +1134,11 @@
                 (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)"
                 style="background-color: var(--primary);">
                 <span *ngIf="!isDownloading">
-                  Download
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.DOWNLOAD'|translate}}
                 </span>
                 <span *ngIf="isDownloading">
                   <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                  Downloading...
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.DOWNLOADING'|translate}}
                 </span>
               </button>
             </div>
