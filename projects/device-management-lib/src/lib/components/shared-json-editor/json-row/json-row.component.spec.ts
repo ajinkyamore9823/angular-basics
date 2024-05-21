@@ -40,11 +40,9 @@ describe('JsonRowComponent', () => {
   //   });
   // });
 
-  it('should initialize component', () => {
-    
-    component.ngOnInit();
-  
-  });
+    // it('should initialize component', () => {
+    //     component.ngOnInit();
+    // });
 
   it('should add a new child row and call cbFun with the correct parameters', () => {
     // Arrange

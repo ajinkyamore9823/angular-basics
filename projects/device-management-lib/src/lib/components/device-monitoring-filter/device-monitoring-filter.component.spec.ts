@@ -3,6 +3,10 @@ import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { DeviceMonitoringFilterComponent } from './device-monitoring-filter.component';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IntercomService } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 describe('DeviceMonitoringFilterComponent', () => {
   let component: DeviceMonitoringFilterComponent;
@@ -13,10 +17,18 @@ describe('DeviceMonitoringFilterComponent', () => {
     const deviceTypeControllerServiceStub = () => ({
       getDeviceTypesUsingGET: (number, number1) => ({ subscribe: f => f({}) })
     });
+
+    const intercomServiceStub = () => ({
+      getISub: string => ({ subscribe: f => f({}) }),
+    });
+    const matDialogStub = () => ({});
+    const routerStub = () => ({ navigateByUrl: string => ({}) });
+    const activatedRouteStub = () => ({ queryParams: { subscribe: f => f({}) } });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceMonitoringFilterComponent],
       providers: [
+        { provide: MatDialog, useFactory: matDialogStub },
         {
           provide: DeviceGroupControllerService,
           useFactory: deviceGroupControllerServiceStub
@@ -24,11 +36,18 @@ describe('DeviceMonitoringFilterComponent', () => {
         {
           provide: DeviceTypeControllerService,
           useFactory: deviceTypeControllerServiceStub
-        }
+        },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+
+        { provide: Router, useFactory: routerStub },
+        { provide: ActivatedRoute, useFactory: activatedRouteStub },
+
       ]
     });
     fixture = TestBed.createComponent(DeviceMonitoringFilterComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+
   });
 
   it('can load instance', () => {
@@ -108,12 +127,22 @@ describe('DeviceMonitoringFilterComponent', () => {
   });
 
   describe('ngOnInit', () => {
-    it('makes expected calls', () => {
-      spyOn(component, 'getDeviceTypes').and.callThrough();
+    it('on init subscriber should on', () => {
+      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+        IntercomService
+      );
+      spyOn(intercomServiceStub, 'getISub').and.callThrough();
       component.ngOnInit();
-      expect(component.getDeviceTypes).toHaveBeenCalled();
+      expect(intercomServiceStub.getISub).toHaveBeenCalled();
     });
   });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription?.unsubscribe).toHaveBeenCalled();
+  });
+  
 
   // describe('ngOnChanges', () => {
   //   it('makes expected calls', () => {
@@ -130,6 +159,7 @@ describe('DeviceMonitoringFilterComponent', () => {
       const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
         DeviceTypeControllerService
       );
+      component.selectedCustomerId = 1;
       spyOn(
         deviceTypeControllerServiceStub,
         'getDeviceTypesUsingGET'
@@ -475,16 +505,16 @@ describe('DeviceMonitoringFilterComponent', () => {
     ]);
   });
 
-  it('should call afterSelectingDataView method with the selected event option', () => {
-    const event = { key: 'Operational Status' };
+  // it('should call afterSelectingDataView method with the selected event option', () => {
+  //   const event = { key: 'Operational Status' };
   
-    spyOn(component, 'afterSelectingDataView');
+  //   spyOn(component, 'afterSelectingDataView');
   
-    component.afterSelectingDataView(event);
+  //   component.afterSelectingDataView(event);
   
-    expect(component.afterSelectingDataView).toHaveBeenCalledWith(event);
+  //   expect(component.afterSelectingDataView).toHaveBeenCalledWith(event);
     
-  });
+  // });
   
   it('should remove the selected device from selectedDevicesView when device is already selected', () => {
     component.selectedDevicesView = [

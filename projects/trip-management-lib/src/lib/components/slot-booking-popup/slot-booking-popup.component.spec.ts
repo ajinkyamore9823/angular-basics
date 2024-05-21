@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { SlotBookingPopupComponent } from './slot-booking-popup.component';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 describe('SlotBookingPopupComponent', () => {
   let component: SlotBookingPopupComponent;
@@ -8,7 +8,12 @@ describe('SlotBookingPopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SlotBookingPopupComponent ]
+      declarations: [ SlotBookingPopupComponent ],
+      imports: [MatDialogModule],
+      providers: [
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MatDialogRef, useValue: {} },
+      ],
     })
     .compileComponents();
   });

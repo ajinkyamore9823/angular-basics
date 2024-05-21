@@ -11,6 +11,7 @@ import { By } from '@angular/platform-browser';
 import { Validators } from '@angular/forms';
 import { AbstractControl } from '@angular/forms';
 import { of, throwError } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
 
 describe('LoginComponent', () => {
   let component: LoginComponent;
@@ -22,10 +23,12 @@ describe('LoginComponent', () => {
   let authService: jasmine.SpyObj<AuthenticationService>;
   let router: jasmine.SpyObj<Router>;
   const user = { username: 'sandeep', password: 'Qwert@1234' };
+  let dialog: jasmine.SpyObj<MatDialog>;
 
   beforeEach(() => {
     const authSpy = jasmine.createSpyObj('AuthenticationService', ['signIn']);
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    dialog = jasmine.createSpyObj('MatDialog', ['open']);
     const localStorageServiceStub = () => ({});
     const errorHandlingServiceStub = () => ({});
     const cryptoServiceServiceStub = () => ({
@@ -48,7 +51,8 @@ describe('LoginComponent', () => {
           provide: AuthenticationService,
           useFactory: authenticationServiceStub
         },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        { provide: MatDialog, useValue: dialog }
       ]
     });
     spyOn(LoginComponent.prototype, 'initForm');
@@ -254,7 +258,7 @@ describe('LoginComponent', () => {
     await component.login();
 
     expect(authService.signIn).toHaveBeenCalledWith('testuser', 'password');
-    expect(router.navigate).toHaveBeenCalledWith(['screens']);
+    expect(router.navigate).toHaveBeenCalledWith(['screens/fleet-mgmt/fleet-overview']);
   });
 
   it('should display error message on failed login', async () => {

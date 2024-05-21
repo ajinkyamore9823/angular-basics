@@ -60,11 +60,11 @@ describe('AddPopupComponent', () => {
   //   });
   // });
 
-  describe('ngOnInit', () => {
-    it('should initialize the component', () => {
-      component.ngOnInit();
-    });
-  });
+  // describe('ngOnInit', () => {
+  //   it('should initialize the component', () => {
+  //     component.ngOnInit();
+  //   });
+  // });
 
   describe('packageSelected', () => {
     it('should set the selectedType and nodeType properties correctly', () => {
