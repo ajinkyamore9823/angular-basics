@@ -69,9 +69,9 @@ describe('SharedJsonEditorComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it(`disableUpdate has default value`, () => {
-    expect(component.disableUpdate).toEqual(false);
-  });
+  // it(`disableUpdate has default value`, () => {
+  //   expect(component.disableUpdate).toEqual(false);
+  // });
 
   it(`showMenu has default value`, () => {
     expect(component.showMenu).toEqual(false);

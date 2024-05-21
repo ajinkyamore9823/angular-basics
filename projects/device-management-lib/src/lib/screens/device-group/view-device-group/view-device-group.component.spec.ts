@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angul
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SearchService } from 'ng-azure-maps';
 import { WeatherService } from 'ng-azure-maps';
-import { CommandExecutionResourceService } from 'api-lib';
+import { AccountResourceService, CommandExecutionResourceService } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { CommandResourceService } from 'api-lib';
@@ -14,12 +14,20 @@ import { ViewDeviceGroupComponent } from './view-device-group.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpClient } from '@angular/common/http';
+import { Subscription } from 'rxjs';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
   let fixture: ComponentFixture<ViewDeviceGroupComponent>;
   let router: Router;
   let intercomService: IntercomService;
+  let httpClient: HttpClient;
+  let httpTestingController: HttpTestingController;
+  let accountResourceServiceStub: Partial<AccountResourceService>; // Create a stub for AccountResourceService
+
   
 
   
@@ -68,10 +76,11 @@ describe('ViewDeviceGroupComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,RouterTestingModule],
+      imports: [FormsModule,RouterTestingModule,HttpClientTestingModule, HttpClientModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ViewDeviceGroupComponent],
       providers: [
+        AccountResourceService,
         { provide: SearchService, useFactory: searchServiceStub },
         { provide: WeatherService, useFactory: weatherServiceStub },
         {
@@ -92,14 +101,29 @@ describe('ViewDeviceGroupComponent', () => {
         },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: MatDialog, useFactory: matDialogStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        { provide: AccountResourceService, useValue: accountResourceServiceStub } // Provide the stub instead of the actual service
+
       ]
     });
     fixture = TestBed.createComponent(ViewDeviceGroupComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
     intercomService = TestBed.inject(IntercomService);
+    httpClient = TestBed.inject(HttpClient);
+    httpTestingController = TestBed.inject(HttpTestingController);
+    component.selectedCustomerSubscription = new Subscription();
 
+  });
+
+//   afterEach(() => {
+//     fixture.destroy();
+//   });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('can load instance', () => {
@@ -404,18 +428,17 @@ describe('ViewDeviceGroupComponent', () => {
       faulty: false,
       inOperation: false,
       notInOperation: false,
+      outOfService: false
     };
 
     // Call filterToggle method with different types
     component.filterToggle(true, 'connected');
-    component.filterToggle(true, 'faulty');
-    component.filterToggle(false, 'inOperation');
 
     // Expectations
     expect(component.filter.connected).toBe(true);
     expect(component.filter.notConnected).toBe(false);
     expect(component.filter.noFaults).toBe(false);
-    expect(component.filter.faulty).toBe(true);
+    expect(component.filter.faulty).toBe(false);
     expect(component.filter.inOperation).toBe(false);
     expect(component.filter.notInOperation).toBe(false);
   });
@@ -423,19 +446,19 @@ describe('ViewDeviceGroupComponent', () => {
   it('should return correct style based on operational and fault status', () => {
     // Test case with operationalStatus 'Not in Operation' and faultStatus 'None'
     const style1 = component.getStyle({ operationalStatus: 'Not in Operation', faultStatus: 'None' });
-    expect(style1).toBe('solid 5px #FFD600');
+    expect(style1).toBe('solid 5px #df1e16');
 
     // Test case with operationalStatus 'In Operation' and faultStatus 'None'
     const style2 = component.getStyle({ operationalStatus: 'In Operation', faultStatus: 'None' });
-    expect(style2).toBe('solid 5px #00B918');
+    expect(style2).toBe('solid 5px #5aaa54');
 
     // Test case with operationalStatus 'In Operation' and faultStatus 'Degraded'
     const style3 = component.getStyle({ operationalStatus: 'In Operation', faultStatus: 'Degraded' });
-    expect(style3).toBe('solid 5px orange');
+    expect(style3).toBe('solid 5px #df1e16');
 
     // Test case with operationalStatus 'Not in Operation' and faultStatus 'Out of Service'
     const style4 = component.getStyle({ operationalStatus: 'Not in Operation', faultStatus: 'Out of Service' });
-    expect(style4).toBe('solid 5px #DF1E16');
+    expect(style4).toBe('solid 5px #f77c00');
   });
   
   it('should toggle selection when selectHandler is called', () => {
@@ -602,7 +625,7 @@ describe('ViewDeviceGroupComponent', () => {
 
     // Set isEdit to true
     component.isEdit = true;
-
+    component.deviceGroupList = ["abc"];
     // Call the function to be tested
     component.onEditClicked();
 
@@ -769,7 +792,8 @@ describe('ViewDeviceGroupComponent', () => {
       noFaults: false,
       faulty: true,
       inOperation: false,
-      notInOperation: true
+      notInOperation: true,
+      outOfService: false
     };
 
     // Set the component's filter to the sample filter

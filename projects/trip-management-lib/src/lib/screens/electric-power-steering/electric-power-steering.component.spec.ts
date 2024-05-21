@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ElectricPowerSteeringComponent } from './electric-power-steering.component';
+import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('ElectricPowerSteeringComponent', () => {
   let component: ElectricPowerSteeringComponent;
@@ -8,7 +10,8 @@ describe('ElectricPowerSteeringComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ElectricPowerSteeringComponent ]
+      declarations: [ ElectricPowerSteeringComponent ],
+      imports: [ RouterTestingModule ,HttpClientModule]
     })
     .compileComponents();
   });

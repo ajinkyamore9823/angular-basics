@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FaultsDetailsComponent } from './faults-details.component';
+import { DriverScoreControllerService } from 'api-lib';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('FaultsDetailsComponent', () => {
   let component: FaultsDetailsComponent;
@@ -8,7 +10,9 @@ describe('FaultsDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FaultsDetailsComponent ]
+      declarations: [ FaultsDetailsComponent ],
+      providers: [DriverScoreControllerService],
+      imports: [ HttpClientTestingModule ], 
     })
     .compileComponents();
   });

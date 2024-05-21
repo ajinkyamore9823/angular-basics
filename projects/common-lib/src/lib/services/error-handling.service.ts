@@ -66,6 +66,7 @@ export class ErrorHandlingService {
     const alphaPattern = '/^[a-zA-Z]+$/';
     const alphaPattern2 = '/^[a-zA-Z ]+$/';
     const firstAlphanumericPattern = '/^(?=[a-zA-Z0-9])([a-zA-Z0-9]+[a-zA-Z0-9])?$/';
+    const startAlphanumericSpace = '/^(?! )[A-Za-z0-9 ]*$/'
     const alphaSpaceDotDashAmpersand = '/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/';
     const alphaDotDashUnderscore = '/^(?=[a-zA-Z0-9])([-._a-zA-Z0-9]+[a-zA-Z0-9])?$/';
     const alphaSpaceDotDashAmpersandUnderscore = '/^([-. &_a-zA-Z0-9])+$/';
@@ -113,6 +114,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'only letters, numbers, spaces & "-"';
       } else if (pattern.requiredPattern === alphaNumericSpacePattern) {
         returnValue.getErrorMsg = 'only letters, numbers & spaces';
+      } else if (pattern.requiredPattern === startAlphanumericSpace) {
+        returnValue.getErrorMsg = 'Must contain Alphanumeric characters';
       } else if (pattern.requiredPattern === contactNoPattern) {
         returnValue.getErrorMsg = 'only "+", numbers & spaces';
       } else if (pattern.requiredPattern === alphaNumericHyphenSpecialLettersPattern) {

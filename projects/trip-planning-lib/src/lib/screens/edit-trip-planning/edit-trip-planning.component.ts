@@ -225,6 +225,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
           let successMessage = 'Vehicle driver changed successfully !';
           this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
+          this.enableUpdateButton = false;
 
         }, (err) => {
           let title = 'Change driver Failed';

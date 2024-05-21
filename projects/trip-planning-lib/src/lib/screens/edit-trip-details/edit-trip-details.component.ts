@@ -27,8 +27,8 @@ export class EditTripDetailsComponent implements OnInit {
   public allGeofenceMap: Atlas.Map;
   public isFindBtnClick = false;
   public showCalForEndDate = false;
-  public isCompValid: boolean = false;
-  public isCompValidReturn = false;
+  public isCompValid: boolean = true;
+  public isCompValidReturn = true;
   public filterCarType = false;
   public isListView: boolean = true;
   public totalDataSize;
@@ -95,7 +95,7 @@ export class EditTripDetailsComponent implements OnInit {
 
   public createForm() {
     this.vehicleForm = this.formBuilder.group({
-      tripName: [{ value: "", disabled: true }, Validators.required],
+      tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
@@ -146,10 +146,12 @@ export class EditTripDetailsComponent implements OnInit {
 
   public showFromCalendar() {
     this.showCal = !this.showCal;
+    this.showCalForEndDate = false;
   }
 
   public showFromCalendarForReturn() {
     this.showCalForEndDate = !this.showCalForEndDate;
+    this.showCal = false;
   }
 
   public afterDateSelected(date) {
@@ -183,7 +185,9 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   checkValidation() {
-
+    if (!this.isDatesValid()) {
+      return; 
+  }
     // return true for breaking the API call
 
     // location validation
@@ -218,6 +222,18 @@ export class EditTripDetailsComponent implements OnInit {
 
     return false;
   }
+
+  isDatesValid() {
+   
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+        
+        const errorMessage = 'Error!';
+        const desc = 'Please select valid start and end dates.';
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
@@ -431,6 +447,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.allGeofenceMap.events.add('mouseover', markers, () => {
       markers.togglePopup();
     });
+    this.allGeofenceMap.events.add('mouseleave', markers, () => {
+      markers.togglePopup();
+    });
     this.allGeofenceMap.markers.add(markers);
   }
 
@@ -448,8 +467,10 @@ export class EditTripDetailsComponent implements OnInit {
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
     let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start Location'
     });
     let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
     });
 
     // Add stops with labels
@@ -531,6 +552,11 @@ export class EditTripDetailsComponent implements OnInit {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
+
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
+      return; 
+  }
 
     let destArray = this.stopsArr.map(stop => ({
       lat: stop.position.lat,
@@ -652,6 +678,11 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   onStopSelect(item,ind) {
+    const existingStop = this.stopsArr.find(stop => stop.name === item.name);
+    if (existingStop) {
+        this.intercom.showToaster('Error!',  'Stop name already exists.', TOASTER_TYPES.ERROR);
+        return; 
+    }
     this.stopsArr[ind]=item;
     if(this.isMapView){
       this.loadAllGeofenceMap();
@@ -679,5 +710,11 @@ export class EditTripDetailsComponent implements OnInit {
     if(this.isMapView){
       this.loadAllGeofenceMap();
     }
+  }
+
+  clearInputField(field) {
+    this.vehicleForm.get(field).reset();
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
   }
 }

@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FaultResolutionPopupComponent } from './fault-resolution-popup.component';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+
+class MatDialogRefMock {
+  close() {}
+}
 
 describe('FaultResolutionPopupComponent', () => {
   let component: FaultResolutionPopupComponent;
@@ -8,7 +13,10 @@ describe('FaultResolutionPopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FaultResolutionPopupComponent ]
+      imports: [MatDialogModule],
+      declarations: [FaultResolutionPopupComponent],
+      providers: [{ provide: MatDialogRef, useClass: MatDialogRefMock },
+      { provide: MAT_DIALOG_DATA, useValue: {} }]
     })
     .compileComponents();
   });
@@ -20,6 +28,6 @@ describe('FaultResolutionPopupComponent', () => {
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+  expect(component).toBeTruthy();
   });
 });

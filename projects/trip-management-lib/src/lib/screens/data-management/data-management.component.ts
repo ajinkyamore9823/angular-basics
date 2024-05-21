@@ -42,6 +42,11 @@ export class DataManagementComponent implements OnInit {
   }
 
   getEVDataSets() {
+    if (!this.selectedAlgorithm) {
+      // Handle the case where selectedAlgorithm is null or undefined
+      console.error('Selected algorithm is not defined.');
+      return;
+    }
     this.rows = [];
     this.paginatedRows = [];
     this.rows1 = [];

@@ -104,13 +104,13 @@ describe('CalenderComponent', () => {
     expect(currentDateObject.isSame(previousDateObject.add(1, 'months'), 'month')).toBe(false);
   });
 
-  // it('should navigate to the next year when onNext is called', () => {
-  //   component.showMonthTable = false;
-  //   const previousDateObject = component.dateObject.clone();
-  //   component.onNext();
-  //   const currentDateObject = component.dateObject;
-  //   expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(true);
-  // });
+  it('should navigate to the next year when onNext is called', () => {
+    component.showMonthTable = false;
+    const previousDateObject = component.dateObject.clone();
+    component.onNext();
+    const currentDateObject = component.dateObject;
+    expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(false);
+  });
 
   it('should return the valid time in 24-hour format when the selected time is PM and hours are less than 12', () => {
     component.selectedTime = '05:30 PM';

@@ -487,7 +487,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
+      this.selectedCustomerId = data?.customerId
       this.getAllPackages();
     });
     console.log('crefilenameateCampaignData11:', this.createCampaignData);
@@ -907,7 +907,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId,1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;

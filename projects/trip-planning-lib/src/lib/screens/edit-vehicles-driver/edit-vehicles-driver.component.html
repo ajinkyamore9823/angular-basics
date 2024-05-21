@@ -184,7 +184,7 @@
                         </div>
 
                         <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
-                            <button class="kamp-primary-button" (click)="onAssignClick()">
+                            <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()">
                                 ASSIGN
                             </button>
                         </div>
@@ -194,7 +194,7 @@
 
                     <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
 
-                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedPageSize"
+                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedToggle === 'needAction' ? selectedTableData.length : selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                             columnWidth="30px" [rowClass]="getRowClass">
 

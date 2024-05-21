@@ -73,7 +73,7 @@
                     </small>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;">
+                  <div class="col-3" style="align-self: flex-start; position: relative;">
                     <div class="flex-row">
                       <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
 
@@ -112,15 +112,15 @@
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;
                                                 position: absolute;
-                                                left: 43vw;
-                                                top: 32vh;
+                                                left: 10px;
+                                                top: 80px;
                                                 z-index: 10000;
                                               ">
                       </calender>
                     </div>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;">
+                  <div class="col-3" style="align-self: flex-start;position: relative;">
                     <div class="flex-row">
                       <label class="row-title">End route date & time <span class="required-fields">*</span></label>
 
@@ -159,8 +159,8 @@
                         description="Are you sure for selecting the trip date & time for trip?" style="
                                                 display: block;
                                                 position: absolute;
-                                                left: 43vw;
-                                                top: 32vh;
+                                                left: 0;
+                                                top: 80px;
                                                 z-index: 10000;
                                               ">
                       </calender>
@@ -176,6 +176,9 @@
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                       <input placeholder="Select Location" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
                         class="location-input-container" />
+                        <span class="clear-field-icon" (click)="clearInputField('pickUpName')">
+                          <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
+                        </span>
                     </div>
 
                     <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
@@ -218,6 +221,9 @@
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                       <input placeholder="Select Destination" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
                         class="location-input-container" />
+                        <span class="clear-field-icon" (click)="clearInputField('dropName')">
+                          <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
+                        </span>
                     </div>
                     <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
@@ -238,8 +244,8 @@
                   <div class="col-3 add-stop-button-div">
 
                     <button class="kamp-secondary-button h-45 pd-0" 
-                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
-                      (click)="onAddStopsBtnClick()">
+                      [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
+                      (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                       Add stop
                     </button>
@@ -395,8 +401,7 @@
                   </div>
 
                   <div style="margin-left: auto;">
-                    <button class="kamp-primary-button"
-                      (click)="onAssignClick()">
+                    <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()" >
                       ASSIGN
                     </button>
                   </div>
@@ -564,60 +569,78 @@
           </div>
         </mat-step>
 
-        <mat-step>
-          <ng-template matStepLabel>Summary</ng-template>
-          <div class="summary-container">
-            <div class="summary-details">
-              <div>
-                <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
-                <div class="date-time-row">
-                  <div style="flex: 1;">
-                    <span class="label">Start Route Date & Time</span><br>
-                    <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+          <mat-step>
+            <ng-template matStepLabel>Summary</ng-template>
+            <div class="summary-container">
+              <div class="summary-details">
+                <div>
+                  <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
+                  <div class="date-time-row">
+                    <div style="flex: 1;">
+                      <span class="label">Start Route Date & Time</span><br>
+                      <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+                    </div>
+                    <div style="flex: 1;">
+                      <span class="label">End Route Date & Time</span><br>
+                      <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                    </div>
                   </div>
-                  <div style="flex: 1;">
-                    <span class="label">End Route Date & Time</span><br>
-                    <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                  <div class="location-row">
+                    <div class="location-item">
+                      <span class="label">Start Location</span><br>
+                      <b>{{ selectedPickupData?.name }}</b>
+                    </div>
+          
+                  
+                    <div *ngFor="let stop of stopsArr; let ind = index" class="location-item">
+                      <span class="label">Stop {{ ind + 1 }}</span><br>
+                      <b>{{ stop.name }}</b><br>
+                    </div>
+          
+                    <div class="location-item">
+                      <span class="label">Destination</span><br>
+                      <b>{{ selectedDropData?.name }}</b>
+                    </div>
                   </div>
+
+                  <!-- <div style="display: flex;flex-wrap: wrap;">
+                    <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
+                      <span class="label">Stop {{ind+1}}</span><br>
+                      <b>{{ stop.name }}</b><br>
+                    </div>
+                  </div> -->
+
                 </div>
-                <div class="location-row">
-                  <div style="flex: 1;">
-                    <span class="label">Start Location</span><br> <b> {{ selectedPickupData?.name }} </b>
-                  </div>
-                  <div style="flex: 1;">
-                    <span class="label">Destination</span><br> <b> {{ selectedDropData?.name }} </b>
-                  </div>
+
+                <div class="map-container">
+                  <div id="allgeofenceMap"></div>
                 </div>
               </div>
-              <div class="map-container">
-                <div id="allgeofenceMap"></div>
+
+              <div style="flex: 1.5; padding: 0 20px;">
+                <div class="vehicles-header">
+                  <img src="assets/img/Car.png" class="car-icon" alt="" />
+                  {{assignedVehicles.length}} Cars</div>
+
+                <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
+                  <table>
+                    <tbody>
+                      <tr *ngFor="let data of assignedVehicles" class="vehicle-data-row">
+                        <td>
+                          <div class="status-indicator"></div>
+                        </td>
+                        <td>{{ data.vehicleName }}</td>
+                        <td>{{ data.registrationNumber }}</td>
+                        <td>{{ data.vin }}</td>
+                        <td>{{ data.driverName }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
               </div>
             </div>
-
-            <div style="flex: 1.5; padding: 0 20px;">
-              <div class="vehicles-header">
-                <img src="assets/img/Car.png" class="car-icon" alt="" />
-                {{assignedVehicles.length}} Cars</div>
-
-              <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
-                <table>
-                  <tbody>
-                    <tr *ngFor="let data of assignedVehicles" class="vehicle-data-row">
-                      <td>
-                        <div class="status-indicator"></div>
-                      </td>
-                      <td>{{ data.vehicleName }}</td>
-                      <td>{{ data.registrationNumber }}</td>
-                      <td>{{ data.vin }}</td>
-                      <td>{{ data.driverName }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-            </div>
-          </div>
-        </mat-step>
+          </mat-step>
 
         <!-- Icon overrides. -->
         <ng-template matStepperIcon="edit">
@@ -637,110 +660,6 @@
 
 
     </div>
-
-
-    <!-- <div class="border-div fix-screen-height" *ngIf="isMapView">
-      <form [formGroup]="vehicleForm">
-        <div class="map-view-container">
-          <div class="map-loc-input-container">
-            <div>
-              <span class="one-way-label">One way assign route</span>
-            </div>
-            <div class="map-view-input">
-              <div class="map-search-input col-10">
-                <label for="mapSearchInputPickUp">Start location</label>
-                <div>
-                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
-                    class="location-input-container" />
-                </div>
-
-                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
-                  *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
-                  {{
-                  errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
-                </small>
-                <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
-                  <div *ngFor="let item of mapSearchResultsPickUp" (click)="onPickUpSelect(item)" class="search-item">
-                    {{item.name}}
-                  </div>
-                </div>
-
-              </div>
-
-              <div class="map-search-input col-10" *ngFor="let item of stopsArr; let ind = index">
-                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}}</label>
-                <div>
-                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
-                    class="location-input-container" />
-                </div>
-
-                <div #resultList class="location-list-box" *ngIf="item.options?.length">
-                  <div *ngFor="let item of item.options" (click)="onStopSelect(item,ind)" class="search-item">
-                    {{item.name}}
-                  </div>
-                </div>
-                <span class="delete-stop-icon" (click)="deleteStop(ind)">
-                  <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
-                </span>
-
-              </div>
-
-              <div class="map-search-input col-10">
-                <label for="mapSearchInputDrop">Destination</label>
-                <div>
-                  <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
-                    class="location-input-container" />
-                </div>
-                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
-                  *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
-                  {{
-                  errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg
-                  }}
-                </small>
-                <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
-                  <div *ngFor="let item of mapSearchResultsDrop" (click)="onDropSelect(item)" class="search-item">
-                    {{item.name}}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-
-            <div class="col-10 add-stop-button-div">
-              <button class="kamp-secondary-button h-45 pd-0" (click)="onAddStopsBtnClick()">
-                <img class="" src="/assets/img/icon/Add-icon.png" alt="">
-                Add stops
-              </button>
-            </div>
-
-            <div class="col-10 assign-route">
-              <button class="kamp-primary-button h-45" (click)="assignRouteClick()">
-                Assign Route
-              </button>
-            </div>
-
-          </div>
-
-
-          <div class="map-route-container">
-            <div class="map-label">
-              <span> Map </span>
-            </div>
-            <div id="allgeofenceMap" class="round-border"></div>
-            <div class="trip-distance">
-              Distance between "{{selectedPickupData?.name}}" and "{{selectedDropData?.name}}" : {{tripDistance |
-              number
-              : '1.0-2'}} KM
-            </div>
-
-          </div>
-        </div>
-      </form>
-    </div> -->
 
 
 
