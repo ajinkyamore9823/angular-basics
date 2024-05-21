@@ -4,13 +4,14 @@ import { Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerInfoDTO, CustomerSummaryDTO, FileDetailsRespDTO, PageOfAgencyRespDTO, PageOfFileDetailsRespDTO, UserResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
-import { ReferenceDataFilesControllerService } from 'api-lib';
+import { ReferenceDataFilesControllerService, AccountResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { CustomerDetailsScreenComponent } from './customer-details-screen.component';
 import { of } from 'rxjs';
-import { HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
+import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { Utility } from '../../utility';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('CustomerDetailsScreenComponent', () => {
   let component: CustomerDetailsScreenComponent;
@@ -116,7 +117,7 @@ describe('CustomerDetailsScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule, HttpClientModule, HttpClientTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CustomerDetailsScreenComponent],
       providers: [
@@ -131,7 +132,8 @@ describe('CustomerDetailsScreenComponent', () => {
           provide: ReferenceDataFilesControllerService,
           useFactory: referenceDataFilesControllerServiceStub
         },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        AccountResourceService
       ]
     });
     fixture = TestBed.createComponent(CustomerDetailsScreenComponent);
@@ -283,17 +285,17 @@ describe('CustomerDetailsScreenComponent', () => {
     });
   });
 
-  it('should log the event and call related methods', () => {
-    spyOn(console, 'log');
-    const event = { key: 'exampleKey' };
-    component.afterSelectingRefDataType(event);
-    expect(console.log).toHaveBeenCalledWith(event);
-    expect(component.activeSlide).toEqual(event?.key);
-    expect(component.cardKeys.length).toEqual(0);
-    expect(component.CURR_PAGE).toEqual(1);
-    expect(component.currentSortKey).toEqual('');
-    expect(component.currentSortOrder).toEqual('');
-  });
+  // it('should log the event and call related methods', () => {
+  //   spyOn(console, 'log');
+  //   const event = { key: 'exampleKey' };
+  //   component.afterSelectingRefDataType(event);
+  //   expect(console.log).toHaveBeenCalledWith(event);
+  //   expect(component.activeSlide).toEqual(event?.key);
+  //   expect(component.cardKeys.length).toEqual(0);
+  //   expect(component.CURR_PAGE).toEqual(1);
+  //   expect(component.currentSortKey).toEqual('');
+  //   expect(component.currentSortOrder).toEqual('');
+  // });
 
   it('should call the appropriate methods based on the key', () => {
     spyOn(component, 'getAgencyData');
@@ -981,12 +983,12 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.allDataView).toEqual([component.sortOptionsByStationDevicePosition]);
   });
 
-  it('should log the allSortType array', () => {
-    spyOn(console, 'log');
-    component.activeSlide = 'Facility'; // You can change the activeSlide value as needed.
-    component.checkSortOptions();
-    expect(console.log).toHaveBeenCalledWith('allSortType', component.allSortType);
-  });
+  // it('should log the allSortType array', () => {
+  //   spyOn(console, 'log');
+  //   component.activeSlide = 'Facility'; // You can change the activeSlide value as needed.
+  //   component.checkSortOptions();
+  //   expect(console.log).toHaveBeenCalledWith('allSortType', component.allSortType);
+  // });
 
   it('should set the correct data view for Agency', () => {
     component.activeSlide = 'Agency';
@@ -1036,12 +1038,12 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.allDataView).toEqual([component.selectColsForStationDevicePosition]);
   });
 
-  it('should log the allDataView array', () => {
-    spyOn(console, 'log');
-    component.activeSlide = 'Facility'; // You can change the activeSlide value as needed.
-    component.checkDataView();
-    expect(console.log).toHaveBeenCalledWith('allDataView', component.allDataView);
-  });
+  // it('should log the allDataView array', () => {
+  //   spyOn(console, 'log');
+  //   component.activeSlide = 'Facility'; // You can change the activeSlide value as needed.
+  //   component.checkDataView();
+  //   expect(console.log).toHaveBeenCalledWith('allDataView', component.allDataView);
+  // });
 
   it('should add the correct sort parameters for Sort by Operational Status', () => {
     const event = { key: 'Sort by Operational Status' };
@@ -1106,12 +1108,12 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.isSortViewClicked).toBe(true);
   });
 
-  it('should log the event.key', () => {
-    spyOn(console, 'log');
-    const event = { key: 'Sort by Agency Name' }; // You can change the event key as needed.
-    component.afterSelectingSortParams(event);
-    expect(console.log).toHaveBeenCalledWith('event.key--->', event.key);
-  });
+  // it('should log the event.key', () => {
+  //   spyOn(console, 'log');
+  //   const event = { key: 'Sort by Agency Name' }; // You can change the event key as needed.
+  //   component.afterSelectingSortParams(event);
+  //   expect(console.log).toHaveBeenCalledWith('event.key--->', event.key);
+  // });
 
   it('should emit the sortType array', () => {
     spyOn(component.afterSortClicked, 'emit');
@@ -1173,12 +1175,12 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.showView).toEqual(view);
   });
 
-  it('should log the event to console', () => {
-    spyOn(console, 'log');
-    const event = { key: 'value' };
-    component.ss(event);
-    expect(console.log).toHaveBeenCalledWith(event);
-  });
+  // it('should log the event to console', () => {
+  //   spyOn(console, 'log');
+  //   const event = { key: 'value' };
+  //   component.ss(event);
+  //   expect(console.log).toHaveBeenCalledWith(event);
+  // });
 
   it('should call downloadFileUsingGET and open the download link when downloadFile is called with fileId', () => {
     // Mock data

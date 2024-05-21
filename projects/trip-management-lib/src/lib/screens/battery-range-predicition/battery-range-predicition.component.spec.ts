@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { IntercomService } from 'common-lib';
 import { BatteryRangePredicitionComponent } from './battery-range-predicition.component';
+import { BatteryRangeControllerService } from 'api-lib';
+import { HttpClientModule } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('BatteryRangePredicitionComponent', () => {
   let component: BatteryRangePredicitionComponent;
@@ -8,7 +12,9 @@ describe('BatteryRangePredicitionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BatteryRangePredicitionComponent ]
+      declarations: [ BatteryRangePredicitionComponent ],
+      providers: [IntercomService, BatteryRangeControllerService],
+      imports: [HttpClientModule, MatDialogModule,RouterTestingModule],
     })
     .compileComponents();
   });

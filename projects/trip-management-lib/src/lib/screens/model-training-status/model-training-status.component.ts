@@ -33,6 +33,10 @@ export class ModelTrainingStatusComponent implements OnInit {
   }
 
   getData() {
+    if (!this.dataSetId) {
+      // Handle the case where dataSetId is null or undefined
+      return;
+    }
     this.rows = [];
     this.paginatedRows = [];
     this.totalRowCount = this.rows.length;

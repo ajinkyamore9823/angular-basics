@@ -6,7 +6,7 @@ import { UserResourceService } from 'api-lib';
 import { AccountResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { RolePrivilegesScreenComponent } from './role-privileges-screen.component';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('RolePrivilegesScreenComponent', () => {
@@ -33,10 +33,12 @@ describe('RolePrivilegesScreenComponent', () => {
       deleteRoleUsingDELETE: id => ({ subscribe: f => f({}) })
     });
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       getPersist: string => ({}),
       setComponentState: (string, sHOW) => ({}),
       setSelectedModule: string => ({}),
-      setPersist: (string, arg) => ({})
+      setPersist: (string, arg) => ({}),
+      showToaster: (string, string1, wARNING) => ({}),
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -55,6 +57,7 @@ describe('RolePrivilegesScreenComponent', () => {
     });
     fixture = TestBed.createComponent(RolePrivilegesScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
   });
 
   it('can load instance', () => {
@@ -127,6 +130,7 @@ describe('RolePrivilegesScreenComponent', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
       spyOn(routerStub, 'navigateByUrl').and.callThrough();
+      component.selectedRole = { id: 'testRoleId' };
       component.onEditClicked();
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
@@ -177,5 +181,11 @@ describe('RolePrivilegesScreenComponent', () => {
     spyOn(component, 'onRoleDelete').and.callThrough();
     component.onRoleDelete('');
     expect(component.onRoleDelete).toBeTruthy();
+  });
+  
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 });
