@@ -47,12 +47,10 @@
 
                       <div class="form-group form-flat display-inline-block rm-100-px">
                         <div class="w-100 pt-10-px">
-                          <label for="last_name" class="padding-b-9px">Package description <span
-                              class="color-red">*</span></label>
-                          <textarea placeholder="Enter Package Description" name="decs" id="desc"
-                            formControlName="description" class="form-control" type="text" autocomplete="off"
-                            class="binary-textarea">
-                </textarea>
+                          <label for="last_name" class="padding-b-9px">Package description <span class="color-red">*</span></label>
+                          <textarea placeholder="Enter Package Description" name="decs" id="desc" formControlName="description"
+                            class="form-control binary-textarea" type="text" autocomplete="off">       
+                          </textarea>
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
                             Package description is required
@@ -95,8 +93,7 @@
                             Date is required
                           </small>
                           <calender #fromDateTime [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
-                            [isCompValid]="isCompValid" description="Please select date and time"
-                            class="cal-block">
+                            [isCompValid]="isCompValid" description="Please select date and time" class="cal-block">
                           </calender>
                         </div>
                       </div>
