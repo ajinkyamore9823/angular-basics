@@ -1,0 +1,48 @@
+::ng-deep mat-table {
+    overflow: auto;
+}
+
+.new-package-screen {
+
+
+    .upload-att-text-div {
+        color: #FFFFFF;
+        font-family: 'Helvetica Neue';
+        font-size: 16px;
+        letter-spacing: 0.1px;
+        line-height: 19px;
+    }
+
+    .drag-area-div {
+        background: rgba(0, 84, 143, 0.16);
+        padding: 10%;
+        border: dotted #57627B 2px;
+    }
+
+    .drag-text-bg {
+        color: #BBBDC0;
+    }
+
+    .font-f-Helvetica {
+        font-family: 'Helvetica Neue';
+    }
+
+    .browse-text {
+        cursor: pointer;
+        color: #009AFF;
+        font-family: 'Helvetica Neue';
+    }
+
+    .new-package-flex-div{
+        display: flex;flex-direction: column;
+    }
+
+    .new-package-screen-div-2{
+        color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;
+    }
+
+    .file-drop-div{
+        padding: 10%; height: 100%; background: rgba(0,84,143,0.16); border: dotted #57627B 2px; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+}
