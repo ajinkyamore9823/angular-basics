@@ -1,21 +1,21 @@
-<div style="padding-bottom: 1.5em;padding-top: 1.5em;">
-  <span class="device-message" style="padding-left:1em">Device Message</span>
+<div class="device-msg">
+  <span class="device-message">Device Message</span>
 </div>
-<div style="display: flex; height: 36px; width: 98%; align-items: stretch;margin-left: 1em; padding-left: 2em; flex-wrap: nowrap; background-color: #004373; border-radius: 9px;">
-  <div style="padding-top: 10px; width: 50%; height: 100%; border-right: 1px solid rgba(0,154,255,0.15);">
-    <span style="font-family: 'Helvetica Neue ';">FILTER</span>
+<div class="filter">
+  <div class="filter-class">
+    <span class="nd-filter">FILTER</span>
   </div>
-  <div style="padding-top: 10px; width: 35%; height: 100%; padding-left: 1em; border-right: 2px solid rgba(0,154,255,0.15);">
-    <span style="font-family: 'Helvetica Neue ';">FILE NAME</span>
+  <div class="file-name">
+    <span class="span-file-name" >FILE NAME</span>
   </div>
-  <div style="padding-top: 10px; width: 15%; height: 100%;  padding-left: 1em;">
-    <span style="font-family: 'Helvetica Neue ';" >DOWNLOAD</span>
+  <div class="download">
+    <span class="nd-download">DOWNLOAD</span>
   </div>
 </div>
 <ng-container>
   <div>
-    <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0; padding: 1.2em; height: 370px;">
-      <div style="width: 50%; border: 1px solid #304758; border-radius: 9px; padding: 1em">
+    <div fxLayout="row" fxLayoutAlign="space-between none" class="container">
+      <div class="row-content">
         <!-- <div class="calendar-inner-wrapper">
           <div class="calendar-title">
             <div class="d">
@@ -68,15 +68,14 @@
           </div>
         </div>         -->
         <div class="w-100">
-          <label for="first_name" style="padding-bottom: 9px;">
+          <label for="first_name" class="nd-label">
             From Date:
           </label>
-          <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+          <div class="input-group mb-2 nd-input-class" (click)="showCalender()">
             <div>
-              <span *ngIf="fromDate" style="color: #FFF;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">{{
+              <span *ngIf="fromDate" class="form-data">{{
                 fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span *ngIf="!fromDate" style="color: #6D6E70;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">Add Effective
+              <span  class="nd-span-form" *ngIf="!fromDate">Add Effective
                 Date</span>
             </div>
             <img src="assets/img/calender.svg" alt="">
@@ -86,21 +85,20 @@
           {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
         </small> -->
 
-          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
+          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid" class="nd-calender"
             description="Are you sure, do you want to add the package effective date ?"
-            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+          >
           </calender>
         </div>
         <div class="w-100">
-          <label for="first_name" style="padding-bottom: 9px;">
+          <label for="first_name"  class="first-name">
             To Date:
           </label>
-          <div class="input-group mb-2" (click)="showCalender2()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+          <div class="input-group mb-2 nd-input-group" (click)="showCalender2()">
             <div>
-              <span *ngIf="toDate" style="color: #FFF;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">{{
+              <span *ngIf="toDate" class="to-date">{{
                 toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span *ngIf="!toDate" style="color: #6D6E70;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">Add Effective
+              <span  class="add-effective-date" *ngIf="!toDate">Add Effective
                 Date</span>
             </div>
             <img src="assets/img/calender.svg" alt="">
@@ -111,31 +109,30 @@
         </small> -->
 
           <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
-            description="Are you sure, do you want to add the package effective date ?"
-            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+            description="Are you sure, do you want to add the package effective date ?" class="nd-calender">
           </calender>
         </div>
-        <div style="padding-bottom: 20px;">
-          <div class="message-type" style="padding-bottom: 25px;">Message Type:</div>
-          <app-dropdown  style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
+        <div class="nd-div">
+          <div class="message-type nd-message-type" >Message Type:</div>
+          <app-dropdown   class="nd-message-dropdown" [options]="messageTypeOptions" [key]="'messageType'"
             [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
         <div>
-          <app-button style="margin-left: 4px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
+          <app-button class="nd-button"(click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
         </div>
       </div>
-      <div style="width: 50%; padding: 1em">
-        <div style="height: 280px; overflow: auto; display: flex;flex-direction: column; align-items: stretch;">
+      <div class="div-container">
+        <div class="nd-div-container" >
           <div *ngFor="let file of fileDetails">
-            <div style="display: flex;flex-direction: row;padding-bottom: 20px;">
-              <div style="padding-left: 16px; word-wrap: break-word; float: left;">
+            <div class="nd-div-container1">
+              <div class="nd-div-container2">
                 <div class="file-name">{{parseFileName(file.url)}}</div>
                 <div class="date">{{ file.createdTime | date:'dd MMM yyyy' }}</div>
               </div>
-              <div style="align-items: flex-end; padding-right: 15px;cursor: pointer;" (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
+              <div class="image"  (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
             </div>
           </div>
-          <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" style="align-content: center;">No records found</h3>
+          <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" class="no-records">No records found</h3>
         </div>
       </div>
     </div>
