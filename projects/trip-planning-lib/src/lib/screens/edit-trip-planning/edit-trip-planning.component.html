@@ -1,13 +1,13 @@
-<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'" [breadcrumb]="breadcrumb |translate">
 
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
       <div class="tab-inner-div">
         <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
-          Back
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.BACK'|translate}}
         </button>
         <button class="primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
-          Update
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
         </button>
       </div>
       <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -17,38 +17,38 @@
 
     <div class="trip-details">
       <div class="trip-title">
-        Route Details
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS'|translate}}
         <img (click)="goToEditTripDetails()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
        </div>
       <div class="details-section remove-bottom-border">
         <div class="section-inner remove-left-border">
-          <span>Route Name</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}}</span>
           <p>{{tripDetails?.tripName}}</p>
         </div>
         <div class="section-inner">
-          <span>Start Location</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION'|translate}}</span>
           <p>{{tripDetails?.srcPlace?.location}}</p>
         </div>
         <div class="section-inner">
-          <span>Destination</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION'|translate}}</span>
           <p>{{tripDetails?.destination?.location}}</p>
         </div>
         <div class="section-inner remove-border-right">
-          <span>Route Status</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_STATUS'|translate}}</span>
           <p>{{tripDetails?.tripStatus}}</p>
         </div>
       </div>
       <div class="details-section">
         <div class="section-inner remove-left-border">
-          <span>Route Start Date</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_START_DATE'|translate}}</span>
           <p>{{tripDetails?.tripStartTime | date : "medium"}}</p>
         </div>
         <div class="section-inner">
-          <span>Route End Date</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_END_DATE'|translate}}</span>
           <p>{{tripDetails?.tripEndTime === null ? '-' : tripDetails?.tripEndTime | date : "medium"}}</p>
         </div>
         <div class="section-inner">
-          <span>Total Vehicle</span>
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.TOTAL_VEHICLE'|translate}}</span>
           <p>{{tripDetails?.vehicleDriverMappings?.length}}</p>
         </div>
         <div class="section-inner remove-border-right">
@@ -58,7 +58,7 @@
 
       <div class="divider"></div>
       <div class="trip-title mt-20">
-        Vehicles & Drivers
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLES_DRIVERS'|translate}}
         <img (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
       </div>
 
@@ -75,29 +75,29 @@
                          columnWidth="30px"
                          [messages]="{emptyMessage: 'No vehicle data available'}">
 
-            <ngx-datatable-column prop="make" name="Make & Model" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="make" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 {{value}} {{row.model}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="registrationNo" name="Registration No" [width]="10" [draggable]="false"
+            <ngx-datatable-column prop="registrationNo" [name]="REGISTRATION_NO | translate" [width]="10" [draggable]="false"
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="vin" name="Vin" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="vin" [name]="VIN | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="driverScore" name="Driver Score" [draggable]="false"
+            <ngx-datatable-column prop="driverScore" [name]="DRIVER_SCORE | translate" [draggable]="false"
               [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 {{value ? value : '-'}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="driverName" [name]="DRIVER | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 <mat-form-field class="driver-dropdown-form-field">
@@ -107,7 +107,7 @@
                     <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                     <div class="col search-wrapper">
-                      <input class="search-input" placeholder="Search" type="search"
+                      <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                         [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                         (keydown)="$event.stopPropagation()">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -115,14 +115,14 @@
 
                     <div class="options-heading-div" *ngIf="driverList.length">
                       <div>
-                        Driver name
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME'|translate}}
                       </div>
                       <div>
-                        Driver Rating
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_RATING'|translate}}
                       </div>
                     </div>
 
-                    <mat-option *ngIf="!driverList.length" [disabled]="true"> No Driver Found </mat-option>
+                    <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
 
                     <mat-option *ngFor="let driver of driverList" [value]="driver">
                       <div class="driver-dropdown-options">

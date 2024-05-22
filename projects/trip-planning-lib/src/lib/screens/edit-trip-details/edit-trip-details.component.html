@@ -1,5 +1,5 @@
-<base-layout [pageTitle]="'Route Management'"
-  [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'"
+  [breadcrumb]="breadcrumb |translate">
   <section class="assign-trip">
 
     <div class="tab-outer-area">
@@ -7,8 +7,8 @@
         <!-- <button *ngIf="isMapView" class="kamp-secondary-button" (click)="closeMapView()">
           Back
         </button> -->
-        <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-        <button class="submit-button" (click)="saveEditTripDetails()"> Save </button>
+        <button class="cancel-button mr-15" (click)="goToEditTripPlanning()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}} </button>
+        <button class="submit-button" (click)="saveEditTripDetails()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SAVE'|translate}} </button>
       </div>
       <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
         [activeSlide]="activeSlide">
@@ -21,8 +21,8 @@
           <div class="form-wrapper">
             <div class="button-div">
               <div class="col-3">
-                <label for="trip_name">Route Name <span class="required-fields">*</span></label>
-                <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
+                <label for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
+                <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="form-control" type="text"
                   autocomplete="off">&nbsp;
                 <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError"
                   style="font-size: 12px; line-height: 41ppx;" 
@@ -33,7 +33,7 @@
 
               <div class="col-3" style="align-self: flex-start;position: relative;">
                 <div class="flex-row">
-                  <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
+                  <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
                   <div class="input-group " 
                        (click)="showFromCalendar()" 
@@ -45,7 +45,7 @@
                         {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
                       </span>
                       <span *ngIf="!fromDate" style="color: #6d6e70;font-size: 14px;line-height: 19px;">
-                        Add trip date & time
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_TRIP_DATE_TIME'|translate}}
                       </span>
 
                     </div>
@@ -55,7 +55,7 @@
                   <calender #fromDateTime [(show)]="showCal" [inputDateFromComponent]="fromDate" 
                             (afterDateSelected)="afterDateSelected($event)"
                     [isCompValid]="isCompValid" 
-                            description="Are you sure for selecting the trip date & time for trip?"
+                            description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}"
                     style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
                   </calender>
                 </div>
@@ -63,7 +63,7 @@
 
               <div class="col-3" style="align-self: flex-start;position: relative;">
                 <div class="flex-row">
-                  <label class="row-title">End route date & time <span class="required-fields">*</span></label>
+                  <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
                   <div class="input-group " 
                        (click)="showFromCalendarForReturn()" 
@@ -75,7 +75,7 @@
                       </span>
 
                       <span *ngIf="!tripEndDate" style="color: #6d6e70;font-size: 14px;line-height: 19px;">
-                        Add trip end date & time
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_TRIP_END_DATE_TIME'|translate}}
                       </span>
 
                     </div>
@@ -85,7 +85,7 @@
                   <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                     (afterDateSelected)="afterDateSelectedForEnd($event)" 
                             [isCompValid]="isCompValidReturn"
-                    description="Are you sure for selecting the trip date & time for trip?"
+                    description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}"
                     style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
                   </calender>
                 </div>
@@ -95,10 +95,10 @@
             <div class="trip-inp-div-no-center">
 
               <div class="map-search-input col-3">
-                <label for="mapSearchInputPickUp">Start location <span class="required-fields">*</span></label>
+                <label for="mapSearchInputPickUp">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION'|translate}} <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input placeholder="Select Location" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                  <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SELECT_LOCATION'|translate}}" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
                     class="location-input-container" />
                     <span class="clear-field-icon" (click)="clearInputField('pickUpName')">
                       <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
@@ -119,10 +119,10 @@
               </div>
 
               <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
-                <label for="mapSearchInput-{{ind}}">Stop {{ind+1}} <span class="required-fields">*</span></label>
+                <label for="mapSearchInput-{{ind}}">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP'|translate}} {{ind+1}} <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input placeholder="Select Stop" [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
+                  <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SELECT_STOP'|translate}}" [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
                     class="location-input-container" />
                 </div>
 
@@ -138,10 +138,10 @@
 
 
               <div class="map-search-input col-3">
-                <label for="mapSearchInputDrop">Destination <span class="required-fields">*</span></label>
+                <label for="mapSearchInputDrop">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION'|translate}} <span class="required-fields">*</span></label>
                 <div>
                   <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                  <input placeholder="Select Destination" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                  <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SELECT_DESTINATION'|translate}}" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
                     class="location-input-container" />
                     <span class="clear-field-icon" (click)="clearInputField('dropName')">
                       <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
@@ -164,11 +164,11 @@
                 [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                 (click)="onAddStopsBtnClick()">
                   <img class="" src="/assets/img/icon/Add-icon.png" alt="">
-                  Add stop
+                  {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_STOP'|translate}}
                 </button>
                 <button class="kamp-secondary-button h-45 pd-0" (click)="openMapView()">
                   <img class="" src="/assets/img/icon/Vector.png" alt="">
-                  Map view
+                  {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAP_VIEW'|translate}}
                 </button>
               </div>
             </div>
