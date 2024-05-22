@@ -1,16 +1,12 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details"
   [selectedDevice]="selectedDeviceGroup">
 
-  <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;" [ngStyle]="">
-    <div style="
-  display: flex;
-  justify-content: flex-end;
-  padding-bottom: 4em;margin-right: 3px;
-  ">
-      <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+  <div class="ex-container"  [ngStyle]="">
+    <div class="ex-container-1">
+      <div class="ex-container-2">
 
         <ng-container *hasPermission="createPermission">
-          <app-button *ngIf="showNewGroup" [ngStyle]="" style="margin-right: 10px;" (click)="onCreateClicked()">NEW
+          <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">NEW
             GROUP</app-button>
         </ng-container>
         <ng-container *hasPermission="editPermission">
@@ -21,26 +17,22 @@
       </div>
     </div>
   </div>
-  <div class="py-2" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" style="
-  background: #202C33;
-  border-radius: 8px;
-  padding: 12px;
-  ">
-    <div class="row" style="border-bottom: .2px solid #4e5458;">
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-        <p class="m-0"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">Device
+  <div class="py-2 py-div" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
+    <div class="row  row-div ">
+      <div class="col-md-4 col-div">
+        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels ms-lb">Device
             Group Name:</label></p>
         <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
       </div>
       <div class="col-xs-12 col-md-6">
-        <p class="m-0"><label for="inputPassword5" style="padding-top:16px !important ;"
+        <p class="m-0"><label for="inputPassword5" class="ms-lb2"
             class="form-label upper-card-labels">Device Group Description:</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.description}}</p>
       </div>
     </div>
-    <div class="row" style="border-bottom: 1px solid #4E5458;">
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-        <p class="m-0 pt-1"><label for="inputPassword5" style="padding-left:20px"
+    <div class="row row-div-1">
+      <div class="col-md-4 col-div">
+        <p class="m-0 pt-1"><label class="ms-lb3" for="inputPassword5" 
             class="form-label upper-card-labels">Customer:</label></p>
         <p class="upper-card-text2" style="padding-left:20px">{{selectedDeviceGroup.customerName}}</p>
       </div>

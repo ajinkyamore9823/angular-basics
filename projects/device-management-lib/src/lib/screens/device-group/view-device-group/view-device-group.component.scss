@@ -1121,3 +1121,43 @@
   background-color: rgba(88,85,88,0.6);
   color: #a9a9a9 !important;
 }
+.ex-container{
+  position: sticky;
+  top: 0vh;
+  background-color: #1f2327; 
+  z-index: 10000;
+}
+.ex-container-1{
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 4em;margin-right: 3px;
+}
+.ex-container-2{
+  position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px; 
+}
+.app-btn-1{
+  margin-right: 10px;
+}
+.py-div{
+  background: #202C33;
+  border-radius: 8px;
+  padding: 12px;
+}
+.row-div{
+  border-bottom: .2px solid #4e5458;
+}
+.col-div{
+  border-right: 1px solid #4E5458;
+}
+.ms-lb{
+  padding-left:20px
+}
+.ms-lb2{
+  padding-top:16px !important ;
+}
+.row-div-1{
+  border-bottom: 1px solid #4E5458;
+}
+.ms-lb3{
+  padding-left:20px
+}
