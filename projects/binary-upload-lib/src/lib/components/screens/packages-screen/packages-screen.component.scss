@@ -1,1 +1,142 @@
 @import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+
+
+.open-in-new{
+    display:none;cursor: pointer;
+}
+
+.download-icon{
+    cursor: pointer; width: 20px;
+}
+
+.prm-version-screen {
+    width: 93vw;
+    padding-top: 0px !important;
+  
+    .pos-rel {
+      position: relative;
+    }
+  
+    .sticky-btn-div {
+      position: sticky;
+      top: 0vh;
+      background-color: #1f2327;
+      z-index: 10000;
+    }
+  
+    .sticky-btn-div-1 {
+      position: absolute;
+      right: 0;
+      z-index: 10000;
+      top: 0.5em;
+      margin: 0 13px;
+    }
+  
+    .ml-10 {
+      margin-left: 10px
+    }
+  
+    .prm-tabs {
+      display: block;
+      margin: 0 10px;
+    }
+  
+    .top-row-heading {
+      background-color: rgba(41, 61, 74, 0.46);
+      border-radius: 8px;
+      margin: 1em;
+    }
+  
+    .ff-Helvetica {
+      font-family: 'Helvetica Neue';
+    }
+  
+    .devices-count-span1 {
+      flex: 1 1 auto;
+    }
+  
+    .right-btn {
+      float: right;
+      top: 0;
+    }
+  
+    .inline-full-div {
+      display: inline-flex;
+      width: 100%;
+    }
+  
+    .padding-top-1em {
+      padding-top: 1em;
+    }
+  
+    .padding-top-2em {
+      padding-top: 2em;
+    }
+  
+    .mr-30 {
+      margin-right: 30px;
+    }
+  
+    .device-card-top-div {
+      overflow-x: hidden;
+      overflow-y: auto;
+      width: 100%;
+    }
+  
+    .device-card-inner-div {
+      height: fit-content;
+    }
+  
+    .full-w {
+      width: 100%;
+    }
+  
+    .prm-table-mat-header-cell {
+      color: #FFFFFF;
+      font-family: 'Helvetica Neue Medium';
+      font-size: 12px;
+      letter-spacing: 0.42px;
+      line-height: 15px;
+    }
+  
+    .pb-5px {
+      padding-bottom: 5px;
+    }
+  
+    .pointer-cur {
+      cursor: pointer;
+    }
+  
+    .prm-mat-cell-div {
+      font-family: 'Helvetica Neue';
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  
+    .prm-mat-header-row {
+      background: rgba(8, 80, 128, 0.3);
+      margin: 1em;
+      border-bottom: none;
+      font-size: 18px;
+      border-radius: 12px;
+      min-height: 36px;
+    }
+  
+    .row-details {
+      padding: 0 1em;
+    }
+  
+    .no-record {
+      align-content: center;
+      font-family: 'Helvetica Neue';
+      font-size: 16px;
+    }
+  
+    .row-per-page-drop {
+      font-size: 16px;
+      margin-right: 5px;
+      min-width: auto !important;
+    }
+  }
