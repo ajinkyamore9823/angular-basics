@@ -157,6 +157,7 @@ export class CalenderComponent implements OnInit,OnChanges {
 
   onCancleClicked() {
     this.afterCancleClicked.emit(true);
+    this.clearDateTime();
     this.showCal = false;
   }
 
