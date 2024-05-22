@@ -1,5 +1,5 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Vehicle Geofence" id="setPgeWdt"
-    breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedGeofence"
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_GEOFENCE' | translate}}" id="setPgeWdt"
+    breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MANAGEMENT' | translate}} > {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MONITORING' | translate}} > {{activeSlide | translate}}" [selectedDevice]="selectedGeofence"
     [isCardSideBar]="false">
 
     <div style="position: sticky;right:0px; background-color: #1f2327;z-index: 10000;">
@@ -12,15 +12,15 @@
             <button type="button" class="btn btn-primary"
                 style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;"
                 (click)="snav4.toggle();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                VIEW ALL GEOFENCE</button>
+                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}</button>
             <button *ngIf="isEdit" type="button" class="btn btn-primary"
                 style="background-color: #2695DF;margin-left: 10px;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;"
                 (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                EDIT GEOFENCE</button>
+                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
             <button *ngIf="isCreate" type="button" class="btn btn-primary"
                 style="margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;"
                 (click)="redirectToCreateGeofence();">
-                NEW GEOFENCE</button>
+                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE' | translate}}</button>
         </div>
         <!-- <div class="row">
             <div class="col-md-6"></div>
@@ -55,23 +55,23 @@
             (afterTabSelected)="afterTabSelected($event)"></tabs>
     </div>
     <div *ngIf="geoFenceList.length!=0" class="tab-container" style="background-color: #1e232700;">
-        <ng-container *ngIf="activeSlide == 'Geofence Details'">
+        <ng-container *ngIf="(activeSlide | translate) == ('Geofence Details' | translate)">
             <div id="geofencedetails" style="background: #202C33; border-radius: 8px; padding: 0px 12px;">
                 <div class="row" style="border-bottom: .2px solid #4e5458;">
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2"><label for="inputPassword5"
                                 style="padding-left:20px;margin-bottom: 5px;"
-                                class="form-label content-heading">Geofence Name</label></p>
+                                class="form-label content-heading">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_NAME' | translate}}</label></p>
                         <p class="content-desc" style="padding-left:20px;margin-bottom: 5px;">{{selectedGeofence?.geofenceBaseConfig?.geofenceName}}</p>
                     </div>
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" style="margin-bottom: 5px;" class="form-label content-heading">Description</label></p>
+                            <label for="inputPassword5" style="margin-bottom: 5px;" class="form-label content-heading">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DESCRIPTION' | translate}}</label></p>
                         <p class="content-desc bindWord" style="margin-bottom: 5px;" title="{{selectedGeofence?.geofenceBaseConfig?.geofenceDesc}}">{{selectedGeofence?.geofenceBaseConfig?.geofenceDesc}}</p>
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Tracking Type</label>
+                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.TRACKING_TYPE' | translate}}</label>
                         </p>
                         <p class="content-desc" style="margin-bottom: 5px;">{{selectedGeofence?.violationTypeFormattedStr}}</p>
                     </div>
@@ -79,7 +79,7 @@
                 <div class="row" style="border-bottom: 1px solid #4E5458;">
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px; margin-bottom: 5px;"
-                            class="form-label content-heading">Status</label></p>
+                            class="form-label content-heading">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.STATUS' | translate}}</label></p>
                         <p style="padding-left:18px;margin-bottom: 5px;"> 
                             <label *ngIf="selectedGeofence?.geofenceBaseConfig" class="switch" (click)="onSelectGeofenceStatus(selectedGeofence, $event)">
                                 <input type="checkbox" [checked]="isActive" (click)="onToggleClick($event)"/>
@@ -88,48 +88,48 @@
                         </p>
                     </div>
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-                        <p class="m-0 pt-2"><label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Start
-                                Date</label></p>
+                        <p class="m-0 pt-2"><label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">
+                                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.START_DATE' | translate}}</label></p>
                         <p class="content-desc" style="margin-bottom: 5px;">{{selectedGeofence?.geofenceBaseConfig?.startDate}}</p>
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading" style="margin-bottom: 5px;">End Date</label></p>
+                                class="form-label content-heading" style="margin-bottom: 5px;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.END_DATE' | translate}}</label></p>
                         <p *ngIf="selectedGeofence?.geofenceBaseConfig" class="content-desc" style="margin-bottom: 5px;">{{selectedGeofence?.geofenceBaseConfig?.endDate ? selectedGeofence?.geofenceBaseConfig?.endDate : '-'}}</p>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2"><label for="inputPassword5" style="padding-left:20px;margin-bottom: 5px;"
-                                class="form-label content-heading">Target Vehicles/Devices</label></p>
+                                class="form-label content-heading">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.TARGET_VEHICLES_DEVICES' | translate}}</label></p>
                         <ng-container *ngIf="selectedVehicleView.length > 0 && selectedGeofence?.assetsCount !==0" >
                             <p class="content-desc" style="padding-left:20px;margin-bottom: 5px;">{{selectedVehicleView.length}}
                             &nbsp;<span  (click)="snav3.toggle();getAllAssetmappings()"
-                                style="color: #c1d82f;cursor: pointer;">View
-                                Details</span></p>
+                                style="color: #c1d82f;cursor: pointer;">
+                                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_DETAILS' | translate}}</span></p>
                         </ng-container>
                         <ng-container *ngIf="selectedGeofence?.assetsCount === 0" >
                             <p  class="content-desc" style="padding-left:20px;margin-bottom: 5px;">{{selectedGeofence?.assetsCount}}
                                 &nbsp;<span  (click)="snav3.toggle();getAllAssetmappings()"
-                                    style="color: #c1d82f;cursor: pointer;">View
-                                    Details</span></p>        
+                                    style="color: #c1d82f;cursor: pointer;">
+                                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_DETAILS' | translate}}</span></p>        
                         </ng-container>
                                 
                     </div>
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">Created By</label>
+                            <label for="inputPassword5" class="form-label content-heading" style="margin-bottom: 5px;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CREATED_BY' | translate}}</label>
                         </p>
                         <p *ngIf="selectedGeofence?.geofenceBaseConfig" class="content-desc" style="margin-bottom: 5px;">{{createdBy}}
                         </p>
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading" style="margin-bottom: 5px;">Violation Generated</label></p>
+                                class="form-label content-heading" style="margin-bottom: 5px;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_GENERATED' | translate}}</label></p>
                         
                         <p *ngIf="selectedGeofence?.geofenceBaseConfig" class="content-desc" style="margin-bottom: 5px;" (click)="displayViolationMap=false;snav1.toggle();">{{violations.length}}
-                            &nbsp;<span *ngIf="violations.length > 0" style="color: #c1d82f;cursor: pointer;">View
-                                Details</span></p>
+                            &nbsp;<span *ngIf="violations.length > 0" style="color: #c1d82f;cursor: pointer;">
+                                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_DETAILS' | translate}}</span></p>
                     </div>
                 </div>
             </div>
@@ -146,7 +146,7 @@
                             justify-content: space-between;
                         ">
                                     <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
-                                        List of Notifications</h2>
+                                        {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LIST_OF_NOTIFICATIONS' | translate}}</h2>
                                     <button mat-icon-button (click)="snav1.toggle()"
                                         class="mat-icon-button sidenav-toggle-button" [hidden]="!snav1.opened"
                                         style="float: right; top: 0;margin-bottom: 6px;">
@@ -176,23 +176,23 @@
             </div>
             <div id="geofenceMap" class="py-2 mt-4"
                 style="background: #202C33; border-radius: 8px; padding: 12px; height: 450px;">
-                <div class="map-title">Geofence Map</div>
+                <div class="map-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_MAP' | translate}}</div>
                 <div *ngIf="!geoFenceList.length" class="no-map-data">{{selectedGeofence?.assetsCount === 'NA' ? 'No data available' : ''}}</div>
                 <div *ngIf="geoFenceList.length" class="map-details-container">
                     <div class="row-data">
-                        <div class="row-title">Location</div>
+                        <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LOCATION' | translate}}</div>
                         <div class="row-details">{{selectedGeofence?.geofenceBaseConfig?.location}}</div>
                     </div>
                     <div class="row-data">
-                        <div class="row-title">Latitude</div>
+                        <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LATITUDE' | translate}}</div>
                         <div class="row-details">{{mapCenterLat}}</div>
                     </div>
                     <div class="row-data">
-                        <div class="row-title">Longitude</div>
+                        <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LONGITUDE' | translate}}</div>
                         <div class="row-details">{{mapCenterLng}}</div>
                     </div>
                     <div *ngIf="shapeType === 'Circle'" class="row-data">
-                        <div class="row-title">Geofence Radius</div>
+                        <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_RADIUS' | translate}}</div>
                         <div class="row-details">{{selectedGeofence?.geofenceShapeJson?.properties?.radius}}m</div>
                     </div>
                 </div>
@@ -205,9 +205,9 @@
                 <div class = "d-flex align-items-center" style="justify-content: space-between;">
                 <p class="m-0"><label for="inputPassword5"
                         style="padding-top:8px !important ;padding-left:20px;font-weight: 500; font-size: 16px;"
-                        class="form-label upper-card-labels">Total Violations:
+                        class="form-label upper-card-labels">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.TOTAL_VIOLATIONS' | translate}}:
                         {{selectedGeofence?.voilationCount}}</label></p>
-                        <label for="" style="margin-bottom:5px ; margin-left: 24.5em;white-space:nowrap;color:#bbbdc0;">Chart Type </label>
+                        <label for="" style="margin-bottom:5px ; margin-left: 24.5em;white-space:nowrap;color:#bbbdc0;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CHART_TYPE' | translate}} </label>
                         <label class="toggle-switch" style="display: flex; align-items: center;margin-left: 7px;">
                             <input type="checkbox" (change)="toggleChart()" [checked]="!showBarChart">
                             <span class="slider round">{{showBarChart ? 'BAR' : 'LINE'}}</span>                                              
@@ -231,10 +231,10 @@
                         [showXAxisLabel]="showXAxisLabel" 
                         [showYAxisLabel]="showYAxisLabel">
                         <ng-template #tooltipTemplate let-model="model">
-                            <div>Date: {{ model.extra.date }}</div>
-                            <div>Total Violations: {{ model.value }}</div>
-                            <div>Most Violated {{model.extra.asset}}: {{ model.extra.mostViolatedAsset }}</div>
-                            <div>Violations Count: {{ model.extra.count }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DATE' | translate}}: {{ model.extra.date }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.TOTAL_VIOLATIONS' | translate}}: {{ model.value }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MOST_VIOLATED' | translate}} {{model.extra.asset}}: {{ model.extra.mostViolatedAsset }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS_COUNT' | translate}}: {{ model.extra.count }}</div>
                         </ng-template>       
                     </ngx-charts-bar-vertical>
                     
@@ -252,18 +252,18 @@
                         [showXAxisLabel]="showXAxisLabel" 
                         [showYAxisLabel]="showYAxisLabel">
                         <ng-template #tooltipTemplate let-model="model">
-                            <div>Violations: {{ model.value }}</div>
-                            <div>Date: {{ model.extra.date }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS' | translate}}: {{ model.value }}</div>
+                            <div>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DATE' | translate}}: {{ model.extra.date }}</div>
                         </ng-template>
                     </ngx-charts-line-chart>
                 </div>
             </div>
         </ng-container>
-        <ng-container *ngIf="activeSlide == 'Violation Report'">
+        <ng-container *ngIf="(activeSlide | translate) == ('Violation Report' | translate)">
             <div *ngIf="geoFenceList.length!=0">
             <div class="report-title-container">
-                <p style="font-size: 16px;">{{violationReportSummary.length}} Violation Reports Generated</p>
-                <p style="color: #dadde0;">All reports are generated daily basis as per default schedule. <span style="color: #c1d82f;cursor: pointer;" (click)="openHierarchyNav()">Modify Schedule</span></p>
+                <p style="font-size: 16px;">{{violationReportSummary.length}} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_REPORTS_GENERATED' | translate}}</p>
+                <p style="color: #dadde0;">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ALL_REPORTS_ARE_GENERATED_DAILY' | translate}}<span style="color: #c1d82f;cursor: pointer;" (click)="openHierarchyNav()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MODIFY_SCHEDULE' | translate}}</span></p>
             </div>
             <div style="display: inline-flex; width: 100%;">
                 <div class="search-wrapper" style="height: 43px;width: 100%;margin-bottom: 15px;">
@@ -284,7 +284,7 @@
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count">
-                  <h2 class="toolbar-filler">Schedule Report</h2>
+                  <h2 class="toolbar-filler">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_REPORT' | translate}}</h2>
                   <button mat-icon-button (click)="snav.toggle();clearSearchText();hideCalender();"
                     class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
                     style="float: right; top: 0;margin-bottom: 6px;">
@@ -302,17 +302,17 @@
                 <tabs #tabsComp2 [tabs]='scheduleContentOptions.tabs' [mainContentOptions]="scheduleContentOptions"
                 (afterTabSelected)="afterScheduleTabSelected($event)"></tabs>
 
-                <div *ngIf="activeScheduleSlide == 'Schedule Reports'" class="row p-3">
+                <div *ngIf="(activeScheduleSlide | translate) == ('Schedule Reports' | translate)" class="row p-3">
                     <lib-data-table id="file-table" [rows]="filteredScheduleReports" [reportView]="true" (rowsChange)="onRowsChange()"></lib-data-table>
                 </div>
 
-                <ng-container *ngIf="activeScheduleSlide == 'Add New Schedule'">
+                <ng-container *ngIf="(activeScheduleSlide | translate) == ('Add New Schedule' | translate)">
                     <form [formGroup]="scheduleFormGroup" style="padding: 40px 1em; width: 100%;">
                         <div class="schedule-container">
                           <div class="form-group form-flat">
                             <div class="w-100 row">
                                 <div class="col-md-3">
-                                    <label for="geofence_name">Schedule Name:</label>
+                                    <label for="geofence_name">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_NAME' | translate}}:</label>
                                 </div>
                                 <div class="col-md-9">
                                     <input placeholder="Schedule Name" id="schedule_name" formControlName="scheduleName" class="form-control" type="text"
@@ -575,7 +575,7 @@
                   <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                     <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [dataViewOptions]="dataCols" [allowSelection]="true" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                  <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                 </div>
                 </ng-container>
                 <ng-container *ngIf="activeTab=='Map More Devices'">
@@ -583,7 +583,7 @@
                         <div *ngFor="let one of devices" style="height: fit-content; " class="col-4 mt-2 mb-2">
                           <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)" [dataViewOptions]="dataCols" [allowSelection]="true" [isDrawerOpen]="true"></device-card>
                         </div>
-                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                       </div>
                 </ng-container>
                 <ng-container *ngIf="activeTab=='Mapped Vehicles' && selectedGeofence?.assetsCount > 0">
@@ -591,7 +591,7 @@
                         <div *ngFor="let one of selectedVehicleView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                           <device-card [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true" [showVehicle]="true"></device-card>
                         </div>
-                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
                 </ng-container>
                 <ng-container *ngIf="activeTab=='Map More Vehicles' && selectedGeofence?.assetsCount > 0">
@@ -599,7 +599,7 @@
                         <div  *ngFor="let one of filteredUnmappedVehicles" style="height: fit-content; " class="col-4 mt-2 mb-2">
                           <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
                         </div>
-                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
                 </ng-container>
                 <ng-container *ngIf="selectedGeofence?.assetsCount === 0 && activeTab=='Maped Vehicles'">
@@ -607,7 +607,7 @@
                         <div  *ngFor="let one of selectedVehicleView" style="height: fit-content; " class="col-4 mt-2 mb-2">
                           <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
                         </div>
-                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span>
+                        <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
                 </ng-container>
                 <ng-container *ngIf="selectedGeofence?.assetsCount === 0 && activeTab=='Map More Vehicles'">
@@ -633,7 +633,7 @@
                     <div id="test2">
                         <div class="devices-count" style="display: flex;justify-content: space-between;">
                             <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
-                                Assigned Users</h2>
+                                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ASSIGNED_USERS' | translate}}</h2>
                             <button mat-icon-button (click)="snav2.toggle();clearSearchText();"
                                 class="mat-icon-button sidenav-toggle-button" [hidden]="!snav2.opened"
                                 style="float: right; top: 0;margin-bottom: 6px;">
@@ -678,7 +678,7 @@
                     <div id="test2">
                         <div class="devices-count" style="display: flex;justify-content: space-between;">
                             <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
-                                All Geofences</h2>
+                                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ALL_GEOFENCES' | translate}}</h2>
                             <button mat-icon-button (click)="snav4.toggle()"
                                 class="mat-icon-button sidenav-toggle-button" [hidden]="!snav4.opened"
                                 style="float: right; top: 0;margin-bottom: 6px;">
