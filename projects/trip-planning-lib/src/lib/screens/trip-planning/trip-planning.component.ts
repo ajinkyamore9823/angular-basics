@@ -284,14 +284,15 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       return true;
     }
 
+    if (!this.isDatesValid()) {
+      return; 
+  }
+
     return false;
   }
 
   onFindCarBtnClick() {
 
-    if (!this.isDatesValid()) {
-      return; 
-  }
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
 

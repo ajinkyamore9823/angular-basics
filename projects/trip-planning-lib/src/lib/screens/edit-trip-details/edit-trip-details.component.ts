@@ -185,6 +185,9 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   checkValidation() {
+
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     if (!this.isDatesValid()) {
       return; 
   }
@@ -219,6 +222,11 @@ export class EditTripDetailsComponent implements OnInit {
       this.showErrorDialogOnSameLocation();
       return true;
     }
+
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
+      return; 
+  }
 
     return false;
   }
@@ -552,11 +560,6 @@ export class EditTripDetailsComponent implements OnInit {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
-
-    if (tripDate === tripEndDate) {
-      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
-      return; 
-  }
 
     let destArray = this.stopsArr.map(stop => ({
       lat: stop.position.lat,
