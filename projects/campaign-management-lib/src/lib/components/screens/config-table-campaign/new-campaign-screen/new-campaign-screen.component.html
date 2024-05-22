@@ -328,10 +328,10 @@
                     </div>
 
                   </div>
-                  <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'Device Groups'">
+                  <div class="p-3 float-right" *ngIf="selectedDevice !== 'Device Groups'">
                     <app-button (click)="resetFilter()">RESET</app-button>
                   </div>
-                  <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
+                  <div *ngIf="selectedDevice === 'Device Groups'" class="device-tab-bg">
                     <div>
                       <lib-config-listing-sidebar [listOptions]="listOptions">
                       </lib-config-listing-sidebar>
@@ -340,27 +340,25 @@
 
 
                 </div>
-                <div class="col-md-8" style="overflow: hidden;height: 800px;">
-                  <div class="py-2"
-                    style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+                <div class="col-md-8 device-tab-right-colmn">
+                  <div class="py-2 device-tab-right-colmn-inner">
 
                     <!-- Search Bar -->
-                    <div class="search-wrapper" style="margin-right: 1em;">
+                    <div class="search-wrapper">
                       <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
                         (ngModelChange)="updateSearchModel($event)">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
-                    <div style="display: inline-flex;">
-                    <div style="padding: 0;" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
+                    <div class="img-wrapper">
+                    <div class="padding-0" mat-button (click)="changeView('grid')" >
                       <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.png" alt="Globe Icon">
                       <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.png" alt="Globe Icon">
                     </div>
-                    <div style="padding: 0;" class="" mat-button (click)="changeView('list')" [ngStyle]="">
+                    <div class="padding-0" mat-button (click)="changeView('list')" >
                       <img *ngIf="showView != 'list'" src="assets/img/list-deselected.png" alt="Globe Icon">
                       <img *ngIf="showView == 'list'" src="assets/img/list-selected.png" alt="Globe Icon">
                     </div>
-                    <div style="padding-right: 12px;" class="" mat-button (click)="changeView('map');onMapClicked()"
-                      [ngStyle]="">
+                    <div class="map-img-wrapper" mat-button (click)="changeView('map');onMapClicked()">
                       <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="Globe Icon">
                       <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="Globe Icon">
                     </div>
@@ -370,10 +368,8 @@
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button> -->
                   </div>
                   <div class="example-container" [class.example-is-mobile]="true">
-                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex;">
-                      <div
-                        style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; display: inline-flex;"
-                        class="col-md-6 mr-3">{{devicesFound}} devices found</div>
+                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12 img-wrapper">
+                      <div class="col-md-6 mr-3 no-device-found">{{devicesFound}} devices found</div>
                       <!-- <div class="col-md-6">
                         <app-dropdown
                           [options]="sortOptions" [key]="'key'"
@@ -382,30 +378,27 @@
                         </app-dropdown>
                       </div> -->
                     </div>
-                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex;">
+                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12 img-wrapper">
 
                       <div
-                        style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; white-space: nowrap; "
-                        class="col-md-4 mr-3"
+                        class="col-md-4 mr-3 no-device-found"
                         [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }">
-                        {{devicesFound}} devices found</div>
+                        {{devicesFound}} devices found
+                      </div>
 
-                      <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;"
-                        class="col-md-4 mr-3"
+                      <div class="col-md-4 mr-3 outer-div"
                         [ngStyle]="{'display': createCampaignData.devices.length>0?'inline-flex': 'none'}">
 
-                        <div #menu style="position: relative;white-space: nowrap;">
-                          <div class="menu-container" (click)="showMenu = !showMenu"
-                            style="opacity: 1; width: auto; background: #0C7FCC;">
-                            <div  style="font:300 16px / 20px  'Helvetica Neue';">{{createCampaignData.devices.length}} &nbsp;
+                        <div #menu class="selected-devices">
+                          <div class="menu-container menu-container1" (click)="showMenu = !showMenu">
+                            <div class="menu-container1-inner">{{createCampaignData.devices.length}} &nbsp;
                               <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
                               <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
 
-                          <div class="menu-option-wrapper" *ngIf="showMenu "
-                            style="width:auto;position: absolute;top: 37px;">
+                          <div class="menu-option-wrapper menu-option-wrapper1" *ngIf="showMenu ">
                             <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                               <button mat-menu-item *ngFor="let option of selectOptions"
                                 (click)="selectedViewOptions($event, option)">{{
@@ -417,14 +410,12 @@
                                 option }}</button>
                             </ng-template>
                           </div>
-                          <span
-                            style="margin-top: 7px;margin-left: 4px;word-spacing: -0.5px;font: 300 16px / 20px 'Helvetica Neue';opacity: 0.5;">
-                            out of {{devicesForFilter.length}} </span>
+                          <span class="out-of-style">
+                            out of {{devicesForFilter.length}} 
+                          </span>
                         </div>
                       </div>
-                      <button class="col-md-2"
-                        style="height:32px; position: relative; top: 29px;left: 54px; font-size: 16px;font-family: 'Helvetica Neue'; border: 1px solid #2695DF;
-                        border-radius: 8px;"
+                      <button class="col-md-2  view-selected-btn"
                         mat-stroked-button color="primary" *ngIf="showView !== 'map'"
                         [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}"
                         (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">View
@@ -435,23 +426,18 @@
                                               (afterSelected)="afterSelectingDataView($event)" [value]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                                               [hideSelectAll]="true" [searchPlaceholder]="'Select max 2 properties'" class="filterSelect2">Data View
                                             </app-select-search> -->
-                                            <div style="display: block;
-                                            float: right;
-                                            margin-right: 5px;
-                                            padding-top: 29px;
-                                            padding-bottom: 24px;
-                                            font-size: 16px; " *ngIf="showView == 'map'">
-                                            <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
-                                          [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
-                                          </div>
+                              <div *ngIf="showView == 'map'" class="filter-btn-wrapper">
+                                  <button class="filter-btn" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
+                                [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
+                              </div>
                         <app-dropdown
-                          style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';"
                           [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
-                          [value]="'Sort by'" class="filterSelect  col-md-4" *ngIf="showView != 'map'">Sort by
+                          [value]="'Sort by'" class="filterSelect  col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">Sort by
                         </app-dropdown>
-                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';" [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'" 
+                         [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
-                          class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          class="filterSelect2 col-md-6 filter-select-dropdown6" [maxSelection]="2" [showSelectAll]="false"
                           [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
                       </div>
                     </div>
@@ -463,31 +449,28 @@
                             <div id="test1">
                               <div class="devices-count">
                                 {{createCampaignData.devices.length}} selected devices
-                                <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
+                                <span class="toolbar-filler  toolbar-filler1"></span>
                                 <button mat-icon-button (click)="snav.toggle()"
-                                  class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened"
-                                  style="float: right; top: 0;margin-bottom: 6px;">
+                                  class="mat-icon-button sidenav-toggle-button close-btn" [hidden]="!snav.opened">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
-                              <div style="display: inline-flex;width: 100%;padding: 20px 22px;">
-                                <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
+                              <div class="search-wrapper-outer">
+                                <div class="search-wrapper search-wrapper-inner">
                                   <input class="search-input" placeholder="Search" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="updateSelectedSearchModel($event)">
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
                                 <app-dropdown
-                                  style="display: block; float: right; margin-right: 5px;  margin-left: 47%;height: 32px;width: 120px;margin-top:10px;font-family: 'Helvetica Neue';font-size: 16px;"
+                                  class="sort-by-app-dropdown"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
                                   [value]="'Sort by'" class="">Sort by
                                 </app-dropdown>
                               </div>
                             </div>
-                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2"
-                              style="overflow-x: hidden;overflow-y: auto; width: 100%; height: 500px;padding: 22px 20px;">
-                              <div *ngFor="let one of selectedDevicesView" style="height: fit-content;"
-                                class="col-md-3 mt-2 mb-2">
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row row-1" id="test2">
+                              <div *ngFor="let one of selectedDevicesView" class="col-md-3 mt-2 mb-2 row-1-inner">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"
                                   [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
@@ -506,21 +489,19 @@
                           </mat-nav-list>
                         </mat-sidenav>
 
-                        <mat-sidenav-content style="width: 100%;">
+                        <mat-sidenav-content class="mat-sidenav-content-wrapper">
                           <div *ngIf="showView == 'grid'" class="row">
-                            <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]" style=""
+                            <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]"
                               class="col-md-4 mt-2 mb-2">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"
                                 [allowSelection]="selectedDevice !== 'Device Groups'" [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
-                              <div style="height: 100vh;">
-                                <div style="text-align: center;
-                                                  margin-top: 10em;">
+                              <div  class="msg-area">
+                                <div class="msg-area-inner">
                                   <img src="assets/img/no_devices.svg">
                                   <br>
-                                  <div
-                                    style="font-family: 'Helvetica Neue Medium';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
+                                  <div class="msg-area-body">
                                     Please select
                                     View
                                     Devices & Device Type filters to view the device
@@ -599,7 +580,7 @@
                                     </div> -->
 
                   <div *ngIf="showView == 'map'">
-                    <div style="height: 725px;width: 90%;border-radius: 8px;margin: 1em auto;">
+                    <div class="map-view-area">
                       <div class="map-container-ota-group" (resized)="onResized($event)">
                         <div id="geoFenceMap"></div>
                       </div>
