@@ -1,29 +1,28 @@
-<div class="upper-container row" style="width:100%;height: auto;border-radius: 8px;background: #212C38;display: block;">
-  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8" style="padding-top: 10px;">
+<div class="upper-container row fault-content">
+  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8 pt-10">
     <ng-container *ngFor="let col of faultDisplayedColumns" [matColumnDef]="col">
       <mat-header-cell *matHeaderCellDef
-        style="color: #FFFFFF;font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+        class="header-content">
         <div>{{ col | uppercase}} &nbsp;</div>
       </mat-header-cell>
 
-      <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+      <mat-cell *matCellDef="let element" class="pd-l">
         <div *ngIf="col !== 'date Time'"
-          style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;overflow: hidden; margin: 0 25px 0 0; cursor: pointer;"
+          class="rows-content"
           title="{{element[col]}}"> {{element[col] || '-' }}</div>
 
         <div *ngIf="col === 'date Time'"
-          style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;text-overflow: ellipsis;overflow: hidden; margin: 0 25px 0 0; cursor: pointer;"
+          class="rows-content"
           title="{{element[col]}}"> {{element[col] | date: 'medium' || '-' }}</div>
 
 
       </mat-cell>
     </ng-container>
     <mat-header-row *matHeaderRowDef="faultDisplayedColumns"
-      style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+      class="fault-header-col">
     </mat-header-row>
-    <mat-row class="row-details" *matRowDef="let row; columns: faultDisplayedColumns;" (mouseenter)="mouseEnter(row)"
-      (mouseleave)="mouseLeave(row)" style="margin: 0px 23px;
-                border-bottom: 1px solid rgba(109, 110, 112, 0.4);">
+    <mat-row class="row-details fault-col" *matRowDef="let row; columns: faultDisplayedColumns;" (mouseenter)="mouseEnter(row)"
+      (mouseleave)="mouseLeave(row)">
     </mat-row>
   </mat-table>
 
