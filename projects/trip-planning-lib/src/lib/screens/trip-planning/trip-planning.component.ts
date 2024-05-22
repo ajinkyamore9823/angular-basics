@@ -300,6 +300,10 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       return true;
     }
 
+    if (!this.isDatesValid()) {
+      return; 
+  }
+
     return false;
   }
 
@@ -307,9 +311,6 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     const updated_error =  this.translateService.instant(this.ERROR_TITLE);
     const updated_start_end_cannot_same = this.translateService.instant(this.START_END_CANNOT_SAME);
 
-    if (!this.isDatesValid()) {
-      return; 
-  }
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
 
