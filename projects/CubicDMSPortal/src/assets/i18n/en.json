@@ -884,7 +884,12 @@
     },
     "FLEET_INSIGHT_BATTERY": {
       "DASHBOARD": {
-        "DATA_SCIENCE": "Data Science"
+        "DATA_SCIENCE": "Data Science",
+        "LOW":"Low",
+        "HEALTHY":"Healthy",
+        "VEHICLE_ID":"Vehicle ID",
+        "BATTERY_HEALTH":"Battery Health",
+        "FLEET_INSIGHTS - BATTERY":"Fleet Insights - Battery"
       }
     },
     "VEHICLE_INSIGHT_BATTERY": {},

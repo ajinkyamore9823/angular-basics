@@ -883,7 +883,12 @@
     },
     "FLEET_INSIGHT_BATTERY": {
       "DASHBOARD":{
-        "DATA_SCIENCE":""
+        "DATA_SCIENCE":"Ciencia de los Datos",
+        "LOW":"Baja",
+        "HEALTHY":"Saludable",
+        "VEHICLE_ID":"ID del Vehículo",
+        "BATTERY_HEALTH":"Salud de la Batería",
+        "FLEET_INSIGHTS - BATTERY":"Batería de Información sobre Flotas"
       }
     },
     "VEHICLE_INSIGHT_BATTERY": {},
