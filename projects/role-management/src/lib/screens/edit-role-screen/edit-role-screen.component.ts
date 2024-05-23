@@ -57,7 +57,15 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     public errorHandlingService: ErrorHandlingService,
     private userService: UserResourceService,
     private accountService: AccountResourceService,
-    private router: Router) { }
+    private router: Router) {
+
+    this.newRoleForm = new FormGroup({
+      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      selectedDashboardForm: new FormControl(null, Validators.required),
+      selectedRoleInput: new FormControl(null)
+    });
+
+  }
 
   selectedTab(e) {
     this.tab = e;
@@ -153,11 +161,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
     });
 
-    this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
-      selectedDashboardForm: new FormControl(null, Validators.required),
-      selectedRoleInput: new FormControl(null)
-    });
+
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       this.allRolesPrivilages = masterRoles;
       this.rolesPrivilages = this.allRolesPrivilages;
