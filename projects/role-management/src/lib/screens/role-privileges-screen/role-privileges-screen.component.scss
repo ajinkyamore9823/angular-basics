@@ -37,4 +37,64 @@
 }  
 ::ng-deep #btnMrgnStyle .commonStyle{
   margin-right: 4px !important;
-}  
+} 
+
+.display-error-msg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+.font-18 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.role-list-container {
+  display: flex;
+  background-color: rgba(41, 61, 74, 0.46);
+  border-radius: 8px;
+  margin: 1em 0;
+  flex-direction: column
+}
+
+.tabs-menu {
+  display: flex;
+  padding: 3%;
+  justify-content: center;
+  border-bottom: 1px solid #7B7B7B;
+}
+
+.third-row {
+  max-height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 95%;
+}
+
+.row-content {
+  display: flex;
+  margin-top: 2%;
+  margin-bottom: 2%;
+}
+
+.permission-icon {
+  float: right;
+}
+
+.name-css {
+  font-family: 'Helvetica Neue Bold';
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  margin-bottom: 0.5%;
+}
+
+.desc-css {
+  font-family: 'Helvetica Neue';
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  margin-top: 1%;
+}
