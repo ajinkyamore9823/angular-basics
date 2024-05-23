@@ -184,8 +184,8 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
   }
 
   setRolesDashboardData() {
-    if (this.selectedRole?.dashboardId) {
-      this.selectedDashboard = this.dashboardListScreens.filter(ele => ele.id === this.selectedRole.dashboardId)[0];
+    if (this.selectedRole?.dashbaordId) {
+      this.selectedDashboard = this.dashboardListScreens.filter(ele => ele.id === this.selectedRole.dashbaordId)[0];
       this.newRoleForm.controls['selectedDashboardForm'].setValue(this.selectedDashboard);
     }
   }
