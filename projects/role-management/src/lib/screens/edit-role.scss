@@ -59,3 +59,65 @@
     border-radius: 8px;
     background-color: rgba(41, 61, 74, .46);
   }
+
+.pr-24 {
+  padding-right: 24px !important;
+}
+
+.error-block {
+  max-width: 60%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 2em 1em 1em 1em;
+}
+
+.mt-1 {
+  margin-top: 1em !important;
+}
+
+.font-12 {
+  font-size: 12px;
+}
+
+.role-name-label {
+  font-size: 14px !important;
+  font-family: 'Helvetica Neue';
+}
+
+.assign-pri {
+  max-width: 60%;
+  flex: 1;
+  margin: auto;
+  color: #DADDE0;
+  font-family: 'Helvetica Neue Bold';
+  font-size: 16px;
+}
+
+.hide-icon {
+  visibility: hidden;
+}
+
+.br-none {
+  border-right: none;
+}
+
+.br-b {
+  border-bottom: 1px solid #7B7B7B;
+}
+
+.mb-1 {
+  margin-bottom: 1em !important;
+}
+
+.font-16 {
+  font-family: 'Helvetica Neue Bold'; 
+  font-size: 16px;
+}
+
+.desc-css {
+  font-size: 14px;
+  line-height: 16px;
+  white-space: pre-wrap;
+  font-weight: 400;
+  font-family: 'Helvetica Neue';
+}
