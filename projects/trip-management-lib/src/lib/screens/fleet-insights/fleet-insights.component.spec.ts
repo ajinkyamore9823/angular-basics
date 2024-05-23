@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { FleetInsightsComponent } from './fleet-insights.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { IntercomService } from 'common-lib';
+import { RouterTestingModule } from '@angular/router/testing';
+import { BatteryRangeControllerService } from 'api-lib';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('FleetInsightsComponent', () => {
   let component: FleetInsightsComponent;
@@ -8,7 +12,9 @@ describe('FleetInsightsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FleetInsightsComponent ]
+      declarations: [ FleetInsightsComponent ],
+      imports: [MatDialogModule,RouterTestingModule,HttpClientModule],
+      providers: [IntercomService,BatteryRangeControllerService,]
     })
     .compileComponents();
   });
