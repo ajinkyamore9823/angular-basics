@@ -936,3 +936,16 @@ th.mat-header-cell {
 .required-fields {
   color: red;
 }
+
+.delete-stop-icon, .clear-field-icon {
+  height: 30px;
+  position: absolute;
+  top: 30px;
+  right: 3px;
+  width: 30px;
+  text-align: center;
+  cursor: pointer;
+  img {
+    width: 21px;
+  }
+}

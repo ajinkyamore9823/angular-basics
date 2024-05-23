@@ -50,8 +50,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     { hour12: true }
   );
   tripEndDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString("en-US", { hour12: true });
-  isCompValid: boolean = false;
-  isCompValidReturn = false;
+  isCompValid: boolean = true;
+  isCompValidReturn = true;
   filterCarType = false;
   isListView: boolean = true;
   mainContentOptions = {
@@ -284,10 +284,22 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       return true;
     }
 
+    if (!this.isDatesValid()) {
+      return; 
+  }
+
     return false;
   }
 
   onFindCarBtnClick() {
+
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
+      return; 
+  }
     
     if (this.checkValidation()) {
       // this will return and API call code will not execute.
@@ -302,6 +314,18 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       this.vehicleForm.markAllAsTouched();
     }
   }
+
+  isDatesValid() {
+   
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+        
+        const errorMessage = 'Error!';
+        const desc = 'Please select valid start and end dates.';
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   onBackClick() {
     this.myStepper.previous();
@@ -533,6 +557,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onStopSelect(item,ind) {
+    const existingStop = this.stopsArr.find(stop => stop.name === item.name);
+    if (existingStop) {
+        this.intercom.showToaster('Error!',  'Stop name already exists.', TOASTER_TYPES.ERROR);
+        return; 
+    }
     this.stopsArr[ind]=item;
     if(this.isMapView){
       this.loadAllGeofenceMap();
@@ -968,15 +997,26 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onDriverSelect(event, row) {
-    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
-    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-    this.selectedVinsAndDriver[index].driverName = event.value.driverName;
-
-    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
-    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-
-
+    const selectedDriverId = event.value.driverId;
+  
+    const isDriverAlreadyAssigned = this.selectedVinsAndDriver.some(
+      ele => ele.driverId === selectedDriverId && ele.vin !== row.vin
+    );
+  
+    if (isDriverAlreadyAssigned) {
+      const errorMessage = 'Error!';
+      const desc = 'This driver is already assigned to another vehicle in this trip.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+    } else {
+      let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+      this.selectedVinsAndDriver[index].driverId = selectedDriverId;
+      this.selectedVinsAndDriver[index].driverName = event.value.driverName;
+  
+      this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+      this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    }
   }
+  
 
   onCloseDriver() {
     this.driverList = this.driverListOriginal;
