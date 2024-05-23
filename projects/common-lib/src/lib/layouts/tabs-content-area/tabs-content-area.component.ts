@@ -4,7 +4,7 @@ import { IntercomService } from '../../services/intercom.service';
 @Component({
   selector: 'tabs-content-area',
   templateUrl: './tabs-content-area.component.html',
-  styleUrls: ['./tabs-content-area.component.css']
+  styleUrls: ['./tabs-content-area.component.scss']
 })
 export class TabsContentAreaComponent implements OnInit {  
   @Input() mainContentOptions = {

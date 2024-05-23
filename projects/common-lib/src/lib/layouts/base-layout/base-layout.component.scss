@@ -50,15 +50,19 @@
   height: calc(100vh - 140px) !important;
   overflow: auto;
 }
-.dv-1{
+
+.app-header-class{
   display: block;position: sticky;top: 0;z-index: 10000000;
 }
-.side-nav{
+
+.app-sidebar-div{
   display: block;position: sticky;z-index: 100000;top: 0px;
 }
-.content-wrap{
+
+.flex-10-main{
   flex: 10;
 }
-.notification-bar-1{
+
+.comp-page-breadcrumb-div{
   display: block;position: sticky;z-index: 10000;top: 0;
 }

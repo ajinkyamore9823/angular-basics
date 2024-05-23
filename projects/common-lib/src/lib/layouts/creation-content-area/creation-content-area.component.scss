@@ -1,19 +1,24 @@
-.creation-content-wrapper{
+.creation-content-wrapper {
     border: 1px solid var(--yellow);
     border-radius: 8px;
     background-color: rgba(41, 61, 74, .46);
 }
-.cmnStyle{
+
+.cmnStyle {
     position: absolute;
     right: 0;
     z-index: 1000;
 }
-.div-container{
+
+.position-relative {
     position: relative;
 }
-.button-1{
+
+.margin-l-10 {
     margin-left: 10px;
 }
-.tabs-1{
-    display: block;margin: 0 10px;
+
+.cca-tabs {
+    display: block;
+    margin: 0 10px;
 }

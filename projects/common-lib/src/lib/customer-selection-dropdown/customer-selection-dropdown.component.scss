@@ -72,12 +72,13 @@
   .toggle-div {
     display: flex;
     width: 100%;
-    border: 1px solid rgba(151, 151, 151, 0.4);
+    border-right: 1px solid rgba(151, 151, 151, 0.4);
+    border-left: 1px solid rgba(151, 151, 151, 0.4);
+  
   }
 
   .csd-div-1 {
     flex: 12;
-    background-color: rgba(109, 110, 112, 0.4);
     display: flex;
     justify-content: space-between;
     padding: 8px 5px;
