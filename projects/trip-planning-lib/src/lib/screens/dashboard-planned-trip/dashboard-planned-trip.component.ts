@@ -367,16 +367,19 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   selectAll(event) {
-    this.rows.forEach(row => {
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    currentPageRows.forEach(row => {
       if (row.tripStatus !== 'In-Progress') {
         row.isSelected = event.checked;
       }
     });
   }
-  isAllSelected() {
-    // Check if all selectable rows are selected
-    return this.rows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
+
+   isAllSelected() {
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    return currentPageRows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
   }
+
 
   public deleteSelectedTrips() {
     let selectedTripArr = [];
