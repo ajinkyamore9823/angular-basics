@@ -22,7 +22,7 @@
             <div class="button-div">
               <div class="col-3">
                 <label for="trip_name">Route Name <span class="required-fields">*</span></label>
-                <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
+                <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="trip-name-input form-control" type="text"
                   autocomplete="off">&nbsp;
                 <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError"
                   style="font-size: 12px; line-height: 41ppx;" 
