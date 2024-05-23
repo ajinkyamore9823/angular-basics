@@ -477,16 +477,25 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   }
 
   onDriverSelect(event, row) {
-    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
-    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-    this.selectedVinsAndDriver[index].driverName = event.value.driverName;
-
-    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
-    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-
-
+    const selectedDriverId = event.value.driverId;
+  
+    const isDriverAlreadyAssigned = this.selectedVinsAndDriver.some(
+      ele => ele.driverId === selectedDriverId && ele.vin !== row.vin
+    );
+  
+    if (isDriverAlreadyAssigned) {
+      const errorMessage = 'Error!';
+      const desc = 'This driver is already assigned to another vehicle in this trip.';
+      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+    } else {
+      let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+      this.selectedVinsAndDriver[index].driverId = selectedDriverId;
+      this.selectedVinsAndDriver[index].driverName = event.value.driverName;
+  
+      this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+      this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    }
   }
-
   onCloseDriver() {
     this.driverList = this.driverListOriginal;
     this.driverSearchText = '';

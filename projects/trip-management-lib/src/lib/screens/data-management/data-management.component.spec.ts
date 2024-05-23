@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { DataManagementComponent } from './data-management.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientModule } from '@angular/common/http';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { BatteryRangeControllerService } from 'api-lib';
 
 describe('DataManagementComponent', () => {
   let component: DataManagementComponent;
@@ -8,7 +13,17 @@ describe('DataManagementComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DataManagementComponent ]
+      declarations: [ DataManagementComponent ,PopupComponent],
+      imports: [
+        MatDialogModule,
+        RouterTestingModule,
+        HttpClientModule,
+        NgxDatatableModule // Include this if your component uses NgxDatatable
+      ],
+      providers: [
+        IntercomService,
+        BatteryRangeControllerService
+      ]
     })
     .compileComponents();
   });

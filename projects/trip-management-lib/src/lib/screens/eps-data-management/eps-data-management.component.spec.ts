@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EpsDataManagementComponent } from './eps-data-management.component';
+import { RouterTestingModule } from '@angular/router/testing';
+import { MatDialogModule } from '@angular/material/dialog';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('EpsDataManagementComponent', () => {
   let component: EpsDataManagementComponent;
@@ -8,7 +11,8 @@ describe('EpsDataManagementComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EpsDataManagementComponent ]
+      declarations: [ EpsDataManagementComponent ],
+      imports: [RouterTestingModule,MatDialogModule,HttpClientModule]
     })
     .compileComponents();
   });

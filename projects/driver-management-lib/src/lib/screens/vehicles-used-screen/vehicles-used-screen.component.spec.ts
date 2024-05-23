@@ -1,6 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VehiclesUsedScreenComponent } from './vehicles-used-screen.component';
+import { DriverScoreControllerService } from 'api-lib';
+import { of } from 'rxjs';
+
+class MockDriverScoreControllerService {
+  getAllVehiclesByDriverIdUsingGET(driverId: number) {
+    return of();
+  }
+}
 
 describe('VehiclesUsedScreenComponent', () => {
   let component: VehiclesUsedScreenComponent;
@@ -8,7 +16,10 @@ describe('VehiclesUsedScreenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VehiclesUsedScreenComponent ]
+      declarations: [ VehiclesUsedScreenComponent ],
+      providers: [
+        { provide: DriverScoreControllerService, useClass: MockDriverScoreControllerService }
+      ]    
     })
     .compileComponents();
   });

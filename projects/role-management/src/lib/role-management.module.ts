@@ -18,6 +18,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { RolesSelectionPopupComponent } from './components/roles-selection-popup/roles-selection-popup.component';
 import { MatSelectModule } from '@angular/material/select';
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
@@ -45,6 +46,7 @@ import { MatSelectModule } from '@angular/material/select';
     MatMenuModule,
     CommonLibModule,
     MatSelectModule,
+    HttpClientModule
   ],
   exports: [
     RoleManagementComponent

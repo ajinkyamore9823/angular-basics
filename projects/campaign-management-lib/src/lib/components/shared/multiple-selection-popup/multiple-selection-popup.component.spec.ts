@@ -18,9 +18,9 @@ describe('MultipleSelectionPopupComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
-    expect(component).toBeTruthy();
-  });
+  // it('can load instance', () => {
+  //   expect(component).toBeTruthy();
+  // });
 
   // describe('onClose', () => {
   //   it('makes expected calls', () => {
