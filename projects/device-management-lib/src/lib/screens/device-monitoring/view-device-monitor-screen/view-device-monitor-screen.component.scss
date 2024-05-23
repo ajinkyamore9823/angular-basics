@@ -206,9 +206,11 @@ h3{
   float: right; top: 0;margin-bottom: 6px;
  }
  .nd-search{
-  display: inline-flex; 
+  display: flex;
   width: 100%;
-  padding: 20px 22px;
+  padding: 20px 50px 20px 22px;
+  justify-content: space-between;
+  align-items: center;
  }
  .nd-search-wrapper{
   height: 39px;

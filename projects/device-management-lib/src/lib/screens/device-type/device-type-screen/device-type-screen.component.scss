@@ -300,3 +300,119 @@ border-radius: 4px;
     flex-direction: row;
     padding: 0px;
   }
+  .row-container {
+    position: sticky;
+    top: 0px;
+    right:0px; 
+    background-color: #1f2327;
+    z-index: 10000;
+  }
+  .nd-row-px{
+    position: absolute;
+    right: 0;
+    z-index: 10000;
+    top: 0.5em;
+    margin: 0 13px;
+  }
+  .nd-btn {
+    margin-left: 10px;
+  }
+  .row-sx{
+    border-radius: 8px;
+    height: 64px;
+    margin-left: 0.5px; 
+    width: 100%; 
+    background-color: rgba(41,61,74,0.46); 
+    box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);
+    margin-top: 15px;
+  }
+  .col-xs{
+    border-right: 1px solid #4E5458;
+    height: 64px;
+  }
+  .lb{
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+  .md-col{
+    border-right: 1px solid #4E5458; 
+    height: 64px;
+  }
+ .h3{
+  height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;
+ }
+ .md-span{
+  flex: 1 1 auto; 
+  font-family: 'Helvetica Neue';
+ }
+ .btn1{
+  float: right !important; 
+  top: 0 !important;
+  margin-bottom: 6px !important;
+ }
+ .row-sm{
+  display: inline-flex; width: 100%;padding: 0px 22px;
+ }
+ .search-wrp{
+  height: 39px;width: 100% !important;margin-top: 10px;
+ }
+ .row-test{
+  overflow-x: hidden !important;
+  overflow-y: auto !important; 
+  width: 100% !important; 
+  max-height: 100vh !important;
+  padding: 22px 20px !important
+ }
+ .no-record {
+  font-family: 'Helvetica Neue';
+ }
+ .md-count{
+  display: flex;
+  justify-content: space-between;
+ }
+ .h2{
+  flex: 1 1 auto; font-family: 'Helvetica Neue';
+ }
+ .btn2{
+  float: right; top: 0;margin-bottom: 6px;
+ }
+ .row-container1{
+  display: inline-flex; width: 100%;padding: 0px 22px;
+ }
+ .md-search{
+  height: 39px;width: 100% !important;margin-top: 10px;
+ }
+ .xm-container{
+  border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);
+ }
+ .test-style{
+  display: flex !important;
+  padding-left: 0% !important;
+  padding-top: 3% !important;
+  padding-bottom: 3% !important;
+  padding-right: 0% !important;
+ }
+ .btn3{
+  width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;
+ }
+ .div-upload{
+  font-family: 'Helvetica Neue';font-size: 16px;
+ }
+ .text-item{
+  background: rgba(0,84,143,0.16); 
+  cursor: pointer; 
+  padding: 10%; 
+  border: dotted #57627B 2px;
+  border-radius: 4px;
+ }
+ .row-px{
+  display: flex;
+          width: 100%;
+          justify-content: flex-end;
+ }
+ .pag{
+  margin:0
+ }
+ .mb-0{
+  height: fit-content; 
+ }
