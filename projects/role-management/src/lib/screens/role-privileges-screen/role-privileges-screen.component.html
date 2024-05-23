@@ -2,14 +2,14 @@
   <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnMrgnStyle">
     <div class="py-3">
       <div *ngIf="activeTab == mainContentOptions?.tabs[0] && rolesList?.length === 0">
-        <div style="display: flex; justify-content: center; align-items: center; height: 300px;">
-          <span style="font-size: 18px; font-weight: bold;">No roles found for the selected customer.</span>
+        <div class="display-error-msg">
+          <span class="font-18">No roles found for the selected customer.</span>
         </div>
       </div>
 
       <ng-container *ngIf="rolesList?.length > 0">
         <div *ngIf="activeTab == mainContentOptions?.tabs[0]">
-          <div style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 1em 0;flex-direction: column;">
+          <div class="role-list-container">
             <div>
               <!-- 1st row -->
               <div class="dispalye-role-name">
@@ -17,19 +17,19 @@
               </div>
 
               <!-- 2nd row -->
-              <div id="testTabStyle" *ngIf="showPermissions" style="display: flex;padding: 3%;justify-content: center;border-bottom: 1px solid #7B7B7B;">
+              <div id="testTabStyle" *ngIf="showPermissions" class="tabs-menu">
                 <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
               </div>
 
               <!-- 3rd row -->
-              <div class="privilages-options" *ngIf="showPermissions" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden; width: 95%;">
-                <div class="row" *ngFor="let one of privileges" style="display: flex; margin-top: 2%; margin-bottom: 2%;">
+              <div class="privilages-options" *ngIf="showPermissions" class="third-row">
+                <div class="row row-content" *ngFor="let one of privileges">
                   <div class="col-md-2">
-                    <img style="float: right;" src="assets/img/Permission Icon.png">
+                    <img class="permission-icon" src="assets/img/Permission Icon.png">
                   </div>
-                  <div class="col-md-10" style="font-family: 'Helvetica Neue Bold'; font-size: 16px; font-weight: 700;line-height: 20px; margin-bottom: 0.5%;">
+                  <div class="col-md-10 name-css">
                     {{one?.authorityName }}
-                    <div style="font-family: 'Helvetica Neue';; font-size: 14px;font-weight: 400;line-height: 17px; margin-top: 1%;">{{ one?.description }}</div>
+                    <div class="desc-css">{{ one?.description }}</div>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 <div class="upper-container row">
-  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8"
-    style="padding-top: 10px">
+  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8 padding-10">
     <ng-container *ngFor="let col of alertsDisplayedColumns" [matColumnDef]="col">
       <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' ' ? 'switch-option-header' : ''">
         <div>{{ col | uppercase }}</div>
@@ -18,7 +17,7 @@
               : 'assets/img/map-selected.png'
           }}" (click)="isListView ? toggleView() : ''" />
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" style="padding-left: 1em !important">
+      <mat-cell *matCellDef="let element" class="pd-l-1">
 
         <div *ngIf="col !== ' ' && col !== 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
           {{ element[col] || "-" }}

@@ -34,3 +34,54 @@
 ::ng-deep #setMrgnForBtn .commonStyle{
   margin-right: 14px !important;
 }  
+
+// new css for themification
+.container-fluid-wrapper {
+  padding-top: 0px !important;
+}
+
+.tab-wrapper {
+  position: relative;
+}
+
+.tab-wrapper-inner {
+  background-color: rgba(41,61,74,0.46);
+  border-radius: 8px; 
+  margin: 1em;
+}
+
+.no-records-found {
+  align-content: center;
+}
+
+.pagination-wrapper {
+  border-top: 1px solid #636465;
+}
+
+.rows-per-page-dropdown {
+  font-size: 16px; 
+  margin-right: 5px; 
+  min-width: auto !important;
+}
+
+.approve-btn-green-color {
+  background-color: #00B918; 
+  color: white; 
+  margin-right: 10px; 
+  border-radius: 5px; 
+  border: none; 
+  border-radius: 4px; 
+  height: 35px; 
+  width: 100px;
+}
+
+.reject-btn-red-color {
+  background-color: #DF1E16; 
+  color: white; 
+  margin-right: 10px; 
+  border-radius: 5px; 
+  border: none; 
+  border-radius: 4px; 
+  height: 35px; 
+  width: 100px;
+}

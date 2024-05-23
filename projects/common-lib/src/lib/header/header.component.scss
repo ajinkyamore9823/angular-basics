@@ -16,6 +16,47 @@
     width: 35px;
     border-radius: 1000px;
   }
+
+  .header-brand-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-logo {
+    height: 35px;
+    max-width: 100%;
+    margin-right: 10px;
+  }
+
+  .platform-name {
+    border-left: 1px solid #979797;
+    font-family: 'Helvetica Neue Medium';
+  }
+
+  .cus-name-div {
+    padding: 10px 0;
+  }
+
+  .img-name-div {
+    cursor: pointer;
+    padding: 0.5rem 0.5rem 0.5rem 1rem ;
+  }
+
+  .expand-more-drop {
+    color: #6D6E70;
+  }
+
+  .logout-div-mat-menu {
+    box-shadow: none !important;
+  }
+
+  .logout-btn {
+    background-color: #202e38;
+    color: white;
+    font-family: 'Helvetica Neue Medium';
+  }
 }
 
 .user-fab {
@@ -37,6 +78,6 @@
   text-align: center;
 }
 
-::ng-deep .mat-menu-panel{
+::ng-deep .mat-menu-panel {
   box-shadow: none !important;
 }

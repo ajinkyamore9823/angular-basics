@@ -1,18 +1,17 @@
 <base-layout pageTitle="Device Type" breadcrumb="Device Type > Edit Device Type">
-    <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+    <div class="container-fluid py-4 px-5 row1">
         <creation-content-area [contentOptions]="contentOptions">
             <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
 
-                <div style="padding: 20px 0;">
+                <div class="md-row">
                     <div class="form-group form-flat">
-                        <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                            style="margin-top: 1em; height: 44px; width: 22px;">
+                        <img class="md-img" src="assets/img/device-management-logo.svg" alt="device-management-logo">
                         <div class="p-2"></div>
                         <div class="w-100">
-                            <label for="email">Device Type Name <span style="color: red;">*</span></label>
+                            <label for="email">Device Type Name <span class="span-color">*</span></label>
                             <input placeholder="Enter Device Type Name" formControlName="deviceTypeName"
                                 id="deviceTypeName" class="form-control" type="text" autocomplete="off">
-                            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                            &nbsp;<small  class="form-text text-danger md-sm"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).hasError">
                                 {{
                                 errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg
@@ -25,13 +24,13 @@
                 <div style="padding: 20px 0;">
                     <div class="form-group form-flat">
                         <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                            style="margin-top: -2em; height: 44px; width: 22px;">
+                           class="image">
                         <div class="p-2"></div>
                         <div class="w-100">
-                            <label for="email">Device Type <span style="color: red;">*</span></label>
+                            <label for="email">Device Type <span class="span-color">*</span></label>
                             <input placeholder="Enter Device Type" formControlName="deviceType" id="deviceType"
                                 class="form-control" type="text" autocomplete="off">
-                            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                            &nbsp;<small class="form-text text-danger md-sm"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).hasError">
                                 {{
                                 errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).getErrorMsg
@@ -40,16 +39,15 @@
                         </div>
                     </div>
                 </div>
-                <div style="padding: 20px 0;">
+                <div class="xm-row">
                     <div class="form-group form-flat">
-                        <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                            style="margin-top: -2em; height: 44px; width: 22px;">
+                        <img src="assets/img/device-management-logo.svg" alt="device-management-logo" class="image">
                         <div class="p-2"></div>
                         <div class="w-100">
-                            <label for="email">Acronym <span style="color: red;">*</span></label>
+                            <label for="email">Acronym <span class="span-color">*</span></label>
                             <input placeholder="Enter Acronym" formControlName="acronym" id="acronym"
                                 class="form-control" type="text" autocomplete="off">
-                            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+                            &nbsp;<small  class="form-text text-danger md-sm"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).hasError">
                                 {{
                                 errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).getErrorMsg
@@ -59,15 +57,13 @@
                     </div>
                 </div>
              
-            <div style="padding: 20px 0;">
+            <div class="xm-row">
                 <div class="form-group form-flat">
-                  <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                       style="margin-top: -2em; height: 33px; width: 22px;">
+                  <img class="image" src="assets/img/device-management-logo.svg" alt="device-management-logo">
                   <div class="p-2"></div>
                   <div class="w-100">
                     <label for="email">Protocol</label>
-                    <app-dropdown id="protocolId"
-    style="display: block;line-height: 1.5;background-color: transparent;"
+                    <app-dropdown id="protocolId" class="dropdown"
     [options]="protolOption" [key]="'protocolName'"
     (afterSelected)="afterSelectingProtocol($event)"
     [(value)]="selectedProtocolOption"> <!-- Bind to selectedProtocolOption -->
@@ -97,5 +93,5 @@
         </creation-content-area>
     </div>
 
-    <div style="margin: 80px;padding: 80px;"></div>
+    <div class="row-div" ></div>
 </base-layout>
