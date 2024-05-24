@@ -148,3 +148,73 @@ p, div, small, input, select, option {
 ::ng-deep #parentTable mat-header-row{
   max-height: 36px !important;
 }
+.mat-table-class{
+  margin: 2em 0;max-height: 500px;
+}
+.mat-header-class{
+  color: #FFFFFF;
+  font-family: 'Helvetica Neue Medium';
+  font-size: 12px;
+  letter-spacing: 0.42px;
+  line-height: 15px;
+  border-right: 1px solid rgba(0,154,255,0.15); 
+  justify-content: center;
+}
+.mat-cell-class{
+  font-size: 16px !important; color: #DADDE0; font-family: 'Helvetica Neue ' !important;padding: 10px;
+}
+.div-cell{
+  white-space: nowrap;overflow: hidden;text-overflow: ellipsis
+}
+.fx-5{
+  flex:0.5
+}
+.mat-cell-1{
+  flex: 0 0 100%;width: 100%;padding: 0;display: flex;
+}
+.element-details{
+  width: 100%;z-index: 0;
+}
+.mat-row-header-class{
+  min-height: 30px !important;background-color: rgba(161,176,186,0.2);
+}
+.mat-row-class{
+  background-color: rgba(66,90,106,0.5);
+}
+.mat-header-row-class{
+  background: #004373; border-bottom: 1px solid #535558; font-size: 12px; border-radius: 5px;z-index:1000;
+}
+.mt-500{
+  margin: 0;max-height: 500px;
+}
+.mat-cell-header-wrapper{
+  color: #FFFFFF;  font-family: 'Helvetica Neue Medium'!important; padding: 10 16px; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;
+}
+.div-col-20{
+  white-space: nowrap;overflow: hidden;text-overflow: ellipsis;padding-left: 12px;font-size: 16px;font-family: 'Helvetica Neue Bold';line-height: 20px;
+}
+.icon-color{
+  color: #6A7987;
+}
+.div-expandable-100{
+  width: 100%; border-radius: 8px; background-color: rgba(41,61,74,0.46); z-index: 0;
+}
+.mat-header-class-cell{
+  flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;font-size: 12px;font-family: 'Helvetica Neue Medium';
+}
+.mat-cell-class-1{
+  flex: 1; padding-left: 2.2em !important; font-size: 16px;font-family: 'Helvetica Neue';
+
+}
+.mat-header-row-cs{
+  background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px; min-height: 36px;
+}
+.row-class{
+  margin: 0 !important;
+}
+.xm-1{
+  align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';
+}
+.mat-row-100{
+  background: #004373; border-bottom: none; font-size: 18px; border-radius: 8px;z-index: 1000;min-height: 36px;
+}
