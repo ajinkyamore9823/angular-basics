@@ -1,47 +1,44 @@
 <base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
 
-  <div style="margin-left: 20px;margin-right: 20px; ">
+  <div class="outermost-container">
     <!-- <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
       (afterTabSelected)="afterTabSelected($event)"></tabs> -->
 
 
-    <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;">
+    <div class="buttons-container">
 
 
-      <!-- <div *ngIf="isMapView" style="position: absolute;right: 0px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <!-- <div *ngIf="isMapView">
         <button class="kamp-secondary-button" (click)="closeMapView()">
           Back
         </button>
       </div> -->
 
-      <div *ngIf="selectedStep !== 0"
-        style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep !== 0" class="back-btn">
         <button class="kamp-secondary-button" (click)="onBackClick()">
           Back
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0"
-        style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 0" class="cancel-btn">
         <button class="kamp-secondary-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0"
-        style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 0" class="next-btn">
         <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
           Next
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 1" class="next-btn">
         <button class="kamp-primary-button" [disabled]="!assignedVehicles.length" (click)="showSummaryScreen()">
           Next
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 2" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 2" class="submit-btn">
         <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onSubmitClick()">
           Submit
         </button>
@@ -55,51 +52,36 @@
 
     <div class="border-div trip-planning-stepper">
 
-      <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom" class="kamp-stepper-section">
+      <mat-horizontal-stepper [linear]="false" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
           <ng-template matStepLabel>Route Details</ng-template>
           <div>
             <form [formGroup]="vehicleForm">
-              <div class="form-wrapper">
+              <div class="form-wrapper form-section">
                 <div class="button-div">
                   <div class="col-3">
                     <label for="trip_name">Route Name <span class="required-fields">*</span></label>
                     <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="form-control" type="text"
                       autocomplete="off">
-                    &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    &nbsp;<small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
                     </small>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start; position: relative;">
+                  <div class="col-3 date-div">
                     <div class="flex-row">
                       <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
 
-                      <div class="input-group " (click)="showFromCalendar()" style="
-                                                display: flex;
-                                                flex-direction: row;
-                                                align-items: center;
-                                                justify-content: space-between;
-                                                border: 1px solid #6d6e70;
-                                                padding: 0.5em 1em;
-                                                border-radius: 8px;
-                                                height: 45px;
-                                              ">
+                      <div class="input-group date-input" (click)="showFromCalendar()">
                         <div>
 
-                          <span *ngIf="fromDate" style="
-                                                    color: #fff;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="fromDate" class="date-span">
                             {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
 
-                          <span *ngIf="!fromDate" style="
-                                                    color: #6d6e70;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="!fromDate" class="date-placeholder">
                             Add trip date & time
                           </span>
 
@@ -107,46 +89,25 @@
                         <img src="assets/img/calender.svg" alt="" />
                       </div>
 
-                      <calender #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
+                      <calender class="calender-box" #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
                         [isCompValid]="isCompValid"
-                        description="Are you sure for selecting the trip date & time for trip?" style="
-                                                display: block;
-                                                position: absolute;
-                                                left: 10px;
-                                                top: 80px;
-                                                z-index: 10000;
-                                              ">
+                        description="Are you sure for selecting the trip date & time for trip?">
                       </calender>
                     </div>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;position: relative;">
+                  <div class="col-3 date-div">
                     <div class="flex-row">
                       <label class="row-title">End route date & time <span class="required-fields">*</span></label>
 
-                      <div class="input-group " (click)="showFromCalendarForReturn()" style="
-                                                display: flex;
-                                                flex-direction: row;
-                                                align-items: center;
-                                                justify-content: space-between;
-                                                border: 1px solid #6d6e70;
-                                                padding: 0.5em 1em;
-                                                border-radius: 8px;
-                                                height: 45px;
-                                              ">
+                      <div class="input-group date-input" (click)="showFromCalendarForReturn()">
                         <div>
 
-                          <span *ngIf="tripEndDate" style="
-                                                    color: #fff;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="tripEndDate" class="date-span">
                             {{ tripEndDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
 
-                          <span *ngIf="!tripEndDate" style="
-                                                    color: #6d6e70;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="!tripEndDate" class="date-placeholder">
                             Add trip end date & time
                           </span>
 
@@ -154,15 +115,9 @@
                         <img src="assets/img/calender.svg" alt="" />
                       </div>
 
-                      <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
+                      <calender class="calender-box" #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                         (afterDateSelected)="afterDateSelectedForEnd($event)" [isCompValid]="isCompValidReturn"
-                        description="Are you sure for selecting the trip date & time for trip?" style="
-                                                display: block;
-                                                position: absolute;
-                                                left: 0;
-                                                top: 80px;
-                                                z-index: 10000;
-                                              ">
+                        description="Are you sure for selecting the trip date & time for trip?">
                       </calender>
                     </div>
                   </div>
@@ -181,7 +136,7 @@
                         </span>
                     </div>
 
-                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
@@ -225,7 +180,7 @@
                           <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
                         </span>
                     </div>
-                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg
@@ -340,7 +295,7 @@
                         <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
                           <div class="checkbox-line" *ngIf="check.isActive">
                             <div class="checkbox-div">
-                              <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                              <mat-checkbox class="trip-planning-checkbox"
                                 [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
                                 (change)="toggleSelection($event,check,item,ind)">
                                 {{check.paramDisplayName}}
@@ -400,7 +355,7 @@
                     </span>
                   </div>
 
-                  <div style="margin-left: auto;">
+                  <div class="assign-btn">
                     <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()" >
                       ASSIGN
                     </button>
@@ -409,7 +364,7 @@
                 </div>
 
 
-                <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+                <div class="table-wrapper" #wrapper *ngIf="isListView">
 
                   <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
@@ -547,11 +502,10 @@
 
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter mb-30" style="border-top: 1px solid #636465;">
+                <div class="row-sb p-3 mt-3 vcenter mb-30 table-border">
                   <div class="page-size-container">
                     <span class="page-size-title">Row per page</span>
-                    <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                      style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                    <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="paging-dropdown"
                       [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
                       [value]="selectedPageSize">
                     </app-dropdown>
@@ -576,11 +530,11 @@
                 <div>
                   <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
                   <div class="date-time-row">
-                    <div style="flex: 1;">
+                    <div class="start-date-div">
                       <span class="label">Start Route Date & Time</span><br>
                       <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
                     </div>
-                    <div style="flex: 1;">
+                    <div class="end-date-div">
                       <span class="label">End Route Date & Time</span><br>
                       <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
                     </div>
@@ -603,8 +557,8 @@
                     </div>
                   </div>
 
-                  <!-- <div style="display: flex;flex-wrap: wrap;">
-                    <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
+                  <!-- <div>
+                    <div *ngFor="let stop of stopsArr; let ind = index">
                       <span class="label">Stop {{ind+1}}</span><br>
                       <b>{{ stop.name }}</b><br>
                     </div>
@@ -617,7 +571,7 @@
                 </div>
               </div>
 
-              <div style="flex: 1.5; padding: 0 20px;">
+              <div class="vehicle-info-div">
                 <div class="vehicles-header">
                   <img src="assets/img/Car.png" class="car-icon" alt="" />
                   {{assignedVehicles.length}} Cars</div>
@@ -644,16 +598,16 @@
 
         <!-- Icon overrides. -->
         <ng-template matStepperIcon="edit">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="active">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="done">
-          <i class="fa fa-check-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-check-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="number">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
       </mat-horizontal-stepper>
 
@@ -671,20 +625,19 @@
 <!-- <div class="col-md-12">
   <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
     <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 1322px;">
+      class="row">
       <mat-nav-list>
         <div id="test2">
-          <div class="devices-count" style="display: flex;justify-content: space-between;">
-            <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
+          <div class="devices-count">
+            <h2 class="toolbar-filler">
               Trip Location Details</h2>
             <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
-              [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
+              [hidden]="!snav4.opened">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
             </button>
           </div>
-          <div id="geofenceMap" class="py-2 mt-4"
-            style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
-            <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
+          <div id="geofenceMap" class="py-2 mt-4">
+            <div>
               <div id="allgeofenceMap"></div>
             </div>
 
