@@ -124,7 +124,7 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
-                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected"></mat-checkbox>
+                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected" [ngClass]="{'hidden-checkbox': row.tripStatus === 'In-Progress'}"></mat-checkbox>
               </ng-template>
               <ng-template ngx-datatable-header-template>
                 <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
@@ -179,7 +179,11 @@
                 <span class="action-btn-row">
                   <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
                     src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
-                  <img (click)="onDeleteClick(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png"
+                    <img 
+                    (click)="row.tripStatus !== 'In-Progress' && onDeleteClick(row)" 
+                    class="span-cursor" 
+                    [ngClass]="{'disabled-delete-icon': row.tripStatus === 'In-Progress'}" 
+                    src="/assets/img/icon/trip-planning-delete.png" 
                     alt="Delete">
                   <!-- <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
                     (click)="loadAllGeofenceMap(row); snav4.toggle()"> -->
