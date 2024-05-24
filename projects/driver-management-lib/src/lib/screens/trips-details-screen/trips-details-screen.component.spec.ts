@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TripsDetailsScreenComponent } from './trips-details-screen.component';
+import { DriverScoreControllerService } from 'api-lib';
+
+class MockDriverScoreControllerService {}
 
 describe('TripsDetailsScreenComponent', () => {
   let component: TripsDetailsScreenComponent;
@@ -8,7 +11,10 @@ describe('TripsDetailsScreenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TripsDetailsScreenComponent ]
+      declarations: [ TripsDetailsScreenComponent ],
+      providers: [
+        { provide: DriverScoreControllerService, useClass: MockDriverScoreControllerService } // Provide the mock service here
+      ]
     })
     .compileComponents();
   });

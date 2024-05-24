@@ -46,7 +46,7 @@
                   <div class="result-not-found">Result not found</div>
                 </div>
 
-                <div class="px-3" style="margin-top: 60px;" *ngIf="PAGES > 1">
+                <div class="px-3 pages" *ngIf="PAGES > 1">
                   <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="onPageChange($event)">
                   </pagination>
                 </div>

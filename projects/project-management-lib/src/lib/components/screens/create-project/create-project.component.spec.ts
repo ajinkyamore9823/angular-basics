@@ -352,7 +352,7 @@ it('should update contentOptions when selectedIndex is not 2', () => {
   
     // Assertions
     expect(projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
-      `${projectName}-${version}/`,
+      `${projectName}-${version}`,
       fileName,
       'HERO_IMG_FILE'
     );
@@ -397,13 +397,13 @@ it('should update contentOptions when selectedIndex is not 2', () => {
     // Assertions
     screenshots.forEach((screenshot, index) => {
       const expectedUploadReq = {
-        blobPath: `${projectName}-${version}/`,
+        blobPath: `${projectName}-${version}`,
         fileType: 'SCREENSHOT_FILE',
         filename: screenshot.name,
         signingAgent: 'CLIENT_SIGNED'
       };
       expect(projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
-        'undefined-undefined/',
+        'undefined-undefined',
         expectedUploadReq.filename,
         expectedUploadReq.fileType
       );
@@ -464,7 +464,7 @@ it('should update contentOptions when selectedIndex is not 2', () => {
     );
   
     expect(component.projectDataResourceService.createFlUpldReqUsingGET).toHaveBeenCalledWith(
-      `${projectName}-${version}/`,
+      `${projectName}-${version}`,
       fileName,
       'BINARY_FILE'
     );

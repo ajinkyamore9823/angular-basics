@@ -95,6 +95,10 @@
   border-radius: 8px;
 }
 
+.table-container{
+  padding-left: 18px;
+}
+
 .trip-dashboard-bottom-container {
   margin-top: 20px;
   padding-right: 20px;
@@ -404,6 +408,41 @@
     width: 100%;
   }
 
+  .vehicle-count-class{
+    display: flex;
+    justify-content: center;
+  
+    .datatable-body-cell-label{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+ 
+    .datatable-header-cell-template-wrap{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .action-class{
+    display: flex;
+    justify-content: center;
+  
+    .datatable-body-cell-label{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      padding-left: 40px;
+    }
+ 
+    .datatable-header-cell-template-wrap{
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
   .ind-green:first-child {
     border-left: 5px solid #00B918;
   }
@@ -596,7 +635,40 @@
 // }
 
 // }
-
+    .mat-snav {
+      width: 1322px;
+  
+      .map-header-div {
+        display: flex;
+        justify-content: space-between;
+  
+        .map-header {
+          flex: 1 1 auto;
+          font-family: 'Helvetica Neue';
+        }
+  
+        .map-close-btn {
+          float: right;
+          top: 0;
+          margin-bottom: 6px;
+        }
+      }
+  
+      .map-view-container {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 12px;
+        height: 690px;
+  
+        .geofence-map {
+          margin-top: 12px;
+          padding: 10px 12px 12px;
+          width: 100%;
+          float: left;
+          height: 600px;
+        }
+      }
+    }
 }
 
 .checkbox{
@@ -614,4 +686,13 @@
 ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
   background-color: #C1D82F !important;
 }
+}
+
+.disabled-delete-icon {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hidden-checkbox {
+  display: none;
 }

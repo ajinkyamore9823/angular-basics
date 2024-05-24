@@ -38,7 +38,7 @@
 
     </ngx-datatable>
     <div *ngIf="rows1.length == 0"> No data available.</div>
-    <div class="row-sb p-3 vcenter page-container-top" style="border-top: 1px solid #636465;">
+    <div class="row-sb p-3 vcenter page-container-top">
       <div></div>
       <div class="px-3" *ngIf="PAGES > 1">
         <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"

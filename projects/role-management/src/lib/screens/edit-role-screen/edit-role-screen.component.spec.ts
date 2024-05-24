@@ -8,6 +8,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EditRoleScreenComponent } from './edit-role-screen.component';
+import { Subscription, of } from 'rxjs';
 
 describe('EditRoleScreenComponent', () => {
   let component: EditRoleScreenComponent;
@@ -30,6 +31,7 @@ describe('EditRoleScreenComponent', () => {
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       showToaster: (string, string1, eRROR) => ({}),
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
@@ -53,6 +55,7 @@ describe('EditRoleScreenComponent', () => {
     });
     fixture = TestBed.createComponent(EditRoleScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
   });
 
   it('can load instance', () => {
@@ -126,5 +129,11 @@ describe('EditRoleScreenComponent', () => {
     spyOn(component, 'createRole').and.callThrough();
     component.createRole();
     expect(component.createRole).toBeTruthy();
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 });

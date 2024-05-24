@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EpsPredictionGraphsComponent } from './eps-prediction-graphs.component';
+import { EpsDataService } from '../../service/eps-data.service';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('EpsPredictionGraphsComponent', () => {
   let component: EpsPredictionGraphsComponent;
@@ -8,7 +10,9 @@ describe('EpsPredictionGraphsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EpsPredictionGraphsComponent ]
+      declarations: [ EpsPredictionGraphsComponent ],
+      providers: [EpsDataService],
+      imports:[HttpClientModule]
     })
     .compileComponents();
   });

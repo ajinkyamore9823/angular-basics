@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SharedTableComponent } from './shared-table.component';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('SharedTableComponent', () => {
   let component: SharedTableComponent;
@@ -8,7 +9,8 @@ describe('SharedTableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SharedTableComponent ]
+      declarations: [ SharedTableComponent ],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
   });

@@ -77,7 +77,7 @@
                             <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
                               <div class="checkbox-line" *ngIf="check.isActive">
                                 <div class="checkbox-div">
-                                  <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                                  <mat-checkbox class="trip-planning-checkbox"
                                     [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
                                     (change)="toggleSelection($event,check,item,ind)">
                                     {{check.paramDisplayName}}
@@ -183,7 +183,7 @@
                             </span>
                         </div>
 
-                        <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
+                        <div class="assign-btn-div" *ngIf="selectedToggle === 'available'">
                             <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()">
                                 ASSIGN
                             </button>
@@ -192,7 +192,7 @@
                     </div>
 
 
-                    <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+                    <div class="table-wrapper" #wrapper *ngIf="isListView">
 
                         <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedToggle === 'needAction' ? selectedTableData.length : selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
@@ -334,11 +334,10 @@
 
                     </div>
 
-                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter table-border">
                         <div class="page-size-container">
                             <span class="page-size-title">Row per page</span>
-                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                                style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="paging-dropdown"
                                 [options]="pageSizeOptions" [key]="'value'"
                                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                             </app-dropdown>

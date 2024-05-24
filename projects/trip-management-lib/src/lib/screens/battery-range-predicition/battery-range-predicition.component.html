@@ -1,10 +1,9 @@
-<div style="margin-left: 8px;margin-right: 8px;">
-
+<div class="battery-section">
 
     <div class="dropdowncontainer">
-        <div style="width: 369px; height: 68px;">
-            <div class="inner-content" style="margin-left: 1px;"> Vehicle ID</div>
-            <app-dropdown #selectedvin style="display: block; width: 100%; font-size: 16px" [options]="vinlist"
+        <div class="vehicle-id">
+            <div class="inner-content ml-1"> Vehicle ID</div>
+            <app-dropdown #selectedvin class="vehicle-dropdown" [options]="vinlist"
                 [key]="'vin'" [value]="selectedVin" (afterSelected)="onVehicleChange($event)">
             </app-dropdown>
         </div>
