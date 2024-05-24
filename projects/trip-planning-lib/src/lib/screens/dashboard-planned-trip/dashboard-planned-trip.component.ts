@@ -367,8 +367,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   selectAll(event) {
-    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    currentPageRows.forEach(row => {
+    this.rows.forEach(row => {
       if (row.tripStatus !== 'In-Progress') {
         row.isSelected = event.checked;
       }
@@ -376,8 +375,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
    isAllSelected() {
-    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    return currentPageRows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
+    return this.rows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);  
   }
 
 
