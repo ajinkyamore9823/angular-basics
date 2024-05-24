@@ -71,7 +71,6 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
   getVal(key) {
     const v = this.newRoleForm.get(key).value || '';
-    console.log('key from role', key, v);
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
@@ -158,9 +157,6 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
         this.userService.getDashboardNameUsingGET().subscribe(res => {
           this.dashboardListScreens = res;
-          // this.selectedDashboard = this.dashboardListScreens[0];
-          console.log('--------------------->', res);
-
         });
 
       }
