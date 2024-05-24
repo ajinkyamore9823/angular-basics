@@ -1,6 +1,6 @@
-@import "../role.scss" ;
+@import "../role.scss";
 
-@import "../edit-role.scss" ;
+@import "../edit-role.scss";
 
 // .form-flat {
 //   display: flex;
@@ -78,13 +78,34 @@
   }
 }
 
-::ng-deep #rolemgmtTab .tab{
+::ng-deep #rolemgmtTab .tab {
   width: 270px !important;
-}  
-::ng-deep #rolemgmtTab .tabs-container{
-  height: 50px !important;
-}  
+}
 
-::ng-deep #rolemgmtTab .tabs-container{
+::ng-deep #rolemgmtTab .tabs-container {
+  height: 50px !important;
+}
+
+::ng-deep #rolemgmtTab .tabs-container {
   margin-left: 37px;
+}
+
+
+.dashboard-drop-down-class {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-padding {
+  padding: 0 10px;
+}
+
+.new-role-text-2 {
+  padding-bottom: 1px;
+}
+
+.form-flat-start{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
 }

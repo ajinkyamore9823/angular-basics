@@ -23,7 +23,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   missedFields = [];
   public privilegesOptions: any = {};
   public rolesPrivilages: any = {};
-
+  dashboardListScreens = [];
+  selectedDashboard;
   allRolesPrivilages: AuthorityGroupDTO | any;
 
   contentOptions = {
@@ -32,7 +33,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     tab: ['New Role'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
-    permissions:[UserAuthority.ROLE.CREATE_ROLE,UserAuthority.ROLE.CREATE_ROLE],
+    permissions: [UserAuthority.ROLE.CREATE_ROLE, UserAuthority.ROLE.CREATE_ROLE],
   };
 
   selectedCustomerSubscription: Subscription;
@@ -47,7 +48,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     private accountService: AccountResourceService,
     private router: Router,
     public menuService: MenuService
-    ) { }
+  ) { }
 
   selectedTab(e) {
     this.tab = e;
@@ -59,7 +60,10 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   validate() {
     this.missedFields = [];
     this.newRoleForm.markAllAsTouched();
-    if (this.getVal('roleInput').length === 0 ) {
+    if (this.getVal('roleInput').length === 0) {
+      return false;
+    }
+    if (this.getVal('selectedDashboardForm').length === 0) {
       return false;
     }
     return true;
@@ -67,7 +71,6 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
   getVal(key) {
     const v = this.newRoleForm.get(key).value || '';
-    console.log('key from role',key, v);
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
@@ -77,7 +80,6 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
   createRole() {
     if (!this.validate()) {
-      console.log('this.newRoleForm.hasError',this.newRoleForm.hasError);
       this.intercom.showToaster('Please fill missing details', `Please fill information for Role Name `, TOASTER_TYPES.ERROR);
       return;
     }
@@ -99,9 +101,10 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       authorities: acceptedAuthorities,
       customerId: this.selectedCustomerId,
       description: this.newRoleForm.value.roleInput,
-      name: this.newRoleForm.value.roleInput
+      name: this.newRoleForm.value.roleInput,
+      dashboardId: this.newRoleForm.value.selectedDashboardForm.id
     };
-    if(acceptedAuthorities.length == 0){
+    if (acceptedAuthorities.length == 0) {
       this.intercom.showToaster("Error in role creation", "No permission selected for creating a role.", TOASTER_TYPES.ERROR);
       return false;
     }
@@ -114,17 +117,23 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
           return resp;
         },
         (err) => {
-let title = "Failed to create role";
-let desc = 'There is an error while creating role, please try again later.';
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
- else if(err.status === 409){
-  title = "Role Name Already Exists"
-  desc = "Current Role Name Already Exists"
-}
-      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+          if (err.status === 201) {
+            this.intercom.setPersist('selectedRole', err);
+            this.intercom.showToaster('Success', `Role created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+            return;
+          }
+          let title = "Failed to create role";
+          let desc = 'There is an error while creating role, please try again later.';
+          if (err.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          }
+          else if (err.status === 409) {
+            title = "Role Name Already Exists"
+            desc = "Current Role Name Already Exists"
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
           this.roleExistsError = true;
         }
@@ -140,14 +149,22 @@ if(err.status === 403){
     // const createAuthority = 'roles:create-role';
     // this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {
-        this.roles = userRoles;
-      });
+      this.selectedCustomerId = data?.customerId
+      if (this.selectedCustomerId) {
+        this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {
+          this.roles = userRoles;
+        });
+
+        this.userService.getDashboardNameUsingGET().subscribe(res => {
+          this.dashboardListScreens = res;
+        });
+
+      }
     });
 
     this.newRoleForm = new FormGroup({
       roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      selectedDashboardForm: new FormControl(null, Validators.required),
       selectedRoleInput: new FormControl(null)
     });
 
@@ -197,6 +214,11 @@ if(err.status === 403){
         });
       }
     });
+  }
+
+  onDashboardSelect(e) {
+    console.log(e);
+    this.selectedDashboard = e.value;
   }
 
 }
