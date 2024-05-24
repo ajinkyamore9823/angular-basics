@@ -687,3 +687,12 @@
   background-color: #C1D82F !important;
 }
 }
+
+.disabled-delete-icon {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hidden-checkbox {
+  display: none;
+}

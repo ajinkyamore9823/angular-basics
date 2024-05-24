@@ -95,7 +95,7 @@ export class EditTripDetailsComponent implements OnInit {
 
   public createForm() {
     this.vehicleForm = this.formBuilder.group({
-      tripName: ["", Validators.required],
+      tripName: [{ value: "", disabled: true }, Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
