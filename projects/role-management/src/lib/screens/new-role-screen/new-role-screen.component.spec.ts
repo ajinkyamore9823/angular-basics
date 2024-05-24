@@ -10,6 +10,7 @@ import { IntercomService } from 'common-lib';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { Subscription, of } from 'rxjs';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
@@ -33,6 +34,7 @@ describe('NewRoleScreenComponent', () => {
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
       showToaster: (string, string1, eRROR) => ({}),
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
@@ -56,6 +58,7 @@ describe('NewRoleScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewRoleScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     component.newRoleForm = new FormGroup({
       roleInput: new FormControl('', [Validators.required]),
     });
@@ -145,5 +148,11 @@ describe('NewRoleScreenComponent', () => {
 
     expect(result).toBe(value);
     expect(component.missedFields).not.toContain(key);
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 });

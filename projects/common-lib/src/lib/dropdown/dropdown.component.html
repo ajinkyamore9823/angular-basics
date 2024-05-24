@@ -2,18 +2,18 @@
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
     <div *ngIf="key !== 'dateCreated' || label === 'Select'" class="dropdownLabel">{{ label }}</div>
     <div *ngIf="key === 'dateCreated' && label !== 'Select'" class="dropdownLabel"> {{convertDateForLabel(label) | date: "medium"}}</div>
-    <mat-icon [ngStyle]="{'color': '#7b7b7b', 'font-weight': '600'}">expand_more</mat-icon>
+    <mat-icon class="expand-more-icon">expand_more</mat-icon>
   </div>
-
+ 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'deviceType'" >
     <div *ngIf="options&&options.length === 0">
       <button mat-menu-item >No data found</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option[key] }}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)">{{ option[key] }}</button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
     </ng-template>
   </div>
 
@@ -22,10 +22,10 @@
       <button mat-menu-item >No data found</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option['deviceTypeName']}} - {{ option['deviceType'] }}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)">{{ option['deviceTypeName']}} - {{ option['deviceType'] }}</button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
     </ng-template>
   </div>
 
@@ -34,13 +34,11 @@
       <button mat-menu-item >No data found</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)"> {{convertDate(option[key]) | date:"medium"}}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)"> {{convertDate(option[key]) | date:"medium"}}</button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
+      <button mat-menu-item class="font-16" *ngFor="let option of options" (click)="onClick(option)">{{ option }}</button>
     </ng-template>
   </div>
 
-  <!-- <mat-menu #menu='matMenu' style="display: block; width: 100%;">
-  </mat-menu> -->
 </div>

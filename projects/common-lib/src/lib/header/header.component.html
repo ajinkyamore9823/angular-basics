@@ -1,28 +1,26 @@
 <div class="header-wrapper">
   <!-- Brand Logo -->
-  <div style="display: flex;flex-direction: row;align-items: center; justify-content: center;">
-    <img src="assets/img/icon/KPIT-logo-green.svg" style="height: 35px;max-width: 100%;margin-right: 10px;"
-      alt="bitmap-logo">
-    <div style="border-left: 1px solid #979797;font-family:'Helvetica Neue Medium' ;" class="p-2 f-16-F">Data Platform</div>
+  <div class="header-brand-div">
+    <img src="assets/img/icon/KPIT-logo-green.svg" class="brand-logo" alt="bitmap-logo">
+    <div class="p-2 f-16-F platform-name">Data Platform</div>
   </div>
 
   <!-- DropDown -->
   <div class="row-sb vcenter">
     <app-customer-selection-dropdown></app-customer-selection-dropdown>
 
-    <div style="padding: 10px 0;">
-      <div [matMenuTriggerFor]="menu" class="row-sb vcenter p-2"
-        style="cursor: pointer; border-left: 1px solid rgba(151,151,151,0.4); border-right: 1px solid rgba(151,151,151,0.4);">
+    <div class="cus-name-div">
+      <div [matMenuTriggerFor]="menu" class="row-sb vcenter img-name-div">
         <div *ngIf="loggedInUser.imageUrl" class="profile-round">
           <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
         </div>
         <div *ngIf="!loggedInUser.imageUrl" class="user-fab">
           {{ getCustomerProfileLetters(loggedInUser.firstName + ' ' + loggedInUser.lastName) }}
         </div>
-        <mat-icon class="mx-1" style="color: #6D6E70;">expand_more</mat-icon>
+        <mat-icon class="mx-1 expand-more-drop">expand_more</mat-icon>
       </div>
-      <mat-menu style="box-shadow: none !important;" #menu="matMenu">
-        <button style="background-color: #202e38; color: white;font-family: 'Helvetica Neue Medium';" mat-menu-item (click)="logout()">Logout</button>
+      <mat-menu #menu="matMenu" class="logout-div-mat-menu">
+        <button mat-menu-item class="logout-btn" (click)="logout()">Logout</button>
       </mat-menu>
     </div>
   </div>

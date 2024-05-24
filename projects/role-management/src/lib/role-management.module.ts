@@ -17,6 +17,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatMenuModule } from '@angular/material/menu';
 import { RolesSelectionPopupComponent } from './components/roles-selection-popup/roles-selection-popup.component';
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
@@ -42,7 +43,8 @@ import { RolesSelectionPopupComponent } from './components/roles-selection-popup
     MatCheckboxModule,
     MatRadioModule,
     MatMenuModule,
-    CommonLibModule
+    CommonLibModule,
+    HttpClientModule
   ],
   exports: [
     RoleManagementComponent
