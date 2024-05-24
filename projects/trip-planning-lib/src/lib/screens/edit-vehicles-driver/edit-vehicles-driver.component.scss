@@ -88,3 +88,29 @@
 ::ng-deep .assigned-row {
   background-color: #383f47 !important;
 }
+.trip-planning-checkbox{
+  width: 100%;
+}
+.border-div {
+  .body-wrap {
+    .table-div {
+      .assign-btn-div {
+        margin-left: auto;
+      }
+
+      .table-wrapper {
+        margin-top: 1.5rem;
+      }
+
+      .table-border {
+        border-top: 1px solid #636465;
+      }
+
+      .paging-dropdown {
+        font-size: 16px;
+        margin-right: 5px;
+        min-width: auto !important;
+      }
+    }
+  }
+}

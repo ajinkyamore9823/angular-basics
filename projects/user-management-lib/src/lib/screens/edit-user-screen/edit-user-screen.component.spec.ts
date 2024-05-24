@@ -8,7 +8,7 @@ import { ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { of } from 'rxjs';
+import { Subscription, of } from 'rxjs';
 
 class MatDialogRefMock {
   afterClosed() {
@@ -69,6 +69,7 @@ describe('EditUserScreenComponent', () => {
     });
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     matDialog = TestBed.inject(MatDialog);
     component.updateUserForm = new FormGroup({
       customers: new FormControl('', [Validators.required]),
@@ -273,5 +274,11 @@ describe('EditUserScreenComponent', () => {
 
     // Assert
     expect(mockUserResourceService.updateUserCustomerUsingPUT).not.toHaveBeenCalledWith({ customers: ['Customer 1', 'Customer 2', 'Customer 3'] }, 123);
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 });

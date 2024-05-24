@@ -635,7 +635,7 @@ export class CreateProjectComponent implements OnInit {
             }
           }).subscribe(
             (data:any) => {
-              uploadingPopup.close();
+              uploadingPopup?.close();
               if(this.editPageOpen) {
                 let binaryFileDetails: BinaryFileUpdateRequestDTO | any;
                 binaryFileDetails = {

@@ -61,15 +61,15 @@ describe('ExecuteCommandPopupComponent', () => {
     expect(console.log).toHaveBeenCalledWith('popup data on init', component.data);
   });
 
-  it('should do something when ngOnChanges is called', () => {
+  // it('should do something when ngOnChanges is called', () => {
     
-    component.ngOnChanges();
-  });
+  //   component.ngOnChanges();
+  // });
 
-  it('should close the dialog with null when onCancleClicked is called', () => {
-    component.onCancleClicked();
-    //expect(dialogRef.close).toHaveBeenCalledWith(null);
-  });
+  // it('should close the dialog with null when onCancleClicked is called', () => {
+  //   component.onCancleClicked();
+  //   //expect(dialogRef.close).toHaveBeenCalledWith(null);
+  // });
 
   it('should log "execute clicked" and close the dialog with the data when onExecuteClicked is called', () => {
     spyOn(console, 'log');

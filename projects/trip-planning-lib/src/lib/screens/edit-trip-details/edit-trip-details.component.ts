@@ -27,8 +27,8 @@ export class EditTripDetailsComponent implements OnInit {
   public allGeofenceMap: Atlas.Map;
   public isFindBtnClick = false;
   public showCalForEndDate = false;
-  public isCompValid: boolean = false;
-  public isCompValidReturn = false;
+  public isCompValid: boolean = true;
+  public isCompValidReturn = true;
   public filterCarType = false;
   public isListView: boolean = true;
   public totalDataSize;
@@ -186,6 +186,11 @@ export class EditTripDetailsComponent implements OnInit {
 
   checkValidation() {
 
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+    if (!this.isDatesValid()) {
+      return; 
+  }
     // return true for breaking the API call
 
     // location validation
@@ -218,8 +223,25 @@ export class EditTripDetailsComponent implements OnInit {
       return true;
     }
 
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster('Error!', 'Start and end dates cannot be the same.', TOASTER_TYPES.ERROR);
+      return; 
+  }
+
     return false;
   }
+
+  isDatesValid() {
+   
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+        
+        const errorMessage = 'Error!';
+        const desc = 'Please select valid start and end dates.';
+        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
@@ -659,6 +681,11 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   onStopSelect(item,ind) {
+    const existingStop = this.stopsArr.find(stop => stop.name === item.name);
+    if (existingStop) {
+        this.intercom.showToaster('Error!',  'Stop name already exists.', TOASTER_TYPES.ERROR);
+        return; 
+    }
     this.stopsArr[ind]=item;
     if(this.isMapView){
       this.loadAllGeofenceMap();
@@ -686,5 +713,11 @@ export class EditTripDetailsComponent implements OnInit {
     if(this.isMapView){
       this.loadAllGeofenceMap();
     }
+  }
+
+  clearInputField(field) {
+    this.vehicleForm.get(field).reset();
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
   }
 }

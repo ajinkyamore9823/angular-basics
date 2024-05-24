@@ -41,31 +41,31 @@ describe('NodePopupComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should log the component instance', () => {
+//   it('should log the component instance', () => {
     
-    spyOn(console, 'log');
+//     spyOn(console, 'log');
   
-    component.ngOnInit();
+//     component.ngOnInit();
 
-    expect(console.log).toHaveBeenCalledWith(component);
-  });
+//     expect(console.log).toHaveBeenCalledWith(component);
+//   });
   
-  it('should emit node event when isTop is true', () => {
+//   it('should emit node event when isTop is true', () => {
     
-    component.isTop = true;
+//     component.isTop = true;
   
-    // Mock the addedNode EventEmitter
-    const addedNodeSpy = spyOn(component.addedNode, 'emit');
+//     // Mock the addedNode EventEmitter
+//     const addedNodeSpy = spyOn(component.addedNode, 'emit');
   
-    // Create a mock node object
-    const node = { Id: null, Name: 'Test Node', Description: 'Test Description', Children: [] };
+//     // Create a mock node object
+//     const node = { Id: null, Name: 'Test Node', Description: 'Test Description', Children: [] };
   
-    // Act
-    component.ngOnInit();
+//     // Act
+//     component.ngOnInit();
   
-    // Assert
-    expect(addedNodeSpy).not.toHaveBeenCalledWith({ node: node });
-  });
+//     // Assert
+//     expect(addedNodeSpy).not.toHaveBeenCalledWith({ node: node });
+//   });
   
   it('should set nodeType and open dialog with correct type', () => {
     

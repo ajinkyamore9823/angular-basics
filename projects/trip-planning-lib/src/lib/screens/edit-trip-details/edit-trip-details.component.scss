@@ -51,7 +51,45 @@
 
     .form-section {
       padding: 30px 20px 50px 20px;
-    }
+      .date-div {
+          align-self: flex-start;
+          position: relative;
+      
+          .date-span {
+            color: #fff;
+            font-size: 14px;
+            line-height: 19px;
+          }
+      
+          .date-placeholder {
+            color: #6d6e70;
+            font-size: 14px;
+            line-height: 19px;
+          }
+      
+          .date-input {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #6d6e70;
+            padding: 0.5em 1em;
+            border-radius: 8px;
+            height: 45px;
+          }
+      
+          .calender-box {
+            display: block;
+            position: absolute;
+            left: 10px;
+            top: 80px;
+            z-index: 10000;
+          }
+        }
+        .invalid-input{
+          font-size: 12px; line-height: 41px;
+        }
+      }
   }
 
   ::ng-deep {
@@ -897,4 +935,21 @@ th.mat-header-cell {
 
 .required-fields {
   color: red;
+}
+
+.delete-stop-icon, .clear-field-icon {
+  height: 30px;
+  position: absolute;
+  top: 30px;
+  right: 3px;
+  width: 30px;
+  text-align: center;
+  cursor: pointer;
+  img {
+    width: 21px;
+  }
+}
+
+.trip-name-input {
+  cursor: not-allowed;
 }
