@@ -1,7 +1,7 @@
-<base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SOFTWARE_CAMPAIGN_MANAGEMENT' | translate}}" [breadcrumb]="breadcrumb | translate">
     <div class="container-fluid py-4 px-4">
         <tabs-content-area [mainContentOptions]="mainContentOptions">
-            <div *ngIf="activeSlide == 'Campaign Details'">
+            <div *ngIf="(activeSlide | translate)== ('Campaign Details' | translate)">
                 <div class="">
                     <div style="position: relative;">
                         <div class="py-3">
@@ -20,7 +20,7 @@
                                         <div class="col-md-6">
                                             <div style="    font-family: 'Helvetica Neue';
                                             font-size: 14px;
-                                            color: #DADDE0;">Target Package Details:</div>
+                                            color: #DADDE0;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_PACKAGE_DETAILS' | translate}}:</div>
                                             <div style="font-family: 'Helvetica Neue';
                                             font-size: 16px;
                                             font-weight: bold;">{{packageDetails?.title}}</div>
@@ -52,7 +52,7 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="activeSlide == 'Configuration Tables'">
+            <div *ngIf="(activeSlide | translate)== ('Configuration Tables' | translate)">
                 <div class="">
                     <div style="position: relative;">
                         <div class="py-3">
@@ -65,7 +65,7 @@
                                         <div class="col-md-6">
                                             <div style="   font-family: 'Helvetica Neue ';
                                         font-size: 14px;
-                                        color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                        color: #DADDE0;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS' | translate}}:</div>
                                             <div style="font-family: 'Helvetica Neue ';
                                         font-size: 16px;
                                         font-weight: bold;">{{packageDetails?.title}}</div>
@@ -76,8 +76,8 @@
                                     </div>
                                 </lib-config-table>
                                 <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">Please wait, currently fetching configuration
-                                    campaign details from server.</h3>
+                                    style="align-content: center;">
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_CONFIGURATION' | translate}}</h3>
 
                                 <lib-config-table  
                                  [openedElement]='0' (actionButtonClick)="onActionButtonClick($event)" 
@@ -98,8 +98,7 @@
 
 
                                 <h3 *ngIf="configTableDataSource2.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">Please wait, currently fetching configuration
-                                    campaign details from server.</h3>
+                                    style="align-content: center;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN' | translate}}</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                                     <div>
                                         <div class="page-item act-btn" (click)="onPrevClick()">

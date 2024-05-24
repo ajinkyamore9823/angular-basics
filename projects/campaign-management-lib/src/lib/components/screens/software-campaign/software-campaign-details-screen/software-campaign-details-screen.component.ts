@@ -17,6 +17,7 @@ import { RxStompService } from '../../../services/rx-stomp.service';
 import { RxStompState } from '@stomp/rx-stomp';
 import { myRxStompConfig } from '../../../services/my-rx-stomp.config';
 import { WebSocketServiceService } from '../../../services/web-socket-service.service';
+import { TranslateService } from '@ngx-translate/core';
 declare var bigInt;
 
 @Component({
@@ -38,6 +39,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     private router: Router, private activatedRoute: ActivatedRoute,
     private batchDetailsService: BatchDetailResourceService,
     private dialog: MatDialog,
+    private TranslateService: TranslateService,
     private queueService: AccountResourceService,
     private rxStompService: RxStompService,
     private webSocketService: WebSocketServiceService,
@@ -57,8 +59,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   otaStatus: string;
   campaignID: any
   mainContentOptions = {
-    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN',
-    tabs: ['Campaign Details'],
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN',
+    tabs: ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_DETAILS'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),

@@ -24,7 +24,7 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
   ) { }
 ;
 
-  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By', ' '];
+  displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NAME', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TARGET_DEVICE_TYPE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.EFFECTIVE_DATE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CREATED_BY'];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];

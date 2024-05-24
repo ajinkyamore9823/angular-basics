@@ -83,7 +83,7 @@
               <div style="border-top: 1px solid #6D6E7066; width: 425px; margin-top: 1px;"></div>
               <div class="help-box" [ngClass]="{ 'show': helpBoxOpen }">
                 <p *ngIf="helpBoxOpen">
-                  If batch orchestration is enabled, the OTA performed on devices are in batch. Devices per batch are sorted based on connection status and ids in ascending order.
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.IF_BATCH_ORCHESTRATION_IS_ENABLED' | translate}}
                 </p>
               </div>
               
@@ -141,16 +141,16 @@
                       class="form-control">
                       <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                       *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('required') && newCampaignForm.get('batchExecutionPercentage').touched && !newCampaignForm.get('batchExecutionPercentage').value">
-                      Please enter Batch Execution Percentage.
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_ENTER_BATCH_EXECUTION_PERCENTAGE' | translate}}
                     </small>
                      <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger"
                         *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('min')">
-                     Batch Execution Percentage should be between 1 - 100.
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE_SHOULD_BE' | translate}}
                     </small>
 
                     <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger"
                           *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('max')">
-                          Batch Execution Percentage should be between 1 - 100.
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE_SHOULD_BE' | translate}}
                     </small>
                   </div>
                 </div>
@@ -186,7 +186,7 @@
                 {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignName').hasError('maxlength') && newCampaignForm.get('campaignName').touched">
-              Campaign name cannot exceed 50 characters.
+              {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_NAME_CANNOT_EXCEED' | translate}}
           </small>
           </div>
         </div>
@@ -205,7 +205,7 @@
       </small>
 
       <small style="font-size: 12px; line-height: 41px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('pattern')">
-        Special characters are not allowed.
+        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SPECIAL_CHARACTERS_ARE_NOT_ALLOWED' | translate}}
       </small>
       
      

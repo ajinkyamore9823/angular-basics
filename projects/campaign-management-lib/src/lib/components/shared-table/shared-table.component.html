@@ -11,7 +11,7 @@
         <form class="needs-validation" [formGroup]="newConfigTblPkgForm">
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="first_name">Configuration Tables Package name:</label>
+              <label for="first_name">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_NAME' | translate}}:</label>
               <input formControlName="swName" placeholder="Enter Package Name" name="swName"
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="hidden" autocomplete="off">
               <div
@@ -23,7 +23,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name" style="padding-bottom: 9px;">Configuration Tables Package description:</label>
+              <label for="last_name" style="padding-bottom: 9px;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_DESCRIPTION' | translate}}:</label>
               <input formControlName="description" placeholder="Enter Configuration Tables Package description:"
                 name="description" [(ngModel)]="formData.description" class="form-control" type="text"
                 autocomplete="off" (change)="checkPageValidation({createBtn: 'Upload'})">
@@ -36,7 +36,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name">Package Version #</label>
+              <label for="last_name">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_VERSION' | translate}} #</label>
               <div
                 style=" color: #FFFFFF; font-size: 16px;font-family: 'Helvetica Neue Bold'; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px">
                 {{versionNumber || "NA"}}
@@ -46,7 +46,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name" style="padding-bottom: 9px;">Target Device Types:</label>
+              <label for="last_name" style="padding-bottom: 9px;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPES' | translate}}:</label>
               <app-dropdown [key]="'deviceType'" style="width: 240px;" [value]="deviceType" [label]="deviceTypeId"
                 [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({createBtn: 'Upload'})"></app-dropdown>
             </div>
@@ -55,7 +55,7 @@
           <div class="form-group form-flat mt-4" style="flex: 1;margin: 0 auto;">
             <div class="w-100">
               <label for="first_name" style="padding-bottom: 9px;">
-                Effective Date:
+                {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.EFFECTIVE_DATE' | translate}}:
               </label>
               <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
                      border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">

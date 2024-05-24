@@ -1,7 +1,7 @@
 <section class="tabs-container" [class.simple]="!showBtn">
   <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
 
-  <ul class="tabs" [ngStyle]="{'transform': abc }">
+  <ul class="tabs" [ngStyle]="{'transform': abc | translate }">
     <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
       style="font-family: 'Helvetica Neue Medium' !important;"  (click)="changeTab();changeSftCampBtn();changeSaveTab()">
       <div style="font-size: 16px;
