@@ -594,17 +594,18 @@ input:disabled,
   background-color: var(--yellow) !important;
 }
 
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color: var(--yellow) !important;
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #C1D82F !important;
+}
+ 
+/* Apply background color to the checkbox's span wrapper when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+  background-color: #C1D82F !important;
 }
 
-::ng-deep mat-checkbox.mat-checkbox-checked {
-  .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
+::ng-deep .mat-checkbox-checkmark-path {
+  stroke: black !important;
 }
-
 ::ng-deep .card-view-checkbox .mat-checkbox-inner-container {
   margin-right: 0 !important;
   background-color: #232E37;
