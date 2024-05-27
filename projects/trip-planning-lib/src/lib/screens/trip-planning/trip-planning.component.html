@@ -30,7 +30,7 @@
 
       <div *ngIf="selectedStep === 0"
         style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
+        <button class="kamp-primary-button" [disabled]="!vehicleForm.valid" (click)="onFindCarBtnClick()">
           Next
         </button>
       </div>
@@ -246,14 +246,14 @@
                     <button class="kamp-secondary-button h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
-                      <img class="" src="/assets/img/icon/Add-icon.png" alt="">
+                      <img class="" src="/assets/img/Add.svg" alt="">
                       Add stop
                     </button>
 
                     <button class="kamp-secondary-button h-45"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
-                      <img class="" src="/assets/img/icon/Vector.png" alt="">
+                      <img class="" src="/assets/img/Vector.svg" alt="">
                       Map view
                     </button> 
                     
@@ -328,10 +328,10 @@
                         </mat-panel-title>
                         <span>
                           <img *ngIf="!panel.expanded" class="filter-expansion-icon"
-                              src="assets/img/icon/Add-icon.png" alt="">
+                              src="assets/img/Add.svg" alt="">
                         </span>
                         <span>
-                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/Remove.svg"
                             alt="">
                         </span>
                       </mat-expansion-panel-header>
@@ -578,11 +578,11 @@
                   <div class="date-time-row">
                     <div style="flex: 1;">
                       <span class="label">Start Route Date & Time</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+                      <span>  <b> {{ fromDate | date : "medium" }} </b> </span><br>
                     </div>
                     <div style="flex: 1;">
                       <span class="label">End Route Date & Time</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                      <span> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
                     </div>
                   </div>
                   <div class="location-row">

@@ -690,7 +690,7 @@ th.mat-header-cell {
 
 :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
   border-bottom: 0;
-  border-top: 1px solid #7B7B7B;
+  border-top: 1px solid #6D6E70;
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
@@ -1105,4 +1105,8 @@ th.mat-header-cell {
 
 .required-fields {
   color: red;
+}
+
+:host::ng-deep .filter-car-type-heading{
+  padding-bottom: 10px;
 }

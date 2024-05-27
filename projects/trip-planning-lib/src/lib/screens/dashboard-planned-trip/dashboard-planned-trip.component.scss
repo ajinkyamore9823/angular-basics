@@ -312,7 +312,7 @@
   }
 
   .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
+    background: #004373 !important;
     border-radius: 8px !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -338,7 +338,7 @@
 
   .ngx-datatable .datatable-body .datatable-row-wrapper {
     border-bottom: 0;
-    border-top: 1px solid #7B7B7B;
+    border-top: 1px solid  #6D6E7066;
   }
 
   .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
@@ -347,8 +347,10 @@
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
     border-top: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-right: 0px;
+    // padding-left: 7px;
     background-color: #252d3700;
   }
 
@@ -432,14 +434,14 @@
     .datatable-body-cell-label{
       display: flex;
       width: 100%;
-      justify-content: center;
+      justify-content: right;
       padding-left: 40px;
     }
  
     .datatable-header-cell-template-wrap{
       display: flex;
       width: 100%;
-      justify-content: center;
+      justify-content: right;
     }
   }
 
@@ -662,4 +664,14 @@
 
 .hidden-checkbox {
   display: none;
+}
+
+.trip-filter-icon{
+  width: 40px;          
+  height: 31px; 
+  filter: invert(1);
+}
+
+.page-container-top{
+  border-top: 1px solid  #6D6E7066;
 }

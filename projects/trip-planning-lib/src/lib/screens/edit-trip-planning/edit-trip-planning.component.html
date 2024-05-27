@@ -3,16 +3,19 @@
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
       <div class="tab-inner-div">
-        <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
+        <!-- <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
           Back
-        </button>
+        </button> -->
         <button class="primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
           Update
         </button>
       </div>
-      <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-        [activeSlide]="activeSlide">
-      </tabs>
+      <div class="tabs-wrapper">
+        <button class="filter-button" (click)="goToDashboardPlanningTrip()">
+          <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
+        </button>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" [activeSlide]="activeSlide"></tabs>
+      </div>
     </div>
 
     <div class="trip-details">
