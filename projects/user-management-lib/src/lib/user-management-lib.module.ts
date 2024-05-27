@@ -38,8 +38,6 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 @NgModule({
   declarations: [
     UserManagementLibComponent,
-    CustomerCardComponent,
-    CustomerAutosuggestMiniCardComponent,
     CustomerSelectionPopupComponent,
     RolesSelectionPopupComponent,
     CustomerSelectionScreenComponent,
