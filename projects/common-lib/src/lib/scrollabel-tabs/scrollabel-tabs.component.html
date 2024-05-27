@@ -3,9 +3,8 @@
 
   <ul class="tabs" [ngStyle]="{'transform': abc }">
     <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
-      style="font-family: 'Helvetica Neue Medium' !important;"  (click)="changeTab();changeSftCampBtn();changeSaveTab()">
-      <div style="font-size: 16px;
-      padding: 0.5em 2em;font-family: 'Helvetica Neue Medium' !important;color: #BBBDC0">
+     class="li-font"  (click)="changeTab();changeSftCampBtn();changeSaveTab()">
+      <div class="tab-class" >
         {{ tab }}
       </div>
     </li>
