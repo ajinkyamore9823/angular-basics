@@ -4,7 +4,6 @@
     <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
     <app-button class="margin-l-10" (click)="onCreateClicked()" [isDisabled]="contentOptions.isDisabled">{{
       contentOptions.createBtn }}</app-button>
-    secondary
   </div>
 
   <tabs [tabs]='[contentOptions.tab]' class="cca-tabs"></tabs>
