@@ -1,7 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { UserManagementLibComponent } from './user-management-lib.component';
-import { CustomerCardComponent } from './cards/customer-card/customer-card.component';
-import { CustomerAutosuggestMiniCardComponent } from './cards/customer-autosuggest-mini-card/customer-autosuggest-mini-card.component';
 
 import { CustomerSelectionPopupComponent } from './popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from './popups/roles-selection-popup/roles-selection-popup.component';
