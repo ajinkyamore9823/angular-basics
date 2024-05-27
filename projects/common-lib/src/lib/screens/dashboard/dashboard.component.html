@@ -3,7 +3,7 @@
   <div class="container-fluid main-tab">
 
     <div class="row-vc row-content">
-      <div style="flex: 9;">
+      <div  class="fl-9">
         <div class="row-vc row-class" >
           <div class="row-vc-1">
             <div class="hello-text"><span>Hello</span>&nbsp;{{loggedinName.firstName }}!</div>
@@ -15,8 +15,7 @@
                 customer accounts and devices.
               </div>
             </div>
-            <div class="row"
-              style="font-family:'Helvetica Neue Medium'; font-size: 18px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 22px; font-style: italic;">
+            <div class="row row-container">
               <div>
                 Select Customer Account to view the Devices
               </div>
@@ -25,16 +24,16 @@
               </div>
             </div>
           </div>
-          <div style="flex:5;align-self: flex-end;">
-            <img src="/assets/img/Dashboard-Vector.svg" alt="" style="width: 100%;">
+          <div class="row-d-1">
+            <img src="/assets/img/Dashboard-Vector.svg" alt="" class="img-w" >
           </div>
         </div>
 
       </div>
 
-      <div style="padding:2em;border-left: solid 1px #505152; flex: 3;">
+      <div  class="div-vc">
         <span class="f-18-FB card-heading"><b>Companies</b></span>
-        <div style="margin-top: 6%;">
+        <div class="m-6">
           <lib-dashbord-dropdwon (afterSelected)="afterSelectingCustomerAccounts($event)">
           </lib-dashbord-dropdwon>
         </div>
@@ -44,44 +43,43 @@
 
     </div>
 
-    <div class="row-vc" style="position: relative;">
+    <div class="row-vc row-class">
 
-      <div class="dashbord-rows" style="margin-right: 3%;flex: 8;">
+      <div class="dashbord-rows mr-3">
         <div class="row-vc dashbord-inside-row">
-          <div style="flex: 9;">
+          <div class="fl-9">
             <p class="f-18-FB card-heading">Devices Information</p>
-            <p
-              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.86px; line-height: 22px;">
+            <p class="p-22"
+             >
                Device Count <span>{{designatedTotal}}</span></p>
           </div>
-          <div style="flex: block; width: 250px !important;" *ngIf="deviceTypeOptions.length > 0">
+          <div class="w-250"  *ngIf="deviceTypeOptions.length > 0">
             <div>
-              <div
-                style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;">
+              <div class="row-device">
                 Device Type</div>
-              <app-dropdown style="width: 180px;" [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
+              <app-dropdown class="w-180"  [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
                 (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
                 [value]="activeDeviceType.deviceType"></app-dropdown>
             </div>
           </div>
         </div>
-        <div class="row-vc" style="position: relative;">
-          <div style="text-align: -webkit-right;flex: 4;">
-            <a (click)="onClickConnectionStatus()" style="cursor:pointer">
+        <div class="row-vc row-class" >
+          <div class="row-cv">
+            <a (click)="onClickConnectionStatus()" class="ls-c">
               <ngx-charts-pie-grid [view]="view" [label]="Connlabel" [designatedTotal]="designatedTotal"
                 [scheme]="colorScheme1" [results]="single1">
               </ngx-charts-pie-grid>
             </a>
           </div>
-          <div style="text-align: -webkit-center;flex: 4;">
-            <a (click)="onClickFaultStatus()" style="cursor:pointer">
+          <div class="row-cv">
+            <a class="ls-c" (click)="onClickFaultStatus()">
               <ngx-charts-pie-grid [view]="view" [label]="Faultlabel" [designatedTotal]="designatedTotal"
                 [scheme]="colorScheme2" [results]="single2" (onclick)="onClickFaultStatus()">
               </ngx-charts-pie-grid>
             </a>
           </div>
-          <div style=" text-align: -webkit-left;flex: 4;">
-            <a (click)="onClickOperationalStatus()" style="cursor:pointer">
+          <div class="row-cv">
+            <a (click)="onClickOperationalStatus()" class="ls-c">
               <ngx-charts-pie-grid [view]="view" [label]="Opelabel" [designatedTotal]="designatedTotal"
                 [scheme]="colorScheme3" [results]="single3" (onclick)="onClickOperationalStatus()">
               </ngx-charts-pie-grid>
@@ -95,15 +93,11 @@
       </div>
 
       <div class="col dashbord-rows">
-        <div class="row dashbord-inside-row" style="padding: 6%; align-items:baseline">
+        <div class="row dashbord-inside-row row-p-6">
           <div class="col-md-6">
             <p class="f-18-FB card-heading">Total Campaigns</p>
           </div>
-          <div class="col-md-6"
-            style="
-            align-items: center;
-            display: flex;
-            position: relative;">
+          <div class="col-md-6 row-ds">
             <!-- <div (click)="showCalender()"
               style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 14px; letter-spacing: 0;">
               <div style="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
@@ -123,21 +117,21 @@
 
         </div>
         <div>
-          <div class="row total-campaigns-graph-text" style="position: absolute; bottom: 0; padding-left: 8%;">
+          <div class="row total-campaigns-graph-text row-pl-8">
             <div class="col-md-1 circle-total-campaigns">
-              <p class="circle" style="background-color:#6672FB ;"></p>
+              <p class="circle p-c" ></p>
             </div>
             <div class="col-md-2">
               Software
             </div>
             <div class="col-md-1 circle-total-campaigns ">
-              <p class="circle" style="background-color: #F7B500;"></p>
+              <p class="circle p-b"></p>
             </div>
             <div class="col-md-3">
               Configuration
             </div>
             <div class="col-md-1 circle-total-campaigns ">
-              <p class="circle" style="background-color:#E1E1E1 ;"></p>
+              <p class="circle p-b0"></p>
             </div>
             <div class="col">
               Completed
@@ -155,8 +149,8 @@
         <div class="row f-18-FB card-heading">
           Cubic Functions
         </div>
-        <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
-          <div style="flex: 1;" class="button-container">
+        <div class="row-vc row-pd-0" >
+          <div  class="button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/device-type"]' mat-raised-button
@@ -166,7 +160,7 @@
 
           </div>
 
-          <div class=" p-0 button-container " style="flex: 1;">
+          <div class=" p-0 button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/icon/dash_customer_mgmt.svg" alt=""></span>
               <button [routerLink]='["/screens/user-mgmt/customer-details"]' mat-raised-button
@@ -176,7 +170,7 @@
             </div>
           </div>
 
-          <div class=" p-0 button-container" style="flex: 1;">
+          <div class=" p-0 button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Software.svg" alt=""></span>
               <button [routerLink]='["/screens/software-management/packages"]' mat-raised-button
@@ -186,7 +180,7 @@
             </div>
           </div>
 
-          <div class=" p-0 button-container" style="flex: 1;">
+          <div class=" p-0 button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/Role.svg" alt=""></span>
               <button [routerLink]='["/screens/role-mgmt/role-privileges"]' mat-raised-button
@@ -204,8 +198,8 @@
         <div class="row row f-18-FB card-heading">
           Customer Functions
         </div>
-        <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
-          <div style="flex: 1;" class="button-container">
+        <div class="row-vc row-pd-0">
+          <div  class="button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Software.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/software-list"]' mat-raised-button class="mx-2 dashbord-button">
@@ -214,7 +208,7 @@
             </div>
           </div>
 
-          <div class=" p-0 button-container" style="padding: 0 1em; flex: 1;">
+          <div class=" p-0 button-container row-fl-1" >
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Configuration.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/list"]' mat-raised-button class="mx-2 dashbord-button">
@@ -223,7 +217,7 @@
             </div>
           </div>
 
-          <div class=" p-0 button-container " style="padding: 0 1em; flex: 1; ">
+          <div class=" p-0 button-container row-fl-1" >
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/User.svg" alt=""></span>
               <button [routerLink]='["/screens/user-mgmt/user-details"]' mat-raised-button class="mx-2 dashbord-button">
@@ -232,7 +226,7 @@
             </div>
           </div>
 
-          <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
+          <div class="p-0 button-container row-fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-monitoring"]' mat-raised-button
@@ -243,8 +237,8 @@
           </div>
 
         </div>
-        <div class="row-vc" style="padding: 0.5em;padding-top: 3em;">
-          <div style="flex: 1" class="button-container">
+        <div class="row-vc row-pd-0">
+          <div  class="button-container fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Device.svg" alt=""></span>
               <button [routerLink]='["/screens/device-mgmt/view-device-group"]' mat-raised-button
@@ -254,7 +248,7 @@
             </div>
           </div>
 
-          <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
+          <div class="p-0 button-container row-fl-1">
             <div class="row-sb vcenter">
               <span class="mx-2"><img src="/assets/img/Configuration.svg" alt=""></span>
               <button [routerLink]='["/screens/campaign-management/config-table-view"]' mat-raised-button
@@ -264,17 +258,17 @@
             </div>
           </div>
 
-          <div class="p-0 button-container " style="padding: 0 1em; flex: 1; ">
+          <div class="p-0 button-container row-fl-1">
 
           </div>
 
-          <div class="p-0 button-container" style="padding: 0 1em; flex: 1; ">
+          <div class="p-0 button-container row-fl-1">
 
           </div>
 
         </div>
       </div>
     </div>
-    <div style="padding: 3em;"></div>
+    <div class="pd-3"></div>
   </div>
 </base-layout>
