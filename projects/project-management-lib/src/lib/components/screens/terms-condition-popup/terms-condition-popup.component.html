@@ -1,15 +1,15 @@
 
-<div style="position: relative; border: solid 1px#f7a700; border-radius: 15px; background-color: #202e38; box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32); padding: 1em 2em; color: #fff; position: relative;">
-    <div class="container mb-4" style="width: 100%; margin: 0;">
-        <h2 style="margin: 0 0 10px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 25px; line-height: 40px;">
+<div class="outer-popup-container">
+    <div class="container mb-4 inner-popup-container">
+        <h2 class="popup-header">
             Terms and Conditions
         </h2>
 
         <mat-divider class="divider"></mat-divider>
 
         <div class="mt-4">
-            <div style="font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 23px;">
-                <p style="font-size: 16px;">In order to use this Services, You must first accept this Agreement.If You do not or cannot accept this Agreement, You are not permitted to use the Services.<br>
+            <div class="terms-conditions-div">
+                <p class="terms-conditions-text">In order to use this Services, You must first accept this Agreement.If You do not or cannot accept this Agreement, You are not permitted to use the Services.<br>
                     You accept and agree to the terms of this Agreement on Your own behalf and/or on behalf of Your company, organization, educational institution, or agency, instrumentality as its authorized legal representative, by doing either of the following:<br>
                     Checking the box displayed at the end of this Agreement if You are reading this on an website url or
                         clicking an “Agree” or similar button, where this option is provided.                    
@@ -18,10 +18,10 @@
         </div>
     </div>
 
-    <div style="text-align: right;">
-        <div style="display: inline-block;">
+    <div class="buttons-container">
+        <div class="buttons-inner-container">
             <app-button color="secondary" mat-button (click)="onDecline()" class="declineBtn">Decline</app-button>
-            <app-button style="margin-left: 10px;" mat-button (click)="onAccept()" class="acceptBtn">Accept</app-button>
+            <app-button mat-button (click)="onAccept()" class="acceptBtn">Accept</app-button>
         </div>
     </div>
 </div>
