@@ -3,9 +3,7 @@
   breadcrumb="Project Management > {{breadcrumb}}"
 >
   <div
-    class="container-fluid py-4 px-5 content-wrapper"
-    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll"
-  >
+    class="container-fluid py-4 px-5 content-wrapper outermost-container">
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
         [linear]="true"
@@ -16,19 +14,12 @@
       >
         <mat-step [stepControl]="firstFormGroup">
           <form
-            [formGroup]="firstFormGroup"
-            style="
-              padding: 40px 0px;
-              width: 100%;
-              display: flex;
-              justify-content: center;
-            "
-          >
+            [formGroup]="firstFormGroup" class="form-section">
             <ng-template matStepLabel>Basic Information</ng-template>
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="geofence_name">Application Name <span style="color: red;">*</span>: </label>
+                  <label for="geofence_name">Application Name <span class="required-fields">*</span>: </label>
                   <input
                     placeholder="Enter Application Name"
                     id="application_name"
@@ -46,7 +37,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="support_email">Support Email <span style="color: red;">*</span>: </label>
+                  <label for="support_email">Support Email <span class="required-fields">*</span>: </label>
                   <input
                     placeholder="help@mycompany.com"
                     id="support_email"
@@ -60,7 +51,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="description">Description <span style="color: red;">*</span>: </label>
+                  <label for="description">Description <span class="required-fields">*</span>: </label>
                   <textarea
                     placeholder="Add Description"
                     id="description"
@@ -79,7 +70,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="locals">Locals <span style="color: red;">*</span>: </label>
+                  <label for="locals">Locals <span class="required-fields">*</span>: </label>
                   <input
                     placeholder="Select Locals"
                     id="locals"
@@ -103,46 +94,49 @@
                   <div class="form-group form-flat">
                     <div class="w-100">
                       <label for="image">Store page hero image: </label>
-                      <p style="color: #8f9fae; font-size: 13px;">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
-                      <div class="text-center drag-area"
-                        style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px;">
-                        <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                          <img *ngIf="heroImage" [src]="heroImageUrl" alt="Uploaded image" (click)="imageFileInput.click()" style="cursor: pointer; width: 210px; height: 100px; margin-right: 10px;">
-                          <img *ngIf="!heroImage" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                      <p class="file-size-info">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <div class="text-center drag-area hero-drag-area">
+                        <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                          <img class="hero-uploaded-image" *ngIf="heroImage" [src]="heroImageUrl" alt="Uploaded image" (click)="imageFileInput.click()">
+                          <img class="hero-upload-image" *ngIf="!heroImage" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput.click()">
                         </div>
-                        <input #imageFileInput type="file" style="display: none;" (change)="handleHeroImageUpload($event)" accept=".png, .jpg">
+                        <input #imageFileInput type="file" class="none-disp" 
+                        (change)="handleHeroImageUpload($event)" accept=".png, .jpg">
                       </div>
                     </div>
                   </div>
                   <div class="form-group form-flat">
                     <div class="w-100">
                       <label for="screenshot">Application screenshot: </label>
-                      <p style="color: #8f9fae; font-size: 13px;">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <p class="file-size-info">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
                       <div fxLayout="row" fxLayoutGap="15px">
-                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
-                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                            <img *ngIf="screenshots[0]" [src]="screenshotUrls[0]" alt="Uploaded image" (click)="imageFileInput0.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
-                            <img *ngIf="!screenshots[0]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput0.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                        <div class="text-center drag-area screenshot-drag-area">
+                          <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                            <img class="uploaded-screenshot" *ngIf="screenshots[0]" [src]="screenshotUrls[0]" alt="Uploaded image" (click)="imageFileInput0.click()">
+                            <img class="upload-screenshot" *ngIf="!screenshots[0]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput0.click()">
                           </div>
-                          <input #imageFileInput0 type="file" style="display: none;" (change)="handleImageUpload($event, 0)">
+                          <input #imageFileInput0 type="file" class="none-disp" 
+                          (change)="handleImageUpload($event, 0)">
                         </div>
                       
 
-                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
-                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                            <img *ngIf="screenshots[1]" [src]="screenshotUrls[1]" alt="Uploaded image" (click)="imageFileInput1.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
-                            <img *ngIf="!screenshots[1]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput1.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                        <div class="text-center drag-area screenshot-drag-area">
+                          <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                            <img class="uploaded-screenshot" *ngIf="screenshots[1]" [src]="screenshotUrls[1]" alt="Uploaded image" (click)="imageFileInput1.click()">
+                            <img class="upload-screenshot" *ngIf="!screenshots[1]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput1.click()">
                           </div>
-                          <input #imageFileInput1 type="file" style="display: none;" (change)="handleImageUpload($event, 1)">
+                          <input #imageFileInput1 type="file" class="none-disp"
+                          (change)="handleImageUpload($event, 1)">
                         </div>
                         
                         
-                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
-                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                            <img *ngIf="screenshots[2]" [src]="screenshotUrls[2]" alt="Uploaded image" (click)="imageFileInput2.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
-                            <img *ngIf="!screenshots[2]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput2.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                        <div class="text-center drag-area screenshot-drag-area">
+                          <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                            <img class="uploaded-screenshot" *ngIf="screenshots[2]" [src]="screenshotUrls[2]" alt="Uploaded image" (click)="imageFileInput2.click()">
+                            <img class="upload-screenshot" *ngIf="!screenshots[2]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput2.click()">
                           </div>
-                          <input #imageFileInput2 type="file" style="display: none;" (change)="handleImageUpload($event, 2)">
+                          <input #imageFileInput2 type="file" class="none-disp" 
+                          (change)="handleImageUpload($event, 2)">
                         </div>
                       </div>
                     </div>
@@ -150,21 +144,22 @@
                   <div *ngIf="addMoreButtonClicked" class="form-group form-flat">
                     <div class="w-100">
                       <div fxLayout="row" fxLayoutGap="15px">
-                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 180px; width: 32%;" >
-                          <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                            <img *ngIf="screenshots[3]" [src]="screenshotUrls[3]" alt="Uploaded image" (click)="imageFileInput3.click()" style="cursor: pointer; width: 180px; height: 100px; margin-right: 10px;">
-                            <img *ngIf="!screenshots[3]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput3.click()" style="cursor: pointer; width: 100px; height: 100px; margin-right: 10px;">
+                        <div class="text-center drag-area screenshot-drag-area">
+                          <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                            <img class="uploaded-screenshot" *ngIf="screenshots[3]" [src]="screenshotUrls[3]" alt="Uploaded image" (click)="imageFileInput3.click()">
+                            <img class="upload-screenshot" *ngIf="!screenshots[3]" src="assets/img/import-icon.svg" alt="Upload image" (click)="imageFileInput3.click()">
                           </div>
-                          <input #imageFileInput3 type="file" style="display: none;" (change)="handleImageUpload($event, 3)">
+                          <input #imageFileInput3 type="file" class="none-disp"
+                          (change)="handleImageUpload($event, 3)">
                         </div>
                       </div>
                     </div>
                   </div>
                   <div *ngIf="!addMoreButtonClicked" class="form-group form-flat">
                     <div class="w-100">
-                        <div class="text-center drag-area" style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 50px;">
-                          <div class="d-flex align-items-center justify-content-center" style="margin: 5px;">
-                            <span style="cursor: pointer;" (click)="addButtonClicked($event)">+ Add More Screenshot</span>
+                        <div class="text-center drag-area add-ss-btn-area">
+                          <div class="d-flex align-items-center justify-content-center add-ss-btn-div">
+                            <span class="add-ss-btn" (click)="addButtonClicked($event)">+ Add More Screenshot</span>
                           </div>
                         </div>
                     </div>
@@ -182,19 +177,18 @@
                 <div class="media-controls">
 
                       <label for="fileInput">Select Package: </label>
-                      <div class="text-center drag-area"
-                        style="background: rgba(0, 84, 143, 0.16); padding: 10px; border: dashed #57627B 2px; border-radius: 10px; height: 120px; margin-bottom: 10px;">
-                        <div class="d-flex align-items-center justify-content-center" style="margin: 30px;">
-                          <img src="assets/img/upload-doc.svg" alt="Upload Icon" style="width: 40px; height: 40px; margin-right: 10px;">
-                          <div style="color: #BBBDC0;">
-                            <p style="font-family: 'Helvetica Neue'; font-size: 12px; margin: 0;">
+                      <div class="text-center drag-area package-drag-area">
+                        <div class="d-flex align-items-center justify-content-center inner-drag-area">
+                          <img class="package-upload-image" src="assets/img/upload-doc.svg" alt="Upload Icon">
+                          <div class="drag-drop-div">
+                            <p class="drag-drop-para">
                               Drag and drop or
-                              <a (click)="fileInput.click()" style="cursor: pointer; color: #009AFF;">browse</a> your file here
+                              <a (click)="fileInput.click()" class="browse-link">browse</a> your file here
                             </p>
-                            <span *ngIf="uploadedFileName" style="font-weight: bold;">{{ uploadedFileName }}</span>
+                            <span class="bold-text" *ngIf="uploadedFileName">{{ uploadedFileName }}</span>
                           </div>
                         </div>
-                        <input #fileInput type="file" style="display: none;" id="file_input" (change)="handleFileSelect($event)" accept=".rpm">
+                        <input #fileInput type="file" class="none-disp" id="file_input" (change)="handleFileSelect($event)" accept=".rpm">
                       </div>
                       
                       
@@ -227,16 +221,16 @@
         </mat-step>
         <!-- Icon overrides. -->
         <ng-template matStepperIcon="edit">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="active">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="done">
-          <i class="fa fa-check-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-check-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="number">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
       </mat-horizontal-stepper>
     </creation-content-area>

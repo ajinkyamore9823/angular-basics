@@ -1,3 +1,138 @@
+.outermost-container {
+	padding-right: 24px !important;
+	height: 80vh;
+	overflow-y: scroll;
+
+	.form-section {
+		padding: 40px 0px;
+		width: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	.media-container {
+		.file-size-info {
+			color: #8f9fae;
+			font-size: 13px;
+		}
+
+		.hero-drag-area {
+			background: rgba(0, 84, 143, 0.16);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 180px;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.hero-uploaded-image {
+					cursor: pointer;
+					width: 210px;
+					height: 100px;
+					margin-right: 10px;
+				}
+
+				.hero-upload-image {
+					cursor: pointer;
+					width: 100px;
+					height: 100px;
+					margin-right: 10px;
+				}
+			}
+		}
+
+		.screenshot-drag-area {
+			background: rgba(0, 84, 143, 0.16);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 180px;
+			width: 32%;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.uploaded-screenshot {
+					cursor: pointer;
+					width: 180px;
+					height: 100px;
+					margin-right: 10px;
+				}
+
+				.upload-screenshot {
+					cursor: pointer;
+					width: 100px;
+					height: 100px;
+					margin-right: 10px;
+				}
+			}
+		}
+
+		.add-ss-btn-area {
+			background: rgba(0, 84, 143, 0.16);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 50px;
+
+			.add-ss-btn-div {
+				margin: 5px;
+
+				.add-ss-btn {
+					cursor: pointer;
+				}
+			}
+		}
+
+		.package-drag-area {
+			background: rgba(0, 84, 143, 0.16);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 120px;
+			margin-bottom: 10px;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.package-upload-image {
+					width: 40px;
+					height: 40px;
+					margin-right: 10px;
+				}
+
+				.drag-drop-div {
+					color: #BBBDC0;
+
+					.drag-drop-para {
+						font-family: 'Helvetica Neue';
+						font-size: 12px;
+						margin: 0;
+					}
+				}
+			}
+		}
+	}
+}
+
+.browse-link {
+	cursor: pointer;
+	color: #009AFF;
+	text-decoration: none;
+}
+
+.bold-text {
+	font-weight: bold;
+}
+
+.none-disp {
+	display: none;
+}
+
+.required-fields {
+	color: red;
+}
 .details-container {
 	width: 60%;
 }
@@ -265,3 +400,7 @@ input:disabled,
 ::ng-deep .mat-error {
 	color: red !important;
   }
+
+.stepper-icon {
+	font-size: 22px
+}
