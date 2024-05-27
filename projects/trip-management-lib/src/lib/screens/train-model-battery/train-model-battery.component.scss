@@ -291,3 +291,44 @@
 .table-wrapper {
   padding: 20px 15px 15px 15px;
 }
+
+.model-training-section {
+  background-color: #202C33;
+  font-size: 16px;
+  font-family: 'Helvetica Neue';
+  margin: 20px;
+  border-radius: 8px;
+  padding: 15px;
+  height: auto;
+}
+
+.pd-15 {
+  padding: 0px 15px;
+}
+
+.mr-1 {
+  margin-right: 1px;
+}
+
+.inner-drop {
+  display: flex;
+}
+
+.drop-width {
+  width: 369px;
+  font-size: 16px;
+}
+
+.data-content {
+  display: flex;
+  justify-content: center;
+  align-items: normal;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 3.5;
+}
