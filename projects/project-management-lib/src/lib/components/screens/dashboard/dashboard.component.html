@@ -1,24 +1,23 @@
 <base-layout pageTitle="Dashboard" breadcrumb="Project Management  >  Dashboard">
-	<div class="container-fluid py-4 " style="width: 93vw;padding-top: 0px !important;">
-		<div style="position: relative;">
+	<div class="container-fluid py-4 outermost-container">
+		<div class="outer-container">
 
 			<!-- <div class="py-3">
-					<div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;gap: 16px;">
+					<div>
 
-						<div class="row-vc" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-							<div style="flex: 9;">
-								<div class="row" style="position:relative ; height: 121px;">
-									<div style="padding-left: 3em; padding-top: 1.5em;padding-bottom: 1.5em;">
+						<div class="row-vc">
+							<div>
+								<div class="row">
+									<div>
 										<div class="row-sb p-3  vcenter">
-											<div class="row"
-												style="font-family:'Helvetica Neue Medium'; font-size: 36px; color:#FFFFFF; letter-spacing: 0.77px; line-height: 30px; ">
+											<div class="row">
 												<div>
 													Join a Program
 												</div>
 
 											</div>
 
-											<div class="search-wrapper mt-3 ml-auto" style="margin-left: 600px;">
+											<div class="search-wrapper mt-3 ml-auto">
 												<input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
 													(ngModelChange)="applySearch()">
 												<img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -31,9 +30,9 @@
 					</div>
 				</div> -->
 			<!-- <div class="py-3"> -->
-			<div style="background-color: #202B37;border-radius: 8px; margin: 1em;gap: 16px;">
-				<div class="row-vc" style="background-color:#202B37; border-radius: 10px; padding: 10px;">
-					<div style="flex: 1; display: flex; align-items: center; padding: 1.5em 1em; gap: 25px;">
+			<div class="create-project-container">
+				<div class="row-vc create-project-outer-div">
+					<div class="create-project-inner-div">
 						<div class="create-project-title">
 							Create Project
 						</div>
@@ -53,7 +52,7 @@
 					<div class="row-vc status-row">
 						<div class="status-block">
 							<div class="row">
-								<div style="display: flex; align-items: center;">
+								<div class="status-inner-row">
 									<div class="total-projects-div">
 										<div class="total-projects">
 											<p class="total-projects-title">Total Projects</p>
@@ -97,21 +96,17 @@
 					</div>
 				</div>
 			</div>
-			<div *ngIf="projects.length > 0" style="height: 60px; gap: 16px;">
-				<p style="margin-left: 20px;gap: 16px;">MY PROJECTS</p>
-				<div class="row-sb p-3 vcenter" style="margin-left: 70px;">
-					<div class="text-container"
-						style="display: flex; align-items: center;margin-right: 600px;gap: 40px;height: 21px;">
-						<p
-							style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 4px;">
+			<div *ngIf="projects.length > 0" class="my-projects-header">
+				<p class="my-project-title">MY PROJECTS</p>
+				<div class="row-sb p-3 vcenter projects-div">
+					<div class="text-container">
+						<p class="app-name-para">
 							APP NAME
 						</p>
-						<p
-							style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 70px;">
+						<p class="version-para">
 							VERSION
 						</p>
-						<p
-							style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 13px; letter-spacing: 0.86px; line-height: 15.25px;margin-left: 10px;">
+						<p class="progress-para">
 							PROGRESS
 						</p>
 					</div>
@@ -121,20 +116,19 @@
 			<div *ngFor="let project of paginatedRows[CURR_PAGE - 1]">
 				<div *ngIf="project">
 					<div class="project-container">
-						<div class="" style="background-color:rgba(41,61,74,0.46) ;border-radius: 10px;padding: 10px;">
-							<div style="flex: 9;">
+						<div class="project-box">
+							<div class="project-inner-box">
 								<!-- TO-DO - code need to  change in other blocks -->
 								<div class="project-blocks content-wrapper">
 									<div>
-										<div class="row-sb p-3 vcenter ">
+										<div class="row-sb p-3 vcenter project-info-block">
 											<div class="project-name">
-												<p style="gap: 16px; font-size: 18px;">{{ project.name }}</p>
+												<p class="project-name-para">{{ project.name }}</p>
 											</div>
-											<p style="margin-left: 40px; gap: 16px; font-size: 18px; text-wrap: wrap;">{{
+											<p class="project-version-para">{{
 												project.binaryFile[0].version }}</p>
 											<mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper
-												[selectedIndex]="project.selectedTabIndex" labelPosition="bottom"
-												style="width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;">
+												[selectedIndex]="project.selectedTabIndex" labelPosition="bottom">
 												<!-- <mat-step label="Submitted"></mat-step> -->
 												<mat-step label="Submitted"
 													[state]="project.status === 'SUBMITTED' ||
@@ -159,14 +153,14 @@
 												</ng-template>
 											</mat-horizontal-stepper>
 										</div>
-										<div class="row-sb p-3 vcenter" style="border-top: 1px solid rgb(102, 98, 98);">
-											<div class="button-container" style="display: flex; align-items: center; gap: 10px;">
+										<div class="row-sb p-3 vcenter outer-buttons-container">
+											<div class="button-container">
 												<button *ngIf="hasPrograms(project)" [disabled]="project.status === 'SUBMITTED'" (click)="updateProgramMapping(project)"
 													class="add-program-button" [ngClass]="{'disabled-program-button': project.status === 'SUBMITTED'}">
 													{{ getProgramName(project) }}
 												</button>
 													<!-- <ng-template #otherStyles>
-														<p style="margin-right: 10px; font-size: 18px; color: white;">
+														<p>
 														{{ getProgramName(project) }}
 														</p>
 													</ng-template> -->
@@ -179,8 +173,7 @@
 													CREATE NEW VERSION
 												</button>
 											</div>
-											<div class="button-container"
-												style="display: flex; align-items: center; gap: 10px;">
+											<div class="button-container">
 												<button mat-raised-button
 													class="delete-button"
 													(click)="onDeleteClick(project)">
@@ -191,9 +184,8 @@
 													(click)="redirectToEditProject(project.id)">
 													<img src="/assets/img/Edit.svg">&nbsp;&nbsp; EDIT
 												</button>
-												<button mat-raised-button [disabled]="project.status === 'SUBMITTED'"
+												<button mat-raised-button class="submit-btn" [disabled]="project.status === 'SUBMITTED'"
 													[ngClass]="{'disabled-button':project.status === 'SUBMITTED'}"
-													style="background-color: #127ACA; color: white; margin-right: auto; border-radius: 5px; height: 40px; width: 120px; border: none;"
 													(click)="submitProject(project)">
 													SUBMIT
 												</button>
@@ -209,7 +201,7 @@
 			</div>
 
 			<div *ngIf="rows1.length == 0"> No data available.</div>
-			<div class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+			<div class="row-sb p-3 mt-3 vcenter no-projects-div">
 				<div>
 				</div>
 				<div class="px-3" *ngIf="PAGES > 1">
