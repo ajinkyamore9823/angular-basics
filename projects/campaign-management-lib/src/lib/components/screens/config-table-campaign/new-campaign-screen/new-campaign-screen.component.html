@@ -1,4 +1,4 @@
-<base-layout pageTitle="Configuration Tables Campaign Management"
+<base-layout pageTitle="SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_CAMPAIGN_MANAGEMENT"
   breadcrumb="Configuration Tables Campaign Management > New Campaign">
   <div class="container-fluid py-4 px-4">
     <creation-content-area [contentOptions]="contentOptions" id="setWdht">
@@ -12,13 +12,12 @@
                         border: solid 1px #636465;"></mat-checkbox> -->
             <span (change)="checkPageValidation()"
               style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{packageDataCount}}
-              Package is selected out of {{packageDetails.length}}</span>
+              {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_IS_SELECTED_OUT_OF' | translate}} {{packageDetails.length}}</span>
           </div>
 
           <br><br><br>
           <div style="justify-content: left;position:absolute;"><span
-              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">Please
-              select the package and devices to create a campaign</span>
+              style="color: #BBBDC0; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_THE_PACKAGE_AND_DEVICES_TO_CREATE_A_CAMPAIGN' | translate}}</span>
           </div>
         </div>
 
@@ -53,9 +52,7 @@
                   [dataSource]="packageDataSource.data[CURR_PAGE - 1]" [forNewCampaign]="true" [forSoftware]='false'
                   [showSelection]="true">
                 </lib-config-table>
-                <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">No
-                  records
-                  found</h3>
+                <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NO_RECORDS_FOUND' | translate}}</h3>
                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                   <div>
                     <div class="page-item act-btn">
@@ -91,7 +88,7 @@
                     <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                       <div
                         style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                        View Devices</div>
+                        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VIEW_DEVICES' | translate}}</div>
                       <app-dropdown style="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
                         (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
                       </app-dropdown>
@@ -100,7 +97,7 @@
                       class="p-3">
                       <div
                         style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                        Device Type</div>
+                        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_TYPE' | translate}}</div>
                       <app-dropdown #cfDeviceType style="display: block; width: 100%;" [options]="deviceTypes"
                         [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)"
                         [value]="selectedDeviceType">
@@ -110,9 +107,9 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Connection Status</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONNECTION_STATUS' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Connection Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_CONNECTION_STATUS' | translate}}
                         </p>
                         <app-dropdown #cfConnectionState style="display: block; width: 100%;"
                           [options]="conectionStatuses" [key]="'status'"
@@ -164,9 +161,9 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Fault Code</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FAULT_CODE' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Fault Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
                         <app-dropdown #cfFaultSelection style="display: block; width: 100%;"
                           [options]="faultSelectionArr" [key]="'type'" (afterSelected)="afterFaultSelection($event)"
@@ -179,7 +176,7 @@
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
                           {{faultSelectionType}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Fault Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
 
                         <app-select-search [dropdownName]="'fault status'"
@@ -192,9 +189,9 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Operational Status</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATIONAL_STATUS' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Operational Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATIONAL_STATUS' | translate}}
                         </p>
                         <app-dropdown #cfOperationalState style="display: block; width: 100%;"
                           [options]="operationalStatuses" [key]="'status'"
@@ -205,9 +202,9 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Agency Name</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.AGENCY_NAME' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Agencies
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_AGENCIES' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
                           [dropdownName]="'Agency Name'" style="display: block; width: 100%;" [key]="'agencyName'"
@@ -218,9 +215,9 @@
                       <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Operator Name</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATOR_NAME' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Operators
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATORS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
                           [dropdownName]="'Operator Name'" style="display: block; width: 100%;" [key]="'operatorName'"
@@ -231,9 +228,9 @@
                       <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Facility Name</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FACILITY_NAME' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Facilities
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FACILITIES' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
                           [dropdownName]="'Facility Name'" style="display: block; width: 100%;" [key]="'facilityName'"
@@ -245,9 +242,9 @@
                       <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Bus ID</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BUS_ID' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Bus IDs
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_BUS_IDS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
                           [dropdownName]="'Bus ID'" style="display: block; width: 100%;" [key]="'busId'"
@@ -259,9 +256,9 @@
                       <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Device Position</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_POSITION' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Device Positions
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_DEVICE_POSITIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="multiSelect"
                           [dropdownName]="'Device Position'" style="display: block; width: 100%;" [key]="'key'"
@@ -274,9 +271,9 @@
                       <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Station</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Stations
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
                           [key]="'stationName'" [isSelectAll]="false" [options]="stations"
@@ -288,9 +285,9 @@
                       <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Sub Station</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SUB_STATION' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Sub Stations
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_SUB_STATIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'" style="display: block; width: 100%;"
                           [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
@@ -302,9 +299,9 @@
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Station Device Position</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION_DEVICE_POSITION' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Station Device Positions
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATION_DEVICE_POSITIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
                           [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
@@ -316,9 +313,9 @@
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Gate Array</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.GATE_ARRAY' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Gate Array
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_GATE_ARRAY' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
                           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
@@ -330,9 +327,9 @@
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                         <div
                           style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          Array Position Name</div>
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ARRAY_POSITION_NAME' | translate}}</div>
                         <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
-                          Filter the Device List based on the Array Position Name
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_ARRAY_POSITION_NAME' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
                           [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
@@ -348,7 +345,7 @@
 
                   </div>
                   <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'Device Groups'">
-                    <app-button (click)="resetFilter()">RESET</app-button>
+                    <app-button (click)="resetFilter()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.RESET' | translate}}</app-button>
                   </div>
                   <div *ngIf="selectedDevice === 'Device Groups'" style="background-color: #24354A;">
                     <div>
@@ -392,7 +389,7 @@
                     <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex;">
                       <div
                         style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; display: inline-flex;"
-                        class="col-md-6 mr-3">{{devicesFound}} devices found</div>
+                        class="col-md-6 mr-3">{{devicesFound}} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}</div>
                       <!-- <div class="col-md-6">
                         <app-dropdown
                           style="display: block; float: right; margin-right: 5px;padding-top: 29px; padding-bottom: 24px; font-size: 16px;"
@@ -408,7 +405,7 @@
                         style="float:left; border-radius: 8px;margin-right: 5px;padding-top: 29px;font-size: 16px;font-family: 'Helvetica Neue'; white-space: nowrap; "
                         class="col-md-4 mr-3"
                         [ngStyle]="{'display': devicesForFilter.length>0 ? (createCampaignData.devices.length === 0 ? 'inline-flex': 'none'): 'none' }">
-                        {{devicesFound}} devices found</div>
+                        {{devicesFound}} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}</div>
 
                       <div style="float:left; border-radius: 8px;margin-right: 5px; padding-top: 29px;"
                         class="col-md-4 mr-3"
@@ -418,8 +415,8 @@
                           <div class="menu-container" (click)="showMenu = !showMenu"
                             style="opacity: 1; width: auto; background: #0C7FCC;">
                             <div  style="font:300 16px / 20px  'Helvetica Neue';">{{createCampaignData.devices.length}} &nbsp;
-                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span> 
-                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
+                              <span *ngIf="createCampaignData.devices.length==1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_SELECTED' | translate}}</span> 
+                              <span *ngIf="createCampaignData.devices.length>1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_SELECTED' | translate}}</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
@@ -447,8 +444,7 @@
                         border-radius: 8px;"
                         mat-stroked-button color="primary" *ngIf="showView !== 'map'"
                         [ngStyle]="{'visibility': createCampaignData.devices.length>0 ? 'visible' : 'hidden'}"
-                        (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">View
-                        Selected</button>
+                        (click)="snav.toggle(); selectedDevicesView = createCampaignData.devices">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VIEW_SELECTED' | translate}}</button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length>0">
                         <!-- <app-select-search [dropdownName]="'properties'" style="display: block; visibility: hidden; margin-right: 5px;"
                                               [options]="dataViewOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'key'"
@@ -462,7 +458,7 @@
                                             padding-bottom: 24px;
                                             font-size: 16px; " *ngIf="showView == 'map'">
                                             <button style="box-shadow: none;height: 10px !important;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
-                                          [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button>
+                                          [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER' | translate}}</button>
                                           </div>
                         <app-dropdown
                           style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';"
@@ -541,10 +537,7 @@
                                   <br>
                                   <div
                                     style="font-family: 'Helvetica Neue Medium';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;">
-                                    Please select
-                                    View
-                                    Devices & Device Type filters to view the device
-                                    list.</div>
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_VIEW_DEVICES_&_DEVICE_TYPE_FILTERS_TO_VIEW_THE_DEVICE_LIST' | translate}}.</div>
                                 </div>
 
                               </div>

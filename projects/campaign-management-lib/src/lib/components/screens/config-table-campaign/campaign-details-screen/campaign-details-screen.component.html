@@ -1,4 +1,4 @@
-<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_CAMPAIGN_MANAGEMENT" [breadcrumb]="breadcrumb">
     <div class="container-fluid py-4 px-4">
         <tabs-content-area [mainContentOptions]="mainContentOptions">
             <div *ngIf="activeSlide == 'Campaign Devices'">
@@ -14,7 +14,7 @@
                                         <div class="col-md-6">
                                             <div style="   font-family: 'Helvetica Neue';
     font-size: 14px;
-    color: #DADDE0;">Configuration Tables Package Component Details:</div>
+    color: #DADDE0;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS' | translate}}:</div>
                                             <div style="font-family: 'Helvetica Neue';
     font-size: 16px;
     font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
@@ -30,9 +30,7 @@
                                     </div>
                                 </lib-config-table>
                                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;font-family: 'Helvetica Neue';">No
-                                    records
-                                    found</h3>
+                                    style="align-content: center;font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NO_RECORDS_FOUND' | translate}}</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                                     <div>
                                         <div class="page-item act-btn" (click)="onPrevClick()">
@@ -62,7 +60,7 @@
                                         <div class="col-md-6">
                                             <div style="   font-family: 'Helvetica Neue';
                                         font-size: 14px;
-                                        color: #DADDE0;">Configuration Tables Package Component Details:</div>
+                                        color: #DADDE0;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS' | translate}}:</div>
                                             <div style="font-family: 'Helvetica Neue';
                                         font-size: 16px;
                                         font-weight: bold;">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
@@ -78,7 +76,7 @@
                                     </div>
                                 </lib-config-table>
                                 <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;font-family: 'Helvetica Neue';"> Please wait, currently fetching configuration campaign details from server.</h3>
+                                    style="align-content: center;font-family: 'Helvetica Neue';"> {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER' | translate}}.</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                                     <div>
                                         <div class="page-item act-btn" (click)="onPrevClick()">
