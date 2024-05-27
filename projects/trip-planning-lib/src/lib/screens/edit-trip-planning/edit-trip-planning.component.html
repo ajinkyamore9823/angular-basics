@@ -102,7 +102,7 @@
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 <mat-form-field class="driver-dropdown-form-field">
                   <mat-select (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search"
-                    #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()">
+                    #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()" [disabled]="tripDetails?.tripStatus === 'In-Progress'">
 
                     <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
