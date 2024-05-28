@@ -313,7 +313,10 @@
         padding-top: 7px;
       }
 
-      .radio-object-button {}
+      .radio-object-button {
+        padding: 0px !important;
+        padding-right: 10px;
+      }
     }
 
     .inputs-div {
