@@ -1,22 +1,17 @@
-<div
-    style="position: relative;;border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 0px;color: #FFF; position: relative;">
-    <div *ngIf="!data.isError" class="container mb-4"
-        style="width: 410px;height: 129px;text-align: center;margin-bottom: 0px !important;">
-        <img style="cursor: pointer;width: 100px;height: 100px;" src="../../../assets/img/success-new.svg"
+<div class="outer-popup-container">
+    <div *ngIf="!data.isError" class="container mb-4 result-image-container">
+        <img class="result-image" src="../../../assets/img/success-new.svg"
             mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
     </div>
-    <div *ngIf="data.isError" class="container mb-4"
-        style="width: 410px;height: 129px;text-align: center;margin-bottom: 0px !important;">
-        <img style="cursor: pointer;width: 100px;height: 100px;" src="../../../assets/img/icon/cancel.svg"
+    <div *ngIf="data.isError" class="container mb-4 result-image-container">
+        <img class="result-image" src="../../../assets/img/icon/cancel.svg"
             mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
     </div>
-    <div style="margin-top: 0px !important;text-align: center;margin-bottom: 9px;padding:10px;">
-        <div *ngIf="!data.isError"
-            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 20px;line-height: 23px;">
+    <div class="message-container">
+        <div *ngIf="!data.isError" class="message-data">
             {{data.message}}
         </div>
-        <div *ngIf="data.isError"
-            style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 20px;line-height: 23px;">
+        <div *ngIf="data.isError" class="message-data">
             {{data.message}}
         </div>
     </div>

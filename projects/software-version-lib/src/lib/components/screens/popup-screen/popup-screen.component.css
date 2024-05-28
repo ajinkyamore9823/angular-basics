@@ -20,3 +20,27 @@
   ::ng-deep .cdk-overlay-container {
       z-index: 99999999 !important;
   }
+  .menu-content{
+    border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;
+  }
+  .h2-l8{
+    font-family: 'Helvetica Neue Bold';font-size: 18px;
+  }
+  .row-sm{
+    font-size: 12px;font-family: 'Helvetica Neue';
+  }
+  .red-cl{
+    color: red;
+  }
+  .form-txt-12{
+    font-size: 12px; line-height: 41ppx;
+  }
+  .div-mt{
+    font-size: 16px;font-family: 'Helvetica Neue';
+  }
+  .mt-m{
+    display: inline-block;
+  }
+  .save-btn{
+    margin-left: 10px;
+  }
