@@ -1,21 +1,21 @@
 <base-layout pageTitle="Software Management" breadcrumb="Software Management > Details">
   <div class="container-fluid py-4 px-5">
-    <div style="position: relative;">
+    <div class="pr-1">
 
-      <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
-        <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em; margin: 0 10px;">
-          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">New Package</app-button>
+      <div class="container-0" [ngStyle]="">
+        <div class="container-1">
+          <app-button class="button-class"  (click)="onPackageClicked()">New Package</app-button>
         </div>
 
-        <tabs [tabs]='["Packages Details"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["Packages Details"]' class="xm-tab"></tabs>
       </div>
 
 
       <div class="py-3">
-        <div style="padding: 2em;background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+        <div class="py-0-1">
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0' >
           </app-nested-collapsible-table>
-          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">No records
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 py-0-2">No records
             found</h3>
         </div>
       </div>

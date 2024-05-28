@@ -19,3 +19,31 @@
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }
+.container-m{
+    position: relative; 
+    border: solid 1px#009AFF; 
+    border-radius: 20px; 
+    background-color: #202e38; 
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32); padding: 1em 2em; color: #fff; position: relative;
+}
+.mx-d{
+    width: 410px; height: 169px;
+}
+.h2-title{
+    margin: 0 0 10px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 40px;
+}
+.msg-m{
+    font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 23px;
+}
+.sub-text{
+    padding-top: 35px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 16px; line-height: 19px;
+}
+.mx-txt{
+    text-align: right;
+}
+.row-btn{
+    display: inline-block;
+}
+.ml{
+    margin-left: 10px;
+}

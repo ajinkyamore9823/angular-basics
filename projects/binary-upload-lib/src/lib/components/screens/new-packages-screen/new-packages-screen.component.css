@@ -1,3 +1,49 @@
 ::ng-deep mat-table{
     overflow: auto;
 }
+.upload-text {
+    color: #FFFFFF;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    letter-spacing: 0.1px;
+    line-height: 19px;
+}
+
+.file-drop-div {
+    background: rgba(0, 84, 143, 0.16);
+    padding: 10%;
+    border: dotted #57627B 2px;
+}
+
+.inner-drop-div {
+    color: #BBBDC0;
+}
+
+.Helvetica-font {
+    font-family: 'Helvetica Neue';
+}
+
+.browse-link {
+    cursor: pointer;
+    color: #009AFF;
+    font-family: 'Helvetica Neue';
+    text-decoration: none;
+}
+
+.file-name {
+    color: #FFFFFF;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    letter-spacing: 0.1px;
+    line-height: 19px;
+    padding-left: 10px;
+}
+
+.dropped-file-container {
+    padding: 10%;
+    height: 100%;
+    background: rgba(0, 84, 143, 0.16);
+    border: dotted #57627B 2px;
+    align-items: center;
+    justify-content: center;
+}

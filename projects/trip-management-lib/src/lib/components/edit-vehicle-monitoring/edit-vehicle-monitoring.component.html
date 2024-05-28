@@ -1,29 +1,29 @@
 <base-layout pageTitle="Vehicle Management" breadcrumb="Vehicle Management > Vehicle monitoring > Edit Vehicle">
-  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+  <div class="container-fluid py-4 px-5 ps-1">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation"  [formGroup]="newVehicleForm" (ngSubmit)='saveDevice()'>
        
-       <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+       <div class="form-group form-flat row-s">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="friendlyName" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Friendly
+              <label for="friendlyName" class="new-vehicle-text vehicle-txt">Friendly
                 Name:</label>
                 <input [(ngModel)]="selectedVehicle.friendlyName" placeholder="Enter Vehicle Freiendly Name" formControlName="friendlyName" id="friendlyName"
                 class="form-control" type="text" autocomplete="off" >
-              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              &nbsp;<small class="form-text text-danger f-12"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newVehicleForm.get('friendlyName')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(newVehicleForm.get('friendlyName')).getErrorMsg }}
               </small>
             </div> 
         </div>
-        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+        <div class="form-group form-flat row-s" >
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="licenceNo" class="new-vehicle-text" style="font-size: 14px;font-family: 'Helvetica Neue';">Licence
+              <label for="licenceNo" class="new-vehicle-text vehicle-txt">Licence
                 Number:</label>
                 <input [(ngModel)]="selectedVehicle.licenceNo" placeholder="Enter Licence Number" formControlName="licenceNo" id="licenceNo"
                 class="form-control" type="text" autocomplete="off" >
-              &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+              &nbsp;<small  class="form-text text-danger f-12"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newVehicleForm.get('licenceNo')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(newVehicleForm.get('licenceNo')).getErrorMsg }}
               </small>

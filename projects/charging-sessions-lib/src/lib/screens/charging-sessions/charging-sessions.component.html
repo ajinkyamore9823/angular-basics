@@ -20,7 +20,7 @@
   
     </div>
     <div class="cards">
-      <div style="font-size: 1.5rem;">Session reporting</div>
+      <div class="session-reporting">Session reporting</div>
       <div class="buttons">
         <button>Cummulative view</button>| <button>Daily view</button>|
         <button>1W</button>| <button>1M</button>| <button>3M</button>|
@@ -31,7 +31,7 @@
     <div class="dashboard_cardsection2">
       <mat-card class="dash-card">
         <span class="matheader"> Revenue </span>
-        <div class="dashboard_cardsection_data" style="position: relative; left: 2rem">
+        <div class="dashboard_cardsection_data">
           $ 106.98
         </div>
       </mat-card>
@@ -86,10 +86,10 @@
               </td>
               <td class="tbl-data">{{ row.sessionId }}</td>
               <td class="tbl-data">{{ row.vehicleId }}</td>
-              <td class="tbl-data" style="padding: 0 1rem">{{ row.EvccID }}</td>
+              <td class="tbl-data row-evcID">{{ row.EvccID }}</td>
               <td class="tbl-data">{{ row.EvseId }}</td>
               <td class="tbl-data">{{ row.locationId }}</td>
-              <td class="tbl-data" style="padding: 0 0.5rem">
+              <td class="tbl-data row-start-time">
                 {{ row.startTime }}
               </td>
               <td class="tbl-data">{{ row.endTime }}</td>
@@ -118,12 +118,12 @@
   <!-- file upload popup -->
   <div class="file-list-popup" *ngIf="showFiles">
     <!-- <img class="mat-icon close-icon" (click)="showFiles = false; selectedFileIndex = -1" src="assets/img/close.png" /> -->
-    <img src="assets/img/delete.svg" alt="Cancel Icon" style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px; cursor: pointer;" (click)="showFiles = false; selectedFileIndex = -1">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="cancel-icon-image" (click)="showFiles = false; selectedFileIndex = -1">
     <div class="table-wrapper">
       <table class="popup-table">
-        <tr style="background-color:#1B394D !important;">
-          <th style="color: white !important;" class="tab-header1">NAME</th>
-          <th style="color: white !important;" class="tab-header2">SIZE</th>
+        <tr class="popup-table-header-row">
+          <th class="tab-header1 popup-table-header">NAME</th>
+          <th class="tab-header2 popup-table-header">SIZE</th>
         </tr>
         <tr (click)="highlight_row(i)" *ngFor="let file of files; let i = index" class="table-row"
           [ngClass]="{ selected: selectedFileIndex === i }" (dblclick)="Upload_File()">
@@ -132,11 +132,11 @@
               <div>
                 <img class="mat-icon" src="assets/img/json_bg.png" />
               </div>
-              <span style="margin-top: 2px; color: white;">{{ file.name }}</span>
+              <span class="file-name-span">{{ file.name }}</span>
             </div>
           </td>
           <td>
-            <div style="margin-top: 2px; color: white;">{{ file.size }} bytes</div>
+            <div class="file-size-span">{{ file.size }} bytes</div>
           </td>
         </tr>
       </table>
