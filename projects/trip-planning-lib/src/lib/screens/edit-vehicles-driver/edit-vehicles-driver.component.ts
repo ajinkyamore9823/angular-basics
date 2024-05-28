@@ -334,7 +334,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
       this.isVehicleSelected = true;
       // when user deselect vehicle / deslect checbox
-      this.deselectVehicle();
+      // this.deselectVehicle();
     } else {
       this.selectedVinsAndDriver.push(
         {

@@ -679,7 +679,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
       // when user deselect vehicle / deslect checbox
-      this.deselectVehicle();
+      // this.deselectVehicle();
     } else {
       this.selectedVinsAndDriver.push({
         vin: item.vin,
