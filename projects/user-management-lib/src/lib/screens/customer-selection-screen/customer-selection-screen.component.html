@@ -1,5 +1,5 @@
 <base-layout [hideNav]='true' [pageTitle]="false" [breadcrumb]="false">
-  <div style="height: 100%;" class="flex-container">
+  <div class="flex-container h-1">
     <div class=" text-center pt-3 row">
       <h2>Select a customer</h2>
     </div>
@@ -7,7 +7,7 @@
     <div class="pt-3">
       <!-- Search Bar -->
       <div class="row">
-        <div class="col-md-9" style="padding-left: 4%;">
+        <div class="col-md-9 p-4">
           <div class="search-wrapper">
             <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
               (ngModelChange)="updateSearchModel($event)">
@@ -15,36 +15,36 @@
           </div>
 
         </div>
-        <div class="col-md-1" style="width: 7.333333% !important"><button
-            style="min-width: 40px !important;padding:0px;" [matMenuTriggerFor]="beforeMenu" class="sort-button"
-            mat-button><img style="height: 20px;" src="assets/img/sort-icon.png"></button>
+        <div class="col-md-1 wd-7"><button class="btn-class"
+           [matMenuTriggerFor]="beforeMenu" class="sort-button"
+            mat-button><img class="ht-20" src="assets/img/sort-icon.png"></button>
           <mat-menu #beforeMenu="matMenu" xPosition="before">
-            <p style="padding-left: 17px;">Number of Users</p>
+            <p class="pl-17">Number of Users</p>
             <div>
-              <button style="text-align:center" class="menu-btn" mat-menu-item>
+              <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Ascending</mat-checkbox>
               </button>
-              <button class="menu-btn" style="text-align:center" mat-menu-item>
+              <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Decending</mat-checkbox>
               </button>
             </div>
 
             <br>
-            <p style="padding-left: 17px;">Number of Devices</p>
+            <p class="pl-17">Number of Devices</p>
             <div>
-              <button class="menu-btn" style="text-align:center" mat-menu-item>
+              <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Ascending</mat-checkbox>
               </button>
-              <button class="menu-btn" style="text-align:center" mat-menu-item>
+              <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Decending</mat-checkbox>
               </button>
             </div>
           </mat-menu>
         </div>
-        <div class="col-md-2" style="text-align:end;padding-right: 3rem;">
-          <span style="font-size: 11px;">Customer Count:</span>
+        <div class="col-md-2 cust-count">
+          <span class="font-11">Customer Count:</span>
           <br>
-          <h3 style="font-size: 30px; font-weight: 500;">
+          <h3 class="font-30">
             {{filteredContents ? filteredContents.length : customerList ? customerList.length : 0 }}</h3>
         </div>
       </div>
@@ -53,18 +53,18 @@
     <div *ngFor="let customers of filteredAplhabeticallySortedCustomerList || aplhabeticallySortedCustomerList">
 
       <div class="row">
-        <div class="col-md-1" style="position: relative;left: 3%;padding-top: 4px;">{{customers[0].name.charAt(0) |
+        <div class="col-md-1 sort-class">{{customers[0].name.charAt(0) |
                 uppercase}}</div>
         <div class="col-md-11">
-          <hr style="width: 92%;right: 42px !important;position: absolute;">
+          <hr class="wd-92">
         </div>
       </div>
-      <div style="margin-left: 18px !important;" class="row">
-        <div *ngFor="let one of customers" class="col-md-3 customer-card p-3 m-4" style="width: 29% !important;">
+      <div class="row ml-18">
+        <div *ngFor="let one of customers" class="col-md-3 customer-card p-3 m-4 wd-29">
 
           <mat-card>
-            <h3 class="pt-2 pb-2" style="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
-            <!-- <mat-card-subtitle class="pt-2 pb-2" style="font-size: 13px; color: #9DA0A3;">Lorem ipsum dolor sit
+            <h3 class="pt-2 pb-2 f-18">{{one.name}}</h3>
+            <!-- <mat-card-subtitle class="pt-2 pb-2" st="font-size: 13px; color: #9DA0A3;">Lorem ipsum dolor sit
                         amet, consectetur
                         adipiscing
                         elit sed do eiusmod tempor incididunt ut elit amet.</mat-card-subtitle>
@@ -73,22 +73,21 @@
             <div class="pt-2 pb-2">
               <div class="user-fab fab-lg">{{one.imageUrl}}</div>
             </div>
-            <hr style="width: 107.5%;position: relative;left: -15px;">
+            <hr class="wd-107">
             <mat-card-content>
-              <img style="padding-bottom:3px;" src="assets/img/city.svg">
+              <img class="pb-3" src="assets/img/city.svg">
               <br>
               <p>{{one.location}}</p>
             </mat-card-content>
-            <hr style="width: 107.5%;position: relative;left: -15px;">
+            <hr class="wd-107">
             <div class="row">
               <div class="col-md-6">User:&nbsp;{{one.userCount}}</div>
               <div class="col-md-6">Device:&nbsp;{{one.deviceCount}}</div>
 
             </div>
-            <hr style="width: 107.5%;position: relative;left: -15px;">
+            <hr class="wd-107">
             <mat-card-actions>
-              <button color="primary" style="    width: 50%;
-    border-radius: 5px;" (click)="selectCustomer(one)" mat-button><span style="font-family: 'Helvetica Neue Medium';">SELECT
+              <button color="primary custom-btn" (click)="selectCustomer(one)" mat-button><span class="font-name">SELECT
                   CUSTOMER</span></button>
             </mat-card-actions>
           </mat-card>
@@ -98,8 +97,8 @@
 
       <!-- <div *ngFor="let one of filteredContents || customerList" class="col-md-3 customer-card p-3 m-4">
             <mat-card>
-                <h3 style="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
-                <mat-card-subtitle style="font-size: 16px; color: #9DA0A3;">Test Description</mat-card-subtitle>
+                <h3 ="font-size: 18px;color:#DADDE0;">{{one.name}}</h3>
+                <mat-card-subtitle ="font-size: 16px; color: #9DA0A3;">Test Description</mat-card-subtitle>
                 <br>
                 <br>
                 <div>

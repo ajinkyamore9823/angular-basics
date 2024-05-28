@@ -69,3 +69,65 @@
   border-radius: 8px;
   overflow-x: auto;
 }
+
+.outer-section {
+  position: relative;
+  min-width: 200px;
+}
+
+.bg-t {
+  background-color: transparent;
+}
+
+.position {
+  position: relative;
+  left: 42%;
+}
+
+.color-b {
+  color: #293746;
+}
+
+.flex-5 {
+  flex: 5;
+}
+
+.tenant-outer {
+  box-sizing: border-box;
+  border: dashed 2px gray;
+  border-radius: 8px;
+  min-height: 100px;
+}
+
+.tenant-inner {
+  flex: 8;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  border-right: dashed 2px gray;
+}
+
+.f-14 {
+  font-size: 14px;
+  color: #DADDE0;
+}
+
+.name-label {
+  margin: 0;
+  font-family: 'Roboto Bold';
+  line-height: 1.1em;
+  word-break: break-all;
+}
+
+.title-class {
+  flex: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.title-label {
+  margin: 0;
+  line-height: 1.1em;
+}
