@@ -19,9 +19,7 @@
                                     [forSoftware]='false' [showSelection]="true">
                                 </lib-config-table>
                                 <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5"
-                                    style="align-content: center;">No
-                                    records
-                                    found</h3>
+                                    style="align-content: center;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}</h3>
                                 <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465;">
                                     <div>
                                         <div class="page-item act-btn">
@@ -47,10 +45,10 @@
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
                                 <div class="row-sb p-3  vcenter">
                                 <div class="total-packages">
-                                    Total {{totalPackage}} Campaigns
+                                    Total {{totalPackage}} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGNS' | translate}}
                                 </div>
                                 <div class="search-wrapper mt-3">
-                                    <input class="search-input" placeholder="Search" type="search"
+                                    <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SEARCH' | translate}}" type="search"
                                         [ngModel]="campaignSearchModel"
                                         (ngModelChange)="updateSearchModel($event,'campaign')">
                                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -66,10 +64,10 @@
                                 </lib-config-table>
                                 
                                 <h3 *ngIf="isFetchingData" class="p-1 px-5" style="align-content: center;">
-                                    Please wait, currently fetching software campaign list from the server.
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                                 </h3>
                                 <h3 *ngIf="!isFetchingData && (!campaignDataSource.data || campaignDataSource.data.length === 0)" class="p-1 px-5" style="align-content: center;">
-                                    No records found
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
                                 </h3>
                                 
                                                         

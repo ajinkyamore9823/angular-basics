@@ -66,9 +66,9 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   }
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['New Configuration Package'],
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD',
+    cancleBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NEW_CONFIGURATION_PACKAGE'],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled

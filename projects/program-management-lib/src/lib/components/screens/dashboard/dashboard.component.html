@@ -1,4 +1,4 @@
-<base-layout pageTitle="Program Management" breadcrumb="Dashboard">
+<base-layout pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MANAGEMENT' | translate}}" breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.DASHBOARD' | translate}}">
   <div class="container-fluid py-4 ">
     <!-- <div class="py-3"> -->
     <div class="style blue-background-without-border">
@@ -7,19 +7,16 @@
           <div class="flex">
             <div class="row">
               <div>
-                Getting Started
+              {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.GETTING_STARTED' | translate}}
               </div>
 
             </div>
             <div class="row-1-1">
               <div>
-                Welcome to the Developer Portal. One stop shop for developers to:
+              {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.WELCOME_TO_THE_DEVELOPER_PORTAL_ONE_STOP_SHOP_FOR_DEVELOPERS_TO' | translate}}:
 
                 <br>
-                <p>Access tool and documentation
-                  manage their software deliverables (projects) across multiple vehicle and system (programs)
-                  check status,
-                  submit software binaries, applications, config files, …</p>
+                <p>{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.ACCESS_TOOL_AND_DOCUMENTATION' | translate}}</p>
               </div>
             </div>
           </div>
@@ -27,14 +24,14 @@
       </div>
     </div>
     <!-- </div> -->
-    <p style="margin-left: 20px;">OVERALL STATUS</p>
+    <p style="margin-left: 20px;">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.OVERALL_STATUS' | translate}}</p>
     <!-- <div class="py-3"> -->
     <div class="style blue-background-without-border">
       <div class="row-vc1">
         <div class="row-vc" style="position:relative ; height: 130px;">
           <div style=" padding-top: 1.5em;padding-bottom: 1.5em;">
             <div class="divider">
-              <p class="total-programs-text">Total Programs </p>
+              <p class="total-programs-text">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.TOTAL_PROGRAMS' | translate}}</p>
               <div class="total-program-count">{{ totalPrograms }}</div>
             </div>
           </div>
@@ -51,7 +48,7 @@
             <div class="row-sb p-3  vcenter">
               <div class="row">
                 <div class="join-text">
-                  My Programs
+                  {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.MY_PROGRAMS' | translate}}
                 </div>
               </div>
             </div>
@@ -75,7 +72,7 @@
 
               <!-- View All button should only be visible when there are programs -->
               <div class="view-all-btn blue-btn" *ngIf="totalMyPrograms > 4 && apiCompleted">
-                <button mat-raised-button (click)="onViewMyProgramsClick()">VIEW ALL</button>
+                <button mat-raised-button (click)="onViewMyProgramsClick()">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.VIEW_ALL' | translate}}</button>
               </div>
 
             </div>
@@ -92,7 +89,7 @@
             <div class="row-sb p-3  vcenter">
               <div class="row">
                 <div class="join-text">
-                  Join a Program
+                {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.JOIN_A_PROGRAM' | translate}}
                 </div>
               </div>
             </div>
@@ -110,13 +107,13 @@
                   </mat-card>
                 </div>
                 <div *ngIf="programs.length === 0 && apiCompleted">
-                  <div class="result-not-found">Result not found</div>
+                  <div class="result-not-found">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.RESULT_NOT_FOUND' | translate}}</div>
                 </div>
               </div>
 
 
               <div *ngIf="totalJoinPrograms > 4" class="view-all-btn blue-btn">
-                <button mat-raised-button (click)="onViewAllClick()">VIEW ALL</button>
+                <button mat-raised-button (click)="onViewAllClick()">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.VIEW_ALL' | translate}}</button>
               </div>
             </div>
 
@@ -136,7 +133,7 @@
             <div class="row-sb p-3  vcenter">
               <div class="row" class="create-program">
                 <div>
-                  Create program
+                {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.CREATE_PROGRAM' | translate}}
                 </div>
               </div>
             </div>
@@ -146,7 +143,7 @@
                   style="cursor: pointer; filter: brightness(90%);">
               </mat-card-content>
               <mat-card-footer class="mat-footer1">
-                New Program
+              {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.NEW_PROGRAM' | translate}}
               </mat-card-footer>
             </mat-card>
           </div>

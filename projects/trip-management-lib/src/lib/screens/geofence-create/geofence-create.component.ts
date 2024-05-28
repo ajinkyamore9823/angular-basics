@@ -86,9 +86,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   secondFormGroup: FormGroup;
   thirdFormGroup: FormGroup;
   contentOptions = {
-    createBtn: 'Next',
-    cancleBtn: 'Cancel',
-    tab: ['Create GeoFence'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT',
+    cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL',
+    tab: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CREATE_GEOFENCE'],
     onCreateClicked: this.saveGeoFence.bind(this),
     onCancleClicked: this.cancelClicked.bind(this),
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG,UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
@@ -1680,10 +1680,10 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.contentOptions.createBtn = 'Next';
     }
     if(event.selectedIndex == 1) {
-      this.contentOptions.cancleBtn = 'Back';
-      this.contentOptions.createBtn = this.editPageOpen ? 'Submit' : 'Next';
+      this.contentOptions.cancleBtn = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.BACK';
+      this.contentOptions.createBtn = this.editPageOpen ? 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SUBMIT' : 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT';
     } else {
-      this.contentOptions.cancleBtn = 'Cancel';
+      this.contentOptions.cancleBtn = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL';
     }
   }
   

@@ -1,24 +1,24 @@
 <base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
   <div class="eps-section">
     <div class="eps-upper-btn-area">
-      <button *ngIf="activeSlide === tabDataManagement" type="button" class="btn btn-primary blue-btn"
+      <button *ngIf="(activeSlide | translate) === (tabDataManagement | translate)" type="button" class="btn btn-primary blue-btn"
         (click)="navigateToAdd()">
-        <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+        <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.NEW_DATA' | translate}}
       </button>
 
-      <button *ngIf="activeSlide === tabModelTraining" (click)="reset()" class="reset-btn">RESET</button>
-      <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" class="save-btn">SUBMIT</button>
+      <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="reset()" class="reset-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.RESET' | translate}}</button>
+      <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="submit()" class="save-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUBMIT' | translate}}</button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
       (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
     </tabs>
   </div>
 
-  <div *ngIf="activeSlide === tabDataManagement">
+  <div *ngIf="(activeSlide | translate)=== (tabDataManagement | translate)">
     <lib-eps-data-management> </lib-eps-data-management>
   </div>
 
-  <div *ngIf="activeSlide === tabExploratoryAnalysis">
+  <div *ngIf="(activeSlide | translate) === (tabExploratoryAnalysis | translate)">
     <eps-exploratory-analysis [dataSetList]="vehicleList" 
                               [datasetId]="datasetId"
                               [selectedBatteryTitle]="selectedBatteryTitle"  
@@ -26,7 +26,7 @@
     </eps-exploratory-analysis>
   </div>
 
-  <div *ngIf="activeSlide === tabModelTraining">
+  <div *ngIf="(activeSlide | translate) === (tabModelTraining | translate) ">
     <lib-eps-model-training [dataSetList]="vehicleList" 
                             [datasetId]="datasetId"
                             [selectedBatteryTitle]="selectedBatteryTitle" 
@@ -34,7 +34,7 @@
     </lib-eps-model-training>
   </div>
 
-  <div *ngIf="activeSlide === tabPrediction">
+  <div *ngIf="(activeSlide | translate) === (tabPrediction | translate)">
     <lib-eps-prediction-graphs [dataSetList]="vehicleList" 
                                [datasetId]="datasetId"
                                [selectedBatteryTitle]="selectedBatteryTitle" 
@@ -42,7 +42,7 @@
     </lib-eps-prediction-graphs>
   </div>
 
-  <div *ngIf="activeSlide === tabStatus">
+  <div *ngIf="(activeSlide | translate) === (tabStatus | translate)">
     <lib-eps-status [dataSetList]="vehicleList" 
                     [datasetId]="datasetId"
                     [selectedBatteryTitle]="selectedBatteryTitle"

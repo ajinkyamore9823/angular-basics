@@ -11,10 +11,10 @@
     <div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
                 border-radius: 8px; padding: 15px; height: auto;">
         <div class="row row-class" >
-            <div class="col"><b>Total {{rows1.length}} Samples</b></div>
+            <div class="col"><b>{{'DATA_SCIENCE.LI_ION_BATTERY.TOTAL' | translate}} {{rows1.length}} {{'DATA_SCIENCE.LI_ION_BATTERY.SAMPLES' | translate}}</b></div>
 
             <div class="col search-wrapper">
-                <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
+                <input class="search-input" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
                     (ngModelChange)="updateSearchModel($event)">
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
@@ -23,16 +23,16 @@
         <div class="table-wrapper" #wrapper >
             <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" 
                 [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
-                <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
+                <ngx-datatable-column prop="title" name="{{'DATA_SCIENCE.LI_ION_BATTERY.NAME' | translate}}" [draggable]="false" [resizeable]="false">
                 </ngx-datatable-column>
-                <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
+                <ngx-datatable-column prop="dateCreated" name="{{'DATA_SCIENCE.LI_ION_BATTERY.DATE_CREATED' | translate}}" [draggable]="false" [resizeable]="false"
                     [sortable]="true">
                     <ng-template let-value="value" ngx-datatable-cell-template>
                         <div *ngIf="value">{{ value | date : "medium"}}</div>
                         <div *ngIf="!value">-</div>
                     </ng-template>
                 </ngx-datatable-column>
-                <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
+                <ngx-datatable-column prop="action" name="{{'DATA_SCIENCE.LI_ION_BATTERY.ACTION' | translate}}" [draggable]="false" [resizeable]="false" [sortable]="false">
                     <ng-template let-row="row" ngx-datatable-cell-template>
                         <span class="alignment">
                             <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
@@ -47,7 +47,7 @@
                 </ngx-datatable-column>
 
             </ngx-datatable>
-            <div *ngIf="rows1.length == 0"> No data available.</div>
+            <div *ngIf="rows1.length == 0">{{'DATA_SCIENCE.LI_ION_BATTERY.NO_DATA_AVAILABLE' | translate}}</div>
             <div class="row-sb p-3 vcenter page-container-top">
                 <div>
                 </div>

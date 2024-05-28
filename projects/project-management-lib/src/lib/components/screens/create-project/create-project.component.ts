@@ -33,7 +33,7 @@ export class CreateProjectComponent implements OnInit {
   screenshotMetadata = [];
   editPageOpen: boolean = false;
   newVersionPageOpen: boolean = false;
-  breadcrumb: any = 'New Project';
+  breadcrumb: any = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_PROJECT';
   termsConditionsFlag;
   currentProject: any;
   uploadedFileName:any = null;
@@ -47,7 +47,7 @@ export class CreateProjectComponent implements OnInit {
   addMoreButtonClicked:any = false;
   screenshots: any[] = [null, null, null];
   screenshotUrls: SafeUrl[] = [null, null, null];
-  tab: any = this.editPageOpen ? 'Edit Project' : 'Create Project';
+  tab: any = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT' : 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CREATE_PROJECT';
   contentOptions = {
     createBtn: 'Next',
     cancleBtn: 'Cancel',
@@ -98,17 +98,17 @@ export class CreateProjectComponent implements OnInit {
     this.projectId = this.data.id ? this.data.id : this.data.pid;
     this.editPageOpen = this.checkEditPageOpen();
     // change tab name based on current route
-    this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
+    this.tab = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT' : 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CREATE_PROJECT';
     this.contentOptions = {
-      createBtn: 'Next',
-      cancleBtn: 'Cancel',
+      createBtn: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEXT',
+      cancleBtn: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CANCEL',
       tab: [this.tab],
       onCreateClicked: this.saveProject.bind(this),
       onCancleClicked: this.cancelClicked.bind(this)
     };
     
     if (this.editPageOpen) {
-      this.breadcrumb = 'Edit Project';
+      this.breadcrumb = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT';
       this.setEditProjectDetails(this.projectId);
     }
 
@@ -239,14 +239,14 @@ export class CreateProjectComponent implements OnInit {
 
   selectionChange(event) {
     if(event.selectedIndex == 2) {
-      this.contentOptions.createBtn = this.editPageOpen ? 'Update': 'Submit';
+      this.contentOptions.createBtn = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPDATE': 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SUBMIT';
     } else {
-      this.contentOptions.createBtn = 'Next';
+      this.contentOptions.createBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEXT';
     }
     if(event.selectedIndex == 1 || event.selectedIndex == 2) {
-      this.contentOptions.cancleBtn = 'Back';
+      this.contentOptions.cancleBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BACK';
     } else {
-      this.contentOptions.cancleBtn = 'Cancel';
+      this.contentOptions.cancleBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CANCEL';
     }
   }
 

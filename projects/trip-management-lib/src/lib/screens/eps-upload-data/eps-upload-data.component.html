@@ -1,10 +1,10 @@
-<base-layout [pageTitle]="'Electric Power Steering'"
+<base-layout [pageTitle]="'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ELECTRIC_POWER_STEERING' | translate"
   [breadcrumb]="'Data Science > Electric Power Steering > Data Management > Upload Data'">
   <div class="sticky-container">
     <div class="buttons-container">
-      <button class="cancel-button" (click)="onCancelClick()"> CANCEL </button>
-      <button *ngIf="!editMode" class="upload-button" (click)="submitCall()">UPLOAD</button>
-      <button *ngIf="editMode" class="upload-button" (click)="updateCall()">UPDATE</button>
+      <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}} </button>
+      <button *ngIf="!editMode" class="upload-button" (click)="submitCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}}</button>
+      <button *ngIf="editMode" class="upload-button" (click)="updateCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}}</button>
 
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -15,7 +15,7 @@
   <div class="header-row-last">
     <form class="upload-form" [formGroup]="uploadForm">
 
-      <label class="forLabel">Title <span style="color: red;">*</span></label>
+      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.TITLE' | translate}} <span style="color: red;">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
         <mat-icon [inline]="true"
@@ -28,7 +28,7 @@
         </mat-error>
       </mat-form-field>
 
-      <label class="forLabel">Vehicle ID <span style="color: red;">*</span></label>
+      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_ID' | translate}}<span style="color: red;">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId"
           [readonly]="editMode" autocomplete="off" [errorStateMatcher]="matcher">
@@ -42,7 +42,7 @@
       </mat-form-field>
 
       <div *ngIf="!editMode" style="margin-bottom: 20px;">
-        <label class="forLabel">Select Package</label>
+        <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SELECT_PACKAGE' | translate}}</label>
         <lib-upload-file [fileType]="docType" (filesAdded)="filesChanged($event)"></lib-upload-file>
       </div>
     </form>

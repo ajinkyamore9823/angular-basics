@@ -1,10 +1,10 @@
 <div class="block-with-scroll">
     <div class="block">
-                <h1 *ngIf="!data.update" class="h2">Add program</h1>
-                <h1 *ngIf="data.update" class="h2">Update program</h1>
+                <h1 *ngIf="!data.update" class="h2"> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.ADD_PROGRAM' | translate}}</h1>
+                <h1 *ngIf="data.update" class="h2">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.UPDATE_PROGRAM' | translate}}</h1>
                 <div *ngIf="loading; else programList">
                     <mat-spinner></mat-spinner>
-                    <p style="font-size: 18px;font-weight: 500;">Please wait while loading programs...</p>
+                    <p style="font-size: 18px;font-weight: 500;">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PLEASE_WAIT_WHILE_LOADING_PROGRAM' | translate}}</p>
                   </div>
                   
                   <ng-template #programList>
@@ -20,15 +20,15 @@
                 <div class="display">
                   <button class="cancel" mat-raised-button 
                     (click)="onCancleClicked()">
-                       CANCEL
+                    {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.CANCEL' | translate}}
                       </button>
                       <button *ngIf="data.update" class="Update" mat-raised-button
                       (click)="onDone()">
-                          UPDATE
+                        {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.UPDATE' | translate}}
                          </button>
                          <button *ngIf="!data.update" class="Add" mat-raised-button
                       (click)="onDone()">
-                          ADD
+                         {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.ADD' | translate}}
                          </button>
                 </div>
             </div>

@@ -1,11 +1,11 @@
 <section class="chart-section">
 	<div class="status-dropdown-section">
-		<div class="custom-dropdown"> Vehicle ID
+		<div class="custom-dropdown"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_ID' | translate}}
 			<app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown" [options]="dataSetList" 
 			[key]="'dataSetId'" [value]="datasetId" (afterSelected)="onVehicleChange($event)">
 			</app-dropdown>
 		</div>
-		<div class="custom-dropdown"> Data
+		<div class="custom-dropdown"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DATA' | translate}}
 			<app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="trainDates"
 			[key]="'dateCreated'" [value]="selectedDate" (afterSelected)="getAllGraphsData($event)"  >
 			</app-dropdown>

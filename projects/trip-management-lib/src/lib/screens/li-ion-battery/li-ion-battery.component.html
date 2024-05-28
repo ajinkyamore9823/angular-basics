@@ -2,19 +2,19 @@
 
     <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
         <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button *ngIf="activeSlide === tabDataManagement" (click)="navigateToAdd()" type="button"
+            <button *ngIf="(activeSlide | translate) === (tabDataManagement | translate)" (click)="navigateToAdd()" type="button"
                 class="btn btn-primary"
                 style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
-                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
+                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; {{'DATA_SCIENCE.LI_ION_BATTERY.NEW_DATA' | translate}}
             </button>
 
-            <button *ngIf="activeSlide === tabModelTraining" (click)="reset()"
+            <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="reset()"
                 style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;">
-                RESET
+                {{'DATA_SCIENCE.LI_ION_BATTERY.RESET' | translate}}
             </button>
-            <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
+            <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="submit()" style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
             margin-left: 5px;">
-                SUBMIT
+                {{'DATA_SCIENCE.LI_ION_BATTERY.SUBMIT' | translate}}
             </button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -22,23 +22,23 @@
         </tabs>
     </div>
 
-    <div *ngIf="activeSlide === tabDataManagement">
+    <div *ngIf="(activeSlide | translate) === (tabDataManagement | translate)">
         <lib-data-management [selectedAlgorithm]="selectedAlgorithm"> </lib-data-management>
     </div>
 
-    <div *ngIf="activeSlide === tabModelTraining">
+    <div *ngIf="(activeSlide | translate) === (tabModelTraining | translate)">
         <lib-train-model-battery (datasetChange)="datasetChange($event)" [dataSetList]="dataSetList"
             [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
             [selectedBatteryTitle]="selectedBatteryTitle"> </lib-train-model-battery>
     </div>
 
-    <div *ngIf="activeSlide === tabModelList">
+    <div *ngIf="(activeSlide | translate) === (tabModelList | translate)">
         <lib-model-list (datasetChange)="datasetChange($event)" [dataSetList]="dataSetList"
             [selectedAlgorithm]="selectedAlgorithm" [datasetId]="datasetId"
             [selectedBatteryTitle]="selectedBatteryTitle"> </lib-model-list>
     </div>
 
-    <div *ngIf="activeSlide === tabStatus">
+    <div *ngIf="(activeSlide | translate) === (tabStatus | translate)">
         <lib-model-training-status (datasetChange)="datasetChange($event)" [selectedAlgorithm]="selectedAlgorithm"
             [dataSetList]="dataSetList" [dataSetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle">
 

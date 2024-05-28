@@ -64,9 +64,9 @@ export class DashboardComponent implements OnInit {
   single3: any[] = [];
   
   designatedTotal: number;
-  Connlabel = 'Approved';
-  Faultlabel = 'Rejected';
-  Opelabel = 'Submitted';
+  Connlabel = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.APPROVED';
+  Faultlabel = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.REJECTED';
+  Opelabel = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.SUBMITTED';
   colorScheme1 = {
     domain: ['#15CB35']
   };

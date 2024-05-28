@@ -92,13 +92,13 @@ export class DataTableComponent implements OnInit {
       this.cols = ['scheduleName', 'frequency', "recepientEmail", 'startDate', 'endDate', 'Status', 'actions'];
     } else if(this.violationReport) {
       this.keyCol = {
-        'reportName': 'Reported Name',
-        'reportType':' Reported Type',
-        'generatedOn': 'Generated On',
-        "sms": 'Sms',
-        'email': 'Email',
+        'reportName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REPORTED_NAME',
+        'reportType':'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REPORTED_TYPE',
+        'generatedOn': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GENERATED_ON',
+        "sms": 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SMS',
+        'email': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.EMAIL',
         // 'notification': 'Notification',
-        'download': 'Download'
+        'download': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DOWNLOAD'
       }
       this.cols = ['reportName','reportType', 'generatedOn',"sms",'email','download'];
   } 
@@ -109,7 +109,7 @@ export class DataTableComponent implements OnInit {
         'assetType': 'Asset Type',
         'geofenceId': 'Geofence Id',
         'geofenceName': 'Geofence Name',
-        'violatedAt': 'Reported On',
+        'violatedAREPORTED_TYPEt': 'Reported On',
         'violationType': 'Alert'
       }
       this.cols = ['assetId', 'assetType', 'geofenceId', 'geofenceName', 'violatedAt', 'violationType']

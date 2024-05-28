@@ -17,9 +17,9 @@ export class CreateProgramComponent implements OnInit {
   firstFormGroup: FormGroup;
 
   contentOptions = {
-    createBtn: 'Submit',
-    cancleBtn: 'Cancel',
-    tab: ['Create Program'],
+    createBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMIT',
+    cancleBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CANCEL',
+    tab: ['INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CREATE_PROGRAM'],
     onCreateClicked: this.saveProject.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };

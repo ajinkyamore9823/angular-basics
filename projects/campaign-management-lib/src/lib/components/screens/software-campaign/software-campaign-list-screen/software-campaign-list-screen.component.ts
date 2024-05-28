@@ -171,13 +171,13 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           return {
             data: { id: x.campaignId },
             "SELECT": '',
-            "NAME": x.title,
-            "DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
-            "TARGET DEVICE TYPE": x.targetType,
-            "DEVICE COUNT": x.deviceCount,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
             "CAMPAIGN STATUS": x.status,
-            "CREATED BY": x.createdBy,
-            "DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
           }
         });
         this.campaignDetails = this.campaignDataSource.data;

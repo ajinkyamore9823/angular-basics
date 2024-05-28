@@ -1,13 +1,13 @@
-<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Package Details">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS' | translate}}">
   <div class="container-fluid py-4 px-5">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
         <div style="position: absolute;right: 0;z-index: 10000; margin: 0 10px;top: 0.5em;">
-          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">Upload Table Packages</app-button>
+          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
         </div>
 
-        <tabs [tabs]='["Package Details"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS"]' style="display: block;margin: 0 10px;"></tabs>
       </div>
 
       <div class="py-3">
@@ -15,7 +15,7 @@
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0'>
           </app-nested-collapsible-table>
           <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">
-            No records found
+            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
           </h3>
         </div>
       </div>

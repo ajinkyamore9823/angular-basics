@@ -1,7 +1,7 @@
 <base-layout
-  pageTitle="GeoFence Management"
-  breadcrumb="GeoFence Management > {{
-    editPageOpen ? 'Edit Geofence' : 'Create Geofence'
+  pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_MANAGEMENT' | translate}}"
+  breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_MANAGEMENT' | translate}} > {{
+    editPageOpen ? 'Edit Geofence' : 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CREATE_GEOFENCE' | translate
   }}"
 >
   <div
@@ -26,11 +26,11 @@
               justify-content: center;
             "
           >
-            <ng-template matStepLabel>Details</ng-template>
+            <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DETAILS' | translate}}</ng-template>
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="geofence_name">GeoFence Name&nbsp;<span style="color: red;">*</span></label>
+                  <label for="geofence_name">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_NAME' | translate}}&nbsp;<span style="color: red;">*</span></label>
                   <input
                     placeholder="Enter Group Name"
                     id="geofence_name"
@@ -59,7 +59,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="group_description">GeoFence Description <span style="color: red;">*</span></label>
+                  <label for="group_description">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_DESCRIPTION' | translate}} <span style="color: red;">*</span></label>
                   <textarea
                     placeholder="Add Group Description"
                     id="group_description"
@@ -92,7 +92,7 @@
         </mat-step>
         <mat-step [stepControl]="secondFormGroup">
           <form [formGroup]="secondFormGroup">
-            <ng-template matStepLabel>Setting</ng-template>
+            <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SETTING' | translate}}</ng-template>
             <div class="form-group form-flat">
               <div class="setting-container">
                 <div class="setting-controls">
@@ -102,12 +102,12 @@
                       alt=""
                       style="width: 20px; height: 20px"
                     />
-                    <span class="setting-title">SETTINGS</span>
+                    <span class="setting-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SETTINGS' | translate}}</span>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Start Date</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.START_DATE' | translate}}</div>
                     <div class="row-details">
-                      Set geofence start date and time
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SET_GEOFENCE_START_DATE' | translate}}
                     </div>
                     <div
                       class="input-group mb-2"
@@ -141,7 +141,7 @@
                             font-family: 'Helvetica Neue ';
                             line-height: 19px;
                           "
-                          >Add Effective Date</span
+                          >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ADD_EFFECTIVE_DATE' | translate}}</span
                         >
                       </div>
                       <img src="assets/img/calender.svg" alt="" />
@@ -164,9 +164,9 @@
                     </calender>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">End Date</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.END_DATE' | translate}}</div>
                     <div class="row-details">
-                      Set geofence end date and time
+                       {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SET_GEOFENCE_END_DATE' | translate}}
                     </div>
                     <div
                       class="input-group mb-2"
@@ -200,7 +200,7 @@
                             font-family: 'Helvetica Neue ';
                             line-height: 19px;
                           "
-                          >Add Effective Date</span
+                          >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ADD_EFFECTIVE_DATE' | translate}}</span
                         >
                       </div>
                       <span *ngIf="toDate" class="clear" (click)="resetToDate(); $event.stopPropagation()">&times;</span>
@@ -223,8 +223,8 @@
                     </calender>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Location &nbsp;<span style="color: red;">*</span></div>
-                    <div class="row-details">Define geofence position</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LOCATION' | translate}} &nbsp;<span style="color: red;">*</span></div>
+                    <div class="row-details">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEFINE_GEOFENCE_POSITION' | translate}}</div>
                     <input
                       placeholder="Enter Address"
                       id="geofence_name"
@@ -237,9 +237,9 @@
                     />
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Geofence Shape &nbsp;<span style="color: red;">*</span></div>
+                    <div class="row-title"> {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_SHAPE' | translate}}&nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
-                      Define boundaries for geofencing
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEFINE_BOUNDARIES_FOR_GEOFENCING' | translate}}
                     </div>
                     <app-dropdown
                       #dgnShape
@@ -259,9 +259,9 @@
                       </mat-slider>
                     </div> -->
                   <div class="flex-row">
-                    <div class="row-title">Select Violation Type &nbsp;<span style="color: red;">*</span></div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_VIOLATION_TYPE' | translate}} &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
-                      Define violation type for notification
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEFINE_VIOLATION_TYPE_FOR_NOTIFICATION' | translate}}
                     </div>
                     <app-dropdown
                       #dgnViolation
@@ -275,9 +275,9 @@
                     </app-dropdown>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Send me Alert &nbsp;<span style="color: red;">*</span></div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEND_ME_ALERT' | translate}} &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">
-                      Receive vehicle/device violation notification
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RECEIVE_VEHICLE_DEVICE_VIOLATION_NOTIFICATION' | translate}}
                     </div>
                     <app-dropdown
                       #dgnAlert
@@ -295,20 +295,20 @@
                       color="primary"
                       (click)="resetMapSetting()"
                     >
-                      RESET
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RESET' | translate}}
                     </button>
                   </div>
                 </div>
                 <div class="map-container">
                   <div class="map-header">
-                    <div class="map-title">Draw GeoFence</div>
+                    <div class="map-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DRAW_GEOFENCE' | translate}}</div>
                     <div>
                       <button
                         mat-stroked-button
                         style="margin-right: 10px; background-color: #2695df;"
                         (click)="resetShapeDetails()"
                       >
-                        RESET SHAPE
+                        {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RESET_SHAPE' | translate}}
                       </button>
                       <!-- <button mat-stroked-button [disabled]="true">
                         ADD SHAPE
@@ -332,8 +332,8 @@
                       <div id="geoFenceMap"></div>
                       <div class="map-search-input">
                         <input type="text" #mapSearchInput style="width: 200px;" />
-                        <button class="btn btn-primary search-btn" (click)="mapSearch()">Search</button>
-                        <button *ngIf="mapSearchResults.length" class="btn btn-secondary clear-btn" (click)="resetShapeDetails()">Clear</button>
+                        <button class="btn btn-primary search-btn" (click)="mapSearch()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEARCH' | translate}}</button>
+                        <button *ngIf="mapSearchResults.length" class="btn btn-secondary clear-btn" (click)="resetShapeDetails()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CLEAR' | translate}}</button>
                         <div #resultList style="margin-top: 10px;">
                           <div *ngFor="let item of mapSearchResults" (click)="mapViewPolygon(item.id)" class="search-item">
                             {{item.name}}
@@ -350,7 +350,7 @@
           </form>
         </mat-step>
         <mat-step *ngIf="!editPageOpen">
-          <ng-template matStepLabel>Select Asset Type</ng-template>
+          <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ASSET_TYPE' | translate}}</ng-template>
           <div class="form-group form-flat">
             <div class="setting-container">
               <div
@@ -362,10 +362,10 @@
                   style="display: flex; align-items: center"
                 >
                   <mat-icon>filter_alt</mat-icon>
-                  <span class="setting-title">FILTERS</span>
+                  <span class="setting-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTERS' | translate}}</span>
                 </div>
                 <div class="flex-row">
-                  <div class="row-title">Asset Type</div>
+                  <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ASSET_TYPE' | translate}}</div>
                   <app-dropdown
                     #dgnAssetType
                     style="display: block; width: 100%; font-size: 16px"
@@ -381,7 +381,7 @@
                   class="device-filters"
                 >
                   <div class="flex-row">
-                    <div class="row-title">Filter for</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_FOR' | translate}}</div>
                     <app-dropdown
                       #dgnFilter
                       style="display: block; width: 100%; font-size: 16px"
@@ -400,7 +400,7 @@
                   "
                   class="flex-row"
                 >
-                  <div class="row-title">Device Type</div>
+                  <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_TYPE' | translate}}</div>
                   <app-dropdown
                     #dgnDeviceType
                     style="display: block; width: 100%; font-size: 16px"
@@ -413,9 +413,9 @@
                 </div>
                 <div *ngIf="selectedFilterTypeOption == 'Devices'">
                   <div class="flex-row">
-                    <div class="row-title">Connection Status</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONNECTION_STATUS' | translate}}</div>
                     <div class="row-details">
-                      Filter Device List based on the Connection Status
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_CONNECTION_STATUS' | translate}}
                     </div>
                     <app-dropdown
                       #dgnConnection
@@ -428,9 +428,9 @@
                     </app-dropdown>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Fault Code</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FAULT_CODE' | translate}}</div>
                     <div class="row-details">
-                      Filter Device List based on the Fault Status
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                     </div>
                     <app-dropdown
                       #dgnFaultCode
@@ -448,7 +448,7 @@
                   >
                     <div class="row-title">{{ faultSelectionType }}</div>
                     <div class="row-details">
-                      Filter Device List based on the Fault Status
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                     </div>
                     <app-select-search
                       [dropdownName]="'fault status'"
@@ -468,9 +468,9 @@
                     </app-select-search>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Operational Status</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OPERATIONAL_STATUS' | translate}}</div>
                     <div class="row-details">
-                      Filter the Device List based on the Operational Status
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_OPERATIONAL_STATUS' | translate}}
                     </div>
                     <app-dropdown
                       #dgnOperationalState
@@ -483,9 +483,9 @@
                     </app-dropdown>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Agency Name</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.AGENCY_NAME' | translate}}</div>
                     <div class="row-details">
-                      Filter Device List based on the Agencies
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_AGENCIES' | translate}}
                     </div>
                     <app-select-search
                       [disabled]="!selectedDeviceTypeOption"
@@ -513,9 +513,9 @@
                     </app-select-search>
                   </div> -->
                   <div class="flex-row">
-                    <div class="row-title">Device Postion</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_POSITION' | translate}}</div>
                     <div class="row-details">
-                      Filter Device List based on the Device Positions
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_DEVICE_LIST_BASED_ON_THE_DEVICE_POSITION' | translate}}
                     </div>
                     <app-select-search
                       [disabled]="!selectedDeviceTypeOption"
@@ -545,9 +545,9 @@
                 </div> -->
                 <div *ngIf="selectedFilterTypeOption == 'Assigned Drivers'">
                   <div class="flex-row">
-                    <div class="row-title">Driver Type</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DRIVER_TYPE' | translate}}</div>
                     <div class="row-details">
-                      Filter Assigned Drivers based on the Driver Type
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_ASSIGNED_DRIVERS_BASED_ON_THE_DRIVER_TYPE' | translate}}
                     </div>
                     <app-dropdown
                       #dgnDriverType
@@ -560,9 +560,9 @@
                     </app-dropdown>
                   </div>
                   <div class="flex-row">
-                    <div class="row-title">Driver Status</div>
+                    <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DRIVER_STATUS' | translate}}</div>
                     <div class="row-details">
-                      Filter Assigned Drivers based on the Connection Status
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_ASSIGNED_DRIVERS_BASED_ON_THE_CONNECTION_STATUS' | translate}}
                     </div>
                     <app-dropdown
                       #dgnDriverStatus
@@ -581,7 +581,7 @@
                     color="primary"
                     (click)="resetAssetMappingFilters()"
                   >
-                    RESET
+                  {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RESET' | translate}}
                   </button>
                 </div>
               </div>
@@ -953,7 +953,7 @@
                         snav.toggle(); selectedVehicleView = selectedVehicles;searchSelectedDeviceModel='';searchSelectedVehicleModel=''
                       "
                     >
-                      View Selected
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIEW_SELECTED' | translate}}
                     </button>
                   </div>
                 </div>
@@ -1047,8 +1047,7 @@
                           font-weight: bold;
                         "
                       >
-                        Please select the filter criteria to select
-                        Vehicles/Devices/Device Groups
+                      {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PLEASE_SELECT_THE_FILTER_CRITERIA_TO_SELECT' | translate}}
                       </div>
                     </div>
                   </div>
@@ -1259,19 +1258,19 @@
                             border-right: 1px solid rgba(224, 223, 223, 0.29);
                           "
                         >
-                          <div class="col-title">Total Devices:</div>
+                          <div class="col-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.TOTAL_DEVICES' | translate}}:</div>
                           <div class="col-value">{{ device?.faultCode }}</div>
                         </div>
                         <div class="col-md-3">
-                          <div class="col-title">In Operation:</div>
+                          <div class="col-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.IN_OPERATION' | translate}}:</div>
                           <div class="col-value">{{ device?.faultCode }}</div>
                         </div>
                         <div class="col-md-3">
-                          <div class="col-title">Not In Operation:</div>
+                          <div class="col-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NOT_IN_OPERATION' | translate}}:</div>
                           <div class="col-value">{{ device?.faultCode }}</div>
                         </div>
                         <div class="col-md-2">
-                          <div class="col-title">None:</div>
+                          <div class="col-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NONE' | translate}}:</div>
                           <div class="col-value">{{ device?.faultCode }}</div>
                         </div>
                         <div class="col-md-2">
@@ -1288,7 +1287,7 @@
                   <table mat-table [dataSource]="dataSource">
                     <!-- Driver Name Column -->
                     <ng-container matColumnDef="name">
-                      <th mat-header-cell *matHeaderCellDef>DRIVER NAME</th>
+                      <th mat-header-cell *matHeaderCellDef> {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DRIVER_NAME' | translate}}</th>
                       <td mat-cell *matCellDef="let element">
                         {{ element.name }}
                       </td>
@@ -1296,7 +1295,7 @@
 
                     <!-- Mobile No. Column -->
                     <ng-container matColumnDef="mobile">
-                      <th mat-header-cell *matHeaderCellDef>MOBILE NO</th>
+                      <th mat-header-cell *matHeaderCellDef> {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MOBILE_NO' | translate}}</th>
                       <td mat-cell *matCellDef="let element">
                         {{ element.mobile }}
                       </td>
@@ -1304,7 +1303,7 @@
 
                     <!-- Email ID Column -->
                     <ng-container matColumnDef="email">
-                      <th mat-header-cell *matHeaderCellDef>EMAIL ID</th>
+                      <th mat-header-cell *matHeaderCellDef>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.EMAIL_ID' | translate}}</th>
                       <td mat-cell *matCellDef="let element">
                         {{ element.email }}
                       </td>
@@ -1312,7 +1311,7 @@
 
                     <!-- Registered On Column -->
                     <ng-container matColumnDef="registerOn">
-                      <th mat-header-cell *matHeaderCellDef>REGISTERED ON</th>
+                      <th mat-header-cell *matHeaderCellDef>{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REGISTERED_ON' | translate}}</th>
                       <td mat-cell *matCellDef="let element">
                         {{ element.registerOn }}
                       </td>

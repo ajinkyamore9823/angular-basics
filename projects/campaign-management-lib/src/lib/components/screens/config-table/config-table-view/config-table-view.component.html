@@ -1,13 +1,13 @@
-<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Packages">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES' | translate}}">
   <div class="container-fluid py-4 px-5" style="padding-top:0px !important;">
     <div style="position: relative;">
 
       <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
         <div style="position: absolute;right: 0;z-index: 10000;margin: 0 13px;top: 0.5em;">
-          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">Upload Table Packages</app-button>
+          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
         </div>
 
-        <tabs [tabs]='["Packages"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES"]' style="display: block;margin: 0 10px;"></tabs>
       </div>
 
       <div class="py-3">
@@ -20,7 +20,7 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2 style="font-family: 'Helvetica Neue';">Device Count</h2>
+                    <h2 style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DEVICE_COUNT' | translate}}</h2>
                     <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                       [hidden]="!snav.opened" style="float: right; top: 0;">
@@ -31,11 +31,11 @@
                   <div class="row" style="display: inline-flex;width: 100%;">
                     <!-- <span>TITLE OF SIDENAV</span> -->
                     <div class="col-md-12" style="padding-top: 1em;">
-                      <label class="pckg-label">Packages Name</label>
+                      <label class="pckg-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES_NAME' | translate}}</label>
                       <span class="pckg-span">{{packageName}}</span>
                     </div>
                     <div class="col-md-12" style="padding-bottom: 2em;">
-                      <label class="pckg-label" style="margin-right: 30px;">Total Devices</label>
+                      <label class="pckg-label" style="margin-right: 30px;">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TOTAL_DEVICES' | translate}}</label>
                       <span class="pckg-span">{{deviceData.length}}</span>
                     </div>
                   </div>
@@ -59,7 +59,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                       font-family: 'Helvetica Neue Medium '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
+                    {{ displayedColumns[0] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell style="cursor: pointer; padding-left: 1em !important;" *matCellDef="let element"
@@ -73,7 +73,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium '; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
+                    {{ displayedColumns[1] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
@@ -86,7 +86,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
+                    {{ displayedColumns[2] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -114,7 +114,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
+                    {{ displayedColumns[3] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -129,7 +129,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[4] | uppercase}} &nbsp;
+                    {{ displayedColumns[4] | uppercase | translate}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
                       <mat-icon style="display:none;cursor: pointer;" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
@@ -150,8 +150,8 @@
             </mat-sidenav-content>
           </mat-sidenav-container>
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';">
+            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
           </h3>
 
           <div class="row-sb p-3 mt-3 vcenter">
