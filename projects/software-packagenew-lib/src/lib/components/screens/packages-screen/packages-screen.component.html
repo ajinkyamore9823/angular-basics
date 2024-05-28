@@ -1,18 +1,18 @@
 <!-- <base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package Approvals">
 
-  <div class="container-fluid py-4 px-4" style="padding-top: 0px !important;">
+  <div class="container-fluid py-4 px-4">
 
-    <div style="position: relative;">
-
-
-
-      <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
+    <div>
 
 
 
+      <div [ngStyle]="">
 
 
-        <tabs [tabs]='["Package Approvals"]' style="display: block;margin: 0 10px;"></tabs>
+
+
+
+        <tabs [tabs]='["Package Approvals"]'></tabs>
 
       </div>
 
@@ -20,7 +20,7 @@
 
       <div class="py-3">
 
-        <div style="background-color: rgba(41, 61, 74, 0.46); border-radius: 8px; margin: 1em; overflow: auto;">
+        <div>
 
 
           <div class="row-sb p-3  vcenter">
@@ -46,12 +46,12 @@
 
                   <div class="devices-count">
 
-                    <h2 style="font-family: 'Helvetica Neue';">Device Count</h2>
+                    <h2>Device Count</h2>
 
-                    <span class="toolbar-filler" style="flex: 1 1 auto;"></span>
+                    <span class="toolbar-filler"></span>
 
                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
-                      [hidden]="!snav.opened" style="float: right; top: 0;">
+                      [hidden]="!snav.opened">
 
                       <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
 
@@ -61,10 +61,10 @@
 
                   <mat-divider></mat-divider>
 
-                  <div class="row" style="display: inline-flex;width: 100%;">
+                  <div class="row">
 
 
-                    <div class="col-md-12" style="padding-top: 1em;">
+                    <div class="col-md-12">
 
                       <label class="pckg-label">Packages Name</label>
 
@@ -72,9 +72,9 @@
 
                     </div>
 
-                    <div class="col-md-12" style="padding-bottom: 2em;">
+                    <div class="col-md-12">
 
-                      <label class="pckg-label" style="margin-right: 30px;">Total Devices</label>
+                      <label class="pckg-label">Total Devices</label>
 
                       <span class="pckg-span">{{deviceData.length}}</span>
 
@@ -84,9 +84,9 @@
 
                 </div>
 
-                <div *ngIf="true" class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%;">
+                <div *ngIf="true" class="row" id="test2">
 
-                  <div *ngFor="let one of deviceData" style="height: fit-content;" class="col-md-3 mt-2 mb-2">
+                  <div *ngFor="let one of deviceData" class="col-md-3 mt-2 mb-2">
 
                     <device-card [one]="one" [allowSelection]="false">
 
@@ -104,7 +104,7 @@
 
 
 
-            <mat-sidenav-content style="width: 100%;">
+            <mat-sidenav-content>
 
 
 
@@ -116,20 +116,16 @@
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important;">
+                  <mat-cell *matCellDef="let element">
 
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0; cursor: pointer;"
                       (click)="onExternalLinkClicked(element)" title="{{element[displayedColumns[0]]}}"> {{
 
                       element[displayedColumns[0]] }}</div>
@@ -142,21 +138,16 @@
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
+                  <mat-cell *matCellDef="let element">
 
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
-                      title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
+                    <div title="{{element[displayedColumns[1]]}}"> {{ element[displayedColumns[1]] }}</div>
 
                   </mat-cell>
 
@@ -166,20 +157,16 @@
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[2] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
+                  <mat-cell *matCellDef="let element">
 
                     <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
                       title="{{element[displayedColumns[2]]}}"> {{ element[displayedColumns[2]] }}</div>
 
                   </mat-cell>
@@ -190,25 +177,20 @@
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[3] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
-                    <div style="display: flex; align-items: center;">
-                      <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
+                  <mat-cell *matCellDef="let element">
+                    <div>
+                      <span>
                         {{ element[displayedColumns[3]] | date : 'MMM d, y, h:mm:ss a' }}
                       </span>
 
-                      <img *ngIf="selectedRow == element"
-                           style="cursor: pointer; padding: 0; height: 20.53px; width: 23.23px;"
-                           (click)="showCalender(element)"
+                      <img *ngIf="selectedRow == element" (click)="showCalender(element)"
                            src="assets/img/calender.svg"
                            alt="Calendar"
                       >
@@ -216,9 +198,7 @@
                       <calender [show]="this.show == element.Id"
                                 (afterCancleClicked)="closeCalc($event)"
                                 [isCompValid]="isCompValid"
-                                description="Are you sure, do you want to change the package effective date?"
-                                style="display: block; position: absolute; bottom: 0px; z-index: 5; top: 55px; font-family: 'Helvetica Neue';"
-                                (afterDateSelected)="afterDateSelected($event)"
+                                description="Are you sure, do you want to change the package effective date?" (afterDateSelected)="afterDateSelected($event)"
                       >
                       </calender>
                     </div>
@@ -231,21 +211,16 @@
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[4] | uppercase}}&nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
+                  <mat-cell *matCellDef="let element">
 
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 20px 0 0;margin-left: 20px;"
-                      title="{{element[displayedColumns[4]]}}">
+                    <div title="{{element[displayedColumns[4]]}}">
 
                       {{ element[displayedColumns[4]] }}
 
@@ -259,21 +234,17 @@
 
                 <ng-container [matColumnDef]="displayedColumns[5]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF;
-
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[5] | uppercase}} &nbsp;
 
                   </mat-header-cell>
 
-                  <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
+                  <mat-cell *matCellDef="let element">
 
-                    <mat-icon style="display:none;cursor: pointer;"
-                      (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
+                    <mat-icon (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
 
-                    <mat-icon style="cursor: pointer;" (click)="downloadPackage(element);">download</mat-icon>
+                    <mat-icon (click)="downloadPackage(element);">download</mat-icon>
 
                   </mat-cell>
 
@@ -281,8 +252,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[6]">
 
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
 
                     {{ displayedColumns[6] | uppercase}} &nbsp;
 
@@ -290,21 +260,11 @@
 
                   <div *ngFor="let packageVersion of dataSource[CURR_PAGE - 1]">
 
-                    <mat-cell *matCellDef="let element" style="padding-right: 0.5em !important;">
+                    <mat-cell *matCellDef="let element">
 
-                      <button mat-raised-button style="background-color: #00B918; color: white;
+                      <button mat-raised-button (click)="onApproveClicked(element)">APPROVE</button>
 
-                    margin-left: 10px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
-
-                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
-                        (click)="onApproveClicked(element)">APPROVE</button>
-
-                      <button mat-raised-button style="background-color: #DF1E16; color: white;
-
-                    margin-left: 10px; z-index: 10000; top: 0.5em; margin: 0 13px; border-radius:
-
-                    5px; border: none; border-radius: 4px; padding: 5px 10px;"
-                        (click)="onRejectClicked(element)">REJECT</button>
+                      <button mat-raised-button (click)="onRejectClicked(element)">REJECT</button>
 
                     </mat-cell>
 
@@ -312,13 +272,12 @@
 
                 </ng-container>
 
-                <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+                <mat-header-row *matHeaderRowDef="displayedColumns">
 
                 </mat-header-row>
 
                 <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
-                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="padding: 0 1em;">
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
 
                 </mat-row>
 
@@ -338,8 +297,7 @@
 
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5"
-            style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5">No records
 
             found
 
@@ -352,7 +310,7 @@
 
               <div class="page-size-container">
                 <span class="page-size-title">Row per page</span>
-                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" [options]="pageSizeOptions" [key]="'value'"
                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
               </div>
