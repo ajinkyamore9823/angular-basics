@@ -110,7 +110,15 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
+    this.resetSelection(); 
     this.createPagination();
+  }
+
+  resetSelection() {
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    currentPageRows.forEach(row => {
+      row.isSelected = false; 
+    });
   }
 
   afterPageSelected(page: any) {
@@ -368,6 +376,13 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   selectAll(event) {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    const visibleRows = Math.min(currentPageRows.length, this.selectedPageSize); 
+  
+   
+    if (event.checked && this.selectedPageSize < currentPageRows.length) {
+      event.checked = false; 
+    }
+  
     currentPageRows.forEach(row => {
       if (row.tripStatus !== 'In-Progress') {
         row.isSelected = event.checked;

@@ -332,6 +332,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
+      this.isVehicleSelected = true;
+      // when user deselect vehicle / deslect checbox
+      // this.deselectVehicle();
     } else {
       this.selectedVinsAndDriver.push(
         {
@@ -345,6 +348,20 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    this.changeDetectorRef.detectChanges();
+  }
+
+  deselectVehicle() {
+    this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
+      return {
+        ...item,
+        registrationNumber: item.registrationNo
+      };
+    });
+    this.isVehicleSelected = true;
+    this.assignedVins = [];
+    this.assignedVins = this.selectedTableData.map(ele => ele.vin);
+    this.rows = [...this.rows];
     this.changeDetectorRef.detectChanges();
   }
 
