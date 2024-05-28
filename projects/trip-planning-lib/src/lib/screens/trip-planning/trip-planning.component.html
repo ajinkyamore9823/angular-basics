@@ -23,7 +23,7 @@
 
       <div *ngIf="selectedStep === 0"
         style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-secondary-button cancel-button" (click)="onCancelClick()">
+        <button class="cancel-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
@@ -71,7 +71,7 @@
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
                     </small>
-                  </div>
+                  </div>  
 
                   <div class="col-3" style="align-self: flex-start; position: relative;">
                     <div class="flex-row">
