@@ -1,8 +1,8 @@
 @import '../mat-input.scss';
 
-@import '../password.scss' ;
+@import '../password.scss';
 
-:host{
+:host {
     height: 100%;
     display: flex;
     align-items: center;
@@ -18,12 +18,12 @@
     padding: 20px;
 }
 
-.cubic-logo{
+.cubic-logo {
     margin-bottom: 1em;
     display: flex;
     flex-direction: column;
- 
-    div{
+
+    div {
         display: flex;
         flex-direction: column;
 
@@ -31,17 +31,19 @@
             width: 100%;
             font-family: 'Helvetica Neue Medium';
         }
+
         hr {
             margin-left: 4.3em;
             height: 2px;
             border: 0.5px solid #979797;
-            width:269px;  
+            width: 269px;
             text-align: right;
             margin-bottom: 0em;
-            margin-top: 0.5em;    
+            margin-top: 0.5em;
         }
+
         h6 {
-            width:329px;
+            width: 329px;
             height: 30px;
             color: var(--primary-dark);
             font-size: 20px;
@@ -52,9 +54,12 @@
         }
     }
 }
+
 .login-form {
+    min-height: 310px;
     width: 120% !important;
 }
+
 .login-header {
     height: 51px;
     width: 157px;
@@ -71,12 +76,13 @@
     height: 16px;
     width: 206px;
     color: #FFFFFF;
-    font-family:'Helvetica Neue';
+    font-family: 'Helvetica Neue';
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
 }
-label{
+
+label {
     font-family: 'Helvetica Neue';
     font-style: normal;
     font-weight: 400;
@@ -84,7 +90,7 @@ label{
     line-height: 17px;
 }
 
-::ng-deep alert > div{
+::ng-deep alert>div {
     align-items: center !important;
     font-size: 12px !important;
     color: orangered !important;
@@ -93,7 +99,7 @@ label{
     height: auto !important;
 }
 
-::ng-deep .form-control{
+::ng-deep .form-control {
     background-color: transparent;
     color: #FFF;
     border: 1px solid #7B7B7B;
@@ -106,22 +112,24 @@ label{
     font-size: 16px;
     line-height: 19px;
 
-    &:focus{
+    &:focus {
         background-color: transparent;
         color: #FFF;
         border: 1px solid #7B7B7B;
         box-shadow: none !important;
     }
-    &:invalid{
+
+    &:invalid {
         border: 1px solid red;
     }
 }
 
-::ng-deep .input-group-append{
+::ng-deep .input-group-append {
     border: 1px solid #7B7B7B;
     border-left: none;
     border-radius: 0 8px 8px 0;
-    &:focus{
+
+    &:focus {
         background-color: transparent;
         color: #FFF;
         border: 1px solid #7B7B7B;
@@ -131,7 +139,8 @@ label{
 ::ng-deep .mat-icon-button {
     height: 39px !important;
 }
-::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix{
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
     padding: 0.5em 0 !important;
 }
 
@@ -140,7 +149,7 @@ label{
     color: orangered !important;
 }
 
-::ng-deep .mat-form-field-wrapper{
+::ng-deep .mat-form-field-wrapper {
     padding: 10px 0;
 }
 
@@ -201,7 +210,7 @@ a#forgot {
 }
 
 .disabled {
-    color:gray;
+    color: gray;
     cursor: not-allowed;
     opacity: 0.5;
     text-decoration: none;
@@ -223,13 +232,13 @@ span#loader-signin {
 }
 
 .login-error-msg {
-height: 14px;
-color: #DE350B;
-font-family: 'Helvetica Neue ';
-font-size: 12px;
-letter-spacing: 0;
-line-height: 14px;
-padding-left: 5px;
+    height: 14px;
+    color: #DE350B;
+    font-family: 'Helvetica Neue ';
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 14px;
+    padding-left: 5px;
 }
 
 .logo-label {
@@ -237,7 +246,7 @@ padding-left: 5px;
     font-style: normal;
     font-size: 18px;
     font-weight: 600;
-    color: #FFFFFF;    
+    color: #FFFFFF;
 }
 
 .btn-separator {
@@ -273,6 +282,7 @@ padding-left: 5px;
         padding: 20px;
 
     }
+
     .login-header {
 
         height: 51px;
@@ -285,19 +295,19 @@ padding-left: 5px;
         line-height: 52px;
     }
 
-    #cubic-logo{
+    #cubic-logo {
         margin-bottom: 2em;
         display: flex;
-     
-        div{
+
+        div {
             // margin-left: 1em;
             display: flex;
             flex-direction: column;
-    
+
             img {
                 width: 100%;
             }
-    
+
             h6 {
                 margin: 0.5em 0 0 0;
                 height: 25px;
@@ -318,32 +328,97 @@ padding-left: 5px;
         font-family: 'Helvetica Neue ';
         font-size: 14px;
         letter-spacing: 0;
-        line-height: 16px;        
+        line-height: 16px;
     }
 
-    #form-control{
+    #form-control {
         background-color: transparent;
         color: #FFF;
         border: 1px solid #7B7B7B;
         height: 41px;
         // width: 100%;
         border-radius: 8px;
-    
-        &:focus{
+
+        &:focus {
             background-color: transparent;
             color: #FFF;
             border: 1px solid #7B7B7B;
             box-shadow: none !important;
         }
-        &:invalid{
+
+        &:invalid {
             border: 1px solid red;
         }
-    } 
+    }
 }
 
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
-input:-webkit-autofill:active{
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 30px #1f2327 inset !important;
+}
+
+
+.login-comp-container {
+    min-width: 30vw;
+    margin: auto;
+
+    .kpit-green-logo {
+        height: 95px;
+        width: 329px
+    }
+
+    .app-name-div {
+        margin-top: 20px;
+        margin-bottom: 40px;
+    }
+
+    .right-side-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .d-flex {
+        display: flex;
+    }
+
+    .p-relative {
+        position: relative;
+    }
+
+    .padding-l-40 {
+        padding-left: 40px;
+    }
+
+    .inp-img-cls {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        color: #FFFF;
+    }
+
+    .pas-inp {
+        border-right: none;
+        padding-left: 40px;
+    }
+
+    .pas-check {
+        height: 10px;
+        width: 21px;
+    }
+
+    .err-text-div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .fs-12 {
+        font-size: 12px;
+    }
+
+    .f-1 {
+        flex: 1;
+    }
 }
