@@ -23,7 +23,7 @@
 
       <div *ngIf="selectedStep === 0"
         style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-secondary-button" (click)="onCancelClick()">
+        <button class="kamp-secondary-button cancel-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
@@ -250,7 +250,7 @@
                       Add stop
                     </button>
 
-                    <button class="kamp-secondary-button h-45"
+                    <button class="kamp-secondary-button h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/Vector.svg" alt="">
@@ -415,8 +415,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
-                      [sortable]="false">
+                    <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
@@ -424,6 +423,17 @@
                         </mat-checkbox>
 
                       </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
+                      [sortable]="false">
+                      <!-- <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                          [checked]="selectedVins.includes(row.vin)">
+                          {{row.make}} {{value}}
+                        </mat-checkbox>
+
+                      </ng-template> -->
                     </ngx-datatable-column>
 
                     <ngx-datatable-column prop="registrationNumber" name="registration Number" [draggable]="false"

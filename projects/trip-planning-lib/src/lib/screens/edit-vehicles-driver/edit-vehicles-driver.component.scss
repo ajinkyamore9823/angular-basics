@@ -97,3 +97,16 @@
 :host::ng-deep .filter-car-type-heading{
   padding-bottom: 10px;
 }
+
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #C1D82F !important;
+}
+ 
+/* Apply background color to the checkbox's span wrapper when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+  background-color: #C1D82F !important;
+}
+
+::ng-deep .mat-checkbox-checkmark-path {
+  stroke: black !important;
+}
