@@ -81,3 +81,41 @@ label{
 ::ng-deep .main-content-wrapper{
   width: 90% !important;
  }  
+
+.first-cell {
+  display: flex;
+  align-items: center;
+}
+
+.first-cell-inner {
+  position: relative;
+  margin-left: 2em;
+  width: 550px;
+  height: 137px;
+}
+
+.name-label {
+  flex-shrink: 0;
+}
+
+.label-wd {
+  width: 100%; overflow: hidden;
+}
+
+.user-label {
+  font-size: 12px;color: #DADDE0;
+}
+
+.customer-css {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  line-height: 19px;
+}
+
+.border-none {
+  border-bottom: none !important;
+}
+
+.no-overflow {
+  overflow: none;
+}

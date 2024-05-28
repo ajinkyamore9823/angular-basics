@@ -9,7 +9,7 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, User
 @Component({
   selector: 'lib-new-customer-packages-screen',
   templateUrl: './new-customer-packages-screen.component.html',
-  styleUrls: ['./new-customer-packages-screen.component.css']
+  styleUrls: ['./new-customer-packages-screen.component.scss']
 })
 export class NewCustomerPackagesScreenComponent implements OnInit {
   activeCustomerId: number;
