@@ -11,6 +11,7 @@ import { DeleteRouteConfirmationComponent } from '../../components/delete-route-
 import { TripDeleteSuccessComponent } from '../../components/trip-delete-success/trip-delete-success.component';
 declare let FullscreenControl;
 import * as utils from '../../utility'
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-dashboard-planned-trip',
@@ -18,13 +19,26 @@ import * as utils from '../../utility'
   styleUrls: ['./dashboard-planned-trip.component.scss']
 })
 export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
+
+  ROUTE_DASHBOARD = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_DASHBOARD';
+  SORT_BY_START_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_DATE';
+  SORT_BY_START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_LOCATION';
+  NONE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NONE';
+  ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_NAME';
+  VEHICLES = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.VEHICLES';
+  ROUTE_STATUS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_STATUS';
+  START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.START_LOCATION';
+  DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DESTINATION';
+  START_DATE_TIME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.START_DATE_TIME';
+  ACTION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACTION';
+
   @ViewChild('myTable') table: any;
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: ['Route Dashboard']
+    tabs: [this.ROUTE_DASHBOARD]
   };
-  activeSlide = 'Route Dashboard';
+  activeSlide = this.ROUTE_DASHBOARD;
   paginatedRows = [];
   rows = [];
   rows1 = [];
@@ -50,13 +64,14 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   selectedCustomerId;
   tripDistance;
   // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
-  sortFilterArray = ['Sort by Start Date', 'Sort by Start Location','None'];
+  sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION,this.NONE];
   activeSortBy = '';
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
     private dialog: MatDialog,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private translate: TranslateService
   ) { }
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -417,11 +432,11 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     let key = '';
     if (this.activeSortBy === 'Sort by vehicle type') {
       key = 'vehicleType';
-    } else if (this.activeSortBy === 'Sort by Start Date') {
+    } else if (this.activeSortBy === this.SORT_BY_START_DATE) {
       key = "tripStartTime";
-    } else if (this.activeSortBy === 'Sort by Start Location') {
+    } else if (this.activeSortBy === this.SORT_BY_START_LOCATION) {
       key = "location";
-    } else if (this.activeSortBy === 'None') {
+    } else if (this.activeSortBy === this.NONE) {
       // this.getAllTrips();
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize);
       this.rows1 = [this.rows];

@@ -9,6 +9,7 @@ import { MatStepper } from '@angular/material/stepper';
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import * as moment_ from "moment";
+import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
 const moment = moment_;
 
@@ -18,17 +19,33 @@ const moment = moment_;
   styleUrls: ['./edit-trip-details.component.scss']
 })
 export class EditTripDetailsComponent implements OnInit {
+
+  TRIP_BREADCRUMB = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.TRIP_BREADCRUMB';
+  TRIP_DETAILS_BREADCRUMB = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.TRIP_DETAILS_BREADCRUMB';
+  ROUTE_DETAILS_EDIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS_EDIT';
+  ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ERROR_TITLE';
+  ROUTE_START_ERROR = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_START_ERROR';
+  SELECT_VALID_STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP';
+  START_END_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_END_CANNOT_SAME';
+  SELECT_VALID_START_END = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_END';
+  STOP_NAME_EXIST = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.STOP_NAME_EXIST';
+  START_DESTINATION_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_DESTINATION_CANNOT_SAME';
+  SELECT_VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_DESTINATION';
+  DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+  SELECT_VALID_STOP_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP_LOCATION';
+  VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION'
+
   public mainContentOptions = {
-    tabs: ['Route Details: Edit Route']
+    tabs: [this.ROUTE_DETAILS_EDIT]
   };
-  public activeSlide = 'Route Details: Edit Route';
+  public activeSlide = this.ROUTE_DETAILS_EDIT;
   public vehicleForm: FormGroup;
   public showCal = false;
   public allGeofenceMap: Atlas.Map;
   public isFindBtnClick = false;
   public showCalForEndDate = false;
-  public isCompValid: boolean = false;
-  public isCompValidReturn = false;
+  public isCompValid: boolean = true;
+  public isCompValidReturn = true;
   public filterCarType = false;
   public isListView: boolean = true;
   public totalDataSize;
@@ -69,7 +86,8 @@ export class EditTripDetailsComponent implements OnInit {
     private dialog: MatDialog,
     private route: Router,
     private router: ActivatedRoute,
-    private changeDetectorRef: ChangeDetectorRef) {
+    private changeDetectorRef: ChangeDetectorRef,
+    private translateService: TranslateService) {
 
     this.router.queryParams.subscribe(params => {
       if (params) {
@@ -88,14 +106,14 @@ export class EditTripDetailsComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
       this.tripDetails = res;
       this.setFormValues();
-      this.breadcrumb = `Trip Management > Trip Dashboard > ${this.tripDetails.tripName} > Edit Trip: Trip details`;
+      this.breadcrumb = `${this.TRIP_BREADCRUMB} ${this.tripDetails.tripName} ${this.TRIP_DETAILS_BREADCRUMB}`;
 
     })
   }
 
   public createForm() {
     this.vehicleForm = this.formBuilder.group({
-      tripName: [{ value: "", disabled: true }, Validators.required],
+      tripName: ["", Validators.required],
       pickUpName: ["", Validators.required],
       dropName: ["", Validators.required],
       returnPickUpName: [{ value: "", disabled: true }],
@@ -146,10 +164,12 @@ export class EditTripDetailsComponent implements OnInit {
 
   public showFromCalendar() {
     this.showCal = !this.showCal;
+    this.showCalForEndDate = false;
   }
 
   public showFromCalendarForReturn() {
     this.showCalForEndDate = !this.showCalForEndDate;
+    this.showCal = false;
   }
 
   public afterDateSelected(date) {
@@ -183,30 +203,34 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   checkValidation() {
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_valid_start_destination = this.translateService.instant(this.VALID_START_DESTINATION);
+    const updated_route_start_error= this.translateService.instant(this.ROUTE_START_ERROR);
+    const updated_select_valid_stop = this.translateService.instant(this.SELECT_VALID_STOP);
+    const updated_start_end_cannot_same = this.translateService.instant(this.START_END_CANNOT_SAME);
 
+    const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
+    const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
+    if (!this.isDatesValid()) {
+      return; 
+  }
     // return true for breaking the API call
 
     // location validation
     if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
       this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
-      const errorMessage = 'Error!';
-      const desc = 'Please select valid start location and destination location.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_valid_start_destination, TOASTER_TYPES.ERROR);
       return true;
     }
 
     // date validation
     if (moment(this.fromDate).isAfter(this.tripEndDate)) {
-      const errorMessage = 'Error!';
-      const desc = 'Route start date & time should occur before trip end date & time.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_route_start_error, TOASTER_TYPES.ERROR);
       return true;
     }
 
     if(!this.isStopsValid()){
-      const errorMessage = 'Error!';
-      const desc = 'Please select valid stop location.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_select_valid_stop, TOASTER_TYPES.ERROR);
       return true;
     }
 
@@ -216,8 +240,26 @@ export class EditTripDetailsComponent implements OnInit {
       return true;
     }
 
+    if (tripDate === tripEndDate) {
+      this.intercom.showToaster(updated_error, updated_start_end_cannot_same, TOASTER_TYPES.ERROR);
+      return; 
+  }
+
     return false;
   }
+
+  isDatesValid() {
+
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_select_valid_start_end = this.translateService.instant(this.SELECT_VALID_START_END);
+   
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+        
+        this.intercom.showToaster(updated_error, updated_select_valid_start_end, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
@@ -343,12 +385,15 @@ export class EditTripDetailsComponent implements OnInit {
 
   // show error message when start location and drop location is same
   public showErrorDialogOnSameLocation() {
-    const errorMessage = 'Error!';
-    const desc = 'Start location and Destination locations cannot be the same.';
-    this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_start_destination_cannot_same = this.translateService.instant(this.START_DESTINATION_CANNOT_SAME);
+    this.intercom.showToaster(updated_error, updated_start_destination_cannot_same, TOASTER_TYPES.ERROR);
   }
 
   isStopsValid(){
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_select_valid_start_destination = this.translateService.instant(this.SELECT_VALID_START_DESTINATION);
+
     let isValidStops = true;
     if (this.stopsArr.length) {
       for (let i = 0; i < this.stopsArr.length; i++) {
@@ -361,9 +406,7 @@ export class EditTripDetailsComponent implements OnInit {
 
     if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
       this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
-      const errorMessage = 'Error!';
-      const desc = 'Please select valid start location and destination location.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_select_valid_start_destination, TOASTER_TYPES.ERROR);
       isValidStops = false;
     }
 
@@ -431,6 +474,9 @@ export class EditTripDetailsComponent implements OnInit {
     this.allGeofenceMap.events.add('mouseover', markers, () => {
       markers.togglePopup();
     });
+    this.allGeofenceMap.events.add('mouseleave', markers, () => {
+      markers.togglePopup();
+    });
     this.allGeofenceMap.markers.add(markers);
   }
 
@@ -448,8 +494,10 @@ export class EditTripDetailsComponent implements OnInit {
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
     let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start Location'
     });
     let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
     });
 
     // Add stops with labels
@@ -598,10 +646,10 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   openMapView(){
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_select_valid_stop = this.translateService.instant(this.SELECT_VALID_STOP);
     if(!this.isStopsValid()){
-      const errorMessage = 'Error!';
-      const desc = 'Please select valid stop location.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_select_valid_stop, TOASTER_TYPES.ERROR);
       return;
     }
     this.stopsArrAssign = [...this.stopsArr]; 
@@ -652,6 +700,14 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   onStopSelect(item,ind) {
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_stop_name_exist = this.translateService.instant(this.STOP_NAME_EXIST);
+
+    const existingStop = this.stopsArr.find(stop => stop.name === item.name);
+    if (existingStop) {
+        this.intercom.showToaster(updated_error,  updated_stop_name_exist, TOASTER_TYPES.ERROR);
+        return; 
+    }
     this.stopsArr[ind]=item;
     if(this.isMapView){
       this.loadAllGeofenceMap();
@@ -679,5 +735,11 @@ export class EditTripDetailsComponent implements OnInit {
     if(this.isMapView){
       this.loadAllGeofenceMap();
     }
+  }
+
+  clearInputField(field) {
+    this.vehicleForm.get(field).reset();
+    if (field == 'pickUpName') this.selectedPickupData = null;
+    else if (field == 'dropName') this.selectedDropData = null;
   }
 }

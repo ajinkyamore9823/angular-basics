@@ -9,6 +9,7 @@ import { TripSuccessPopupComponent } from '../../components/trip-success-popup/t
 import { MatDialog } from '@angular/material/dialog';
 import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 
 const moment = moment_;
 
@@ -19,12 +20,20 @@ const moment = moment_;
 })
 export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
+  VEHICLE_EDIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_EDIT';
+  MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
+  REG_NUMBER = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REG_NUMBER';
+  VIN = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VIN';
+  DRIVER_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME';
+  ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ERROR_TITLE';
+  DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+
   public isFilterParamsOpen: boolean[] = new Array().fill(false);
 
   public mainContentOptions = {
-    tabs: ['Vehicles & Drivers: Edit Route']
+    tabs: [this.VEHICLE_EDIT]
   };
-  public activeSlide = 'Vehicles & Drivers: Edit Route';
+  public activeSlide = this.VEHICLE_EDIT;
   public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Vehicles & Drivers';
 
   selectedStep = 0;
@@ -107,6 +116,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     private driverScoreControllerService: DriverScoreControllerService,
     private changeDetectorRef: ChangeDetectorRef,
     private router: ActivatedRoute,
+    private translateService: TranslateService
   ) {
     this.router.queryParams.subscribe(params => {
       if (params) {
@@ -276,6 +286,20 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
           this.changeDetectorRef.detectChanges();
         }
       });
+  }
+
+  isAssignBtnDisabled() {
+    let flag = true;
+    if (this.selectedVins.length !== this.assignedVins.length) {
+      return false;
+    } else {
+      this.selectedVins.forEach(ele => {
+        if (!this.assignedVins.includes(ele)) {
+          flag = false;
+        }
+      });
+    }
+    return flag;
   }
 
   getRowClass = (row: any) => {
@@ -463,16 +487,26 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   }
 
   onDriverSelect(event, row) {
-    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
-    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
-    this.selectedVinsAndDriver[index].driverName = event.value.driverName;
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_driver_already_assigned =  this.translateService.instant(this.DRIVER_ALREADY_ASSIGNED);
 
-    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
-    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-
-
+    const selectedDriverId = event.value.driverId;
+  
+    const isDriverAlreadyAssigned = this.selectedVinsAndDriver.some(
+      ele => ele.driverId === selectedDriverId && ele.vin !== row.vin
+    );
+  
+    if (isDriverAlreadyAssigned) {
+      this.intercom.showToaster(updated_error, updated_driver_already_assigned, TOASTER_TYPES.ERROR);
+    } else {
+      let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+      this.selectedVinsAndDriver[index].driverId = selectedDriverId;
+      this.selectedVinsAndDriver[index].driverName = event.value.driverName;
+  
+      this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+      this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    }
   }
-
   onCloseDriver() {
     this.driverList = this.driverListOriginal;
     this.driverSearchText = '';

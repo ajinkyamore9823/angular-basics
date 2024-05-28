@@ -71,8 +71,8 @@
     <p class="popup-description">{{ description | translate }}</p>
     <div style="text-align: right;" *ngIf="showConfirm">
       <div style="display: inline-block;">
-          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">Confirm</app-button>
+          <app-button color="secondary" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
+          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">{{'COMMON.CONFIRM'|translate}}</app-button>
       </div>
   </div>
   </div>

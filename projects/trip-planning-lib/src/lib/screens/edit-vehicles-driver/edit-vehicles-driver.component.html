@@ -1,9 +1,9 @@
-<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'" [breadcrumb]="breadcrumb">
     <section class="assign-trip">
         <div class="tab-outer-area">
             <div class="tab-inner-area">
-                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
-                <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> Save </button>
+                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}} </button>
+                <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SAVE'|translate}} </button>
             </div>
             <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
                 [activeSlide]="activeSlide">
@@ -20,18 +20,18 @@
                           <img src="assets/img/trip_planning_filter.png" alt="">
                         </span>
                         <span>
-                          FILTERS
+                            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.FILTERS'|translate}}
                         </span>
                       </div>
                       <div class="filter-search">
                         <img src="assets/img/search-icon.svg" alt="search-icon" class="search-icon">
-                        <input placeholder="SEARCH" type="search" class="search-input">
+                        <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH'|translate}}" type="search" class="search-input">
                       </div>
                     </div>
                     <div class="filter-select">
-                      <span class="filter-select-head">Select a Vehicle Type*</span>
-                      <span class="filter-select-text">User can select the device type multiple times without being limited
-                        to a single selection
+                      <span class="filter-select-head">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VEHICLE_TYPE'|translate}}</span>
+                      <span class="filter-select-text">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.USER_CAN_SELECT'|translate}}
+                       
                       </span>
                         <mat-form-field class="filter-dropdown-form-field">
                           <mat-select panelClass="dropdown-with-search filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
@@ -95,10 +95,10 @@
     
                     <div class="filter-btn-div">
                       <button (click)="onRestClick()" class="kamp-secondary-button">
-                        RESET
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.RESET'|translate}}
                       </button>
                       <button (click)="onApplyFilterClick()" class="kamp-primary-button">
-                        APPLY
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.APPLY'|translate}}
                       </button>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                                     <img src="assets/img/trip-planning-car.png" alt="">
                                 </span>
                                 <span class="height-100 button-text-class">
-                                    Need Action
+                                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NEED_ACTION'|translate}}
                                 </span>
                             </div>
 
@@ -124,7 +124,7 @@
                                     <img src="assets/img/trip-planning-car.png" alt="">
                                 </span>
                                 <span class="height-100 button-text-class">
-                                    Available
+                                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.AVAILABLE'|translate}}
                                 </span>
                             </div>
                         </mat-button-toggle>
@@ -133,7 +133,7 @@
                     <div class="option-container">
 
                         <div class="col search-wrapper">
-                            <input class="search-input" placeholder="Search registration number .." type="search"
+                            <input class="search-input" placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SEARCH_REG'|translate}}" type="search"
                                 (keydown.enter)="searchBtnClick()" (ngModelChange)="onInputChange($event)"
                                 [(ngModel)]="searchText">
                             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -141,7 +141,7 @@
 
                         <div>
                             <button (click)="searchBtnClick()" class="kamp-primary-button search-btn">
-                                SEARCH
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SEARCH'|translate}}
                             </button>
                         </div>
 
@@ -167,25 +167,25 @@
                     <div class="selected-text-div">
                         <div *ngIf="selectedToggle === 'needAction'">
                             <span class="assign-text">
-                                Assigned
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ASSIGNED'|translate}}
                             </span>
                         </div>
 
                         <div *ngIf="selectedToggle === 'available' && (selectedVins.length && totalDataSize)">
                             <span class="selected-span-text">
-                                Selected Vehicles ({{selectedVins.length}}/{{totalDataSize}})
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SELECTED_VEHICLES'|translate}} ({{selectedVins.length}}/{{totalDataSize}})
                             </span>
                         </div>
 
                         <div *ngIf="!selectedVins.length">
                             <span class=" Choose-text">
-                                Choose vehicles to plan the journey.
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHOOSE_VEHICLES'|translate}}.
                             </span>
                         </div>
 
                         <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
-                            <button class="kamp-primary-button" (click)="onAssignClick()">
-                                ASSIGN
+                            <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()">
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ASSIGN'|translate}}
                             </button>
                         </div>
 
@@ -194,11 +194,11 @@
 
                     <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
 
-                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedPageSize"
+                        <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedToggle === 'needAction' ? selectedTableData.length : selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                             columnWidth="30px" [rowClass]="getRowClass">
 
-                            <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
+                            <ngx-datatable-column prop="model" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
                                 [sortable]="false">
                                 <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                     <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
@@ -209,15 +209,15 @@
                                 </ng-template>
                             </ngx-datatable-column>
 
-                            <ngx-datatable-column prop="registrationNumber" name="Registration Number"
+                            <ngx-datatable-column prop="registrationNumber" [name]="REG_NUMBER | translate"
                                 [draggable]="false" [resizeable]="false" [sortable]="false">
                             </ngx-datatable-column>
 
-                            <ngx-datatable-column prop="vin" name="vin" [draggable]="false" [resizeable]="false"
+                            <ngx-datatable-column prop="vin" [name]="VIN | translate" [draggable]="false" [resizeable]="false"
                                 [sortable]="false">
                             </ngx-datatable-column>
 
-                            <ngx-datatable-column prop="driverId" name="Driver Name" [draggable]="false"
+                            <ngx-datatable-column prop="driverId" [name]="DRIVER_NAME | translate" [draggable]="false"
                                 [resizeable]="false" [sortable]="false">
 
                                 <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
@@ -230,7 +230,7 @@
                                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                                             <div class="col search-wrapper">
-                                                <input class="search-input" placeholder="Search" type="search"
+                                                <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                                                     [(ngModel)]="driverSearchText"
                                                     (keyup)="filterDriver($event.target.value)"
                                                     (keydown)="$event.stopPropagation()">
@@ -240,14 +240,14 @@
 
                                             <div class="options-heading-div" *ngIf="driverList.length">
                                                 <div>
-                                                    Driver name
+                                                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME'|translate}}
                                                 </div>
                                                 <div>
-                                                    Driver Rating
+                                                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_RATING'|translate}}
                                                 </div>
                                             </div>
 
-                                            <mat-option *ngIf="!driverList.length" [disabled]="true"> No Driver Found
+                                            <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_DRIVER_FOUND'|translate}}
                                             </mat-option>
 
                                             <mat-option *ngFor="let driver of driverList" [value]="driver">
@@ -306,7 +306,7 @@
                             <div class="card-second-row">
                                 <div class="card-vertical-div">
                                     <span class="label-class">
-                                        Registration Number :
+                                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.REGISTRATION'|translate}}
                                     </span>
                                     <span class="value-class">
                                         {{item.registrationNumber}}
@@ -314,7 +314,7 @@
                                 </div>
                                 <div class="card-vertical-div">
                                     <span class="label-class">
-                                        Driver :
+                                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER'|translate}}
                                     </span>
                                     <span class="value-class">
                                         {{item.driverName}}
@@ -336,7 +336,7 @@
 
                     <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
                         <div class="page-size-container">
-                            <span class="page-size-title">Row per page</span>
+                            <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROW_PER_PAGE'|translate}}</span>
                             <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
                                 style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
                                 [options]="pageSizeOptions" [key]="'value'"

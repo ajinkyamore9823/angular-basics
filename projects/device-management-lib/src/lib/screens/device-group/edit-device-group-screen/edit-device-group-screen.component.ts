@@ -638,7 +638,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.getDeviceTypes();
+    // this.getDeviceTypes();
     this.getActiveFaults();
     this.intercom.setSelectedModule('device-mgmt');
     this.intercom.getISub('selectedCustomer').subscribe(customer => {
@@ -654,7 +654,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
     this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
           this.deviceTypeOptions = resp.content;
@@ -2199,18 +2199,18 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     }
 
   }
-  deviceTypes: any = []
-  getDeviceTypes() {
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
-      if (this.selectedCustomerId) {
-        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
-          this.deviceTypes = x.content;
-          console.log("deviceTypes", this.deviceTypes);
-        });
-      }
-    });
-  }
+  // deviceTypes: any = []
+  // getDeviceTypes() {
+  //   this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+  //     this.selectedCustomerId = data.customerId;
+  //     if (this.selectedCustomerId) {
+  //       this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
+  //         this.deviceTypes = x.content;
+  //         console.log("deviceTypes", this.deviceTypes);
+  //       });
+  //     }
+  //   });
+  // }
 
   getActiveFaults() {
     // this.deviceController.getActiveFaultsUsingGET().subscribe((x: any) => {

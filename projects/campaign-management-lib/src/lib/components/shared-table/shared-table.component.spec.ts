@@ -1,21 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { FormControl, FormGroup, FormsModule } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { RouterTestingModule } from '@angular/router/testing';
+import { Subscription } from 'rxjs';
 
 describe('SharedTableComponent', () => {
   let component: SharedTableComponent;
   let fixture: ComponentFixture<SharedTableComponent>;
-
+  let dialog: MatDialog;
+  let intercomService: IntercomService;
   beforeEach(() => {
     const deviceTypeControllerServiceStub = () => ({
       getDeviceTypesUsingGET: (number, number1) => ({ subscribe: f => f({}) })
     });
     const errorHandlingServiceStub = () => ({});
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule,MatDialogModule,RouterTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SharedTableComponent],
       providers: [
@@ -23,11 +27,17 @@ describe('SharedTableComponent', () => {
           provide: DeviceTypeControllerService,
           useFactory: deviceTypeControllerServiceStub
         },
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub }
+        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        MatDialog,
+        IntercomService
       ]
     });
+    dialog = TestBed.inject(MatDialog);
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+    intercomService = TestBed.inject(IntercomService); // Inject IntercomService
+    spyOn(intercomService, 'getISub').and.returnValue(null);
     component.fileData = [
       // Example file data to use in the test case
       {
@@ -56,6 +66,9 @@ describe('SharedTableComponent', () => {
         },
       },
     ];
+  });
+  it('should set showC to false on the child component', () => {
+    expect(component.showC).toBeFalsy(); // Assert that showC is false
   });
 
   it('can load instance', () => {
@@ -339,6 +352,12 @@ describe('SharedTableComponent', () => {
 
     // Expect that checkPageValidation method has been called with the correct arguments
     expect(component.checkPageValidation).not.toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
 });

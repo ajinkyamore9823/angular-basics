@@ -9,7 +9,7 @@ import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { NewUserScreenComponent } from './new-user-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { of, throwError } from 'rxjs';
+import { Subscription, of, throwError } from 'rxjs';
 
 describe('NewUserScreenComponent', () => {
   let component: NewUserScreenComponent;
@@ -75,6 +75,7 @@ describe('NewUserScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewUserScreenComponent);
     component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
     component.selectedCustomers = [];
     component.newUserForm = new FormGroup({
       customerName: new FormControl('', Validators.required),
@@ -215,5 +216,12 @@ describe('NewUserScreenComponent', () => {
     component.onRolesSelection(event);
     expect(console.log).toBeTruthy(event);
   });
+
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
+    fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
+
 });
   

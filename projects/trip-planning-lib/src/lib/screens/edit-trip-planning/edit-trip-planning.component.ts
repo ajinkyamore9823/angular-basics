@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
@@ -14,11 +15,25 @@ import { Subscription } from 'rxjs';
 
 export class EditTripPlanningComponent implements OnInit, OnDestroy {
 
+  ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME';
+  MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
+  REGISTRATION_NO = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REGISTRATION_NO';
+  VIN = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VIN';
+  DRIVER_SCORE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_SCORE';
+  DRIVER = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER';
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PLEASE_WAIT';
+  UNMAP_IN_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_IN_PROGRESS';
+  SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SUCCESS';
+  VEHICLE_UNMAP_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_SUCCESS';
+  DRIVER_CHANGE_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_CHANGE_PROGRESS';
+  CHANGED_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGED_SUCCESS';
+
+
   public mainContentOptions = {
-    tabs: ['Route Name']
+    tabs: [this.ROUTE_NAME]
   };
-  public activeSlide = 'Route Name';
-  breadcrumb = 'Route Management > Route Dashboard > Route Name'
+  public activeSlide = this.ROUTE_NAME;
+  breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB'
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -55,7 +70,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private intercom: IntercomService,
     private planTripService: PlanTripControllerService,
-    private driverScoreControllerService: DriverScoreControllerService,) {
+    private driverScoreControllerService: DriverScoreControllerService,
+    private translateService: TranslateService) {
 
     this.route.queryParams.subscribe(params => {
       if (params) {
@@ -87,7 +103,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'Route Management > Route Dashboard > ' + this.tripDetails.tripName;
+        this.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DASH_BREADCRUMB' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };
@@ -162,14 +178,18 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   }
 
   public deleteVinFromTrip(row) {
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_unmap_in_progress =  this.translateService.instant(this.UNMAP_IN_PROGRESS);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_vehicle_unmap_success =  this.translateService.instant(this.VEHICLE_UNMAP_SUCCESS);
 
     const tripId = this.data?.tripId;
     const vin = row.vin;
 
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Unmap vehicle",
-        description: 'Do you really want to unmap this vehicle?',
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_VEHICLE",
+        description: 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -179,10 +199,9 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Vehicle unmap in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_unmap_in_progress, TOASTER_TYPES.LOADING, 20);
         this.planTripService.deleteTripVehicleMappingUsingDELETE(tripId, vin).subscribe((resp: any) => {
-          let successMessage = 'Vehicle unmap successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_vehicle_unmap_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
         }, (err) => {
           let title = 'Vehicle unmap Failed';
@@ -199,6 +218,10 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   }
 
   public updateVehicleDriverForTrip() {
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_driver_change_progress =  this.translateService.instant(this.DRIVER_CHANGE_PROGRESS);
+    const updated_changed_success =  this.translateService.instant(this.CHANGED_SUCCESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
 
     const tripId = this.data?.tripId;
     const driverDetailsReqObj = {
@@ -208,8 +231,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
 
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Change Driver",
-        description: 'Do you really want to change the driver?',
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER",
+        description: 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -219,12 +242,12 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Driver change in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
 
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
-          let successMessage = 'Vehicle driver changed successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
+          this.enableUpdateButton = false;
 
         }, (err) => {
           let title = 'Change driver Failed';

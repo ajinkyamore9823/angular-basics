@@ -287,7 +287,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     });
     this.setUpSoftwareComponents();
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 1000).subscribe((resp: any) => {
           console.log('RESP: ', resp.content);
