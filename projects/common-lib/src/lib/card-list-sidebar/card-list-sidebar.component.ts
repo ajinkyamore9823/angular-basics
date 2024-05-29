@@ -49,7 +49,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     private activatedRoute:ActivatedRoute) { }
 
   ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
+    if(this.selectedCustomerSubscription){
+      this.selectedCustomerSubscription?.unsubscribe();
+    }
   }
 
   ngOnInit(): void {
