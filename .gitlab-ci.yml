@@ -50,7 +50,7 @@ test:karma:
     paths:
     - coverage/
     expire_in: 5 days
-  when: manual
+  # when: manual
   tags:
     - shell_fmp_04
 
