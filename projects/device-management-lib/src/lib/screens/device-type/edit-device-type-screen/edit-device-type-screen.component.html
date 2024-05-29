@@ -1,7 +1,7 @@
 <base-layout pageTitle="Device Type" breadcrumb="Device Type > Edit Device Type">
     <div class="container-fluid py-4 px-5 row1">
         <creation-content-area [contentOptions]="contentOptions">
-            <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" style="max-width: 60%;flex: 1;margin: 0 auto;">
+            <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" class="form-css">
 
                 <div class="md-row">
                     <div class="form-group form-flat">
@@ -21,7 +21,7 @@
                     </div>
                 </div>
 
-                <div style="padding: 20px 0;">
+                <div class="xm-3">
                     <div class="form-group form-flat">
                         <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
                            class="image">
@@ -72,15 +72,15 @@
                 </div>
               </div>
               
-            <!-- <div style="padding: 20px 0;">
+            <!-- <div st="padding: 20px 0;">
                 <div class="form-group form-flat">
                 <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                    style="margin-top: -2em; height: 33px; width: 22px;">
+                    st="margin-top: -2em; height: 33px; width: 22px;">
                 <div class="p-2"></div>
                 <div class="w-100">
                     <label for="email">OTA Type:</label>
                     <app-dropdown id="otaTypeId"
-                    style="display: block;line-height: 1.5;background-color: transparent;"
+                    st="display: block;line-height: 1.5;background-color: transparent;"
                     [options]="otaOption" [key]="'otaTypeName'"
                     (afterSelected)="afterSelectingOTA($event)"
                     [(value)]="selectedOTAOption">

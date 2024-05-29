@@ -196,7 +196,7 @@
                   <!-- <div class="flex-row">
                       <div class="row-title">Geofence Coverage</div>
                       <div class="row-details">Define fencing coverage to defined boundaries</div>
-                      <mat-slider style="width: 100%;">
+                      <mat-slider st="width: 100%;">
                         <input matSliderThumb>
                       </mat-slider>
                     </div> -->
@@ -438,7 +438,7 @@
                   <!-- <div class="flex-row">
                     <div class="row-title">Operator Name</div>
                     <div class="row-details">Filter Device List based on the Operators</div>
-                    <app-select-search [disabled]="!selectedDeviceTypeOption" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
+                    <app-select-search [disabled]="!selectedDeviceTypeOption" class="multiSelect" [dropdownName]="'Operator Name'" st="display: block; width: 100%;"
                     [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
                     (afterSelected)="afterSelectingOperator($event)" [value]="selectedOperator"
                     [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
@@ -468,7 +468,7 @@
                 <!-- <div *ngIf="selectedFilterTypeOption == 'Device Groups'">
                   <div class="flex-row">
                     <div class="row-title">Device Type</div>
-                    <app-dropdown #dgnDeviceType style="display: block; width: 100%;font-size: 16px;"
+                    <app-dropdown #dgnDeviceType st="display: block; width: 100%;font-size: 16px;"
                       [options]="deviceTypeOptions" [key]="'deviceType'"
                       (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceTypeOption">
                     </app-dropdown>
@@ -786,7 +786,7 @@
                       [value]="'Sort by'"
                     >
                     </app-dropdown>
-                    <!-- <app-dropdown #dgnDataView style="font-size: 16px;" [options]="connectionStatusOptions" [key]="'connectionStatus'"
+                    <!-- <app-dropdown #dgnDataView st="font-size: 16px;" [options]="connectionStatusOptions" [key]="'connectionStatus'"
                       (afterSelected)="afterSelectingConnectionStatus($event)" [value]="'Data View'" >
                     </app-dropdown> -->
                     <app-select-search
