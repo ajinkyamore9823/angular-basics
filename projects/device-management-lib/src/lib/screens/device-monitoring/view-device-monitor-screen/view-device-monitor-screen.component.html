@@ -125,20 +125,20 @@
                 <!-- <div class="row-vc"> -->
                   <app-scrollabel-tabs [tabs]="statusTabs" [activeTabIndex]="currentActiveTabIndex" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
                   <!-- <div class="mx-3">
-                    <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
-                      [matMenuTriggerFor]="beforeMenu" class="sort-button" mat-button><img style="height: 20px;"
+                    <button st="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
+                      [matMenuTriggerFor]="beforeMenu" class="sort-button" mat-button><img st="height: 20px;"
                         src="assets/img/sort-icon.png"></button>
                     <mat-menu #beforeMenu="matMenu" xPosition="before">
-                      <button style="text-align:center" class="menu-btn" mat-menu-item>
+                      <button st="text-align:center" class="menu-btn" mat-menu-item>
                         <mat-checkbox class="example-margin">Hardware ID</mat-checkbox>
                       </button>
-                      <button style="text-align:center" class="menu-btn" mat-menu-item>
+                      <button st="text-align:center" class="menu-btn" mat-menu-item>
                         <mat-checkbox class="example-margin">Employee Id</mat-checkbox>
                       </button>
-                      <button style="text-align:center" class="menu-btn" mat-menu-item>
+                      <button st="text-align:center" class="menu-btn" mat-menu-item>
                         <mat-checkbox class="example-margin">Date & Time</mat-checkbox>
                       </button>
-                      <button style="text-align:center" class="menu-btn" mat-menu-item>
+                      <button st="text-align:center" class="menu-btn" mat-menu-item>
                         <mat-checkbox class="example-margin">Event Code</mat-checkbox>
                       </button>
                     </mat-menu>
@@ -283,7 +283,7 @@
         <!-- Configuration Filess Tab -->
         <ng-container *ngIf="activeSlide == 'Configuration Files'">
           <div class="command">
-            <!-- <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
+            <!-- <div class="p-3" st="border-bottom: 2px solid #15191C !important;">
               <div class="mx-auto">
                 <app-scrollabel-tabs [tabs]="deviceConfigurationTabs"
                   (emitSelectedTab)="selectDeviceConfigurationTab($event)" [showBtn]="false" [scrollable]='false'>
@@ -306,15 +306,15 @@
         <!-- Device Key Status Tab -->
         <!-- <ng-container *ngIf="activeSlide == 'Key Status'">
           <div
-            style="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
-            <div class="p-3" style="border-bottom: 2px solid #15191C !important;">
+            st="display: flex;background-color: rgba(41,61,74,0.46); border-radius: 8px; margin: 2em 0;flex-direction: column;">
+            <div class="p-3" st="border-bottom: 2px solid #15191C !important;">
               <div class="mx-auto">
                 <app-scrollabel-tabs [tabs]="keyStatusTabs" (emitSelectedTab)="selectKeyStatusTab($event)"
                   [showBtn]="false" [scrollable]='false'>
                 </app-scrollabel-tabs>
               </div>
             </div>
-            <div class="p-2" style=" overflow: auto;">
+            <div class="p-2" st=" overflow: auto;">
               <ng-container *ngIf="activeKeyStatusSlide == 'Application Keys'">
                 <app-nested-collapsible-table [dataSource]="applicationKeysDataSource" [forSoftware]='false'>
                 </app-nested-collapsible-table>
@@ -342,8 +342,8 @@
                       <!-- <p class="card-data-value">DEVICE REPORTED AND DESIRED PROPERTIES</p> -->
                     </div>
                   </div>
-                  <!-- <div class="globe-icon-container" (click)="updateDesiredProperties()" style="cursor: pointer;"><img
-                      style="height: 25px;width: 25px; padding-left: 10px;"
+                  <!-- <div class="globe-icon-container" (click)="updateDesiredProperties()" st="cursor: pointer;"><img
+                      st="height: 25px;width: 25px; padding-left: 10px;"
                       src="../../../assets/img/writeback-component.svg" alt=""> SAVE</div> -->
                 </div>
                 <div class="map-container" *ngIf="showProperties">
