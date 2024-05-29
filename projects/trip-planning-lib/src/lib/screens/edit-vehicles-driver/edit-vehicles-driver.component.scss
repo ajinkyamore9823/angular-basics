@@ -88,3 +88,25 @@
 ::ng-deep .assigned-row {
   background-color: #383f47 !important;
 }
+
+:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
+  border-bottom: 0;
+  border-top: 1px solid #6D6E70;
+}
+
+:host::ng-deep .filter-car-type-heading{
+  padding-bottom: 10px;
+}
+
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #C1D82F !important;
+}
+ 
+/* Apply background color to the checkbox's span wrapper when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+  background-color: #C1D82F !important;
+}
+
+::ng-deep .mat-checkbox-checkmark-path {
+  stroke: black !important;
+}
