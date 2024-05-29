@@ -75,8 +75,8 @@
           </div>
         </div>
         <!-- <div class="">
-  <div style="display: flex;">
-  <div class="graph-canvas " style="width: 100px;">
+  <div st="display: flex;">
+  <div class="graph-canvas " st="width: 100px;">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
   [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
   [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
@@ -86,26 +86,26 @@
   <div class="legends" >
   <div class="positve-legend">
   <div class="p-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="p-l-value">
-  <p class="upper-card-label" style="color:#555">Connected</p>
+  <p class="upper-card-label" st="color:#555">Connected</p>
   </div>
   </div>
   <div class="negative-legend">
   <div class="n-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="n-l-value">
-  <p class="upper-card-label" style="color:#555">Not Connected</p>
+  <p class="upper-card-label" st="color:#555">Not Connected</p>
   </div>
   </div>
   <div class="negative-legend">
   <div class="n-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="n-l-value">
-  <p class="upper-card-label" style="color:#555">Not Connected</p>
+  <p class="upper-card-label" st="color:#555">Not Connected</p>
   </div>
   </div>
   </div>
@@ -444,7 +444,7 @@
                           </div>
                         </div>
                       </div>
-                      <!-- <div style="padding: 5px !important;" class="card-header"
+                      <!-- <div st="padding: 5px !important;" class="card-header"
   [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''"> -->
                       <div class="sd-div" >
                         <div id="content">
@@ -689,7 +689,7 @@
                       <mat-header-row *matHeaderRowDef="displayedColumns" class="row-mat-class"
                       >
                       </mat-header-row>
-                      <mat-row *matRowDef="let row; columns: displayedColumns;" class="row-cs" style="padding: 0 1em;"></mat-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumns;" class="row-cs"></mat-row>
                     </mat-table>
                   </div>
                 </div>

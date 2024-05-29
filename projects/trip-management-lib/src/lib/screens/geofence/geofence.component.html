@@ -20,31 +20,31 @@
         </div>
         <!-- <div class="row">
             <div class="col-md-6"></div>
-            <div class="col-md-2" style="position: absolute;right: 0;z-index: 10000;top: 0.5em">
-                <app-button style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
+            <div class="col-md-2" st="position: absolute;right: 0;z-index: 10000;top: 0.5em">
+                <app-button st="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
                     Geofence</app-button>
             </div>
             <div class="col-md-2">
-                <button type="button" class="btn btn-secondary" style="margin-left: 10px;" (click)="openConfirmPopup();"
+                <button type="button" class="btn btn-secondary" st="margin-left: 10px;" (click)="openConfirmPopup();"
                     [disabled]="true">Edit
                     Geofence</button>
             </div>
             <div class="col-md-2">
-                <button class="btn btn-danger" style="margin-left: 10px;" (click)="openConfirmPopup();"
+                <button class="btn btn-danger" st="margin-left: 10px;" (click)="openConfirmPopup();"
                     [disabled]="false" title="Delete Geofence" [disabled]="true"><i class="fa fa-trash"></i></button>
             </div>
         </div> -->
-        <!-- <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-            <app-button style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
+        <!-- <div st="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+            <app-button st="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
                 Geofence</app-button>
         </div> -->
-        <!-- <div style="position: absolute;right: 11%;z-index: 10000;top: 0.5em;margin: 0 13px;cursor: not-allowed">
-            <button type="button" class="btn btn-secondary" style="margin-left: 10px;" (click)="openConfirmPopup();"
+        <!-- <div st="position: absolute;right: 11%;z-index: 10000;top: 0.5em;margin: 0 13px;cursor: not-allowed">
+            <button type="button" class="btn btn-secondary" st="margin-left: 10px;" (click)="openConfirmPopup();"
                 [disabled]="true">Edit
                 Geofence</button>
         </div>
-        <div style="cursor: not-allowed; position: absolute;right: 21%;z-index: 10000;top: 0.5em;margin: 0 13px;">
-            <button class="btn btn-danger" style="margin-left: 10px;" (click)="openConfirmPopup();" [disabled]="false"
+        <div st="cursor: not-allowed; position: absolute;right: 21%;z-index: 10000;top: 0.5em;margin: 0 13px;">
+            <button class="btn btn-danger" st="margin-left: 10px;" (click)="openConfirmPopup();" [disabled]="false"
                 title="Delete Geofence" [disabled]="true"><i class="fa fa-trash"></i></button>
         </div> -->
         <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
@@ -142,8 +142,8 @@
                                         <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                     </button>
                                 </div>
-                                <!-- <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
-                                    <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
+                                <!-- <div st="display: inline-flex; width: 100%;padding: 0px 22px;">
+                                    <div class="search-wrapper" st="height: 39px;width: 100% !important;margin-top: 10px;">
                                         <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
                                             (ngModelChange)="
                                     updateSelectedSearchModel($event)
@@ -585,7 +585,7 @@
                         <div  *ngFor="let one of vehicles" class="col-4 mt-2 mb-2 view-content">
                           <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
                         </div>
-                        <!-- <span *ngIf="selectedGeofence?.assetsCount == 0" style="font-family: 'Helvetica Neue';">No data available.</span> -->
+                        <!-- <span *ngIf="selectedGeofence?.assetsCount == 0" st="font-family: 'Helvetica Neue';">No data available.</span> -->
                     </div>
                 </ng-container>
               </div>

@@ -115,7 +115,6 @@
               </app-dropdown>
 
               &nbsp;<small
-                style="font-size: 12px"
                 class="form-text text-danger form-txt-0"
                 *ngIf="
                   errorHandlingService.getErrorMsgsForFields(
@@ -173,13 +172,7 @@
                 (afterDateSelected)="afterDateSelected($event)"
                 [isCompValid]="isCompValid"
                 description="Are you sure, do you want to add the package effective date ?"
-                style="
-                  display: block;
-                  position: absolute;
-                  left: 30vw;
-                  top: 30vh;
-                  z-index: 10000;
-                "
+                class="calender-class"
               >
               </calender>
             </div>

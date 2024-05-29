@@ -99,12 +99,12 @@
           </div>
           <div class="col-md-6 row-ds">
             <!-- <div (click)="showCalender()"
-              style="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 14px; letter-spacing: 0;">
-              <div style="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
+              st="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 14px; letter-spacing: 0;">
+              <div st="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
               <div class="mx-1"><img src="/assets/img/icon/dash_calendar.svg"></div>
             </div>
             <calender [(show)]="showC" (afterDateSelected)="afterDateSelected($event)" [viewOnly]='true'
-              style="display: block; position: absolute; right: 0em; top: 3em;z-index: 10000;"></calender> -->
+              st="display: block; position: absolute; right: 0em; top: 3em;z-index: 10000;"></calender> -->
               <app-dropdown [options]="calYears" [key]="'year'"
                   (afterSelected)="afterSelectYear($event)" [(showMenu)]="showMenu"
                   [value]="activeYear.year"></app-dropdown>
