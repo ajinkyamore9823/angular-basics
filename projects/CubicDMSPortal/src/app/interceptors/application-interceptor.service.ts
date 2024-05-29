@@ -44,7 +44,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
           append('Cache-control', 'no-store').
           append('Expires', '0').
           append('Pragma', 'no-cache').
-          append('Accept-Language', userSelectedLanguage.code).
+          // append('Accept-Language', userSelectedLanguage.code).
           delete('Authorization')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
