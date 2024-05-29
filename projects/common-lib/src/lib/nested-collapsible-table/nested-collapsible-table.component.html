@@ -71,12 +71,12 @@
       </div>
       <ng-template #showE>
         <mat-header-cell *matHeaderCellDef class="fx-5" ></mat-header-cell>
-        <mat-cell *matCellDef="let element;let j = index;" class="fx-5" >
-          <div *ngIf="expandedElement == j" class="page-item">
-            <mat-icon class="icon-color" >expand_more</mat-icon>
+        <mat-cell *matCellDef="let element">
+          <div *ngIf="expandedElement != element" class="page-item">
+            <mat-icon>expand_more</mat-icon>
           </div>
-          <div *ngIf="expandedElement != j" class="page-item">
-            <mat-icon class="icon-color">expand_less</mat-icon>
+          <div *ngIf="expandedElement == element" class="page-item">
+            <mat-icon>expand_less</mat-icon>
           </div>
         </mat-cell>
       </ng-template>
