@@ -36,15 +36,21 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.errorHandlingService.goToErrorPage(ErrorType.UNABLE_TO_CONNECT);
       return throwError(new HttpErrorResponse({ error: 'Internet is required.', status: 523 }));
     } else {
-      let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
 
+      let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
+      
+      if (userSelectedLanguage === null || userSelectedLanguage === undefined) {
+        userSelectedLanguage = [];
+        userSelectedLanguage['code'] = 'en';
+      } 
+      console.log('userSelectedLanguage', userSelectedLanguage);
       const request = req.clone({
         headers: req.headers. /*  append('Content-Type', 'application/json').*/
           append('Cache-control', 'no-cache').
           append('Cache-control', 'no-store').
           append('Expires', '0').
           append('Pragma', 'no-cache').
-          // append('Accept-Language', userSelectedLanguage.code).
+          append('Accept-Language', userSelectedLanguage.code).
           delete('Authorization')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
