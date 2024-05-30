@@ -678,9 +678,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
+      // when user deselect vehicle / deslect checbox
+      // this.deselectVehicle();
     } else {
-      this.selectedVinsAndDriver.push({ 
-        vin: item.vin, 
+      this.selectedVinsAndDriver.push({
+        vin: item.vin,
         driverId: item.driverId,
         vehicleName: item.make + " " + item.model,
         registrationNumber: item.registrationNumber,
@@ -1110,6 +1112,15 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
         }
       });
     
+  }
+
+  deselectVehicle() {
+    this.assignedVehicles = [];
+    this.assignedVins = [];
+    this.assignedVehicles = [...this.selectedVinsAndDriver];
+    this.assignedVins = this.assignedVehicles.map(ele => ele.vin);
+    this.rows = [...this.rows];
+    this.changeDetectorRef.detectChanges();
   }
 
   isAssignBtnDisabled() {

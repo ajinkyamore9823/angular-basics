@@ -3,16 +3,19 @@
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
       <div class="tab-inner-div">
-        <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
+        <!-- <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
           Back
-        </button>
+        </button> -->
         <button class="primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
           Update
         </button>
       </div>
-      <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-        [activeSlide]="activeSlide">
-      </tabs>
+      <div class="tabs-wrapper">
+        <button class="filter-button" (click)="goToDashboardPlanningTrip()">
+          <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
+        </button>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" [activeSlide]="activeSlide"></tabs>
+      </div>
     </div>
 
     <div class="trip-details">
@@ -59,7 +62,7 @@
       <div class="divider"></div>
       <div class="trip-title mt-20">
         Vehicles & Drivers
-        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'" (click)="goToEditTripDetails()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'" (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
       </div>
 
       <div class="table-container">
@@ -102,7 +105,7 @@
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 <mat-form-field class="driver-dropdown-form-field">
                   <mat-select (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search"
-                    #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()">
+                    #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()" [disabled]="tripDetails?.tripStatus === 'In-Progress'">
 
                     <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
@@ -146,7 +149,7 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                <img (click)="deleteVinFromTrip(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                <img  *ngIf="tripDetails?.tripStatus !== 'In-Progress'" (click)="deleteVinFromTrip(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
               </ng-template>
             </ngx-datatable-column>
           </ngx-datatable>

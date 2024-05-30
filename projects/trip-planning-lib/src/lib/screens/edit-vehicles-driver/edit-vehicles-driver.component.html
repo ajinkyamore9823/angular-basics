@@ -65,10 +65,10 @@
                             </mat-panel-title>
                             <span>
                               <img *ngIf="!panel.expanded" class="filter-expansion-icon"
-                                  src="assets/img/icon/Add-icon.png" alt="">
+                                  src="assets/img/Add.svg" alt="">
                             </span>
                             <span>
-                              <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                              <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/Remove.svg"
                                 alt="">
                             </span>
                           </mat-expansion-panel-header>
@@ -198,15 +198,25 @@
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                             columnWidth="30px" [rowClass]="getRowClass">
 
+                            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
+                                <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                  <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                                    [checked]="selectedVins.includes(row.vin)">
+                                    {{row.make}} {{value}}
+                                  </mat-checkbox>
+          
+                                </ng-template>
+                              </ngx-datatable-column>
+
                             <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
                                 [sortable]="false">
-                                <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                <!-- <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                                     <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
                                         [checked]="selectedVins.includes(row.vin)">
                                         {{row.make}} {{value}}
                                     </mat-checkbox>
 
-                                </ng-template>
+                                </ng-template> -->
                             </ngx-datatable-column>
 
                             <ngx-datatable-column prop="registrationNumber" name="Registration Number"

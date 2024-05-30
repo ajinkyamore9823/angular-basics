@@ -21,13 +21,13 @@
       </div>
 
       <div *ngIf="selectedStep === 0" class="cancel-btn">
-        <button class="kamp-secondary-button" (click)="onCancelClick()">
+        <button class="cancel-button" (click)="onCancelClick()">
           cancel
         </button>
       </div>
 
       <div *ngIf="selectedStep === 0" class="next-btn">
-        <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
+        <button class="kamp-primary-button" [disabled]="!vehicleForm.valid" (click)="onFindCarBtnClick()">
           Next
         </button>
       </div>
@@ -68,7 +68,7 @@
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
                     </small>
-                  </div>
+                  </div>  
 
                   <div class="col-3 date-div">
                     <div class="flex-row">
@@ -201,14 +201,14 @@
                     <button class="kamp-secondary-button h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
-                      <img class="" src="/assets/img/icon/Add-icon.png" alt="">
+                      <img class="" src="/assets/img/Add.svg" alt="">
                       Add stop
                     </button>
 
-                    <button class="kamp-secondary-button h-45"
+                    <button class="kamp-secondary-button h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
-                      <img class="" src="/assets/img/icon/Vector.png" alt="">
+                      <img class="" src="/assets/img/Vector.svg" alt="">
                       Map view
                     </button> 
                     
@@ -283,10 +283,10 @@
                         </mat-panel-title>
                         <span>
                           <img *ngIf="!panel.expanded" class="filter-expansion-icon"
-                              src="assets/img/icon/Add-icon.png" alt="">
+                              src="assets/img/Add.svg" alt="">
                         </span>
                         <span>
-                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/Remove.svg"
                             alt="">
                         </span>
                       </mat-expansion-panel-header>
@@ -370,8 +370,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
-                      [sortable]="false">
+                    <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
@@ -379,6 +378,17 @@
                         </mat-checkbox>
 
                       </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
+                      [sortable]="false">
+                      <!-- <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                          [checked]="selectedVins.includes(row.vin)">
+                          {{row.make}} {{value}}
+                        </mat-checkbox>
+
+                      </ng-template> -->
                     </ngx-datatable-column>
 
                     <ngx-datatable-column prop="registrationNumber" name="registration Number" [draggable]="false"
@@ -532,11 +542,11 @@
                   <div class="date-time-row">
                     <div class="start-date-div">
                       <span class="label">Start Route Date & Time</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+                      <span>  <b> {{ fromDate | date : "medium" }} </b> </span><br>
                     </div>
                     <div class="end-date-div">
                       <span class="label">End Route Date & Time</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                      <span> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
                     </div>
                   </div>
                   <div class="location-row">

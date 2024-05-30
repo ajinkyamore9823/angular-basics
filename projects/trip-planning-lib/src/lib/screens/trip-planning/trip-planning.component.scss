@@ -687,17 +687,18 @@ input:disabled,
   background-color: var(--yellow) !important;
 }
 
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color: var(--yellow) !important;
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #C1D82F !important;
+}
+ 
+/* Apply background color to the checkbox's span wrapper when checked */
+::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
+  background-color: #C1D82F !important;
 }
 
-::ng-deep mat-checkbox.mat-checkbox-checked {
-  .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
+::ng-deep .mat-checkbox-checkmark-path {
+  stroke: black !important;
 }
-
 ::ng-deep .card-view-checkbox .mat-checkbox-inner-container {
   margin-right: 0 !important;
   background-color: #232E37;
@@ -747,18 +748,6 @@ th.mat-header-cell {
   border-bottom: 0;
 }
 
-::ng-deep .dropdown-with-search {
-  margin-top: 45px;
-  margin-left: 10px;
-}
-
-
-
-
-
-
-
-
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
   background: rgb(0, 67, 115) !important;
   border-radius: 8px !important;
@@ -782,7 +771,7 @@ th.mat-header-cell {
 
 :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
   border-bottom: 0;
-  border-top: 1px solid #7B7B7B;
+  border-top: 1px solid #6D6E70;
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
@@ -1201,3 +1190,66 @@ th.mat-header-cell {
 .stepper-icon{
   font-size: 22px
 }
+
+:host::ng-deep .filter-car-type-heading{
+  padding-bottom: 10px;
+}
+
+// ::ng-deep .dropdown-with-search {
+//   background: #202B37;
+//   padding: 12px 0 !important;
+//   border: 1px solid #C1D82F;
+//   border-radius: 8px;
+//   min-width: 100% !important;
+//   width: auto;
+//   margin: 0;
+//   max-height: 340px !important;
+//   max-width: 360px !important;
+//   min-width: 362px !important;
+//   margin-top: 45px;
+//   margin-left: 8px;
+
+//   .search-wrapper {
+//     display: flex;
+//     border: 1px solid #7B7B7B;
+//     border-radius: 5px;
+//     padding: 10px 12px;
+//     align-items: center;
+//     height: 48px;
+//     margin:0 20px 15px 20px;
+    
+//     .search-icon {
+//       height: 16px;
+//       width: 16px;
+//     }
+  
+//     .search-input {
+//       background: transparent;
+//       outline: none;
+//       border: none;
+//       color: #FFFFFF;
+//       width: 100%;
+//       font-size: 16px;
+//     }
+  
+//   }
+// }
+
+::ng-deep .dropdown-with-search {
+  margin-top: 45px;
+  margin-left: 8px;
+}
+
+.cancel-button {
+  min-width: 102px;
+  color: #ffffff;
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  letter-spacing: 1px;
+  height: 40px;
+  border-radius: 4px;
+  padding: 5px 25px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
