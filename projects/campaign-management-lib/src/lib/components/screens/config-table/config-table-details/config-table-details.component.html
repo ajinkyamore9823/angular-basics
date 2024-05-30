@@ -11,10 +11,10 @@
       </div>
 
       <div class="py-3">
-        <div class="table-div">
+        <div class="rows-content">
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0'>
           </app-nested-collapsible-table>
-          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 center-align">
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 no-record">
             No records found
           </h3>
         </div>
