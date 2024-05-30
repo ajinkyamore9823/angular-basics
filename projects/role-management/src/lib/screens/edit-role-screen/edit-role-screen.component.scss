@@ -14,3 +14,22 @@
   .pd-duplicate {
     padding: 1em 1em 2em 1em;
   }
+  
+  .dashboard-drop-down-class {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-padding {
+    padding: 0 10px;
+  }
+  
+  .new-role-text-2 {
+    padding-bottom: 1px;
+  }
+  
+  .form-flat-start{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+  }

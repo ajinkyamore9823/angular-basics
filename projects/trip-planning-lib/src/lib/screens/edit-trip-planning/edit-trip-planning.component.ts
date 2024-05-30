@@ -5,6 +5,8 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { ChangeDriverConfirmationComponent } from '../../components/change-driver-confirmation/change-driver-confirmation.component';
+import { ChangeDriverSuccessComponent } from '../../components/change-driver-success/change-driver-success.component';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -199,47 +201,53 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   }
 
   public updateVehicleDriverForTrip() {
-
     const tripId = this.data?.tripId;
     const driverDetailsReqObj = {
       'mappingStatus': 'M',
       'vehicleDriverMappings': this.selectedVinsAndDriver
     };
-
-    const successPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: "Change Driver",
-        description: 'Do you really want to change the driver?',
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
+  
+    const confirmationPopup = this.dialog.open(ChangeDriverConfirmationComponent, {
+      data: {},
       disableClose: true
     });
-    successPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Driver change in progress !`, TOASTER_TYPES.LOADING, 20);
-
+  
+    confirmationPopup.afterClosed().subscribe((result) => {
+      if (result === true) {  
+        const loadingToast = this.intercom.showToaster('Please wait', `Driver change in progress!`, TOASTER_TYPES.LOADING, 10);
+  
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
-          let successMessage = 'Vehicle driver changed successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
           this.enableUpdateButton = false;
-
+  
+          setTimeout(() => {
+            this.dialog.closeAll();
+            const successPopup = this.dialog.open(ChangeDriverSuccessComponent, {
+              data: {},
+              disableClose: true
+            });
+  
+            setTimeout(() => {
+              successPopup.close();
+            }, 3000);
+          }, 2000);
         }, (err) => {
           let title = 'Change driver Failed';
           let desc = `Change driver failed due to "${err?.error?.detail}"`;
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = "Access Denied";
+            desc = "Your current role doesn't have permission to perform the respective action, please contact the administrator";
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        })
+        });
       } else {
       }
     });
   }
+  
+  
+  
+  
 
   public goToEditVehiclesAndDrivers(){
     const reqData = {

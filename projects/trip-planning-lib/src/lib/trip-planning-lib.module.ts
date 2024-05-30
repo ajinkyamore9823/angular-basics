@@ -40,6 +40,8 @@ import { DeleteRouteConfirmationComponent } from './components/delete-route-conf
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
 import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
 import { MatMenuModule } from '@angular/material/menu';
+import { ChangeDriverConfirmationComponent } from './components/change-driver-confirmation/change-driver-confirmation.component';
+import { ChangeDriverSuccessComponent } from './components/change-driver-success/change-driver-success.component';
 
 
 @NgModule({
@@ -55,7 +57,9 @@ import { MatMenuModule } from '@angular/material/menu';
     EditConfirmationPopupComponent,
     DeleteRouteConfirmationComponent,
     TripDeleteSuccessComponent,
-    AssignVehiclesConfirmationComponent
+    AssignVehiclesConfirmationComponent,
+    ChangeDriverConfirmationComponent,
+    ChangeDriverSuccessComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,

@@ -8,9 +8,9 @@
           </div>
         </div> -->
         <div class="form-group form-flat error-block">
-          <img class="mt-1" src="assets/img/customer-icon.svg" alt="user-icon">
-          <div class="p-2"></div>
-          <div class="w-100">
+          <!-- <img class="mt-1" src="assets/img/customer-icon.svg" alt="user-icon">
+          <div class="p-2"></div> -->
+          <div class="col-md-6 form-padding">
             <label for="role_name" class="new-role-text role-name-label">Role Name <span class="astriks-color">*</span></label>
             <input [(ngModel)]="selectedRole.name"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
@@ -27,6 +27,36 @@
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
             </small>
           </div>
+
+          <div class="col-md-6 form-padding dashboard-drop-down-class">
+            <label for="selectedDashboardForm" class="new-role-text-2" style="font-size: 14px;font-family: 'Helvetica Neue';">
+              Select Dashboard <span style="color: red;">*</span>
+            </label>
+            <mat-form-field class="filter-dropdown-form-field"
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
+              <mat-label *ngIf="!selectedDashboard">Select</mat-label>
+              <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm" id="selectedDashboardForm"
+                (selectionChange)="onDashboardSelect($event)" panelClass="dropdown-with-search below-dropdown-class" #singleSelect>
+          
+                <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu">
+                  <div class="filter-dropdown-options">
+                    <div class="option-name-class">
+                      <span *ngIf="menu === selectedDashboard">
+                        <img src="assets/img/trip_selected_driver.png" alt="">
+                      </span>
+                      {{menu.menuName}}
+                    </div>
+                  </div>
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
+              {{
+              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
+            </small>
+          </div>
+
         </div>
         <div class="ribbon-wrapper my-4">
           <div class="assign-pri">

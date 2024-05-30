@@ -185,8 +185,16 @@ a:hover {
     background: #2A2B2D;
   }
 
+  .accordion-custom-header {
+    background: #606060;
+  }
+
   .example-accordion-item-header:hover {
     background: #2A2B2D;
+  }
+
+  .example-accordion-item-header.accordion-custom-header:hover {
+    background: #606060;
   }
 
   .example-accordion-item-header {
