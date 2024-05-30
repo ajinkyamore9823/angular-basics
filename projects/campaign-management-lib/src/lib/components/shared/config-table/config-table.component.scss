@@ -440,6 +440,13 @@ display: flex;
 .tr-l{
   background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;
 }
-.mat-hr-row{
-  position: sticky;top: 0;background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px; min-height: 36px !important;
+.mat-hr-row {
+  position: sticky;
+  top: 0;
+  background: #004373 !important ;
+  margin: 1em;
+  border-bottom: none !important;
+  font-size: 18px;
+  border-radius: 5px;
+  min-height: 36px !important;
 }

@@ -134,3 +134,41 @@
   font-size: 14px !important;
   font-family: 'Roboto Bold' !important;
 }
+
+.font-css {
+  font-family: 'Helvetica Neue Medium';
+}
+
+.icon-class {
+  padding: 0 2em;
+  font-size: 12px;
+  margin-top: 0.5em;
+  padding-bottom: 5px;
+  display: flex;
+  border-bottom: 1px solid rgba(224, 223, 223, 0.29);
+}
+
+.loop-class {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  cursor: pointer;
+}
+
+.inner-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+}
+.icon-font {
+  font-size: 14px;height: auto;width: auto;
+}
+.pointer-cursor {
+  cursor: pointer;
+}
+
+.font-14 {
+  font-size: 14px;
+}
