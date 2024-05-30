@@ -234,3 +234,18 @@ textarea::placeholder {
 	color: #546271 !important;
 	opacity: 1;
 }
+
+.atlas-popup{
+  padding:10px !important;
+  background:black;
+  color:white;
+  border-radius:5px;
+}
+
+.active-marker {
+  background-color: blue;
+}
+
+.inactive-marker {
+  background-color: yellow;
+}
