@@ -236,16 +236,45 @@ textarea::placeholder {
 }
 
 .atlas-popup{
-  padding:10px !important;
+  padding:10px;
   background:black;
   color:white;
   border-radius:5px;
 }
-
 .active-marker {
   background-color: blue;
 }
 
 .inactive-marker {
   background-color: yellow;
+}
+.red-marker{
+  background-color: red;
+}
+.orange-marker{
+  background-color: orange;
+}
+.map-popup-content{
+  padding:15px;
+}
+.marker-popup-template{
+  padding: 10px
+}
+.pad-10px{
+  padding: 10px;
+}
+.driver-formatter-style {
+  width: auto;
+  font-size: 9px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  padding: 1px 5px 1px 5px;
+  border-radius: 4px;
+  background-color: black;
+  color: white;
+}
+.avatar-service-img{
+  border-radius:50%; 
+  width: 100%;
 }

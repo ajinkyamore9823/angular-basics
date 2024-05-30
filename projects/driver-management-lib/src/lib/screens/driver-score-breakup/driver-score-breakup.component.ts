@@ -120,7 +120,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
                 color:white;
                 `
 
-            return `<div style="${styles}">${this.value}</div>`;
+            return `<div class="driver-formatter-style">${this.value}</div>`;
           }
 
         }

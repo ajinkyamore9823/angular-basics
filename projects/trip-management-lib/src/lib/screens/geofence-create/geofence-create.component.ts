@@ -1104,7 +1104,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     //Set the popup options.
     this.mapPopup.setOptions({
       //Update the content of the popup.
-      content: `<div style='padding:15px;'>Type: ${f.geometry.type}<br/># polygons: ${numPolygons.toLocaleString()}<br/># positions: ${numPos.toLocaleString()}</div>`,
+      content: `<div class="map-popup-content">Type: ${f.geometry.type}<br/># polygons: ${numPolygons.toLocaleString()}<br/># positions: ${numPos.toLocaleString()}</div>`,
 
       //Place the popup where the user clicked.
       position: e.position

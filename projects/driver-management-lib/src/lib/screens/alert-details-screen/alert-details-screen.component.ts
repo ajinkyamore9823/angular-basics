@@ -147,9 +147,17 @@ export class AlertDetailsScreenComponent implements OnInit, OnChanges {
   loadTestData() {
 
     //Create a HTML marker and add it to the map.
+    let markerClass='red-marker';
     this.markerLocations.forEach(location => {
+      if (location.color=='yellow') {
+        markerClass='inactive-marker';
+      }
+      else if(location.color=='orange')
+      {
+        markerClass='orange-marker';
+      }
       this.alertsMap.markers.add(new Atlas.HtmlMarker({
-        htmlContent: `<div><div class='pin' style="background:${location.color}"></div><div class='pulse'></div></div>`,
+        htmlContent: `<div><div class='pin ${markerClass}'></div><div class='pulse'></div></div>`,
         position: location.coordinates,
         pixelOffset: [5, -18]
       }));
