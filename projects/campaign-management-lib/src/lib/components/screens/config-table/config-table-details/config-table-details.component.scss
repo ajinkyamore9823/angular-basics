@@ -12,5 +12,10 @@ position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;
 }
 .tabs-class{
     display: block;margin: 0 10px;
-
+}
+.table-div{
+    background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;
+}
+.center-align {
+    align-content: center;
 }

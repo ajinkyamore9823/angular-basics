@@ -218,3 +218,7 @@ p, div, small, input, select, option {
 .mat-row-100{
   background: #004373 !important; border-bottom: none !important; font-size: 18px !important; border-radius: 8px !important;z-index: 1000;min-height: 36px !important;
 }
+.custom-cell {
+  cursor: pointer; 
+  padding-left: 1em !important;
+}

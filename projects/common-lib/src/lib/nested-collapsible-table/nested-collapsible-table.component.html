@@ -63,8 +63,7 @@
           class="mat-header-cell-wrapper mat-cell-header-wrapper">
           {{ column | uppercase }}
         </mat-header-cell>
-        <mat-cell *matCellDef="let element" title="{{ element[column] }}" 
-          style="cursor: pointer; padding-left: 1em !important; {{fontStyleBold}}">
+        <mat-cell *matCellDef="let element" title="{{ element[column] }}" class="custom-cell">
           <div class="div-col-20"  *ngIf="column !== ' '">{{ element[column]}} </div>
           <mat-icon *ngIf="isdownload == true && column === ' '"  cursor="pointer" (click)="callParent(element)">download</mat-icon>
         </mat-cell>
