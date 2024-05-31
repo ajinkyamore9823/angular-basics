@@ -117,7 +117,7 @@
     }
 
     .ngx-datatable.bootstrap .datatable-header {
-      background: #1F2327 !important;
+      background: var(--application-background-color-layer-2) !important;
       border-radius: 0px !important;
       padding-left: 15px !important;
       padding-right: 15px !important;
@@ -207,7 +207,7 @@
 
   .divider {
     // padding: 15px;
-    background: #1f2327;
+    background: var(--application-background-color-layer-2);
     // margin-top: 35px;
   }
 

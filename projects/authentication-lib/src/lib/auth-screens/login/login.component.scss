@@ -14,7 +14,7 @@
     flex-direction: column;
     color: #DADDE0;
     border-radius: 5px;
-    background-color: var(--bg-dark);
+    background-color: var(--application-background-color-layer-2);
     padding: 20px;
 }
 
@@ -278,7 +278,7 @@ span#loader-signin {
         flex-direction: column;
         color: #DADDE0;
         border-radius: 5px;
-        background-color: var(--bg-dark);
+        background-color: var(--application-background-color-layer-2);
         padding: 20px;
 
     }
@@ -356,7 +356,7 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #1f2327 inset !important;
+    -webkit-box-shadow: 0 0 0 30px var(--application-background-color-layer-2) inset !important;
 }
 
 

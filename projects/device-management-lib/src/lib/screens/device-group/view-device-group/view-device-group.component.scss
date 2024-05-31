@@ -1,5 +1,3 @@
-@import '../../../../../../CubicDMSPortal/src/assets/kamp-theme-folder/kamp-theme-variable.scss';
-
 .container {
   display: grid;
   grid-template-columns: 0.6fr 1.4fr;
@@ -33,7 +31,7 @@
 }
 
 .main-content-wrapper {
-  background-color: var(--brand-regular);
+  background-color: var(--application-background-color-layer-2);
   height: calc(100% - 30px);
   width: 100%;
   color: var(--white);
@@ -958,7 +956,7 @@
 ::ng-deep .mat-tooltip {
   border: 1px solid var(--yellow);
   border-radius: 4px;
-  background-color: $application-background-color-layer-1;
+  background-color: var(--application-background-color-layer-1);
   font-size: 14px !important;
   font-family: 'Helvetica Neue'!important;
 }
@@ -1126,7 +1124,7 @@
 .ex-container{
   position: sticky;
   top: 0vh;
-  background-color: #1f2327; 
+  background-color: var(--application-background-color-layer-2); 
   z-index: 10000;
 }
 .ex-container-1{

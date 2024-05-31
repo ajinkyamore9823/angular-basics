@@ -86,7 +86,7 @@ button:focus {
 }
 
 .tab-content {
-  background-color: $brand-regular;
+  background-color: var(--application-background-color-layer-2);
   border: none;
   padding: 6px 10px;
 }

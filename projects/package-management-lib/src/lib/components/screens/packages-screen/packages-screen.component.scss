@@ -53,7 +53,7 @@ mat-column-firstColumn {
 
   .package-top-div {
     top: 0vh;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
   }
 
