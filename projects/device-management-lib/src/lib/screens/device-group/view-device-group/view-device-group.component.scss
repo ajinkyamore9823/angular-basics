@@ -1,3 +1,5 @@
+@import '../../../../../../CubicDMSPortal/src/assets/kamp-theme-folder/kamp-theme-variable.scss';
+
 .container {
   display: grid;
   grid-template-columns: 0.6fr 1.4fr;
@@ -956,7 +958,7 @@
 ::ng-deep .mat-tooltip {
   border: 1px solid var(--yellow);
   border-radius: 4px;
-  background-color: #16191C;
+  background-color: $application-background-color-layer-1;
   font-size: 14px !important;
   font-family: 'Helvetica Neue'!important;
 }

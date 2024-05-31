@@ -1,3 +1,5 @@
+@import '../../../../CubicDMSPortal/src/assets/kamp-theme-folder/kamp-theme-variable.scss';
+
 :host {
   width: 100%;
   max-width: 67px;
@@ -63,7 +65,7 @@
 ::ng-deep .mat-tooltip {
   border: 1px solid var(--yellow);
   border-radius: 4px;
-  background-color: #16191C;
+  background-color: $application-background-color-layer-1;
   font-size: 18px;
   font-family: 'Helvetica Neue Medium';
   max-width: 500px !important;
@@ -309,7 +311,7 @@ a:hover {
 
   .sub-menu-style {
     width: 300px;
-    background-color: #16191C;
+    background-color: $application-background-color-layer-1;
     border: 0.3px solid #FFAD09;
     z-index: 1000000;
     text-align: left;
