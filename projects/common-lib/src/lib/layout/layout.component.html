@@ -1,8 +1,8 @@
 <!-- <div class="nav-header-row" fxHide fxShow.lt-md [ngClass]='{"nav-header-new" : theme === "new", "nav-header-old" : theme === "old"}'>
 
-    <div fxLayout="row" fxLayoutAlign="space-between center" style="margin: 0 15px;">
+    <div fxLayout="row" fxLayoutAlign="space-between center" st="margin: 0 15px;">
       <div>
-        <img src="assets/img/icon/hamburger.svg" alt="hamburger" (click)="toggleSidebar()" style="width: 26px;">
+        <img src="assets/img/icon/hamburger.svg" alt="hamburger" (click)="toggleSidebar()" st="width: 26px;">
       </div>
       <div>
         <img class="app-title-name" src="assets/img/icon/KAMP-KPIT-logo.png" alt="{{pageTitle}}">
@@ -15,11 +15,11 @@
           </ng-template>
         </mat-menu>
 
-        <span class="icon-notification" style="font-size: 24px; color: #ffffff; margin-right: 10px;"></span>
+        <span class="icon-notification" st="font-size: 24px; color: #ffffff; margin-right: 10px;"></span>
 
-        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" style="min-width: 42px;">
+        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" st="min-width: 42px;">
           <div fxLayout="row" fxLayoutAlign="end center" class="profile-button-div">
-              <span class="icon-user" style="font-size: 24px; margin-right: 4px;"></span>
+              <span class="icon-user" st="font-size: 24px; margin-right: 4px;"></span>
               <span *ngIf="!menuTrigger.menuOpen" class="icon-triangledown"></span>
               <span *ngIf="menuTrigger.menuOpen" class="icon-triangleup"></span>
           </div>
@@ -37,17 +37,17 @@
     
     <div class="dark-theme">
       <div *ngIf="!isExpanded" class="sidebar-cross">
-        <!-- <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" style="margin: 10px; outline: none;">
-          <span class="icon-longarrow-right" style="font-size: 20px;"></span>
+        <!-- <button *ngIf="!isExpanded" mat-icon-button (click)="expand()" st="margin: 10px; outline: none;">
+          <span class="icon-longarrow-right" st="font-size: 20px;"></span>
         </button> --
-        <button *ngIf="!isExpanded" mat-icon-button style="margin: 10px; outline: none; cursor: not-allowed;">
-          <img src="assets/img/icon/menuleftbar.svg" alt="left-menu" style="width: 24px;">
+        <button *ngIf="!isExpanded" mat-icon-button st="margin: 10px; outline: none; cursor: not-allowed;">
+          <img src="assets/img/icon/menuleftbar.svg" alt="left-menu" st="width: 24px;">
         </button>
       </div>
 
       <div *ngIf="isExpanded" class="sidebar-top" (click)="expand()" fxHide fxShow.gt-xs>
-        <span class="icon-longarrow-left" style="font-size: 20px;"></span>
-        <span style="margin-left: 16px; color: #6D7986; cursor: pointer; font-size: 14px;">Hide Menu</span>
+        <span class="icon-longarrow-left" st="font-size: 20px;"></span>
+        <span st="margin-left: 16px; color: #6D7986; cursor: pointer; font-size: 14px;">Hide Menu</span>
       </div>
 
       <mat-nav-list>
@@ -58,17 +58,17 @@
 
   </mat-drawer>
 
-  <mat-drawer-content [ngStyle.lt-md]="{'background-color': '#ffffff'}" style="background-color: #eaedef" [class.drawer-content-is-mobile]="mobileQuery.matches">
+  <mat-drawer-content [ngStyle.lt-md]="{'background-color': '#ffffff'}" st="background-color: #eaedef" [class.drawer-content-is-mobile]="mobileQuery.matches">
   
     <div class="header-div" fxLayout="row" fxLayoutAlign="end center" fxHide fxShow.gt-sm>
       
-      <div style="margin-right: 20px;">
-        <img src="assets/img/icon/search.svg" alt="left-arrow" style="width: 36px; cursor: not-allowed;">
+      <div st="margin-right: 20px;">
+        <img src="assets/img/icon/search.svg" alt="left-arrow" st="width: 36px; cursor: not-allowed;">
       </div>
 
-      <img src="assets/img/icon/notification.svg" alt="left-arrow" style="margin-right: 20px;cursor: not-allowed;">
+      <img src="assets/img/icon/notification.svg" alt="left-arrow" st="margin-right: 20px;cursor: not-allowed;">
 
-      <div style="margin-right: 30px; z-index: 2;">
+      <div st="margin-right: 30px; z-index: 2;">
         <mat-menu xPosition="before" #appMenu="matMenu">
           <ng-template *ngFor="let item of topMenuItems" [ngxPermissionsOnly]="item.permission">
             <button mat-menu-item  (click)="clickEvent(item.id)"
@@ -76,7 +76,7 @@
           </ng-template>
         </mat-menu>
 
-        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" style="border-radius:12px;">
+        <button mat-button #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="appMenu" class="profile-button" st="border-radius:12px;">
           <div fxLayout="row" class="profile-button-div">
 
             <div class="profile-pic">
@@ -84,7 +84,7 @@
             </div>
             <div fxLayout="column" fxLayoutAlign="center start"  fxHide fxShow.gt-xs class="profile-user-info">
               <div class="loggedin-user-name">{{loggedInUsername}}</div>
-              <div style="font-size: 10px; margin-top: -15px; line-height: 30px;">{{userRole}}</div>
+              <div st="font-size: 10px; margin-top: -15px; line-height: 30px;">{{userRole}}</div>
             </div>
 
           </div>
@@ -93,7 +93,7 @@
     </div>
 
     <div *ngIf="breadcrumbEnable" class="kpit-breadcrumb" id="breadcrumbElement" (resized)="onResized($event)">
-      <app-breadcrumb [breadcrumbPathEnable]="breadcrumbPathEnable" style="width:100%;"></app-breadcrumb>
+      <app-breadcrumb [breadcrumbPathEnable]="breadcrumbPathEnable" st="width:100%;"></app-breadcrumb>
     </div> -->
 
 <router-outlet></router-outlet>

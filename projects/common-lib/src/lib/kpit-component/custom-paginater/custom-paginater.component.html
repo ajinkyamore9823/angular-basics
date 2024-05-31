@@ -1,32 +1,29 @@
-<div fxLayout="row" fxLayoutAlign="space-evenly center" style="color: #3A3B3F; font-size: 13px;">
-    <div style="display: flex;align-items: center;">
-        <span style="margin-right: 15px;">Page</span>
-        <span style="border:1px solid rgba(200, 200, 200, 0.4); padding: 10px;">{{currentPage}}</span>
-        <span style="margin: 10px;">of {{totalPages}}</span>
+<div fxLayout="row" class="row-container" fxLayoutAlign="space-evenly center">
+    <div class="row-container-1" >
+        <span class="span-1" >Page</span>
+        <span class="span-2" >{{currentPage}}</span>
+        <span class="span-3" >of {{totalPages}}</span>
     </div>
-    <div style="display: flex;align-items: center; margin-left:10px;">
-        <span style="width: 85px">Show Rows</span>
-        <select id="sel1" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()"
-            style="border:1px solid rgba(200, 200, 200, 0.4); border-top:0;border-bottom:0; padding: 10px; width: 70px; color: #495057; background-color: #fff; outline: none;">
+    <div class="span-4">
+        <span class="span-5">Show Rows</span>
+        <select id="sel1" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()" class="sx-select-1">
             <option *ngFor="let option of pageSizeOptions" [value]="option">{{option}}</option>
         </select>
-        <span style="padding: 15px;">
+        <span class="sp-1">
             {{(pageSize * pageIndex) + 1}} - {{((pageSize * pageIndex) + pageSize) > length ? length : (pageSize * pageIndex) + pageSize}} of {{length}}
         </span>
     </div>
-    <div style="display: flex;align-items: center; margin-left:10px;">
-        <span
-            style="border:1px solid rgba(200, 200, 200, 0.4); border-top:0;border-bottom:0; padding: 10px; width: 40px">
+    <div class="row-container-2">
+        <span class="sp-2">
             <span class="icon-first page-btn-icon" [ngClass]="{'icon-disabled': firstPageDisabled}" (click)="firstPage()"></span>
         </span>
-        <span style="width: 30px; text-align: center;">
+        <span class="sp-3">
             <span class="icon-arrowleft page-btn-icon" [ngClass]="{'icon-disabled': previousPageDisabled}" (click)="previousPage()"></span>
         </span>
-        <span style="width: 30px; text-align: center;">
+        <span  class="sp-3">
             <span class="icon-arrowright page-btn-icon" [ngClass]="{'icon-disabled': nextPageDisabled}" (click)="nextPage()"></span>
         </span>
-        <span
-            style="border:1px solid rgba(200, 200, 200, 0.4); border-top:0;border-bottom:0; padding: 10px; width: 40px">
+        <span class="sp-2">
             <span class="icon-last page-btn-icon" [ngClass]="{'icon-disabled': lastPageDisabled}" (click)="lastPage()"></span>
         </span>
 

@@ -1,23 +1,23 @@
 <div>
-<mat-table #table id="parentTable" [dataSource]="dataSource" style="margin: 0;max-height: 500px;" multiTemplateDataRows>
+<mat-table #table id="parentTable" [dataSource]="dataSource" class="nd-mat-table" multiTemplateDataRows>
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" style="font-family: 'Helvetica Neue Medium';font-size: 12px;">
+      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" class="nd-mat-header-cell">
         {{ column | uppercase }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}"
-        style="font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';;padding: 10px;">
+        class="nd-mat-cell">
         {{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}
       </mat-cell>
     </div>
     <ng-template #showE>
-      <mat-header-cell *matHeaderCellDef style="flex:0.5"></mat-header-cell>
-      <mat-cell *matCellDef="let element;let j = index;" style="flex:0.5">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-cell1"></mat-header-cell>
+      <mat-cell *matCellDef="let element;let j = index;"  class="nd-mat-cell1">
         <div *ngIf="expandedElement == j" class="page-item">
-          <mat-icon style="color: #6A7987;">expand_more</mat-icon>
+          <mat-icon  class="nd-mat-icon">expand_more</mat-icon>
         </div>
         <div *ngIf="expandedElement != j" class="page-item">
-          <mat-icon style="color: #6A7987;">expand_less</mat-icon>
+          <mat-icon  class="nd-mat-icon">expand_less</mat-icon>
         </div>
       </mat-cell>
     </ng-template>
@@ -27,41 +27,38 @@
 
   <!-- Expandable Table -->
   <ng-container matColumnDef="expandedDetail">
-    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
-      style="flex: 0 0 100%;width: 100%;padding: 0;display: flex;">
-      <div style="width: 100%; border-radius: 8px; background: rgba(0,169,255,0.06);" class="p-2 example-element-detail"
+    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" class="nd-mat-cell2">
+      <div class="p-2 example-element-detail row-container"
         *ngIf="element?.children" [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
         <div class="inner-table">
             
           <!-- 2nd row -->
-          <div style="display: flex;padding: 3%;justify-content: left; ">
+          <div class="row-container1">
             <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
               (emitSelectedTab)="selectedTab($event)">
             </app-scrollabel-tabs>
           </div>
 
           <!-- 3rd row -->
-          <div *ngIf="activeTab == 'Update'" class="privilages-options"
-            style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div *ngIf="activeTab == 'Update'" class="privilages-options row-container2">
             <div class="p-3"></div>
             
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement]?.children[activeTab] || []">
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div class="row-container3" >
                 {{one.stepName }}
-                <div style="font-family: 'Helvetica Neue'; font-size: 14px;margin-top: 1%;">
+                <div class="description-content" >
                   {{ one.description }}
                 </div>
               </div>
             </div>
           </div>
 
-          <div *ngIf="activeTab == 'Software Details'" class="privilages-options"
-            style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div *ngIf="activeTab == 'Software Details'" class="privilages-options software-details">
             <div class="p-3">
-              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
+              <div class="row-container4"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
                 Pacakge details are available after manifest is downloaded by device.
               </div>
             </div>
@@ -69,9 +66,9 @@
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Helvetica Neue Medium'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div class="nd-stepname">
                 {{one.stepName }}
-                <div style="font-family: 'Helvetica Neue'; font-size: 14px;margin-top: 1%;">
+                <div class="nd-description">
                   {{ one.description }}
                 </div>
               </div>
@@ -83,8 +80,7 @@
     </mat-cell>
   </ng-container>
 
-  <mat-header-row class="headerIndex"
-    style="background: #004373; margin: 1em; border-bottom: none; font-size: 18px;font-family: 'Helvetica Neue Medium'; border-radius: 5px;min-height: 36px;"
+  <mat-header-row class="headerIndex  mat-header-row-class"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
@@ -94,5 +90,5 @@
   </mat-row>
 </mat-table>
 
-<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">No records found</h3>
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" class="nd-h3" >No records found</h3>
 </div>

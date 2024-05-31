@@ -278,3 +278,104 @@
 //   font-size: 14px;
 //   color: #FFFFFF;
 // }
+
+.roles-select-wrapper {
+  .roles-select-header {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 21px;
+    letter-spacing: 0.633333px;
+    color: #FFFFFF;
+    border-bottom: 1px solid #7b7b7b;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .roles-select-body {
+    padding: 20px;
+
+    .roles-select-radio {
+      height: 70px;
+
+      .radio-label {
+        width: 100%;
+        font-family: Work Sans;
+        font-style: normal;
+        font-size: 16px;
+        line-height: 24px;
+        color: #FFFFFF;
+        padding-bottom: 5px;
+      }
+
+      .radio-key-button {
+        padding-right: 20px;
+        padding-top: 7px;
+      }
+
+      .radio-object-button {
+        padding: 0px !important;
+        padding-right: 10px;
+      }
+    }
+
+    .inputs-div {
+      .key-input-div {
+        margin-bottom: 15px;
+
+        .key-label {
+          font-family: Work Sans;
+          font-style: normal;
+          font-size: 16px;
+          line-height: 24px;
+          color: #FFFFFF;
+          padding-bottom: 5px;
+        }
+
+        .key-input {
+          padding: 8px 12px;
+          border-radius: 8px;
+          background: #202E38;
+          border: 1px solid #7b7b7b;
+          color: #fff;
+          padding: 19px;
+          max-height: 15px;
+          width: 100%;
+        }
+      }
+
+      .value-input-div {
+        .value-label {
+          font-family: Work Sans;
+          font-style: normal;
+          font-size: 16px;
+          line-height: 24px;
+          color: #FFFFFF;
+          padding-bottom: 5px;
+        }
+
+        .value-input {
+          padding: 8px 12px;
+          border-radius: 8px;
+          background: #202E38;
+          border: 1px solid #7b7b7b;
+          color: #fff;
+          padding: 19px;
+          max-height: 15px;
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .roles-select-footer {
+    margin-top: 15px;
+    padding: 20px;
+    border-top: 1px solid #7b7b7b;
+    padding-left: 88px;
+
+    .add-btn {
+      background-color: #2695DF;
+    }
+  }
+}

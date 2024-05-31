@@ -189,3 +189,92 @@ LI {
   width: auto;
 
 }
+.outer-container{
+  background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;
+  .header-div{
+    margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;
+    .header{
+      width: 78%;font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      font-family: 'Helvetica Neue';
+      line-height: 24px;
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;
+    }
+    .update-btn-div{
+      width: 18%;
+    }
+  }
+  .example-tree{
+    .table-titles{
+      padding-left: 0.2rem; display: flex; width: 100%;margin-top: 15px;
+      .items-title{
+        margin-left: 45px;
+        width: 47%;
+        font-weight: 400;
+        font-size: 12px;
+        font-family: 'Helvetica Neue';
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+      .reported-val-title{
+        margin-right: 14px;font-weight: 400;
+        font-size: 12px;
+        font-family: 'Helvetica Neue';
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+      .desired-values-title{
+        font-weight: 400;
+        font-size: 12px;
+        font-family: 'Helvetica Neue';
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+    }
+    .tree-node-one{
+      display: flex;    padding: 10px;width: 78%;
+      .disp-none{
+        display: none;
+      }
+      .input-node-first{
+        width: 61%; margin-right: 5px;
+      }
+      .input-node-second{
+        width: 24%; margin-right: 5px;background-color: rgb(87 105 116 / 30%);opacity: 0.5;cursor: not-allowed;
+      }
+      .input-node-third{
+        width: 24.5%;
+      }
+    }
+    .tree-node-two{
+      display: flex;    padding: 10px;width: 86%;
+    }
+    .add-node-lib{
+      cursor: pointer;
+  position: absolute;
+  left: 805px;
+  margin-top: 9px;
+    }
+  }
+  .add-property-div{
+    border-top: 1px solid gray;display: flex;width: 100%;padding: 15px;
+  }
+}

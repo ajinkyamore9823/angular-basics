@@ -1,48 +1,48 @@
 @import './../li-ion-battery/li-ion-battery.component.scss';
 
-.eps-section {
-  position: sticky;
-  right: 0px;
-  background-color: #1f2327;
-  z-index: 10000;
-  padding: 0 20px;
+// .eps-section {
+//   position: sticky;
+//   right: 0px;
+//   background-color: #1f2327;
+//   z-index: 10000;
+//   padding: 0 20px;
 
-  .eps-upper-btn-area {
-    display: flex;
-    position: absolute;
-    right: 16px;
-    top: 8px;
-    z-index: 10;
-  }
+//   .eps-upper-btn-area {
+//     display: flex;
+//     position: absolute;
+//     right: 16px;
+//     top: 8px;
+//     z-index: 10;
+//   }
 
-  .blue-btn {
-    margin-left: 10px;
-    background-color: #127aca;
-    font-size: 14px;
-    letter-spacing: 0;
-    line-height: 36px;
-    width: 10rem;
-    padding: 0 16px;
-    border-radius: 4px;
-    cursor: pointer;
-  }
+//   .blue-btn {
+//     margin-left: 10px;
+//     background-color: #127aca;
+//     font-size: 14px;
+//     letter-spacing: 0;
+//     line-height: 36px;
+//     width: 10rem;
+//     padding: 0 16px;
+//     border-radius: 4px;
+//     cursor: pointer;
+//   }
 
-  .reset-btn {
-    color: #ffffff;
-    background-color: #464545;
-    border: 1px solid #111111;
-    letter-spacing: 1px;
-    width: 140px;
-    height: 40px;
-  }
+//   .reset-btn {
+//     color: #ffffff;
+//     background-color: #464545;
+//     border: 1px solid #111111;
+//     letter-spacing: 1px;
+//     width: 140px;
+//     height: 40px;
+//   }
 
-  .save-btn {
-    color: #ffffff;
-    background-color: #42A5F5;
-    border: 1px solid #42A5F5;
-    letter-spacing: 1px;
-    width: 140px;
-    height: 38px;
-    margin-left: 5px;
-  }
-}
+//   .save-btn {
+//     color: #ffffff;
+//     background-color: #42A5F5;
+//     border: 1px solid #42A5F5;
+//     letter-spacing: 1px;
+//     width: 140px;
+//     height: 38px;
+//     margin-left: 5px;
+//   }
+// }

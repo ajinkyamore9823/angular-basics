@@ -7,12 +7,11 @@
     </div>
 
 
-    <div style="width: 100%" *ngIf="modalTitle === 'bulkUpload'">
+    <div class="sm-1"  *ngIf="modalTitle === 'bulkUpload'">
       <div *ngIf="!files.length" class="col-12 uploadDottedLine" appDrag (files)="filesDropped($event)">
 
         <div class="imageForBrowse">
-          <img src="assets/img/bulk-upload/JsonFile_Icon.svg" class="imgCenter" alt="succesful-icon"
-            style="max-width: 100%;">
+          <img class="sm-2" src="assets/img/bulk-upload/JsonFile_Icon.svg" class="imgCenter" alt="succesful-icon">
           <div class="text-wrapper">
             <div class="drag-your-file-here">Drag your file here </div>
           </div>
@@ -25,41 +24,41 @@
       </div>
     </div>
 
-    <div style="width: 100%" *ngIf="modalTitle ==='success'">
+    <div class="sm-1"  *ngIf="modalTitle ==='success'">
       <div class="imageForSuccesful">
-        <img src="assets/img/bulk-upload/succesful.svg" class="imgCenter" alt="succesful-icon" style="max-width: 100%;">
+        <img src="assets/img/bulk-upload/succesful.svg" class="imgCenter" alt="succesful-icon" >
       </div>
 
       <div class="textForSuccesful imgCenter">UPLOAD</div>
-      <div style="padding-left: 13px;" class="imgCenter">SUCCESSFUL!</div>
+      <div class="imgCenter sm-3">SUCCESSFUL!</div>
 
     </div>
-    <div style="width: 100%" *ngIf="modalTitle ==='wrong_file_format'">
+    <div class="sm-1"  *ngIf="modalTitle ==='wrong_file_format'">
       <div class="imageForSuccesful">
-        <img src="assets/img/bulk-upload/error.svg" class="imgCenter" alt="error-icon" style="max-width: 100%;">
+        <img src="assets/img/bulk-upload/error.svg" class="imgCenter sm-2" alt="error-icon">
       </div>
 
-      <div style="padding-top: 10px;" class="textForError">The file is Invalid or not supported.</div>
-      <div style="padding-left: 13px;" class="textForError">
+      <div  class="textForError text-error-1">The file is Invalid or not supported.</div>
+      <div  class="textForError text-error-2">
         Allowed types: .json</div>
       <div class="imageForRefresh">
-        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh" alt="refresh-icon" style="max-width: 100%;"
+        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh sm-2" alt="refresh-icon" 
           (click)="modalTitle = 'bulkUpload';">
       </div>
     </div>
-    <div style="width: 100%" *ngIf="modalTitle ==='wrong_file_format1'">
+    <div  class="sm-1" *ngIf="modalTitle ==='wrong_file_format1'">
       <div class="imageForSuccesful">
-        <img src="assets/img/bulk-upload/error.svg" class="imgCenter" alt="error-icon" style="max-width: 100%;">
+        <img src="assets/img/bulk-upload/error.svg" class="imgCenter" alt="error-icon sm-2" >
       </div>
 
-      <div style="padding-top: 10px;" class="textForError">Invalid json file.</div>
+      <div  class="textForError text-error-1">Invalid json file.</div>
       <div class="imageForRefresh">
-        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh" alt="refresh-icon" style="max-width: 100%;"
+        <img src="assets/img/bulk-upload/refresh.svg" class="imgRefresh" alt="refresh-icon sm-2"
           (click)="modalTitle = 'bulkUpload'; files = [];">
       </div>
     </div>
 
-    <div class="column" style="margin: 41px; min-height: 500px !important;" *ngIf="modalTitle ==='finalRespone'">
+    <div class="column col-sm-1"  *ngIf="modalTitle ==='finalRespone'">
       <mat-accordion>
         <mat-expansion-panel id="panel-success" *ngIf="filterImportedDevices(modalBody.details).length" [expanded]="true">
           <mat-expansion-panel-header class="display-success-msg" [collapsedHeight]="'45px'" [expandedHeight]="'45px'">
@@ -69,10 +68,10 @@
           </mat-expansion-panel-header>
           <div class="sampleDummyLine">
             <ol>
-              <div style="height: 20px;"></div>
+              <div class="col-sm-2"></div>
               <div *ngFor="let device of filterImportedDevices(modalBody.details)">
                 <li>
-                  <div style="padding-left: 25px; padding-top: 10px; padding-bottom: 10px;">
+                  <div  class="div-ss-1" >
                     {{device.imei}} imported successfully
                   </div>
                 </li>
@@ -80,7 +79,7 @@
             </ol> 
           </div>
         </mat-expansion-panel>
-        <div style="height: 10px;" *ngIf="filterImportedDevices(modalBody.details).length"></div>
+        <div class="div-ss-2"  *ngIf="filterImportedDevices(modalBody.details).length"></div>
         <mat-expansion-panel id="panel-error" *ngIf="filterIgnoredDevices(modalBody.details).length" [expanded]="true">
           <mat-expansion-panel-header class="display-error-msg" [collapsedHeight]="'45px'" [expandedHeight]="'45px'">
           <mat-panel-title class="panel-header-title upload-failed">
@@ -89,10 +88,10 @@
           </mat-expansion-panel-header>
           <div class="sampleDummyLine">
             <ol>
-              <div style="height: 20px;"></div>
+              <div  class="div-ss-3"></div>
               <div *ngFor="let device of filterIgnoredDevices(modalBody.details)">
                 <li>
-                  <div style="padding-left: 25px; padding-top: 10px; padding-bottom: 10px;">
+                  <div class="div-ss-4">
                     {{device.reason}}
                   </div>
                 </li>

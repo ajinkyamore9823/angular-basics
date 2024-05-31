@@ -39,11 +39,13 @@
       span {
         flex: 1;
       }
-      .hide{
-         visibility: hidden;
-       }
+
+      .hide {
+        visibility: hidden;
+      }
     }
-    .list-item:hover > .hide {
+
+    .list-item:hover>.hide {
       visibility: visible;
     }
   }
@@ -124,7 +126,7 @@
 }
 
 #content {
- // padding: 0.5rem;
+  // padding: 0.5rem;
   display: flex;
 }
 
@@ -135,52 +137,60 @@
 }
 
 
-.status1{
-    border-left: solid 5px #00B918 !important;
-    border-bottom-left-radius:8px;
+.status1 {
+  border-left: solid 5px #00B918 !important;
+  border-bottom-left-radius: 8px;
 
 }
 
-.status2-upper{
-    border-left: solid 5px #FFD600 !important;
-    border-bottom-left-radius:8px;   
-}
-.status2-lower{
-    border-left: solid 5px #00B918 !important;
-    border-bottom-left-radius:8px;   
-}
-.status3-upper{
-    border-left: solid 5px orange !important;
-    border-bottom-left-radius:8px;   
-}
-.status3-lower{
-    border-left: solid 5px #ff7f00 !important;
-    border-bottom-left-radius:8px;   
+.status2-upper {
+  border-left: solid 5px #FFD600 !important;
+  border-bottom-left-radius: 8px;
 }
 
-.status4{
-    border-left: solid 5px #DF1E16 !important;
-    border-bottom-left-radius:8px;
+.status2-lower {
+  border-left: solid 5px #00B918 !important;
+  border-bottom-left-radius: 8px;
+}
+
+.status3-upper {
+  border-left: solid 5px orange !important;
+  border-bottom-left-radius: 8px;
+}
+
+.status3-lower {
+  border-left: solid 5px #ff7f00 !important;
+  border-bottom-left-radius: 8px;
+}
+
+.status4 {
+  border-left: solid 5px #DF1E16 !important;
+  border-bottom-left-radius: 8px;
 }
 
 
-.monitor-card{
- background-color:  #293746 !important
+.monitor-card {
+  background-color: #293746 !important
 }
-.disconnected-monitor-card{
- background-color:  #3D5061 !important
+
+.disconnected-monitor-card {
+  background-color: #3D5061 !important
 }
-.active-monitor-card{
-  background-color: #135686!important;
+
+.active-monitor-card {
+  background-color: #135686 !important;
 }
+
 .connected-card {
   background-color: #13496D;
   color: #FFFFFF !important;
 }
+
 .selected-card {
-  background-color: #006ab7!important;
+  background-color: #006ab7 !important;
   color: #FFFFFF !important;
 }
+
 .offline-card {
   background-color: rgba(88, 85, 88, 0.6);
   color: #a9a9a9 !important;
@@ -197,63 +207,63 @@ $border-color: #7B7B7B;
   // margin: 0 0 10px;
   font-size: 16px;
   line-height: 24px;
-  
+
   &__input {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 36px;
+    height: 20px;
+    opacity: 0;
+    z-index: 0;
+  }
+
+  // Unchecked
+  &__label {
+    display: block;
+    padding: 0 0 0 24px;
+    cursor: pointer;
+
+    &:before {
+      content: '';
       position: absolute;
       top: 4px;
       left: 0;
-      width: 36px;
-      height: 20px;
-      opacity: 0;
-      z-index: 0;
+      width: 16px;
+      height: 16px;
+      background-color: transparent;
+      border: 2px solid $border-color;
+      border-radius: 14px;
+      z-index: 1;
+      transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 4px;
+      width: 8px;
+      height: 8px;
+      background-color: $accent-color;
+      border-radius: 50%;
+      z-index: 2;
+      transform: scale(0, 0);
+      transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
+    }
   }
-  
-  // Unchecked
-  &__label {
-      display: block;
-      padding: 0 0 0 24px;
-      cursor: pointer;
-      
-      &:before {
-          content: '';
-          position: absolute;
-          top: 4px;
-          left: 0;
-          width: 16px;
-          height: 16px;
-          background-color: transparent;
-          border: 2px solid $border-color;
-          border-radius: 14px;
-          z-index: 1;
-          transition: border-color 0.28s cubic-bezier(.4, 0, .2, 1);
-      }
-       
-      &:after {
-          content: '';
-          position: absolute;
-          top: 8px;
-          left: 4px;
-          width: 8px;
-          height: 8px;
-          background-color: $accent-color;
-          border-radius: 50%;
-          z-index: 2;
-          transform: scale(0, 0);
-          transition: transform 0.28s cubic-bezier(.4, 0, .2, 1);
-      }
-  }
-  
+
   // Checked
-  &__input:checked + &__label {
-      &:before {
-          border-color: $accent-color;
-      }
-      
-      &:after {
-          transform: scale(1, 1);
-      }
+  &__input:checked+&__label {
+    &:before {
+      border-color: $accent-color;
+    }
+
+    &:after {
+      transform: scale(1, 1);
+    }
   }
-  
+
   // Focus
   // Uncomment for accessible outline
   // &__input:focus + &__label {
@@ -262,25 +272,33 @@ $border-color: #7B7B7B;
   //     }
   // }
 }
-p, div, small, input, select, option {
+
+p,
+div,
+small,
+input,
+select,
+option {
   font-family: 'Helvetica Neue';
   font-size: 12px;
 }
 
-::ng-deep .search-wrapper{
+::ng-deep .search-wrapper {
   padding: 0.5em !important;
   font-family: 'Helvetica Neue';
   font-size: 16px;
 }
-.active-map-btn{
-background-color: #0080D2 !important;
+
+.active-map-btn {
+  background-color: #0080D2 !important;
 }
 
-.active-filter-btn{
-border: none !important;
-img{
-  fill: #FFA400 !important;
-}
+.active-filter-btn {
+  border: none !important;
+
+  img {
+    fill: #FFA400 !important;
+  }
 }
 
 .example-radio-group {
@@ -323,19 +341,23 @@ img{
   background-color: var(--yellow) !important;
 }
 
-::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout{
+::ng-deep .filterSelect2 .mat-checkbox-layout,
+::ng-deep .multiSelect .mat-checkbox-layout {
   display: inline-flex !important;
 }
 
-.selectedCard{
+.selectedCard {
   box-shadow: 0 0 5px 2px #82929d;
 }
+
 ::ng-deep button.mat-menu-item {
   font-family: 'Helvetica Neue';
 }
+
 .badge {
   color: #000;
 }
+
 .btn {
   color: #fff;
 }
@@ -353,6 +375,7 @@ img{
   background-color: #13496d;
   border-color: #13496d;
 }
+
 ::ng-deep .popover {
   border: 1px solid #FFD600;
 }
@@ -360,7 +383,7 @@ img{
 ::ng-deep .popover-body div {
   text-overflow: ellipsis;
   overflow: hidden;
-  
+
 }
 
 ::ng-deep ngb-popover-window {
@@ -368,9 +391,143 @@ img{
   width: 150px;
   height: auto;
 }
+
 ::ng-deep .popover-body {
-  color:#FFFFFF !important;
-  background-color: #212529 !important ;
+  color: #FFFFFF !important;
+  background-color: #212529 !important;
   border-radius: 8px !important;
 }
 
+
+
+.listing-sidebar-wrapper {
+
+  .list-search-div {
+    padding: 0.6em !important;
+    display: inline-block;
+    padding: 5%;
+    padding-bottom: 30px;
+    width: 100%;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+  }
+
+  .pl-15px {
+    padding-left: 15px;
+  }
+
+  .card-text-heading {
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 16px;
+    color: #FFFFFF;
+    opacity: 0.5;
+  }
+
+  .cur-poi {
+    cursor: pointer;
+  }
+
+  .card-mat-card {
+    padding: 0px;
+    border-radius: 8px;
+    margin-bottom: 5%;
+  }
+
+  .mat-card-header {
+    padding: 0px 10px;
+    font-family: 'Helvetica Neue';
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mat-card-header-span {
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .mat-divider-color {
+    border-color: #7b7b7b !important;
+  }
+
+  .div-vin {
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    text-align: start;
+    border-bottom-left-radius: 8px;
+  }
+
+  .flex-2 {
+    flex: 2;
+  }
+
+  .vin-label-div {
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 12px;
+    color: #FFFFFF;
+    opacity: 0.5;
+    padding-top: 8px;
+  }
+
+  .vin-value-div {
+    font-family: 'Helvetica Neue';
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 24px;
+  }
+
+  .info-outlined-btn {
+    flex: 1;
+    margin-left: 10px;
+    text-align: end;
+  }
+
+  .btn-col {
+    padding: 0;
+    color: #BBBDC0;
+  }
+
+  .white-icon {
+    margin-right: 5px;
+    margin-top: 5px;
+  }
+
+  .card-infoicon-div {
+    font-weight: 100;
+    font-size: 10px;
+    font-family: 'Helvetica Neue';
+  }
+
+  .card-infoicon-span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-family: 'Helvetica Neue';
+  }
+
+  .pt-7px {
+    padding-top: 7px;
+  }
+
+  .ff-Helvetica {
+    font-family: 'Helvetica Neue';
+  }
+
+  .pagination-bg {
+    background: #293746;
+  }
+
+
+}

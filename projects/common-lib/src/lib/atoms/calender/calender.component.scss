@@ -11,6 +11,17 @@
     width: 350px;
   }
 
+  .m-05 {
+    margin: 0 .5em;
+  }
+
+  .bottom-btn-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
   .calendar-bottom-wrapper {
     padding: 1em;
     border-top: 1px solid #FFF;
@@ -18,38 +29,47 @@
   }
 
 }
-::ng-deep .ngx-timepicker-control{
+
+::ng-deep .ngx-timepicker-control {
   color: var(--white);
   width: 68px !important;
   height: 35px !important;
 }
-::ng-deep .ngx-timepicker-control__arrows{
-  right: 6px !important;  
+
+::ng-deep .ngx-timepicker-control__arrows {
+  right: 6px !important;
 }
-::ng-deep .ngx-timepicker-control__arrow{
+
+::ng-deep .ngx-timepicker-control__arrow {
   color: #7b7b7b !important;
   font-size: 13px !important;
 }
-::ng-deep .period-selector__button--active{
+
+::ng-deep .period-selector__button--active {
   color: #7b7b7b !important;
 }
-::ng-deep .period-control__arrow{
+
+::ng-deep .period-control__arrow {
   color: #7b7b7b !important;
 }
-.setMrgn{
+
+.setMrgn {
   margin-left: 27%;
   margin-bottom: 3%;
 }
+
 .calender-row {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
 }
+
 ::ng-deep .ngx-timepicker-control__input {
- background-color: #344754 !important;
- border: 1px solid #7b7b7b !important;
+  background-color: #344754 !important;
+  border: 1px solid #7b7b7b !important;
 }
+
 // ::ng-deep .period-selector{
 //   background-color: #344754 !important;
 // }
@@ -60,9 +80,10 @@
 //   color: #BBBDC0 !important;
 //   background: #344754 !important;  
 // }
-::ng-deep .period-control__button{
+::ng-deep .period-control__button {
   color: var(--white) !important;
 }
+
 .calender-title {
   display: flex;
   flex-direction: row;
@@ -103,9 +124,10 @@
   cursor: pointer;
 }
 
-::ng-deep .calender-cell.active{
+::ng-deep .calender-cell.active {
   color: var(--white) !important;
 }
+
 .calender-week-cell {
   display: flex;
   align-items: center;

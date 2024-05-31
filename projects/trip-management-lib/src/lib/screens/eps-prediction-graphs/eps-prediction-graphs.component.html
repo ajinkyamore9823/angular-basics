@@ -1,8 +1,8 @@
 <section class="chart-section">
   <div class="predictions-dropdown-section">
     <div class="custom-dropdown"> Vehicle ID
-      <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
-        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'dataSetId'"
+      <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown drop-width"
+        [options]="dataSetList" [key]="'dataSetId'"
         (afterSelected)="onDatasetChange($event)" [value]="datasetId">
       </app-dropdown>
     </div>

@@ -1,10 +1,10 @@
-<div style="color: white;" class="roles-select-wrapper">
+<div class="roles-select-wrapper content-color">
   <div class="roles-select-header">
     <div>
       <img src="assets/img/role-icon.svg" alt="">
-      <label style="margin-left: 8px;font-weight: bolder;font-family: 'Helvetica Neue Medium';font-size: 16px;">ROLES</label>
+      <label class="label-roles">ROLES</label>
     </div>
-    <div style="display: flex;">
+    <div class="flex-class">
       <div class="x-icon-wrapper" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </div>
@@ -14,9 +14,9 @@
       </div>
     </div>
   </div>
-  <div style="color: white;" class="roles-select-body">
+  <div class="roles-select-body content-color">
     <mat-radio-group [(ngModel)]="selectedRole" aria-label="Select an option" *ngIf="!closed">
-      <mat-radio-button *ngFor="let role of roles" style="padding: 1em 0.5em;font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;" [value]="role">{{role.name}}</mat-radio-button>
+      <mat-radio-button *ngFor="let role of roles" class="role-btn" [value]="role">{{role.name}}</mat-radio-button>
     </mat-radio-group>
   </div>
 </div>

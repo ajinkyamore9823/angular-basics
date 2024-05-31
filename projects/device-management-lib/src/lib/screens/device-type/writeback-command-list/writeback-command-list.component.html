@@ -1,38 +1,35 @@
 <base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Writeback Command List">
-  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+  <div class="container-fluid py-4 px-5 outer-container-div">
     <creation-content-area [contentOptions]="contentOptions">
 
-      <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
+      <form class="needs-validation upload-form">
 
-        <div class="ribbon-wrapper"
-          style="border-radius: 8px 8px 0 0;background-color: rgba(41,61,74,0.46);border-bottom: 1px solid #7b7b7b;">
-          <div style="display: flex;">
-            <span class="p-2"
-              style="color: #FFFFFF;font-family: 'Helvetica Neue Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
+        <div class="ribbon-wrapper upload-header-div">
+          <div class="flex-disp">
+            <span class="p-2 device-type-name">
               {{device?.deviceTypeName}}
             </span>
           </div>
         </div>
 
-        <div class="p-4" style="margin: 0;" *ngIf="file == null;else showTable">
-          <div class="row-vc mb-3" style="margin: 0 4em;">
+        <div class="p-4 upload-container" *ngIf="file == null;else showTable">
+          <div class="row-vc mb-3 upload-attach-informer">
             <div class="mx-2">
               <img src="assets/img/header.svg" />
             </div>
-            <div style="color: #FFFFFF; font-size: 16px; font-family: 'Helvetica Neue'; letter-spacing: 0.1px; line-height: 19px;">
+            <div class="upload-text">
               Upload an attachment
             </div>
           </div>
-          <div style="margin: 10px 4em;">
-            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
-              style="background: rgba(0,84,143,0.16); padding: 10%; border-radius: 8px; border: dotted #57627B 2px;">
+          <div class="file-drop-div">
+            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area inner-drop-div">
               <div class="mb-4">
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
                 <h3 class="mb-1 uploadContent" >Upload the Components</h3>
                 <p class="dragDropcontent">
-                  Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</a>
+                  Drag and drop or <a (click)="onUploadClicked()" class="browse-link">browse</a>
                   your package here
                 </p>
               </div>
@@ -42,37 +39,34 @@
         </div>
 
         <input type="file" name="file" id="file_input" hidden accept=".csv">
-        <ng-template style="margin: 0 1em;" #showTable>
-          <div class="row-sb" libDnd (fileDropped)="onFileDropped($event)"
-            style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
+        <ng-template class="table-template" #showTable>
+          <div class="row-sb inner-header-div" libDnd (fileDropped)="onFileDropped($event)">
             <div class="row-vc">
 
               <div class="mx-2">
                 <img src="assets/img/header.svg" />
               </div>
-              <div
-                style="color: #FFFFFF;font-family: 'Helvetica Neue Medium';font-size: 16px;letter-spacing: 0;line-height: 21px;">
+              <div class="file-name">
                 {{ file.name }}
               </div>
             </div>
             <div class="row-vc">
               <div class="mx-2">
-                <img style="height: 70px; width: 55px;" height="70px" width="55px" src="assets/img/upload-doc.svg">
+                <img class="upload-icon" src="assets/img/upload-doc.svg">
               </div>
-              <div style="margin-right: 2em;">
-                <div class="mb-2" style="color: #BBBDC0;font-size: 16px; font-family: 'Helvetica Neue Medium';letter-spacing: 0.1px;line-height: 19px;">
+              <div class="select-writeback-div">
+                <div class="mb-2 select-header-text">
                   SELECT WRITEBACK COMMANDS
                 </div>
-                <span
-                  style="color: #BBBDC0;font-size: 12px; font-family: 'Helvetica Neue';letter-spacing: 0.07px;line-height: 14px;text-align: center;">
-                  Drag & drop or <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">browse</span>
+                <span class="drag-drop-span">
+                  Drag & drop or <span (click)="onUploadClicked()" class="browse-link">browse</span>
                   your
                   file here
                 </span>
               </div>
             </div>
           </div>
-          <div style="margin: 2em;">
+          <div class="collapsible-table-div">
             <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
             </app-nested-collapsible-table>
           </div>

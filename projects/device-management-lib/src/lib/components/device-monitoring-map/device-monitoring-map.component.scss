@@ -22,3 +22,14 @@
     height: calc(100vh - 70em) !important;
 }
 }
+.container{
+  .filter-button{
+    margin-top: 15px;
+    float: right
+  }
+  .map-outer-div{
+    height: 550px;
+    width: 100%;
+    border-radius: 8px;
+  }
+}

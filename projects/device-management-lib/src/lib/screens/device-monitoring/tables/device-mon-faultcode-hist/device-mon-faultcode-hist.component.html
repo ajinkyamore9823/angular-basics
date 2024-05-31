@@ -1,69 +1,55 @@
 <div>
-    <mat-table [dataSource]="dataSource">
-  
-      <ng-container matColumnDef="dateTime">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-          DATE & TIME </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0px; line-height: 19px">
-          {{element.dateTime}} </mat-cell>
-      </ng-container>
-  
-      <ng-container matColumnDef="faultsType">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-          FAULTS TYPE </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          {{element.faultsType}} </mat-cell>
-      </ng-container>
-  
-      <ng-container matColumnDef="description">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-          FAULTS DESCRIPTION </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-        style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+  <mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="dateTime">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+        DATE & TIME </mat-header-cell>
+      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+        {{element.dateTime}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="faultsType">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+        FAULTS TYPE </mat-header-cell>
+      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+        {{element.faultsType}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+        FAULTS DESCRIPTION </mat-header-cell>
+      <mat-cell *matCellDef="let element" class="nd-mat-cell">
         {{element.data}} </mat-cell>
-  
-      </ng-container>
-  
-      <ng-container matColumnDef="reasonCode">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-          REASON CODE </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          {{element.reasonCode}} </mat-cell>
-      </ng-container>
-  
-      <ng-container matColumnDef="hardwareId">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-          HARDWARE ID </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          {{element.hardwareId}} </mat-cell>
-      </ng-container>
-  
-      <!-- Symbol Column -->
-      <!-- <ng-container matColumnDef="hardwarePosition">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+
+    </ng-container>
+
+    <ng-container matColumnDef="reasonCode">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell1">
+        REASON CODE </mat-header-cell>
+      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+        {{element.reasonCode}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="hardwareId">
+      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell1">
+        HARDWARE ID </mat-header-cell>
+      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+        {{element.hardwareId}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <!-- <ng-container matColumnDef="hardwarePosition">
+        <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell1">
           HARDWARE POSITION </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Roboto'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
+        <mat-cell *matCellDef="let element" class="nd-mat-cell">
           {{element.hardwarePosition}} </mat-cell>
       </ng-container> -->
-  
-      <mat-header-row *matHeaderRowDef="displayedColumns"
-        style="background: #004373; margin: 1em; border-bottom: none; color: #FFFFFF; font-family: Helvetica Neue; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 18px; border-radius: 8px; letter-spacing: 0.42px; line-height: 15px; letter-spacing: 0.42px; line-height: 15px;">
-      </mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
-    </mat-table>
-  
-    <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" style="align-content: center;">No records found</h3>
-  
-  </div>
-  
+
+    <mat-header-row *matHeaderRowDef="displayedColumns" class="nd-mat-header-row">
+    </mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;" class="nd-mat-row"></mat-row>
+  </mat-table>
+
+  <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" class="nd-h3">No records found</h3>
+
+</div>

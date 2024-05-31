@@ -1,16 +1,12 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details"
   [selectedDevice]="selectedDeviceGroup">
 
-  <div style="position: sticky;top: 0vh;background-color: #1f2327; z-index: 10000;" [ngStyle]="">
-    <div style="
-  display: flex;
-  justify-content: flex-end;
-  padding-bottom: 4em;margin-right: 3px;
-  ">
-      <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+  <div class="ex-container"  [ngStyle]="">
+    <div class="ex-container-1">
+      <div class="ex-container-2">
 
         <ng-container *hasPermission="createPermission">
-          <app-button *ngIf="showNewGroup" [ngStyle]="" style="margin-right: 10px;" (click)="onCreateClicked()">NEW
+          <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">NEW
             GROUP</app-button>
         </ng-container>
         <ng-container *hasPermission="editPermission">
@@ -21,30 +17,26 @@
       </div>
     </div>
   </div>
-  <div class="py-2" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null" style="
-  background: #202C33;
-  border-radius: 8px;
-  padding: 12px;
-  ">
-    <div class="row" style="border-bottom: .2px solid #4e5458;">
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-        <p class="m-0"><label for="inputPassword5" style="padding-left:20px" class="form-label upper-card-labels">Device
+  <div class="py-2 py-div" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
+    <div class="row  row-div ">
+      <div class="col-md-4 col-div">
+        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels ms-lb">Device
             Group Name:</label></p>
         <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
       </div>
       <div class="col-xs-12 col-md-6">
-        <p class="m-0"><label for="inputPassword5" style="padding-top:16px !important ;"
+        <p class="m-0"><label for="inputPassword5" class="ms-lb2"
             class="form-label upper-card-labels">Device Group Description:</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.description}}</p>
       </div>
     </div>
-    <div class="row" style="border-bottom: 1px solid #4E5458;">
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
-        <p class="m-0 pt-1"><label for="inputPassword5" style="padding-left:20px"
+    <div class="row row-div-1">
+      <div class="col-md-4 col-div">
+        <p class="m-0 pt-1"><label class="ms-lb3" for="inputPassword5" 
             class="form-label upper-card-labels">Customer:</label></p>
-        <p class="upper-card-text2" style="padding-left:20px">{{selectedDeviceGroup.customerName}}</p>
+        <p class="upper-card-text2 text-3">{{selectedDeviceGroup.customerName}}</p>
       </div>
-      <div class="col-md-4" style="border-right: 1px solid #4E5458;">
+      <div class="col-md-4 div-sm-1">
         <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type:</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.deviceTypeName}}</p>
       </div>
@@ -56,8 +48,8 @@
     <div class="row"
       *ngIf="selectedDeviceGroup!=undefined && selectedDeviceGroup!=null && selectedDeviceGroup.id!=null">
       <div class="col-md-4">
-        <label for="inputPassword5" class="form-label upper-card-text2 pt-1"
-          style="padding-top:20px !important ;">Connection Status</label>
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 lb-pt"
+         >Connection Status</label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
@@ -65,7 +57,7 @@
               (select)="onSelect($event)" (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
             </ngx-charts-pie-chart>
           </div>
-          <div class="col-md-6" style="align-self:center">
+          <div class="col-md-6 div-sm-2">
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
@@ -74,7 +66,7 @@
               </div>
             </div>
             <div>
-              <div class="gcircle" style="background-color: #666666;"></div>
+              <div class="gcircle gcircle-color"></div>
               <div class="ctext">
                 <p>&nbsp;Offline - {{ connectedDeviceData[1]?.value ? connectedDeviceData[1]?.value :
                   connectedDeviceData[1]?.value === 0 ? 0 : ''}} </p>
@@ -83,8 +75,8 @@
           </div>
         </div>
         <!-- <div class="">
-  <div style="display: flex;">
-  <div class="graph-canvas " style="width: 100px;">
+  <div st="display: flex;">
+  <div class="graph-canvas " st="width: 100px;">
   <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
   [gradient]="gradient" [legend]="showLegend" [legendPosition]="legendPosition" [labels]="showLabels"
   [doughnut]="isDoughnut" (select)="onSelect($event)" (activate)="onActivate($event)"
@@ -94,26 +86,26 @@
   <div class="legends" >
   <div class="positve-legend">
   <div class="p-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="p-l-value">
-  <p class="upper-card-label" style="color:#555">Connected</p>
+  <p class="upper-card-label" st="color:#555">Connected</p>
   </div>
   </div>
   <div class="negative-legend">
   <div class="n-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="n-l-value">
-  <p class="upper-card-label" style="color:#555">Not Connected</p>
+  <p class="upper-card-label" st="color:#555">Not Connected</p>
   </div>
   </div>
   <div class="negative-legend">
   <div class="n-l-icon">
-  <p class="circle" style="background-color: #555"></p>
+  <p class="circle" st="background-color: #555"></p>
   </div>
   <div class="n-l-value">
-  <p class="upper-card-label" style="color:#555">Not Connected</p>
+  <p class="upper-card-label" st="color:#555">Not Connected</p>
   </div>
   </div>
   </div>
@@ -121,7 +113,7 @@
   </div> -->
       </div>
       <div class="col-md-4">
-        <label for="inputPassword5" class="form-label upper-card-text2 pt-1" style="padding-top:20px !important ;">Last
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 lb-pt-2">Last
           Fault Status</label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
@@ -130,7 +122,7 @@
               (select)="onSelect($event)" (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
             </ngx-charts-pie-chart>
           </div>
-          <div class="col-md-6" style="align-self:center">
+          <div class="col-md-6 div-sm-2">
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
@@ -139,14 +131,14 @@
               </div>
             </div>
             <div>
-              <div class="gcircle" style="background-color: #F77C00;"></div>
+              <div class="gcircle gcircle-color-1"></div>
               <div class="ctext">
                 <p>&nbsp;Out of Service - {{faultyDeviceData[1]?.value ? faultyDeviceData[1]?.value :
                   faultyDeviceData[1]?.value === 0 ? 0 : ''}}</p>
               </div>
             </div>
             <div>
-              <div class="gcircle" style="background-color: #DF1E16;"></div>
+              <div class="gcircle gcircle-color-2" ></div>
               <div class="ctext">
                 <p>&nbsp;Degraded - {{faultyDeviceData[2]?.value ? faultyDeviceData[2]?.value :
                   faultyDeviceData[2]?.value === 0 ? 0 : ''}}</p>
@@ -156,7 +148,7 @@
         </div>
       </div>
       <div class="col-xs-12 col-md-4">
-        <label for="inputPassword5" class="form-label upper-card-text2 pt-1" style="padding-top:20px !important ;">Last
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 pt-card-1">Last
           Operational Status</label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
@@ -165,7 +157,7 @@
               (select)="onSelect($event)" (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
             </ngx-charts-pie-chart>
           </div>
-          <div class="col-md-6" style="align-self:center">
+          <div class="col-md-6 div-sm-2" >
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
@@ -174,7 +166,7 @@
               </div>
             </div>
             <div>
-              <div class="gcircle" style="background-color: #DF1E16;"></div>
+              <div class="gcircle gcircle-color-2"></div>
               <div class="ctext">
                 <p>&nbsp;Not In Operation - {{operationalDeviceData[1]?.value ? operationalDeviceData[1]?.value :
                   operationalDeviceData[1]?.value === 0 ? 0 : ''}}</p>
@@ -193,20 +185,20 @@
           *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
-              <div class="dg-name" style="padding-top: 1rem;">
+              <div class="dg-name dg-name-1" >
                 <div class="dg-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Group Name:</p>
+                  <p class="upper-card-label upper-card-1" >Device Group Name:</p>
                 </div>
                 <div class="dg-name-value dataHide">
-                  <strong class="upper-status-values" style="font-size: 30px;"
+                  <strong class="upper-status-values status-val"
                     title=" {{selectedDeviceGroup.groupName}}">
                     {{selectedDeviceGroup.groupName}}
                   </strong>
                 </div>
               </div>
-              <div class="dg-desc" style="padding-top: 1rem;">
+              <div class="dg-desc dg-desc-1 ">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
+                  <p class="upper-card-label upper-card-1">Device Groups Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">
@@ -216,23 +208,23 @@
             </div>
             <div class="cust-device-type">
               <div class="dg-customer">
-                <div class="dg-cust-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
+                <div class="dg-cust-icon cust-icon"><img 
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label" style="color: #DADDE0;">Customer:</p>
+                    <p class="upper-card-label upper-card-1">Customer:</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
                   </div>
                 </div>
               </div>
-              <div class="dg-device-type" style="padding-right: 1rem">
-                <div class="dg-device-type-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
+              <div class="dg-device-type device-type-1">
+                <div class="dg-device-type-icon cust-icon"><img 
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
                   <div class="device-type-lavel">
-                    <p class="upper-card-label" style="color: #DADDE0;">Device Type:</p>
+                    <p class="upper-card-label upper-card-1" >Device Type:</p>
                   </div>
                   <div class="device-type-val">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.deviceTypeName}}</p>
@@ -241,7 +233,7 @@
               </div>
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label" style="color: #dadde0;">Total Devices:</p>
+                  <p class="upper-card-label upper-card-1">Total Devices:</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
@@ -251,7 +243,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label ">
-                    <p class="upper-card-label forText" style="color: #DADDE0;">Connection Status</p>
+                    <p class="upper-card-label forText upper-card-1">Connection Status</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas ">
@@ -272,10 +264,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #555"></p>
+                          <p class="circle p-circle"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color:#555">Not Connected</p>
+                          <p class="upper-card-label p-circle" >Not Connected</p>
                         </div>
                       </div>
                     </div>
@@ -285,7 +277,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText" style="color: #DADDE0;">Fault Status</p>
+                    <p class="upper-card-label forText upper-card-1">Fault Status</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -306,10 +298,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #F77C00"></p>
+                          <p class="circle gcircle-color-1"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color: #F77C00;">Fault</p>
+                          <p class="upper-card-label gcircle-color-1" >Fault</p>
                         </div>
                       </div>
                     </div>
@@ -319,7 +311,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText" style="color: #DADDE0;">Operational Status</p>
+                    <p class="upper-card-label forText upper-card-1">Operational Status</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -340,10 +332,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #DF1E16"></p>
+                          <p class="circle gcircle-color-2" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
+                          <p class="upper-card-label gcircle-color-2" >Not In Operation</p>
                         </div>
                       </div>
                     </div>
@@ -354,7 +346,7 @@
           </div>
           <div class="device-group-lower-card">
             <div class="search-bar-container px-2 p-3">
-              <div class="search-filter" style="padding-left: 0px;">
+              <div class="search-filter search-fl">
                 <div class="search-input">
                   <div class="search-wrapper">
                     <input class="search-input" placeholder="Search" type="search" [ngModel]="searchDevice"
@@ -364,52 +356,52 @@
                 </div>
                 <div class="filter-icon">
                   <div class="mx-3">
-                    <button style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;"
-                      [matMenuTriggerFor]="filterMenu" class="sort-button" mat-button><img style="height: 20px;"
+                    <button 
+                      [matMenuTriggerFor]="filterMenu" class="sort-button sort-btn-1" mat-button><img class="img-class" 
                         src="assets/img/sort-icon.png"></button>
                     <mat-menu #filterMenu="matMenu" xPosition="before">
                       <button (click)="$event.stopPropagation();filterToggle(filter.connected,'connected')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start;font-size: 14px !important;"
-                        class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()" 
+                        class="menu-btn menu-btn-3" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.connected,'connected')"
                           [checked]="filter.connected" [(ngModel)]="filter.connected" class="example-margin">
                           Connected</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.notConnected,'notConnected')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.notConnected,'notConnected')"
                           [checked]="filter.notConnected" [(ngModel)]="filter.notConnected"
                           class="example-margin">Offline</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.noFaults,'noFaults')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.noFaults,'noFaults')" [checked]="filter.noFaults"
                           [(ngModel)]="filter.noFaults" class="example-margin">
                           No Faults
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.outOfService,'outOfService')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()" class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.outOfService,'outOfService')"
                           [checked]="filter.outOfService" [(ngModel)]="filter.outOfService" class="example-margin">
                           Out of Service
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.faulty,'faulty')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.faulty,'faulty')" [checked]="filter.faulty"
                           [(ngModel)]="filter.faulty" class="example-margin">
                           Degraded
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.inOperation,'inOperation')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()" class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.inOperation,'inOperation')"
                           [checked]="filter.inOperation" [(ngModel)]="filter.inOperation" class="example-margin">In
                           Operation</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.notInOperation,'notInOperation')"
-                        (keydown)="$event.stopPropagation()" style="text-align:start" class="menu-btn" mat-menu-item>
+                        (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.notInOperation,'notInOperation')"
                           [checked]="filter.notInOperation" [(ngModel)]="filter.notInOperation" class="example-margin">
                           Not in Operation</mat-checkbox>
@@ -418,34 +410,33 @@
                   </div>
                 </div>
               </div>
-              <div class="globe-icon"><img style="height: 40px;width: 40px;"
+              <div class="globe-icon globe-icon-1"><img 
                   src="../../../assets/img/icon/nav-globe.svg">
               </div>
               <div class="gap"></div>
             </div>
             <div class="row-sb">
-              <div style="flex: 4;height: 500px;">
+              <div class="div-row-sb" >
                 <div class="list-container mt-2">
-                  <div style="cursor: pointer;" (click)="zoomCamera(item)"
+                  <div  class="div-row-sb-1" (click)="zoomCamera(item)"
                     *ngFor="let item of filteredContents[CURR_PAGE - 1]">
                     <div class="card-header" [ngStyle]="{'border-left':getStyle(item)}"
                       [ngClass]="[getConenctionColor(item)]"
                       [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Offline'? 'disconnected-monitor-card':'monitor-card'"
-                      style="border-radius: 8px;" class="card bg-primary   m-2">
-                      <div class="card-header"
-                        style=" font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0;padding: 5px;">
+                       class="card bg-primary   m-2 m1-2">
+                      <div class="card-header card-header-1"
+                       >
                         <div id="content">
-                          <div id="left" style="padding-left: 1em;">
-                            <div
-                              style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                          <div id="left" class="div-sm-3" >
+                            <div class="div-sm-4">
                               Device ID</div>
-                            <div style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">
+                            <div class="div-sm-5">
                               {{item.deviceId}}
                             </div>
                           </div>
-                          <div id="right" style="text-align: end;">
-                            <div style="z-index: 100;">
-                              <img style="height: 25px;width: 25px;cursor:pointer" (click)="redirectToMonitor(item)"
+                          <div id="right" class="div-sm-6" >
+                            <div class="div-sm-7">
+                              <img class="img-class-1"  (click)="redirectToMonitor(item)"
                                 src="../../../assets/img/icon/logout.svg" #tooltip="matTooltip"
                                 matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
                                 matTooltipHideDelay="200">
@@ -453,23 +444,22 @@
                           </div>
                         </div>
                       </div>
-                      <!-- <div style="padding: 5px !important;" class="card-header"
+                      <!-- <div st="padding: 5px !important;" class="card-header"
   [ngClass]="item.operationalStatus === 'In Operation' && (item.faultStatus === 'No Fault' ||item.faultStatus === 'None') ? 'status1' : item.operationalStatus === 'Not in Operation' && (item.faultStatus === 'No Fault' || item.faultStatus === 'None') ? 'status2-lower' : (item.operationalStatus === 'In Operation' || item.operationalStatus === 'Not in Operation') && item.faultStatus === 'Degraded' ? 'status3-lower' : (item.operationalStatus === 'Not in Operation' || item.operationalStatus === 'In Operation') && item.faultStatus === 'Out of Service' ? 'status4' : ''"> -->
-                      <div style="padding: 5px !important;">
+                      <div class="sd-div" >
                         <div id="content">
-                          <div id="left" style="padding-left: 1em;">
-                            <div
-                              style="font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0;line-height: 25px;font-weight: lighter;">
+                          <div id="left" class="pd-lf" >
+                            <div class="sx-div"
+                             >
                               Serial No</div>
-                            <div title="{{item.serialNo}}"
-                              style=" font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0;">
+                            <div title="{{item.serialNo}}" class="sx-div-1"
+                            >
                               {{item.serialNo |
                               truncate:[12]}}
                             </div>
                           </div>
-                          <div id="right"
-                            style="display: flex;align-items: end;justify-content: end;padding-right: 3px;">
-                            <div><img style="height: 25px;width: 25px; cursor: pointer;"
+                          <div id="right" class="sx-div-2">
+                            <div><img class="img-class-2" 
                                 src="../../../assets/img/icon/clock.svg" #tooltip="matTooltip"
                                 matTooltip="{{item.updatedAt | date:'MMM d, y, h:mm:ss a'}}" matTooltipPosition="right"
                                 matTooltipHideDelay="200"></div>
@@ -485,7 +475,7 @@
                   </pagination>
                 </nav>
               </div>
-              <div style="flex: 8;">
+              <div  class="sx-div-3">
                 <div class="map-container-ota-group" (resized)="onResized($event)">
                   <div id="geoFenceMap"></div>
                 </div>
@@ -499,18 +489,18 @@
           *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
-              <div class="dg-name" style="padding-top: 1rem;">
+              <div class="dg-name dg-name-1">
                 <div class="dg-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups:</p>
+                  <p class="upper-card-label upper-card-1">Device Groups:</p>
                 </div>
                 <div class="dg-name-value dataHide">
-                  <strong class="upper-status-values" style="font-size: 30px;"
+                  <strong class="upper-status-values font-class"
                     title=" {{selectedDeviceGroup.groupName}}">{{selectedDeviceGroup.groupName}}</strong>
                 </div>
               </div>
-              <div class="dg-desc" style="padding-top: 1rem;">
+              <div class="dg-desc dg-name-1 dg-name-1">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label" style="color: #DADDE0;">Device Groups Description:</p>
+                  <p class="upper-card-label upper-card-1">Device Groups Description:</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">
@@ -519,8 +509,8 @@
               </div>
             </div>
             <div class="cust-device-type">
-              <div class="dg-customer" style="padding-right: 1rem;">
-                <div class="dg-cust-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
+              <div class="dg-customer dg-name-rt">
+                <div class="dg-cust-icon"><img class="cust-icon" 
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
@@ -531,8 +521,8 @@
                   </div>
                 </div>
               </div>
-              <div class="dg-device-type" style="padding-right: 1rem;">
-                <div class="dg-device-type-icon"><img style="height: 40px;width: 40px; padding-right: 15px;"
+              <div class="dg-device-type dg dg-name-rt" >
+                <div class="dg-device-type-icon"><img class="cust-icon" 
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
                   <div class="device-type-lavel">
@@ -576,10 +566,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #555"></p>
+                          <p class="circle circle-1"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color: #555;">Not Connected</p>
+                          <p class="upper-card-label p-circle">Not Connected</p>
                         </div>
                       </div>
                     </div>
@@ -610,10 +600,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #F77C00"></p>
+                          <p class="circle gcircle-color-1" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color: #F77C00;">Fault</p>
+                          <p class="upper-card-label gcircle-color-1" >Fault</p>
                         </div>
                       </div>
                     </div>
@@ -644,10 +634,10 @@
                       </div>
                       <div class="negative-legend">
                         <div class="n-l-icon">
-                          <p class="circle" style="background-color: #DF1E16"></p>
+                          <p class="circle gcircle-color-2" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label" style="color: #DF1E16;">Not In Operation</p>
+                          <p class="upper-card-label gcircle-color-2" >Not In Operation</p>
                         </div>
                       </div>
                     </div>
@@ -659,34 +649,32 @@
           <div class="device-group-lower-card">
             <div class="search-bar-container-2 p-3">
               <searchbar [content]="dataSource.data" [searchLabels]="displayedColumns" [(searchModel)]="searchCommand"
-                (afterSearch)="updateCommandList($event)"
-                style="display: inline-block;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;"></searchbar>
+                (afterSearch)="updateCommandList($event)" class="search-cs"></searchbar>
             </div>
             <div class="device-commands-container">
-              <div class="list-container" style="min-height: 200px;">
+              <div class="list-container list-cnt" >
                 <div class="data-table-container">
                   <div class="data-table">
                     <mat-table [dataSource]="dataSource">
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
-                        <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';">
+                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
                           Command </mat-header-cell>
-                        <mat-cell *matCellDef="let element" style="font-family: 'Helvetica Neue';font-size:16px">
+                        <mat-cell *matCellDef="let element" class="mat-cs">
                           {{element.commandName}} </mat-cell>
                       </ng-container>
                       <!-- Name Column -->
                       <ng-container matColumnDef="description">
-                        <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';">
+                        <mat-header-cell class="mat-cell-class" *matHeaderCellDef >
                           Message </mat-header-cell>
-                        <mat-cell *matCellDef="let element" style="font-family: 'Helvetica Neue';font-size:14px">
+                        <mat-cell  class="mat-cs" *matCellDef="let element">
                           {{element.description}} </mat-cell>
                       </ng-container>
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
-                        <mat-header-cell *matHeaderCellDef style="font-size: 16px;font-family: 'Helvetica Neue Bold';">
+                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
                           Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element"
-                          style="cursor:pointer;font-family: 'Helvetica Neue';font-size: 14px;"
+                        <mat-cell *matCellDef="let element" class="mat-cs-1"
                           (click)="executeCommand(element)">
                           Execute {{element.commandName}}
                         </mat-cell>
@@ -694,14 +682,14 @@
                       <ng-container matColumnDef="#">
                         <mat-header-cell *matHeaderCellDef></mat-header-cell>
                         <mat-cell *matCellDef="let element">
-                          <img class="send-icon" (click)="executeCommand(element)" style="margin-left: 10%;"
+                          <img class="send-icon send-icon-1" (click)="executeCommand(element)" 
                             src="assets/img/Send.png" alt="send-icon">
                         </mat-cell>
                       </ng-container>
-                      <mat-header-row *matHeaderRowDef="displayedColumns"
-                        style=" background: rgb(0, 67, 115) !important; margin: 1em; border-bottom: none; font-size: 16px; border-radius: 5px;min-height: 39px">
+                      <mat-header-row *matHeaderRowDef="displayedColumns" class="row-mat-class"
+                      >
                       </mat-header-row>
-                      <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumns;" class="row-cs"></mat-row>
                     </mat-table>
                   </div>
                 </div>

@@ -1,11 +1,11 @@
-<div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
-border-radius: 8px; padding: 15px; height: auto;">
+<div class="model-training-section">
 
-  <div style="padding-left: 15px; padding-right: 15px;">
-    <div style="margin-right: 1px;">Vehicle ID</div>
-    <div style="display: flex;">
-      <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown"
-        style="width: 369px; font-size: 16px;" [options]="dataSetList" [key]="'dataSetId'" [value]="datasetId"
+  <div class="pd-15">
+    <div class="mr-1">Vehicle ID</div>
+    <div class="inner-drop">
+      <app-dropdown id="selectedBattery" #selectedBattery 
+        class="battery-dropdown dropdown-custom"
+        [options]="dataSetList" [key]="'dataSetId'" [value]="datasetId"
         (afterSelected)="onDatasetChange($event)">
       </app-dropdown>
     </div>
@@ -13,7 +13,7 @@ border-radius: 8px; padding: 15px; height: auto;">
 
 
   <div class="table-container">
-    <div class="header-row-last" style="display: flex; justify-content: center; align-items: normal;">
+    <div class="header-row-last data-content">
       <div class="custom-column">
         <div class="column-header">
           Training Data
@@ -26,7 +26,7 @@ border-radius: 8px; padding: 15px; height: auto;">
         </div>
 
       </div>
-      <div style=" display: flex; flex-direction: column; align-items: flex-start; justify-content: center;flex: 3.5;"
+      <div class="center-content"
         id="center-column">
         <button class="training-button" (click)="pushToTrainData()">
           <img src="assets/img/icon/move-left.svg" />
@@ -46,7 +46,7 @@ border-radius: 8px; padding: 15px; height: auto;">
           </label>
         </div>
       </div>
-      <div style=" display: flex; flex-direction: column; align-items: flex-start; justify-content: center;flex: 3.5;"
+      <div class="center-content"
         id="center-column">
         <button class="training-button" (click)="pushToTestData()">
           <img src="assets/img/icon/move-right.svg" />

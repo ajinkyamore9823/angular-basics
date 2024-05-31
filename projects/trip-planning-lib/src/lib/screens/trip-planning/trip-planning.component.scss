@@ -1,11 +1,95 @@
 *:not(mat-icon) {
   font-family: "Work Sans";
 }
+.outermost-container {
+  margin-left: 20px;
+  margin-right: 20px;
 
+  .buttons-container {
+    position: sticky;
+    top: 0px;
+    right: 0px;
+    background-color: #1f2327;
+    z-index: 10000;
+
+    .back-btn,
+    .cancel-btn {
+      position: absolute;
+      right: 120px;
+      z-index: 10000;
+      top: 0.5em;
+      margin: 0 13px;
+    }
+
+    .next-btn,
+    .submit-btn {
+      position: absolute;
+      right: 0;
+      z-index: 10000;
+      top: 0.5em;
+      margin: 0 13px;
+    }
+  }
+}
 .border-div {
   border: 1.2px solid #F7A700;
   border-radius: 8px;
   background-color: #212C38;
+  .form-section {
+    .date-div {
+        align-self: flex-start;
+        position: relative;
+    
+        .date-span {
+          color: #fff;
+          font-size: 14px;
+          line-height: 19px;
+        }
+    
+        .date-placeholder {
+          color: #6d6e70;
+          font-size: 14px;
+          line-height: 19px;
+        }
+    
+        .date-input {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          border: 1px solid #6d6e70;
+          padding: 0.5em 1em;
+          border-radius: 8px;
+          height: 45px;
+        }
+    
+        .calender-box {
+          display: block;
+          position: absolute;
+          left: 10px;
+          top: 80px;
+          z-index: 10000;
+        }
+      }
+      .invalid-input {
+        font-size: 12px;
+        line-height: 41px;
+      }
+    }
+    .assign-btn{
+      margin-left: auto;
+    }
+    .table-wrapper{
+      margin-top: 1.5rem;
+    }
+    .table-border{
+      border-top: 1px solid #636465;
+    }
+    .paging-dropdown{
+      font-size: 16px; 
+      margin-right: 5px; 
+      min-width: auto !important;
+    }
 }
 
 .body-wrap {
@@ -39,6 +123,10 @@
       row-gap: 30px;
     }
 
+    .start-date-div, .end-date-div{
+      flex: 1;
+    }
+
     .location-item {
       flex: 1;
       min-width: calc(50% - 2.5rem); /* Ensures that there are two items per row */
@@ -54,6 +142,10 @@
         display: none;
       }
     }
+  }
+
+  .vehicle-info-div{
+    flex: 1.5; padding: 0 20px;
   }
 
   .vehicles-header {
@@ -337,6 +429,7 @@
 }
 
 ::ng-deep .trip-planning-checkbox {
+  width: 100%;
   .mat-checkbox-label {
     font-size: 1rem !important;
     font-family: "Work Sans" !important;
@@ -1093,6 +1186,9 @@ th.mat-header-cell {
 
 .required-fields {
   color: red;
+}
+.stepper-icon{
+  font-size: 22px
 }
 
 :host::ng-deep .filter-car-type-heading{

@@ -322,11 +322,11 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
       position: [element.lng, element.lat],
-      htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+      htmlContent: `<div><div class='pin active-marker'></div><div class='pulse'></div></div>`,
       pixelOffset: [5, -18],
       draggable: false,
       popup: new Atlas.Popup({
-        content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.location} </div>`,
+        content: `<div class="atlas-popup2">${locationType} : ${element.location} </div>`,
         pixelOffset: [0, -30]
       }),
     });

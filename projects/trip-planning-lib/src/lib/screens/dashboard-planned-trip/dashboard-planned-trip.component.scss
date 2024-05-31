@@ -637,7 +637,40 @@
 // }
 
 // }
-
+    .mat-snav {
+      width: 1322px;
+  
+      .map-header-div {
+        display: flex;
+        justify-content: space-between;
+  
+        .map-header {
+          flex: 1 1 auto;
+          font-family: 'Helvetica Neue';
+        }
+  
+        .map-close-btn {
+          float: right;
+          top: 0;
+          margin-bottom: 6px;
+        }
+      }
+  
+      .map-view-container {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 12px;
+        height: 690px;
+  
+        .geofence-map {
+          margin-top: 12px;
+          padding: 10px 12px 12px;
+          width: 100%;
+          float: left;
+          height: 600px;
+        }
+      }
+    }
 }
 
 .checkbox{

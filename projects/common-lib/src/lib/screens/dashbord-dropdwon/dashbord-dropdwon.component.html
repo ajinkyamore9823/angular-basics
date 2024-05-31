@@ -1,17 +1,15 @@
-<div style="display: flex; position: relative; " #menu>
-  <div (click)='toggle()'
-    style="display: flex;width: 100%; box-sizing: border-box; border-radius: 4px; border: 1px solid #6D6E70;">
-
-    <div style="flex: 12;display: flex;justify-content: space-between;padding: 8px 5px;cursor: pointer;">
-      <div style="display: flex;flex-direction: row;align-items: center;padding: 10px 20px;">
+<div class="row-main-container" #menu>
+  <div (click)='toggle()' class="row-w-100">
+    <div class="row-content-12">
+      <div class="row-pd-10" >
         <div class="user-fab">
           {{ getCustomerProfileLetters(selectedContent?.name) }}
         </div>
-        <div style="font-family: 'Helvetica Neue Medium';font-size: 16px;width: 100%;">
+        <div class="row-name">
           {{ selectedContent?.name }}
         </div>
       </div>
-      <div style="display: flex;align-items: center;justify-content: center;">
+      <div class="row-bn" >
         <mat-icon *ngIf="false; else showMore">expand_less</mat-icon>
         <ng-template #showMore>
           <mat-icon>expand_more</mat-icon>
@@ -23,9 +21,7 @@
 
 
   <!-- Dropw Down Menu -->
-  <div *ngIf="dropdownToggle"
-    style="position: absolute;z-index: 100;width:100%;top: 115%;background-color: #202B37; border: 1px solid #FFA400; border-radius: 8px;  box-shadow: 0px 0px 50px 2px rgba(247,167,0,0.35); ">
-
+  <div *ngIf="dropdownToggle" class="row-menu">
     <!-- Search Bar -->
     <div class="search-wrapper m-4">
       <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
@@ -34,20 +30,19 @@
     </div>
 
     <!--  -->
-    <div style="max-height: 60vh;overflow: auto;" class="mt-3">
-      <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers"
-        style="display: flex;flex-direction: row;align-items: center; padding: 10px 20px; border-top: 1px solid #6D6E70;"
+    <div class="mt-3 mx-60">
+      <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers" class="selected-customer"
         (click)='selectCustomer(item)'>
         <div class="user-fab">
           {{ getCustomerProfileLetters(item?.name) }}
         </div>
-        <div style="width: 100%;">
-          <div style="font-family: 'Helvetica Neue Medium';font-size: 16px;">
+        <div class="w-100">
+          <div class="cust-name">
             {{ item.name }}
           </div>
-          <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-            <div style="font-size: 14px;font-family: 'Helvetica Neue';">Users: {{ item.userCount }}</div>
-            <div style="font-size: 14px;font-family: 'Helvetica Neue';">Device: {{ item.deviceCount }}</div>
+          <div class="row-details">
+            <div class="users-count">Users: {{ item.userCount }}</div>
+            <div class="users-count">Device: {{ item.deviceCount }}</div>
           </div>
         </div>
       </div>

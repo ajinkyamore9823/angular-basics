@@ -12,7 +12,7 @@ import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
 @Component({
   selector: 'lib-create-software-campaign',
   templateUrl: './create-software-campaign.component.html',
-  styleUrls: ['./create-software-campaign.component.css']
+  styleUrls: ['./create-software-campaign.component.scss']
 })
 export class CreateSoftwareCampaignComponent implements OnInit {
   campaignsList: any;

@@ -4,7 +4,145 @@ body {
   overflow-y: auto;
   overflow-x: auto;
 }
+.outermost-container {
+  width: 93vw;
+  padding-top: 0px !important;
 
+  .outer-container {
+    position: relative;
+
+    .create-project-container {
+      background-color: #202B37;
+      border-radius: 8px;
+      margin: 1em;
+      gap: 16px;
+
+      .create-project-outer-div {
+        background-color: #202B37;
+        border-radius: 10px;
+        padding: 10px;
+
+        .create-project-inner-div {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          padding: 1.5em 1em;
+          gap: 25px;
+        }
+      }
+    }
+
+    .status-container {
+      .status-inner-row {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .my-projects-header {
+      height: 60px;
+      gap: 16px;
+
+      .my-project-title {
+        margin-left: 20px;
+        gap: 16px;
+      }
+
+      .projects-div {
+        margin-left: 70px;
+      }
+
+      .text-container {
+        display: flex;
+        align-items: center;
+        margin-right: 600px;
+        gap: 40px;
+        height: 21px;
+
+        .app-name-para {
+          color: #BBBDC0;
+          font-family: 'Helvetica Neue';
+          font-size: 13px;
+          letter-spacing: 0.86px;
+          line-height: 15.25px;
+          margin-left: 4px;
+        }
+
+        .version-para {
+          color: #BBBDC0;
+          font-family: 'Helvetica Neue';
+          font-size: 13px;
+          letter-spacing: 0.86px;
+          line-height: 15.25px;
+          margin-left: 70px;
+        }
+
+        .progress-para {
+          color: #BBBDC0;
+          font-family: 'Helvetica Neue';
+          font-size: 13px;
+          letter-spacing: 0.86px;
+          line-height: 15.25px;
+          margin-left: 10px;
+        }
+      }
+    }
+
+    .project-container {
+      .project-box {
+        background-color: rgba(41, 61, 74, 0.46);
+        border-radius: 10px;
+        padding: 10px;
+
+        .project-inner-box {
+          flex: 9;
+
+          .project-info-block {
+            .project-name-para {
+              gap: 16px;
+              font-size: 18px;
+            }
+
+            .project-version-para {
+              margin-left: 40px;
+              gap: 16px;
+              font-size: 18px;
+              text-wrap: wrap;
+            }
+
+            // .stepper-section{
+            //   width: 1200px; flex: 1; margin-top: 20px; margin-bottom: 0px; margin-left: 40px;
+            // }
+          }
+        }
+      }
+    }
+
+    .outer-buttons-container {
+      border-top: 1px solid rgb(102, 98, 98);
+
+      .button-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .submit-btn {
+          background-color: #127ACA;
+          color: white;
+          margin-right: auto;
+          border-radius: 5px;
+          height: 40px;
+          width: 120px;
+          border: none;
+        }
+      }
+    }
+
+    .no-projects-div {
+      border-top: 1px solid #636465;
+    }
+  }
+}
 .dashbord-rows {
   background-color: rgba(41, 61, 74, 0.46);
   margin-top: 2%;

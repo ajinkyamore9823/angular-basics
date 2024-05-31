@@ -129,7 +129,7 @@
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
-    padding-bottom: 11px;
+    padding-bottom: 25px;
   }
   .file-name {
     height: 19px;
@@ -150,3 +150,55 @@
     padding-top: 2em;
   }
   
+.date-picker-container {
+    margin: 2em 0;
+    padding: 1.2em;
+    height: 370px;
+}
+.date-picker-wrapper {
+  width: 50%;
+  border: 1px solid #304758;
+  border-radius: 9px;
+  padding: 1em;
+}
+.input-label {
+  padding-bottom: 9px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #6D6E70;
+  padding: 0.5em 1em;
+  border-radius: 8px;
+}
+.date-span {
+  color: #FFF;
+  font-size: 14px;
+  line-height: 19px;
+}
+.date-placeholder {
+  color: #6D6E70;
+  font-size: 14px;
+  font-family: 'Helvetica Neue ';
+  line-height: 19px;
+}
+.calendar {
+  display: block;
+  position: absolute;
+  left: 30vw;
+  top: 30vh;
+  z-index: 10000;
+}
+.message-container {
+  padding-bottom: 20px;
+}
+.dropdown {
+  width: 20%;
+  height: 41px;
+}
+.ml-4 {
+  margin-left: 4px;
+}

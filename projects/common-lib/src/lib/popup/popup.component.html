@@ -1,45 +1,41 @@
-<div style="color: white;" [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper">
+<div  [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
   <div class="roles-select-header">
-    <div style="display: flex;">
+    <div class="roles-container">
       <div (click)="onClose()" *ngIf="!showLoading">
-        <!-- <mat-icon>close</mat-icon> -->
-        <img src="assets/img/delete.svg" alt="Cancel Icon"
-          style="height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;" />
+        <!-- <mat-icon>close</mat-icon> --> 
+        <img src="assets/img/delete.svg" alt="Cancel Icon" class="img-class"
+          />
       </div>
     </div>
   </div>
-  <div style="color: white;" class="roles-select-body">
-    <div style="overflow: hidden;
-    align-items: center;
-    padding-bottom: 22px;
-    white-space: nowrap;
-    text-overflow: ellipsis;color: #f7a700;" >
+  <div  class="roles-select-body color-class">
+    <div class="roles-content" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
-      <span style="font-family: 'Helvetica Neue';" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
+      <span class="span-content" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
       title="{{ title }}">{{
         title
         }}</span>
     </div>
     <div *ngIf="showLoading">
-      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
+      <small class="small-content">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
-        <progress id="progressBar" max="100" value="60" style="width: 100%;"></progress>
+        <progress id="progressBar" max="100" value="60"  class="w-100"></progress>
       </div>
     </div>
     <div *ngIf="showCompleted">
-      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
+      <small class="small-content">{{ progressTitle }}</small>
       <div id="disabledBackgroundContainer">
-        <progress id="progressBar" max="100" value="100" style="width: 100%;"></progress>
+        <progress id="progressBar" max="100" value="100" class="w-100"></progress>
       </div>
     </div>
 
     <div *ngIf="showLExecuteCommand">
-      <small style="color: #2695DF; font-size: 9px;font-family: 'Helvetica Neue';">{{ progressTitle }}</small>
+      <small class="small-content">{{ progressTitle }}</small>
       <div>
         <form class="login-form">
           <mat-form-field>
             <label for="selectCommand" class="form-label">Select Command</label>
-            <input matInput style="cursor: none;" id="selectCommand" type="text" class="form-control"
+            <input matInput  id="selectCommand" type="text" class="form-control input-class"
               name="select command" placeholder="Select Command" disabled [(ngModel)]="executeCommandData.command"
               id="command" autocomplete="off">
           </mat-form-field>
@@ -52,8 +48,7 @@
               </mat-option>
             </mat-select> -->
             <label for="hc" class="form-label">Hardware Component</label>
-            <select style="background-color: transparent;
-    color: white;" id="hc" name="hc" class="form-control" [(ngModel)]="executeCommandData.hardwareComponent">
+            <select  id="hc" name="hc" class="form-control select-content" [(ngModel)]="executeCommandData.hardwareComponent">
               <option *ngFor="let one of hardwareComponents" [value]="one">{{one}}</option>
             </select>
           </mat-form-field>
@@ -69,10 +64,10 @@
     </div>
 
     <p class="popup-description">{{ description }}</p>
-    <div style="text-align: right;" *ngIf="showConfirm">
-      <div style="display: inline-block;">
+    <div class="align-item" *ngIf="showConfirm">
+      <div class="sm-div">
           <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-          <app-button style="margin-left: 10px;" (click)="onconfirmClicked()">Confirm</app-button>
+          <app-button class="lf-10" (click)="onconfirmClicked()">Confirm</app-button>
       </div>
   </div>
   </div>

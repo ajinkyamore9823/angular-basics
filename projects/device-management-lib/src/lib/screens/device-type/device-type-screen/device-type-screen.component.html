@@ -1,48 +1,47 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Type Management" id="setPgeWdt"
   breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
-  <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;" [ngStyle]="">
+  <div class="row-container" [ngStyle]="">
     <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
-    <div style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-      <app-button *ngIf="showNewDeviceButton" style="margin-left: 10px;" (click)="onCreateClicked()">New Device Type</app-button>
-      <app-button *ngIf="showEditDeviceButton" style="margin-left: 10px;" (click)="onEditClicked()">Edit Device Type</app-button>
+    <div class="nd-row-px">
+      <app-button *ngIf="showNewDeviceButton" class="nd-btn"  (click)="onCreateClicked()">New Device Type</app-button>
+      <app-button *ngIf="showEditDeviceButton" class="nd-btn"  (click)="onEditClicked()">Edit Device Type</app-button>
     </div>
     <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
   </div>
 
-    <div class="row"
-      style=" border-radius: 8px;height: 64px;margin-left: 0.5px; width: 100%; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);margin-top: 15px;">
-      <div class="col" style="border-right: 1px solid #4E5458;height: 64px;">
-        <p class="m-0 pt-1"><label for="inputPassword5" style="white-space: nowrap;padding-top: 4px;"
-            class="form-label upper-card-labels">Device Type Name</label></p>
+    <div class="row row-sx">
+      <div class="col col-xs">
+        <p class="m-0 pt-1"><label for="inputPassword5"
+            class="form-label upper-card-labels lb">Device Type Name</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceTypeName}}">
           {{selectedDevice?.deviceTypeName}}</p>
       </div>
-      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
-        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
-            class="form-label upper-card-labels">Device Type</label></p>
+      <div class="col md-col">
+        <p class="m-0 pt-1 "><label for="inputPassword5"
+            class="form-label upper-card-labels lb">Device Type</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.deviceType}}</p>
       </div>
-      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
-        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5"
-            class="form-label upper-card-labels">Acronym</label></p>
+      <div class="col md-col" >
+        <p class="m-0 pt-1"><label for="inputPassword5"
+            class="form-label upper-card-labels lb">Acronym</label></p>
         <p class="upper-card-text2 bindWordForAsgnDvce" title="{{selectedDevice?.acronym}}">
           {{selectedDevice?.acronym == null ? '-' : selectedDevice?.acronym}}</p>
 
   
       </div>
-      <div class="col" style="border-right: 1px solid #4E5458; height: 64px;">
-        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">Protocol</label></p>
+      <div class="col md-col">
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels lb">Protocol</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.protocolSupport?.protocolName}}</p>
        <ng-container *hasPermission="viewPermission">
-        <h3 class="col-md-2" style="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">View Devices</h3>
+        <h3 class="col-md-2 h3" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">View Devices</h3>
        </ng-container>
      
       </div>
-      <!-- <div class="col-xs-12 col" style="height: 64px;">
-        <p class="m-0 pt-1"><label style="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">OTA Type</label></p>
+      <!-- <div class="col-xs-12 col" st="height: 64px;">
+        <p class="m-0 pt-1"><label st="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">OTA Type</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.otaType?.otaTypeName}}</p>
-        <h3 class="col-md-2" style="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices</h3>
+        <h3 class="col-md-2" st="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices</h3>
       </div> -->
       <div class="col-md-12">
         <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
@@ -51,20 +50,21 @@
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count" >
-                  <span class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{deviceCount}} Devices Found</span>                                
+                  <span class="toolbar-filler md-span"> {{deviceCount}} Devices Found</span>                                
                  <button mat-icon-button (click)=
                                           "snav.toggle(); clearSearchText(); searchInput.value=''"                                           
-                                           class="mat-icon-button sidenav-toggle-button"                                    
+                                           class="mat-icon-button sidenav-toggle-button btn1"                                    
                                           [hidden]="!snav.opened"                                        
-                                          style="float: right; top: 0;margin-bottom: 6px;"
+                                         
                                           >
                                           
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                   </button>                   
                 </div>
                 <mat-divider></mat-divider>
-                <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
-                  <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
+                <div class="row-sm">
+                  <div class="search-wrapper search-wrp"
+                  >
                               <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
@@ -72,11 +72,12 @@
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                   </div>
                 </div>
-                <div class="row" id="test2" style="overflow-x: hidden;overflow-y: auto; width: 100%; max-height: 100vh;padding: 22px 20px">
-                  <div *ngFor="let one of selectedDevicesView" style="height: fit-content; " class="col-md-3 mt-2 mb-2">
+                <div class="row row-test" id="test2">
+                  <div *ngFor="let one of selectedDevicesView" 
+                   class="col-md-3 mt-2 mb-2 mb-0">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0" style=" font-family: 'Helvetica Neue';">No data available.</span>
+                  <span *ngIf="deviceCount == 0" class="no-record">No data available.</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -87,18 +88,15 @@
             position="end" class="row">
             <mat-nav-list>
               <div id="test2">
-                <div class="devices-count" style="
-                display: flex;
-                justify-content: space-between;
-            ">
-                  <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';"> {{totalFiles}} File{{totalFiles > 1 ?'s':''}} Found</h2>
-                  <button mat-icon-button (click)="snav1.toggle()" class="mat-icon-button sidenav-toggle-button"
-                    [hidden]="!snav1.opened" style="float: right; top: 0;margin-bottom: 6px;">
+                <div class="devices-count md-count" >
+                  <h2 class="toolbar-filler h2" > {{totalFiles}} File{{totalFiles > 1 ?'s':''}} Found</h2>
+                  <button mat-icon-button (click)="snav1.toggle()" class="mat-icon-button sidenav-toggle-button btn2"
+                    [hidden]="!snav1.opened">
                     <mat-icon aria-label="Menu" class="material-icons" (click)="IslatestView(componentSelected);">close</mat-icon>
                   </button>
                 </div>
-                <div style="display: inline-flex; width: 100%;padding: 0px 22px;">
-                  <div class="search-wrapper" style="height: 39px;width: 100% !important;margin-top: 10px;">
+                <div  class="row-container1">
+                  <div class="search-wrapper md-search">
                     <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile"
                       (ngModelChange)="
                         updateSelectedSearchModel($event)
@@ -117,9 +115,9 @@
       </div>
     </div>
     <div class="py-3">
-      <div style="border-radius: 8px; background-color: rgba(41,61,74,0.46); box-shadow: 0 1px 4px 0 rgba(0,0,0,0.2);">
+      <div class="xm-container" >
         <div class="p-4">
-          <div id="testTabStyle" style="display: flex;padding-left: 0%;padding-top: 3%;padding-bottom: 3%;padding-right: 0%;">
+          <div class="test-style" id="testTabStyle" >
             <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"
               [events]="eventsSubject.asObservable()"></app-scrollabel-tabs>
           </div>
@@ -137,10 +135,10 @@
                 FILES</button>
             </div> -->
             <div>
-              <button class="button" style="width:210.75px !important ;font-family: 'Helvetica Neue';font-size: 16px;" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
+              <button class="button btn3" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">VIEW PREVIOUS
                 FILES</button>
             </div>
-            <div class="upload" style="font-family: 'Helvetica Neue';font-size: 16px;" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
+            <div class="upload div-upload" *ngIf="activeTab !== 'Software Components' && activeTab !== 'Writeback Commands'"><button class="button" (click)="onUploadClicked()">+ UPLOAD NEW FILE</button></div>
           </div>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
@@ -149,8 +147,8 @@
               </p>
             </div>
             <div>
-              <div class="text-center drag-area" (click)="onUploadClicked()"
-                style="background: rgba(0,84,143,0.16); cursor: pointer; padding: 10%; border: dotted #57627B 2px;border-radius: 4px;">
+              <div class="text-center drag-area text-item" (click)="onUploadClicked()"
+               >
                 <div class="mb-4">
                   <img src="assets/img/upload-cloud2.svg">
                 </div>
@@ -168,12 +166,8 @@
             </div>
           </ng-template>
           <!-- *ngIf="PAGES > 1 && searchModel == ''" -->
-          <div class="px-3"  style="
-          display: flex;
-          width: 100%;
-          justify-content: flex-end;
-      ">
-            <pagination style="margin:0" *ngIf="PAGES > 1" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+          <div class="px-3 row-px"  >
+            <pagination class="pag"  *ngIf="PAGES > 1" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
             </pagination>
           </div>
         </div>

@@ -1,0 +1,15 @@
+.table-css {
+    margin: 2em 0;max-height: 500px;
+}
+
+.cell-css {
+    flex: 0 0 100%;width: 100%;padding: 0;display: flex;
+}
+
+.wd-100 {
+    width: 100%;
+}
+
+.row-css {
+    background-color: rgba(161,176,186);
+}

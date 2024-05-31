@@ -1,3 +1,37 @@
+.card {
+    position: relative;
+    border: solid 1px#009AFF;
+    border-radius: 20px; 
+    background-color: #202E38; 
+    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    padding: 1em 0px;
+    color: #FFF; 
+    position: relative;
+}
+.container {
+    width: 410px;
+    height: 129px;
+    text-align: center;
+    margin-bottom: 0px !important;
+}
+.success-icon {
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+}
+.message-container {
+    margin-top: 0px !important;
+    text-align: center;
+    margin-bottom: 9px;
+}
+.message-text {
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 23px;
+}
+
 .label{
     font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
 }

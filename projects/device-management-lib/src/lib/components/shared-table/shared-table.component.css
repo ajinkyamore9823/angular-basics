@@ -37,3 +37,79 @@ mat-footer-cell:last-child {
   border-radius: 80px;
   border: 1.5px solid #6A7987;
 }
+.mat-table-container {
+  max-height: 500px;
+}
+
+.mat_header_cell {
+  color: #FFFFFF;
+  font-family: 'Helvetica Neue Medium';
+  font-size: 12px;
+  letter-spacing: 0.42px;
+  line-height: 15px;
+}
+
+.mat_cell {
+  font-size: 16px;
+  color: #DADDE0;
+  font-family: 'Roboto';
+}
+
+.mat_icon {
+  color: #6A7987;
+}
+
+.expand-details-cell {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 0;
+}
+
+.example-element-detail {
+  width: 100%;
+  background: rgba(0, 169, 255, 0.06);
+  margin: 1em 0em;
+  border-radius: 8px;
+}
+
+.scrollable-tab-div {
+  display: flex;
+  padding: 3%;
+  justify-content: left;
+}
+
+.update-tab-container,
+.software-tab-container {
+  max-height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.step-name {
+  font-family: 'Roboto Bold';
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 0.5%;
+}
+
+.step-description {
+  font-family: Roboto;
+  font-size: 14px;
+  margin-top: 1%;
+}
+
+.mat_header_row {
+  background: #004373;
+  margin: 1em;
+  border-bottom: none;
+  font-size: 18px;
+  border-radius: 5px;
+}
+
+.mat-row-m-10 {
+  margin: 10px;
+}
+
+.mat-row-two {
+  margin: 1em;
+}
