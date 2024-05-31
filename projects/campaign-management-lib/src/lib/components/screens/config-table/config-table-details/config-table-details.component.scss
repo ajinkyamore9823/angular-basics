@@ -1,22 +1,39 @@
-.pz-1{
+.pz-1 {
     position: relative;
 }
-.pz{
-position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;
+
+.pz {
+    position: sticky;
+    top: 0vh;
+    background-color: #1f2327;
+    z-index: 10000;
 }
-.row-upload{
-    position: absolute;right: 0;z-index: 10000; margin: 0 10px;top: 0.5em;
+
+.row-upload {
+    position: absolute;
+    right: 0;
+    z-index: 10000;
+    margin: 0 10px;
+    top: 0.5em;
 }
-.btn-class{
+
+.btn-class {
     margin-left: 10px;
 }
-.tabs-class{
-    display: block;margin: 0 10px;
+
+.tabs-class {
+    display: block;
+    margin: 0 10px;
 
 }
-.rows-content{
-    background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;
+
+.rows-content {
+    background-color: rgba(41, 61, 74, 0.46);
+    border-radius: 8px;
+    margin: 1em;
+    overflow: auto;
 }
-.no-record{
+
+.no-record {
     align-content: center;
 }
