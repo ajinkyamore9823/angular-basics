@@ -1,3 +1,5 @@
+@import '../../../../../../projects/CubicDMSPortal/src/assets/kamp-theme-folder/kamp-theme-variable.scss';
+
 *:not(mat-icon) {
   font-family: "Work Sans";
 }
@@ -9,7 +11,7 @@
     position: sticky;
     top: 0px;
     right: 0px;
-    background-color: #1f2327;
+    background-color: $application-background-color-1;
     z-index: 10000;
 
     .back-btn,
