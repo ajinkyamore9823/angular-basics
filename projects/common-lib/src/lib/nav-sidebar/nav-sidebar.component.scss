@@ -8,7 +8,7 @@
 .nav-sidebar {
   width: 67px;
   // max-width: 67px;
-  background-color: var(--brand-dark);
+  background-color: $application-background-color-layer-1;
   height: 100%;
   // width: 100%;
   color: var(--white);
@@ -254,7 +254,7 @@ a:hover {
   }
 
   ::ng-deep .mat-drawer-inner-container {
-    background-color: var(--brand-dark);
+    background-color: $application-background-color-layer-1;
     color: #fff;
     min-width: 67px;
     overflow-y: auto !important;
