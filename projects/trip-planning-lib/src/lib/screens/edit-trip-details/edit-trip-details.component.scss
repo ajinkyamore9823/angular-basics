@@ -690,14 +690,14 @@ th.mat-header-cell {
 }
 
 ::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
+  border-color: 1px solidvar(--application-primary-color) !important;
+  background-color: 1px solidvar(--application-primary-color) !important;
 }
 
 
 ::ng-deep .form-check-input:checked {
-  background-color: #FFAD09;
-  border-color: #FFAD09;
+  background-color: 1px solidvar(--application-primary-color);
+  border-color: 1px solidvar(--application-primary-color);
 }
 
 ::ng-deep .form-check-input {
