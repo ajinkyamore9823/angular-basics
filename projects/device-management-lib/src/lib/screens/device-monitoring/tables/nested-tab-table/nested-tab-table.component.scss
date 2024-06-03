@@ -204,7 +204,7 @@
  }
 
  .mat-header-row-class{
-  background: #004373; 
+  background: var(--application-table-header-background); 
   margin: 1em; 
   border-bottom: none; 
   font-size: 18px;
