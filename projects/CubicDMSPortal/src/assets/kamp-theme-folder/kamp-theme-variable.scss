@@ -2,7 +2,7 @@
   --application-primary-color: #c1d82f;
   --application-background-color-layer-1: #16191C; //Done
   --application-background-color-layer-2: #1f2327; //Done
-  --application-background-color-layer-3: rgba(41, 61, 74, 0.46);
+  --application-background-color-layer-3: rgba(41, 61, 74, 0.46); //Done
   --application-background-color-layer-4: #293746;
   
   --application-content-section-header-background: rgba(97, 151, 187, 0.5);//Done
@@ -54,7 +54,7 @@
 
   // TO-DO - 
   // 1) var(--yellow) color need to be replaced with --application-primary-color
-  // 2) #f7a700 color need to be replaced with --application-primary-color
+  // 2)var(--application-primary-color); color need to be replaced with --application-primary-color
   // 3) #FFAD09 color need to be replaced with --application-primary-color
 
   // select document / upload document section
