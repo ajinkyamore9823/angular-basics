@@ -48,7 +48,7 @@ input:disabled,
 }
 
 ::ng-deep .blue-btn {
-  background: #2695DF;
+  background: var(--primary-button-background);
   border-radius: 8px;
   font-size: 16px;
   min-width: auto;

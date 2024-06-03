@@ -634,7 +634,7 @@ LI {
         margin-left: 10px; font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;
     }
     .custom-btns {
-        margin-left: 10px; background-color: #2695DF;font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;
+        margin-left: 10px; background-color: var(--primary-button-background);font-size: 14px;letter-spacing: 0;line-height: 36px;padding: 0 16px;cursor: pointer;
     }
     
 }
@@ -815,8 +815,7 @@ LI {
 
 .map-unmap-btn {
     margin-left: 10px;
-    background-color: #2695DF;
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 36px;

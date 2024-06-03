@@ -127,7 +127,7 @@
 //   }
   
 //   ::ng-deep .blue-btn {
-//     background: #2695DF;
+//     background: var(--primary-button-background);
 //     border-radius: 8px;
 //     font-size: 16px;
 //     font-family: 'Helvetica Neue';
@@ -272,7 +272,7 @@
 //   }
   
 //   ::ng-deep .blue-btn {
-//     background: #2695DF;
+//     background: var(--primary-button-background);
 //     border-radius: 8px;
 //     font-size: 16px;
 //     font-family: 'Helvetica Neue';
@@ -309,7 +309,7 @@
 //   }
   
 //   .btn-primary {
-//     background: #2695DF;
+//     background: var(--primary-button-background);
 //     border: solid 1px #2695DF;
 //     border-radius: 8px;
 //     font-size: 16px;

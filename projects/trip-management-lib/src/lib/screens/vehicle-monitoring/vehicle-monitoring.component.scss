@@ -942,7 +942,7 @@ button>span {
   line-height: 19px;
   border-radius: 4px;
   min-width: 140px !important;
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
   padding: 10px 30px;
   text-transform: uppercase;
 }

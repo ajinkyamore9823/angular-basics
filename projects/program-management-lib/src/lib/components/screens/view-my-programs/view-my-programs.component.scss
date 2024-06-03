@@ -149,7 +149,7 @@ body {
 
   .blue-btn button{
     border-color: #2695DF;
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
     color: #fff;
     width: 100px;
     height: 40px;

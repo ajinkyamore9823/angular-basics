@@ -1085,7 +1085,7 @@ button>span {
   gap: 10px;
   width: 102px;
   height: 25px;
-  background: #2695df;
+  background: var(--primary-button-background);
   border: 1px solid #2695df;
   border-radius: 4px;
   flex: none;

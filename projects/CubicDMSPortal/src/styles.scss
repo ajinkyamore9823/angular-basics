@@ -33,7 +33,7 @@ body {
 .mat-raised-button.mat-primary,
 .mat-fab.mat-primary,
 .mat-mini-fab.mat-primary {
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
 }
 
 .row-sb {
