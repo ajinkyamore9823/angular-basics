@@ -42,7 +42,7 @@ mat-footer-cell:last-child {
 }
 
 .mat_header_cell {
-  color: #FFFFFF;
+  color: var(--application-table-header-text-color);
   font-family: 'Helvetica Neue Medium';
   font-size: 12px;
   letter-spacing: 0.42px;

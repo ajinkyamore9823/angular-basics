@@ -39,7 +39,7 @@ mat-footer-row {
   padding: 0 20px;
 }
 .nd-mat-header-cell{
-  color: #FFFFFF; 
+  color:  var(--application-table-header-text-color); 
   font-family: 'Helvetica Neue Medium'; 
   font-size: 12px; 
   letter-spacing: 0.42px; 
