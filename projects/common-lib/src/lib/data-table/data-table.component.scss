@@ -51,13 +51,13 @@
 }
 
 ::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
+  border-color: var(--application-primary-color) !important;
+  background-color:var(--application-primary-color) !important;
 }
 
 ::ng-deep .form-check-input:checked {
-  background-color: #FFAD09;
-  border-color: #FFAD09;
+  background-color: var(--application-primary-color);
+  border-color:var(--application-primary-color);
 }
 
 ::ng-deep .form-check-input {
