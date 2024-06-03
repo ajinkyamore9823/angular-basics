@@ -120,7 +120,7 @@
     // border: 1px solid var(--yellow);
     padding: 0 !important;
     border-radius: 8px;
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
   
     &::-webkit-scrollbar {
       width: 4px;

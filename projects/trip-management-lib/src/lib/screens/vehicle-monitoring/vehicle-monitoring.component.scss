@@ -1882,7 +1882,7 @@ button>span {
 }
 
 .tab-file-container {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   height: 70%;
   margin-top: 0px;
   position: relative;

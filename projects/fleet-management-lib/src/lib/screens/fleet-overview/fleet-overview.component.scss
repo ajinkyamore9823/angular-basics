@@ -73,7 +73,7 @@
 .alert-box {
   height: 565px !important;
   padding: 1rem;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 5px;
   margin-top: 250px;
   margin-left: 15px;
@@ -170,7 +170,7 @@
 .no-fleet {
   width: 100%;
   height: 100px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 5px;
   display: flex;
   font-size: 20px;

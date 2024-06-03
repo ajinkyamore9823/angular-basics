@@ -90,7 +90,7 @@ body {
 
     .project-container {
       .project-box {
-        background-color: rgba(41, 61, 74, 0.46);
+        background-color: var( --application-background-color-layer-3);
         border-radius: 10px;
         padding: 10px;
 
@@ -144,7 +144,7 @@ body {
   }
 }
 .dashbord-rows {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   margin-top: 2%;
   border-radius: 12px;
 }
