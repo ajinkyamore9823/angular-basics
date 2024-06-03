@@ -5,7 +5,7 @@
   --application-background-color-layer-3: rgba(41, 61, 74, 0.46);
   --application-background-color-layer-4: #293746;
   
-  --application-content-section-header-background: rgba(97, 151, 187, .5);
+  --application-content-section-header-background: rgba(97, 151, 187, 0.5);
   
 
   // table colors
@@ -49,7 +49,8 @@
 
   // input color
   --input-border: #7b7b7b;
-
+  --input-background: transparent;
+  --input-text-color: #fff;
 
   // TO-DO - 
   // 1) var(--yellow) color need to be replaced with --application-primary-color
@@ -57,6 +58,9 @@
   // 3) #FFAD09 color need to be replaced with --application-primary-color
 
   // select document / upload document section
-  --primary-select-file-background-color: rgba(0, 84, 143, 0.16);
+  --primary-select-file-background-color: rgba(0, 84, 143, 0.16); // Done
+
+  // stepper colors
+  --application-stpper-color: #2695DF; // Done
   
 }

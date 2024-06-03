@@ -40,7 +40,7 @@
 }
 
 .upload-area {
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     padding: 10%;
     border-radius: 8px;
     border: dotted #57627B 2px;
@@ -56,7 +56,7 @@
 }
 
 .file-outer-div {
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     padding: 2em 1em;
     border-radius: 8px;
     border: dotted #57627B 2px;

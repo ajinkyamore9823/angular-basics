@@ -17,7 +17,7 @@
 		}
 
 		.hero-drag-area {
-			background: rgba(0, 84, 143, 0.16);
+			background: var(--primary-select-file-background-color);
 			padding: 10px;
 			border: dashed #57627B 2px;
 			border-radius: 10px;
@@ -43,7 +43,7 @@
 		}
 
 		.screenshot-drag-area {
-			background: rgba(0, 84, 143, 0.16);
+			background: var(--primary-select-file-background-color);
 			padding: 10px;
 			border: dashed #57627B 2px;
 			border-radius: 10px;
@@ -70,7 +70,7 @@
 		}
 
 		.add-ss-btn-area {
-			background: rgba(0, 84, 143, 0.16);
+			background: var(--primary-select-file-background-color);
 			padding: 10px;
 			border: dashed #57627B 2px;
 			border-radius: 10px;
@@ -86,7 +86,7 @@
 		}
 
 		.package-drag-area {
-			background: rgba(0, 84, 143, 0.16);
+			background: var(--primary-select-file-background-color);
 			padding: 10px;
 			border: dashed #57627B 2px;
 			border-radius: 10px;
@@ -329,19 +329,19 @@ input:disabled,
 ::ng-deep .mat-step-header .mat-step-icon-state-done,
 .mat-step-header .mat-step-icon-state-edit {
 	background-color: transparent !important;
-	color: #007CBB;
+	color: var(--application-stpper-color);
 
 	+.mat-step-label {
-		color: #007CBB !important;
+		color: var(--application-stpper-color) !important;
 	}
 }
 
 ::ng-deep .mat-step-header .mat-step-icon-selected {
 	background-color: transparent !important;
-	color: #007CBB;
+	color: var(--application-stpper-color);
 
 	+.mat-step-label {
-		color: #007CBB !important;
+		color: var(--application-stpper-color) !important;
 	}
 }
 

@@ -35,7 +35,7 @@
     height: 40px;
     width: 40px;
     border-radius: 1000px;
-    background-color: var(--yellow);
+    background-color:var(--application-primary-color);
     // display: inline-block;
     text-align: center;
   }
@@ -46,7 +46,7 @@
   }
   
   .alt-content {
-    border: 1px solid var(--yellow);
+    border: 1px solid var(--application-primary-color);
     padding: 0px !important;
     margin: 2em;
     border-radius: 8px;
@@ -94,7 +94,7 @@
   }
   
   ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-    color: var(--yellow) !important;
+    color:var(--application-primary-color) !important;
   }
   
   ::ng-deep .mat-tab-header {
@@ -104,7 +104,7 @@
   
   ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
   .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-    background-color: var(--yellow);
+    background-color: var(--application-primary-color);
   }
   
   ::ng-deep .mat-ink-bar {

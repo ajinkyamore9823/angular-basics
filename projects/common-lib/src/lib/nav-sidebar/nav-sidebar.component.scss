@@ -62,7 +62,7 @@
 }
 
 ::ng-deep .mat-tooltip {
-  border: 1px solid var(--yellow);
+  border: 1px solid var(--application-primary-color);
   border-radius: 4px;
   background-color: var(--application-background-color-layer-1);
   font-size: 18px;
@@ -161,7 +161,7 @@ a:hover {
     a:hover div {
       padding: 10px 10px;
       margin-bottom: 10px;
-      background-color: rgba(97, 151, 187, 0.5);
+      background-color: var(--application-content-section-header-background);
       border-radius: 5px;
     }
   }
