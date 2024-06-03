@@ -41,7 +41,7 @@
                 margin: 10px 4em;
 
                 .inner-drop-div {
-                    background: rgba(0, 84, 143, 0.16);
+                    background: var(--primary-select-file-background-color);
                     padding: 10%;
                     border-radius: 8px;
                     border: dotted #57627B 2px;
@@ -54,7 +54,7 @@
         }
 
         .inner-header-div {
-            background: rgba(0, 84, 143, 0.16);
+            background: var(--primary-select-file-background-color);
             padding: 2em 1em;
             border-radius: 8px;
             border: dotted #57627B 2px;

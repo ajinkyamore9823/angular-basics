@@ -254,7 +254,7 @@ input:disabled,
 }
 
 .select-document {
-	background: rgba(0, 84, 143, 0.16);
+	background: var(--primary-select-file-background-color);
 	padding: 10px;
 	border: dashed #57627B 2px;
 	border-radius: 10px;

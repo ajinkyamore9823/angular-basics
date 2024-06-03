@@ -11,7 +11,7 @@
 }
 
 .text-center-1 {
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     padding: 10%;
     border: dotted #57627B 2px;
 }
@@ -50,7 +50,7 @@
 .tx-1 {
     padding: 10%;
     height: 100%;
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     border: dotted #57627B 2px;
     min-height: 500px;
     display: flex;
