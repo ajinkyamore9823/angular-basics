@@ -27,6 +27,12 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   DEVICE_TYPE_NAME = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_NAME';
   DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE';
   ACRONYM = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.ACRONYM';
+  DEVICE_TYPE_UPDATED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_UPDATED';
+  DEVICE_TYPE_UPDATED_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_UPDATED_SUCCESS';
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.NOT_HAVE_PERMISSION';
+  FAILED_TO_UPDATE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE';
+  FAILED_TO_UPDATE_DESC = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE_DESC';
 
   deviceTypeValue: any;
   deviceTypeIdValue: any;
@@ -97,6 +103,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     const updated_device_type_name = this.translateService.instant(this.DEVICE_TYPE_NAME);
     const updated_device_type = this.translateService.instant(this.DEVICE_TYPE);
     const updated_acronym = this.translateService.instant(this.ACRONYM);
+    const updated_device_type_updated = this.translateService.instant(this.DEVICE_TYPE_UPDATED);
+    const updated_device_type_updated_success = this.translateService.instant(this.DEVICE_TYPE_UPDATED_SUCCESS);
+
 
     this.updateData.deviceType = this.getformControls().deviceType.value;
     this.updateData.deviceTypeName = this.getformControls().deviceTypeName.value;
@@ -146,9 +155,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
 
       this.deviceTypeController.updateDeviceTypeUsingPUT(this.selectedDeviceTypeId, params).subscribe((resp) => {
         this.intercom.publish('selectedDevice', resp);
-        let title = "Device Type Updated";
-        let desc = `Device Type updated successfully`;
-        this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster(updated_device_type_updated, updated_device_type_updated_success, TOASTER_TYPES.SUCCESS);
         this.onCancel();
       }, (err) => {
         let title = err?.error?.status;
@@ -157,11 +164,11 @@ export class EditDeviceTypeScreenComponent implements OnInit {
           this.intercom.showToaster(updated_error_title, updated_device_type_id_not_found, TOASTER_TYPES.ERROR);
         }
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         } if (err.status === 417) {
-          title = "Failed to update device type";
-          desc = "The device type is currently being used for onboarded devices."
+          title = this.translateService.instant(this.FAILED_TO_UPDATE);
+          desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
         }
         this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       });

@@ -248,7 +248,13 @@
         "CANCLE": "Cancelar",
         "FAILED_TO_UPDATE_DEVICE_TYPE": "Error al actualizar el tipo de dispositivo",
         "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "Este tipo de dispositivo está asociado con un dispositivo registrado.",
-        "DEVICE_TYPE_ID_NOT_FOUND": "ID de Tipo de Dispositivo No Encontrado"
+        "DEVICE_TYPE_ID_NOT_FOUND": "ID de Tipo de Dispositivo No Encontrado",
+        "DEVICE_TYPE_UPDATED": "Device Type Updated",
+        "DEVICE_TYPE_UPDATED_SUCCESS": "Device Type updated successfully",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
+        "FAILED_TO_UPDATE": "Failed to update device type",
+        "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices."
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Subir un archivo adjunto",

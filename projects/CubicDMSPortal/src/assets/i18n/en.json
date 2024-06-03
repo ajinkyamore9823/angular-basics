@@ -248,7 +248,13 @@
         "CANCLE": "Cancel",
         "FAILED_TO_UPDATE_DEVICE_TYPE": "Failed to update device type",
         "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "This device type is associated with onboarded device.",
-        "DEVICE_TYPE_ID_NOT_FOUND": "Device Type Id Not Found"
+        "DEVICE_TYPE_ID_NOT_FOUND": "Device Type Id Not Found",
+        "DEVICE_TYPE_UPDATED": "Device Type Updated",
+        "DEVICE_TYPE_UPDATED_SUCCESS": "Device Type updated successfully",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
+        "FAILED_TO_UPDATE": "Failed to update device type",
+        "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices."
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -269,7 +275,8 @@
         "DDVERSION": "DDVERSION",
         "DEVICE_TYPE": "DEVICE TYPE",
         "VERSION_NUMBER": "VERSION NUMBER",
-        "FILE_NAME": "FILE NAME"
+        "FILE_NAME": "FILE NAME",
+        "COLLECTION_NAME": "COLLECTION NAME"
       },
       "HARDWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
