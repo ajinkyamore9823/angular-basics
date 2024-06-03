@@ -170,14 +170,14 @@
 }
 
 ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
+  border: 1px solid var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-header-cell {
