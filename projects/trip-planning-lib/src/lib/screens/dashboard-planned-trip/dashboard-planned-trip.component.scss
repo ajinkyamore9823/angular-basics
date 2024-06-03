@@ -634,8 +634,8 @@
 
 // .delete-checkbox{
 //   ::ng-deep input[type=checkbox]:checked {
-//   border-color: #FFAD09 !important;
-//   background-color: #FFAD09 !important;
+//   border-color: 1px solidvar(--application-primary-color) !important;
+//   background-color: 1px solidvar(--application-primary-color) !important;
 // }
 
 // }
@@ -677,8 +677,8 @@
 
 .checkbox{
 ::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
+  border-color: 1px solidvar(--application-primary-color) !important;
+  background-color: 1px solidvar(--application-primary-color) !important;
 }
 
  /* Apply background color to the checkbox when checked */
