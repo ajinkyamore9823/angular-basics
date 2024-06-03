@@ -148,7 +148,7 @@ mat-column-firstColumn {
   }
 
   .package-cell-div-label {
-    color: #FFFFFF;
+    color: var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -166,7 +166,7 @@ mat-column-firstColumn {
   }
 
   .package-effective-date {
-    color: #FFFFFF;
+    color: var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;

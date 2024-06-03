@@ -207,7 +207,8 @@
   
   //table CSS
   :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
     border-radius: 8px !important;
     padding-left: 0 !important;
     padding-right: 0 !important;

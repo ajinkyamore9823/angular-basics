@@ -423,7 +423,7 @@ tr.example-detail-row {
 .mat-cell-1 {
   align-items: initial;
   font-size: 16px;
-  color: #DADDE0;
+  color: var(--application-table-content-text-color);
   font-family: 'Helvetica Neue';
   padding: 10px;
   position: relative;
