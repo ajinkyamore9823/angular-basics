@@ -118,7 +118,21 @@
       "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privilages",
       "NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER": "No roles found for the selected customer",
       "CREATE_ROLE": "Create Role",
-      "EDIT_ROLE": "Edit Role"
+      "EDIT_ROLE": "Edit Role",
+      "ERROR": "Error",
+      "NO_ROLE_AVAILABLE": "No role available to edit",
+      "NO_ROLES": "No Roles Available",
+      "NO_ROLES_ASSOCIATED": "There are no roles associated with the selected customer.",
+      "FAILED_TO_GET_ROLES": "Failed to get all roles",
+      "NOT_POSSIBLE": "It was not possible to upload this file at moment please try again later.",
+      "ACCESS_DENIED": "Access Denied",
+      "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
+      "CONFIRM_ROLE_DELETION": "Confirm Role Deletion",
+      "DO_U_WANT_PROCEED": "Do you want to proceed with deletion of role: {{roleName}}?",
+      "ROLE_DELETION": "Role Deletion",
+      "DELETION_SUCCESS": "Role successfully deleted",
+      "FAILED_TO_DELETE_ROLE": "Failed to delete role: {{roleName}}",
+      "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -129,7 +143,23 @@
       "CREATE_ROLE": "Create Role",
       "CANCEL": "Cancel",
       "NEW_ROLE": "New Role",
-      "EDIT_ROLE": "Edit Role"
+      "EDIT_ROLE": "Edit Role",
+      "ENTER_NEW_ROLE": "Enter New Role Name",
+      "EXISTING_ROLES": "Existing Roles",
+      "PLEASE_FILL_DETAILS": "Please fill missing details",
+      "PLEASE_FILL_INFO_FOR": "Please fill information for Role Name",
+      "PLEASE_WAIT": "Please wait",
+      "CREATING_NEW_ROLE": "Creating new role !",
+      "ERROR_IN_ROLE_CREATION": "Error in role creation",
+      "NO_PERMISSION": "No permission selected for creating a role.",
+      "SUCCESS": "Success",
+      "ROLE_CREATED": "Role created successfully !",
+      "FAILED": "Failed to create role",
+      "FAILED_MESSAGE": "There is an error while creating role, please try again later.",
+      "ACCESS_DENIED": "Access Denied",
+      "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
+      "ROLE_EXIST": "Role Name Already Exists",
+      "ROLE_EXIST_DESC": "Current Role Name Already Exists"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -141,7 +171,15 @@
       "CANCEL": "Cancel",
       "EDIT_ROLE": "Edit Role",
       "UNABLE_TO_CREATE_NEW_ROLE": "Unable to create new role",
-      "ROLE_NAME_EXISTS": "Role Name Already exists !!"
+      "ROLE_NAME_EXISTS": "Role Name Already exists !!",
+      "ERROR_IN_ROLE_UPDATE": "Error in role update",
+      "NO_PERMISSION": "No permission selected for updating a role.",
+      "ROLE_UPDATED": "Role updated",
+      "ROLE_UPDATED_DESC": "Role has been updated",
+      "SUCCESS": "Success",
+      "ROLE_UPDATED_SUCCESS": "Role updated successfully !",
+      "FAILED_TO_UPDATE": "Failed to update role.",
+      "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later."
     }
   },
   "DEVICE_MANAEMENT": {

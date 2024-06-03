@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
+import { TranslateService } from "@ngx-translate/core";
 import { UserResourceService, AccountResourceService} from "api-lib";
 import {
   IntercomService,
@@ -18,6 +19,14 @@ import { Subscription } from "rxjs";
   styleUrls: ["./role-privileges-screen.component.scss"],
 })
 export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
+
+  ERROR = 'ROLE_MANAGEMENT.DASHBOARD.ERROR';
+  NO_ROLE_AVAILABLE = 'ROLE_MANAGEMENT.DASHBOARD.NO_ROLE_AVAILABLE';
+  FAILED_TO_GET_ROLES = 'ROLE_MANAGEMENT.DASHBOARD.FAILED_TO_GET_ROLES';
+  NOT_POSSIBLE = 'ROLE_MANAGEMENT.DASHBOARD.NOT_POSSIBLE';
+  ACCESS_DENIED = 'ROLE_MANAGEMENT.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROLE_MANAGEMENT.DASHBOARD.NOT_HAVE_PERMISSION';
+
   tabs = [];
   roleInfo: any;
   selectedRole: any;
@@ -58,7 +67,8 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
     private userService: UserResourceService,
     private dialog: MatDialog,
     private accountResourceService: AccountResourceService,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private translateService: TranslateService
   ) {}
 
   ngOnDestroy(): void {
@@ -132,8 +142,8 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
           this.selectedRole = null;
           const noRolesPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: "No Roles Available",
-              description: "There are no roles associated with the selected customer.",
+              title: "ROLE_MANAGEMENT.DASHBOARD.NO_ROLES",
+              description: "ROLE_MANAGEMENT.DASHBOARD.NO_ROLES_ASSOCIATED",
               type: "WARNING",
             },
           });
@@ -142,13 +152,11 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
       (err) => {
         // Existing error handling code
         if (err) {
-          let title = "Failed to get all roles";
-          let desc =
-            "It was not possible to upload this file at moment please try again later.";
+          let title = this.translateService.instant(this.FAILED_TO_GET_ROLES);
+          let desc = this.translateService.instant(this.NOT_POSSIBLE);
           if (err.status === 403) {
-            title = "Access Denied";
-            desc =
-              "Your current role doesn't have permission to perform the respective role please contact the administrator";
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc =this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
@@ -183,12 +191,15 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onEditClicked() {
+    const updated_error =  this.translateService.instant(this.ERROR);
+    const updated_no_role_available =  this.translateService.instant(this.NO_ROLE_AVAILABLE);
+
     if (this.selectedRole?.id) {
       this.router.navigateByUrl("/screens/role-mgmt/edit-role");
     } else {
       this.intercom.showToaster(
-        "Error",
-        "No role available to edit",
+        updated_error,
+        updated_no_role_available,
         TOASTER_TYPES.ERROR
       );
     }
@@ -225,11 +236,15 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onRoleDelete(item: any) {
+    const roleName = item.name;
+    const translatedDescription = this.translateService.instant(
+      'ROLE_MANAGEMENT.DASHBOARD.DO_U_WANT_PROCEED',
+      { roleName }
+    );
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Role Deletion",
-        description:
-          "Do you want to proceed with deletion of role: " + item.name + " ?",
+        title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
+        description: translatedDescription,
         progressTitle: "",
         showLoading: false,
         showCompleted: false,
@@ -243,8 +258,8 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
           (data) => {
             const deletePopup = this.dialog.open(PopupComponent, {
               data: {
-                title: "Role Deletion",
-                description: "Role successfully deleted",
+                title: "ROLE_MANAGEMENT.DASHBOARD.ROLE_DELETION",
+                description: "ROLE_MANAGEMENT.DASHBOARD.DELETION_SUCCESS",
                 progressTitle: "",
                 showLoading: false,
                 showCompleted: false,
@@ -257,21 +272,20 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
             });
           },
           (error) => {
-            let message = "Failed to delete role: " + item.name;
-
+            let message = this.translateService.instant('ROLE_MANAGEMENT.DASHBOARD.FAILED_TO_DELETE_ROLE', { roleName });
+            
             let count = error.error.detail.match(/\d+/);
-
             if (count != null) {
-              message =
-                message +
-                " as its is asscociated with " +
-                count[0] +
-                "".concat(count[0] > 1 ? " users" : " user");
+              const userText = this.translateService.instant('ROLE_MANAGEMENT.DASHBOARD.ASSOCIATED_USERS', {
+                count: count[0],
+                userText: count[0] > 1 ? "users" : "user"
+              });
+              message = message + userText;
             }
 
             const deletePopup = this.dialog.open(PopupComponent, {
               data: {
-                title: "Role Deletion",
+                title: "ROLE_MANAGEMENT.DASHBOARD.ROLE_DELETION",
                 description: message,
                 progressTitle: "",
                 showLoading: false,

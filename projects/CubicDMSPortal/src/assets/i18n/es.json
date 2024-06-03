@@ -118,7 +118,21 @@
       "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Gestión de Roles > Privilegios de Rol",
       "NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER": "No se encontraron roles para el cliente seleccionado",
       "CREATE_ROLE": "Crear Rol",
-      "EDIT_ROLE": "Editar Rol"
+      "EDIT_ROLE": "Editar Rol",
+      "ERROR": "Error",
+      "NO_ROLE_AVAILABLE": "No hay ningún rol disponible para editar",
+      "NO_ROLES": "No hay roles disponibles",
+      "NO_ROLES_ASSOCIATED": "No hay roles asociados con el cliente seleccionado.",
+      "FAILED_TO_GET_ROLES": "No se pudieron obtener todos los roles",
+      "NOT_POSSIBLE": "No fue posible cargar este archivo en este momento. Vuelve a intentarlo más tarde.",
+      "ACCESS_DENIED": "Acceso denegado",
+      "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador",
+      "CONFIRM_ROLE_DELETION": "Confirmar eliminación de rol",
+      "DO_U_WANT_PROCEED": "Quieres continuar con la eliminación del rol:  {{roleName}}?",
+      "ROLE_DELETION": "Eliminación de roles",
+      "DELETION_SUCCESS": "Función eliminada correctamente",
+      "FAILED_TO_DELETE_ROLE": "No se pudo eliminar el rol: {{roleName}}",
+      "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -129,7 +143,23 @@
       "CREATE_ROLE": "Crear Rol",
       "CANCEL": "Cancelar",
       "NEW_ROLE": "Nuevo Rol",
-      "EDIT_ROLE": "Editar Rol"
+      "EDIT_ROLE": "Editar Rol",
+      "ENTER_NEW_ROLE": "Ingrese el nuevo nombre del rol",
+      "EXISTING_ROLES": "Roles existentes",
+      "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
+      "PLEASE_FILL_INFO_FOR": "Por favor complete la información para el nombre del rol",
+      "PLEASE_WAIT": "Espere por favor",
+      "CREATING_NEW_ROLE": "¡Creando un nuevo rol!",
+      "ERROR_IN_ROLE_CREATION": "Error en la creación de roles",
+      "NO_PERMISSION": "No se ha seleccionado ningún permiso para crear un rol.",
+      "SUCCESS": "Éxito",
+      "ROLE_CREATED": "Rol creado exitosamente!",
+      "FAILED": "No se pudo crear el rol",
+      "FAILED_MESSAGE": "Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
+      "ACCESS_DENIED": "Acceso denegado",
+      "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
+      "ROLE_EXIST": "El nombre del rol ya existe",
+      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -141,7 +171,15 @@
       "CANCEL": "Cancelar",
       "EDIT_ROLE": "Editar Rol",
       "UNABLE_TO_CREATE_NEW_ROLE": "No se puede crear un nuevo rol",
-      "ROLE_NAME_EXISTS": "¡El nombre del rol ya existe!"
+      "ROLE_NAME_EXISTS": "¡El nombre del rol ya existe!",
+      "ERROR_IN_ROLE_UPDATE": "Error en la actualización de roles",
+      "NO_PERMISSION": "No se ha seleccionado ningún permiso para actualizar una función.",
+      "ROLE_UPDATED": "Rol actualizado",
+      "ROLE_UPDATED_DESC": "El rol ha sido actualizado",
+      "SUCCESS": "Éxito",
+      "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
+      "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
+      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -855,7 +893,7 @@
       "CUSTOMERS": "CLIENTES"
     },
     "ROLES_SELECTION_POPUP": {
-      "ROLES": "ROLES"
+      "ROLES": "FUNCIONES"
     }
   },
   "DRIVER_MANAGEMENT": {
