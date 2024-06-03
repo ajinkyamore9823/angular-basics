@@ -12,6 +12,8 @@ import { SuccessPopupComponent } from './components/success-popup/success-popup.
 import { DeviceMessageComponent } from './screens/device-message/device-message.component';
 import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboard.component';
 import { CampaignDashboardComponent } from './screens/campaign-dashboard/campaign-dashboard.component'
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { CampaignDashboardComponent } from './screens/campaign-dashboard/campaig
     CommonLibModule,
     MatIconModule,
     NgxChartsModule,
+    NgxDatatableModule,
+    FormsModule
   ],
   exports: [
     FleetManagementLibComponent,
