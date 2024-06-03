@@ -42,7 +42,7 @@
     }
   
     .top-row-heading {
-      background-color: rgba(41, 61, 74, 0.46);
+      background-color: var(--application-background-color-layer-3);
       border-radius: 8px;
       margin: 1em;
     }
@@ -92,7 +92,7 @@
     }
   
     .prm-table-mat-header-cell {
-      color: #FFFFFF;
+      color: var(--application-table-header-text-color);
       font-family: 'Helvetica Neue Medium';
       font-size: 12px;
       letter-spacing: 0.42px;

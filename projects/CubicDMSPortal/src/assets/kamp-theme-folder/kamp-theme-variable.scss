@@ -5,13 +5,13 @@
   --application-background-color-layer-3: rgba(41, 61, 74, 0.46);
   --application-background-color-layer-4: #293746;
   
-  --application-content-section-header-background: rgba(97, 151, 187, 0.5);
+  --application-content-section-header-background: rgba(97, 151, 187, 0.5);//Done
   
 
   // table colors
   --application-table-header-background: #004373; //Done
-  --application-table-header-text-color: #fff;
-  --application-table-content-text-color: #fff;
+  --application-table-header-text-color: #fff; //Done
+  --application-table-content-text-color: #fff; //Done
 
   // primary buttons colors
   --primary-button-background: #2695DF;
@@ -23,9 +23,9 @@
   
 
   // disabled btn
-  --primary-disabled-button-background: #2695DF;
-  --primary-disabled-button-text-color: #FFFFFF;
-  --primary-disabled-button-border-color: #2695DF;
+  --primary-disabled-button-background: #cccccc;
+  --primary-disabled-button-text-color: #666666;
+  --primary-disabled-button-border-color: #999999;
 
   // secondary buttons colors
   --secondary-button-background: #6d6e70;
@@ -34,8 +34,8 @@
 
   // secondary disabled btn colors
   --secondary-disabled-button-background: #6d6e70;
-  --secondary-disabled-button-text-color: #FFFFFF;
-  --secondary-disabled-button-border-color: #6d6e70;
+  --secondary-disabled-button-text-color: #666666;
+  --secondary-disabled-button-border-color: #999999;
 
   //  tab colors
   --primary-active-tab-background-color: #2695DF;

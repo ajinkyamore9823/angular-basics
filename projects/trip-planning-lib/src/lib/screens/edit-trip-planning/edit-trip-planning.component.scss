@@ -118,6 +118,7 @@
 
     .ngx-datatable.bootstrap .datatable-header {
       background: var(--application-background-color-layer-2) !important;
+      color: var(--application-table-header-text-color);
       border-radius: 0px !important;
       padding-left: 15px !important;
       padding-right: 15px !important;
