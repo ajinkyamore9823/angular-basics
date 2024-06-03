@@ -61,7 +61,10 @@
       "EDIT_USER": "Edit User",
       "NAME": "Name",
       "USER_MANAGEMENT": "User Management",
-      "USER_DETAILS": "User Details"
+      "USER_DETAILS": "User Details",
+      "NO_CUSTOMERS": "There are no customers for this user.",
+      "USERS": "Users",
+      "DEVICE": "Device"
     },
     "NEW_USER": {
       "FIRST_NAME": "First Name",
@@ -73,7 +76,14 @@
       "CUSTOMERS": "Customers",
       "CREATE_USER": "Create User",
       "CANCEL": "Cancel",
-      "NEW_USER": "New User"
+      "NEW_USER": "New User",
+      "PLEASE_WAIT": "Please wait",
+      "CREATING_NEW_USER": "Creating new user !",
+      "USER_CREATED_SUCCESS": "User created successfully !",
+      "USER_CREATION_FAILED": "User creation failed",
+      "ATTACHING_CUSTOMERS": "Attaching customers...",
+      "SELECT_USER_ROLE": "Select User Role",
+      "SELECT_CUSTOMERS": "Select Customers"
     },
     "EDIT_USER": {
       "FIRST_NAME": "First Name",
@@ -87,7 +97,19 @@
       "DATE_OF_CREATION": "Date of Creation",
       "SAVE": "Save",
       "CANCEL": "Cancel",
-      "EDIT_USER": "Edit User"
+      "EDIT_USER": "Edit User",
+      "PLEASE_FILL_DETAILS": "Please fill missing details",
+      "PLEASE_FILL_INFO_FOR": "Please fill information for",
+      "FORM_VALIDATION_FAILED": "Form validation failed",
+      "ENTER_VALID_DATA": "Please enter valid data for input fields",
+      "USER_UPDATED": "User updated",
+      "HAS_BEEN_UPDATED": "User has been updated",
+      "SUCCESS": "Success",
+      "UPDATE_SUCCESS": "User updated successfully !",
+      "FAILED_UPDATE_USER": "Failed to update user.",
+      "THERE_IS_ERROR": "There is an error while updating user, please try again later.",
+      "ACCESS_DENIED": "Access Denied",
+      "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator"
     }
   },
   "ROLE_MANAGEMENT": {
@@ -833,7 +855,7 @@
       "CUSTOMERS": "CUSTOMERS"
     },
     "ROLES_SELECTION_POPUP": {
-      "ROLES": "ROLES"
+      "ROLES": "FUNCIONES"
     }
   },
   "DRIVER_MANAGEMENT": {

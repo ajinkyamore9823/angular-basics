@@ -61,7 +61,10 @@
       "EDIT_USER": "Editar Usuario",
       "NAME": "Nombre",
       "USER_MANAGEMENT": "Gestión de Usuarios",
-      "USER_DETAILS": "Detalles del Usuario"
+      "USER_DETAILS": "Detalles del Usuario",
+      "NO_CUSTOMERS": "No hay clientes para este usuario.",
+      "USERS": "Usuarias",
+      "DEVICE": "Dispositivo"
     },
     "NEW_USER": {
       "FIRST_NAME": "Nombre",
@@ -73,7 +76,14 @@
       "CUSTOMERS": "Clientes",
       "CREATE_USER": "Crear Usuario",
       "CANCEL": "Cancelar",
-      "NEW_USER": "Nuevo Usuario"
+      "NEW_USER": "Nuevo Usuario",
+      "PLEASE_WAIT": "Espere por favor",
+      "CREATING_NEW_CUSTOMER": "¡Creando nueva usuaria!",
+      "USER_CREATED_SUCCESS": "Usuario creado exitosamente!",
+      "USER_CREATION_FAILED": "Error al crear usuario",
+      "ATTACHING_CUSTOMERS": "Adjuntando clientes...",
+      "SELECT_USER_ROLE": "Seleccionar rol de usuario",
+      "SELECT_CUSTOMERS": "Seleccionar clientes"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Nombre",
@@ -87,7 +97,19 @@
       "DATE_OF_CREATION": "Fecha de Creación",
       "SAVE": "Guardar",
       "CANCEL": "Cancelar",
-      "EDIT_USER": "Editar Usuario"
+      "EDIT_USER": "Editar Usuario",
+      "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
+      "PLEASE_FILL_INFO_FOR": "Por favor complete la información para",
+      "FORM_VALIDATION_FAILED": "La validación del formulario falló",
+      "ENTER_VALID_DATA": "Por favor ingrese datos válidos para los campos de entrada",
+      "USER_UPDATED": "Usuario actualizada",
+      "HAS_BEEN_UPDATED": "La usuario ha sido actualizada ",
+      "SUCCESS": "Éxito",
+      "UPDATE_SUCCESS": "Usuario actualizado exitosamente!",
+      "FAILED_UPDATE_USER": "No se pudo actualizar la usuario.",
+      "THERE_IS_ERROR": "Hay un error al actualizar el usuario, inténtelo nuevamente más tarde.",
+      "ACCESS_DENIED": "Acceso denegado",
+      "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador"
     }
   },
   "ROLE_MANAGEMENT": {

@@ -11,12 +11,28 @@ import { IntercomService, COMPONENT_STATE } from 'common-lib';
 import { Router } from '@angular/router';
 import { TOASTER_TYPES } from 'common-lib';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-new-user-screen',
   templateUrl: './new-user-screen.component.html',
   styleUrls: ['./new-user-screen.component.scss']
 })
 export class NewUserScreenComponent implements OnInit, OnDestroy {
+
+  PLEASE_FILL_DETAILS = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_DETAILS';
+  PLEASE_FILL_INFO_FOR = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'USER_MANAGEMENT.EDIT_USER.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'USER_MANAGEMENT.EDIT_USER.ENTER_VALID_DATA';
+  SUCCESS = 'USER_MANAGEMENT.EDIT_USER.SUCCESS';
+  ACCESS_DENIED = 'USER_MANAGEMENT.EDIT_USER.ACCESS_DENIED';
+  DOSENT_HAVE_PERMISSION = 'USER_MANAGEMENT.EDIT_USER.DOSENT_HAVE_PERMISSION';
+  PLEASE_WAIT = 'USER_MANAGEMENT.NEW_USER.PLEASE_WAIT';
+  CREATING_NEW_USER = 'USER_MANAGEMENT.NEW_USER.CREATING_NEW_CUSTOMER';
+  USER_CREATED_SUCCESS = 'USER_MANAGEMENT.NEW_USER.USER_CREATED_SUCCESS';
+  USER_CREATION_FAILED = 'USER_MANAGEMENT.NEW_USER.USER_CREATION_FAILED';
+  ATTACHING_CUSTOMERS = 'USER_MANAGEMENT.NEW_USER.ATTACHING_CUSTOMERS';
+
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   showRoles = false;
@@ -41,7 +57,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
               private accountService: AccountResourceService,
               private userResourceService: UserResourceService,
               private dialog: MatDialog,
-              public errorHandlingService: ErrorHandlingService, private router: Router) { }
+              public errorHandlingService: ErrorHandlingService, private router: Router, private translateService: TranslateService) { }
 
   validate() {
     this.missedFields = [];
@@ -64,18 +80,27 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   }
 
   saveUser() {
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_please_fill_info_for =  this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+    const updated_form_validation_failed =  this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data =  this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_creating_new_user =  this.translateService.instant(this.CREATING_NEW_USER);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_user_created_success =  this.translateService.instant(this.USER_CREATED_SUCCESS);
+
     if (!this.validate()) {
 
       console.log(this.newUserForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.newUserForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
 
-    this.intercom.showToaster('Please wait', `Creating new user !`, TOASTER_TYPES.LOADING, 30);
+    this.intercom.showToaster(updated_please_wait, updated_creating_new_user, TOASTER_TYPES.LOADING, 30);
 
     if (this.isBusy) {
       return;
@@ -96,7 +121,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
       console.log('new user data', r);
       this.patchCustomers(r.id);
       this.patchRoles(r.id);
-      this.intercom.showToaster('Success', `User created successfully !`, TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_success, updated_user_created_success, TOASTER_TYPES.SUCCESS);
       this.isBusy = false;
       setTimeout(() => {
         localStorage.removeItem('backupCustomers');
@@ -108,12 +133,13 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
       }, 1000);
     }, (err) => {
       this.isBusy = false;
-            let title = "User creation failed";
-let desc = `${err?.error?.detail}`;
-if(err.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
+
+      let title = this.translateService.instant(this.USER_CREATION_FAILED);
+      let desc = `${err?.error?.detail}`;
+      if (err.status === 403) {
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+      }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       // console.log("err in creating customer",err)
     });
@@ -202,7 +228,9 @@ if(err.status === 403){
   }
 
   patchCustomers(userId) {
-    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 60);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_attaching_customers =  this.translateService.instant(this.ATTACHING_CUSTOMERS);
+    this.intercom.showToaster(updated_please_wait, updated_attaching_customers, TOASTER_TYPES.LOADING, 60);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers: this.selectedCustomers.map(c => c.name)
     }, userId).subscribe((d) => {
@@ -211,7 +239,9 @@ if(err.status === 403){
   }
 
   patchRoles(userId) {
-    this.intercom.showToaster('Please wait', `Attaching customers...`, TOASTER_TYPES.LOADING, 90);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_attaching_customers =  this.translateService.instant(this.ATTACHING_CUSTOMERS);
+    this.intercom.showToaster(updated_please_wait, updated_attaching_customers, TOASTER_TYPES.LOADING, 90);
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
       console.log('d from role',d);
     });
