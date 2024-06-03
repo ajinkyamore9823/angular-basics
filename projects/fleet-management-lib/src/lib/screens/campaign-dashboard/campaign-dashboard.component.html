@@ -1,135 +1,248 @@
 <base-layout [pageTitle]="'Campaign Manager'" [breadcrumb]="'Dashboard'">
-  <div class="campaign-table-wrapper">
-    <div class="table-header-row">
-      <span class="table-header-title">Active Campaign (41)</span>
-      <div class="table-header-actions">
-        <span class="view-all-text">View All</span>
-        <span class="sort-icon">&#10607;</span>
-      </div>
-    </div>
-    <div class="table-content">
-      <ngx-datatable
-        class="material"
-        [rows]="paginatedCampaigns"
-        [columns]="columns"
-        [headerHeight]="44"
-        [rowHeight]="44"
-        [scrollbarH]="false"
-        [scrollbarV]="true"
-        [limit]="selectedPageSize"
-        [columnMode]="'force'"
-      >
-        <ngx-datatable-column name="Campaign" prop="campaign" [width]="102">
-          <ng-template let-value="value" ngx-datatable-cell-template>
-            {{value}}
-          </ng-template>
-        </ngx-datatable-column>
-        <ngx-datatable-column name="Batch" prop="batch" [width]="90">
-          <ng-template let-value="value" ngx-datatable-cell-template>
-            {{value}}
-          </ng-template>
-        </ngx-datatable-column>
-        <ngx-datatable-column name="Device Group" prop="deviceGroup" [width]="150">
-          <ng-template let-value="value" ngx-datatable-cell-template>
-            {{value}}
-          </ng-template>
-        </ngx-datatable-column>
-        <ngx-datatable-column name="Start Date" prop="startDate" [width]="132">
-          <ng-template let-value="value" ngx-datatable-cell-template>
-            {{value}}
-          </ng-template>
-        </ngx-datatable-column>
-        <ngx-datatable-column prop="progress" [width]="470">
-          <ng-template ngx-datatable-header-template>
-            <div class="progress-bar-header">
-              <div class="progress-labels">
-                <span>0%</span>
-                <span>50%</span>
-                <span>100%</span>
-              </div>
+    <div class="main-container">
+        <div class="campaign-table-wrapper">
+            <div class="active-campaigns">
+                <div class="campaign-container">
+                    <div class="title">Active Campaign (11)</div>
+                    <div class="right-section">
+                        <div class="view-all"> View All</div>
+                        <div> <img src="assets/img/Sorting.png" alt=""> </div>
+                    </div>
+                </div>
+
+                <div class="table-container-top">
+                    <ngx-datatable class="bootstrap" [rows]="paginatedCampaigns" [columnMode]="ColumnMode.force" [headerHeight]="44"
+                        [rowHeight]="44" [limit]="selectedPageSize"
+                        >
+                        <ngx-datatable-column name="Campaign" prop="campaign" [draggable]="false" [resizeable]="false"
+                            [sortable]="false" [width]="102">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="Batch" prop="batch" [draggable]="false" [resizeable]="false"
+                            [sortable]="false" [width]="90">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="Device Group" prop="deviceGroup" [draggable]="false"
+                            [resizeable]="false" [sortable]="false" [width]="150">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="Start Date" prop="startDate" [draggable]="false"
+                            [resizeable]="false" [sortable]="false" [width]="132">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column prop="progress" [draggable]="false" [resizeable]="false"
+                            [sortable]="false" [width]="470">
+                            <ng-template ngx-datatable-header-template>
+                                <div class="progress-bar-header">
+                                    <div class="progress-labels">
+                                        <span>0%</span>
+                                        <span>50%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <div class="progress-bar">
+                                    <div class="progress-container">
+                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage"
+                                            (mouseenter)="showTooltip('failed', row.failedPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'failed' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage"
+                                            (mouseenter)="showTooltip('pending', row.pendingPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'pending' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section in-progress"
+                                            [style.width.%]="row.inProgressPercentage"
+                                            (mouseenter)="showTooltip('in-progress', row.inProgressPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'in-progress' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section complete" [style.width.%]="row.completePercentage"
+                                            (mouseenter)="showTooltip('complete', row.completePercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'complete' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+
+
+                        </ngx-datatable-column>
+                    </ngx-datatable>
+
+                    <div class="table-footer">
+                        <div class="row-per-page">
+                            <span class="page-size-title">Row per page</span>
+                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage" [options]="pageSizeOptions" [key]="'value'"
+                                (afterSelected)="onPageSizeChange($event)" [value]="selectedPageSize">
+                            </app-dropdown>
+                        </div>
+                        <div class="status-labels">
+                            <div class="label-container">
+                                <span class="label failed"></span>
+                                <span class="label-text">Failed</span>
+                            </div>
+                            <div class="label-container">
+                                <span class="label pending"></span>
+                                <span class="label-text">Pending</span>
+                            </div>
+                            <div class="label-container">
+                                <span class="label in-progress"></span>
+                                <span class="label-text">In-Progress</span>
+                            </div>
+                            <div class="label-container">
+                                <span class="label complete"></span>
+                                <span class="label-text">Complete</span>
+                            </div>
+                        </div>
+                        <div class="pagination">
+                            <pagination [pageCount]="totalPages" [visiblePages]="7"
+                                (afterPageSelected)="onPageChange($event)">
+                            </pagination>
+                        </div>
+                    </div>
+
+                </div>
+
+
             </div>
-          </ng-template>
-          <ng-template let-row="row" ngx-datatable-cell-template>
-            <div class="progress-bar">
-              <div class="progress-container">
-                <div
-                  class="progress-section failed"
-                  [style.width.%]="row.failedPercentage"
-                  (mouseenter)="showTooltip('failed', row.failedPercentage, row)"
-                  (mouseleave)="hideTooltip()"
-                >
-                  <div class="progress-tooltip" *ngIf="showToolTip && tooltipStatus === 'failed' && currentHoveredRow === row">
-                    <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                  </div>
+            <!-- paused campaign table -->
+            <div class="paused-campaigns">
+                <div class="campaign-container">
+                    <div class="title">Paused Campaign (11)</div>
+                    <div class="right-section">
+                        <div class="view-all"> View All</div>
+                        <div> <img src="assets/img/Sorting.png" alt=""> </div>
+                    </div>
                 </div>
-                <div
-                  class="progress-section pending"
-                  [style.width.%]="row.pendingPercentage"
-                  (mouseenter)="showTooltip('pending', row.pendingPercentage, row)"
-                  (mouseleave)="hideTooltip()"
-                >
-                  <div class="progress-tooltip" *ngIf="showToolTip && tooltipStatus === 'pending' && currentHoveredRow === row">
-                    <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                  </div>
+
+                <div class="table-container-top">
+                    <ngx-datatable class="bootstrap" [rows]="paginatedCampaigns" [limit]="selectedPageSize"
+                        [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="44" columnWidth="30px"
+                        [messages]="{emptyMessage: 'No planned trip data available'}">
+
+                        <ngx-datatable-column name="Campaign" prop="campaign" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column name="Batch" prop="batch" [draggable]="false" [resizeable]="false"
+                            [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column name="Device Group" prop="deviceGroup" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column name="Start Date" prop="startDate" [draggable]="false"
+                            [resizeable]="false" [sortable]="false">
+                            <ng-template let-value="value" ngx-datatable-cell-template>
+                                {{value}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="progress" [draggable]="false" [resizeable]="false"
+                            [sortable]="false" [width]="470">
+                            <ng-template ngx-datatable-header-template>
+                                <div class="progress-bar-header">
+                                    <div class="progress-labels">
+                                        <span>0%</span>
+                                        <span>50%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                            </ng-template>
+
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <div class="progress-bar">
+                                    <div class="progress-container">
+                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage"
+                                            (mouseenter)="showTooltip('failed', row.failedPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'failed' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage"
+                                            (mouseenter)="showTooltip('pending', row.pendingPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'pending' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section in-progress"
+                                            [style.width.%]="row.inProgressPercentage"
+                                            (mouseenter)="showTooltip('in-progress', row.inProgressPercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'in-progress' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-section complete" [style.width.%]="row.completePercentage"
+                                            (mouseenter)="showTooltip('complete', row.completePercentage, row)"
+                                            (mouseleave)="hideTooltip()">
+                                            <div class="progress-tooltip"
+                                                *ngIf="showToolTip && tooltipStatus === 'complete' && currentHoveredRow === row">
+                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <button class="kamp-secondary-button" (click)="onResume(row)">Resume</button>
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                    </ngx-datatable>
                 </div>
-                <div
-                  class="progress-section in-progress"
-                  [style.width.%]="row.inProgressPercentage"
-                  (mouseenter)="showTooltip('in-progress', row.inProgressPercentage, row)"
-                  (mouseleave)="hideTooltip()"
-                >
-                  <div class="progress-tooltip" *ngIf="showToolTip && tooltipStatus === 'in-progress' && currentHoveredRow === row">
-                    <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                  </div>
-                </div>
-                <div
-                  class="progress-section complete"
-                  [style.width.%]="row.completePercentage"
-                  (mouseenter)="showTooltip('complete', row.completePercentage, row)"
-                  (mouseleave)="hideTooltip()"
-                >
-                  <div class="progress-tooltip" *ngIf="showToolTip && tooltipStatus === 'complete' && currentHoveredRow === row">
-                    <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                  </div>
-                </div>
-              </div>
+
             </div>
-          </ng-template>
-        </ngx-datatable-column>
-      </ngx-datatable>
+
+        </div>
+
+
+
+
+
+
     </div>
-    <div class="table-footer">
-      <div class="row-per-page">
-        <span class="page-size-title">Row per page</span>
-        <app-dropdown #dgnRowPerPage id="dgnRowPerPage" [options]="pageSizeOptions" [key]="'value'"
-          (afterSelected)="onPageSizeChange($event)" [value]="selectedPageSize">
-        </app-dropdown>
-      </div>
-      <div class="status-labels">
-        <div class="label-container">
-          <span class="label failed"></span>
-          <span class="label-text">Failed</span>
-        </div>
-        <div class="label-container">
-          <span class="label pending"></span>
-          <span class="label-text">Pending</span>
-        </div>
-        <div class="label-container">
-          <span class="label in-progress"></span>
-          <span class="label-text">In-Progress</span>
-        </div>
-        <div class="label-container">
-          <span class="label complete"></span>
-          <span class="label-text">Complete</span>
-        </div>
-      </div>
-      <div class="pagination">
-        <pagination [pageCount]="totalPages" [visiblePages]="7" (afterPageSelected)="onPageChange($event)">
-        </pagination>
-      </div>
-    </div>
-  </div>
-  <div class="quick-links">
-    <!-- Add your quick links content here -->
-  </div>
+
 </base-layout>

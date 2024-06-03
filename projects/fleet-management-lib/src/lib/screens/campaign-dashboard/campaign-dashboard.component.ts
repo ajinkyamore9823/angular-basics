@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ColumnMode } from '@swimlane/ngx-datatable';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -6,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./campaign-dashboard.component.scss']
 })
 export class CampaignDashboardComponent implements OnInit {
+  ColumnMode = ColumnMode;
   columns = [
     { name: 'Campaign' },
     { name: 'Batch' },
@@ -186,4 +188,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.paginateCampaigns();
   }
 
+  onResume(event){
+
+  }
 }
