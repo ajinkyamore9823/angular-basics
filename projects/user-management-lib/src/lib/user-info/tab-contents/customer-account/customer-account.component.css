@@ -43,7 +43,7 @@
 
 .row-inner-div {
   margin-bottom: 1em;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 4px;
   position: relative;
 }

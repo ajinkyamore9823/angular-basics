@@ -196,7 +196,7 @@
   width: 25%;
   border-radius: 8px;
   // height: 1000px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
 }
 
 .page-size-container {
@@ -691,14 +691,14 @@ th.mat-header-cell {
 }
 
 ::ng-deep input[type=checkbox]:checked {
-  border-color: 1px solidvar(--application-primary-color) !important;
-  background-color: 1px solidvar(--application-primary-color) !important;
+  border-color: 1px solid var(--application-primary-color) !important;
+  background-color: 1px solid var(--application-primary-color) !important;
 }
 
 
 ::ng-deep .form-check-input:checked {
-  background-color: 1px solidvar(--application-primary-color);
-  border-color: 1px solidvar(--application-primary-color);
+  background-color: 1px solid var(--application-primary-color);
+  border-color: 1px solid var(--application-primary-color);
 }
 
 ::ng-deep .form-check-input {

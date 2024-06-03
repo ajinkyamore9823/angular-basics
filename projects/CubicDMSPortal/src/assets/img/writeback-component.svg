@@ -4,7 +4,7 @@
     <g id="Page-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="2.0-|-Device-Type-Management-|-New-Device-Type" transform="translate(-1179.000000, -136.000000)">
             <g id="Group-3" transform="translate(1179.000000, 136.000000)">
-                <g id="Group-13" fill="1px solidvar(--application-primary-color)">
+                <g id="Group-13" fill="1px solid var(--application-primary-color)">
                     <circle id="Oval" cx="20" cy="20" r="20"></circle>
                 </g>
                 <g id="Device-Management-Logo" transform="translate(9.000000, 8.000000)">

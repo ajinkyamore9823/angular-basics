@@ -151,8 +151,8 @@
 		}
 
 		input[type=checkbox]:checked {
-			border-color: 1px solidvar(--application-primary-color) !important;
-			background-color: 1px solidvar(--application-primary-color) !important;
+			border-color: 1px solid var(--application-primary-color) !important;
+			background-color: 1px solid var(--application-primary-color) !important;
 		}
 
 		.ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {

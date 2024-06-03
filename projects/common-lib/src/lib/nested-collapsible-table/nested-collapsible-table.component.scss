@@ -248,7 +248,7 @@ option {
 .div-expandable-100 {
   width: 100% !important;
   border-radius: 8px !important;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   z-index: 0 !important;
 }
 
