@@ -57,17 +57,17 @@
 ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
   background-color:
 
-    1px solidvar(--application-primary-color) !important;
+    1px solid var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
   background-color:
 
-    1px solidvar(--application-primary-color) !important;
+    1px solid var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-  background-color: 1px solidvar(--application-primary-color) !important;
+  background-color: 1px solid var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-inner-container {
