@@ -3,6 +3,8 @@
   --application-background-color-layer-1: #16191C; //Done
   --application-background-color-layer-2: #1f2327; //Done
   --application-background-color-layer-3: rgba(41, 61, 74, 0.46);
+  --application-background-color-layer-4: #293746;
+  
   --application-content-section-header-background: rgba(97, 151, 187, .5);
   
 
@@ -15,6 +17,10 @@
   --primary-button-background: #2695DF;
   --primary-button-text-color: #FFFFFF;
   --primary-button-border-color: #2695DF;
+  // TO-DO - 
+  // var(--primary) color need to be replaced with --primary-button-background
+  // #42a5f5 color need to be replaced with --primary-button-background
+  
 
   // disabled btn
   --primary-disabled-button-background: #2695DF;
@@ -49,5 +55,8 @@
   // 1) var(--yellow) color need to be replaced with --application-primary-color
   // 2) #f7a700 color need to be replaced with --application-primary-color
   // 3) #FFAD09 color need to be replaced with --application-primary-color
+
+  // select document / upload document section
+  --primary-select-file-background-color: rgba(0, 84, 143, 0.16);
   
 }
