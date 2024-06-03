@@ -1676,6 +1676,20 @@
     "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "No fue posible guardar los datos de este archivo en este momento, por favor inténtelo de nuevo más tarde.",
     "SUBMIT": "Entregar",
     "INVALID_DATE": "Fecha invalida",
-    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!"
+    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!",
+    "TRIPS": "Excursiones",
+    "TOTAL": "Total:",
+    "VEHICLE_NAME": "Nombre del vehículo:",
+    "VIN_NO": "vino no:",
+    "NO_TRIPS_FOUND": "No se encontraron viajes con el filtro seleccionado",
+    "NO_ENTRIES_FOUND": "No se encontraron entradas con texto",
+    "MODEL": "Modelo",
+    "NO_DATA_FOUND": "Datos no encontrados",
+    "NO_MATCHES_FOUND": "No se encontraron coincidencias, cambie su consulta de búsqueda",
+    "DATA_PLATFORM": "Plataforma de datos",
+    "LOGOUT": "Cerrar sesión",
+    "SELECT_COMMAND": "Seleccionar comando",
+    "HARDWARE_COMPONENT": "Componente de hardware",
+    "COMMAND_ID": "ID de comando"
   }
 }

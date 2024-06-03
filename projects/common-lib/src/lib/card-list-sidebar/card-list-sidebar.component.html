@@ -118,12 +118,12 @@
       <div class="sort-key">
         <div
           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
-          Trips </div>
+          {{'COMMON.TRIPS'|translate}} </div>
       </div>
       <div class="sort-key">
         <div
           style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 13px;line-height: 16px;color: #FFFFFF;opacity: 0.5;">
-          Total: {{content.length}} </div>
+          {{'COMMON.TOTAL'|translate}} {{content.length}} </div>
 
       </div>
     </div>
@@ -157,7 +157,7 @@
                   color: #FFFFFF;
                   opacity: 0.5;
                   padding-top: 8px;">
-                  Vehicle Name: </div>
+                  {{'COMMON.VEHICLE_NAME'|translate}} </div>
                 <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
                   {{item.vehicleFriendlyName || item.vin || "NA"}}</div>
               </div>
@@ -171,7 +171,7 @@
           </mat-card>
           <ng-template #infoicon1>
             <div>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vin No:</label><br />
+              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';"> {{'COMMON.VIN_NO'|translate}}</label><br />
               <span style="white-space: nowrap;
                 text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';">{{item.vin || "NA"}}
                 <br /></span>
@@ -183,7 +183,7 @@
       </div>
 
       <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
-        No Trips Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+        {{'COMMON.NO_TRIPS_FOUND'|translate}} <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" style="background: #293746;" *ngIf="content.length>PER_PAGE && PAGES>1">

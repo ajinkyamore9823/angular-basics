@@ -1684,6 +1684,20 @@
     "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "It was not possible to save this file data at moment please try again later.",
     "SUBMIT": "Submit",
     "INVALID_DATE": "Invalid date",
-    "SELECT_FUTURE_DATE": "Future date/time selected!\n Please select a valid start date!"
+    "SELECT_FUTURE_DATE": "Future date/time selected!\n Please select a valid start date!",
+    "TRIPS": "Trips",
+    "TOTAL": "Total:",
+    "VEHICLE_NAME": "Vehicle Name:",
+    "VIN_NO": "Vin No:",
+    "NO_TRIPS_FOUND": "No Trips Found with Selected Filter",
+    "NO_ENTRIES_FOUND": "No Entries Found with Text",
+    "MODEL": "Model",
+    "NO_DATA_FOUND": "No data found",
+    "NO_MATCHES_FOUND": "No matches found, please change your search query",
+    "DATA_PLATFORM": "Data Platform",
+    "LOGOUT": "Logout",
+    "SELECT_COMMAND": "Select Command",
+    "HARDWARE_COMPONENT": "Hardware Component",
+    "COMMAND_ID": "Command ID"
   }
 }

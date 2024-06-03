@@ -43,7 +43,7 @@
       <span style="font-size: 14px;" *ngIf="dataDisplayKeys[1]">{{user[dataDisplayKeys[1]] }}</span>
     </div>
     <div *ngIf="filteredContents?.length === 0">
-      No matches found, please change your search query
+      {{'COMMON.NO_MATCHES_FOUND'|translate}}
     </div>
   </div>
 
