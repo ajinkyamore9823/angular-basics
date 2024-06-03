@@ -182,7 +182,7 @@ p, div, small, input, select, option {
   background-color: rgba(66,90,106,0.5);
 }
 .mat-header-row-class{
-  background: #004373; border-bottom: 1px solid #535558; font-size: 12px; border-radius: 5px;z-index:1000;
+  background: var(--application-table-header-background); border-bottom: 1px solid #535558; font-size: 12px; border-radius: 5px;z-index:1000;
 }
 .mt-500{
   margin: 0 !important ;max-height: 500px !important;
@@ -216,7 +216,7 @@ p, div, small, input, select, option {
   align-content: center !important;  font-weight: 500 !important; font-size: 15px !important;font-family: 'Helvetica Neue' !important;
 }
 .mat-row-100{
-  background: #004373 !important; border-bottom: none !important; font-size: 18px !important; border-radius: 8px !important;z-index: 1000;min-height: 36px !important;
+  background: var(--application-table-header-background) !important; border-bottom: none !important; font-size: 18px !important; border-radius: 8px !important;z-index: 1000;min-height: 36px !important;
 }
 .custom-cell {
   cursor: pointer; 

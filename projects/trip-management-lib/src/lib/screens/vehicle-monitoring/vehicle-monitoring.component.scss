@@ -1731,7 +1731,7 @@ button>span {
   }
 
   .to-mat-header-row-class {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;
@@ -1839,7 +1839,7 @@ button>span {
   }
 
   .row-2-class {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;

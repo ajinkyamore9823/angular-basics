@@ -181,7 +181,7 @@ mat-footer-row {
 }
 
 .mt-hdr-r {
-  background: rgba(8, 80, 128, 0.3);
+  background: var(--application-table-header-background);
   margin: 1em;
   border-bottom: none;
   font-size: 18px;
