@@ -30,7 +30,7 @@
     &.active {
       background-color: var(--primary-button-background);
       border-radius: 8px;
-      color: white;
+      color: var(--primary-button-text-color);
     }
   }
 

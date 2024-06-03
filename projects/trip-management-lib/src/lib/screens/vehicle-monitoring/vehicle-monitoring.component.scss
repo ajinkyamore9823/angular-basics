@@ -935,7 +935,7 @@ button>span {
 }
 
 ::ng-deep .app-btn {
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;

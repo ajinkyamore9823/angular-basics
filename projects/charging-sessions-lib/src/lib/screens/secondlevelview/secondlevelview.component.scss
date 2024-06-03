@@ -63,7 +63,7 @@ background-color: grey;
   height: 2.5rem;
   font-size: 15px;
   background-color: var(--primary-button-background);
-  color: white;
+  color: var(--primary-button-text-color);
   border: 1px solid var(--primary-button-border-color);
   border-radius: 4px;
 }

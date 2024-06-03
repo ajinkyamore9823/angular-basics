@@ -50,7 +50,7 @@
 	}
 
 	.submit-button {
-		color: #ffffff;
+		color: var(--primary-button-text-color);
 		background-color: var(--primary-button-background);
 		border: 1px solid var(--primary-button-border-color);
 		letter-spacing: 1px;
@@ -61,7 +61,7 @@
 	}
 
 	.cancel-button {
-		color: #ffffff;
+		color: var(--primary-button-text-color);
 		background-color: transparent;
 		border: 1px solid #fff;
 		letter-spacing: 1px;

@@ -19,7 +19,7 @@
   }
 
   .submit-button {
-    color: #ffffff;
+    color: var(--primary-button-text-color);
     background-color: var(--primary-button-background);
     border: 1px solid var(--primary-button-border-color);
     letter-spacing: 1px;
@@ -411,7 +411,7 @@ input:disabled,
 
 
 .btn-find-car {
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;

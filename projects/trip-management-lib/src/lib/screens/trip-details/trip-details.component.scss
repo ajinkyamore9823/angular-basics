@@ -521,7 +521,7 @@ input:disabled,
     justify-content: center;
     padding: 1em 1.5em;
     text-transform: uppercase;
-    color: #FFFFFF;
+    color: var(--primary-button-text-color);
 }
 
 .second-container {

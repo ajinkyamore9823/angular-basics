@@ -240,7 +240,7 @@ table {
   justify-content: center;
   padding: 1em 1.5em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
 }
 
 .btn-disabled {
@@ -277,7 +277,7 @@ table {
   justify-content: center;
   padding: 1em 1.5em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
 }
 
 ::ng-deep .mat-checkbox-ripple .mat-ripple-element {

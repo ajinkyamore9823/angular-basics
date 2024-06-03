@@ -272,7 +272,7 @@ body {
 .blue-btn button{
   border-color: var(--primary-button-border-color);
   background-color: var(--primary-button-background);
-  color: #fff;
+  color: var(--primary-button-text-color);
 }
 
 .overall-status-title{

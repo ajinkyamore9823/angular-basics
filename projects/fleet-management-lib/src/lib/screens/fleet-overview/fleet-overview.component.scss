@@ -762,7 +762,7 @@
     font-weight: 400;
     font-size: 14px;
     line-height: 17px;
-    color: #ffffff;
+    color: var(--primary-button-text-color);
   }
   .view-tracking-btn {
     margin-left: 10px;
@@ -784,7 +784,8 @@
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
-    line-height: 17px;color: #ffffff;
+    line-height: 17px;
+    color: var(--primary-button-text-color);
   }
   .stop-btn {
     display: flex;

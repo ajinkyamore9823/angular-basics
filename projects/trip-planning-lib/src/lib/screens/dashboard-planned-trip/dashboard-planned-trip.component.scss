@@ -23,7 +23,7 @@
 }
 
 .primary-button {
-  color: #ffffff;
+  color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
   border: 1px solid var(--primary-button-border-color);
   letter-spacing: 1px;

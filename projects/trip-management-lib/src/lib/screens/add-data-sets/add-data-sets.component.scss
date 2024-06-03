@@ -125,7 +125,7 @@ span#loader-signin {
   }
 
   .cancel-button {
-    color: #ffffff;
+    color: var(--primary-button-text-color);
     background-color: #464545;
     border: 1px solid #111111;
     letter-spacing: 1px;
@@ -134,7 +134,7 @@ span#loader-signin {
   }
 
   .upload-button {
-    color: #ffffff;
+    color: var(--primary-button-text-color);
     background-color: var(--primary-button-background);
     border: 1px solid var(--primary-button-border-color);
     letter-spacing: 1px;
