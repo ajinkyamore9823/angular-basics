@@ -270,7 +270,7 @@ body {
 }
 
 .blue-btn button{
-  border-color: #2695DF;
+  border-color: var(--primary-button-border-color);
   background-color: var(--primary-button-background);
   color: #fff;
 }

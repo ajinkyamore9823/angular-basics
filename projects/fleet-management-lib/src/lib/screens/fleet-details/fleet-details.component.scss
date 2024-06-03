@@ -490,7 +490,7 @@ h3 {
   padding: 2px 0;
 
   &.active {
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
     border-radius: 8px;
   }
 }
@@ -635,7 +635,7 @@ button>span {
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid #2695DF;
+  border: 2px solid var(--primary-button-border-color);
   border-radius: 3px;
   width: 60%;
   background-color: #252F38;
@@ -1086,7 +1086,7 @@ button>span {
   width: 102px;
   height: 25px;
   background: var(--primary-button-background);
-  border: 1px solid #2695df;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 4px;
   flex: none;
   order: 1;
@@ -1108,6 +1108,6 @@ button>span {
   width: 50px;
   height: 25px;
   background: #E76C6C;
-  border: 1px solid #2695DF;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 4px;
 }

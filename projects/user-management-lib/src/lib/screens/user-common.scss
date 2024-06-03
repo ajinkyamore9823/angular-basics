@@ -77,7 +77,7 @@
     padding: 2px 0;
   
     &.active {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
       border-radius: 8px;
     }
   }

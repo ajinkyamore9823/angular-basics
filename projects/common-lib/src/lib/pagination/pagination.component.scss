@@ -28,7 +28,7 @@
     color: #727476;
 
     &.active {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
       border-radius: 8px;
       color: white;
     }

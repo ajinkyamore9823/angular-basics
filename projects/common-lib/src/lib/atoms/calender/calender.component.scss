@@ -166,7 +166,7 @@
 
   &.active {
     border-radius: 4px;
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
   }
 
   &:hover {

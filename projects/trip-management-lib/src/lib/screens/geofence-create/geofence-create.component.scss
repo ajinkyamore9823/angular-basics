@@ -738,7 +738,7 @@ pointer-events: none !important;
   font-size: 16px;
   margin-right: 5px;
   font-family: 'Helvetica Neue';
-  border: 1px solid #2695df;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
 

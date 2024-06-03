@@ -553,7 +553,12 @@ label {
   padding: 0 15px;
 }
 
-.view-sel-btn{
-  height:32px ; position: relative;  top: 29px;left:20px; font-size: 16px;border: 1px solid #2695DF;
-border-radius: 8px;
+.view-sel-btn {
+  height: 32px;
+  position: relative;
+  top: 29px;
+  left: 20px;
+  font-size: 16px;
+  border: 1px solid var(--primary-button-border-color);
+  border-radius: 8px;
 }

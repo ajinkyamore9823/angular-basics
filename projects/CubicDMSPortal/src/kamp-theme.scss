@@ -1,7 +1,7 @@
 .kamp-primary-button {
   color: #ffffff;
   background-color: var(--primary-button-background);
-  border: 1px solid #42A5F5;
+  border: 1px solid var(--primary-button-border-color);
   letter-spacing: 1px;
   height: 40px;
   min-width: 110px;
