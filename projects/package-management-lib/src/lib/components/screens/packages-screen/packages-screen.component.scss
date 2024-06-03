@@ -100,7 +100,7 @@ mat-column-firstColumn {
   }
 
   .package-table-header {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -124,7 +124,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-header-cell {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;

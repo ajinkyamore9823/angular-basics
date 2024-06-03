@@ -118,7 +118,7 @@ mat-footer-row {
 }
 
 .mat-hdr-c-1 {
-  color: #FFFFFF;
+  color: var(--application-table-header-text-color);
   font-family: 'Helvetica Neue Medium ';
   padding: 0 1em;
   font-size: 12px;
