@@ -102,9 +102,9 @@
 
   .primary-button:disabled,
   .primary-button[disabled] {
-    border: 1px solid #999999;
-    background-color: #cccccc;
-    color: #666666;
+    border: 1px solid var(--primary-disabled-button-border-color);
+    background-color: var(--primary-disabled-button-background);
+    color: var(--primary-disabled-button-text-color);
   }
 
 
