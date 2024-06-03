@@ -100,7 +100,7 @@ body {
 }
 
 .mat-tab-label-active>.mat-tab-label-content {
-  color: var(--yellow) !important;
+  color: var(--application-primary-color) !important;
 }
 
 .mat-tab-header {
@@ -109,7 +109,7 @@ body {
 
 .mat-tab-group.mat-primary .mat-ink-bar,
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-  background-color: var(--yellow);
+  background-color: var(--application-primary-color);
 }
 
 .mat-ink-bar {

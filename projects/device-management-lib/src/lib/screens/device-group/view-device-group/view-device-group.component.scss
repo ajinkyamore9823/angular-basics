@@ -543,7 +543,7 @@
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-  color: var(--yellow) !important;
+  color:var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-tab-header {
@@ -552,7 +552,7 @@
 
 ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-  background-color: var(--yellow);
+  background-color: var(--application-primary-color);
 }
 
 ::ng-deep .mat-ink-bar {
@@ -954,7 +954,7 @@
 }
 
 ::ng-deep .mat-tooltip {
-  border: 1px solid var(--yellow);
+  border: 1px solid var(--application-primary-color);
   border-radius: 4px;
   background-color: var(--application-background-color-layer-1);
   font-size: 14px !important;
