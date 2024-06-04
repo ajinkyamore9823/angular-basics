@@ -14,6 +14,7 @@ import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboa
 import { CampaignDashboardComponent } from './screens/campaign-dashboard/campaign-dashboard.component'
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms';
+import { MatTooltipModule} from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
@@ -33,7 +34,8 @@ import { FormsModule } from '@angular/forms';
     MatIconModule,
     NgxChartsModule,
     NgxDatatableModule,
-    FormsModule
+    FormsModule,
+    MatTooltipModule
   ],
   exports: [
     FleetManagementLibComponent,

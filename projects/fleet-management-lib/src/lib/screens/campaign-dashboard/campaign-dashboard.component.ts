@@ -1,29 +1,21 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-dashboard',
   templateUrl: './campaign-dashboard.component.html',
-  styleUrls: ['./campaign-dashboard.component.scss']
+  styleUrls: ['./campaign-dashboard.component.scss'],
 })
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('ndgFPg') elPagination: any
 
-  columns = [
-    { name: 'Campaign' },
-    { name: 'Batch' },
-    { name: 'Device Group' },
-    { name: 'Start Date' },
-    { name: 'Progress' }
-  ];
-  currentHoveredRow: any = null;
-
-  campaigns = [
+  activeCampaigns = [
     {
       campaign: '01',
       batch: 4,
-      deviceGroup: 'Peripheral EC...',
+      deviceGroup: 'Peripheral EC',
       startDate: 'Oct 1, 2023',
       progress: 89.39,
       failedPercentage: 5,
@@ -34,8 +26,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '02',
       batch: 4,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 2, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 89.98,
       failedPercentage: 0,
       pendingPercentage: 0,
@@ -45,8 +37,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '03',
       batch: 27,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 3, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -56,8 +48,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '04',
       batch: 23,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 8, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 86.9,
       failedPercentage: 15,
       pendingPercentage: 25,
@@ -67,8 +59,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '05',
       batch: 29,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 3, 2024',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 80.9,
       failedPercentage: 5,
       pendingPercentage: 10,
@@ -78,8 +70,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '06',
       batch: 67,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 3, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 6,
       pendingPercentage: 64,
@@ -89,8 +81,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '07',
       batch: 17,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Oct 3, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -100,8 +92,8 @@ export class CampaignDashboardComponent implements OnInit {
     {
       campaign: '08',
       batch: 69,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Mar 26, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 75,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -109,98 +101,234 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 40
     },
     {
-      campaign: '09',
+      campaign: 'IVISoftware_v1 - 00y',
       batch: 67,
-      deviceGroup: 'Peripheral EC...',
-      startDate: 'Jan 12, 2023',
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
       inProgressPercentage: 10,
       completePercentage: 60
     },
-    // Add more campaign data as needed
+    {
+      campaign: 'IVISoftware_v1 - 00y',
+      batch: 67,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 50,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 10,
+      completePercentage: 60
+    },
+    {
+      campaign: 'IVISoftware_v1 - 00y',
+      batch: 67,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 50,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 10,
+      completePercentage: 60
+    },
+    {
+      campaign: 'IVISoftware_v1 - 00y',
+      batch: 67,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 50,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 10,
+      completePercentage: 60
+    }
   ];
-  showToolTip = false;
-  tooltipText = '';
-  tooltipColor = '';
-  tooltipStatus = '';
 
+  pausedCampaigns = [
+    {
+      campaign: '01',
+      batch: 4,
+      deviceGroup: 'Peripheral EC',
+      startDate: 'Oct 1, 2023',
+      progress: 89.39,
+      failedPercentage: 5,
+      pendingPercentage: 6,
+      inProgressPercentage: 80,
+      completePercentage: 9
+    },
+    {
+      campaign: '02',
+      batch: 4,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 89.98,
+      failedPercentage: 0,
+      pendingPercentage: 0,
+      inProgressPercentage: 0,
+      completePercentage: 100
+    },
+    {
+      campaign: '03',
+      batch: 27,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 88.9,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 70,
+      completePercentage: 0
+    },
+    {
+      campaign: '04',
+      batch: 23,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 86.9,
+      failedPercentage: 15,
+      pendingPercentage: 25,
+      inProgressPercentage: 60,
+      completePercentage: 0
+    },
+    {
+      campaign: '05',
+      batch: 29,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 80.9,
+      failedPercentage: 5,
+      pendingPercentage: 10,
+      inProgressPercentage: 80,
+      completePercentage: 5
+    },
+    {
+      campaign: '06',
+      batch: 67,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 88.9,
+      failedPercentage: 6,
+      pendingPercentage: 64,
+      inProgressPercentage: 20,
+      completePercentage: 10
+    },
+    {
+      campaign: '07',
+      batch: 17,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 88.9,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 70,
+      completePercentage: 0
+    },
+    {
+      campaign: '08',
+      batch: 69,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 75,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 30,
+      completePercentage: 40
+    },
+    {
+      campaign: 'IVISoftware_v1 - 00y',
+      batch: 67,
+      deviceGroup: 'Peripheral EC',
+      startDate: '2024-05-21T12:35:44Z',
+      progress: 50,
+      failedPercentage: 10,
+      pendingPercentage: 20,
+      inProgressPercentage: 10,
+      completePercentage: 60
+    }
+  ];
+  
   pageSizeOptions = [
-    { value: 7, label: '7' },
-    { value: 10, label: '10' },
-    { value: 20, label: '20' }
+    { value: "7" },
+    { value: "10" },
+    { value: "15" },
+    // { value: "20" },
+    // { value: "25" },
   ];
   selectedPageSize = 7;
-  currentPage = 1;
-  paginatedCampaigns: any[];
-  totalCampaigns: number;
-  totalPages: number;
+  pausedSelectedPageSize = 7;
+  rows: any[] = [];
+  activePaginatedRows: any[] = [];
+  pausedPaginatedRows: any[] = [];
 
   constructor() { }
 
   ngOnInit(): void {
-    this.totalCampaigns = this.campaigns.length;
-    this.paginateCampaigns();
+    this.getTableData();
   }
 
-  showTooltip(status: string, percentage: number, row: any): void {
-  this.showToolTip = true;
-  this.tooltipText = `${percentage}%`;
-  this.tooltipColor = this.getStatusColor(status);
-  this.tooltipStatus = status;
-  this.currentHoveredRow = row;
-}
-
-  hideTooltip(): void {
-    this.showToolTip = false;
-    this.tooltipText = '';
-    this.tooltipColor = '';
-    this.tooltipStatus = '';
-  }
-  getStatusColor(status: string): string {
-    switch (status) {
-      case 'failed':
-        return '#c01109';
-      case 'pending':
-        return '#ffbf00';
-      case 'in-progress':
-        return '#0676ed';
-      case 'complete':
-        return '#15cb35';
-      default:
-        return '';
-    }
-  }
-  paginateCampaigns(): void {
-    const startIndex = (this.currentPage - 1) * this.selectedPageSize;
-    const endIndex = startIndex + this.selectedPageSize;
-    this.paginatedCampaigns = this.campaigns.slice(startIndex, endIndex);
-    this.totalPages = Math.ceil(this.totalCampaigns / this.selectedPageSize);
-  }
-
-  onPageSizeChange(event: any): void {
-    this.selectedPageSize = event.value;
-    this.currentPage = 1;
-    this.paginateCampaigns();
-  }
-
-  onPageChange(page: number): void {
-    this.currentPage = page;
-    this.paginateCampaigns();
-  }
-
-  onResume(event){
-
-  }
-
-  // pagination
+  // pagination for active
   CURR_PAGE = 1;
   PAGES = 0;
-  afterSelectingPageSize(event){
 
+  //pagination for paused 
+  P_CURR_PAGE = 1;
+  P_PAGES = 0;
+
+  getTableData() {
+    this.activePaginatedRows = [];
+    // this.servicename.methodeName().subscribe(res => {
+    // this.activeCampaigns = [...res];
+    if (this.activeCampaigns) {
+      this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
+      this.PAGES = this.activePaginatedRows.length;
+      this.CURR_PAGE = 1;
+    }
+    if (this.pausedCampaigns) {
+      this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
+      this.P_PAGES = this.pausedPaginatedRows.length;
+      this.P_CURR_PAGE = 1;
+    }
+    // });
   }
-  afterPageSelected(event){
 
+  afterSelectingActivePageSize(event) {
+    this.selectedPageSize = event.value;
+    this.resetPagination();
+  }
+
+  afterSelectingPageSize(event) {
+    this.pausedSelectedPageSize = event.value;
+    this.resetPagination();
+  }
+
+
+  resetPagination() {
+    if (this.activeCampaigns) {
+      this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
+      this.CURR_PAGE = 1;
+      this.PAGES = this.activePaginatedRows.length;
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
+    }
+    if (this.pausedCampaigns) {
+      this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
+      this.P_CURR_PAGE = 1;
+      this.P_PAGES = this.pausedPaginatedRows.length;
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
+    }
+  }
+  afterActivePageSelected(page) {
+    this.CURR_PAGE = page;
+  }
+
+  afterPageSelected(page) {
+    this.P_CURR_PAGE = page;
+  }
+
+  onResume(event) {
   }
 }
