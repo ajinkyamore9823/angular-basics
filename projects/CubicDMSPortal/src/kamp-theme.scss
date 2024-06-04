@@ -34,8 +34,8 @@
 
 .kamp-secondary-button:disabled,
 .kamp-secondary-button[disabled] {
-  border: 1px solid #999999;
-  color: #666666;
+  border: 1px solid var(--secondary-disabled-button-border-color);
+  color: var(--secondary-disabled-button-text-color);
 }
 
 .trip-filter-box-menu {
