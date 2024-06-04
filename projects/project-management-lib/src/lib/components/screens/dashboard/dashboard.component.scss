@@ -249,7 +249,7 @@ body {
   }
 
   ::ng-deep .mat-step-header .mat-step-icon {
-    color: rgba(202, 197, 197, 0.54);
+    color: var(--application-stpper-default-color);
     background-color: transparent !important;
   }
 
