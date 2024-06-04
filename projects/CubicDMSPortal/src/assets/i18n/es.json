@@ -798,7 +798,12 @@
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_VERSION":"Nueva versión",
-        "SEARCH":"Buscar"
+        "SEARCH":"Buscar",
+        "THANK_YOU": "Gracias por agregar el paquete para la creación de campañas. Esta función no está disponible en este momento. ¡Estará disponible muy pronto! Gracias !",
+        "PLEASE_WAIT": "Espere por favor",
+        "PACKAGE_DISABLED_PROGRESS": "¡Desactivación de la versión del paquete en progreso!",
+        "SUCCESS": "Éxito",
+        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!"  
       },
       "NEW_VERSION": {
         "VERSION_NAME":"Nombre de la versión",
@@ -808,7 +813,24 @@
         "DO_YOU_WANT_TO_CREATE":"¿Quieres crear esta versión del paquete?",
         "CANCEL":"Cancelar",
         "SAVE":"Ahorrar",
-        "CREATE_NEW_PACKAGE_VERSION":"Crear nueva versión del paquete"
+        "CREATE_NEW_PACKAGE_VERSION":"Crear nueva versión del paquete",
+        "CONFIRM_DELETION": "Confirmar eliminación de rol",
+        "DO_YOU_WANT": "Quieres continuar con la eliminación del rol : {{roleName}}?",
+        "DISABLE_VERSION": "Desactivar versión Confirmar",
+        "ARE_YOU_SURE": "Está seguro de que desea desactivar esta versión del paquete: {{versionName}}?",
+        "SUCCESS": "Éxito",
+        "PACKAGE_ENABLED": "¡La versión del paquete se habilitó correctamente!",
+        "ERROR": "Error",
+        "PACKAGE_EXIST": "¡La versión del paquete ya existe!",
+        "PACKAGE_CREATED_SUCCESS": "¡La versión del paquete se creó correctamente!",
+        "NEW_CREATED": "Nueva campaña creada",
+        "NEW_CREATED_DESC": "Se ha creado una nueva campaña.",
+        "FAILED_TO_CREATE": "No se pudo crear la campaña",
+        "FAILED_DESC": "No fue posible crear la campaña en este momento, inténtelo nuevamente más tarde.",
+        "ACCESS_DENIED": "Acceso denegado",
+        "ROLE_NOT_MATCH": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador",
+        "ENABLE_VERSION": "Habilitar versión del paquete",
+        "VERSION_EXIST": "La versión del paquete ya existe. Quieres habilitarlo?"
       }
     }
   },

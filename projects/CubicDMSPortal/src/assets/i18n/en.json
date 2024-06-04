@@ -799,7 +799,12 @@
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_VERSION":"New Version",
-        "SEARCH":"Search"
+        "SEARCH":"Search",
+        "THANK_YOU": "Thank you for adding the package for campaign creation.This feature is not available right now,This will be available super soon! Thanks you !",
+        "PLEASE_WAIT": "Please wait",
+        "PACKAGE_DISABLED_PROGRESS": "Package version disable in progress !",
+        "SUCCESS": "Success",
+        "PACKAGE_DISABLED_SUCCESS": "Package version disabled successfully !"
       },
       "NEW_VERSION": {
         "VERSION_NAME":"Version Name",
@@ -809,7 +814,24 @@
         "DO_YOU_WANT_TO_CREATE":"Do you want to create this package version?",
         "CANCEL":"Cancel",
         "SAVE":"Save",
-        "CREATE_NEW_PACKAGE_VERSION":"Create New Package Version"
+        "CREATE_NEW_PACKAGE_VERSION":"Create New Package Version" ,
+        "CONFIRM_DELETION": "Confirm Role Deletion",
+        "DO_YOU_WANT": "Do you want to proceed with deletion of role: {{roleName}}?",
+        "DISABLE_VERSION": "Disable Version Confirm",
+        "ARE_YOU_SURE": "Are you sure you want to disable this package version: {{versionName}}?",
+        "SUCCESS": "Success",
+        "PACKAGE_ENABLED": "Package version enabled successfully !",
+        "ERROR": "Error",
+        "PACKAGE_EXIST": "Package version already exist !",
+        "PACKAGE_CREATED_SUCCESS": "Package version created successfully !",
+        "NEW_CREATED": "New Campaign Created",
+        "NEW_CREATED_DESC": "New campaign has been created",
+        "FAILED_TO_CREATE": "Failed To Create Campaign",
+        "FAILED_DESC": "It was not possible to create campaign at moment please try again later.",
+        "ACCESS_DENIED": "Access Denied",
+        "ROLE_NOT_MATCH": "Your current role doesn’t have permission to perform the respective role please contact the administrator",
+        "ENABLE_VERSION": "Enable Package Version",
+        "VERSION_EXIST": "Package version already exist. Do you want to enable it?"
       }
     }
   },
