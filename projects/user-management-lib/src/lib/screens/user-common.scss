@@ -162,7 +162,7 @@
   }
   
   .sort-button {
-    background-color: transparent !important;
+    background-color: var(--secondary-button-with-border-background) !important;
     border: solid 1px #7B7B7B;
     padding: 2px;
   }
@@ -176,8 +176,8 @@
   
   
   .menu-btn {
-    background-color: transparent !important;
-    color: white;
+    background-color: var(--secondary-button-with-border-background) !important;
+    color: var(--secondary-button-with-border-text-color);
     font-size: small;
   }
   

@@ -577,7 +577,7 @@ h3 {
 }
 
 .sort-button {
-  background-color: transparent !important;
+  background-color: var(--secondary-button-with-border-background) !important;
   border: solid 1px #7B7B7B;
   padding: 2px;
 }
@@ -591,8 +591,8 @@ button>span {
 
 
 .menu-btn {
-  background-color: transparent !important;
-  color: white;
+  background-color: var(--secondary-button-with-border-background) !important;
+  color: var(--secondary-button-with-border-text-color);
   font-size: small;
 }
 
@@ -934,7 +934,7 @@ button>span {
 }
 
 .sec {
-  background-color: #6D6E70;
+  background-color: var(--secondary-button-background);
 }
 
 .tab-container {
@@ -1776,7 +1776,7 @@ button>span {
 
   .download-btn {
     background: #202b37 !important;
-    border: 1px solid #6d6e70 !important;
+    border: 1px solid var(--secondary-button-border-color) !important;
     cursor: pointer;
     text-align: -webkit-left;
     border-radius: 8px !important;
@@ -1851,7 +1851,7 @@ button>span {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid var( --secondary-button-background);
+  border: 1px solid #6d6e70;
   padding: 0.5em 1em;
   border-radius: 8px;
 

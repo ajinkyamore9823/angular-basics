@@ -19,11 +19,11 @@
   }
 
   .btn-back {
-    color: #FFFFFF;
+    color: var(--secondary-button-with-border-text-color);
     letter-spacing: 0;
     line-height: 19px;
     border-radius: 8px;
-    background-color: transparent;
+    background-color: var(--secondary-button-with-border-background);
     border: 1px solid #7b7b7b;
     padding: 10px 30px;
     text-transform: uppercase;

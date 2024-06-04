@@ -62,8 +62,8 @@
 
 	.cancel-button {
 		color: var(--primary-button-text-color);
-		background-color: transparent;
-		border: 1px solid #fff;
+		background-color: var(--secondary-button-with-border-background);
+		border: 1px solid var(--secondary-button-with-border-border-color);
 		letter-spacing: 1px;
 		width: 140px;
 		height: 38px;
