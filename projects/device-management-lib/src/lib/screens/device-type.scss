@@ -46,7 +46,7 @@
   }
   
   .alt-content {
-    border: 1px solid var(--application-primary-color);
+    border: var(--application-primary-color) 1px solid;
     padding: 0px !important;
     margin: 2em;
     border-radius: 8px;

@@ -52,7 +52,7 @@
 
 .roles-select-wrapper {
   display: block;
-  // border: 1px solid var(--application-primary-color);
+  // border: var(--application-primary-color) 1px solid;
   box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
   border-radius: 20px;
   max-width: 550px;
@@ -108,7 +108,7 @@
 }
 
 ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
-    border: 1px solid var(--application-primary-color) !important;
+    border: var(--application-primary-color) 1px solid !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
@@ -203,7 +203,8 @@ select>option{
   align-items: center;
   padding-bottom: 22px;
   white-space: nowrap;
-  text-overflow: ellipsis;color:var(--application-primary-color);;
+  text-overflow: ellipsis;
+  color:var(--application-primary-color);
 }
 .img-class{
   height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;

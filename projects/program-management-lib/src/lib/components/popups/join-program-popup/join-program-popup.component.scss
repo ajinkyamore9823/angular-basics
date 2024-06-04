@@ -1,5 +1,5 @@
 .block1{
-   border: solid 1px#C1D82F;
+   border: var(--application-primary-color) 1px solid;
    border-radius: 15px; 
    background-color: #202E38; 
    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);

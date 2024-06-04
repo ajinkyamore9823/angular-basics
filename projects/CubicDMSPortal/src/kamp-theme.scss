@@ -39,7 +39,7 @@
 }
 
 .trip-filter-box-menu {
-  border: 1px solid rgba(193, 216, 47, 1);
+  border: var(--application-primary-color) 1px solid;
   border-radius: 8px !important;
   position: relative;
   top: 12px;
@@ -78,7 +78,7 @@
 .dropdown-with-search {
   background: #202B37;
   padding: 12px 0 !important;
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px;
   min-width: 100% !important;
   width: auto;

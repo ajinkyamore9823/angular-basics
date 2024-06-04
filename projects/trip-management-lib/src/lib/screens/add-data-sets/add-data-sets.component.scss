@@ -1,7 +1,7 @@
 .header-row-last {
     overflow-y: auto;
     background-color: #202B37;
-    border: 1px solid var(--application-primary-color);;
+    border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
     margin: 0 24px 0 24px;
     font-size: 16px;

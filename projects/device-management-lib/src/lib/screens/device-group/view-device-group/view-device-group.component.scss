@@ -954,7 +954,7 @@
 }
 
 ::ng-deep .mat-tooltip {
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   border-radius: 4px;
   background-color: var(--application-background-color-layer-1);
   font-size: 14px !important;
