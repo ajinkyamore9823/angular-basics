@@ -972,8 +972,8 @@
 }
 
 .menu-btn {
-  background-color: transparent !important;
-  color: white;
+  background-color: var(--secondary-button-with-border-background) !important;
+  color: var(--secondary-button-with-border-text-color);
   font-size: 14px;
   font-family: 'Helvetica Neue';
 }
@@ -1040,7 +1040,7 @@
 }
 
 // ::ng-deep .mat-flat-button.mat-primary{
-//   background-color: transparent !important;
+//   background-color: var(--secondary-button-with-border-background) !important;
 //   color: #c2c4c7;
 // }
 .forText {

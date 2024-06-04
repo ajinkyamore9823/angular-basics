@@ -518,7 +518,7 @@ right: -50px;
   }
 
   .delete-button{
-    background-color: transparent; 
+    background-color: var(--secondary-button-with-border-background); 
     color: #F67570; 
     margin-right: auto; 
     border-radius: 5px; 
@@ -529,13 +529,13 @@ right: -50px;
   }
 
   .edit-button{
-    background-color: transparent; 
-    color: white; 
+    background-color: var(--secondary-button-with-border-background); 
+    color: var(--secondary-button-with-border-text-color); 
     margin-right: auto; 
     border-radius: 5px; 
     height: 40px; 
     width: 111px; 
-    border: 1px solid white; 
+    border: 1px solid var(--secondary-button-with-border-border-color); 
     gap: 10px;
   }
 

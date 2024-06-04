@@ -122,13 +122,13 @@
 
 .cancel{
   margin-left: 10px;
-  color: white; 
+  color: var(--secondary-button-with-border-text-color); 
   border-radius: 5px; 
   height: 40px; 
   width: 95px; 
   border: none;
-  background-color: transparent;
-  border: 1px solid white;
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
   margin-right: 10px;
 }
 

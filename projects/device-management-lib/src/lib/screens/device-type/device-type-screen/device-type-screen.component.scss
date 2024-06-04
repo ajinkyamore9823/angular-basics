@@ -227,15 +227,15 @@ align-items: center;
 justify-content: space-between;
 }
 .button{
-  background: transparent;
- color: #ffff;
+  background: var(--secondary-button-with-border-background);
+ color: var(--secondary-button-with-border-text-color);
 width: 210.75px !important;
 height: 50px;
 // margin-right: 16px;
 
 /* Theme/Text color - FFFFFF */
 
-border: 1px solid #FFFFFF;
+border: 1px solid var(--secondary-button-with-border-border-color);
 border-radius: 4px;
 }
 .search-wrapper {

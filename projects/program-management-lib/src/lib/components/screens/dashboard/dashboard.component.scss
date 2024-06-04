@@ -143,15 +143,15 @@ body {
 }
 
 .mat-raised-button {
-  background-color: transparent;
-  color: white;
+  background-color: var(--secondary-button-with-border-background);
+  color: var(--secondary-button-with-border-text-color);
   margin-top: 70px;
   margin-right: 200px;
   border-radius: 5px;
   border-radius: 4px;
   height: 35px;
   width: 100px;
-  border: 1px solid white;
+  border: 1px solid var(--secondary-button-with-border-border-color);
 }
 
 //   .row-sb {

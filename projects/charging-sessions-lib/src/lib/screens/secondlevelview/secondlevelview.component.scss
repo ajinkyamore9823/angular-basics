@@ -104,8 +104,8 @@ th, td {
   padding: 0.5rem 0.5rem;
   border: 1px solid grey;
   height: 2.5rem;
-  background-color: transparent;
-  color: white;
+  background-color: var(--secondary-button-with-border-background);
+  color: var(--secondary-button-with-border-text-color);
   display: flex;
   align-items: center;
   justify-content: center;
