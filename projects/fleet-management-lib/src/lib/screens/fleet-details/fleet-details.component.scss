@@ -807,7 +807,7 @@ button>span {
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid 1px solid var(--application-primary-color);
+  border: 1px solid var(--application-primary-color);
   border-top: none;
 }
 
@@ -815,14 +815,14 @@ button>span {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid 1px solid var(--application-primary-color);
+  border: 1px solid var(--application-primary-color);
   border-bottom: none;
 }
 
 ::ng-deep .azure-maps-control-container .atlas-map-fullscreenMapExpand {
   background-color: #202E38 !important;
   border-radius: 8px;
-  border: 1px solid 1px solid var(--application-primary-color);
+  border: 1px solid var(--application-primary-color);
 }
 
 ::ng-deep .editBtn button {
