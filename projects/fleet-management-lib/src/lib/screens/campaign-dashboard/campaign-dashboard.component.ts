@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 
 @Component({
@@ -8,6 +8,8 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 })
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
+  @ViewChild('ndgFPg') elPagination: any
+
   columns = [
     { name: 'Campaign' },
     { name: 'Batch' },
@@ -189,6 +191,16 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onResume(event){
+
+  }
+
+  // pagination
+  CURR_PAGE = 1;
+  PAGES = 0;
+  afterSelectingPageSize(event){
+
+  }
+  afterPageSelected(event){
 
   }
 }

@@ -52,43 +52,13 @@
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
                                     <div class="progress-container">
-                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage"
-                                            (mouseenter)="showTooltip('failed', row.failedPercentage, row)"
-                                            (mouseleave)="hideTooltip()">
-                                            <div class="progress-tooltip"
-                                                *ngIf="showToolTip && tooltipStatus === 'failed' && currentHoveredRow === row">
-                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage"
-                                            (mouseenter)="showTooltip('pending', row.pendingPercentage, row)"
-                                            (mouseleave)="hideTooltip()">
-                                            <div class="progress-tooltip"
-                                                *ngIf="showToolTip && tooltipStatus === 'pending' && currentHoveredRow === row">
-                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="progress-section in-progress"
-                                            [style.width.%]="row.inProgressPercentage"
-                                            (mouseenter)="showTooltip('in-progress', row.inProgressPercentage, row)"
-                                            (mouseleave)="hideTooltip()">
-                                            <div class="progress-tooltip"
-                                                *ngIf="showToolTip && tooltipStatus === 'in-progress' && currentHoveredRow === row">
-                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="progress-section complete" [style.width.%]="row.completePercentage"
-                                            (mouseenter)="showTooltip('complete', row.completePercentage, row)"
-                                            (mouseleave)="hideTooltip()">
-                                            <div class="progress-tooltip"
-                                                *ngIf="showToolTip && tooltipStatus === 'complete' && currentHoveredRow === row">
-                                                <span [style.color]="tooltipColor">{{ tooltipText }}</span>
-                                            </div>
-                                        </div>
+                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage"></div>
+                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage"></div>
+                                        <div class="progress-section in-progress" [style.width.%]="row.inProgressPercentage"></div>
+                                        <div class="progress-section complete" [style.width.%]="row.completePercentage"></div>
                                     </div>
                                 </div>
                             </ng-template>
-
 
                         </ngx-datatable-column>
                     </ngx-datatable>
@@ -232,6 +202,21 @@
                         </ngx-datatable-column>
 
                     </ngx-datatable>
+
+                    <div class="row-sb p-3 mt-3 vcenter">
+                        <div class="page-size-container">
+                          <span class="page-size-title">Row per page</span>
+                          <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                            [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                          </app-dropdown>
+                        </div>
+                        <div class="px-3" *ngIf="PAGES > 1">
+                          <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+                            (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+                          </pagination>
+                        </div>
+                      </div>
+
                 </div>
 
             </div>
