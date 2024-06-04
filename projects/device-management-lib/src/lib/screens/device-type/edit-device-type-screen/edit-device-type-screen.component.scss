@@ -328,21 +328,15 @@
 //   }
   
 //   ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-//     background-color: 
-  
-//   1px solid var(--application-primary-color) !important;
+//     background-color: var(--application-primary-color) !important;
 //   }
   
 //   ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-//     background-color: 
-  
-//   1px solid var(--application-primary-color) !important;
+//     background-color:var(--application-primary-color) !important;
 //   }
   
 //   ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-//     background-color: 
-  
-//   1px solid var(--application-primary-color) !important;
+//     background-color:var(--application-primary-color) !important;
 //   }
   
 //   .mat-divider{
@@ -352,8 +346,8 @@
   
   
 //   ::ng-deep .form-check-input:checked {
-//       background-color: 1px solid var(--application-primary-color);
-//       border-color: 1px solid var(--application-primary-color);
+//       background-color: var(--application-primary-color);
+//       border-color: var(--application-primary-color);
 //   }
   
 //   .status1{
@@ -380,7 +374,7 @@
 //   }
   
 //   // Variables
-//   $accent-color: 1px solid var(--application-primary-color);
+//   $accent-color: var(--application-primary-color);
 //   $border-color: #7B7B7B;
   
 //   // Radio
