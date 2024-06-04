@@ -19,7 +19,7 @@ td {
 }
 
 .table-headers {
-    color: #ffffff;
+    color: var(--application-table-header-text-color);
     padding: 10px 16px;
     font-size: 13px;
     font-weight: 600;
@@ -27,7 +27,7 @@ td {
 }
 
 .table-row {
-    background: #1c394d;
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     min-height: 44px;

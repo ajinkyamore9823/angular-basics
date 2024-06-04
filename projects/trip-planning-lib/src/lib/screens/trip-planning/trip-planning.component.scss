@@ -48,7 +48,7 @@
         }
     
         .date-placeholder {
-          color: #6d6e70;
+          color: var( --secondary-button-background);
           font-size: 14px;
           line-height: 19px;
         }
@@ -58,7 +58,7 @@
           flex-direction: row;
           align-items: center;
           justify-content: space-between;
-          border: 1px solid #6d6e70;
+          border: 1px solid var( --secondary-button-background);
           padding: 0.5em 1em;
           border-radius: 8px;
           height: 45px;
@@ -805,14 +805,14 @@ th.mat-header-cell {
 }
 
 ::ng-deep input[type=checkbox]:checked {
-  border-color: 1px solid var(--application-primary-color) !important;
-  background-color: 1px solid var(--application-primary-color) !important;
+  border-color: var(--application-primary-color) !important;
+  background-color:  var(--application-primary-color) !important;
 }
 
 
 ::ng-deep .form-check-input:checked {
-  background-color: 1px solid var(--application-primary-color);
-  border-color: 1px solid var(--application-primary-color);
+  background-color:  var(--application-primary-color);
+  border-color: var(--application-primary-color);
 }
 
 ::ng-deep .form-check-input {
@@ -1050,30 +1050,30 @@ th.mat-header-cell {
   }
 
   ::ng-deep .mat-step-header .mat-step-label {
-    color: rgba(202, 197, 197, 0.54)
+    color: var(--application-stpper-default-color)
   }
 
   ::ng-deep .mat-step-header .mat-step-icon {
-    color: rgba(202, 197, 197, 0.54);
+    color: var(--application-stpper-default-color);
     background-color: transparent;
   }
 
   ::ng-deep .mat-step-header .mat-step-icon-state-done,
   .mat-step-header .mat-step-icon-state-edit {
     background-color: transparent !important;
-    color: var(--application-stpper-color);
+    color: var(--application-active-stpper-color);
 
     +.mat-step-label {
-      color: var(--application-stpper-color) !important;
+      color: var(--application-active-stpper-color) !important;
     }
   }
 
   ::ng-deep .mat-step-header .mat-step-icon-selected {
     background-color: transparent !important;
-    color: var(--application-stpper-color);
+    color: var(--application-active-stpper-color);
 
     +.mat-step-label {
-      color: var(--application-stpper-color) !important;
+      color: var(--application-active-stpper-color) !important;
     }
   }
 
