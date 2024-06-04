@@ -7,6 +7,7 @@ import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib'
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { EmulatorCreateDTO } from 'api-lib';
 import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-create-program-tool',
@@ -14,6 +15,20 @@ import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.com
   styleUrls: ['./create-program-tool.component.scss']
 })
 export class CreateProgramToolComponent implements OnInit {
+
+  PLEASE_FILL_DETAILS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_DETAILS'
+  PLEASE_FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_INFO_FOR'
+  FAILED_TO_UPLOAD_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.FAILED_TO_UPLOAD_FILE'
+  NOT_POSSIBLE_TO_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.NOT_POSSIBLE_TO_UPLOAD'
+  FILE_PRESENT = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.FILE_PRESENT'
+  FAILED_FILE_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.FAILED_FILE_UPLOAD'
+  THERE_WAS_ERROR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.THERE_WAS_ERROR'
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.SUCCESS'
+  TOOL_CREATED_SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.TOOL_CREATED_SUCCESS'
+  TOOL_CREATION_FAILED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.TOOL_CREATION_FAILED'
+  TOOL_DUE_TO = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.TOOL_DUE_TO'
+  ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.ACCESS_DENIED'
+  NOT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.NOT_HAVE_PERMISSION'
 
   firstFormGroup: FormGroup;
   secondFormGroup: FormGroup;
@@ -39,6 +54,7 @@ export class CreateProgramToolComponent implements OnInit {
     public httpClient: HttpClient,
     public programDataResourceService: ProgramDataResourceService,
     private route: ActivatedRoute,
+    private translateService: TranslateService
   ) {
 
     this.route.queryParams
@@ -73,6 +89,9 @@ export class CreateProgramToolComponent implements OnInit {
   }
 
   basicInformationValidation() {
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_please_fill_info_for =  this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+
     if (this.firstFormGroup.invalid || !this.uploadedFileName) {
       this.firstFormGroup.markAllAsTouched();
       let invalidField = '';
@@ -85,7 +104,7 @@ export class CreateProgramToolComponent implements OnInit {
       } else if (!this.uploadedFileName) {
         invalidField = 'Emulator File';
       }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for } ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
       this.uploadEmulatorFile();

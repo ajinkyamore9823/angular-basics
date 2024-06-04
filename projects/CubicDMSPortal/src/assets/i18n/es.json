@@ -1424,7 +1424,9 @@
         "STOP_UPLOADING":"DETENER CARGA",
         "UPLOADED_SUCCESSFULLY":"cargado con éxito",
         "YOUR":"Su",
-        "HAS_BEEN":"ha sido"
+        "HAS_BEEN":"ha sido",
+        "SUCCESS": "Éxito",
+        "PROGRAM_MAPPED": "Programa asignado al usuario exitosamente"
       },
       "CREATE_PROGRAM":{
         "PROGRAM_NAME":"Nombre del Programa",
@@ -1472,7 +1474,33 @@
         "EDIT":"EDITAR",
         "MY_PROGRAM":"Mi Programa",
         "REVIEWED":"Revisado",
-        "PUBLISHED":"Publicado"
+        "PUBLISHED":"Publicado",
+        "PLEASE_FILL": "Por favor complete los detalles que faltan",
+        "FILL_INFO_FOR": "Por favor complete la información para",
+        "SUCCESS": "Éxito",
+        "PROGRAM_CREATED": "Programa creado exitosamente. !",
+        "PROGRAM_FAILED": "Error al crear el programa",
+        "PROGRAM_FAILED_DESC": "La creación del programa falló debido a \"{{errorDetail}}\"",
+        "ACCESS_DENIED": "Acceso denegado",
+        "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
+        "APPLICATION_NAME": "Nombre de la aplicación",
+        "CONFIRM_PROGRAM_CREATION": "Confirmar la creación de un nuevo programa",
+        "DO_U_WANT_PROCEED": "¿Quiere continuar con la creación del programa?"
+      },
+      "CREATE_TOOL": {
+        "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
+        "PLEASE_FILL_INFO_FOR": "Por favor complete la información para",
+        "FAILED_TO_UPLOAD_FILE": "No se pudo cargar el archivo",
+        "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Por favor, inténtelo de nuevo más tarde.",
+        "FILE_PRESENT": "El archivo ya está presente. Pruebe con otro archivo para cargar.",
+        "FAILED_FILE_UPLOAD": "No se pudo crear la solicitud de carga de archivos",
+        "THERE_WAS_ERROR": "Se produjo un error al crear una solicitud de carga de archivos.",
+        "SUCCESS": "Éxito",
+        "TOOL_CREATED_SUCCESS": "Herramienta creada con éxito!",
+        "TOOL_CREATION_FAILED": "Error al crear la herramienta del programa",
+        "TOOL_DUE_TO": "Creación de herramientas de programa debido a",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
       }
     },
     "PROJECT_MANAGEMENT": {

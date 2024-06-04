@@ -691,7 +691,8 @@
         "CONFIGURATION_TABLES_PACKAGE_NAME":"Configuration Tables Package name",
         "CONFIGURATION_TABLES_PACKAGE_DESCRIPTION":"Configuration Tables Package description",
         "PACKAGE_VERSION":"Package Version",
-        "TARGET_DEVICE_TYPES":"Target Device Types"
+        "TARGET_DEVICE_TYPES":"Target Device Types",
+        "VALIDATION_ERROR": "Validation Errorrrr"
       },
       "CONFIG_TABLE_DETAILS":{
         "CONFIGURATION_TABLES_MANAGEMENT":"Configuration Tables Management",
@@ -1430,7 +1431,9 @@
         "STOP_UPLOADING":"STOP UPLOADING",
         "UPLOADED_SUCCESSFULLY":"uploaded successfully",
         "YOUR":"Your",
-        "HAS_BEEN":"has been"
+        "HAS_BEEN":"has been",
+        "SUCCESS": "Success",
+        "PROGRAM_MAPPED": "Program Mapped to user successfully"
       },
       "CREATE_PROGRAM":{
         "PROGRAM_NAME":"Program Name",
@@ -1478,7 +1481,33 @@
         "EDIT":"EDIT",
         "MY_PROGRAM":"My Program",
         "REVIEWED":"Reviewed",
-        "PUBLISHED":"Published"
+        "PUBLISHED":"Published",
+        "PLEASE_FILL": "Please fill missing details",
+        "FILL_INFO_FOR": "Please fill information for",
+        "SUCCESS": "Success",
+        "PROGRAM_CREATED": "Program Created successfully. !",
+        "PROGRAM_FAILED": "Program creation failed",
+        "PROGRAM_FAILED_DESC": "Program creation failed due to \" \"",
+        "ACCESS_DENIED": "Access Denied",
+        "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
+        "APPLICATION_NAME": "application name",
+        "CONFIRM_PROGRAM_CREATION": "Confirm New Program Creation",
+        "DO_U_WANT_PROCEED": "Do you want to proceed with Program Creation ?"
+      },
+      "CREATE_TOOL": {
+        "PLEASE_FILL_DETAILS": "Please fill missing details",
+        "PLEASE_FILL_INFO_FOR": "Please fill information for",
+        "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
+        "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at the moment. Please try again later.",
+        "FILE_PRESENT": "File is already present. Try some another file to upload.",
+        "FAILED_FILE_UPLOAD": "Failed to create file upload request",
+        "THERE_WAS_ERROR": "There was an error creating a file upload request.",
+        "SUCCESS": "Success",
+        "TOOL_CREATED_SUCCESS": "Tool Created successfully!",
+        "TOOL_CREATION_FAILED": "Program Tool Creation Failed",
+        "TOOL_DUE_TO": "Program Tool Creation due to",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       }
     },
     "PROJECT_MANAGEMENT": {

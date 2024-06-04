@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { CreateProgramUserDTO, ProgramDataResourceService } from 'api-lib';
 import { LocalStorageService } from 'common-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -12,6 +13,9 @@ import { IntercomService, TOASTER_TYPES } from 'common-lib';
 })
 export class JoinProgramPopupComponent implements OnInit {
 
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.SUCCESS';
+  PROGRAM_MAPPED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MAPPED';
+
   constructor(
     private router: Router,
     public programResourceService : ProgramDataResourceService,
@@ -19,6 +23,7 @@ export class JoinProgramPopupComponent implements OnInit {
     private localStorageService: LocalStorageService,
     public dialogRef: MatDialogRef<JoinProgramPopupComponent>,
     public intercom: IntercomService,
+    private translateService: TranslateService
   ) {
   }
 
@@ -49,6 +54,9 @@ export class JoinProgramPopupComponent implements OnInit {
   }
 
   onConfirmClicked(): void {
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_program_mapped =  this.translateService.instant(this.PROGRAM_MAPPED);
+
     if (this.selectedProgramId !== undefined && this.selectedProgramId !== null){
       // If you have programId and userId available from your selection or service
       const userId = this.loggedUser?.id; // Retrieve user ID from loggedUser
@@ -65,7 +73,7 @@ export class JoinProgramPopupComponent implements OnInit {
           .subscribe(
             (response) => {
             
-              this.intercom.showToaster('Success', 'Program Mapped to user successfully', TOASTER_TYPES.SUCCESS);
+              this.intercom.showToaster(updated_success, updated_program_mapped, TOASTER_TYPES.SUCCESS);
               this.dialogRef.close(response);
 
             },
