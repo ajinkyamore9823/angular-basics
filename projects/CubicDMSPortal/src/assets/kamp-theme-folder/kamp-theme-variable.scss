@@ -31,6 +31,11 @@
   --secondary-button-background: #6d6e70;
   --secondary-button-text-color: #FFFFFF;
   --secondary-button-border-color: #6d6e70;
+
+  // secondary buttons with borders // Abhishek
+  --secondary-button-with-border-background: transparent;
+  --secondary-button-with-border-text-color: #ffffff;
+  --secondary-button-with-border-border-color: #ffffff;
  
   // secondary disabled btn colors
   --secondary-disabled-button-background: #6d6e70;
@@ -65,6 +70,7 @@
   --primary-select-file-background-color: rgba(0, 84, 143, 0.16); // Done
 
   // stepper colors
-  --application-stpper-color: #2695DF; // Done
+  --application-active-stpper-color: #2695DF; // Done
+  --application-stpper-default-color: rgba(202, 197, 197, 0.54); // Done
   
 }
