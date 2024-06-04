@@ -939,7 +939,13 @@
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "No se encontraron datos de viaje para el vehículo seleccionado",
       "HARSH_BREAKING": "Frenado Brusco",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "No se encontraron dispositivos con el filtro seleccionado",
-      "DRIVER_MANAGEMENT": "Gestión de Conductores"
+      "DRIVER_MANAGEMENT": "Gestión de Conductores",
+      "DRIVER_SCORE_FAILED": "Error al recuperar la puntuación del conductor",
+      "DRIVER_SCORE_FAILED_DESC": "La obtención de la puntuación del conductor falló debido ao \"{{errorDetail}}\"",
+      "ACCESS_DENIED_TITLE": "Acceso denegado",
+      "ACCESS_DENIED_DESC": "Su función actual no tiene permiso para realizar la acción respectiva. Por favor contacte al administrador.",
+      "DRIVER_LIST_FAILED": "Error en la búsqueda de la lista de controladores",
+      "DRIVERS_LIST_FAILED_DESC": "La búsqueda de la lista de controladores falló debido a \"{{errorDetail}}\""
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Viajes",

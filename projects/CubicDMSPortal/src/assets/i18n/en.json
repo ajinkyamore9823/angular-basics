@@ -940,7 +940,13 @@
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "No trip data found for selected vehicle",
       "HARSH_BREAKING": "Harsh Braking",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "No Devices Found with Selected Filter",
-      "DRIVER_MANAGEMENT": "Driver Management"
+      "DRIVER_MANAGEMENT": "Driver Management",
+      "DRIVER_SCORE_FAILED": "Driver score fetch Failed",
+      "DRIVER_SCORE_FAILED_DESC": "Driver score fetch failed due to \"{{errorDetail}}\"",
+      "ACCESS_DENIED_TITLE": "Access Denied",
+      "ACCESS_DENIED_DESC": "Your current role doesn’t have permission to perform the respective action. Please contact the administrator.",
+      "DRIVER_LIST_FAILED": "Drivers list fetch Failed",
+      "DRIVERS_LIST_FAILED_DESC": "Drivers list fetch failed due to \"{{errorDetail}}\""
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trips",
