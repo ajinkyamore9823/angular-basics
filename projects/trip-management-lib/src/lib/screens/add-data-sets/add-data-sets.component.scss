@@ -75,8 +75,8 @@
 }
 
 .mat-raised-button[disabled]:not([class*=mat-elevation-z]) {
-    background-color: #127ACA;
-    color: #FFFFFF;
+    background-color: var(--primary-disabled-button-background);
+    color: var(--primary-disabled-button-text-color);
 }
 
 span#signin-span {

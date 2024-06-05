@@ -286,9 +286,9 @@
     height: 35px;
     width: 130px;
     border-radius: 2px;
-    background-color: #3F51B5;
+    background-color: var(--primary-button-background);
 
-    color: #FFFFFF;
+    color: var(--primary-button-text-color);
     // font-family: Roboto;
     font-size: 15px;
     font-weight: 500;
@@ -299,20 +299,20 @@
   }
 
 #button-white {
-    border: 1.5px solid #3F51B5;
+    border: 1.5px solid var(--primary-button-border-color);
     border-radius: 2px;
-    background-color: #FFFFFF;
+    background-color: var(--primary-button-background);
 
-    color: #3F51B5;
+    color: var(--primary-button-text-color);
 
 }
 #button-white:disabled {
 
-    border: 1.5px solid rgba(63, 81, 181, 0.3);
+    border: 1.5px solid var(--primary-disabled-border-color);
 
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: var(--primary-disabled-button-background);
 
-    color: rgba(63, 81, 181, 0.3);
+    color: var(--primary-disabled-text-color);
 
 }
 
