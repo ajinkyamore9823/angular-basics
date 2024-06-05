@@ -154,7 +154,7 @@ tr.mat-header-row {
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: #344754 !important;
+    background: var(--application-background-color-layer-5) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
