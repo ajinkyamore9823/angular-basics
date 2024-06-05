@@ -89,7 +89,7 @@
 }
 
 .table-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   padding-top: 20px;
   padding-bottom: 15px;
   overflow-y: auto;
@@ -294,7 +294,7 @@
 }
 
 .model-training-section {
-  background-color: #202C33;
+  background-color: var(--application-background-color-layer-3);
   font-size: 16px;
   font-family: 'Helvetica Neue';
   margin: 20px;

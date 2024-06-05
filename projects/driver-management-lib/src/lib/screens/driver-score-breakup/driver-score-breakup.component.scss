@@ -29,7 +29,7 @@
   font-size: 15px;
   line-height: 22px;
   align-self: center;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-3);
   text-align: center;
 }
 
@@ -85,5 +85,5 @@ label {
 .driver-score-container {
   display: flex;
   justify-content: center;
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
 }

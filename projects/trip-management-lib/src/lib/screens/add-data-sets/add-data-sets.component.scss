@@ -1,6 +1,6 @@
 .header-row-last {
     overflow-y: auto;
-    background-color: #202B37;
+    background-color: var(--application-background-color-layer-3);
     border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
     margin: 0 24px 0 24px;

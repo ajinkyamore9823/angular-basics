@@ -190,7 +190,7 @@ LI {
 
 }
 .outer-container{
-  background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;
+  background-color: var(--application-background-color-layer-3);border-radius: 8px;margin: 2em 0; padding: 0;
   .header-div{
     margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;
     .header{

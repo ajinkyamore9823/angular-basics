@@ -117,7 +117,7 @@
   }
   .top-card-div {
     display: flex;
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px;
     flex-direction: column;
     align-content: center;

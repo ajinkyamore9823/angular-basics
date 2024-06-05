@@ -35,7 +35,7 @@
 .border-div {
   border: 1.2px solid var(--application-primary-color);
   border-radius: 8px;
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   .form-section {
     .date-div {
         align-self: flex-start;
@@ -441,7 +441,7 @@
   padding: 20px;
   width: 75%;
   border-radius: 8px;
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
 }
 
 .button-div {

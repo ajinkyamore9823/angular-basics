@@ -109,7 +109,7 @@
   }
   
   .list-container {
-    background: #252F38;
+    background: var(--application-background-color-layer-3);
     max-height: 650px;
     overflow-y: auto;
     overflow-x: hidden;

@@ -12,13 +12,13 @@ body {
     position: relative;
 
     .create-project-container {
-      background-color: #202B37;
+      background-color: var(--application-background-color-layer-3);
       border-radius: 8px;
       margin: 1em;
       gap: 16px;
 
       .create-project-outer-div {
-        background-color: #202B37;
+        background-color: var(--application-background-color-layer-3);
         border-radius: 10px;
         padding: 10px;
 
@@ -336,7 +336,7 @@ body {
 }
 
 .status-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em;
   gap: 16px;
@@ -476,7 +476,7 @@ right: -50px;
 }
 
 .project-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em;
   gap: 16px;

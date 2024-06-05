@@ -37,7 +37,7 @@ span {
 }
 
 .feature-slot {
-  background-color: #232f37;
+  background-color: var(--application-background-color-layer-3);
   cursor: pointer;
   max-width: 25%;
   display: flex;

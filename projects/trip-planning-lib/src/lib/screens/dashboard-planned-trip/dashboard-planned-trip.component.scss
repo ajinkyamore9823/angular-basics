@@ -90,7 +90,7 @@
 }
 
 .table-container-top {
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   padding: 20px 20px 0 20px;
   border-radius: 8px;
 }
@@ -108,7 +108,7 @@
 
 .left-container,
 .right-container {
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
 
   .top-row {

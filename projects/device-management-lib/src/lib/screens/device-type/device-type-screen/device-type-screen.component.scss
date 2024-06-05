@@ -334,7 +334,7 @@
   height: 64px;
   margin-left: 0.5px;
   width: 100%;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var(--application-background-color-layer-3);
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
   margin-top: 15px;
 }
@@ -430,7 +430,7 @@
 
 .xm-container {
   border-radius: 8px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var(--application-background-color-layer-3);
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
 }
 
