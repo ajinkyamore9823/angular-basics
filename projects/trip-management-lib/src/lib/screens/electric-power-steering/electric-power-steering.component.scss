@@ -17,7 +17,7 @@
 
 //   .blue-btn {
 //     margin-left: 10px;
-//     background-color: #127aca;
+//     background-color: var(--primary-button-background);
 //     font-size: 14px;
 //     letter-spacing: 0;
 //     line-height: 36px;
@@ -28,9 +28,9 @@
 //   }
 
 //   .reset-btn {
-//     color: var(--primary-button-text-color);
-//     background-color: #464545;
-//     border: 1px solid #111111;
+//     color: var(--secondary-button-text-color);
+//     background-color: var(--secondary-button-background);
+//     border: 1px solid var(--secondary-button-border-color);
 //     letter-spacing: 1px;
 //     width: 140px;
 //     height: 40px;

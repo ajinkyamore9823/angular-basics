@@ -218,7 +218,7 @@
     margin-top: 7px; 
     width: 120px;
     height: 48px;
-    background-color: var(--secondary-button-with-border-background);
+    background-color: transparent;
     border:1px solid #127ACA;
     color: #127ACA;
   }
@@ -246,7 +246,7 @@
 
 
   .trip-filter-button{
-    background: var(--secondary-button-with-border-background);
+    background: transparent;
     border: 0;
 
   }
@@ -272,7 +272,7 @@
 .delete-button {
   width: 120px;
   height: 50px;
-  background-color: var(--secondary-button-with-border-background);
+  background-color: transparent;
   border:1px solid #127ACA;
   color: #127ACA;
 }

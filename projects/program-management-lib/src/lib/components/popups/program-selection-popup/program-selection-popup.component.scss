@@ -92,8 +92,8 @@
 }
 
 .Add{
-  background-color:#127ACA; 
-  color: white; 
+  background-color:var(--primary-button-background); 
+  color: var(--primary-button-text-color); 
   border-radius: 5px; 
   height: 40px; 
   width: 67px; 
@@ -102,8 +102,8 @@
 }
 
 .Update{
-  background-color:#127ACA; 
-  color: white; 
+  background-color:var(--primary-button-background); 
+  color: var(--primary-button-text-color); 
   border-radius: 5px; 
   height: 40px; 
   font-size: 14px;

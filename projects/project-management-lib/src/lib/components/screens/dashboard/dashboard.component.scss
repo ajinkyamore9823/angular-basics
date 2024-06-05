@@ -127,8 +127,8 @@ body {
         gap: 10px;
 
         .submit-btn {
-          background-color: #127ACA;
-          color: white;
+          background-color: var(--primary-button-background);
+          color: var(--primary-button-text-color);
           margin-right: auto;
           border-radius: 5px;
           height: 40px;
@@ -302,9 +302,9 @@ body {
 
 /* Add this to your component's CSS file or global styles */
 .disabled-button {
-  background-color: #127ACA;
+  background-color: var(--primary-disabled-button-background) !important;
   /* Set the desired background color when disabled */
-  color: white;
+  color: var(--primary-disabled-button-text-color) !important;
   margin-right: auto;
   border-radius: 5px;
   height: 40px;
@@ -317,9 +317,9 @@ body {
 }
 
 .disabled-program-button {
-  background-color: #127ACA;
+  background-color: var(--primary-disabled-button-background) !important;
   /* Set the desired background color when disabled */
-  color: white;
+  color: var(--primary-disabled-button-text-color) !important;
   margin-right: auto;
   border-radius: 5px;
   height: 40px;
@@ -426,8 +426,8 @@ right: -50px;
 }
 
 .new-application-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   margin-right: 10px;
   height: 40px;
   width: 194px;
@@ -446,7 +446,7 @@ right: -50px;
 }
 
 .delete-button {
-  background-color: var(--secondary-button-with-border-background);
+  background-color: transparent;
   color: #F67570;
   margin-right: auto;
   border-radius: 5px;
@@ -457,8 +457,8 @@ right: -50px;
 }
 
 .create-new-version-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   margin-right: 50px;
   border-radius: 5px;
   height: 40px;
@@ -467,8 +467,8 @@ right: -50px;
 }
 
 .add-program-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   border-radius: 5px;
   height: 40px;
   min-width: 194px;
