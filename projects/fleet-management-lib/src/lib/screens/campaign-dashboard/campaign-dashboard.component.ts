@@ -10,6 +10,9 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('ndgFPg') elPagination: any
+  sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
+  activeSortBy = '';
+  pausedSortBy = '';
 
   activeCampaigns = [
     {
@@ -320,6 +323,58 @@ export class CampaignDashboardComponent implements OnInit {
         this.elPagination.resetPage();
       }
     }
+  }
+  filterClickHandle(e) {
+    this.activeSortBy = e;
+    let key = '';
+
+    if (this.activeSortBy === 'Sort by Date') {
+      key = 'startDate';
+    } else if (this.activeSortBy === 'Pending') {
+      key = 'pendingPercentage';
+    } else if (this.activeSortBy === 'Failed') {
+      key = 'failedPercentage';
+    } else if (this.activeSortBy === 'In-Progress') {
+      key = 'inProgressPercentage';
+    } else if (this.activeSortBy === 'Complete') {
+      key = 'completePercentage';
+    }
+
+    let sortArr = [...this.activeCampaigns];
+
+    if (key) {
+      sortArr.sort((a, b) => b[key] - a[key]);
+    }
+
+    this.activePaginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
+    this.PAGES = this.activePaginatedRows.length;
+    this.CURR_PAGE = 1;
+  }
+  pausedFilterClickHandle(e) { // Add this method
+    this.pausedSortBy = e;
+    let key = '';
+
+    if (this.pausedSortBy === 'Sort by Date') {
+      key = 'startDate';
+    } else if (this.pausedSortBy === 'Pending') {
+      key = 'pendingPercentage';
+    } else if (this.pausedSortBy === 'Failed') {
+      key = 'failedPercentage';
+    } else if (this.pausedSortBy === 'In-Progress') {
+      key = 'inProgressPercentage';
+    } else if (this.pausedSortBy === 'Complete') {
+      key = 'completePercentage';
+    }
+
+    let sortArr = [...this.pausedCampaigns];
+
+    if (key) {
+      sortArr.sort((a, b) => b[key] - a[key]);
+    }
+
+    this.pausedPaginatedRows = PaginationComponent.processPages(sortArr, this.P_PAGES, this.pausedSelectedPageSize);
+    this.P_PAGES = this.pausedPaginatedRows.length;
+    this.P_CURR_PAGE = 1;
   }
   afterActivePageSelected(page) {
     this.CURR_PAGE = page;

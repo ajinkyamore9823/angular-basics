@@ -7,7 +7,10 @@
                     <div class="right-section">
                         <div class="view-all"> View All</div>
                         <div> 
-                            <img src="assets/img/Sorting.png" alt=""> </div>
+                          <button class="progress-filter-button" [matMenuTriggerFor]="filterMenu">
+                              <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
+                          </button>
+                      </div>
                     </div>
                 </div>
 
@@ -113,7 +116,9 @@
                     <div class="title">Paused Campaign (11)</div>
                     <div class="right-section">
                         <div class="view-all"> View All</div>
-                        <div> <img src="assets/img/Sorting.png" alt=""> </div>
+                        <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
+                          <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
+                      </button>
                     </div>
                 </div>
 
@@ -236,3 +241,27 @@
     </div>
 
 </base-layout>
+<mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="after">
+  <div *ngFor="let item of sortFilterArray">
+      <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item" [ngClass]="activeSortBy === item ? 'selected-item': ''" >
+          <span [class]="activeSortBy ? 'select-icon-span' : ''">
+              <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
+          </span>
+          <span class="text-span">
+              {{item}}
+          </span>
+      </div>
+  </div>
+</mat-menu>
+<mat-menu class="trip-filter-box-menu" #pausedFilterMenu="matMenu" xPosition="after">
+  <div *ngFor="let item of sortFilterArray">
+      <div mat-menu-item (click)="pausedFilterClickHandle(item)" class="filter-menu-item" [ngClass]="pausedSortBy === item ? 'selected-item': ''" >
+          <span [class]="pausedSortBy ? 'select-icon-span' : ''">
+              <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="pausedSortBy === item">
+          </span>
+          <span class="text-span">
+              {{item}}
+          </span>
+      </div>
+  </div>
+</mat-menu>
