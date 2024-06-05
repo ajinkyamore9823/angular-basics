@@ -16,15 +16,15 @@
 
                 <div class="table-container-top">
                     <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]"
-                        [columnMode]="ColumnMode.force" [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize"
+                        [columnMode]="ColumnMode.force" [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
                         [messages]="{emptyMessage: 'No planned trip data available'}">
-                        <ngx-datatable-column name="Campaign" prop="campaign" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
                             </ng-template>
                         </ngx-datatable-column>
-                        <ngx-datatable-column [width]="70" name="Batch" prop="batch" [draggable]="false"
+                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70"  name="Batch" prop="batchCount" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
@@ -36,13 +36,13 @@
                                 {{value}}
                             </ng-template>
                         </ngx-datatable-column>
-                        <ngx-datatable-column name="Start Date" prop="startDate" [draggable]="false"
+                        <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value | date : "medium"}}
                             </ng-template>
                         </ngx-datatable-column>
-                        <ngx-datatable-column prop="progress" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column prop="status" [draggable]="false" [resizeable]="false"
                             [sortable]="false" [width]="470">
                             <ng-template ngx-datatable-header-template>
                                 <div class="progress-bar-header">
@@ -56,14 +56,10 @@
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
                                     <div class="progress-container" matTooltip={{row.failedPercentage}}>
-                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage">
-                                        </div>
-                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage">
-                                        </div>
-                                        <div class="progress-section in-progress"
-                                            [style.width.%]="row.inProgressPercentage"></div>
-                                        <div class="progress-section complete" [style.width.%]="row.completePercentage">
-                                        </div>
+                                        <div class="progress-section failed" [style.width.%]="row.failedPercentage"></div>
+                                        <div class="progress-section pending" [style.width.%]="row.pendingPercentage"></div>
+                                        <div class="progress-section in-progress" [style.width.%]="row.inProgressPercentage"></div>
+                                        <div class="progress-section complete" [style.width.%]="row.completePercentage"></div>
                                     </div>
                                 </div>
                             </ng-template>
@@ -136,14 +132,14 @@
                         [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44"
                         rowHeight="44" [messages]="{emptyMessage: 'No planned trip data available'}">
 
-                        <ngx-datatable-column name="Campaign" prop="campaign" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
                             </ng-template>
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column [width]="70" name="Batch" prop="batch" [draggable]="false"
+                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70" name="Batch" prop="batchCount" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
@@ -157,7 +153,7 @@
                             </ng-template>
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column name="Start Date" prop="startDate" [draggable]="false"
+                        <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value | date : "medium"}}
@@ -192,7 +188,7 @@
                             </ng-template>
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
+                        <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <button class="kamp-secondary-button" (click)="onResume(row)">Resume</button>
                             </ng-template>
@@ -257,8 +253,7 @@
                 <div class="quick-label"> <img src="assets/img/link-icon.png" alt=""> Quick Links</div>
                 <div class="link-color" [routerLink]="['']"> Manage Campaigns</div>
                 <div class="link-color" [routerLink]="['']"> Manage Packages</div>
-                <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-monitoring']"> Device
-                    Monitoring</div>
+                <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-monitoring']"> Device Monitoring</div>
                 <div class="link-color" [routerLink]="['']"> Config Tables Management</div>
                 <div class="link-color" [routerLink]="['/screens/user-mgmt/user-details']"> Manage Users</div>
                 <div class="link-color" [routerLink]="['/screens/device-mgmt/device-type']"> Manage Device Type</div>
@@ -266,9 +261,11 @@
                 </div>
             </div>
 
-            <div class="links-container mt-30">
+            <!-- <div class="links-container mt-30">
                 <div class="quick-label">Alerts </div>
-            </div>
+                <div> </div>
+
+            </div> -->
 
 
         </div>

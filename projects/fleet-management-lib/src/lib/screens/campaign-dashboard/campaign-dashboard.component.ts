@@ -15,11 +15,11 @@ export class CampaignDashboardComponent implements OnInit {
   pausedSortBy = '';
 
   activeCampaigns = [
-    {
-      campaign: '01',
-      batch: 4,
+    {                 
+      campaignName: 'Test Package  -',
+      batchCount: 4,
       deviceGroup: 'Peripheral EC',
-      startDate: 'Oct 1, 2023',
+      startOn: 'Oct 1, 2023',
       progress: 89.39,
       failedPercentage: 5,
       pendingPercentage: 6,
@@ -27,10 +27,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 9
     },
     {
-      campaign: '02',
-      batch: 4,
+      campaignName: 'Test Package  -',
+      batchCount: 4,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 89.98,
       failedPercentage: 0,
       pendingPercentage: 0,
@@ -38,10 +38,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 100
     },
     {
-      campaign: '03',
-      batch: 27,
+      campaignName: 'Test Package  -',
+      batchCount: 27,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -49,10 +49,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '04',
-      batch: 23,
+      campaignName: 'Test Package  -',
+      batchCount: 23,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 86.9,
       failedPercentage: 15,
       pendingPercentage: 25,
@@ -60,10 +60,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '05',
-      batch: 29,
+      campaignName: 'Test Package  -',
+      batchCount: 29,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 80.9,
       failedPercentage: 5,
       pendingPercentage: 10,
@@ -71,10 +71,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 5
     },
     {
-      campaign: '06',
-      batch: 67,
+      campaignName: 'Test Package  -',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 6,
       pendingPercentage: 64,
@@ -82,10 +82,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 10
     },
     {
-      campaign: '07',
-      batch: 17,
+      campaignName: 'Test Package  -',
+      batchCount: 17,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -93,10 +93,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '08',
-      batch: 69,
+      campaignName: 'Test Package  -',
+      batchCount: 69,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 75,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -104,10 +104,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 40
     },
     {
-      campaign: 'IVISoftware_v1 - 00y',
-      batch: 67,
+      campaignName: 'IVISoftware_v1 - 00y',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -115,10 +115,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 60
     },
     {
-      campaign: 'IVISoftware_v1 - 00y',
-      batch: 67,
+      campaignName: 'IVISoftware_v1 - 00y',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -126,10 +126,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 60
     },
     {
-      campaign: 'IVISoftware_v1 - 00y',
-      batch: 67,
+      campaignName: 'IVISoftware_v1 - 00y',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -137,10 +137,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 60
     },
     {
-      campaign: 'IVISoftware_v1 - 00y',
-      batch: 67,
+      campaignName: 'IVISoftware_v1 - 00y',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -151,10 +151,10 @@ export class CampaignDashboardComponent implements OnInit {
 
   pausedCampaigns = [
     {
-      campaign: '01',
-      batch: 4,
+      campaignName: '01',
+      batchCount: 4,
       deviceGroup: 'Peripheral EC',
-      startDate: 'Oct 1, 2023',
+      startOn: 'Oct 1, 2023',
       progress: 89.39,
       failedPercentage: 5,
       pendingPercentage: 6,
@@ -162,10 +162,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 9
     },
     {
-      campaign: '02',
-      batch: 4,
+      campaignName: '02',
+      batchCount: 4,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 89.98,
       failedPercentage: 0,
       pendingPercentage: 0,
@@ -173,10 +173,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 100
     },
     {
-      campaign: '03',
-      batch: 27,
+      campaignName: '03',
+      batchCount: 27,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -184,10 +184,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '04',
-      batch: 23,
+      campaignName: '04',
+      batchCount: 23,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 86.9,
       failedPercentage: 15,
       pendingPercentage: 25,
@@ -195,10 +195,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '05',
-      batch: 29,
+      campaignName: '05',
+      batchCount: 29,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 80.9,
       failedPercentage: 5,
       pendingPercentage: 10,
@@ -206,10 +206,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 5
     },
     {
-      campaign: '06',
-      batch: 67,
+      campaignName: '06',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 6,
       pendingPercentage: 64,
@@ -217,10 +217,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 10
     },
     {
-      campaign: '07',
-      batch: 17,
+      campaignName: '07',
+      batchCount: 17,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 88.9,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -228,10 +228,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 0
     },
     {
-      campaign: '08',
-      batch: 69,
+      campaignName: '08',
+      batchCount: 69,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 75,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -239,10 +239,10 @@ export class CampaignDashboardComponent implements OnInit {
       completePercentage: 40
     },
     {
-      campaign: 'IVISoftware_v1 - 00y',
-      batch: 67,
+      campaignName: 'IVISoftware_v1 - 00y',
+      batchCount: 67,
       deviceGroup: 'Peripheral EC',
-      startDate: '2024-05-21T12:35:44Z',
+      startOn: '2024-05-21T12:35:44Z',
       progress: 50,
       failedPercentage: 10,
       pendingPercentage: 20,
@@ -329,7 +329,7 @@ export class CampaignDashboardComponent implements OnInit {
     let key = '';
 
     if (this.activeSortBy === 'Sort by Date') {
-      key = 'startDate';
+      key = 'startOn';
     } else if (this.activeSortBy === 'Pending') {
       key = 'pendingPercentage';
     } else if (this.activeSortBy === 'Failed') {
@@ -355,7 +355,7 @@ export class CampaignDashboardComponent implements OnInit {
     let key = '';
 
     if (this.pausedSortBy === 'Sort by Date') {
-      key = 'startDate';
+      key = 'startOn';
     } else if (this.pausedSortBy === 'Pending') {
       key = 'pendingPercentage';
     } else if (this.pausedSortBy === 'Failed') {
