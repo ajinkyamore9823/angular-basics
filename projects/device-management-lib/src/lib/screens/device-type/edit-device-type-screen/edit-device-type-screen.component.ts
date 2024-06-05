@@ -33,6 +33,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   NOT_HAVE_PERMISSION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.NOT_HAVE_PERMISSION';
   FAILED_TO_UPDATE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE';
   FAILED_TO_UPDATE_DESC = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE_DESC';
+  UPDATE_FAILED_DUE_TO = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.UPDATE_FAILED_DUE_TO';
 
   deviceTypeValue: any;
   deviceTypeIdValue: any;
@@ -158,8 +159,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
         this.intercom.showToaster(updated_device_type_updated, updated_device_type_updated_success, TOASTER_TYPES.SUCCESS);
         this.onCancel();
       }, (err) => {
+        let errorDetail = err?.error?.message||'undefined';
         let title = err?.error?.status;
-        let desc = `Update device failed due to "${err?.error?.message}"`;
+        let desc = this.translateService.instant(this.UPDATE_FAILED_DUE_TO, { errorDetail });
         if (err.status === 404) {
           this.intercom.showToaster(updated_error_title, updated_device_type_id_not_found, TOASTER_TYPES.ERROR);
         }

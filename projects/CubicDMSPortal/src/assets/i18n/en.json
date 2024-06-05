@@ -214,7 +214,10 @@
         "TARGET_TYPE": "Target Type",
         "COMMAND": "Command",
         "DESCRIPTION": "Description",
-        "PARAMETER_COUNT": "Parameter Count"
+        "PARAMETER_COUNT": "Parameter Count",
+        "NO_DEVICES_AVAILABLE": "No Devices Available",
+        "NO_DEVICES_ASSOCIATED": "There are no devices associated with the selected customer.",
+        "SOFT_COMPONENTS_NOT_SELECTED": "Software components are not selected please upload Software components files"
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
@@ -231,7 +234,10 @@
         "CREATING_DEVICE_TYPE": "Creating new device type !",
         "DEVICE_TYPE_CREATED_TITLE": "Device type created!",
         "DEVICE_TYPE_CREATED_MESSAGE": "Device Type is created successfully",
-        "FAILED_TO_CREATE_DEVICE_TYPE": "Failed to create device type"
+        "FAILED_TO_CREATE_DEVICE_TYPE": "Failed to create device type",
+        "DEVICE_TYPE_CREATION_FAILED": "Device type creation failed",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       },
       "EDIT_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Device Type Name",
@@ -254,7 +260,8 @@
         "ACCESS_DENIED": "Access Denied",
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
         "FAILED_TO_UPDATE": "Failed to update device type",
-        "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices."
+        "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices.",
+        "UPDATE_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\""
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -410,14 +417,23 @@
         "DEVICE_COUNT_TITLE": "Device Count:",
         "WANT_TO_CREATE_GROUP": "Do you want to create the new device group from selected devices?",
         "ARE_YOU_SURE": "Are you sure do you want to edit this device group?",
-        "NEW_DEVICE_GROUP": "New Device Group"
+        "NEW_DEVICE_GROUP": "New Device Group",
+        "DEVICE_GROUP_CREATED": "Device Group Created",
+        "NEW_GROUP_CREATED_SUCCESS": "New Device Group created successfully",
+        "FAILED_CREATE_DEVICE_GROUP": "Failed to create Device Group",
+        "DEVICE_CREATION_FAILED": "Device creation failed due to"
       },
       "EDIT_GROUP": {
         "NEXT": "NEXT",
         "CANCEL": "Cancel",
         "EDIT_GROUP": "Edit Group",
         "EDIT_DEVICE_GROUP": "Edit Device Group",
-        "SAVE_GROUP": "Save Group"
+        "SAVE_GROUP": "Save Group",
+        "DEVICE_GROUP_UPDATED": "Device Group Updated",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Device Group updated successfully",
+        "UPDATED_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       }
     },
     "DEVICE_MONITORING": {
@@ -489,7 +505,14 @@
         "SENDING_COMMAND_DESCRIPTION": "Sending command to devices...",
         "NO_GROUPS_TITLE": "No Devices Groups Available",
         "NO_GROUP_DESCRIPTION": "There are no devices groups associated with the selected customer.",
-        "SEND_COMMAND": "Send command to the selected Device Group"
+        "SEND_COMMAND": "Send command to the selected Device Group",
+        "GROUP_LIST": "Group List",
+        "GROUP_NAME": "GROUP NAME",
+        "GROUP_ID": " GROUP ID ",
+        "TIMESTAMPP": "TIMESTAMP",
+        "NO_RECORDS_FOUND": "No Records Found",
+        "UPDATE": "Update",
+        "CONFIGURATION_TABLES": "Configuration tables"
       },
       "STATUS": {
         "DEVICE_MESSAGES": "DEVICE MESSAGES",
@@ -593,6 +616,19 @@
         "SOFTWARE_COMPONENTS_FILE_NAME": "SOFTWARE COMPONENTS FILE NAME",
         "VERSION_NO": "VERSION NO.",
         "DDVERSION": "DDVERSION"
+      },
+      "DEVICE_HIERARCHY": {
+        "VISUALIZATION": "Visualization of the hierarchy of the device",
+        "AGENCY_NAME": "Agency Name:",
+        "OPERATOR_NAME": "Operator Name:",
+        "FACILITY_NAME": "Facility Name:",
+        "VEHICLE_ID": "Vehicle Id:",
+        "DEVICE_POSITION": "Device Position:",
+        "STATION_NAME": "Station Name:",
+        "SUB_STATION_NAME": "Substation Name:",
+        "STATION_DEVICE_POSITION": "Station Device Position:",
+        "ARRAY_NAME": "Array Name:",
+        "ARRAY_POSITION": "Array Postiion:"
       }
     }
   },

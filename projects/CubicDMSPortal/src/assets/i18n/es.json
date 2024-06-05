@@ -214,7 +214,10 @@
         "TARGET_TYPE": "Tipo de Destino",
         "COMMAND": "Comando",
         "DESCRIPTION": "Descripción",
-        "PARAMETER_COUNT": "Recuento de Parámetros"
+        "PARAMETER_COUNT": "Recuento de Parámetros",
+        "NO_DEVICES_AVAILABLE": "No hay dispositivos disponibles",
+        "NO_DEVICES_ASSOCIATED": "No hay dispositivos asociados con el cliente seleccionado.",
+        "SOFT_COMPONENTS_NOT_SELECTED": "Los componentes de software no están seleccionados. Cargue los archivos de componentes de software."
       },
       "NEW_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Nombre del Tipo de Dispositivo",
@@ -231,7 +234,10 @@
         "CREATING_DEVICE_TYPE": "¡Creando nuevo tipo de dispositivo!",
         "DEVICE_TYPE_CREATED_TITLE": "¡Tipo de dispositivo creado!",
         "DEVICE_TYPE_CREATED_MESSAGE": "El Tipo de Dispositivo se creó exitosamente",
-        "FAILED_TO_CREATE_DEVICE_TYPE": "Error al crear el tipo de dispositivo"
+        "FAILED_TO_CREATE_DEVICE_TYPE": "Error al crear el tipo de dispositivo",
+        "DEVICE_TYPE_CREATION_FAILED": "Error al crear el tipo de dispositivo",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
       },
       "EDIT_DEVICE_TYPE": {
         "DEVICE_TYPE_NAME": "Nombre del Tipo de Dispositivo",
@@ -249,12 +255,13 @@
         "FAILED_TO_UPDATE_DEVICE_TYPE": "Error al actualizar el tipo de dispositivo",
         "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "Este tipo de dispositivo está asociado con un dispositivo registrado.",
         "DEVICE_TYPE_ID_NOT_FOUND": "ID de Tipo de Dispositivo No Encontrado",
-        "DEVICE_TYPE_UPDATED": "Device Type Updated",
-        "DEVICE_TYPE_UPDATED_SUCCESS": "Device Type updated successfully",
-        "ACCESS_DENIED": "Access Denied",
-        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
-        "FAILED_TO_UPDATE": "Failed to update device type",
-        "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices."
+        "DEVICE_TYPE_UPDATED": "Tipo de dispositivo actualizado",
+        "DEVICE_TYPE_UPDATED_SUCCESS": "Tipo de dispositivo actualizado correctamente",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador.",
+        "FAILED_TO_UPDATE": "No se pudo actualizar el tipo de dispositivo",
+        "FAILED_TO_UPDATE_DESC": "El tipo de dispositivo se utiliza actualmente para dispositivos integrados.",
+        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\""
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Subir un archivo adjunto",
@@ -409,14 +416,23 @@
         "DEVICE_COUNT_TITLE": "Conteo de Dispositivos:",
         "WANT_TO_CREATE_GROUP": "¿Desea crear el nuevo grupo de dispositivos a partir de los dispositivos seleccionados?",
         "ARE_YOU_SURE": "¿Está seguro de que desea editar este grupo de dispositivos?",
-        "NEW_DEVICE_GROUP": "Nuevo Grupo de Dispositivos"
+        "NEW_DEVICE_GROUP": "Nuevo Grupo de Dispositivos",
+        "DEVICE_GROUP_CREATED": "Grupo de dispositivos creado",
+        "NEW_GROUP_CREATED_SUCCESS": "Nuevo grupo de dispositivos creado correctamente",
+        "FAILED_CREATE_DEVICE_GROUP": "No se pudo crear el grupo de dispositivos",
+        "DEVICE_CREATION_FAILED": "La creación del dispositivo falló debido a"
       },
       "EDIT_GROUP": {
         "NEXT": "SIGUIENTE",
         "CANCEL": "Cancelar",
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
-        "SAVE_GROUP": "Guardar Grupo"
+        "SAVE_GROUP": "Guardar Grupo",
+        "DEVICE_GROUP_UPDATED": "Grupo de dispositivos actualizado",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Grupo de dispositivos actualizado correctamente",
+        "UPDATED_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador."
       }
     },
     "DEVICE_MONITORING": {
@@ -488,7 +504,14 @@
         "SENDING_COMMAND_DESCRIPTION": "Enviando comando a dispositivos...",
         "NO_GROUPS_TITLE": "No hay Grupos de Dispositivos Disponibles",
         "NO_GROUP_DESCRIPTION": "No hay grupos de dispositivos asociados con el cliente seleccionado.",
-        "SEND_COMMAND": "Enviar comando al Grupo de Dispositivos seleccionado"
+        "SEND_COMMAND": "Enviar comando al Grupo de Dispositivos seleccionado",
+        "GROUP_LIST": "Lista de grupos",
+        "GROUP_NAME": "NOMBRE DEL GRUPO",
+        "GROUP_ID": " IDENTIFICACIÓN DEL GRUPO ",
+        "TIMESTAMPP": "MARCA DE TIEMPO",
+        "NO_RECORDS_FOUND": "No se encontraron registros",
+        "UPDATE": "Actualizar",
+        "CONFIGURATION_TABLES": "Tablas de configuración"
       },
       "STATUS": {
         "DEVICE_MESSAGES": "MENSAJES DEL DISPOSITIVO",
@@ -592,6 +615,19 @@
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DE SOFTWARE",
         "VERSION_NO": "NÚMERO DE VERSIÓN",
         "DDVERSION": "DDVERSION"
+      },
+      "DEVICE_HIERARCHY": {
+        "VISUALIZATION": "Visualización de la jerarquía del dispositivo.",
+        "AGENCY_NAME": "Nombre de agencia:",
+        "OPERATOR_NAME": "Nombre del operador:",
+        "FACILITY_NAME": "Nombre de la instalación:",
+        "VEHICLE_ID": "ID del vehículo:",
+        "DEVICE_POSITION": "Posición del dispositivo:",
+        "STATION_NAME": "Nombre de estación:",
+        "SUB_STATION_NAME": "Nombre de la Subestación:",
+        "STATION_DEVICE_POSITION": "Posición del dispositivo de estación:",
+        "ARRAY_NAME": "Nombre de la matriz:",
+        "ARRAY_POSITION": "Posición de la matriz:"
       }
     }
   },

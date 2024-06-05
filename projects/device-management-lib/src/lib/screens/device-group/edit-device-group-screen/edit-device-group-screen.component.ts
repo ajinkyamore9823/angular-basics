@@ -41,6 +41,11 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   SAVE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.SAVE_GROUP';
   DEVICE_GROUP_NAME_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR';
   DEVICE_GROUP_DESCRIPTION_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR';
+  DEVICE_GROUP_UPDATED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_UPDATED';
+  DEVICE_GROUP_CREATED_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_CREATED_SUCCESS';
+  UPDATED_FAILED_DUE_TO = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.UPDATED_FAILED_DUE_TO';
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NOT_HAVE_PERMISSION';
 
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
@@ -527,6 +532,9 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     updated_select_devices_message = this.translateService.instant(this.SELECT_DEVICES_MESSAGE);
     const updated_device_group_name = this.translateService.instant(this.DEVICE_GROUP_NAME_ERROR);
     const updated_device_group_description = this.translateService.instant(this.DEVICE_GROUP_DESCRIPTION_ERROR);
+    const updated_device_group_updated= this.translateService.instant(this.DEVICE_GROUP_UPDATED);
+    const updated_device_group_created_success = this.translateService.instant(this.DEVICE_GROUP_CREATED_SUCCESS);
+
     if (this.activeTab === this.DEVICE_DETAILS) {
       if (!this.validate()) {
         console.log(this.editDeviceForm.hasError);
@@ -610,16 +618,15 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
           // updateDeviceGroupUsingPost
           this.deviceGroupController.updateDeviceGroupUsingPOST(params).subscribe((resp) => {
             this.intercom.publish('selectedDeviceGroup', resp);
-            let title = "Device Group Updated";
-            let desc = `Device Group updated successfully`;
-            this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_device_group_updated, updated_device_group_created_success, TOASTER_TYPES.SUCCESS);
             this.onCancel();
           }, (err) => {
+            let errorDetail = err?.error?.message||'undefined';
             let title = err?.error?.status;
-            let desc = `Update device failed due to "${err?.error?.message}"`;
+            let desc = this.translateService.instant(this.UPDATED_FAILED_DUE_TO, { errorDetail });
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

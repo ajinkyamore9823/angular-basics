@@ -21,11 +21,15 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
   ],
 })
 export class NestedTabTableComponent implements OnInit {
+
+  UPDATE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.UPDATE';
+  CONFIGURATION_TABLES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONFIGURATION_TABLES';
+
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Output() rowClicked = new EventEmitter<any>();
-  @Input() activeTab = 'Update';
-  @Input() tabs = ['Update', 'Configuration tables'];
+  @Input() activeTab = this.UPDATE;
+  @Input() tabs = [this.UPDATE, this.CONFIGURATION_TABLES];
 
   public displayedColumns = ['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_COMPONENTS_FILE_NAME', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VERSION_NO', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COLLECTION_NAME', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_TYPE', '#'];
   public expandedElement: any;
