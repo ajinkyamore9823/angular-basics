@@ -113,7 +113,7 @@ h3{
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   // margin-right: 16px;
   padding: 10px 12px;
@@ -132,7 +132,7 @@ h3{
     background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
     font-family: 'Helvetica Neue';
     font-family: 16px;

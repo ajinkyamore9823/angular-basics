@@ -94,7 +94,7 @@ TEXTAREA.rightTEXTAREA {
   background: #ddf;
   background-color: var(--input-background);
   color: #fff;
-  border: 1px solid #7b7b7b;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 30px;
   /* display: block; */
@@ -145,7 +145,7 @@ INPUT.leftINPUT {
     /* background: #ddf; */
     background-color: var(--input-background);
     color: #fff;
-    border: 1px solid #7b7b7b;
+    border: 1px solid var(--input-border) ;
     border-radius: 3px;
     height: 30px;
     /* display: block; */
@@ -160,7 +160,7 @@ INPUT.readonlyINPUT {
   background: #ddf;
     background-color: var(--input-background);
     /* color: #fff; */
-    border: 1px solid #7b7b7b;
+    border: 1px solid var(--input-border) ;
     border-radius: 8px;
    height: 30px;
     /* display: block; */

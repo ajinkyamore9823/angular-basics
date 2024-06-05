@@ -130,7 +130,7 @@ a:hover {
   }
 
   .change-main-menu-bg {
-    background-color: #2A2B2D;
+    background-color: var(--application-sidenav-active-menu-background);
   }
 
   .active-menu {
@@ -142,7 +142,7 @@ a:hover {
 
     a {
       text-decoration: none;
-      color: #fff;
+      color: var(--application-sidenav-submenu-text-color);
       display: block;
       padding-left: 55px;
       padding-right: 10px;
@@ -182,19 +182,19 @@ a:hover {
   }
 
   .active-menu-bg {
-    background: #2A2B2D;
+    background: var(--application-sidenav-active-menu-background);
   }
 
   .accordion-custom-header {
-    background: #606060;
+    background: var(--application-sidenav-open-collapseable-menu-background);
   }
 
   .example-accordion-item-header:hover {
-    background: #2A2B2D;
+    background: var(--application-sidenav-active-menu-background);
   }
 
   .example-accordion-item-header.accordion-custom-header:hover {
-    background: #606060;
+    background: var(--application-sidenav-open-collapseable-menu-background);
   }
 
   .example-accordion-item-header {
@@ -253,7 +253,7 @@ a:hover {
 
   ::ng-deep .mat-drawer-inner-container {
     background-color: var(--application-background-color-layer-1);
-    color: #fff;
+    color: var(--application-sidenav-submenu-text-color);
     min-width: 67px;
     overflow-y: auto !important;
     overflow-x: hidden !important;
