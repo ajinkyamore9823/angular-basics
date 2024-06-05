@@ -21,7 +21,10 @@ export class CreateProgramComponent implements OnInit {
   PROGRAM_FAILED_DESC = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_FAILED_DESC';
   ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ACCESS_DENIED';
   DOSENT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOSENT_HAVE_PERMISSION';
+  EMAIL = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.EMAIL';
   APPLICATION_NAME = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APPLICATION_NAME';
+  DESCRIPTION_FORM = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION_FORM';
+  LOCALS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.LOCALS';
 
   @ViewChild('stepper')  myStepper: MatStepper;
 
@@ -66,15 +69,15 @@ export class CreateProgramComponent implements OnInit {
 
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
-      let invalidField = 'email';
+      let invalidField = this.translateService.instant(this.EMAIL);
       if(!this.firstFormGroup.controls['programName'].value) {
-        invalidField = 'application name'
+        invalidField = this.translateService.instant(this.APPLICATION_NAME);
       } else if(!this.firstFormGroup.controls['email'].value) {
-        invalidField = 'email'
+        invalidField =  this.translateService.instant(this.EMAIL);
       } else if(!this.firstFormGroup.controls['description'].value) {
-        invalidField = 'description'
+        invalidField = this.translateService.instant(this.DESCRIPTION_FORM);
       } else if(!this.firstFormGroup.controls['locals'].value) {
-        invalidField = 'locals'
+        invalidField = this.translateService.instant(this.LOCALS);
       }
       this.intercom.showToaster(updated_please_fill, `${updated_fill_info_for} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;

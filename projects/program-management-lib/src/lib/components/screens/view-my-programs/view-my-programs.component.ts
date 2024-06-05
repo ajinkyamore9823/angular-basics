@@ -46,8 +46,8 @@ export class ViewMyProgramsComponent implements OnInit {
   fetchPrograms() {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Loading...',
-        description: 'Please wait while data is being fetched.',
+        title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.LOADING',
+        description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.WAIT_WHILE_PROGRAM_FETCHED',
         showLoading: true,
       },
     });
