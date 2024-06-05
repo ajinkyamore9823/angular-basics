@@ -4,6 +4,7 @@
   --application-background-color-layer-2: #1f2327; //Done
   --application-background-color-layer-3: rgba(41, 61, 74, 0.46); //Done
   --application-background-color-layer-4: #293746;
+  --application-background-color-layer-5: #344754; // Done
   
   --application-content-section-header-background: rgba(97, 151, 187, 0.5);//Done
   
@@ -71,5 +72,12 @@
   // stepper colors
   --application-active-stpper-color: #2695DF; // Done
   --application-stpper-default-color: rgba(202, 197, 197, 0.54); // Done
-  
+
+  // application header color
+  --application-header-background : #000 ; // Done
+  --application-header-text-color : #FFFFFF ; // Done
+  --application-sidenav-active-menu-background: #2a2b2d; // Done
+  --application-sidenav-open-collapseable-menu-background: #606060;
+  --application-sidenav-menu-text-color: #fff; // Done
+  --application-sidenav-submenu-text-color: #fff; // Done
 }

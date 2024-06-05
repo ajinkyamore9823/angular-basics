@@ -94,19 +94,7 @@
 }
 
 
-.snake-bar {
-  background-color: #F7A700;
-  border-radius: 8px 8px 0 0;
-  height: 6px;
-  margin-top: 7%;
-}
 
-.snakebar-lable {
-  color: #F7A700;
-  font-size: 16px;
-  text-align: center;
-  padding: 0;
-}
 
 .customer-text {
   font-family: 'Helvetica Neue';
@@ -312,7 +300,7 @@ label {
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -327,7 +315,7 @@ label {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
@@ -483,7 +471,7 @@ label {
 
 .search-container {
   margin: 0;
-  background: transparent;
+  background: var(--input-background);
   z-index: 1000;
 }
 

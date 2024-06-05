@@ -31,7 +31,7 @@
 }
 
 ::ng-deep .input-group-append {
-	border: 1px solid #7B7B7B;
+	border: 1px solid var(--input-border);
 	border-left: none;
 	border-radius: 0 8px 8px 0;
 	color: #DADDE0;
@@ -51,9 +51,9 @@ textarea::placeholder {
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-	background-color: transparent;
-	color: #FFF;
-	border: 1px solid #7B7B7B;
+	background-color: var(--input-background);
+	color: var(--input-text-color);
+	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
 	font-family: 'Helvetica Neue';
@@ -63,9 +63,9 @@ input:disabled,
 	line-height: 19px;
 
 	&:focus {
-		background-color: transparent;
-		color: #FFF;
-		border: 1px solid #7B7B7B;
+		background-color: var(--input-background);
+		color: var(--input-text-color);
+		border: 1px solid var(--input-border);
 	}
 }
 

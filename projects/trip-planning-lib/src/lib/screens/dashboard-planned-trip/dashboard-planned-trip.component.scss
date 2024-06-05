@@ -231,13 +231,13 @@
 }
 
 .trip-filter-box-menu{
-  background: #00B918;
+  background: var(--application-primary-color);
 }
 
 .search-wrapper {
   display: flex;
   flex-grow: 1;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -259,7 +259,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: #FFFFFF;
@@ -381,19 +381,19 @@
   }
 
   input[type=checkbox]:checked {
-    border-color:#C1D82F !important;
-    background-color: #C1D82F !important;
+    border-color:var(--application-primary-color) !important;
+    background-color: var(--application-primary-color) !important;
   }
 
 
   .form-check-input:checked {
-    background-color: #C1D82F;
-    border-color: #C1D82F;
+    background-color: var(--application-primary-color);
+    border-color: var(--application-primary-color);
   }
 
   .form-check-input {
     background-color: #232e3700;
-    border-color: #7B7B7B;
+    border-color: var(--input-border);
   }
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
@@ -624,12 +624,12 @@
 
 //  /* Apply background color to the checkbox when checked */
 // ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-//   background-color: #C1D82F !important;
+//   background-color: var(--application-primary-color) !important;
 // }
 
 // /* Apply background color to the checkbox's span wrapper when checked */
 // ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-//   background-color: #C1D82F !important;
+//   background-color: var(--application-primary-color) !important;
 // }
 
 // .delete-checkbox{
@@ -683,12 +683,12 @@
 
  /* Apply background color to the checkbox when checked */
 ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 /* Apply background color to the checkbox's span wrapper when checked */
 ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
 }
 

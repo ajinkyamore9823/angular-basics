@@ -46,7 +46,7 @@
   }
   
   .alt-content {
-    border: 1px solid var(--application-primary-color);
+    border: var(--application-primary-color) 1px solid;
     padding: 0px !important;
     margin: 2em;
     border-radius: 8px;
@@ -54,21 +54,21 @@
   }
   
   ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-left: none;
     border-radius: 0 4px 4px 0;
   }
   
   ::ng-deep .form-control,
   input:disabled {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   
     &:focus {
-      background-color: transparent;
+      background-color: var(--input-background);
       color: #FFF;
-      border: 1px solid #7B7B7B;
+      border: 1px solid var(--input-border);
     }
   }
   

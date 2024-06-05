@@ -30,7 +30,7 @@
 .inner-row{
   align-items: center;
   .row-input{
-    background-color: transparent;
+    background-color: var(--input-background);
               color: white;
   }
 }
@@ -38,6 +38,6 @@
   padding-left: 0px;
 }
 .child-row-input{
-  background-color: transparent;
+  background-color: var(--input-background);
         color: white;
 }

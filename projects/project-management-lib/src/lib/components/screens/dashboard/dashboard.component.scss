@@ -205,7 +205,7 @@ body {
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -224,7 +224,7 @@ body {
 }
 
 .search-input {
-  background: transparent;
+  background: var(--input-background);
   outline: none;
   border: none;
   color: var(--text);
@@ -255,7 +255,7 @@ body {
 
   ::ng-deep .mat-step-header .mat-step-icon-state-done,
   .mat-step-header .mat-step-icon-state-edit {
-    // background-color: #C1D82F !important;
+    // background-color: var(--application-primary-color) !important;
     background-color: transparent !important;
     color: #2695DF;
   }

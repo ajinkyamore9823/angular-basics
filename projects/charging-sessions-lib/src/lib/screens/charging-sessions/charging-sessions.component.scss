@@ -122,7 +122,7 @@
     font-size: 16px;
   }
   .buttons > input {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: white;
     height: 1.2rem;
     border-top: none;

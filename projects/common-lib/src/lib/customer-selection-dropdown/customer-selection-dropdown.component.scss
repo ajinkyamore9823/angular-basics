@@ -36,7 +36,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
@@ -110,7 +110,7 @@
     width: 250px;
     top: 60px;
     background-color: #202B37;
-    border: 1px solid #FFA400;
+    border: 1px solid var(--application-primary-color);
     border-radius: 8px;
   }
 

@@ -65,7 +65,7 @@
 }
 
 ::ng-deep .input-group-append {
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-left: none;
   border-radius: 0 4px 4px 0;
 }
@@ -73,16 +73,16 @@
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  background-color:var(--input-background);
   color: #FFF;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   font-size: 16px;
   font-family: 'Helvetica Neue';
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   }
 }
 
@@ -114,7 +114,7 @@ input:disabled,
 }
 
 ::ng-deep .mat-tab-body-wrapper {
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
   border-radius: 8px;
   background-color: var( --application-background-color-layer-3);
@@ -152,7 +152,7 @@ input:disabled,
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -165,7 +165,7 @@ input:disabled,
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
@@ -202,7 +202,7 @@ table {
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border) ;
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -217,7 +217,7 @@ table {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);

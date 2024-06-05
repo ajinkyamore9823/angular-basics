@@ -23,7 +23,7 @@
 
 // .menu-option-wrapper {
 //   background: #202E38 !important;
-//   outline: 1px solid var(--application-primary-color) !important;
+//   outline: var(--application-primary-color) 1px solid !important;
 //   border-radius: 8px !important;
 //   padding: 0 !important;
 //   overflow-y: auto !important;
@@ -50,7 +50,7 @@
 //   border-radius: 8px;
 //   flex-direction: row;
 //   align-items: center;
-//   background: #344754;
+//   background: var(--application-background-color-layer-5);
 //   min-width: 200px;
 //   width: 100%;
 //   overflow: hidden;
@@ -336,7 +336,7 @@
           padding: 8px 12px;
           border-radius: 8px;
           background: #202E38;
-          border: 1px solid #7b7b7b;
+          border: 1px solid var(--input-border);
           color: #fff;
           padding: 19px;
           max-height: 15px;
@@ -358,7 +358,7 @@
           padding: 8px 12px;
           border-radius: 8px;
           background: #202E38;
-          border: 1px solid #7b7b7b;
+          border: 1px solid var(--input-border);
           color: #fff;
           padding: 19px;
           max-height: 15px;

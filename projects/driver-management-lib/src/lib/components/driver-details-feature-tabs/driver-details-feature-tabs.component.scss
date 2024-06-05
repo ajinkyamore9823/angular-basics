@@ -12,7 +12,7 @@ span {
 }
 
 .active-feature {
-  background-color: #c1d82f !important;
+  background-color: var(--application-primary-color) !important;
 
   max-width: 25%;
   display: flex;
