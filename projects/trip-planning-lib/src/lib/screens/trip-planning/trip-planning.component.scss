@@ -245,7 +245,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: #FFFFFF;
@@ -316,7 +316,7 @@
     }
 
     .search-input {
-      background: transparent;
+      background: var(--input-background);
       outline: none;
       border: none;
       color: #FFFFFF;
@@ -512,7 +512,7 @@
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  background-color: var(--input-background);
   color: #FFF;
   border: 1px solid var(--input-border);
   border-radius: 8px;
@@ -524,7 +524,7 @@ input:disabled,
   line-height: 19px;
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
     border: 1px solid var(--input-border);
   }
@@ -882,7 +882,7 @@ th.mat-header-cell {
 
 
 .location-input-container {
-  background-color: transparent;
+  background-color: var(--input-background);
   color: #fff;
   border: 1px solid var(--input-border);
   border-radius: 8px;
@@ -900,7 +900,7 @@ th.mat-header-cell {
   text-overflow: ellipsis;
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
     border: 1px solid var(--input-border);
     box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);

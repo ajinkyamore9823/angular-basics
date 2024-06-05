@@ -54,7 +54,7 @@
   height: 45px;
 }
 ::ng-deep .form-control, input:disabled, .form-select {
-  background-color: transparent !important;
+  background-color: var(--input-background)!important;
   color: #FFF;
   border: 1px solid var(--input-border);
   border-radius: 8px 8px 8px 8px;

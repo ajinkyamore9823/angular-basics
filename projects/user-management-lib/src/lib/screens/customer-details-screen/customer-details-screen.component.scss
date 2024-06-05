@@ -315,7 +315,7 @@ label {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
@@ -471,7 +471,7 @@ label {
 
 .search-container {
   margin: 0;
-  background: transparent;
+  background: var(--input-background);
   z-index: 1000;
 }
 

@@ -53,7 +53,7 @@
  }
 
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  background-color: var(--input-background);
   color: #FFF;
   border: 1px solid var(--input-border);
   border-radius: 8px;
@@ -65,7 +65,7 @@
   line-height: 19px;
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
     border: 1px solid var(--input-border);
   }
