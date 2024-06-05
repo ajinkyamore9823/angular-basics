@@ -102,7 +102,7 @@ label {
 ::ng-deep .form-control {
     background-color: transparent;
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     height: 41px;
     // width: 120%;
     border-radius: 8px;
@@ -115,7 +115,7 @@ label {
     &:focus {
         background-color: transparent;
         color: #FFF;
-        border: 1px solid #7B7B7B;
+        border: 1px solid var(--input-border);
         box-shadow: none !important;
     }
 
@@ -125,14 +125,14 @@ label {
 }
 
 ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-left: none;
     border-radius: 0 8px 8px 0;
 
     &:focus {
         background-color: transparent;
         color: #FFF;
-        border: 1px solid #7B7B7B;
+        border: 1px solid var(--input-border);
     }
 }
 
@@ -156,7 +156,7 @@ label {
 ::ng-deep mat-form-field {
     width: 100%;
     line-height: 20px;
-    color: #7B7B7B;
+    color: var(--input-border);
 }
 
 :host::ng-deep #login-submit .mat-button-wrapper {
@@ -334,7 +334,7 @@ span#loader-signin {
     #form-control {
         background-color: transparent;
         color: #FFF;
-        border: 1px solid #7B7B7B;
+        border: 1px solid var(--input-border);
         height: 41px;
         // width: 100%;
         border-radius: 8px;
@@ -342,7 +342,7 @@ span#loader-signin {
         &:focus {
             background-color: transparent;
             color: #FFF;
-            border: 1px solid #7B7B7B;
+            border: 1px solid var(--input-border);
             box-shadow: none !important;
         }
 

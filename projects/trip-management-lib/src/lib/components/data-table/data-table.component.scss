@@ -62,7 +62,7 @@
 
 ::ng-deep .form-check-input {
   background-color: #232e3700;
-  border-color: #7B7B7B;
+  border-color: var(--input-border);
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {

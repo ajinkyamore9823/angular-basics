@@ -237,7 +237,7 @@
 .search-wrapper {
   display: flex;
   flex-grow: 1;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -393,7 +393,7 @@
 
   .form-check-input {
     background-color: #232e3700;
-    border-color: #7B7B7B;
+    border-color: var(--input-border);
   }
 
   .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {

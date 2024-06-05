@@ -54,7 +54,7 @@
   }
   
   ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-left: none;
     border-radius: 0 4px 4px 0;
   }
@@ -63,12 +63,12 @@
   input:disabled {
     background-color: transparent;
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   
     &:focus {
       background-color: transparent;
       color: #FFF;
-      border: 1px solid #7B7B7B;
+      border: 1px solid var(--input-border);
     }
   }
   

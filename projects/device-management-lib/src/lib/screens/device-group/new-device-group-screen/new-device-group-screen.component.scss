@@ -36,14 +36,14 @@ input:disabled,
 .ng-touched .ng-dirty .ng-valid {
   background-color: transparent;
   color: #FFF;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   font-size: 16px;
   font-family: 'Helvetica Neue';
 
   &:focus {
     background-color: transparent;
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   }
 }
 
