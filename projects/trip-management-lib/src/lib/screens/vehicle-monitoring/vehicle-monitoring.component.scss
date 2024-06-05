@@ -1881,3 +1881,8 @@ button>span {
 .download-file-btn {
   background-color: var(--primary-button-background);
 }
+.download-file-btn:disabled{
+  background-color: var(--primary-disabled-button-background);
+  color:var(--primary-disabled-button-text-color);
+  border-color:var(--primary-disabled-button-border-color);
+}
