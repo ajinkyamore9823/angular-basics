@@ -13,8 +13,8 @@
 }
 
 .popup-input {
-  background-color: transparent !important;
-  border: solid 0.5px #7B7B7B !important;
+  background-color: var(--input-border) !important;
+  border: solid 0.5px var(--input-border) !important;
   padding: 8px !important;
   color: #ffffff !important;
   font-family: 'Helvetica Neue';
