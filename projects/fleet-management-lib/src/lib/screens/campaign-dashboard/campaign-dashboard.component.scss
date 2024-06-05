@@ -1,10 +1,7 @@
 ::ng-deep .campaign-table-wrapper {
     color: #ffffff;
-    width: 1125px;
-    height: 456px;
-    top: 166px;
-    left: 112px;
-  
+    width: 80%;
+
     .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
       font-family: 'Work Sans';
       font-size: 14px;
@@ -122,10 +119,14 @@
     }
   }
   
+  .side-section {
+    flex: 1;
+  }
+  
   .main-container {
-    // display: grid;
-    padding: 20px;
-    // max-width: 100%;
+    display: flex;
+    column-gap: 20px;
+    padding: 20px 30px;
     font-family: 'Work Sans';
   }
   
@@ -174,9 +175,7 @@
   
   .links-container {
     background-color: #202B37;
-    // padding: 10px;
     border-radius: 8px;
-    margin-top: 20px; //remove
   }
   
   .quick-label {
@@ -208,7 +207,7 @@
   }
   
   .paused-campaigns {
-    margin-top: 20px;
+    margin-top: 30px;
   }
   
   .kamp-secondary-button {
@@ -257,4 +256,12 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 24px;
+  }
+
+  .page-container-top {
+    border-top: 1px solid #6D6E7066;
+  }
+
+  .mt-30 {
+    margin-top: 30px;
   }
