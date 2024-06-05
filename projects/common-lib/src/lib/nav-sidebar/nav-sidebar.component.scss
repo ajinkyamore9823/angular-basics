@@ -25,8 +25,7 @@
     cursor: pointer;
 
     .active-snack-bar {
-      background-color: #C1D82F;
-      ;
+      background-color: var(--application-primary-color);
       height: 100%;
       width: 8px;
       position: absolute;
@@ -62,7 +61,7 @@
 }
 
 ::ng-deep .mat-tooltip {
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   border-radius: 4px;
   background-color: var(--application-background-color-layer-1);
   font-size: 18px;
@@ -135,7 +134,7 @@ a:hover {
   }
 
   .active-menu {
-    // border-left: 8px solid #C1D82F;
+    // border-left: 8px solid var(--application-primary-color);
   }
 
   .sub-menu-area {
@@ -207,7 +206,7 @@ a:hover {
     font-weight: 500;
 
     .active-menu {
-      background-color: #C1D82F;
+      background-color: var(--application-primary-color);
       height: 100%;
       width: 8px;
       position: absolute;

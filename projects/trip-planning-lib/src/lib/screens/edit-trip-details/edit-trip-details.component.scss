@@ -30,9 +30,9 @@
   }
 
   .cancel-button {
-    color: #ffffff;
-    background-color: transparent;
-    border: 1px solid #fff;
+    color: var(--secondary-button-with-border-text-color);
+    background-color: var(--secondary-button-with-border-background);
+    border: 1px solid var(--secondary-button-with-border-border-color);
     letter-spacing: 1px;
     width: 140px;
     height: 38px;
@@ -45,7 +45,7 @@
   }
 
   .border-div {
-    border: 1.2px solid #F7A700;
+    border: 1.2px solid var(--application-primary-color);
     border-radius: 8px;
     background-color: #212c38;
 
@@ -62,7 +62,7 @@
           }
       
           .date-placeholder {
-            color: var( --secondary-button-background);
+            color: #6d6e70;
             font-size: 14px;
             line-height: 19px;
           }
@@ -72,7 +72,7 @@
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid var( --secondary-button-background);
+            border: 1px solid #6d6e70;
             padding: 0.5em 1em;
             border-radius: 8px;
             height: 45px;
@@ -170,7 +170,7 @@
 }
 
 .border-div {
-  border: 1.2px solid #F7A700;
+  border: 1.2px solid var(--application-primary-color);
   border-radius: 8px;
   background-color: #212c38;
 }
@@ -426,14 +426,14 @@ input:disabled,
 }
 
 .btn-view-car {
-  color: #FFFFFF;
+  color: var(--secondary-button-with-border-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 8px;
   min-width: 140px !important;
-  background-color: transparent;
+  background-color: var(--secondary-button-with-border-background);
   border: 1px solid #7b7b7b;
   padding: 10px 30px;
   text-transform: uppercase;

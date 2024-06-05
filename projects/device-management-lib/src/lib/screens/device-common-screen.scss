@@ -114,7 +114,7 @@ input:disabled,
 }
 
 ::ng-deep .mat-tab-body-wrapper {
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
   border-radius: 8px;
   background-color: var( --application-background-color-layer-3);

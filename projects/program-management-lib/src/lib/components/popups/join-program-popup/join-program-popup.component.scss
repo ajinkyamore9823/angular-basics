@@ -1,5 +1,5 @@
 .block1{
-   border: solid 1px#C1D82F;
+   border: var(--application-primary-color) 1px solid;
    border-radius: 15px; 
    background-color: #202E38; 
    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
@@ -38,8 +38,8 @@
   }
   
   .cancel{
-    background-color: transparent; 
-    color: white; 
+    background-color: var(--secondary-button-with-border-background); 
+    color: var(--secondary-button-with-border-text-color); 
     border-radius: 5px; 
     border: 1px solid; 
     height: 40px; 

@@ -105,8 +105,8 @@
     border-left: none;
     border-bottom: none;
     border-right: none;
-    background-color: transparent;
-    color: white;
+    background-color: var(--secondary-button-with-border-background);
+    color: var(--secondary-button-with-border-text-color);
     display: flex;
     align-items: center;
     justify-content: center;

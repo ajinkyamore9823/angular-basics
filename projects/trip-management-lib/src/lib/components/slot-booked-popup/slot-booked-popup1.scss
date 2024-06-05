@@ -5,7 +5,7 @@
     height: 201px;
     gap: 19px;
     border-radius: 10px;
-    border: 1px solid var(--Theme-Secondary---FFAD09, #C1D82F);
+    border: 1px solid var(--Theme-Secondary---FFAD09, var(--application-primary-color));
     background: var(--Card-202E38, #202E38);
     box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
 

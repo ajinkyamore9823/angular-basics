@@ -23,7 +23,7 @@
 
 // .menu-option-wrapper {
 //   background: #202E38 !important;
-//   outline: 1px solid var(--application-primary-color) !important;
+//   outline: var(--application-primary-color) 1px solid !important;
 //   border-radius: 8px !important;
 //   padding: 0 !important;
 //   overflow-y: auto !important;
@@ -256,7 +256,7 @@
 //   font-family: 'Helvetica Neue Medium' !important;
 //   width: 66px;
 //   padding: 10px;
-//   background: #6D6E70;
+//   background: var(--secondary-button-background);
 //   border-radius: 4px;
 // }
 

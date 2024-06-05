@@ -84,19 +84,7 @@
 }
 
 
-.snake-bar {
-  background-color: #F7A700;
-  border-radius: 8px 8px 0 0;
-  height: 6px;
-  margin-top: 7%;
-}
 
-.snakebar-lable {
-  color: #F7A700;
-  font-size: 16px;
-  text-align: center;
-  padding: 0;
-}
 
 .customer-text {
   font-family: 'Helvetica Neue';
@@ -575,7 +563,7 @@ h3 {
 }
 
 .sort-button {
-  background-color: transparent !important;
+  background-color: var(--secondary-button-with-border-background) !important;
   border: solid 1px #7B7B7B;
   padding: 2px;
 }
@@ -589,8 +577,8 @@ button>span {
 
 
 .menu-btn {
-  background-color: transparent !important;
-  color: white;
+  background-color: var(--secondary-button-with-border-background) !important;
+  color: var(--secondary-button-with-border-text-color);
   font-size: small;
 }
 
@@ -807,7 +795,7 @@ button>span {
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   border-top: none;
 }
 
@@ -815,14 +803,14 @@ button>span {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
   border-bottom: none;
 }
 
 ::ng-deep .azure-maps-control-container .atlas-map-fullscreenMapExpand {
   background-color: #202E38 !important;
   border-radius: 8px;
-  border: 1px solid var(--application-primary-color);
+  border: var(--application-primary-color) 1px solid;
 }
 
 ::ng-deep .editBtn button {
@@ -1029,7 +1017,7 @@ button>span {
   font-weight: 400;
   font-size: 14px;
   line-height: 16px;
-  color: #C1D82F;
+  color: var(--application-primary-color);
 }
 
 .ht-365 {
