@@ -9,14 +9,14 @@
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
   background-color: var(--input-background);
-  color: #FFF;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
   font-family: 'Helvetica Neue';
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
 }
@@ -31,13 +31,13 @@ input:disabled,
 input:disabled,
 .form-select {
   background-color: var(--input-background) !important;
-  color: #FFF;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px 8px 8px 8px;
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
 }

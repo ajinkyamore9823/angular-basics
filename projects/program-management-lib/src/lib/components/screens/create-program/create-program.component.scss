@@ -41,7 +41,7 @@ textarea::placeholder {
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
 	background-color: var(--input-background);
-	color: #FFF;
+	color: var(--input-text-color);
 	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
@@ -53,7 +53,7 @@ input:disabled,
 
 	&:focus {
 		background-color: var(--input-background);
-		color: #FFF;
+		color: var(--input-text-color);
 		border: 1px solid var(--input-border);
 	}
 }

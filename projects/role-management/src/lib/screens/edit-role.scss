@@ -38,7 +38,7 @@
   input:disabled,
   .form-select {
     background-color: var(--input-background) !important;
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
     border-radius: 8px 8px 8px 8px;
     height: 45px;
@@ -47,7 +47,7 @@
   
     &:focus {
       background-color: var(--input-background);
-      color: #FFF;
+      color: var(--input-text-color);
       border: 1px solid var(--input-border);
     }
   }

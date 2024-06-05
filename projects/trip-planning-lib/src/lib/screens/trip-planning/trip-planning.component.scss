@@ -513,7 +513,7 @@
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
   background-color: var(--input-background);
-  color: #FFF;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
@@ -525,7 +525,7 @@ input:disabled,
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
 }
@@ -883,7 +883,7 @@ th.mat-header-cell {
 
 .location-input-container {
   background-color: var(--input-background);
-  color: #fff;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
@@ -901,7 +901,7 @@ th.mat-header-cell {
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
     box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
   }
