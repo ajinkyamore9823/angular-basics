@@ -139,7 +139,7 @@ label {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
@@ -725,7 +725,7 @@ button>span {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: var(--text);
