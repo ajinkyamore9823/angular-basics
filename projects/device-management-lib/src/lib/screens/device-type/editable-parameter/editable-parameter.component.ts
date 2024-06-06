@@ -2,8 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
+import { DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import * as StringUtils from '../../stringUtils';
 
 @Component({
   selector: 'lib-editable-parameter',
@@ -43,12 +44,13 @@ export class EditableParameterComponent implements OnInit {
   deviceConfigProperty: any;
   description: string = "";
   referenceDataFileType: string = "device-config-property"
-
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
+  
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
@@ -69,42 +71,23 @@ export class EditableParameterComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
-  snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '')
-  )
-
-  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', ' ').replace('_', ' ')
-  )
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace(' ', '-')
-  )
-
-  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
-  )
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
 
   process(data) {
     this.csvData = []
-    const z = [];
+    const a = [];
     data.forEach(d => {
-      let x = {};
-      let y = {};
+      let b = {};
+      let c = {};
       Object.keys(d).forEach(element => {
         if(element.toLowerCase() !== 'device_type'){
-        x[this.snakeToColumn(element)] = d[element]
-        y[this.snakeToCamel(element)] = d[element]
+        b[StringUtils.snakeToColumn(element)] = d[element]
+        c[StringUtils.snakeToCamel(element)] = d[element]
         }
       });
-      this.csvData.push(y)
-      z.push(x);
+      this.csvData.push(c)
+      a.push(b);
     });
-    return z;
+    return a;
   }
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
@@ -152,7 +135,6 @@ export class EditableParameterComponent implements OnInit {
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device configuration parameter help details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
@@ -178,7 +160,6 @@ export class EditableParameterComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         this.file = null;
         const fileList = inp.files;
@@ -197,7 +178,6 @@ export class EditableParameterComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              console.log('Arg: ', arg);
               if (!this.checkProps(arg[0]) ) {
                 this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid device configuration parameter help details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
@@ -209,7 +189,6 @@ export class EditableParameterComponent implements OnInit {
               } else {
                 this.data = arg;
                 this.dataSource = this.process(arg);
-                console.log('s: ', this.dataSource);
                 setTimeout(() => {
                   this.loading = false;
                   dialogRef.close();
@@ -226,7 +205,7 @@ export class EditableParameterComponent implements OnInit {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
       return;
     }
-    const uploadReq = {
+    const reqJson = {
       referenceDataFileType: this.referenceDataFileType,
       customerId: this.activeCustomerId,
       createdOn: new Date(),
@@ -237,7 +216,7 @@ export class EditableParameterComponent implements OnInit {
 
     };
 
-    this.deviceControllerService.createFilelUpldRequestUsingPOST(uploadReq as any).subscribe((x: any) => {
+    this.deviceControllerService.createFilelUpldRequestUsingPOST(reqJson as any).subscribe((x: any) => {
 
       // Get file id , file url and uploadReq.fileType from above response 
       // Generating URL for next api ie file upload to azure storage 
@@ -248,8 +227,7 @@ export class EditableParameterComponent implements OnInit {
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
-
-          title: uploadReq.filename,
+          title: reqJson.filename,
           description: 'Ref Data file Uploading...',
           progressTitle: '',
           showLoading: true,
@@ -258,25 +236,22 @@ export class EditableParameterComponent implements OnInit {
       let fileUrl = x.fileStorageUrl;
       uploadingPopup.disableClose = true;
       // API Call to uplaod CSV File 
-      let dumpDataPaylod = {
-        customerId: this.activeCustomerId,
-        deviceType: this.selectedDevice.deviceType,
-        deviceConfigProperty: this.csvData,
-        description: this.description,
-        filename: this.file.name,
-        fileId: fileId,
-        fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType: this.referenceDataFileType
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
-        const payload = {
+        const uploadReq = {
           customerId: this.activeCustomerId,
           fileId: fileId,
           fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
@@ -288,7 +263,7 @@ export class EditableParameterComponent implements OnInit {
         };       // Call backend api with this payload 
 
 
-        this.referencedatafilecontrollerservice.uploadReferenceDataFileUsingPOST(payload as any).subscribe(data => {
+        this.referencedatafilecontrollerservice.uploadReferenceDataFileUsingPOST(uploadReq as any).subscribe(data => {
           let dumpDataPaylod = {
             customerId: this.activeCustomerId,
             deviceType: this.selectedDevice.deviceType,
@@ -301,9 +276,8 @@ export class EditableParameterComponent implements OnInit {
 
           }
 
-          this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(data => {
+          this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(response => {
             //success msg 
-            console.log(dumpDataPaylod)
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
@@ -317,7 +291,6 @@ export class EditableParameterComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
-            console.log(data);
 
           }, (error) => {
             const failPopup = this.dialog.open(PopupComponent, {
@@ -346,7 +319,6 @@ export class EditableParameterComponent implements OnInit {
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
     });

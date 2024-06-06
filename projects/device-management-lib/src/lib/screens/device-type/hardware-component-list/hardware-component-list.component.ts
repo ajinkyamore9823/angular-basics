@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import * as StringUtils from '../../stringUtils';
 
 
 @Component({
@@ -45,6 +46,8 @@ export class HardwareComponentListComponent implements OnInit {
   logicalComponent: any;
   description: string = "";
   referenceDataFileType: string = "device-logical-component"
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
 
   constructor(
     private intercom: IntercomService,
@@ -72,37 +75,16 @@ export class HardwareComponentListComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
-  snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '')
-  )
-
-  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', ' ').replace('_', ' ')
-  )
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace(' ', '-')
-  )
-
-  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
-  )
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
-
   process(data) {
     this.csvData = []
     const z = [];
     data.forEach(d => {
-
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
         if(element.toLowerCase() !== 'device_type'){
-        x[this.snakeToColumn(element)] = d[element]
-        y[this.snakeToCamel(element)] = d[element]
+        x[StringUtils.snakeToColumn(element)] = d[element]
+        y[StringUtils.snakeToCamel(element)] = d[element]
         }
       });
       this.csvData.push(y)
@@ -154,7 +136,6 @@ export class HardwareComponentListComponent implements OnInit {
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
@@ -165,7 +146,6 @@ export class HardwareComponentListComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
           setTimeout(() => {
             this.loading = false;
             dialogRef.close();
@@ -180,7 +160,6 @@ export class HardwareComponentListComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         this.file = null;
         const fileList = inp.files;
@@ -199,7 +178,6 @@ export class HardwareComponentListComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              console.log('Arg: ', arg);
               if (!this.checkProps(arg[0]) ) {
                 this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid hardware component list details.', TOASTER_TYPES.ERROR);
                 this.dataSource = [];
@@ -211,7 +189,6 @@ export class HardwareComponentListComponent implements OnInit {
               } else {
                 this.data = arg;
                 this.dataSource = this.process(arg);
-                console.log('s: ', this.dataSource);
                 setTimeout(() => {
                   this.loading = false;
                   dialogRef.close();
@@ -260,23 +237,21 @@ export class HardwareComponentListComponent implements OnInit {
       let fileUrl = x.fileStorageUrl;
       uploadingPopup.disableClose = true;
       // API Call to uplaod CSV File 
-      let dumpDataPaylod = {
-        customerId: this.activeCustomerId,
-        deviceType: this.selectedDevice.deviceType,
-        logicalComponent: this.csvData,
-        description: this.description,
-        filename: this.file.name,
-        fileId: fileId,
-        fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType: this.referenceDataFileType
+      
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,
@@ -303,7 +278,6 @@ export class HardwareComponentListComponent implements OnInit {
 
           this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(data => {
             //success msg 
-            console.log(dumpDataPaylod)
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
@@ -317,7 +291,6 @@ export class HardwareComponentListComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
-            console.log(data);
           })
         })
 
@@ -333,7 +306,6 @@ export class HardwareComponentListComponent implements OnInit {
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
     });
