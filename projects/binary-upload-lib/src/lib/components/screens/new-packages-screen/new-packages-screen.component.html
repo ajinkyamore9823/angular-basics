@@ -18,7 +18,9 @@
                         </div>
                         <div class="inner-drop-div">
                             <h3 class="mb-1 Helvetica-font">Select New Binary File</h3>
-                            <p class="Helvetica-font">Drag and drop or <a (click)="onUploadClicked()" class="browse-link">browse</a> your
+                            <p class="Helvetica-font">Drag and drop or <a (click)="onUploadClicked()" class="browse-link">browse</a>
+                                <input type="file" name="file" id="file_input" hidden accept=".rpm">
+                                your
                                 package
                                 here</p>
                         </div>
@@ -27,7 +29,6 @@
         </div>
 
       </div>
-      <input type="file" name="file" id="file_input" hidden accept=".rpm">
 
       <div *ngIf="fileData">
         <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
