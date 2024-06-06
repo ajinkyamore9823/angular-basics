@@ -16,238 +16,319 @@ export class CampaignDashboardComponent implements OnInit {
 
   activeCampaigns = [
     {                 
-      campaignName: 'Test Package  -',
-      batchCount: 4,
-      deviceGroup: 'Peripheral EC',
-      startOn: 'Oct 1, 2023',
-      progress: 89.39,
-      failedPercentage: 5,
-      pendingPercentage: 6,
-      inProgressPercentage: 80,
-      completePercentage: 9
+      "campaignName": 'Test Package  -',
+      "batchCount": 4,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": 'Oct 1, 2023',
+      "status": {
+        "failed": 0,
+        "pending": 0,
+        "inProgress": 50,
+        "complete": 50,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 4,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 89.98,
-      failedPercentage: 0,
-      pendingPercentage: 0,
-      inProgressPercentage: 0,
-      completePercentage: 100
+      "campaignName": 'Test Package  -',
+      "batchCount": 4,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 0,
+        "pending": 0,
+        "inProgress": 50,
+        "complete": 50,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 27,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 70,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 27,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 5,
+        "pending": 5,
+        "inProgress": 70,
+        "complete": 20,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 23,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 86.9,
-      failedPercentage: 15,
-      pendingPercentage: 25,
-      inProgressPercentage: 60,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 23,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 15,
+        "pending": 25,
+        "inProgress": 60,
+        "complete": 0,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 29,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 80.9,
-      failedPercentage: 5,
-      pendingPercentage: 10,
-      inProgressPercentage: 80,
-      completePercentage: 5
+      "campaignName": 'Test Package  -',
+      "batchCount": 29,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 5,
+        "pending": 10,
+        "inProgress": 80,
+        "complete": 5,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 6,
-      pendingPercentage: 64,
-      inProgressPercentage: 20,
-      completePercentage: 10
+      "campaignName": 'Test Package  -',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 6,
+        "pending": 64,
+        "inProgress": 20,
+        "complete": 10,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 17,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 70,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 17,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 70,
+        "complete": 0,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'Test Package  -',
-      batchCount: 69,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 75,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 30,
-      completePercentage: 40
+      "campaignName": 'Test Package  -',
+      "batchCount": 69,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 20,
+        "pending": 30,
+        "inProgress": 20,
+        "complete": 30,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'IVISoftware_v1 - 00y',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 50,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 10,
-      completePercentage: 60
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 40,
+        "complete": 30,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'IVISoftware_v1 - 00y',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 50,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 10,
-      completePercentage: 60
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'IVISoftware_v1 - 00y',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 50,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 10,
-      completePercentage: 60
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'IVISoftware_v1 - 00y',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 50,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 10,
-      completePercentage: 60
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
     }
   ];
 
   pausedCampaigns = [
-    {
-      campaignName: '01',
-      batchCount: 4,
-      deviceGroup: 'Peripheral EC',
-      startOn: 'Oct 1, 2023',
-      progress: 89.39,
-      failedPercentage: 5,
-      pendingPercentage: 6,
-      inProgressPercentage: 80,
-      completePercentage: 9
+    {                 
+      "campaignName": 'Test Package  -',
+      "batchCount": 4,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": 'Oct 1, 2023',
+      "status": {
+        "failed": 0,
+        "pending": 0,
+        "inProgress": 50,
+        "complete": 50,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '02',
-      batchCount: 4,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 89.98,
-      failedPercentage: 0,
-      pendingPercentage: 0,
-      inProgressPercentage: 0,
-      completePercentage: 100
+      "campaignName": 'Test Package  -',
+      "batchCount": 4,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 0,
+        "pending": 0,
+        "inProgress": 50,
+        "complete": 50,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '03',
-      batchCount: 27,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 70,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 27,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 5,
+        "pending": 5,
+        "inProgress": 70,
+        "complete": 20,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '04',
-      batchCount: 23,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 86.9,
-      failedPercentage: 15,
-      pendingPercentage: 25,
-      inProgressPercentage: 60,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 23,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 15,
+        "pending": 25,
+        "inProgress": 60,
+        "complete": 0,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '05',
-      batchCount: 29,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 80.9,
-      failedPercentage: 5,
-      pendingPercentage: 10,
-      inProgressPercentage: 80,
-      completePercentage: 5
+      "campaignName": 'Test Package  -',
+      "batchCount": 29,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 5,
+        "pending": 10,
+        "inProgress": 80,
+        "complete": 5,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '06',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 6,
-      pendingPercentage: 64,
-      inProgressPercentage: 20,
-      completePercentage: 10
+      "campaignName": 'Test Package  -',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 6,
+        "pending": 64,
+        "inProgress": 20,
+        "complete": 10,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '07',
-      batchCount: 17,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 88.9,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 70,
-      completePercentage: 0
+      "campaignName": 'Test Package  -',
+      "batchCount": 17,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 70,
+        "complete": 0,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: '08',
-      batchCount: 69,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 75,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 30,
-      completePercentage: 40
+      "campaignName": 'Test Package  -',
+      "batchCount": 69,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 20,
+        "pending": 30,
+        "inProgress": 20,
+        "complete": 30,
+        "totalCountOfStatus": 2
+      }
     },
     {
-      campaignName: 'IVISoftware_v1 - 00y',
-      batchCount: 67,
-      deviceGroup: 'Peripheral EC',
-      startOn: '2024-05-21T12:35:44Z',
-      progress: 50,
-      failedPercentage: 10,
-      pendingPercentage: 20,
-      inProgressPercentage: 10,
-      completePercentage: 60
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 40,
+        "complete": 30,
+        "totalCountOfStatus": 2
+      }
+    },
+    {
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
+    },
+    {
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
+    },
+    {
+      "campaignName": 'IVISoftware_v1 - 00y',
+      "batchCount": 67,
+      "deviceGroup": 'Peripheral EC',
+      "startOn": '2024-05-21T12:35:44Z',
+      "status": {
+        "failed": 10,
+        "pending": 20,
+        "inProgress": 10,
+        "complete": 60,
+        "totalCountOfStatus": 2
+      }
     }
   ];
   

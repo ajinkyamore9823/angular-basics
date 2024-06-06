@@ -6,14 +6,18 @@
       font-family: 'Work Sans';
       font-size: 14px;
       font-weight: 700;
+      text-transform: initial; // change to uppercase if needed 
+      font-style: normal;
+      line-height: 24px;
     }
   
     .ngx-datatable.bootstrap .datatable-header {
       padding-left: 0 !important;
       padding-right: 0 !important;
-      border-bottom: 1px solid #6D6E7066;
+      // border-bottom: 1px solid #6D6E7066;
       border-top: 1px solid #6D6E7066;
-      // height: 44px !important;
+      max-height: 44px !important;
+      text-transform: lowercase !important;
     }
   
     .ngx-datatable .datatable-body {
