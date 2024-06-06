@@ -19,7 +19,9 @@
                         <div class="color-cs">
                             <h3 class="mb-1 mn-1" >Select New Configuration Tables Package file</h3>
                             <p class="p-cs">Drag and drop or <a (click)="onUploadClicked()" class="a-1"
-                               >browse</a> your
+                               >browse</a>
+                               <input type="file" name="file" id="file_input" hidden accept=".zip">
+                               your
                                 package
                                 here</p>
                         </div>
@@ -28,7 +30,6 @@
                 </div>
 
             </div>
-            <input type="file" name="file" id="file_input" hidden accept=".zip">
 
             <div *ngIf="fileData">
                 <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>

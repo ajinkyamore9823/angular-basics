@@ -25,35 +25,12 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   campaignDetails = [];
   packageDetails = [];
 
-  campaignDevices = [
-    {
-      "activationTime": "2022-03-29T07:31:40.352Z",
-      "activeUpdate": true,
-      "campaignId": 0,
-      "deviceId": 0,
-      "deviceUpdateId": "string",
-      "expiryOn": "2022-03-29T07:31:40.352Z",
-      "iotDeviceId": "string",
-      "logicalDeviceId": "string",
-      "manifestId": 0,
-      "manifestTemplateId": 0,
-      "scheduled": true,
-      "srNo": "string",
-      "startOn": "2022-03-29T07:31:40.352Z",
-      "statusOn": "2022-03-29T07:31:40.352Z",
-      "updateProcessed": true,
-      "updateStatus": "UPDATE_AVAILABLE",
-      "version": "string"
-    }
-  ]
-
   breadcrumb = "Configuration Tables Campaign Management > Packages"
 
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Campaign'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
-    //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
     permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
@@ -154,17 +131,17 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   updateSearchModel($event: string, type) {
-    const text = $event.toLowerCase();
-    if (text) {
+    const searchText = $event.toLowerCase();
+    if (searchText) {
       if (type === 'campaign') {
         this.filteredCampaignDataSource = this.campaignDetails.filter((x: any) => {
-          if (x["NAME"].toLowerCase().includes(text)) {
+          if (x["NAME"].toLowerCase().includes(searchText)) {
             return x;
           }
         })
       } else if (type === 'package') {
         this.filteredPackageDataSource = this.packageDetails.filter((x: any) => {
-          if (x["NAME"].toLowerCase().includes(text)) {
+          if (x["NAME"].toLowerCase().includes(searchText)) {
             return x;
           }
         })

@@ -87,7 +87,8 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber : any;
-
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   selectedDevice;
   public file: any;
   public loading = false;
@@ -156,10 +157,10 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           this.loading = true;
           this.fileParser
             .parseFileData(fileList, true)
-            .subscribe(arg => {
-              this.fileData = arg;
-                if (arg) {
-                  this.dataSource.data = arg.map(x => {
+            .subscribe(data => {
+              this.fileData = data;
+                if (data) {
+                  this.dataSource.data = data.map(x => {
                   this.fileName = this.uploadInfo.fileName;
                   this.uploadInfo.metaData = { 'hardwareType': x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'] }
                   this.uploadInfo.version = ''+Date.now();
@@ -175,14 +176,13 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
                   
                 });
                 const children = [];
-                arg.map(x => { x?.OpConfigurationManifestCollection?.OpConfigurationManifest?.submanifest.OpConfigurationSubmanifest.forEach((y:any)=>{
+                data.map(x => { x?.OpConfigurationManifestCollection?.OpConfigurationManifest?.submanifest.OpConfigurationSubmanifest.forEach((y:any)=>{
                   children.push({"TABLE FILE NAME" : y['file-name'], "VERSION NUMBER" : y['version']});
                 }) });
                 this.dataSource.data = [{
                   ...this.dataSource.data[0],
                   children
                 }];
-                console.log('args', arg, this.dataSource.data);
               }
               this.isUploading = false;
               setTimeout(() => {
@@ -227,13 +227,20 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl
       uploadingPopup.disableClose = true;
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         const payload = {
           applyCampaign: false,
           fileUploadRequestUuid: x.uuid,
@@ -267,14 +274,13 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           });
         }));
       },
-      
         error => {
-let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at moment please try again later.";
-          if(error.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-}
+          let title = "Failed to upload file";
+          let desc = "It was not possible to upload this file at moment please try again later.";
+          if (error.status === 403) {
+            title = "Access Denied"
+            desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          }
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
@@ -286,28 +292,27 @@ let desc = "It was not possible to upload this file at moment please try again l
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
-    },error => {
-      let title = "Failed to upload file";
-let desc = "It was not possible to upload this file at moment please try again later.";
-          if(error.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-}
-          const failPopup = this.dialog.open(PopupComponent, {
-            data: {
-              title: title,
-              description: desc,
-              type : "ERROR"
-            }
-          });
-          failPopup.afterClosed().subscribe(() => {
-            this.file = null;
-          });
-          console.log('Error: ', error);
-        });
+    }, error => {
+      let title = "Failed to create upload request";
+      let desc = "It was not possible to upload this file at moment please try again later.";
+      if (error.status === 403) {
+        title = "Access Denied"
+        desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+      }
+      const failPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: title,
+          description: desc,
+          type: "ERROR"
+        }
+      });
+      failPopup.afterClosed().subscribe(() => {
+        this.file = null;
+      });
+      console.log('Error: ', error);
+    });
   }
 
   searchPackage() {
@@ -486,11 +491,11 @@ let desc = "It was not possible to upload this file at moment please try again l
           this.loading = true;
           this.fileParser
             .parseFileData(fileList, true)
-            .subscribe(arg => {
+            .subscribe((arg: any) => {
               this.fileData = arg;
               
               if (arg) {
-                this.dataSource.data = arg.map(x => {
+                this.dataSource.data = arg.map((x: any) => {
                 this.fileName = this.uploadInfo.fileName;
                 this.uploadInfo.metaData = { 'hardwareType': x?.OpConfigurationManifestCollection?.OpConfigurationManifest['device-type'] }
                 this.uploadInfo.version = ''+Date.now();

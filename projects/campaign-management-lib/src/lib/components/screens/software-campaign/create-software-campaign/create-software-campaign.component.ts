@@ -288,9 +288,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       disableClose: true,
     });
     this.campaignResourceService.createCampaignRequestUsingPOST(payload).subscribe((x: any) => {
-      console.log("campaign created using devices", x)
       loadingPopup.close();
-      const successDiaglo = this.dialog.open(PopupComponent, {
+      const successPopup = this.dialog.open(PopupComponent, {
         data: {
           title: 'New Campaign Created',
           description: `New campaign has been created`,
@@ -300,7 +299,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       );
       setTimeout(() => {
         localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
+        successPopup.close();
         if (this.createCampaignPayload.contentType === "CONFIG") {
           this.router.navigateByUrl("screens/campaign-management/list")
         } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
@@ -317,7 +316,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           title = "Access Denied"
           desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
         }
-        const errDialog = this.dialog.open(PopupComponent, {
+        const errorPopup = this.dialog.open(PopupComponent, {
           data: {
             title: title,
             description: desc,
@@ -406,7 +405,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
   createCampaignUsingGroup(id, payload) {
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
-      console.log("campaign created using group", x)
       const successDiaglo = this.dialog.open(PopupComponent, {
         data: {
           title: 'New Campaign Created',
