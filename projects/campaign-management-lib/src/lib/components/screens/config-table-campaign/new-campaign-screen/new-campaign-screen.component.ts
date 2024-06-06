@@ -10,6 +10,7 @@ import { PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { MatSelect } from '@angular/material/select';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
 
 @Component({
@@ -18,6 +19,11 @@ declare let FullscreenControl;
   styleUrls: ["../../common-screen.scss"]
 })
 export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
+
+  PACKAGE_ERROR = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR';
+  PACKAGE_ERROR_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR_DESC';
+  SELECT_DEVICE_TYPE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE';
+  SELECT_DEVICE_TYPE_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE_DESC';
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -436,7 +442,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
  
 
   constructor(private intercom: IntercomService, private router: Router, private dialog: MatDialog
-    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
+    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService, private translateService: TranslateService) {
     this.cols = ['operationalStatus', 'activeFaults']
   }
   ngAfterViewInit(): void {
@@ -526,11 +532,14 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
 
 
   createCampaign() {
+    const updated_package_error = this.translateService.instant(this.PACKAGE_ERROR);
+    const updated_package_error_desc = this.translateService.instant(this.PACKAGE_ERROR_DESC);
+
     if (this.activeTab === 'Packages') {
       // this.packageSelectedEvent(this.packageDataCount);    
       // this.activeTab = 'Devices';
       if (this.packageDataCount === null || this.packageDataCount === 0) {
-        this.intercom.showToaster('Pacakge Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_package_error, updated_package_error_desc, TOASTER_TYPES.ERROR);
         return;
       }
       this.contentOptions.createBtn = 'Create Campaign';
@@ -1295,6 +1304,9 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   searchDevices(isSortViewClicked?: boolean) {
+    const updated_select_device_type = this.translateService.instant(this.SELECT_DEVICE_TYPE);
+    const updated_select_device_type_desc = this.translateService.instant(this.SELECT_DEVICE_TYPE_DESC);
+
     this.mapEnabled = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
@@ -1422,7 +1434,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
         }
       })
     } else {
-      this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_select_device_type, updated_select_device_type_desc, TOASTER_TYPES.ERROR);
       this.devices = []
     }
 

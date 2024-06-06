@@ -9,6 +9,7 @@ import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { Address } from 'cluster';
 import { event } from 'jquery';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-config-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,6 +24,9 @@ import { event } from 'jquery';
   ],
 })
 export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
+
+  MULTIPLE_SELECT_NOT_AVAILABLE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.MULTIPLE_SELECT_NOT_AVAILABLE';
+  FEATURE_COMING_SOON = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FEATURE_COMING_SOON';
 
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
@@ -71,7 +75,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
  
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private translateService: TranslateService
     ) { }
    
   ngAfterViewInit(): void {
@@ -356,6 +361,9 @@ onResumeClicked(element: any): void {
   }
 
   selectAllToggle() {
+    const updated_multiple_select_not_available = this.translateService.instant(this.MULTIPLE_SELECT_NOT_AVAILABLE);
+    const updated_feature_coming_soon = this.translateService.instant(this.FEATURE_COMING_SOON);
+
     if (this.selectedPackage) {
       this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
       if (!this.allPackageSelectedCheck) {
@@ -365,8 +373,8 @@ onResumeClicked(element: any): void {
     } else {
       console.log("select all toggle error", this.selectedPackage);
       this.intercom.showToaster(
-        'Multiple selection not available',
-        `Multiple package selection feature is coming soon..`,
+        updated_multiple_select_not_available,
+        updated_feature_coming_soon,
         TOASTER_TYPES.ERROR
       );
     }

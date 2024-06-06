@@ -107,13 +107,13 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   changeSftCampBtn() {
     // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
-      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEXT'
       this.contentOptions.isDisabled = false;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
     }
     else if (this.selectedIndex == 1) {
-      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEXT'
       this.contentOptions.isDisabled = true;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
