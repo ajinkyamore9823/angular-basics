@@ -14,7 +14,7 @@
     .ngx-datatable.bootstrap .datatable-header {
       padding-left: 0 !important;
       padding-right: 0 !important;
-      // border-bottom: 1px solid #6D6E7066;
+      border-bottom: 1px solid #6D6E7066 !important;
       border-top: 1px solid #6D6E7066;
       max-height: 44px !important;
       text-transform: lowercase !important;
@@ -28,8 +28,8 @@
     }
   
     .ngx-datatable .datatable-body .datatable-row-wrapper {
-      border-bottom: 0;
-      border-top: 1px solid #6D6E7066;
+      border-bottom: 01px solid #6D6E7066;
+      // border-top: 1px solid #6D6E7066;
     }
   
     .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
@@ -157,6 +157,16 @@
         justify-content: right;
       }
     }
+
+    .campaign-name-class {
+
+      .datatable-body-cell-label{
+        padding-left: 10px;
+      }
+      .datatable-header-cell-template-wrap{
+        padding-left: 10px;
+      }
+    }
   }
   
   .side-section {
@@ -258,6 +268,8 @@
   .legend-class {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex: 1;
   }
   
   .mr-25 {
@@ -302,7 +314,7 @@
   }
 
   .page-container-top {
-    border-top: 1px solid #6D6E7066;
+    border-top: none;
 
     .page-size-title{
       font-family: 'Work Sans';

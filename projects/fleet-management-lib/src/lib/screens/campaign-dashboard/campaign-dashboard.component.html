@@ -3,7 +3,7 @@
         <div class="campaign-table-wrapper">
             <div class="active-campaigns">
                 <div class="campaign-container">
-                    <div class="title">Active Campaign (11)</div>
+                    <div class="title">Active Campaign ({{activeCampaigns.length}})</div>
                     <div class="right-section">
                         <div class="view-all"> View All</div>
                         <div>
@@ -31,9 +31,9 @@
                     <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]"
                         [columnMode]="ColumnMode.force" [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
                         [messages]="{emptyMessage: 'No planned trip data available'}">
-                        <ngx-datatable-column name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
-                            <ng-template let-value="value" ngx-datatable-cell-template>
+                            <ng-template class="p-20" let-value="value" ngx-datatable-cell-template>
                                 {{value}}
                             </ng-template>
                         </ngx-datatable-column>
@@ -80,7 +80,7 @@
                         </ngx-datatable-column>
                     </ngx-datatable>
 
-                    <div class="row-sb p-3 mt-3 vcenter page-container-top">
+                    <div class="row-sb p-3 vcenter page-container-top">
                         <div class="page-size-container">
                             <span class="page-size-title">Row per page</span>
                             <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
@@ -131,7 +131,7 @@
             <!-- paused campaign table -->
             <div class="paused-campaigns">
                 <div class="campaign-container">
-                    <div class="title">Paused Campaign (10)</div>
+                    <div class="title">Paused Campaign ({{pausedCampaigns.length}})</div>
                     <div class="right-section">
                         <div class="view-all"> View All</div>
                         <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
@@ -158,7 +158,7 @@
                         [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44"
                         rowHeight="44" [messages]="{emptyMessage: 'No planned trip data available'}">
 
-                        <ngx-datatable-column name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
+                        <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
@@ -218,7 +218,7 @@
 
                     </ngx-datatable>
 
-                    <div class="row-sb p-3 mt-3 vcenter page-container-top">
+                    <div class="row-sb p-3 vcenter page-container-top">
                         <div class="page-size-container">
                             <span class="page-size-title">Row per page</span>
                             <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
