@@ -412,19 +412,23 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.activeSortBy === 'Sort by Date') {
       key = 'startOn';
     } else if (this.activeSortBy === 'Pending') {
-      key = 'pendingPercentage';
+      key = 'status.pending';
     } else if (this.activeSortBy === 'Failed') {
-      key = 'failedPercentage';
+      key = 'status.failed';
     } else if (this.activeSortBy === 'In-Progress') {
-      key = 'inProgressPercentage';
+      key = 'status.inProgress';
     } else if (this.activeSortBy === 'Complete') {
-      key = 'completePercentage';
+      key = 'status.complete';
     }
 
     let sortArr = [...this.activeCampaigns];
 
     if (key) {
-      sortArr.sort((a, b) => b[key] - a[key]);
+      sortArr.sort((a, b) => {
+        const valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
+        const valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
+        return valueB - valueA;
+      });
     }
 
     this.activePaginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
@@ -438,19 +442,23 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.pausedSortBy === 'Sort by Date') {
       key = 'startOn';
     } else if (this.pausedSortBy === 'Pending') {
-      key = 'pendingPercentage';
+      key = 'status.pending';
     } else if (this.pausedSortBy === 'Failed') {
-      key = 'failedPercentage';
+      key = 'status.failed';
     } else if (this.pausedSortBy === 'In-Progress') {
-      key = 'inProgressPercentage';
+      key = 'status.inProgress';
     } else if (this.pausedSortBy === 'Complete') {
-      key = 'completePercentage';
+      key = 'status.complete';
     }
 
     let sortArr = [...this.pausedCampaigns];
 
     if (key) {
-      sortArr.sort((a, b) => b[key] - a[key]);
+      sortArr.sort((a, b) => {
+        const valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
+        const valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
+        return valueB - valueA;
+      });
     }
 
     this.pausedPaginatedRows = PaginationComponent.processPages(sortArr, this.P_PAGES, this.pausedSelectedPageSize);
