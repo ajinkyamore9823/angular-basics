@@ -75,19 +75,17 @@ import { IntermediateHierarchyRespDTO } from '../model/intermediateHierarchyResp
 @Injectable()
 export class DeviceControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
     }
 
     /**

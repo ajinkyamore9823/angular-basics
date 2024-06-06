@@ -29,19 +29,17 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class SoftwareVersionResourceService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'packaging';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/packaging';
     }
 
     /**
