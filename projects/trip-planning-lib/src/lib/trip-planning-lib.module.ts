@@ -42,6 +42,7 @@ import { AssignVehiclesConfirmationComponent } from './components/assign-vehicle
 import { MatMenuModule } from '@angular/material/menu';
 import { ChangeDriverConfirmationComponent } from './components/change-driver-confirmation/change-driver-confirmation.component';
 import { ChangeDriverSuccessComponent } from './components/change-driver-success/change-driver-success.component';
+import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
 
 
 @NgModule({
@@ -59,7 +60,8 @@ import { ChangeDriverSuccessComponent } from './components/change-driver-success
     TripDeleteSuccessComponent,
     AssignVehiclesConfirmationComponent,
     ChangeDriverConfirmationComponent,
-    ChangeDriverSuccessComponent
+    ChangeDriverSuccessComponent,
+    ComponentsForReferenceComponent
   ],
   imports: [
     TripPlanningLibRoutingModule,

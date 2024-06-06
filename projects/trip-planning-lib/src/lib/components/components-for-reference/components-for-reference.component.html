@@ -1,0 +1,94 @@
+<base-layout [pageTitle]="'Reference components'" [breadcrumb]="'Reference components'">
+    <div class="component-class">
+        <!-- add below all components  -->
+        <!-- list of components and their global class
+            1. component page tab with back and submit button - class -> page-with-tab-and-btns 
+            2. kamp primary box container without border - class -> kamp-primary-div-without-border-box
+            3. kamp primary box container with border - class -> kamp-primary-div-with-border-box  
+            4. kamp primary and secondary buttons class ->  kamp-primary-button &  kamp-secondary-button
+            -->
+
+
+
+        <!-- ************************ component ************************ -->
+        <!-- component page tab with back and submit button -->
+        <div class="page-with-tab-and-btns">
+
+            <div>
+                <button class="page-tab-back-btn">
+                    <img class="" src="assets/img/back.svg" alt="back" height="40">
+                </button>
+            </div>
+
+
+            <div class="tab-and-back-btn">
+                <div>
+                    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+                        [activeSlide]="activeSlide">
+                    </tabs>
+                </div>
+
+                <div class="tab-right-side-buttons">
+                    <button class="kamp-secondary-button"> cancel </button>
+                    <button class="kamp-primary-button"> submit </button>
+                </div>
+
+            </div>
+        </div>
+        <!-- ********************** component end ********************** -->
+
+
+
+
+        <div class="margin-for-ref"></div>
+
+
+
+
+        <!-- ************************ component ************************ -->
+        <!-- kamp primary box container without border -->
+        <div class="kamp-primary-div-without-border-box">
+            <div>
+                Reference components will work here
+            </div>
+        </div>
+        <!-- ********************** component end ********************** -->
+
+
+
+
+        <div class="margin-for-ref"></div>
+
+
+
+
+        <!-- ************************ component ************************ -->
+        <!-- kamp primary box container without border -->
+        <div class="kamp-primary-div-with-border-box">
+            <div>
+                Reference components will work here
+            </div>
+        </div>
+        <!-- ********************** component end ********************** -->
+
+
+        <div class="margin-for-ref"></div>
+
+
+        <!-- ************************ component ************************ -->
+        <!-- kamp primary and secondary buttons -->
+        <div class="kamp-primary-div-with-border-box">
+            <div class="comp-btn">
+                <button class="kamp-primary-button">Primary Button </button>
+                <button disabled class="kamp-primary-button">Primary disabled Button </button>
+                <button class="kamp-secondary-button">Secondary Button </button>
+                <button disabled class="kamp-secondary-button">Secondary disabled Button </button>
+            </div>
+        </div>
+        <!-- ********************** component end ********************** -->
+
+
+
+
+    </div>
+</base-layout>

@@ -278,3 +278,69 @@ textarea::placeholder {
   border-radius:50%; 
   width: 100%;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//page with tab and necessary buttons as per theme
+.page-with-tab-and-btns {
+  display: flex;
+  align-items: center;
+
+  .page-tab-back-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+  .tab-and-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: 1px solid #7b7b7b;
+
+    .snakebar-wrapper {
+      border-bottom: 0 !important;
+    }
+
+    .tab-right-side-buttons{
+      display: flex;
+      column-gap: 20px;
+    }
+
+  }
+
+}
+
+
+//kamp primary box container without border
+.kamp-primary-div-with-border-box{
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid var(--application-primary-color);
+}
+
+
+//kamp primary box container without border
+.kamp-primary-div-without-border-box{
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  padding: 20px;
+}
