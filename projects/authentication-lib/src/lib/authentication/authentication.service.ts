@@ -203,7 +203,6 @@ export class AuthenticationService  {
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getAccountDetails(resolve, reject);
       }, (error: HttpErrorResponse) => {
-        console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
         if (error.error.errorDescription) {
@@ -374,7 +373,6 @@ export class AuthenticationService  {
       this.accountResourceService.updatePasswordUsingPOST(userPasswordResetDto).subscribe(resp => {
         resolve(resp);
       }, (error: HttpErrorResponse) => {
-        console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
         if (error.error.errorDescription) {
