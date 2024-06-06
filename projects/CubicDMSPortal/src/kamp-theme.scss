@@ -344,3 +344,19 @@ textarea::placeholder {
   border-radius: 8px;
   padding: 20px;
 }
+
+//kamp pagination with dropdown
+.kamp-pagination-with-dropdown{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .kamp-rows-per-page{
+    display: flex;
+    align-items: center;
+
+    .rows-dropdown-label{
+      margin-right: 5px;
+    }
+  }
+}
