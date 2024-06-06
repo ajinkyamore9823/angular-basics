@@ -276,43 +276,10 @@
     margin-right: 25px;
   }
   
-  .trip-filter-box-menu {
-    background: #00B918;
-    width: 163px (Hug) !important;
-    height: 240px (Hug) !important;
-    top: 208px !important;
-    left: 979px !important;
-    gap: 0px;
-    border-radius: 8px 0px 0px 0px !important;
-    border: 1px 0px 0px 0px !important;
-    opacity: 0px;
-
+  ::ng-deep .trip-filter-box-menu {
+    left: 15px !important;
   }
   
-  .filter-menu-item {
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    cursor: pointer;
-  }
-  
-  .filter-menu-item.selected-item {
-    background-color: #1F2327;
-  }
-  
-  .select-icon-span {
-    margin-right: 10px;
-    color:#C1D82F;
-  }
-  
-  .text-span {
-    font-family: Work Sans;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    text-align: left;
-  }
-
   .page-container-top {
     border-top: none;
 
