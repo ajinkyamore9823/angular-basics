@@ -9,7 +9,7 @@ export class ComponentsForReferenceComponent implements OnInit {
 
 
   mainContentOptions = {
-    tabs: ['sample 1','sample 2']
+    tabs: ['sample 1','sample 2','sample 3','sample 4']
   };
   activeSlide: string = 'sample 1';
   tabs = ['tab-1','tab-1','tab-1','tab-1','tab-1','tab-1'];
