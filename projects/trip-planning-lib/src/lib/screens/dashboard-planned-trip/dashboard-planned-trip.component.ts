@@ -31,6 +31,10 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DESTINATION';
   START_DATE_TIME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.START_DATE_TIME';
   ACTION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACTION';
+  ROUTE_CANCEL_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_CANCEL_FAILED';
+  ROUTE_CANCEL_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_CANCEL_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NOT_HAVE_PERMISSION';
 
   @ViewChild('myTable') table: any;
   searchText;
@@ -71,7 +75,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     private route: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private translate: TranslateService
+    private translateService: TranslateService
   ) { }
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -204,11 +208,12 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
           this.dialog.open(TripDeleteSuccessComponent);
           this.getAllTrips();
         }, (err) => {
-          let title = 'Route cancellation Failed';
-          let desc = `Route cancellation failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
+          let desc = this.translateService.instant(this.ROUTE_CANCEL_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -412,11 +417,12 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
             this.dialog.open(TripDeleteSuccessComponent);
             this.getAllTrips();
           }, (err) => {
-            let title = 'Route cancellation Failed';
-            let desc = `Route cancellation failed due to "${err?.error?.detail}"`;
+            let errorDetail = err?.error?.detail||'undefined';
+            let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
+            let desc = this.translateService.instant(this.ROUTE_CANCEL_FAILED_DUE, { errorDetail });
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+              desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

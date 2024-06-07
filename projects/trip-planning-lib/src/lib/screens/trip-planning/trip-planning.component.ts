@@ -47,7 +47,10 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   SELECT_VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_DESTINATION';
   DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
   SELECT_VALID_STOP_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP_LOCATION';
-  VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION'
+  VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION';
+  INVALID_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.INVALID_DATE';
+  PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PAST_DATE_SELECTED';
+
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
   @ViewChild("fromDateTime") fromDateTimeEl: any;
@@ -239,14 +242,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   afterDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.translateService.instant(this.PAST_DATE_SELECTED);
+
     this.fromDate = date;
 
     if (this.fromDate < new Date()) {
-      this.intercom.showToaster(
-        "Invalid Date",
-        "Past Date/Time Selected!\n Please select a valid start date!",
-        TOASTER_TYPES.ERROR
-      );
+      this.intercom.showToaster( updated_invalid_date,updated_past_date_selected,TOASTER_TYPES.ERROR);
       this.fromDate = null;
       this.fromDateTimeEl.clearDateTime();
       return;
@@ -254,14 +256,13 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   afterDateSelectedForEnd(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.translateService.instant(this.PAST_DATE_SELECTED);
+
     this.tripEndDate = date;
 
     if (this.tripEndDate < new Date()) {
-      this.intercom.showToaster(
-        "Invalid Date",
-        "Past Date/Time Selected!\n Please select a valid start date!",
-        TOASTER_TYPES.ERROR
-      );
+      this.intercom.showToaster(updated_invalid_date,updated_past_date_selected,TOASTER_TYPES.ERROR );
       this.tripEndDate = null;
       this.tripEndDateTime.clearDateTime();
       return;
@@ -683,9 +684,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
-        const errorMessage = 'Error !';
-        const desc = error.error.detail;
-        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        this.translateService.get('ERROR').subscribe((translatedError: string) => {
+          const errorMessage = translatedError;
+          const desc = error.error.detail;
+          this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        });
       }
     });
 

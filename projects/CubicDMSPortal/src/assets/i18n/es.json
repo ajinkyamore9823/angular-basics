@@ -1232,7 +1232,11 @@
         "START_LOCATION": "Ubicación de inicio",
         "DESTINATION": "Destino",
         "START_DATE_TIME": "Fecha y hora de inicio",
-        "ACTION": "ACCIÓN"
+        "ACTION": "ACCIÓN",
+        "ROUTE_CANCEL_FAILED": "Cancelación de ruta fallida",
+        "ROUTE_CANCEL_FAILED_DUE": "Cancelación de ruta fallida debido a \"{{errorDetail}} \"",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
       },
       "CREATE_ROUTE": {
         "BREADCRUMB": "Gestión de rutas > Crear ruta > Detalles de la ruta",
@@ -1382,7 +1386,21 @@
         "SELECTED_VEHICLES": "Vehículos seleccionados",
         "CHOOSE_VEHICLES": "Elija vehículos para planificar el viaje.",
         "ASSIGN": "ASIGNAR",
-        "REG_NUMBER": "Número de registro"
+        "REG_NUMBER": "Número de registro",
+        "INVALID_DATE": "Fecha invalida",
+        "PAST_DATE_SELECTED": "¡Fecha/hora anterior seleccionada!\n ¡Seleccione una fecha válida!",
+        "ERROR": "Error !",
+        "VEHICLE_UNMAP_FAILED": "Error al desasignar el vehículo",
+        "VEHICLE_UNMAP_FAILED_DUE": "Error en la desasignación del vehículo debido a \"{{errorDetail}}\"",
+        "ACCESS_DENIED": "Acceso denegado",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador",
+        "CHANGE_DRIVER_FAILED": "Error al cambiar el controlador",
+        "CHANGE_DRIVER_FAILED_DUE": "Error al cambiar el controlador debido a \"{{errorDetail}}\"",
+        "CONFIRMATION_REQUIRED": "confirmación requerida",
+        "BROKEN_WITH_NEW": "Estás reemplazando un auto averiado por un auto nuevo.",
+        "ARE_YOU_SURE_SELECTED_CAR": "¿Estás seguro de que has seleccionado un coche adicional para el viaje?",
+        "CLICK_YES": "Haga clic en \"Sí\" para continuar.",
+        "YES": "Sí"
       }
     },
     "VEHICLE_MONITORING": {

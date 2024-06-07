@@ -1233,7 +1233,11 @@
         "START_LOCATION": "Start Location",
         "DESTINATION": "Destination",
         "START_DATE_TIME": "Start Date & Time",
-        "ACTION": "ACTION"
+        "ACTION": "ACTION",
+        "ROUTE_CANCEL_FAILED": "Route cancellation Failed",
+        "ROUTE_CANCEL_FAILED_DUE": "Route cancellation failed due to \"{{errorDetail}} \"",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       },
       "CREATE_ROUTE": {
         "BREADCRUMB": "Route Management > Create Route > Route Details",
@@ -1383,7 +1387,21 @@
         "SELECTED_VEHICLES": "Selected Vehicles",
         "CHOOSE_VEHICLES": "Choose vehicles to plan the journey.",
         "ASSIGN": "ASSIGN",
-        "REG_NUMBER": "Registration Number"
+        "REG_NUMBER": "Registration Number",
+        "INVALID_DATE": "Invalid Date",
+        "PAST_DATE_SELECTED": "Past Date/Time Selected!\n Please select a valid date!",
+        "ERROR": "Error !",
+        "VEHICLE_UNMAP_FAILED": "Vehicle unmap Failed",
+        "VEHICLE_UNMAP_FAILED_DUE": "vehicle unmap failed due to \"{{errorDetail}}\"",
+        "ACCESS_DENIED": "Access Denied",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
+        "CHANGE_DRIVER_FAILED": "Change driver Failed",
+        "CHANGE_DRIVER_FAILED_DUE": "Change driver failed due to \"{{errorDetail}}\"",
+        "CONFIRMATION_REQUIRED": "Confirmation Required",
+        "BROKEN_WITH_NEW": "You are replacing broken car with new car.",
+        "ARE_YOU_SURE_SELECTED_CAR": "Are you sure, you have selected an extra car for the trip.",
+        "CLICK_YES": "Please click \"Yes\" to proceed.",
+        "YES": "Yes"
       }
     },
     "VEHICLE_MONITORING": {
