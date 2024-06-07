@@ -68,12 +68,12 @@
                             </ng-template>
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                    <div class="progress-container" matTooltip={{row.status.failed}}>
-                                        <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
-                                        <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
-                                        <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
-                                        <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
-                                    </div>
+                                  <div class="progress-container" [matTooltip]="getTooltipContent(row.status)" matTooltipClass="status-tooltip">
+                                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
+                                    <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
+                                    <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
+                                    <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
+                                  </div>
                                 </div>
                             </ng-template>
 
@@ -200,14 +200,14 @@
 
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                    <div class="progress-container" matTooltip={{row.status.failed}}>
-                                        <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
-                                        <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
-                                        <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
-                                        <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
-                                    </div>
+                                  <div class="progress-container" [matTooltip]="getTooltipContent(row.status)" matTooltipClass="status-tooltip">
+                                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
+                                    <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
+                                    <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
+                                    <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
+                                  </div>
                                 </div>
-                            </ng-template>
+                              </ng-template>
                         </ngx-datatable-column>
 
                         <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
