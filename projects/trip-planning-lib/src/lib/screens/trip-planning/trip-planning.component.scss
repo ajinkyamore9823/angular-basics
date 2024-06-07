@@ -897,6 +897,7 @@ th.mat-header-cell {
   padding: .375rem .75rem;
   position: relative;
   padding-left: 40px;
+  padding-right: 40px;
   text-overflow: ellipsis;
 
   &:focus {
@@ -1036,86 +1037,11 @@ th.mat-header-cell {
 
 .trip-planning-stepper {
 
-  .fa {
-    font: normal normal normal 22px/1 FontAwesome !important;
-  }
-
-
-  ::ng-deep .mat-step-icon-content {
-    display: flex;
-  }
-
-  ::ng-deep .mat-horizontal-content-container{
-    overflow: visible;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-label {
-    color: var(--application-stpper-default-color)
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon {
-    color: var(--application-stpper-default-color);
-    background-color: transparent;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-state-done,
-  .mat-step-header .mat-step-icon-state-edit {
-    background-color: transparent !important;
-    color: var(--application-active-stpper-color);
-
-    +.mat-step-label {
-      color: var(--application-active-stpper-color) !important;
-    }
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-selected {
-    background-color: transparent !important;
-    color: var(--application-active-stpper-color);
-
-    +.mat-step-label {
-      color: var(--application-active-stpper-color) !important;
-    }
-  }
-
-  ::ng-deep .mat-step-text-label {
-    color: #FFF !important;
-  }
-
-  ::ng-deep .mat-horizontal-stepper-header {
-    pointer-events: none !important;
-    padding: 0 5px !important;
-  }
-
-  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
-  //   border-top-width: 0 !important;
-  // }
-
-  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
-  //   border-top-width: 0 !important;
-  // }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
-    margin-top: 10px !important;
-  }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
-    padding: 5px 0 0 0 !important;
-  }
 
   ::ng-deep .mat-horizontal-stepper-header-container {
     width: 40% !important;
-    // padding: 20px 20px 40px 300px;
     margin: 40px auto;
   }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
-    top: 10px !important;
-    width: calc(50% - 12px);
-  }
-
   // stepper css end
 }
 

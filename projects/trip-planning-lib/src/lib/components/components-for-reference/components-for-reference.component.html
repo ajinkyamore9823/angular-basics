@@ -133,5 +133,74 @@
     <!-- ********************** component end ********************** -->
 
 
+
+
+
+
+    <div class="margin-for-ref"></div>
+
+
+
+
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp stepper -->
+    
+
+    <div class="kamp-primary-div-with-border-box">
+
+      <div class="comp-btn">
+        <button class="kamp-secondary-button" (click)="afterprev()">Prev </button>
+        <button class="kamp-primary-button" (click)="afterNext()">Next </button>
+      </div>
+
+
+      <div>
+        <mat-horizontal-stepper class="" [linear]="true" #stepper [selectedIndex]="0" labelPosition="bottom">
+
+          <mat-step label="step 1" >
+            <div>
+              this is step 1
+            </div>
+          </mat-step>
+          <mat-step label="step 2" >
+            <div>
+              this is step 2
+            </div>
+          </mat-step>
+          <mat-step label="step 3" >
+            <div>
+              this is step 3
+            </div>
+          </mat-step>
+
+
+          <ng-template matStepperIcon="edit">
+            <i class="fa fa-dot-circle-o stepper-icon"></i>
+          </ng-template>
+          <ng-template matStepperIcon="active">
+            <i class="fa fa-dot-circle-o stepper-icon"></i>
+          </ng-template>
+          <ng-template matStepperIcon="done">
+            <i class="fa fa-check-circle-o stepper-icon"></i>
+          </ng-template>
+          <ng-template matStepperIcon="number">
+            <i class="fa fa-dot-circle-o stepper-icon"></i>
+          </ng-template>
+  
+
+
+        </mat-horizontal-stepper>
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+
+
+
+
+
   </div>
 </base-layout>

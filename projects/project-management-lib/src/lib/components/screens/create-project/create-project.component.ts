@@ -10,11 +10,18 @@ import { AllProjectDataDTO, BinaryFileReqDTO, BinaryFileUpdateRequestDTO, Create
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ScreenshotDetailsDTO } from 'api-lib/model/screenshotDetailsDTO';
 import { TermsConditionPopupComponent } from '../terms-condition-popup/terms-condition-popup.component';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 @Component({
   selector: 'lib-create-project',
   templateUrl: './create-project.component.html',
-  styleUrls: ['./create-project.component.scss']
+  styleUrls: ['./create-project.component.scss'],
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { displayDefaultIndicatorType: false },
+    },
+  ],
 })
 export class CreateProjectComponent implements OnInit {
   @Output() fileDropped = new EventEmitter<any>();
