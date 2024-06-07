@@ -269,6 +269,40 @@
               ]
             },
             "development": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.dev.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "aws-dev": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.aws-dev.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "azure-dev": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.az-dev.ts"
+                }
+              ],
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
@@ -286,6 +320,12 @@
             },
             "development": {
               "browserTarget": "CubicDMSPortal:build:development"
+            },
+            "aws": {
+              "browserTarget": "CubicDMSPortal:build:aws-dev"
+            },
+            "azure": {
+              "browserTarget": "CubicDMSPortal:build:azure-dev"
             }
           },
           "defaultConfiguration": "development"
