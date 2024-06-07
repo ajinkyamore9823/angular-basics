@@ -24,7 +24,7 @@
         <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).hasError" color="warn" 
         class="position">
           {{ uploadForm.get('title').errors?.pattern ? 'Must contain alphanumeric characters, - or _' :
-            errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).getErrorMsg }}
+            errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).getErrorMsg | translate}}
         </mat-error>
       </mat-form-field>
 
@@ -37,7 +37,7 @@
           <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).hasError" color="warn"
             class="position">
             {{ uploadForm.get('vehicleId').errors?.pattern ? 'Must contain alphanumeric characters, - or _' :
-            errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).getErrorMsg }}
+            errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).getErrorMsg | translate}}
           </mat-error>
       </mat-form-field>
 

@@ -15,7 +15,7 @@
                             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).hasError">
                                 {{
-                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg
+                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg | translate
                                 }}
                             </small>
                         </div>
@@ -34,7 +34,7 @@
                             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).hasError">
                                 {{
-                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).getErrorMsg
+                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceType')).getErrorMsg | translate
                                 }}
                             </small>
                         </div>
@@ -52,7 +52,7 @@
                             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                                 *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).hasError">
                                 {{
-                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).getErrorMsg
+                                errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('acronym')).getErrorMsg | translate
                                 }}
                             </small>
                         </div>

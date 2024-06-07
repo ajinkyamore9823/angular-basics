@@ -12,7 +12,7 @@
               class="form-control" autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg | translate}}
             </small>
           </div>
           <div class="p-2"></div>
@@ -22,7 +22,7 @@
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -36,7 +36,7 @@
               autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -64,7 +64,7 @@
               type="text">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -85,7 +85,7 @@
               </div>
               &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg | translate}}
               </small>
             </div>
           </div>
@@ -106,8 +106,7 @@
             </div>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg
-              }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg | translate}}
             </small>
           </div>
         </div>

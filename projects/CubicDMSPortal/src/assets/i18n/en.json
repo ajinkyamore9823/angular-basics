@@ -624,7 +624,8 @@
         "CONFIGURATION_TABLES_PACKAGE_NAME":"Configuration Tables Package name",
         "CONFIGURATION_TABLES_PACKAGE_DESCRIPTION":"Configuration Tables Package description",
         "PACKAGE_VERSION":"Package Version",
-        "TARGET_DEVICE_TYPES":"Target Device Types"
+        "TARGET_DEVICE_TYPES":"Target Device Types",
+        "CANNOT_BE_LEFT_BLANK":"Cannot be left blank"
       },
       "CONFIG_TABLE_DETAILS":{
         "CONFIGURATION_TABLES_MANAGEMENT":"Configuration Tables Management",
@@ -1684,6 +1685,7 @@
     "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "It was not possible to save this file data at moment please try again later.",
     "SUBMIT": "Submit",
     "INVALID_DATE": "Invalid date",
-    "SELECT_FUTURE_DATE": "Future date/time selected!\n Please select a valid start date!"
+    "SELECT_FUTURE_DATE": "Future date/time selected!\n Please select a valid start date!",
+    "CANNOT_BE_LEFT_BLANK":"Cannot be left blank"
   }
 }

@@ -22,7 +22,7 @@
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg ===
                   'Cannot be left blank' ? ('COMMON.ENTER_DEVICE_GROUP_NAME_ERROR' |translate) :
-                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg | translate}}
                 </small>
 
               </div>
@@ -47,7 +47,7 @@
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).hasError">
                   {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
                   === 'Cannot be left blank' ? ('COMMON.ENTER_DEVICE_GROUP_DESCRIPTION_ERROR' |translate) :
-                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg
+                  errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceGroupDescription')).getErrorMsg | translate
                   }}
                 </small>
               </div>

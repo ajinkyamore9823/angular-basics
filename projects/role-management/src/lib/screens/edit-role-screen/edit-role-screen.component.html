@@ -17,14 +17,14 @@
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
               type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
-              {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
+              <!-- {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }} -->
             </small>
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleAlreadyExistError">
-              {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
+              <!-- {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }} -->
             </small>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg | translate}}
             </small>
           </div>
         </div>

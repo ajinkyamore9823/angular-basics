@@ -624,7 +624,8 @@
         "CONFIGURATION_TABLES_PACKAGE_NAME": "Nombre del paquete de tablas de configuración",
         "CONFIGURATION_TABLES_PACKAGE_DESCRIPTION": "Descripción del paquete de tablas de configuración",
         "PACKAGE_VERSION": "Versión del paquete",
-        "TARGET_DEVICE_TYPES": "Tipos de dispositivos objetivo"
+        "TARGET_DEVICE_TYPES": "Tipos de dispositivos objetivo",
+        "CANNOT_BE_LEFT_BLANK":"No se puede dejar en blanco"
     },
     "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Gestión de tablas de configuración",
@@ -1676,6 +1677,7 @@
     "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "No fue posible guardar los datos de este archivo en este momento, por favor inténtelo de nuevo más tarde.",
     "SUBMIT": "Entregar",
     "INVALID_DATE": "Fecha invalida",
-    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!"
+    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!",
+    "CANNOT_BE_LEFT_BLANK":"No se puede dejar en blanco"
   }
 }

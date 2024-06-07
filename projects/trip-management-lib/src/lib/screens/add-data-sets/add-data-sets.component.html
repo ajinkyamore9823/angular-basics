@@ -29,7 +29,7 @@
                      <mat-error
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
                     color="warn" style="margin-top: 3px;">
-                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg }}
+                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg | translate}}
                 </mat-error>
                 </mat-form-field>
 
@@ -43,7 +43,7 @@
            color="warn">error_outline</mat-icon> 
                     <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
            color="warn" style="margin-top: 3px;">
-           {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg}}
+           {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg | translate}}
        </mat-error>              
                 </mat-form-field>
 
