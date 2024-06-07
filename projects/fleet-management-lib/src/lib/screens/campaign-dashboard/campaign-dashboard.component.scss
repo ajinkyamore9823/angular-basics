@@ -263,6 +263,8 @@
   .kamp-secondary-button {
     height: 30px;
     padding: 0;
+    margin-bottom: 9px;
+    text-transform: capitalize;
   }
   
   .legend-class {
@@ -292,13 +294,15 @@
   .mt-30 {
     margin-top: 30px;
   }
-  ::ng-deep .status-tooltip {
-    font-family: 'Work Sans'!important;
-    color: white; // Set the text color of the tooltip
-    font-size: 14px; // Set the font size of the tooltip text
-    padding: 16px 8px; // Add padding to the tooltip content
-    width:300px;
-    height: 52px;
-    background: #04304C !important;
-    border-color: #C1D82F !important;
+
+  ::ng-deep .my-custom-class .tooltip-inner {
+    background-color: #04304C;
+    border: 1px solid #C1D82F ;
+    font-size: 14px;
+    min-width: 250px;
+    padding: 10px;
+  }
+
+  .ml-15 {
+    margin-left: 15px;
   }

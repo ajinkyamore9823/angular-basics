@@ -16,6 +16,8 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { FormsModule } from '@angular/forms';
 import { MatTooltipModule} from '@angular/material/tooltip';
 import { MatMenuModule } from '@angular/material/menu';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+
 
 @NgModule({
   declarations: [
@@ -37,7 +39,9 @@ import { MatMenuModule } from '@angular/material/menu';
     NgxDatatableModule,
     FormsModule,
     MatTooltipModule,
-    MatMenuModule
+    MatMenuModule,
+    NgbModule,
+    NgbTooltipModule
   ],
   exports: [
     FleetManagementLibComponent,

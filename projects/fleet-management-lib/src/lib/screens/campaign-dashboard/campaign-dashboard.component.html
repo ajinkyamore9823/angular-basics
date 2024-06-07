@@ -68,7 +68,9 @@
                             </ng-template>
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                  <div class="progress-container" [matTooltip]="getTooltipContent(row.status)" matTooltipClass="status-tooltip">
+                                  <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-class" data-placement="bottom"
+                                  (mouseenter)="tooltip(row)"
+                                  >
                                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
@@ -200,7 +202,8 @@
 
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                  <div class="progress-container" [matTooltip]="getTooltipContent(row.status)" matTooltipClass="status-tooltip">
+                                  <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-class" data-placement="bottom"
+                                  (mouseenter)="tooltip(row)">
                                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
@@ -297,3 +300,24 @@
     </div>
 
 </base-layout>
+
+<ng-template #tooltipTemplate>
+    <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.failed}} %
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill ml-15"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.pending}} %
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#0676ED" class="bi bi-circle-fill ml-15"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.inProgress}} %
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill ml-15"
+                viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.complete}} %
+    </div>
+</ng-template>

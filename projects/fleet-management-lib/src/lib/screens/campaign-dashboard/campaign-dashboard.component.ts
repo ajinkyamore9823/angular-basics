@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
-import { Sanitizer, ɵSafeHtml } from '@angular/core';
+import { PaginationComponent } from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -14,6 +13,7 @@ export class CampaignDashboardComponent implements OnInit {
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
   activeSortBy = '';
   pausedSortBy = '';
+  rowData;
 
   activeCampaigns = [
     {                 
@@ -466,29 +466,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_PAGES = this.pausedPaginatedRows.length;
     this.P_CURR_PAGE = 1;
   }
-  getTooltipContent(status: any): string {
-    return `
-      ${this.getEmojiByStatus('failed')} ${status.failed}% \n
-      ${this.getEmojiByStatus('pending')} ${status.pending}% \n
-      ${this.getEmojiByStatus('inProgress')} ${status.inProgress}% \n
-      ${this.getEmojiByStatus('complete')} ${status.complete}%
-    `;
-  }
 
-  getEmojiByStatus(status: string): string {
-    switch (status) {
-      case 'failed':
-        return '🔴';
-      case 'pending':
-        return '🟡';
-      case 'inProgress':
-        return '🔵';
-      case 'complete':
-        return '🟢';
-      default:
-        return '';
-    }
-  }
   afterActivePageSelected(page) {
     this.CURR_PAGE = page;
   }
@@ -498,5 +476,9 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onResume(event) {
+  }
+
+  tooltip(row){    
+    this.rowData = row;
   }
 }
