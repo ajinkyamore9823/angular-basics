@@ -14,7 +14,7 @@
         <!-- component page tab with back and submit button -->
         <div class="page-with-tab-and-btns">
 
-            <div>
+            <div> <!-- comment this div in your component if back btn not required -->
                 <button class="page-tab-back-btn">
                     <img class="" src="assets/img/back.svg" alt="back" height="40">
                 </button>
@@ -22,13 +22,13 @@
 
 
             <div class="tab-and-back-btn">
-                <div>
+                <div class="kamp-tabs">
                     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
                         [activeSlide]="activeSlide">
                     </tabs>
                 </div>
 
-                <div class="tab-right-side-buttons">
+                <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
                     <button class="kamp-secondary-button"> cancel </button>
                     <button class="kamp-primary-button"> submit </button>
                 </div>

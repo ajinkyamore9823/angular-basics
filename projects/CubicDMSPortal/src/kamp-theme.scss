@@ -313,15 +313,26 @@ textarea::placeholder {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    border-bottom: 1px solid #7b7b7b;
+
+    .kamp-tabs{
+      flex: 1;
+      margin-right: 1rem;
+      border-bottom: 1px solid #7b7b7b;
+
+    }
 
     .snakebar-wrapper {
       border-bottom: 0 !important;
+      height: 40px;
+
+      .snakebar-lable{
+        padding: 0.35em 1em 1em 1em;
+      }
     }
 
     .tab-right-side-buttons{
       display: flex;
-      column-gap: 20px;
+      column-gap: 1rem;
     }
 
   }
