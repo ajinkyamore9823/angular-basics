@@ -1,94 +1,137 @@
 <base-layout [pageTitle]="'Reference components'" [breadcrumb]="'Reference components'">
-    <div class="component-class">
-        <!-- add below all components  -->
-        <!-- list of components and their global class
+  <div class="component-class">
+    <!-- add below all components  -->
+    <!-- list of components and their global class
             1. component page tab with back and submit button - class -> page-with-tab-and-btns 
             2. kamp primary box container without border - class -> kamp-primary-div-without-border-box
             3. kamp primary box container with border - class -> kamp-primary-div-with-border-box  
-            4. kamp primary and secondary buttons class ->  kamp-primary-button &  kamp-secondary-button
+            4. kamp primary and secondary buttons - class ->  kamp-primary-button &  kamp-secondary-button
+            5. kamp horizontal scrollbar
+            6. kamp pagination with dropdown - class -> kamp-pagination-with-dropdown
             -->
 
 
 
-        <!-- ************************ component ************************ -->
-        <!-- component page tab with back and submit button -->
-        <div class="page-with-tab-and-btns">
-
-            <div> <!-- comment this div in your component if back btn not required -->
-                <button class="page-tab-back-btn">
-                    <img class="" src="assets/img/back.svg" alt="back" height="40">
-                </button>
-            </div>
 
 
-            <div class="tab-and-back-btn">
-                <div class="kamp-tabs">
-                    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-                        [activeSlide]="activeSlide">
-                    </tabs>
-                </div>
 
-                <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
-                    <button class="kamp-secondary-button"> cancel </button>
-                    <button class="kamp-primary-button"> submit </button>
-                </div>
+    <!-- ************************ component ************************ -->
+    <!-- component page tab with back and submit button -->
+    <div class="page-with-tab-and-btns">
 
-            </div>
+      <div> <!-- comment this div in your component if back btn not required -->
+        <button class="page-tab-back-btn">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
+        </button>
+      </div>
+
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
         </div>
-        <!-- ********************** component end ********************** -->
 
-
-
-
-        <div class="margin-for-ref"></div>
-
-
-
-
-        <!-- ************************ component ************************ -->
-        <!-- kamp primary box container without border -->
-        <div class="kamp-primary-div-without-border-box">
-            <div>
-                Reference components will work here
-            </div>
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <button class="kamp-secondary-button"> cancel </button>
+          <button class="kamp-primary-button"> submit </button>
         </div>
-        <!-- ********************** component end ********************** -->
 
-
-
-
-        <div class="margin-for-ref"></div>
-
-
-
-
-        <!-- ************************ component ************************ -->
-        <!-- kamp primary box container without border -->
-        <div class="kamp-primary-div-with-border-box">
-            <div>
-                Reference components will work here
-            </div>
-        </div>
-        <!-- ********************** component end ********************** -->
-
-
-        <div class="margin-for-ref"></div>
-
-
-        <!-- ************************ component ************************ -->
-        <!-- kamp primary and secondary buttons -->
-        <div class="kamp-primary-div-with-border-box">
-            <div class="comp-btn">
-                <button class="kamp-primary-button">Primary Button </button>
-                <button disabled class="kamp-primary-button">Primary disabled Button </button>
-                <button class="kamp-secondary-button">Secondary Button </button>
-                <button disabled class="kamp-secondary-button">Secondary disabled Button </button>
-            </div>
-        </div>
-        <!-- ********************** component end ********************** -->
-
-
-
-
+      </div>
     </div>
+    <!-- ********************** component end ********************** -->
+
+
+
+
+    <div class="margin-for-ref"></div>
+
+
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp primary box container without border -->
+    <div class="kamp-primary-div-without-border-box">
+      <div>
+        Reference components will work here
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+
+
+    <div class="margin-for-ref"></div>
+
+
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp primary box container without border -->
+    <div class="kamp-primary-div-with-border-box">
+      <div>
+        Reference components will work here
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+    <div class="margin-for-ref"></div>
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp primary and secondary buttons -->
+    <div class="kamp-primary-div-with-border-box">
+      <div class="comp-btn">
+        <button class="kamp-primary-button">Primary Button </button>
+        <button disabled class="kamp-primary-button">Primary disabled Button </button>
+        <button class="kamp-secondary-button">Secondary Button </button>
+        <button disabled class="kamp-secondary-button">Secondary disabled Button </button>
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+
+    <div class="margin-for-ref"></div>
+
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp horizontal scrollbar -->
+    <div class="kamp-primary-div-with-border-box">
+      <div>
+        <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+    <div class="margin-for-ref"></div>
+
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp pagination with dropdown -->
+    <div class="kamp-primary-div-with-border-box">
+      <div class="kamp-pagination-with-dropdown">
+        <div class="kamp-rows-per-page">
+          <div class="rows-dropdown-label">rows per page</div>
+          <div>
+            <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+              [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+            </app-dropdown>
+          </div>
+        </div>
+        <div>
+          <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+            (afterPageSelected)="afterPageSelected($event)">
+          </pagination>
+        </div>
+      </div>
+    </div>
+    <!-- ********************** component end ********************** -->
+
+
+  </div>
 </base-layout>
