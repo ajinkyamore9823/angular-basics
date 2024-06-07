@@ -1,37 +1,34 @@
 <base-layout pageTitle="Customer Management" breadcrumb="Customer Management > {{type}} List">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
-            <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
+            <form class="needs-validation" class="bg-color">
 
-                <div class="ribbon-wrapper"
-                  style="border-radius: 8px 8px 0 0;background-color: rgba(41,61,74,0.46);border-bottom: 1px solid #7b7b7b;">
-                  <div style="display: flex;">
-                    <span class="p-2"
-                      style="color: #FFFFFF;font-family: 'Helvetica Neue Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
+                <div class="ribbon-wrapper file-div">
+                  <div class="inner-div">
+                    <span class="p-2 span-class">
                       Upload {{type}} File
                     </span>
                   </div>
                 </div>
         
-                <div class="p-4" style="margin: 0;" *ngIf="file == null;else showTable">
-                  <div class="row-vc mb-3" style="margin: 0 4em;">
+                <div class="p-4 m-0" *ngIf="file == null;else showTable">
+                  <div class="row-vc mb-3 m-4">
                     <div class="mx-2">
                       <img src="assets/img/header.svg" />
                     </div>
-                    <div style="color: #FFFFFF; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                    <div class="attachment-css">
                       Upload an attachment
                     </div>
                   </div>
-                  <div style="margin: 10px 4em;">
-                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
-                      style="background: rgba(0,84,143,0.16); padding: 10%; border-radius: 8px; border: dotted #57627B 2px;">
+                  <div class="mt-10">
+                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area upload-area">
                       <div class="mb-4">
                         <img src="assets/img/upload-doc.svg">
                       </div>
                       <div>
                         <h3 class="mb-1 uploadContent" >Upload the Components</h3>
                         <p class="dragDropcontent">
-                          Drag and drop or <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</a>
+                          Drag and drop or <a (click)="onUploadClicked()" class="link-css">browse</a>
                           your package here
                         </p>
                       </div>
@@ -41,37 +38,34 @@
                 </div>
         
                 <input type="file" name="file" id="file_input" hidden accept=".csv">
-                <ng-template style="margin: 0 1em;" #showTable>
-                  <div class="row-sb" libDnd (fileDropped)="onFileDropped($event)"
-                    style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
+                <ng-template class="m-0-1" #showTable>
+                  <div class="row-sb file-outer-div" libDnd (fileDropped)="onFileDropped($event)">
                     <div class="row-vc">
         
                       <div class="mx-2">
                         <img src="assets/img/header.svg" />
                       </div>
-                      <div
-                        style="color: #FFFFFF;font-family: 'Helvetica Neue Medium';font-size: 16px;letter-spacing: 0;line-height: 21px;">
+                      <div class="file-name-label">
                         {{ file.name }}
                       </div>
                     </div>
                     <div class="row-vc">
                       <div class="mx-2">
-                        <img style="height: 70px; width: 55px;" height="70px" width="55px" src="assets/img/upload-doc.svg">
+                        <img class="doc-img" height="70px" width="55px" src="assets/img/upload-doc.svg">
                       </div>
-                      <div style="margin-right: 2em;">
-                        <div class="mb-2" style="color: #BBBDC0;font-size: 16px;letter-spacing: 0.1px;line-height: 19px;">
+                      <div class="mr-2e">
+                        <div class="mb-2 selected-data">
                           Selected {{type}} File Data
                         </div>
-                        <span
-                          style="color: #BBBDC0;font-size: 12px;letter-spacing: 0.07px;line-height: 14px;text-align: center;">
-                          Drag & drop or <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF;">browse</span>
+                        <span class="content-css">
+                          Drag & drop or <span (click)="onUploadClicked()" class="link-css">browse</span>
                           your
                           file here
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div style="margin: 2em;">
+                  <div class="m-2e">
                     <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
                     </app-nested-collapsible-table>                    
                   </div>

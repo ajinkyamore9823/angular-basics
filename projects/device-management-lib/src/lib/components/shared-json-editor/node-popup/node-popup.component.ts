@@ -114,6 +114,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
 @Component({
   selector: 'lib-new-node',
   templateUrl: './node-dialog.html',
+  styleUrls: ['./node-popup.component.scss']
 })
 export class AddNodeDialog implements OnInit {
   @Input() isTop: boolean;

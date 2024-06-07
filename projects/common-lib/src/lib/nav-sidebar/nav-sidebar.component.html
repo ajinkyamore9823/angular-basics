@@ -2,19 +2,19 @@
 
   <div *ngFor="let group of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == group.mode" [routerLink]="group.children ? [] : [group.link]">
     <div #menu
-      style="position: absolute;width: max-content; left: 82px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
+      st="position: absolute;width: max-content; left: 82px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
       [ngStyle]="{'visibility': group.children && group.showMenu ? 'visible' : 'hidden', 'z-index': group.children && group.showMenu ? 1000000 : 0, 'top': group.children.length == 1 ? '8px' : '0px'}"
       (mouseleave)="hideMenu(group.mode)">
      
-      <a *ngFor="let childItem of group.children" [routerLink]="childItem.link" style="color: #f8f9fa;text-decoration: none;" (click)="checkLocalStorage(childItem)">
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;">{{ childItem.tooltip }}</div>
+      <a *ngFor="let childItem of group.children" [routerLink]="childItem.link" st="color: #f8f9fa;text-decoration: none;" (click)="checkLocalStorage(childItem)">
+        <div class="f-18-F p-2 px-4" st="border-bottom: 0.5px solid #7B7B7B;">{{ childItem.tooltip }}</div>
       </a>
     </div>
 
     <div id="{{group.mode}}" (mouseenter)="showMenu(group.mode)">
       <div class="active-snack-bar" *ngIf="isActiveGroup(group)"></div>
 
-      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == group.mode">
+      <div class="nav-sidebar-icon" kst="padding: 16px" [class.active]="mode == group.mode">
       <img [src]="group.img" [attr.alt]="group.tooltip" />
       </div>
     </div>

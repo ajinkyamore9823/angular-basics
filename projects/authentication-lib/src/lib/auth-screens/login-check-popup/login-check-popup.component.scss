@@ -1,133 +1,168 @@
 .x-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  width: 35px;
+  border-radius: 1000px;
+  background-color: #3F6179;
+  text-align: center;
+
+  mat-icon {
+    font-size: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 35px;
-    width: 35px;
-    border-radius: 1000px;
-    background-color: #3F6179;
-    text-align: center;
-  
-    mat-icon {
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
   }
-  
-  .done-icon {
-    color: #000;
-  }
-  /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
-  .done-icon svg {
-    fill: #000;
-  }
-  
-  
-  .y-icon-wrapper {
+}
+
+.done-icon {
+  color: #000;
+}
+
+/* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
+.done-icon svg {
+  fill: #000;
+}
+
+
+.y-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  width: 35px;
+  border-radius: 1000px;
+  background-color: var(--yellow);
+  // display: inline-block;
+  text-align: center;
+
+  mat-icon {
+    font-size: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 35px;
-    width: 35px;
-    border-radius: 1000px;
-    background-color: var(--yellow);
-    // display: inline-block;
-    text-align: center;
-  
-    mat-icon {
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
   }
-  
-  .roles-select-wrapper {
-    border: 1px solid #2695DF;
-    box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
-    border-radius: 8px;
-    display: block;
-    border-radius: 8px;
-    width: 330px;
-    position: absolute;
-    top: 30%;
-    left: 40%;
-    background-color: #202E38;
-    z-index: 1000;
-  
-    .roles-select-header {
-      display: flex;
-      align-items: center;
-      padding: 1em;
-      justify-content: space-between;
-      // border-bottom: 1px solid #7B7B7B;
-    }
-  
-    .roles-select-body {
-      padding: 1.5em;
-      display: flex;
-      flex-direction: column;
-      // overflow: auto;
-      height: auto;
-      width: 330px;
-  
-      &::-webkit-scrollbar {
-        width: 8px;
-      }
-  
-      &::-webkit-scrollbar-track {
-        background-color: #293645;
-      }
-  
-      &::-webkit-scrollbar-thumb {
-        background-color: #3F6179;
-        border: 0.2px solid #293645;
-        border-radius: 4px;
-      }
-  
-      mat-radio-button {
-        display: block;
-        width: 100%;
-        padding: 0.5em;
-      }
-    }
-  }
-  
-  
-  ::ng-deep .mat-radio-outer-circle{
-      border: 1px solid var(--border) !important;
-  }
-  
-  ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
-      border: 1px solid var(--yellow) !important;
-  }
-  
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-      background-color: var(--yellow) !important;
-  }
-  
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-      background-color: var(--yellow) !important;
-  }
-  
-  ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-      background-color: var(--yellow) !important;
-  }
-  
-  .roles-select-footer{
+}
+
+.roles-select-wrapper {
+  border: 1px solid #2695DF;
+  box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
+  border-radius: 8px;
+  display: block;
+  border-radius: 8px;
+  width: 330px;
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  background-color: #202E38;
+  z-index: 1000;
+  color: white;
+
+  .roles-select-header {
+    display: flex;
+    align-items: center;
     padding: 1em;
+    justify-content: space-between;
+    // border-bottom: 1px solid #7B7B7B;
+  }
+
+  .roles-select-body {
+    padding: 1.5em;
+    color: white;
     display: flex;
-    overflow: auto;
-    width: auto;
-    margin-left: 127px;
-  }
-  
-  ::ng-deep app-button .app-btn{
-    font-family: 'Helvetica Neue Medium' !important;
-      width: 66px;
-      padding: 10px;
-      background: #6D6E70;
+    flex-direction: column;
+    // overflow: auto;
+    height: auto;
+    width: 330px;
+
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: #293645;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: #3F6179;
+      border: 0.2px solid #293645;
       border-radius: 4px;
+    }
+
+    mat-radio-button {
+      display: block;
+      width: 100%;
+      padding: 0.5em;
+    }
   }
+}
+
+
+::ng-deep .mat-radio-outer-circle {
+  border: 1px solid var(--border) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: 1px solid var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--yellow) !important;
+}
+
+.roles-select-footer {
+  padding: 1em;
+  display: flex;
+  overflow: auto;
+  width: auto;
+  margin-left: 127px;
+}
+
+::ng-deep app-button .app-btn {
+  font-family: 'Helvetica Neue Medium' !important;
+  width: 66px;
+  padding: 10px;
+  background: #6D6E70;
+  border-radius: 4px;
+}
+
+.title-label {
+  margin-left: 8px;
+  font-weight: bolder;
+}
+
+.login-check-inp-div {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  color: #FFFFFF;
+}
+
+.login-check-inp {
+  border-right: none;
+  padding-left: 40px;
+}
+
+.bg-btn-color {
+  background-color: #2695DF;
+}

@@ -67,3 +67,33 @@
   font-size: 14px !important;
   font-family: 'Helvetica Neue';
 }
+.outer-container {
+  padding-right: 24px !important;
+
+  .device-form-container {
+    max-width: 60%;
+    flex: 1;
+    margin: 0 auto;
+    .device-name-div, .protocol-div{
+      padding: 20px 0;
+    }
+    .device-type-div, .acronym-div{
+      padding: 10px 0;
+    }
+    .protocol-dropdown{
+      display: block;line-height: 1.5;background-color: transparent;
+    }
+  }
+  .device-mgmt-logo{
+    margin-top: 0.25em; height: 44px; width: 22px;
+  }
+  .required-field{
+    color: red;
+  }
+  .small-text{
+    font-size: 12px;
+  }
+}
+.second-div{
+  margin: 80px;padding: 80px;
+}

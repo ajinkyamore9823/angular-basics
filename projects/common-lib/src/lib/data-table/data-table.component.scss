@@ -128,3 +128,21 @@
     width: 150px;
     height: auto;
   }
+
+  .dt-div{
+    float:left;width:100%;
+
+    .w-full{
+      width: 100%;
+    }
+
+    .table-span{
+      white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .white-icon{
+      color:white; cursor: pointer;
+    }
+  }

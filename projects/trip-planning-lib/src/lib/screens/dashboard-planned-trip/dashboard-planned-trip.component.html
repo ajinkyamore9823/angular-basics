@@ -309,20 +309,19 @@
 <div class="col-md-12 map-section">
   <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
     <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 1322px;">
+      class="row mat-snav">
       <mat-nav-list>
         <div id="test2">
-          <div class="devices-count" style="display: flex;justify-content: space-between;">
-            <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
+          <div class="devices-count map-header-div">
+            <h2 class="toolbar-filler map-header">
               Trip Location Details</h2>
-            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
-              [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
+            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button map-close-btn"
+              [hidden]="!snav4.opened">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
             </button>
           </div>
-          <div id="geofenceMap" class="py-2 mt-4"
-            style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
-            <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
+          <div id="geofenceMap" class="py-2 mt-4 map-view-container">
+            <div class="geofence-map">
               <div id="allgeofenceMap"></div>
             </div>
 

@@ -18,48 +18,42 @@
 
 
   <div class="second-container">
-    <div style="width: 123px;
-        height: 100%;
-        color: #b0c4de;
-        margin-top: 15px;">
-      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">1</span>
+    <div class="container-vc" >
+      <span  class="ml-15">Workshop</span><br><span  class="ml-41">1</span>
     </div>
-    <div style="width: 497px; height: 100%; margin-top: 21px">
-      <span style="color: white">LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
+    <div class="row-sd">
+      <span class="col-wh" >LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
         97665</span>
     </div>
-    <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">Monday 8th Jan <br />
+    <div  class="third-container">
+      <span class="col-wh" >Monday 8th Jan <br />
         Parts to be delivered</span>
     </div>
-    <div style="width: 65px; height: 100%; margin-top: 15px">
+    <div class="fourth-container">
       <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
     </div>
   </div>
   <div class="second-container">
-    <div style="width: 123px;
-      height: 54px;
-      color: #b0c4de;
-      margin-top: 15px;">
-      <span style="margin-left: 15px;">Workshop</span><br><span style="margin-left: 41px;">2</span>
+    <div class="row-vb" >
+      <span class="ml-15" >Workshop</span><br><span  class="ml-41">2</span>
 
     </div>
-    <div style="width: 497px; height: 38px; margin-top: 21px">
-      <span style="color: white">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
+    <div class="row-sa">
+      <span  class="col-wh">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
       </span>
     </div>
-    <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">Friday 5th Jan <br />Parts available </span>
+    <div class="third-container">
+      <span class="col-wh">Friday 5th Jan <br />Parts available </span>
     </div>
-    <div style="width: 65px; height: 54px; margin-top: 15px">
+    <div  class="third-container">
       <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
     </div>
   </div>
 
-  <div style="text-align: right; margin-top: 20px">
-    <div style="display: inline-block">
+  <div class="row-l">
+    <div class="row-b">
       <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button style="margin-left: 10px" (click)="onBtnClicked()">Submit</app-button>
+      <app-button class="ml-10" (click)="onBtnClicked()">Submit</app-button>
     </div>
   </div>
 </div>

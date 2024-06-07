@@ -12,7 +12,7 @@ import { Subscription } from "rxjs";
 @Component({
   selector: 'lib-new-packages-screen',
   templateUrl: './new-packages-screen.component.html',
-  styleUrls: ['./new-packages-screen.component.css']
+  styleUrls: ['./new-packages-screen.component.scss']
 })
 export class NewPackagesScreenComponent implements OnInit, OnDestroy {
 

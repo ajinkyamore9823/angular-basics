@@ -392,3 +392,54 @@ ul.tl li .timestamp{
     text-align: right;
     font-size: 12px;
 }
+.mr-10 {
+    margin-right: 10px;
+}
+.list-view {
+    margin-left: 20px; margin-right: 10px;
+}
+.list-img{
+    width: 20px; cursor: not-allowed;
+}
+.m-10 {
+    margin: 0px 10px;
+}
+.tile-img{
+    width: 20px; cursor: pointer;
+}
+.car-img  {
+    width: 100%;
+}
+.current {
+    width: 52%; display: flex; flex-direction: column;
+}
+.available {
+    width: 48%; display: flex; flex-direction: column;
+}
+.line-ht {
+    line-height:10px;
+}
+.close-popup {
+    color: #DE350B; font-size: 12px; cursor: pointer;
+}
+.wd-50 {
+    width: 50%
+}
+.location-outer {
+    width: 50%; font-weight: 500;; text-align: end;
+}
+.span-loc {
+    font-size: 22px; cursor: pointer; color: #1A237E;
+}
+.flex-1 {
+    flex: 1
+}
+.software-details{
+    padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;
+}
+.span-class{
+    color: #546271;  font-size: 14px;font-weight: 500;
+}
+.btn-outer {
+    width: 50%; display: flex; justify-content: center; align-items: center;
+}

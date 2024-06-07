@@ -1,0 +1,21 @@
+.pr-1{
+    position: relative;
+}
+.container-0{
+    position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;
+}
+.container-1{
+    position: absolute;right: 0;z-index: 10000;top: 0.5em; margin: 0 10px;
+}
+.button-class{
+    margin-left: 10px;
+}
+.xm-tab{
+    display: block;margin: 0 10px;
+}
+.py-0-1{
+    padding: 2em;background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;
+}
+.py-0-2{
+    align-content: center;
+}

@@ -22,3 +22,52 @@
 .padding-30{
   padding-left: 30px;
 }
+
+.fault-content {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #212C38;
+  display: block;
+}
+
+.header-content {
+  color: #FFFFFF;
+  font-family: 'Helvetica Neue Medium';
+  padding: 0 1em;
+  font-size: 12px;
+  letter-spacing: 0.42px;
+  line-height: 15px
+}
+
+.rows-content {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 0 25px 0 0;
+  cursor: pointer;
+}
+
+.pt-10 {
+  padding-top: 10px;
+}
+
+.pd-l {
+  padding-left: 1em !important;
+}
+
+.fault-header-col {
+  background: rgba(8, 80, 128, 0.3);
+  margin: 1em;
+  border-bottom: none;
+  font-size: 18px;
+  border-radius: 12px;
+  min-height: 36px
+}
+
+.fault-col {
+  margin: 0px 23px;
+  border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+}

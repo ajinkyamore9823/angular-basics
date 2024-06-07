@@ -433,18 +433,18 @@ export class EditTripDetailsComponent implements OnInit {
   public AddMarkers(element, locationType) {
 
     let markerColor = 'Blue';
-
+    let markerClass='active-marker';
     if (locationType === 'Stop') {
-      markerColor = 'Red'; 
+      markerColor = 'Red';
+      markerClass='red-marker';
     }
-
     let markers = new Atlas.HtmlMarker({
       position: [element.position.lon, element.position.lat],
-      htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+      htmlContent: `<div><div class='pin ${markerClass}'></div><div class='pulse'></div></div>`,
       pixelOffset: [5, -18],
       draggable: false,
       popup: new Atlas.Popup({
-        content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.name} </div>`,
+        content: `<div class="atlas-popup">${locationType} : ${element.name} </div>`,
         pixelOffset: [0, -30]
       }),
     });

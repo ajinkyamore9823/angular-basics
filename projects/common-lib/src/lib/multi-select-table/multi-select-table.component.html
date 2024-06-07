@@ -1,9 +1,8 @@
-<app-select-search [dropdownName]="'Column View'"
-  style="display: block; width: 35%; float: right; padding-bottom: 10px;" [options]="selectCols" [key]="'name'"
+<app-select-search [dropdownName]="'Column View'" [options]="selectCols" [key]="'name'"
   [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
-  [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
-<div style="float:left;width:100%">
-  <ngx-datatable style="width: 100%;" class="bootstrap" [rows]="rows" [columnMode]="ColumnMode.force"
+  [isSearch]="true" [isCheckbox]="true" class="multiSelect sl-1"></app-select-search>
+<div class="div-cont-1" >
+  <ngx-datatable  class="bootstrap data-table" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="39px" [limit]="18" [selected]="selected"
     [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" (select)="onSelect($event)"
     [rowClass]="getRowClass">
@@ -11,14 +10,14 @@
       [resizeable]="false" [cellClass]="getCellClass">
       <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
         let-selectFn="selectFn">
-        <div style="padding-top:3px">
+        <div class="div-cont-2">
           <input *ngIf='false' type="checkbox" id="selectCb" [checked]="allRowsSelected"
             (change)="selectFn(!allRowsSelected)" />
         </div>
       </ng-template>
       <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
         let-onCheckboxChangeFn="onCheckboxChangeFn">
-        <div style="padding-left: 8px;">
+        <div class="div-cont-3">
           <input *ngIf="showCheckbox" class="form-check-input" type="checkbox" [checked]="isSelected"
             (change)="onCheckboxChangeFn($event)" />
         </div>
@@ -26,7 +25,7 @@
     </ngx-datatable-column>
     <!-- <ngx-datatable-column *ngFor="let col of cols.slice(0,3)" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass" [sortable]="false">        
       </ngx-datatable-column> -->
-    <ngx-datatable-column style="font-family: 'Helvetica Neue';" *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
+    <ngx-datatable-column class="data-table-1"  *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
        <span title="{{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}{{col.includes('hierarchy')? row['hierarchy'][col.slice(col.indexOf('.')+1)]: col !== 'activeFaults' ? row[col]:''}}"> {{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode :
@@ -38,102 +37,91 @@
     </ngx-datatable-column>
     <ngx-datatable-column [width]="30" name="" [cellClass]="getCellClass" [sortable]="false">
       <ng-template let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
-        <mat-icon style="color:#6A7987;" class="white-icon" [title]="getTitle(row)" [ngbPopover]="infoicon"
+        <mat-icon  class="white-icon icon-class" [title]="getTitle(row)" [ngbPopover]="infoicon"
           placement="left" container="body">info_outlined</mat-icon>
         <ng-template #infoicon>
           <div>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Logical ID</label><br />
-            <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
+            <label  class="label-1">Logical ID</label><br />
+            <span class="sp-1"  title="{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
               available'}}">{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
               available'}}
               <br /></span>
-            <mat-divider style="padding-top: 7px;"></mat-divider>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Agency Name</label><br />
-            <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
+            <mat-divider class="mat-div-1"></mat-divider>
+            <label class="agency-name" >Agency Name</label><br />
+            <span class="sp-1"  title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
               available'}}">{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
               available'}} <br /></span>
-            <mat-divider style="padding-top: 7px;"></mat-divider>
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Operator Name</label><br />
-            <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
+            <mat-divider class="mat-div-1"></mat-divider>
+            <label class="agency-name">Operator Name</label><br />
+            <span class="sp-1"  title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
               data
               available'}}">{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
               data
               available'}} <br /></span>
             <div *ngIf="row.deviceType == '47'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Facility Name</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
+              <mat-divider  class="mat-div-1"></mat-divider>
+              <label class="agency-name">Facility Name</label><br />
+              <span class="sp-1"  title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
                 data
                 available'}}">{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
                 data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vehicle ID</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
+              <mat-divider class="mat-div-1"></mat-divider>
+              <label class="agency-name" >Vehicle ID</label><br />
+              <span class="sp-1"  title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
                 available'}}">{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
                 available'}}
                 <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Device Position</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.position?row.hierarchy.position: 'No data
+              <mat-divider class="mat-div-1"></mat-divider>
+              <label class="agency-name">Device Position</label><br />
+              <span class="sp-1" title="{{row.hierarchy.position?row.hierarchy.position: 'No data
                 available'}}">{{row.hierarchy.position?row.hierarchy.position: 'No data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
+              <mat-divider class="mat-div-1" ></mat-divider>
 
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
+              <label class="agency-name">Station</label><br />
+              <span class="sp-1" title="{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
                 data
                 available'}}">{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
                 data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Sub Station</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.subStationName?row.hierarchy.subStationName:
+              <mat-divider class="mat-div-1" ></mat-divider>
+              <label class="agency-name">Sub Station</label><br />
+              <span class="sp-1" title="{{row.hierarchy.subStationName?row.hierarchy.subStationName:
                 'No data
                 available'}}">{{row.hierarchy.subStationName?row.hierarchy.subStationName:
                 'No data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30'">
-              <mat-divider style="padding-top: 7px;"></mat-divider>
+              <mat-divider class="mat-div-1"></mat-divider>
 
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station Device Position</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
+              <label class="agency-name">Station Device Position</label><br />
+              <span class="sp-1" title="{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
                 data
                 available'}}">{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
                 data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
-              <mat-divider style="padding-top: 7px;" *ngIf="row.deviceType == '27'"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Array</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
+              <mat-divider class="mat-div-1"  *ngIf="row.deviceType == '27'"></mat-divider>
+              <label class="agency-name">Gate Array</label><br />
+              <span class="sp-1" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
                 available'}}">{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
                 available'}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
-              <mat-divider style="padding-top: 7px;" *ngIf="row.deviceType == '27'"></mat-divider>
-              <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Position</label><br />
-              <span style="white-space: nowrap;
-              text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
+              <mat-divider class="mat-div-1" *ngIf="row.deviceType == '27'"></mat-divider>
+              <label class="agency-name">Gate Position</label><br />
+              <span class="sp-1" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
                 data
                 available'}}">{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
                 data

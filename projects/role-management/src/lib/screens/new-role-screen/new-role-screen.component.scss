@@ -90,6 +90,28 @@
   margin-left: 37px;
 }
 
+.duplicate-block {
+  max-width: 60%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 1em 1em 2em 1em;
+}
+
+.new-screen {
+  width: 100%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 2em 1em 1em 1em;
+  height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.new-inner-div {
+  width: 60%;
+  margin: 0 auto;
+  padding: 0 2em;
+}
 
 .dashboard-drop-down-class {
   display: flex;

@@ -20,7 +20,7 @@ import { event } from 'jquery';
 @Component({
   selector: 'lib-software-component-list',
   templateUrl: './software-component-list.component.html',
-  styleUrls: ['../../device-type.scss'],
+  styleUrls: ['../../device-type.scss','../writeback-command-list/writeback-command-list.component.scss'],
 })
 export class SoftwareComponentListComponent implements OnInit, OnDestroy {
   public file: any;

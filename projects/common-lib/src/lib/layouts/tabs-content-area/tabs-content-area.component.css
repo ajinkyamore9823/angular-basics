@@ -12,3 +12,12 @@
 .mrgnRyt{
     margin-right: 10px;
 }
+.div-content{
+    position: sticky;top: 0px;background-color: #1f2327;z-index: 10000;
+}
+.app-btns-1{
+    margin-top: 10px; margin-bottom: 10px;
+}
+.app-btns-2{
+    margin-top: 10px; margin-bottom: 10px;
+}

@@ -63,3 +63,102 @@
   vertical-align: middle;
   text-align: center;
 }
+
+
+.csd-menu-class {
+  display: flex;
+  width: 250px;
+
+  .toggle-div {
+    display: flex;
+    width: 100%;
+    border-right: 1px solid rgba(151, 151, 151, 0.4);
+    border-left: 1px solid rgba(151, 151, 151, 0.4);
+  
+  }
+
+  .csd-div-1 {
+    flex: 12;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5px;
+    cursor: pointer;
+  }
+
+  .csd-div-2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 20px;
+  }
+
+  .name-value {
+    font-family: 'Helvetica Neue Medium';
+    font-size: 16px;
+    width: 100%;
+  }
+
+  .center-flex-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .main-drop-down-div {
+    position: absolute;
+    z-index: 1000000;
+    width: 250px;
+    top: 60px;
+    background-color: #202B37;
+    border: 1px solid #FFA400;
+    border-radius: 8px;
+  }
+
+  .main-drop-down-div-1 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 8px 0 0 8px;
+    padding: 10px 20px;
+    background-color: rgba(58, 76, 91, 0.64);
+  }
+
+  .w-full {
+    width: 100%;
+  }
+
+  .drop-name {
+    font-family: 'Helvetica Neue Medium';
+    font-size: 16px;
+  }
+
+  .csd-filter-box {
+    max-height: 60vh;
+    overflow: auto;
+  }
+
+  .customer-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 20px;
+    border-top: 1px solid #6D6E70;
+  }
+
+  .cust-name-div {
+    font-family: 'Helvetica Neue Medium';
+    font-size: 16px;
+  }
+
+  .user-device-count-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ff-Helvetica-14 {
+    font-size: 14px;
+    font-family: 'Helvetica Neue'
+  }
+}

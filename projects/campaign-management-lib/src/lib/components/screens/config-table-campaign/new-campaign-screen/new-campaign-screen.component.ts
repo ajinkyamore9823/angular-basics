@@ -15,7 +15,7 @@ declare let FullscreenControl;
 @Component({
   selector: 'lib-new-campaign-screen',
   templateUrl: './new-campaign-screen.component.html',
-  styleUrls: ["../../common-screen.scss"]
+  styleUrls: ["../../common-screen.scss","new-campaign-screen.component.scss"]
 })
 export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 
@@ -1679,7 +1679,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   addMarker() {
     this.lng = [];
     this.lat = [];
-    const popupTemplate = '<div class="customInfobox" style="padding: 10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    const popupTemplate = '<div class="customInfobox pad-10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,

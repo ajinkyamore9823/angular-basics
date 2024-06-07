@@ -55,3 +55,30 @@
       padding: 0.5em;
     }
   }
+
+.color-w {
+  color: white;
+}
+
+.label-text {
+  margin-left: 8px;
+  font-weight: bolder;
+  font-family: 'Helvetica Neue Medium'
+}
+
+.position {
+  display: flex;
+}
+
+.select-inner-div {
+  display: contents !important;
+}
+
+.checkbox-outer {
+  flex: 1 !important; 
+  overflow-x: hidden !important;
+}
+
+.item-css {
+  overflow-x: hidden !important;
+}

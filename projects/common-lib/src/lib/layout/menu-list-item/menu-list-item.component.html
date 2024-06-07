@@ -3,16 +3,16 @@
   class="menu-list-item" [ngClass]='{}' *ngxPermissionsOnly="item.permission">
 
   <ng-container *ngIf="item.route !== 'screens/ota-groups'">
-    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}_gray.svg" alt="icon" *ngIf="isMobileView && !router.isActive(item.route, false)" style="width: 28px">
-    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="isMobileView && router.isActive(item.route, false)" style="width: 28px">
+    <img class="sm-img" src="assets/img/icon/left-menu-icons/{{item.iconName}}_gray.svg" alt="icon" *ngIf="isMobileView && !router.isActive(item.route, false)">
+    <img class="sm-img" src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="isMobileView && router.isActive(item.route, false)">
   
-    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="!isMobileView && !router.isActive(item.route, false)" style="width: 28px">
-    <img src="assets/img/icon/left-menu-icons/{{item.iconName}}_selected.svg" alt="icon" *ngIf="!isMobileView && router.isActive(item.route, false)" style="width: 28px">
+    <img class="sm-img" src="assets/img/icon/left-menu-icons/{{item.iconName}}.svg" alt="icon" *ngIf="!isMobileView && !router.isActive(item.route, false)">
+    <img class="sm-img" src="assets/img/icon/left-menu-icons/{{item.iconName}}_selected.svg" alt="icon" *ngIf="!isMobileView && router.isActive(item.route, false)">
   </ng-container>
 
   <ng-container *ngIf="item.route === 'screens/ota-groups'">
-    <span *ngIf="!isMobileView" class="{{item.iconName}}" style="color: white;font-size: 26px;"></span>
-    <span *ngIf="isMobileView" class="{{item.iconName}}" style="color: slategrey;font-size: 26px;"></span>
+    <span class="spn-1" *ngIf="!isMobileView" class="{{item.iconName}}"></span>
+    <span class="spn-2" *ngIf="isMobileView" class="{{item.iconName}}"></span>
   </ng-container>
 
   <span *ngIf="isExpanded" class="navlist-item">

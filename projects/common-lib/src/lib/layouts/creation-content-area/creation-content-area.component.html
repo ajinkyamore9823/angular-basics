@@ -1,12 +1,12 @@
-<div style="position: relative;" >
+<div class="position-relative">
 
-  <div class="cmnStyle" >
+  <div class="cmnStyle">
     <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
-    <app-button style="margin-left: 10px;" (click)="onCreateClicked()"  [isDisabled] = "contentOptions.isDisabled">{{ contentOptions.createBtn }}</app-button>
-    
+    <app-button class="margin-l-10" (click)="onCreateClicked()" [isDisabled]="contentOptions.isDisabled">{{
+      contentOptions.createBtn }}</app-button>
   </div>
 
-  <tabs [tabs]='[contentOptions.tab]' style="display: block;margin: 0 10px;"></tabs>
+  <tabs [tabs]='[contentOptions.tab]' class="cca-tabs"></tabs>
   <div class="creation-content-wrapper">
     <ng-content></ng-content>
   </div>

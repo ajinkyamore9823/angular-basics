@@ -58,6 +58,7 @@ export class AddNodeComponent implements OnInit {
 @Component({
   selector: 'app-new-node',
   templateUrl: './node-dialog.html',
+  styleUrls: ['./add-node.component.scss']
 })
 export class NewNodeDialog {
 

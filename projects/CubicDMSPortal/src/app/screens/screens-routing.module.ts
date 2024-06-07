@@ -137,14 +137,6 @@ const routes: Routes = [
         },
       },
       {
-        path: 'dashboard-programm',
-        loadChildren: () => import('../dashboard-programm/dashboard-programm.module').then(m => m.DashboardProgrammModule),
-        data: {
-          breadcrumb: 'Trip Management',
-          subTitle: 'Trip Management'
-        },
-      },
-      {
         path: 'trip-planning',
         loadChildren: () => import('../trip-planning/trip-planning.module').then(m => m.TripPlanningModule),
         data: {

@@ -1,5 +1,5 @@
 <mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource"
-  style="overflow-x: hidden;margin: 0;max-height: 500px;width: 100%;" multiTemplateDataRows>
+  class="row-container" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
@@ -9,18 +9,15 @@
           {{ column | uppercase }}
         </div>
 
-        <img style="padding-left: 10px;" (click)="sort(column)" src="assets/img/sort.svg" />
+        <img class="pl-10"  (click)="sort(column)" src="assets/img/sort.svg" />
 
       </mat-header-cell>
 
-      <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
-        style="align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';padding: 10px;position: relative;">
+      <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}" class="mat-cell-1">
 
         <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)" *ngIf="showSelection">
 
-          <mat-radio-button style="position: absolute;padding: 0px !important;
-
-    padding-right: 10px;" [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
+          <mat-radio-button class="radio-btn"  [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
 
 
           </mat-radio-button>
@@ -30,20 +27,19 @@
           <div (click)="onEventClicked($event)">
             <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'&& showCancelBtn"
               (click)="onStopClicked(element)"
-              matTooltip="Cancel" class="action-button stop-button" style="background: none; border: none; padding: 0;">
+              matTooltip="Cancel" class="action-button stop-button btn">
               <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg" id="stop" />
             </button>&nbsp;
         
             <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
               (click)="onPauseClicked(element)"
-              matTooltip="Pause" class="action-button pause-button" style="background: none; border: none; padding: 0;">
+              matTooltip="Pause" class="action-button pause-button btn">
               <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg" id="pause" />
             </button>&nbsp;
         
             <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
               (click)="onResumeClicked(element)"
-              matTooltip="Resume" class="action-button resume-button"
-              style="background: none; border: none; padding: 0;">
+              matTooltip="Resume" class="action-button resume-button btn">
               <img *ngIf="element['CAMPAIGN STATUS'] === 'PAUSED'" src="assets/img/Play1.svg" id="resume" />
             </button>&nbsp;
           </div>
@@ -97,11 +93,11 @@
       <mat-header-cell *matHeaderCellDef></mat-header-cell>
       <mat-cell *matCellDef="let element;let j = index;">
         <div *ngIf="expandedElement != j" class="page-item">
-          <mat-icon style="color: #6A7987;">expand_more</mat-icon>
+          <mat-icon  class="icon-i">expand_more</mat-icon>
         </div>
 
         <div *ngIf="expandedElement == j" class="page-item">
-          <mat-icon style="color: #6A7987;">expand_less</mat-icon>
+          <mat-icon  class="icon-i">expand_less</mat-icon>
         </div>
       </mat-cell>
     </ng-template>
@@ -115,9 +111,9 @@
   <!-- Expandable Table -->
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
-      style="flex: 0 0 100%;width: 100%;padding: 0;">
+      class="mat-cell-2">
 
-      <div style="width: 100%; border-radius: 8px; background: transparent;" class="p-2 example-element-detail"
+      <div class="p-2 example-element-detail row-p-d"
         *ngIf="element?.children?.length > 0 || element?.children2?.length > 0"
         [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
 
@@ -129,7 +125,7 @@
           <table mat-table [dataSource]="element?.children2" multiTemplateDataRows class="mat-elevation-z8">
             <ng-container matColumnDef="{{column}}" *ngFor="let column of innerDisplayedColumns2">
               <th mat-header-cell *matHeaderCellDef> {{column}} </th>
-              <td style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" mat-cell *matCellDef="let element">
+              <td class="td-cell"  mat-cell *matCellDef="let element">
                 <div class="name">
 
                   <div *ngIf="column == 'NAME'">
@@ -189,28 +185,28 @@
                     <mat-table #innerTables [dataSource]="dataSource[0].children">
 
                       <ng-container *ngFor="let innerColumn of innerDisplayedColumns" matColumnDef="{{innerColumn}}">
-                        <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;"
+                        <mat-header-cell class="header-cell" 
                           *matHeaderCellDef mat-sort-header>
                           {{innerColumn}}
                         </mat-header-cell>
-                        <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;"
+                        <mat-cell class="td-cell" 
                           *matCellDef="let element">
 
                           <span *ngIf="innerColumn != 'DOWNLOAD'">{{element[innerColumn]}}</span>
                           <div *ngIf="innerColumn == 'DOWNLOAD' && element['FILE NAME']">
-                            <mat-icon style="cursor: pointer;" (click)="downloadPackage(element)">download</mat-icon>
+                            <mat-icon class="mt-icon" (click)="downloadPackage(element)">download</mat-icon>
                           </div>
                         </mat-cell>
                       </ng-container>
-                      <mat-header-row
-                        style=" background-color: #6D6E70; border: 1px solid #535558; border-radius: 12px;"
+                      <mat-header-row class="mt-header-row"
+                       
                         *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
                       <mat-row *matRowDef="let innerRow; columns: innerDisplayedColumns; let i = dataIndex"></mat-row>
                       <tr class="mat-row text-center" *matNoDataRow>
                         <td [attr.colspan]="innerDisplayedColumns.length">
-                          <div *ngIf="!dataSource[0].children?.length" style="text-align: center; padding: 10px;">
-                            <span style="margin: auto">
-                              <span style="font-weight: 500">Please wait, currently fetching software batch
+                          <div *ngIf="!dataSource[0].children?.length"  class="div-10">
+                            <span class="sm-span">
+                              <span class="f-500">Please wait, currently fetching software batch
                                 details from server.</span>
                             </span>
                           </div>
@@ -223,8 +219,7 @@
               </td>
             </ng-container>
 
-            <tr mat-header-row
-              style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;"
+            <tr mat-header-row class="tr-l"
               *matHeaderRowDef="innerDisplayedColumns2"></tr>
             <tr mat-row *matRowDef="let element; columns: innerDisplayedColumns2;" class="example-element-row"
               [class.example-expanded-row]="expandedElement2 === element"
@@ -239,8 +234,7 @@
       </div>
     </mat-cell>
   </ng-container>
-  <mat-header-row
-    style="position: sticky;top: 0;background:#004373; margin: 1em; border-bottom: none; font-size: 18px; border-radius: 5px; min-height: 36px !important;"
+  <mat-header-row class="mat-hr-row"
     *matHeaderRowDef="displayedColumns"></mat-header-row>
 
   <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"

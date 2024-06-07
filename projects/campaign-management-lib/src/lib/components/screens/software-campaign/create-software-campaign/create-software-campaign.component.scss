@@ -1,0 +1,209 @@
+.custom-help-button {
+  border: none;
+  background-color: transparent;
+}
+
+
+/* Default grey color for the slider background when off */
+.slider.round {
+  background-color: grey;
+}
+
+/* Blue color for the slider background when on */
+.switch input:checked+.slider.round {
+  background-color: blue;
+}
+
+/* You can customize the appearance of the slider thumb */
+.slider.round:before {
+  background-color: white;
+  /* Color of the thumb */
+}
+
+.help-container {
+  position: relative;
+  display: inline-block;
+}
+
+.help-box {
+  position: relative;
+  display: none;
+  width: 100%;
+  padding: 10px;
+  color: #FFFFFF;
+  ;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+
+}
+
+.help-box.show {
+  display: block;
+
+}
+
+.close-button {
+  cursor: pointer;
+  position: absolute;
+  ;
+  font-size: 20px;
+  color: white;
+  /* Choose an appropriate color */
+  top: 0;
+  right: 0;
+  padding: 10px;
+}
+
+
+
+.custom-help-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+::ng-deep .input-group-append {
+
+  color: #DADDE0;
+
+}
+
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: transparent;
+  color: #FFF;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+  height: 45px;
+  font-family: 'Helvetica Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+
+
+}
+
+.dropDown {
+  box-sizing: border-box !important;
+}
+
+.main-container {
+  padding-right: 24px !important; 
+  // background-color:#232f37; 
+  margin-top: 20px; 
+  display: flex;
+}
+
+.main-container-form {
+  max-width: 60%; 
+  flex: 1; 
+  margin: 0 auto;
+}
+
+.main-container-inside {
+  display: flex; 
+  flex-direction: column;
+}
+
+.main-container-top-section {
+  display: flex; 
+  flex-direction: row; 
+  justify-content: space-between; 
+  align-items: flex-start;
+}
+
+.main-container-top-left {
+  flex-basis: 400px; 
+  margin-right: 40px;
+}
+
+.main-container-top-left-inner {
+  padding: 28px 0;
+}
+
+.form-g-label {
+  word-break: break-all; 
+  font-family: 'Helvetica Neue Bold'; 
+  font-size: 14px;
+}
+
+.error-msg {
+  font-size: 12px; 
+  line-height: 41px; 
+  font-family: 'Helvetica Neue';
+}
+
+.pt-20 {
+  padding: 20px 0;
+}
+
+.wd-40 {
+  width: 40px;
+}
+
+.right-top {
+  flex-basis: 400px;
+}
+
+.batch-orchestration {
+  padding-bottom: 20px; 
+  padding-right: 0px;
+}
+
+.label-margin {
+  margin-right: 5px;
+}
+
+.mg-left-105 {
+  margin-left: 105px;
+}
+
+.help-box-section {
+  border-top: 1px solid #6D6E7066; 
+  width: 425px; 
+  margin-top: 1px;
+}
+
+.horizontal-line {
+  border-top: 1px solid #6D6E7066; 
+  height: 1px; 
+  width:925px; 
+  margin: 24px 0; 
+  top: 199px;
+}
+
+.input-width {
+  height: 47px; 
+  border-radius: 8px; 
+  border: 1px solid #6D6E7066; 
+  gap: 10px;
+}
+
+.textarea-width {
+  width: 882px; 
+  height: 84px; 
+  padding: 12px 4px 4px 12px; 
+  border-radius: 8px; 
+  border: 1px solid #6D6E7066; 
+  gap: 10px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.input-width-425 {
+  width: 425px; 
+  height: 47px; 
+  padding: 12px; 
+  border-radius: 8px; 
+  border: 1px solid #6D6E7066; 
+  gap: 10px;
+}
+
+.width-425 {
+  width: 425px;
+}

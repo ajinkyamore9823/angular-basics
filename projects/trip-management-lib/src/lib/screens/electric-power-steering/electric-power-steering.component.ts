@@ -38,6 +38,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     private dataTransferService: DataTransferService,
   ) { }
 
+
   ngOnInit(): void {
     this.getVehicleList()
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
