@@ -1,17 +1,26 @@
 <base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
   <div class="eps-section">
-    <div class="eps-upper-btn-area">
-      <button *ngIf="activeSlide === tabDataManagement" type="button" class="btn btn-primary blue-btn"
-        (click)="navigateToAdd()">
-        <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; NEW DATA
-      </button>
+    <div class="page-with-tab-and-btns">
 
-      <button *ngIf="activeSlide === tabModelTraining" (click)="reset()" class="reset-btn">RESET</button>
-      <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" class="save-btn">SUBMIT</button>
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+           (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <button *ngIf="activeSlide === tabDataManagement" type="button" class="btn btn-primary blue-btn"
+            (click)="navigateToAdd()">
+            <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; NEW DATA
+          </button>
+
+          <button *ngIf="activeSlide === tabModelTraining" (click)="reset()" class="reset-btn">RESET</button>
+          <button *ngIf="activeSlide === tabModelTraining" (click)="submit()" class="save-btn">SUBMIT</button>
+        </div>
+
+      </div>
     </div>
-    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-      (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
-    </tabs>
   </div>
 
   <div *ngIf="activeSlide === tabDataManagement">
