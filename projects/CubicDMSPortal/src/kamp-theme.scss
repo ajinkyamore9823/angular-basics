@@ -20,9 +20,9 @@
 
 
 .kamp-secondary-button {
-  color: var(--secondary-button-with-border-text-color);
-  background-color: var(--secondary-button-with-border-background);
-  border: 1px solid var(--secondary-button-with-border-border-color);
+  color: var(--secondary-button-text-color);
+  background-color: var(--secondary-button-background);
+  border: 1px solid var(--secondary-button-border-color);
   letter-spacing: 1px;
   height: 40px;
   min-width: 110px;
@@ -36,6 +36,7 @@
 .kamp-secondary-button[disabled] {
   border: 1px solid var(--secondary-disabled-button-border-color);
   color: var(--secondary-disabled-button-text-color);
+  background-color: var(--secondary-disabled-button-background);
 }
 
 .trip-filter-box-menu {
@@ -386,4 +387,82 @@ textarea::placeholder {
       margin-right: 5px;
     }
   }
+}
+
+
+
+// Kamp Secondary button with border
+.kamp-secondary-button-with-border{
+  color: var(--secondary-button-with-border-text-color);
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
+  letter-spacing: 1px;
+  height: 40px;
+  min-width: 110px;
+  border-radius: 4px;
+  padding: 5px 25px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+
+
+// kamp trash buttons
+.fa-trash::before{
+  font-size: 24px;
+}
+
+//kamp primary delete button
+.kamp-primary-delete-button{
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border: 1px solid var(--primary-button-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+}
+
+// kamp primary disabled delete button
+.kamp-primary-delete-button:disabled,
+.kamp-primary-delete-button[disabled]
+{
+  color: var(--primary-disabled-button-text-color);
+  background-color: var(--primary-disabled-button-background);
+  border: 1px solid var(--primary-disabled-button-border-color);
+  cursor: default;
+}
+
+//kamp secondary delete button
+.kamp-secondary-delete-button{
+  color: var(--secondary-button-text-color);
+  background-color: var(--secondary-button-background);
+  border: 1px solid var(--secondary-button-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+}
+
+// kamp secondary delete button with border
+.kamp-secondary-delete-button-with-border{
+  color: var(--secondary-button-with-border-text-color);
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
 }
