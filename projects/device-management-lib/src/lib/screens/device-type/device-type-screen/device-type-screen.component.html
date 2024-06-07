@@ -2,12 +2,22 @@
   breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
   <div class="row-container" [ngStyle]="">
-    <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
-    <div class="nd-row-px">
-      <app-button *ngIf="showNewDeviceButton" class="nd-btn"  (click)="onCreateClicked()">New Device Type</app-button>
-      <app-button *ngIf="showEditDeviceButton" class="nd-btn"  (click)="onEditClicked()">Edit Device Type</app-button>
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">New Device Type
+          </app-button>
+          <app-button *ngIf="showEditDeviceButton" (click)="onEditClicked()">Edit Device Type
+          </app-button>
+        </div>
+
+      </div>
     </div>
-    <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
   </div>
 
     <div class="row row-sx">

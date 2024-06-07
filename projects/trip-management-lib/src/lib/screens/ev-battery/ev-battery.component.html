@@ -1,14 +1,30 @@
 <base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
 
     <div class="eps-section">
-        <div class="eps-upper-btn-area">
+        <!-- <div class="eps-upper-btn-area">
             <button *ngIf="activeSlide === 'Data Management'" (click)="navigateToAdd()" type="button" class="btn btn-primary blue-btn">
                 <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; NEW DATA
             </button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
-        </tabs>
+        </tabs> -->
+        <div class="page-with-tab-and-btns">
+            <div class="tab-and-back-btn">
+              <div class="kamp-tabs">
+                <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+                     (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+                </tabs>
+              </div>
+      
+              <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+                <button *ngIf="activeSlide === 'Data Management'" (click)="navigateToAdd()" type="button" class="btn btn-primary blue-btn">
+                    <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; NEW DATA
+                </button>
+              </div>
+      
+            </div>
+          </div>
     </div>
 
     <div *ngIf="activeSlide === 'Data Management'">
