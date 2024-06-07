@@ -279,6 +279,22 @@ textarea::placeholder {
   width: 100%;
 }
 
+.mat-horizontal-stepper-header-container .mat-stepper-horizontal-line {
+  margin-top: 10px !important;
+  color: var(--application-stepper-line-color);
+}
+
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+[dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+[dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+  top: 10px !important;
+  width: calc(50% - 12px) !important;
+  color: var(--application-stepper-line-color);
+}
+
+
+
 
 
 
