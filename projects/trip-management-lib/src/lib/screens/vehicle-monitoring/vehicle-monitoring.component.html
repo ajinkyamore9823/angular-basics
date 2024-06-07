@@ -3,7 +3,7 @@
   [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
 
   <div class="sticky-container">
-
+<!-- 
     <div class="sticky-inner-container">
       <ng-container *hasPermission="enableTrackingPermission">
         <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
@@ -19,7 +19,31 @@
     </ng-container>
 
     <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
-      (afterTabSelected)="afterTabSelected($event)"></tabs>
+      (afterTabSelected)="afterTabSelected($event)"></tabs> -->
+
+      <div class="page-with-tab-and-btns">
+  
+        <div class="tab-and-back-btn">
+          <div class="kamp-tabs">
+            <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+                  (afterTabSelected)="afterTabSelected($event)">
+            </tabs>
+          </div>
+  
+          <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+            <ng-container *hasPermission="enableTrackingPermission">
+              <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
+                (click)="openConfirmPopup();">Enable Tracking</app-button>
+            </ng-container>
+            <ng-container #isDisable>
+              <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
+                (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking
+              </app-button>
+            </ng-container>
+          </div>
+  
+        </div>
+      </div>
 
   </div>
 

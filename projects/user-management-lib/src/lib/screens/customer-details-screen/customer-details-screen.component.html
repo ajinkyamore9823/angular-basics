@@ -1,13 +1,22 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
   breadcrumb="Customer Management > Customer Details">
   <div class="sticky-header">
-    <div class="header-actions">
-      <ng-container *hasPermission="createPermission">
-        <app-button *ngIf="showNewCustomer" class="new-customer-button" (click)="onCreateClicked()">New
-          Customer</app-button>
-      </ng-container>
+    <div class="page-with-tab-and-btns">
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs [tabs]='["Customer Details"]'></tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <ng-container *hasPermission="createPermission">
+            <app-button *ngIf="showNewCustomer" class="new-customer-button" (click)="onCreateClicked()">
+              New Customer
+            </app-button>
+          </ng-container>
+        </div>
+
+      </div>
     </div>
-    <tabs [tabs]='["Customer Details"]' class="tabs-container"></tabs>
   </div>
   <div class="py-3 content-area">
     <div class="upper-container">
