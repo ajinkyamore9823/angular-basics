@@ -68,16 +68,19 @@
                             </ng-template>
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                  <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-class" data-placement="bottom"
-                                  (mouseenter)="tooltip(row)"
-                                  >
+                                  <div class="progress-container" 
+                                       [ngbTooltip]="tooltipTemplate" 
+                                       tooltipClass="my-custom-class" 
+                                       container="body"
+                                       placement="bottom"
+                                       (mouseenter)="tooltip(row)">
                                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
                                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
                                   </div>
                                 </div>
-                            </ng-template>
+                              </ng-template>
 
                         </ngx-datatable-column>
                     </ngx-datatable>
@@ -202,8 +205,12 @@
 
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
-                                  <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-class" data-placement="bottom"
-                                  (mouseenter)="tooltip(row)">
+                                  <div class="progress-container" 
+                                       [ngbTooltip]="tooltipTemplate" 
+                                       tooltipClass="my-custom-class" 
+                                       container="body"
+                                       placement="bottom"
+                                       (mouseenter)="tooltip(row)">
                                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
