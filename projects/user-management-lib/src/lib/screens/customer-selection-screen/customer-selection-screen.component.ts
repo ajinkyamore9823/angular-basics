@@ -6,6 +6,7 @@ import { AuthenticationService } from 'authentication-lib';
 import { LocalStorageService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { COMPONENT_STATE, IntercomService } from 'common-lib';
 import { Utility } from '../../utility';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-customer-selection-screen',
@@ -13,6 +14,10 @@ import { Utility } from '../../utility';
   styleUrls: ['./customer-selection-screen.component.scss']
 })
 export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
+
+  WELCOME = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.WELCOME';
+  WELCOME_TEXT = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.WELCOME_TEXT';
+
   alphabets = [
     'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
     'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v',
@@ -34,7 +39,8 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
     private interCom: IntercomService,
     private router: Router,
     private route: ActivatedRoute,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    private translateService: TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -66,11 +72,12 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
+    const updated_welcome =  this.translateService.instant(this.WELCOME);
+    const updated_welcome_text =  this.translateService.instant(this.WELCOME_TEXT);
+
     const yes = this.route.snapshot.paramMap.get('initialWelcom')
     if (yes) {
-      this.interCom.showToaster('Welcome!', `Welcome to the DMS Portal. Your account has been verified and
-                      the authentication process has been completed. A world of
-                      Device Management experience awaits. So, let’s begin!`, TOASTER_TYPES.SUCCESS);
+      this.interCom.showToaster(updated_welcome, updated_welcome_text, TOASTER_TYPES.SUCCESS);
     }
 
   }

@@ -1088,7 +1088,9 @@
       "FACILITY": "Facility",
       "VEHICLE_DEVICE_POSITION": "Vehicle Device Position",
       "GATE_ARRAY": "Gate Array",
-      "STATION_DEVICE_POSITION": "Station Device Position"
+      "STATION_DEVICE_POSITION": "Station Device Position",
+      "WELCOME": "Welcome!",
+      "WELCOME_TEXT": "Welcome to the DMS Portal. Your account has been verified and the authentication process has been completed. A world of Device Management experience awaits. So, let’s begin!"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Customer Name",
@@ -1100,7 +1102,19 @@
       "CANCEL": "Cancel",
       "ENTER_CUSTOMER_NAME": "Enter Customer Name",
       "XYZ@ABCD.COM": "xyz@abcd.com",
-      "SELECT_LOCATION": "Select Location"
+      "SELECT_LOCATION": "Select Location",
+      "PLEASE_FILL_DETAILS": "Please fill missing details",
+      "FILL_INFO_FOR": "Please fill information for",
+      "FORM_VALIDATION_FAILED": "Form validation failed",
+      "ENTER_VALID_DATA": "Please enter valid data for input fields",
+      "PLEASE_WAIT": "Please wait",
+      "CREATING_NEW_CUSTOMER": "Creating new Customer !",
+      "SUCCESS": "Success",
+      "CUSTOMER_CREATED_SUCCESS": "Customer created successfully !",
+      "CUSTOMER_CREATION_FAILED": "Customer Creation Failed",
+      "CUSTOMER_CREATION_FAILED_DUE": "Customer creation failed due to \"{{errorDetail}}\"",
+      "ACCESS_DENIED": "Access Denied",
+      "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
     },
     "NEW_CUSTOMER_PACKAGE_SCREEN": {
       "UPLOAD_AN_ATTACHMENT": "Upload an attachment",
@@ -1112,7 +1126,23 @@
       "DRAG_AND_DROP_OR": "Drag and drop or",
       "YOUR_PACKAGE_HERE": "your package here",
       "BROWSE": "browse",
-      "LIST": "List"
+      "LIST": "List",
+      "INVALID_FILE": "Invalid File",
+      "SELECT_VALID_TEXT": "Please select a valid text/csv file that contains valid",
+      "DETAILS": "details.",
+      "SELECT_VALID_CSV": "Please select a valid csv file that contains valid writeback command details.",
+      "SELECT_VALID_TXT_CSV": "Please select a valid text/csv file that contains valid  device status code details.",
+      "NO_FILE_SELECTED": "No file selected",
+      "PLEASE_SELECT_FILE": "Please select file",
+      "PROCESSING": "Processing…",
+      "FILE_IS_EXTRACTING": "The file is extracting please wait Do not cancel the action.",
+      "REF_DATA_FILE_UPLOADING": "Ref Data file Uploading...",
+      "DATA_SAVED": "Data Saved",
+      "DATA_SAVED_SUCESS": "The {{type}} data was saved successfully.",
+      "FAILED_SAVE_DATA": "Failed to save file data",
+      "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
+      "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
+      "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at moment please try again later."
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Select a Customer",

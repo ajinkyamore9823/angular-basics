@@ -1087,7 +1087,9 @@
       "FACILITY": "Instalación",
       "VEHICLE_DEVICE_POSITION": "Posición del Dispositivo en el Vehículo",
       "GATE_ARRAY": "Matriz de Puertas",
-      "STATION_DEVICE_POSITION": "Posición del Dispositivo en la Estación"
+      "STATION_DEVICE_POSITION": "Posición del Dispositivo en la Estación",
+      "WELCOME": "¡Bienvenida!",
+      "WELCOME_TEXT": "Bienvenido al Portal DMS. Su cuenta ha sido verificada y el proceso de autenticación se ha completado. Le espera un mundo de experiencia en administración de dispositivos. ¡Vamos a empezar!"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nombre del Cliente",
@@ -1099,7 +1101,19 @@
       "CANCEL": "Cancelar",
       "ENTER_CUSTOMER_NAME": "Ingrese el Nombre del Cliente",
       "XYZ@ABCD.COM": "xyz@abcd.com",
-      "SELECT_LOCATION": "Seleccionar Ubicación"
+      "SELECT_LOCATION": "Seleccionar Ubicación",
+      "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
+      "FILL_INFO_FOR": "Por favor complete la información para",
+      "FORM_VALIDATION_FAILED": "La validación del formulario falló",
+      "ENTER_VALID_DATA": "Por favor ingrese datos válidos para los campos de entrada",
+      "PLEASE_WAIT": "Espere por favor",
+      "CREATING_NEW_CUSTOMER": "¡Creando nueva cliente!",
+      "SUCCESS": "Éxito",
+      "CUSTOMER_CREATED_SUCCESS": "¡Cliente creado exitosamente!",
+      "CUSTOMER_CREATION_FAILED": "Error al crear el cliente",
+      "CUSTOMER_CREATION_FAILED_DUE": "La creación del cliente falló debido a \"{{errorDetail}}\"",
+      "ACCESS_DENIED": "Acceso denegado",
+      "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
     },
     "NEW_CUSTOMER_PACKAGE_SCREEN": {
       "UPLOAD_AN_ATTACHMENT": "Subir un Adjunto",
@@ -1111,7 +1125,23 @@
       "DRAG_AND_DROP_OR": "Arrastrar y Soltar o",
       "YOUR_PACKAGE_HERE": "su paquete aquí",
       "BROWSE": "navegar",
-      "LIST": "Lista"
+      "LIST": "Lista",
+      "INVALID_FILE": "Archivo inválido",
+      "SELECT_VALID_TEXT": "Seleccione un archivo de texto/csv válido que contenga datos válidos",
+      "DETAILS": "detalles.",
+      "SELECT_VALID_CSV": "Seleccione un archivo csv válido que contenga detalles válidos del comando de reescritura.",
+      "SELECT_VALID_TXT_CSV": "Seleccione un archivo de texto/csv válido que contenga detalles válidos del código de estado del dispositivo.",
+      "NO_FILE_SELECTED": "Ningún archivo seleccionado",
+      "PLEASE_SELECT_FILE": "Por favor seleccione el archivo",
+      "PROCESSING": "Procesando…",
+      "FILE_IS_EXTRACTING": "El archivo se está extrayendo, espere. No cancele la acción.",
+      "REF_DATA_FILE_UPLOADING": "Archivo de datos de referencia Cargando...",
+      "DATA_SAVED": "Datos guardados",
+      "DATA_SAVED_SUCESS": "La {{type}} los datos se guardaron exitosamente.",
+      "FAILED_SAVE_DATA": "No se pudieron guardar los datos del archivo",
+      "NOT_POSSIBLE_TO_SAVE": "No fue posible guardar los datos de este archivo en este momento. Vuelva a intentarlo más tarde.",
+      "FAILED_TO_UPLOAD_FILE": "No se pudo cargar el archivo",
+      "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Vuelva a intentarlo más tarde."
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Seleccionar un Cliente",

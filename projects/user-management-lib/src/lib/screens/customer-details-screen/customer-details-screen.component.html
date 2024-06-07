@@ -79,7 +79,7 @@
       ">
           <!-- Search Bar -->
           <div class="search-wrapper" style="margin-right: 1em;width: 100%;">
-            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+            <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [ngModel]="searchModel"
               (ngModelChange)="updateSelectedSearchModelForData($event)" />
             <img class="search-icon" src="assets/img/search-icon.svg" style="margin: 6px 4px 0 0;" alt="search-icon" />
           </div>
