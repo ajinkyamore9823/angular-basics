@@ -14,15 +14,19 @@ const moment = moment_;
   styleUrls: ['./packages-details.component.css']
 })
 export class PackagesDetailsComponent implements OnInit {
+
+  NEW_PKG = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NEW_PKG';
+  PKG_DETAILS = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.PKG_DETAILS';
+
   contentOptions = {
-    createBtn: 'New Package',
+    createBtn: this.NEW_PKG,
     cancleBtn: '',
-    tab: ['Package Details'],
+    tab: [this.PKG_DETAILS],
     onCancleClicked: () => { },
   };
 
   innerDisplayedColumns = ['Component File Name', 'Version No.'];
-  displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
+    displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
   innerDataSource = [];
   dataSource = new MatTableDataSource<any>();
 
@@ -53,11 +57,11 @@ export class PackagesDetailsComponent implements OnInit {
   getPackageData() {
     const selectedPackage = this.intercom.getPersist('selectedPackage');
     this.dataSource.data = [{
-      Name: selectedPackage.Name,
-      Description: selectedPackage.Description,
-      'Target Device': selectedPackage['Target Device'],
-      'Effective Date': moment(new Date(selectedPackage['Effective Date'])).format('MMM d, y, h:mm:ss A'),
-      'Upload Information': selectedPackage['Upload Information'],
+      'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NAME': selectedPackage.Name,
+      'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.DESCRIPTION': selectedPackage.Description,
+      'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.TARGET_DEVICE': selectedPackage['Target Device'],
+      'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.EFFECTIVE_DATE': moment(new Date(selectedPackage['Effective Date'])).format('MMM d, y, h:mm:ss A'),
+      'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.UPLOAD_INFORMATION': selectedPackage['Upload Information'],
       children: []
     }];
   }

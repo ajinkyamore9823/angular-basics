@@ -106,9 +106,8 @@
         <ng-template #showElse>
         <div
           class="p-1"
-        style="align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">No 
-        records
-        found
+        style="align-content: center;  font-weight: 500;font-size: 15px;font-family: 'Helvetica Neue';"  [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">
+        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NO_RECORDS_FOUND' | translate}}
       </div></ng-template>
       </mat-cell>
     

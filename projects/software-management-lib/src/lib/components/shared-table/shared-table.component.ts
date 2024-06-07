@@ -98,7 +98,8 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
-
+  PACKAGE_COMPONENTS = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PACKAGE_COMPONENTS';
+  UPLOAD_FILE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_FILE';
 
 
 
@@ -163,11 +164,11 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
-  @Input() tabs = ['Package Components', 'Upload File'];
+  @Input() tabs = [this.PACKAGE_COMPONENTS, this.UPLOAD_FILE];
 
 
 
-  @Input() activeTab = 'Package Components';
+  @Input() activeTab = this.PACKAGE_COMPONENTS;
 
 
 
