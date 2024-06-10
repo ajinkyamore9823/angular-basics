@@ -300,7 +300,19 @@
     font-size: 14px;
     min-width: 250px;
     padding: 10px;
+    position:relative;
   }
+  ::ng-deep .my-custom-class .tooltip-inner::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent transparent #04304C transparent;
+  }
+
 
   .ml-15 {
     margin-left: 15px;
