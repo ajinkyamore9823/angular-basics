@@ -32,7 +32,7 @@
                 <div class="w-100">
                   <label for="geofence_name">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_NAME' | translate}}&nbsp;<span style="color: red;">*</span></label>
                   <input
-                    placeholder="Enter Group Name"
+                    placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENTER_GROUP_NAME' | translate}}"
                     id="geofence_name"
                     formControlName="geoFenceName"
                     class="form-control"
@@ -61,7 +61,7 @@
                 <div class="w-100">
                   <label for="group_description">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_DESCRIPTION' | translate}} <span style="color: red;">*</span></label>
                   <textarea
-                    placeholder="Add Group Description"
+                    placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ADD_GROUP_DESC' | translate}}"
                     id="group_description"
                     formControlName="geoFenceDescription"
                     class="form-control"
@@ -152,7 +152,7 @@
                       [(show)]="showCal"
                       (afterDateSelected)="afterDateSelected($event)"
                       [isCompValid]="isCompValid"
-                      description="Are you sure for selecting the Start date & time for Geofence?"
+                      description="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ARE_YOU_SURE' | translate}}"
                       style="
                         display: block;
                         position: absolute;
@@ -211,7 +211,7 @@
                       #toDateTime
                       [(show)]="showCal2"
                       (afterDateSelected)="afterToDateSelected($event)"
-                      description="Are you sure for selecting the End date & time for Geofence?"
+                      description="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ARE_U_SURE_END' | translate}}"
                       style="
                         display: block;
                         position: absolute;
@@ -226,7 +226,7 @@
                     <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LOCATION' | translate}} &nbsp;<span style="color: red;">*</span></div>
                     <div class="row-details">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEFINE_GEOFENCE_POSITION' | translate}}</div>
                     <input
-                      placeholder="Enter Address"
+                      placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENTER_ADDRESS' | translate}}"
                       id="geofence_name"
                       class="form-control"
                       type="text"
@@ -377,7 +377,7 @@
                   </app-dropdown>
                 </div>
                 <div
-                  *ngIf="selectedAssetTypeOption == 'Device'"
+                  *ngIf="selectedAssetTypeOption == DEVICE"
                   class="device-filters"
                 >
                   <div class="flex-row">
@@ -395,8 +395,8 @@
                 </div>
                 <div
                   *ngIf="
-                    selectedFilterTypeOption == 'Devices' ||
-                    selectedFilterTypeOption == 'Device Groups'
+                    selectedFilterTypeOption == DEVICES ||
+                    selectedFilterTypeOption == DEVICE_GROUPS
                   "
                   class="flex-row"
                 >
@@ -411,7 +411,7 @@
                   >
                   </app-dropdown>
                 </div>
-                <div *ngIf="selectedFilterTypeOption == 'Devices'">
+                <div *ngIf="selectedFilterTypeOption == DEVICES">
                   <div class="flex-row">
                     <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONNECTION_STATUS' | translate}}</div>
                     <div class="row-details">
@@ -613,7 +613,7 @@
                       >
                         <input
                           class="search-input"
-                          placeholder="Search"
+                          placeholder="{{'COMMON.SEARCH'|translate}}"
                           type="search"
                           [(ngModel)]="searchModel"
                           (ngModelChange)="updateSearchModel($event)"
@@ -676,7 +676,7 @@
                 <div class="p-3 card-controls">
                   <div
                     *ngIf="
-                      selectedFilterTypeOption == 'Devices'
+                      selectedFilterTypeOption == DEVICES
                         ? selectedDeviceTypeOption &&
                           selectedDevices.length == 0
                         : false
@@ -688,11 +688,11 @@
                         ? searchDevices.length
                         : filteredDevices.length
                     }}
-                    Devices found
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_FOUND' | translate}}
                   </div>
                   <div
                     *ngIf="
-                      selectedAssetTypeOption == 'Vehicle' &&
+                      selectedAssetTypeOption == VEHICLE &&
                       selectedVehicles.length == 0
                     "
                     class="search-result"
@@ -702,27 +702,27 @@
                         ? searchVehicles.length
                         : filteredVehicles.length
                     }}
-                    Vehicles found
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_FOUND' | translate}}
                   </div>
                   <div
                     *ngIf="
-                      selectedFilterTypeOption == 'Device Groups' &&
+                      selectedFilterTypeOption == DEVICE_GROUPS &&
                       selectedDeviceTypeOption
                     "
                     class="search-result"
                   >
-                    5 Device groups found
+                  {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_GROUPS_FOUND' | translate}}
                   </div>
                   <div
                     *ngIf="selectedFilterTypeOption == 'Assigned Drivers'"
                     class="search-result"
                   >
-                    5 Active drivers found
+                  {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ACTIVE_DRIVERS_FOUND' | translate}}
                   </div>
 
                   <div
                     *ngIf="
-                      selectedFilterTypeOption == 'Devices' &&
+                      selectedFilterTypeOption == DEVICES &&
                       selectedDevices.length > 0
                     "
                     class="device-multi-select"
@@ -740,10 +740,10 @@
                         <div style="font: 300 16px / 20px 'Helvetica Neue'">
                           {{ selectedDevices.length }} &nbsp;<span
                             *ngIf="selectedDevices.length == 1"
-                            >Device Selected</span
+                            >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_SELECTED' | translate}}</span
                           >
                           <span *ngIf="selectedDevices.length > 1"
-                            >Devices Selected</span
+                            >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_SELECTED' | translate}}</span
                           >
                         </div>
                         <mat-icon>expand_more</mat-icon>
@@ -766,7 +766,7 @@
                             class="mat-menu-item"
                             (click)="selectedViewOptions($event, option)"
                           >
-                            {{ option["key"] }}
+                            {{ option["key"] |translate}}
                           </button>
                         </div>
                         <ng-template #showSimpleOptions>
@@ -776,7 +776,7 @@
                             class="mat-menu-item"
                             (click)="selectedViewOptions($event, option)"
                           >
-                            {{ option }}
+                            {{ option |translate}}
                           </button>
                         </ng-template>
                       </div>
@@ -790,12 +790,12 @@
                         opacity: 0.5;
                       "
                     >
-                      out of {{ filteredDevices.length }}
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OUT_OF' | translate}} {{ filteredDevices.length }}
                     </span>
                   </div>
                   <div
                     *ngIf="
-                      selectedAssetTypeOption == 'Vehicle' &&
+                      selectedAssetTypeOption == VEHICLE &&
                       selectedVehicles.length > 0
                     "
                     class="device-multi-select"
@@ -813,10 +813,10 @@
                         <div style="font: 300 16px / 20px 'Helvetica Neue'">
                           {{ selectedVehicles.length }} &nbsp;<span
                             *ngIf="selectedVehicles.length == 1"
-                            >Vehicle Selected</span
+                            >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_SELECTED' | translate}}</span
                           >
                           <span *ngIf="selectedVehicles.length > 1"
-                            >Vehicles Selected</span
+                            >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_SELECTED' | translate}}</span
                           >
                         </div>
                         <mat-icon>expand_more</mat-icon>
@@ -840,7 +840,7 @@
                             class="mat-menu-item"
                             (click)="selectedVehicleViewOptions($event, option)"
                           >
-                            {{ option["key"] }}
+                            {{ option["key"] |translate}}
                           </button>
                         </div>
                         <ng-template #showSimpleOptions>
@@ -850,7 +850,7 @@
                             class="mat-menu-item"
                             (click)="selectedVehicleViewOptions($event, option)"
                           >
-                            {{ option }}
+                            {{ option |translate}}
                           </button>
                         </ng-template>
                       </div>
@@ -864,12 +864,12 @@
                         opacity: 0.5;
                       "
                     >
-                      out of {{ filteredVehicles.length }}
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OUT_OF' | translate}} {{ filteredVehicles.length }}
                     </span>
                   </div>
                   <div
                     *ngIf="
-                      selectedFilterTypeOption == 'Devices' &&
+                      selectedFilterTypeOption == DEVICES &&
                       selectedDeviceTypeOption
                     "
                     style="display: inline-flex"
@@ -894,7 +894,7 @@
                       }"
                       (click)="snav.toggle(); selectedDevicesView = selectedDevices;searchSelectedDeviceModel='';searchSelectedVehicleModel='';"
                     >
-                      View Selected
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIEW_SELECTED' | translate}}
                     </button>
                     <app-dropdown
                       #dgnSortBy
@@ -902,7 +902,7 @@
                       [options]="sortOptions"
                       [key]="'key'"
                       (afterSelected)="afterSelectingSortParams($event)"
-                      [value]="'Sort by'"
+                      [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
                     >
                     </app-dropdown>
                     <!-- <app-dropdown #dgnDataView style="font-size: 16px;" [options]="connectionStatusOptions" [key]="'connectionStatus'"
@@ -924,11 +924,11 @@
                       [maxSelection]="2"
                       [showSelectAll]="false"
                       [searchPlaceholder]="'Select max 2 properties'"
-                      >Data View</app-select-search
+                      >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DATA_VIEW' | translate}}</app-select-search
                     >
                   </div>
                   <div
-                    *ngIf="selectedAssetTypeOption == 'Vehicle'"
+                    *ngIf="selectedAssetTypeOption == VEHICLE"
                     style="display: inline-flex"
                   >
                     <button
@@ -958,7 +958,7 @@
                   </div>
                 </div>
                 <div
-                  *ngIf="selectedAssetTypeOption == 'Vehicle'"
+                  *ngIf="selectedAssetTypeOption == VEHICLE"
                   class="p-3 device-card-container" 
                   style="max-height: 650px; overflow-y: auto; overflow-x: hidden;"
                 >
@@ -969,7 +969,7 @@
                         : false
                     "
                   >
-                    0 Vehicles found
+                    0 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_FOUND' | translate}}
                   </div>
                   <div *ngIf="showView == 'grid'" class="row">
                     <div
@@ -994,7 +994,7 @@
                 </div>
                 <div
                   *ngIf="
-                    selectedFilterTypeOption == 'Devices' &&
+                    selectedFilterTypeOption == DEVICES &&
                     selectedDeviceTypeOption
                   "
                   class="p-3 device-card-container"
@@ -1007,7 +1007,7 @@
                         : false
                     "
                   >
-                    0 Devices found
+                    0 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_FOUND' | translate}}
                   </div>
                   <div *ngIf="showView == 'grid'" class="row">
                     <div
@@ -1078,7 +1078,7 @@
                             {{
                               selectedAssetTypeOption == "Device"
                                 ? "selected devices"
-                                : "selected vehicles"
+                                : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECTED_VEHICLES' | translate)
                             }}
                             <span
                               class="toolbar-filler"
@@ -1113,9 +1113,9 @@
                               "
                             >
                               <input
-                                *ngIf="selectedAssetTypeOption == 'Device'"
+                                *ngIf="selectedAssetTypeOption == DEVICE"
                                 class="search-input"
-                                placeholder="Search"
+                                placeholder="{{'COMMON.SEARCH'|translate}}"
                                 type="search"
                                 [(ngModel)]="searchSelectedDeviceModel"
                                 (ngModelChange)="
@@ -1123,9 +1123,9 @@
                                 "
                               />
                               <input
-                                *ngIf="selectedAssetTypeOption == 'Vehicle'"
+                                *ngIf="selectedAssetTypeOption == VEHICLE"
                                 class="search-input"
-                                placeholder="Search"
+                                placeholder="{{'COMMON.SEARCH'|translate}}"
                                 type="search"
                                 [(ngModel)]="searchSelectedVehicleModel"
                                 (ngModelChange)="
@@ -1139,7 +1139,7 @@
                               />
                             </div>
                             <app-dropdown
-                              *ngIf="selectedAssetTypeOption == 'Device'"
+                              *ngIf="selectedAssetTypeOption == DEVICE"
                               style="
                                 display: block;
                                 float: right;
@@ -1153,12 +1153,12 @@
                               [options]="sortOptions"
                               [key]="'key'"
                               (afterSelected)="afterSortTypeSelected($event)"
-                              [value]="'Sort by'"
+                              [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
                               class="sortby"
-                              >Sort by
+                              >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY' | translate}}
                             </app-dropdown>
                             <app-dropdown
-                              *ngIf="selectedAssetTypeOption == 'Vehicle'"
+                              *ngIf="selectedAssetTypeOption == VEHICLE"
                               style="
                                 display: block;
                                 float: right;
@@ -1174,14 +1174,14 @@
                               (afterSelected)="
                                 afterVehicleSortTypeSelected($event)
                               "
-                              [value]="'Sort by'"
+                              [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
                               class="sortby"
-                              >Sort by
+                              >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY' | translate}}
                             </app-dropdown>
                           </div>
                         </div>
                         <div
-                          *ngIf="selectedAssetTypeOption == 'Device'"
+                          *ngIf="selectedAssetTypeOption == DEVICE"
                           class="row"
                           id="displayCards"
                           style="
@@ -1206,7 +1206,7 @@
                           </div>
                         </div>
                         <div
-                          *ngIf="selectedAssetTypeOption == 'Vehicle'"
+                          *ngIf="selectedAssetTypeOption == VEHICLE"
                           class="row"
                           id="displayCards"
                           style="
@@ -1238,7 +1238,7 @@
 
                 <div
                   *ngIf="
-                    selectedFilterTypeOption == 'Device Groups' &&
+                    selectedFilterTypeOption == DEVICE_GROUPS &&
                     selectedDeviceTypeOption
                   "
                   class="p-3 device-card-container"
@@ -1249,7 +1249,7 @@
                   >
                     <div class="card-data">
                       <div class="card-header">
-                        Device ID#{{ device?.deviceId }}
+                        {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_ID' | translate}}#{{ device?.deviceId }}
                       </div>
                       <div class="card-body row">
                         <div
@@ -1328,8 +1328,8 @@
               <div *ngIf="PAGES >= 1" class="pagination-container">
                 <div
                   *ngIf="
-                    selectedAssetTypeOption == 'Vehicle' ||
-                    (selectedFilterTypeOption == 'Devices' &&
+                    selectedAssetTypeOption == VEHICLE ||
+                    (selectedFilterTypeOption == DEVICES &&
                       selectedDeviceTypeOption)
                   "
                   class="row-sb p-3 vcenter"
@@ -1337,8 +1337,8 @@
                 >
                   <div class="page-size-container">
                     <span class="page-size-title"
-                      >{{ showView == "grid" ? "Cards" : "Rows" }} per
-                      page</span
+                      >{{ showView == "grid" ? "Cards" : "Rows" }} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PER_PAGE' | translate}}
+                      </span
                     >
                     <app-dropdown
                       #dgnPagePer
@@ -1351,7 +1351,7 @@
                     >
                     </app-dropdown>
                   </div>
-                  <div *ngIf="PAGES > 1">Total Pages: {{PAGES}}</div>
+                  <div *ngIf="PAGES > 1">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.TOTAL_PAGES' | translate}} {{PAGES}}</div>
                   <div *ngIf="PAGES > 1">
                     <pagination
                       #ndgFPg

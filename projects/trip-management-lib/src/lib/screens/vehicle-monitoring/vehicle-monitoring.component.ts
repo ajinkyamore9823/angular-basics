@@ -42,7 +42,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   DOWNLOAD_COMPLETE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DOWNLOAD_COMPLETE';
   CSV_DOWNLOAD_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.CSV_DOWNLOAD_SUCCESS';
   DATA_NOT_FOUND = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DATA_NOT_FOUND';
-  NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA'
+  NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA';
+  ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
+  START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -1209,11 +1211,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadFile(fileUrl: string, fileName: string): void {
+    const updated_error = this.translateService.instant(this.ERROR);
+    const updated_start_end_date = this.translateService.instant(this.START_END_DATE);
 
     if (moment(this.filesFromDate).isAfter(this.filesToDate)) {
-      const errorMessage = 'Error!';
-      const desc = 'start date & time should occur before end date & time.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_start_end_date, TOASTER_TYPES.ERROR);
       return;
     }
 
