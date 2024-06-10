@@ -38,7 +38,7 @@
   .sticky-btn-div {
     position: sticky;
     top: 0vh;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
   }
 
@@ -56,13 +56,13 @@
 
   .prm-tabs {
     display: block;
-    margin: 0 10px;
+    margin: 0 0px;
   }
 
   .top-row-heading {
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
     border-radius: 8px;
-    margin: 1em;
+    margin: 1em 0;
   }
 
   .ff-Helvetica {
@@ -110,7 +110,7 @@
   }
 
   .prm-table-mat-header-cell {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     font-size: 12px;
     letter-spacing: 0.42px;
@@ -134,7 +134,7 @@
   }
 
   .prm-mat-header-row {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;

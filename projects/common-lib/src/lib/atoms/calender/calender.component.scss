@@ -1,5 +1,5 @@
 .calendar-wrapper {
-  border: 1px solid #FFA400;
+  border: var(--application-primary-color) 1px solid;
   border-radius: 8px;
   background-color: #1C2E39;
   width: 350px;
@@ -166,7 +166,7 @@
 
   &.active {
     border-radius: 4px;
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
   }
 
   &:hover {

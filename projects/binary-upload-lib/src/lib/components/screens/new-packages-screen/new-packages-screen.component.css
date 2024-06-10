@@ -10,7 +10,7 @@
 }
 
 .file-drop-div {
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     padding: 10%;
     border: dotted #57627B 2px;
 }
@@ -42,7 +42,7 @@
 .dropped-file-container {
     padding: 10%;
     height: 100%;
-    background: rgba(0, 84, 143, 0.16);
+    background: var(--primary-select-file-background-color);
     border: dotted #57627B 2px;
     align-items: center;
     justify-content: center;

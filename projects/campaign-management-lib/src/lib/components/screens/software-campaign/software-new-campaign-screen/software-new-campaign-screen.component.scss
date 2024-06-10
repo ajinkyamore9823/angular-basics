@@ -70,7 +70,7 @@
 .select-package-message-outer {
   position: absolute !important;
   justify-content: left;
-  background-color: #344754;
+  background-color: var(--application-background-color-layer-5);
   padding-left: 10px;
   padding-right: 10px;
   border-radius: 8px;
@@ -229,7 +229,7 @@
   left: 50px;
   font-family: 'Helvetica Neue';
   font-size: 16px;
-  border: 1px solid #2695DF;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
 

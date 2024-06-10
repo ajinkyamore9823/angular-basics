@@ -12,7 +12,7 @@
 // .sticky-container {
 //   position: sticky;
 //   right: 0px;
-//   background-color: #1f2327;
+//   background-color: var(--application-background-color-layer-2);
 //   z-index: 10000;
 //   margin-left: 20px;
 //   max-height: 80vh;
@@ -28,7 +28,7 @@
 // }
 
 // .cancel-button {
-//   color: #ffffff;
+//   color: var(--primary-button-text-color);
 //   background-color: #464545;
 //   border: 1px solid #111111;
 //   letter-spacing: 1px;
@@ -37,9 +37,9 @@
 // }
 
 // .upload-button {
-//   color: #ffffff;
-//   background-color: #42A5F5;
-//   border: 1px solid #42A5F5;
+//   color: var(--primary-button-text-color);
+//   background-color: var(--primary-button-background);
+//   border: 1px solid var(--primary-button-border-color);
 //   letter-spacing: 1px;
 //   width: 140px;
 //   height: 38px;
@@ -58,7 +58,7 @@
   border-radius: 8px !important;
   flex-direction: row;
   align-items: center;
-  background: #344754 !important;
+  background: var(--application-background-color-layer-5) !important;
   min-width: 200px;
   width: 100%;
   overflow: hidden;

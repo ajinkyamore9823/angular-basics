@@ -2,11 +2,11 @@
     padding-right: 24px !important;
 
     .upload-form {
-        background-color: rgba(41, 61, 74, 0.46);
+        background-color: var( --application-background-color-layer-3);
 
         .upload-header-div {
             border-radius: 8px 8px 0 0;
-            background-color: rgba(41, 61, 74, 0.46);
+            background-color: var( --application-background-color-layer-3);
             border-bottom: 1px solid #7b7b7b;
 
             .flex-disp {
@@ -41,7 +41,7 @@
                 margin: 10px 4em;
 
                 .inner-drop-div {
-                    background: rgba(0, 84, 143, 0.16);
+                    background: var(--primary-select-file-background-color);
                     padding: 10%;
                     border-radius: 8px;
                     border: dotted #57627B 2px;
@@ -54,7 +54,7 @@
         }
 
         .inner-header-div {
-            background: rgba(0, 84, 143, 0.16);
+            background: var(--primary-select-file-background-color);
             padding: 2em 1em;
             border-radius: 8px;
             border: dotted #57627B 2px;

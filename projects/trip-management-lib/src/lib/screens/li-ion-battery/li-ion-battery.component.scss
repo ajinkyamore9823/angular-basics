@@ -89,7 +89,7 @@
   }
   
   .table-container {
-    background-color: #202B37;
+    background-color: var(--application-background-color-layer-3);
     padding-top: 20px;
     padding-bottom: 15px;
     overflow-y: auto;
@@ -134,7 +134,7 @@
   
   .training-button {
     border: none;
-    background-color: transparent;
+    background-color: var(--secondary-button-with-border-background);
     margin: 10px 0px;
     padding: 0px;
   
@@ -151,7 +151,7 @@
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: #344754 !important;
+    background: var(--application-background-color-layer-5) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
@@ -207,7 +207,8 @@
   
   //table CSS
   :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
     border-radius: 8px !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -295,7 +296,7 @@
   .eps-section {
     position: sticky;
     right: 0px;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
     padding: 0 20px;
     // margin-left: 20px;
@@ -310,7 +311,7 @@
   
     .blue-btn {
       margin-left: 10px;
-      background-color: #127aca;
+      background-color: var(--primary-button-background);
       font-size: 14px;
       letter-spacing: 0;
       line-height: 36px;
@@ -325,18 +326,18 @@
     }
   
     .reset-btn {
-      color: #ffffff;
-      background-color: #464545;
-      border: 1px solid #111111;
+      color: var(--secondary-button-text-color);
+      background-color: var(--secondary-button-background);
+      border: 1px solid var(--secondary-button-border-color);
       letter-spacing: 1px;
       width: 140px;
       height: 40px;
     }
   
     .save-btn {
-      color: #ffffff;
-      background-color: #42A5F5;
-      border: 1px solid #42A5F5;
+      color: var(--primary-button-text-color);
+      background-color: var(--primary-button-background);
+      border: 1px solid var(--primary-button-border-color);
       letter-spacing: 1px;
       width: 140px;
       height: 38px;

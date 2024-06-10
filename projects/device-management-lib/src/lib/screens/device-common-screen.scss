@@ -59,13 +59,13 @@
   height: 40px;
   width: 40px;
   border-radius: 1000px;
-  background-color: var(--yellow);
+  background-color:var(--application-primary-color);
   // display: inline-block;
   text-align: center;
 }
 
 ::ng-deep .input-group-append {
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-left: none;
   border-radius: 0 4px 4px 0;
 }
@@ -73,16 +73,16 @@
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  background-color:var(--input-background);
   color: #FFF;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   font-size: 16px;
   font-family: 'Helvetica Neue';
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   }
 }
 
@@ -91,7 +91,7 @@ input:disabled,
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-  color: var(--yellow) !important;
+  color:var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-tab-header {
@@ -101,7 +101,7 @@ input:disabled,
 
 ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-  background-color: var(--yellow);
+  background-color: var(--application-primary-color);
 }
 
 ::ng-deep .mat-ink-bar {
@@ -114,10 +114,10 @@ input:disabled,
 }
 
 ::ng-deep .mat-tab-body-wrapper {
-  border: 1px solid var(--yellow);
+  border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
   border-radius: 8px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -135,7 +135,7 @@ input:disabled,
 }
 
 ::ng-deep .blue-btn {
-  background: #2695DF;
+  background: var(--primary-button-background);
   border-radius: 8px;
   font-size: 16px;
   min-width: auto;
@@ -152,7 +152,7 @@ input:disabled,
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -165,10 +165,10 @@ input:disabled,
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
     font-family: 'Helvetica Neue';
     font-size: 16px;
@@ -202,7 +202,7 @@ table {
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border) ;
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -217,17 +217,17 @@ table {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
 }
 
 ::ng-deep .blue-btn {
-  background: #2695DF;
+  background: var(--primary-button-background);
   border-radius: 8px;
   font-size: 16px;
   min-width: auto;
@@ -240,7 +240,7 @@ table {
   justify-content: center;
   padding: 1em 1.5em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
 }
 
 .btn-disabled {
@@ -262,8 +262,8 @@ table {
 }
 
 .btn-primary {
-  background: #2695DF;
-  border: solid 1px #2695DF;
+  background: var(--primary-button-background);
+  border: solid 1px var(--primary-button-border-color);
   border-radius: 8px;
   font-size: 16px;
   font-family: 'Helvetica Neue';
@@ -277,25 +277,19 @@ table {
   justify-content: center;
   padding: 1em 1.5em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
 }
 
 ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-  background-color:
-
-    #FFAD09 !important;
+  background-color:var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color:
-
-    #FFAD09 !important;
+  background-color:var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-  background-color:
-
-    #FFAD09 !important;
+  background-color:var(--application-primary-color) !important;
 }
 
 .mat-divider {
@@ -305,8 +299,8 @@ table {
 
 
 ::ng-deep .form-check-input:checked {
-  background-color: #FFAD09;
-  border-color: #FFAD09;
+  background-color: var(--application-primary-color);
+  border-color: var(--application-primary-color);
 }
 
 .status1 {
@@ -804,7 +798,7 @@ table {
   left: 50px;
   font-size: 16px;
   font-family: 'Helvetica Neue';
-  border: 1px solid #2695DF;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
 

@@ -1,7 +1,7 @@
 .kamp-primary-button {
-  color: #ffffff;
-  background-color: #42A5F5;
-  border: 1px solid #42A5F5;
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border: 1px solid var(--primary-button-border-color);
   letter-spacing: 1px;
   height: 40px;
   min-width: 110px;
@@ -13,16 +13,16 @@
 
 .kamp-primary-button:disabled,
 .kamp-primary-button[disabled] {
-  border: 1px solid #999999;
-  background-color: #cccccc;
-  color: #666666;
+  border: 1px solid var(--primary-disabled-button-border-color);
+  background-color: var(--primary-disabled-button-background);
+  color: var(--primary-disabled-button-text-color);
 }
 
 
 .kamp-secondary-button {
-  color: #ffffff;
-  background-color: transparent;
-  border: 1px solid #ffffff;
+  color: var(--secondary-button-text-color);
+  background-color: var(--secondary-button-background);
+  border: 1px solid var(--secondary-button-border-color);
   letter-spacing: 1px;
   height: 40px;
   min-width: 110px;
@@ -34,12 +34,13 @@
 
 .kamp-secondary-button:disabled,
 .kamp-secondary-button[disabled] {
-  border: 1px solid #999999;
-  color: #666666;
+  border: 1px solid var(--secondary-disabled-button-border-color);
+  color: var(--secondary-disabled-button-text-color);
+  background-color: var(--secondary-disabled-button-background);
 }
 
 .trip-filter-box-menu {
-  border: 1px solid rgba(193, 216, 47, 1);
+  border: var(--application-primary-color) 1px solid;
   border-radius: 8px !important;
   position: relative;
   top: 12px;
@@ -50,12 +51,12 @@
     padding: 0;
   }
 
-  .mat-menu-item:last-child{
+  .mat-menu-item:last-child {
     border-bottom: 1px solid #6D6E7066;
     border-radius: 0;
   }
 
-  .selected-item{
+  .selected-item {
     background-color: #2F404C !important;
   }
 
@@ -74,11 +75,12 @@
     column-gap: 10px;
   }
 }
+
 //driver dropdown with search
 .dropdown-with-search {
   background: #202B37;
   padding: 12px 0 !important;
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px;
   min-width: 100% !important;
   width: auto;
@@ -88,29 +90,29 @@
 
   .search-wrapper {
     display: flex;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     padding: 10px 12px;
     align-items: center;
     height: 48px;
-    margin:0 20px 15px 20px;
-    
+    margin: 0 20px 15px 20px;
+
     .search-icon {
       height: 16px;
       width: 16px;
     }
-  
+
     .search-input {
-      background: transparent;
+      background: var(--input-background);
       outline: none;
       border: none;
       color: #FFFFFF;
       width: 100%;
       font-size: 16px;
     }
-  
+
   }
-  
+
 
   .mat-option.mat-active {
     background-color: #2F404C !important;
@@ -193,11 +195,11 @@
   width: 100%;
 
 
-  .mat-form-field-wrapper{
+  .mat-form-field-wrapper {
     width: 100%;
   }
 
-  .mat-form-field-flex{
+  .mat-form-field-flex {
     height: 100%;
   }
 
@@ -205,15 +207,16 @@
     color: #546271;
   }
 
-  &.mat-form-field-invalid{
-    border-color: var(--bs-form-invalid-border-color);;
+  &.mat-form-field-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+    ;
   }
 
   .mat-form-field-wrapper {
     padding: 0;
     height: 100%;
     display: flex;
-  align-items: center;
+    align-items: center;
   }
 
   .mat-form-field-infix {
@@ -226,21 +229,22 @@
 }
 
 input::placeholder {
-	color: #546271 !important;
-	opacity: 1;
+  color: #546271 !important;
+  opacity: 1;
 }
 
 textarea::placeholder {
-	color: #546271 !important;
-	opacity: 1;
+  color: #546271 !important;
+  opacity: 1;
 }
 
-.atlas-popup{
-  padding:10px;
-  background:black;
-  color:white;
-  border-radius:5px;
+.atlas-popup {
+  padding: 10px;
+  background: black;
+  color: white;
+  border-radius: 5px;
 }
+
 .active-marker {
   background-color: blue;
 }
@@ -248,21 +252,27 @@ textarea::placeholder {
 .inactive-marker {
   background-color: yellow;
 }
-.red-marker{
+
+.red-marker {
   background-color: red;
 }
-.orange-marker{
+
+.orange-marker {
   background-color: orange;
 }
-.map-popup-content{
-  padding:15px;
+
+.map-popup-content {
+  padding: 15px;
 }
-.marker-popup-template{
+
+.marker-popup-template {
   padding: 10px
 }
-.pad-10px{
+
+.pad-10px {
   padding: 10px;
 }
+
 .driver-formatter-style {
   width: auto;
   font-size: 9px;
@@ -274,7 +284,270 @@ textarea::placeholder {
   background-color: black;
   color: white;
 }
-.avatar-service-img{
-  border-radius:50%; 
+
+.avatar-service-img {
+  border-radius: 50%;
   width: 100%;
+}
+
+
+
+
+
+
+
+
+
+//stepper css start
+
+.fa {
+  font: normal normal normal 22px/1 FontAwesome !important;
+}
+
+.stepper-icon{
+  font-size: 22px
+}
+
+ .mat-step-icon-content {
+  display: flex;
+}
+
+ .mat-horizontal-content-container {
+  overflow: visible !important;
+	padding: 0px 24px !important;
+}
+
+ .mat-step-header .mat-step-label {
+  color: var(--application-stpper-default-color)
+}
+
+ .mat-step-header .mat-step-icon {
+  color: var(--application-stpper-default-color);
+  background-color: transparent;
+}
+
+ .mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-edit {
+  background-color: transparent !important;
+  color: var(--application-active-stpper-color);
+
+  +.mat-step-label {
+    color: var(--application-active-stpper-color) !important;
+  }
+}
+
+ .mat-step-header .mat-step-icon-selected {
+  background-color: transparent !important;
+  color: var(--application-active-stpper-color);
+
+  +.mat-step-label {
+    color: var(--application-active-stpper-color) !important;
+  }
+}
+
+ .mat-step-text-label {
+  color: #FFF !important;
+}
+
+ .mat-horizontal-stepper-header {
+  pointer-events: none !important;
+  padding: 0 5px !important;
+}
+
+ .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+  margin-top: 10px !important;
+}
+
+ .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
+  padding: 5px 0 0 0 !important;
+}
+
+ .mat-horizontal-stepper-header-container {
+  margin-top: 10px !important;
+  color: var(--application-stepper-line-color);
+}
+
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
+[dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
+[dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
+  top: 10px !important;
+  width: calc(50% - 12px) !important;
+  color: var(--application-stepper-line-color);
+}
+
+// stepper css end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//page with tab and necessary buttons as per theme
+.page-with-tab-and-btns {
+  display: flex;
+  align-items: center;
+
+  .page-tab-back-btn {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+
+  .tab-and-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
+
+    .kamp-tabs {
+      flex: 1;
+      margin-right: 1rem;
+      border-bottom: 1px solid #7b7b7b;
+
+    }
+
+    .snakebar-wrapper {
+      border-bottom: 0 !important;
+      height: 40px;
+
+      .snakebar-lable {
+        padding: 0.35em 1em 1em 1em;
+      }
+    }
+
+    .tab-right-side-buttons {
+      display: flex;
+      column-gap: 1rem;
+    }
+
+  }
+
+}
+
+
+//kamp primary box container without border
+.kamp-primary-div-with-border-box {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid var(--application-primary-color);
+}
+
+
+//kamp primary box container without border
+.kamp-primary-div-without-border-box {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+//kamp pagination with dropdown
+.kamp-pagination-with-dropdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .kamp-rows-per-page {
+    display: flex;
+    align-items: center;
+
+    .rows-dropdown-label {
+      margin-right: 5px;
+    }
+  }
+}
+
+
+
+// Kamp Secondary button with border
+.kamp-secondary-button-with-border{
+  color: var(--secondary-button-with-border-text-color);
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
+  letter-spacing: 1px;
+  height: 40px;
+  min-width: 110px;
+  border-radius: 4px;
+  padding: 5px 25px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+
+
+// kamp trash buttons
+.fa-trash::before{
+  font-size: 24px;
+}
+
+//kamp primary delete button
+.kamp-primary-delete-button{
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border: 1px solid var(--primary-button-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+}
+
+// kamp primary disabled delete button
+.kamp-primary-delete-button:disabled,
+.kamp-primary-delete-button[disabled]
+{
+  color: var(--primary-disabled-button-text-color);
+  background-color: var(--primary-disabled-button-background);
+  border: 1px solid var(--primary-disabled-button-border-color);
+  cursor: default;
+}
+
+//kamp secondary delete button
+.kamp-secondary-delete-button{
+  color: var(--secondary-button-text-color);
+  background-color: var(--secondary-button-background);
+  border: 1px solid var(--secondary-button-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+}
+
+// kamp secondary delete button with border
+.kamp-secondary-delete-button-with-border{
+  color: var(--secondary-button-with-border-text-color);
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
+  border-radius: 4px;
+  padding: 8px 8px;
+  cursor: pointer;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
 }

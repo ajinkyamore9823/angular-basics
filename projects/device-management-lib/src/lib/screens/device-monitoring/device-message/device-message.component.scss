@@ -1,5 +1,5 @@
 .calendar-wrapper {
-    border: 1px solid #FFA400;
+    border: 1px solid var(--application-primary-color);
     border-radius: 8px;
     background-color: #1C2E39;
     width: 400px;
@@ -97,7 +97,7 @@
   
     &.active {
       border-radius: 4px;
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
     }
   
     &:hover {
@@ -117,7 +117,7 @@
   }
   .top-card-div {
     display: flex;
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px;
     flex-direction: column;
     align-content: center;

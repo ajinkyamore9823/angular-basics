@@ -1,5 +1,6 @@
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
     border-radius: 8px !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -124,7 +125,7 @@
     }
   
     .search-input {
-      background: transparent;
+      background: var(--input-background);
       outline: none;
       border: none;
       color: #FFFFFF;
@@ -145,7 +146,7 @@
   }
 
   .custom-container {
-    background-color: #202C33;
+    background-color: var(--application-background-color-layer-3);
     font-size: 16px;
     font-family: 'Helvetica Neue';
     margin: 20px;

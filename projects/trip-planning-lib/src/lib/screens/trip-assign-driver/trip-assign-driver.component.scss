@@ -3,7 +3,7 @@
 
 	.search-wrapper {
 		display: flex;
-		border: 1px solid #7B7B7B;
+		border: 1px solid var(--input-border);
 		border-radius: 5px;
 		padding: 10px 12px;
 		align-items: center;
@@ -19,7 +19,7 @@
 		}
 	  
 		.search-input {
-		  background: transparent;
+		  background: var(--input-background);
 		  outline: none;
 		  border: none;
 		  color: #FFFFFF;
@@ -37,7 +37,7 @@
 	.tab-outer-area {
 		position: sticky;
 		right: 0px;
-		background-color: #1f2327;
+		background-color: var(--application-background-color-layer-2);
 		z-index: 10000;
 
 		.tab-inner-area {
@@ -50,9 +50,9 @@
 	}
 
 	.submit-button {
-		color: #ffffff;
-		background-color: #42A5F5;
-		border: 1px solid #42A5F5;
+		color: var(--primary-button-text-color);
+		background-color: var(--primary-button-background);
+		border: 1px solid var(--primary-button-border-color);
 		letter-spacing: 1px;
 		width: 140px;
 		height: 38px;
@@ -61,9 +61,9 @@
 	}
 
 	.cancel-button {
-		color: #ffffff;
-		background-color: transparent;
-		border: 1px solid #fff;
+		color: var(--primary-button-text-color);
+		background-color: var(--secondary-button-with-border-background);
+		border: 1px solid var(--secondary-button-with-border-border-color);
 		letter-spacing: 1px;
 		width: 140px;
 		height: 38px;
@@ -77,9 +77,9 @@
 
 	.border-div {
 		padding: 20px 20px 40px 20px;
-		border: 1.2px solid #F7A700;
+		border: 1.2px solid var(--application-primary-color);
 		border-radius: 8px;
-		background-color: #212c38;
+		background-color: var(--application-background-color-layer-3);
 	}
 
 	.choose-car-area {
@@ -96,7 +96,8 @@
 		}
 
 		.ngx-datatable.bootstrap .datatable-header {
-			background: rgb(0, 67, 115) !important;
+			background: var(--application-table-header-background) !important;
+			color: var(--application-table-header-text-color);
 			border-radius: 8px !important;
 			padding-left: 0 !important;
 			padding-right: 0 !important;
@@ -150,8 +151,8 @@
 		}
 
 		input[type=checkbox]:checked {
-			border-color: #FFAD09 !important;
-			background-color: #FFAD09 !important;
+			border-color:  var(--application-primary-color) !important;
+			background-color: var(--application-primary-color) !important;
 		}
 
 		.ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {

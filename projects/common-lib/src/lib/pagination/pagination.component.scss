@@ -5,7 +5,7 @@
 .pagination-wrapper {
   margin: 0 auto;
   padding: 8px 40px;
-  background: #344754;
+  background: var(--application-background-color-layer-5);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -28,9 +28,9 @@
     color: #727476;
 
     &.active {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
       border-radius: 8px;
-      color: white;
+      color: var(--primary-button-text-color);
     }
   }
 

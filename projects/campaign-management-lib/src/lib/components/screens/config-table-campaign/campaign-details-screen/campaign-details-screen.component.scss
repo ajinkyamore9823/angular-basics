@@ -23,7 +23,7 @@
 //   padding: 2px 0;
 
 //   &.active {
-//     background-color: #2695DF;
+//     background-color: var(--primary-button-background);
 //     border-radius: 8px;
 //   }
 // }
@@ -34,7 +34,7 @@
 }
 
 .tab-wrapper-inner {
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
     border-radius: 8px;
     margin: 1em;
     overflow: auto;

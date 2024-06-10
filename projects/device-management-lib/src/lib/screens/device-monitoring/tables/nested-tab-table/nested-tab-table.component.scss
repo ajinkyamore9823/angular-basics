@@ -12,7 +12,7 @@
 // }
 
 .mat-header-cell-wrapper {
-  //color: #FFFFFF;
+  //color:  var(--application-table-header-text-color);
   font-family: 'Helvetica Neue Medium';
   //font-size: 12px;
   //letter-spacing: 0.42px;
@@ -204,7 +204,7 @@
  }
 
  .mat-header-row-class{
-  background: #004373; 
+  background: var(--application-table-header-background); 
   margin: 1em; 
   border-bottom: none; 
   font-size: 18px;

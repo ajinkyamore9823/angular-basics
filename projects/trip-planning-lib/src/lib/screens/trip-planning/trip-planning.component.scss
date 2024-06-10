@@ -1,3 +1,4 @@
+
 *:not(mat-icon) {
   font-family: "Work Sans";
 }
@@ -9,7 +10,7 @@
     position: sticky;
     top: 0px;
     right: 0px;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
 
     .back-btn,
@@ -32,9 +33,9 @@
   }
 }
 .border-div {
-  border: 1.2px solid #F7A700;
+  border: 1.2px solid var(--application-primary-color);
   border-radius: 8px;
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   .form-section {
     .date-div {
         align-self: flex-start;
@@ -231,7 +232,7 @@
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -244,7 +245,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: #FFFFFF;
@@ -315,7 +316,7 @@
     }
 
     .search-input {
-      background: transparent;
+      background: var(--input-background);
       outline: none;
       border: none;
       color: #FFFFFF;
@@ -411,7 +412,7 @@
 }
 
 .filter-car-type-container {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   padding: 0px 22px;
 
   .filter-car-type-item {
@@ -440,7 +441,7 @@
   padding: 20px;
   width: 75%;
   border-radius: 8px;
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
 }
 
 .button-div {
@@ -511,9 +512,9 @@
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
-  color: #FFF;
-  border: 1px solid #7B7B7B;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
   font-family: 'Helvetica Neue';
@@ -523,22 +524,22 @@ input:disabled,
   line-height: 19px;
 
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
   }
 }
 
 
 .btn-find-car {
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 8px;
   min-width: 140px !important;
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
   padding: 10px 30px;
   text-transform: uppercase;
   width: 100%;
@@ -546,14 +547,14 @@ input:disabled,
 }
 
 .btn-view-car {
-  color: #FFFFFF;
+  color: var(--secondary-button-with-border-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 8px;
   min-width: 140px !important;
-  background-color: transparent;
+  background-color: var(--secondary-button-with-border-background);
   border: 1px solid #7b7b7b;
   padding: 10px 30px;
   text-transform: uppercase;
@@ -590,7 +591,7 @@ input:disabled,
   gap: 14px;
   width: 100%;
   height: 70px;
-  background: #1F2327;
+  background: var(--application-background-color-layer-2);
   border-bottom: 1px solid #6A7987;
   flex: none;
   order: 0;
@@ -654,7 +655,7 @@ input:disabled,
 }
 
 :host ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 950px;
   z-index: 10000000 !important;
 }
@@ -688,12 +689,12 @@ input:disabled,
 }
 
 ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
  
 /* Apply background color to the checkbox's span wrapper when checked */
 ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-checkmark-path {
@@ -736,7 +737,7 @@ table {
 }
 
 tr.mat-header-row {
-  background: #004373 !important;
+  background: var(--application-table-header-background) !important;
 }
 
 td.mat-cell {
@@ -749,7 +750,8 @@ th.mat-header-cell {
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  background: rgb(0, 67, 115) !important;
+  background: var(--application-table-header-background) !important;
+  color: var(--application-table-header-text-color);
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
@@ -803,19 +805,19 @@ th.mat-header-cell {
 }
 
 ::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
+  border-color: var(--application-primary-color) !important;
+  background-color:  var(--application-primary-color) !important;
 }
 
 
 ::ng-deep .form-check-input:checked {
-  background-color: #FFAD09;
-  border-color: #FFAD09;
+  background-color:  var(--application-primary-color);
+  border-color: var(--application-primary-color);
 }
 
 ::ng-deep .form-check-input {
   background-color: #232e3700;
-  border-color: #7B7B7B;
+  border-color: var(--input-border);
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
@@ -880,9 +882,9 @@ th.mat-header-cell {
 
 
 .location-input-container {
-  background-color: transparent;
-  color: #fff;
-  border: 1px solid #7b7b7b;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
   // font-family: "Helvetica Neue";
@@ -895,12 +897,13 @@ th.mat-header-cell {
   padding: .375rem .75rem;
   position: relative;
   padding-left: 40px;
+  padding-right: 40px;
   text-overflow: ellipsis;
 
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
     box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
   }
 }
@@ -1034,87 +1037,11 @@ th.mat-header-cell {
 
 .trip-planning-stepper {
 
-  .fa {
-    font: normal normal normal 22px/1 FontAwesome !important;
-  }
-
-
-  ::ng-deep .mat-step-icon-content {
-    display: flex;
-  }
-
-  ::ng-deep .mat-horizontal-content-container{
-    overflow: visible;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-label {
-    color: rgba(202, 197, 197, 0.54)
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon {
-    color: rgba(202, 197, 197, 0.54);
-    background-color: transparent;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-state-done,
-  .mat-step-header .mat-step-icon-state-edit {
-    background-color: transparent !important;
-    color: #007CBB;
-
-    +.mat-step-label {
-      color: #007CBB !important;
-    }
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-selected {
-    background-color: transparent !important;
-    color: #007CBB;
-
-    +.mat-step-label {
-      color: #007CBB !important;
-    }
-  }
-
-  ::ng-deep .mat-step-text-label {
-    color: #FFF !important;
-  }
-
-  ::ng-deep .mat-horizontal-stepper-header {
-    pointer-events: none !important;
-    padding: 0 5px !important;
-  }
-
-  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after {
-  //   border-top-width: 0 !important;
-  // }
-
-  // ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before {
-  //   border-top-width: 0 !important;
-  // }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
-    margin-top: 10px !important;
-  }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
-    padding: 5px 0 0 0 !important;
-  }
 
   ::ng-deep .mat-horizontal-stepper-header-container {
     width: 40% !important;
-    // padding: 20px 20px 40px 300px;
     margin: 40px auto;
   }
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
-    top: 10px !important;
-    width: calc(50% - 12px);
-    color: #fff;
-  }
-
   // stepper css end
 }
 
@@ -1198,7 +1125,7 @@ th.mat-header-cell {
 // ::ng-deep .dropdown-with-search {
 //   background: #202B37;
 //   padding: 12px 0 !important;
-//   border: 1px solid #C1D82F;
+//   border: 1px solid var(--application-primary-color);
 //   border-radius: 8px;
 //   min-width: 100% !important;
 //   width: auto;
@@ -1242,9 +1169,9 @@ th.mat-header-cell {
 
 .cancel-button {
   min-width: 102px;
-  color: #ffffff;
-  background-color: transparent;
-  border: 1px solid #ffffff;
+  color: var(--secondary-button-with-border-text-color);
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
   letter-spacing: 1px;
   height: 40px;
   border-radius: 4px;

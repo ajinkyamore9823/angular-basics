@@ -17,7 +17,7 @@
 //     background: transparent;
 //     outline: none;
 //     border: none;
-//     color: var(--text);
+//     color: var(--input-text-color);
 //     width: 100%;
 //   }
   
@@ -50,7 +50,7 @@
 }
 
 .mat-button{
-  background-color: #2695DF !important;
+  background-color: var(--primary-button-background) !important;
 }
 
 .customer-card{
@@ -60,7 +60,7 @@
 }
 
 .sort-button{
-  background-color: transparent !important;
+  background-color: var(--secondary-button-with-border-background) !important;
     border: solid 1px #afafb0;
     padding: 2px;
 }

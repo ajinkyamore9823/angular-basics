@@ -14,7 +14,7 @@
     gap: 14px;
     width: 100%;
     height: 70px;
-    background: #1F2327;
+    background: var(--application-background-color-layer-2);
     border-bottom: 1px solid #6A7987;
     flex: none;
     order: 0;
@@ -25,7 +25,7 @@
   
   .menu-option-wrapper {
     background: #202E38 !important;
-    outline: 1px solid #FFAD09 !important;
+    outline: var(--application-primary-color) 1px solid !important;
     border-radius: 8px !important;
     padding: 0 !important;
     overflow-y: auto !important;
@@ -50,7 +50,7 @@
     border-radius: 8px;
     flex-direction: row;
     align-items: center;
-    background: #344754;
+    background: var(--application-background-color-layer-5);
     min-width: 200px;
     width: 100%;
     overflow: hidden;
