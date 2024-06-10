@@ -30,6 +30,7 @@ export class ComponentsForReferenceComponent implements OnInit {
   @ViewChild('stepper') private myStepper: MatStepper;
   ColumnMode = ColumnMode;
   rows = [];
+  rows1: any;
   constructor() { }
 
   ngOnInit(): void {
@@ -57,4 +58,8 @@ export class ComponentsForReferenceComponent implements OnInit {
   }
   navigateToEdit(row) {
   }
+  sort(event) {
+    let sortArr = [...this.rows1];   
+  }
 }
+
