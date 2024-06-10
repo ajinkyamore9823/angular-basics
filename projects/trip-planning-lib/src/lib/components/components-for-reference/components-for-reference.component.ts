@@ -31,6 +31,7 @@ export class ComponentsForReferenceComponent implements OnInit {
   ColumnMode = ColumnMode;
   rows = [];
   rows1: any;
+  paginatedRows: any[] = [];
   constructor() { }
 
   ngOnInit(): void {
