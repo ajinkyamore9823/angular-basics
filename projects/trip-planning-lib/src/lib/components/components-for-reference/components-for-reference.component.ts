@@ -1,6 +1,7 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
+import { ColumnMode } from '@swimlane/ngx-datatable';
 
 @Component({
   selector: 'lib-components-for-reference',
@@ -27,8 +28,8 @@ export class ComponentsForReferenceComponent implements OnInit {
   pageSizeOptions=[5,10,15,20];
   selectedPageSize=5;
   @ViewChild('stepper') private myStepper: MatStepper;
-
-
+  ColumnMode = ColumnMode;
+  rows = [];
   constructor() { }
 
   ngOnInit(): void {
@@ -51,5 +52,9 @@ export class ComponentsForReferenceComponent implements OnInit {
 
   afterprev(){
     this.myStepper.previous();
+  }
+  deleteDataSetRow(row:any) {
+  }
+  navigateToEdit(row) {
   }
 }
