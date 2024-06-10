@@ -4,14 +4,31 @@
     <div class="pos-rel">
 
       <div class="sticky-btn-div">
-        <div class="sticky-btn-div-1">
+        <!-- <div class="sticky-btn-div-1">
           <ng-container *hasPermission="newVersionPermission">
             <app-button *ngIf="showNewVersion" class="ml-10" (click)="onVersionClick()">+&nbsp;&nbsp;New
               Version</app-button>
           </ng-container>
         </div>
 
-        <tabs [tabs]='["Versions"]' class="prm-tabs"></tabs>
+        <tabs [tabs]='["Versions"]' class="prm-tabs"></tabs> -->
+
+        <div class="page-with-tab-and-btns">
+
+          <div class="tab-and-back-btn">
+            <div class="kamp-tabs">
+              <tabs [tabs]='["Versions"]' class="prm-tabs"></tabs>
+            </div>
+    
+            <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+              <ng-container *hasPermission="newVersionPermission">
+                <app-button *ngIf="showNewVersion" class="ml-10" (click)="onVersionClick()">+&nbsp;&nbsp;New
+                  Version</app-button>
+              </ng-container>
+            </div>
+    
+          </div>
+        </div>
       </div>
 
       <div class="py-3">
