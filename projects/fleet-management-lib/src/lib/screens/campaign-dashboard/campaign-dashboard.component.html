@@ -293,11 +293,31 @@
                 </div>
             </div>
 
-            <!-- <div class="links-container mt-30">
+            <div class="links-container mt-30">
                 <div class="quick-label">Alerts </div>
-                <div> </div>
-
-            </div> -->
+                <div *ngFor="let item of alertsData">
+          
+                    <div class="card-border">
+                      <div class="row"
+                        [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
+                        <div class="col-md-11">
+                            <div class="alert-description">{{item?.severity || 'HIGH'}} - {{item?.description}}</div>
+                            <div class="btn-container">
+                                <div class="alerts-date">{{item?.reportedDate | date : "mediumDate"}}</div>
+                                <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
+                                    <div class="view-all mr-0"> Reject </div>
+                                    <button class="approve">Approve</button>
+                                </div>
+                                <div *ngIf="item.severity === 'HIGH'" class="action-btns">
+                                    <button class="approve">View</button>
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  
+                </div>
+            </div>
 
 
         </div>

@@ -346,6 +346,33 @@ export class CampaignDashboardComponent implements OnInit {
   activePaginatedRows: any[] = [];
   pausedPaginatedRows: any[] = [];
 
+  alertsData = [
+    {
+      "campaignName": 'Test Package  -',
+      "description" : 'Engine over heating issue',
+      "reportedDate" : '2024-05-21T12:35:44Z',
+      "severity" : "HIGH",
+    }, 
+    {
+      "campaignName": 'Test Package  -',
+      "description" : 'High voltage isolation fault',
+      "reportedDate" : '2024-05-21T12:35:44Z',
+      "severity" : "HIGH",
+    },
+    {
+      "campaignName": 'Test Package  -',
+      "description" : 'Battery Failure',
+      "reportedDate" : '2024-05-21T12:35:44Z',
+      "severity" : "MEDIUM",
+    }, 
+    {
+      "campaignName": 'Test Package  -',
+      "description" : 'Disk Full',
+      "reportedDate" : '2024-05-21T12:35:44Z',
+      "severity" : "MEDIUM",
+    }, 
+  ]
+
   constructor() { }
 
   ngOnInit(): void {
