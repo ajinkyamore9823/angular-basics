@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:az-dev" : "ng build --configuration=azure-dev",
+    "build:aws-dev" : "ng build --configuration=aws-dev",
     "watch": "ng build --watch --configuration development",
     "build-common": "ng build CommonLib --watch",
     "build-auth": "ng build AuthenticationLib --watch",

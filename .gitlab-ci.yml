@@ -5,6 +5,7 @@ stages:
   - KATAPULT
   - POSTBUILD
   - deploy
+  - deploy-aws-dev
 
 #Including Katapult Jobs
 #include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
@@ -69,3 +70,23 @@ deploy-frontend:
     - dev
     - rsm-kamp-demo-merge
     - kamp-demo-rsm
+    - development
+
+deploy-aws-dev:
+  image: amazon/aws-cli
+  stage: deploy-aws-dev
+  script:
+    - set -o allexport
+    - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+    - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
+    - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
+    - set +o allexport
+  when: manual
+  only:
+    - development
+    - feat/aws-ci-cd
+  tags:
+    - shell_fmp_04
