@@ -723,6 +723,8 @@ textarea::placeholder {
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
   margin-left: 0px;
   border-bottom: 0px;
+  border-bottom: none !important;
+
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {

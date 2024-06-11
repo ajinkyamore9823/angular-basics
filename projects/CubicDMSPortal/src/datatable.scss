@@ -472,9 +472,7 @@ datatable-scroller {
 }
 
 .ngx-datatable.bootstrap .datatable-header {
-    max-height: 36px;
     color: var(--application-table-header-text-color);
-    // width: 892px !important;
     display: flex;
     justify-content: center;
     align-items: center;

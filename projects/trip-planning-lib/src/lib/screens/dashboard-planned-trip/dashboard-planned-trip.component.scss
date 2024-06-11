@@ -289,36 +289,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+//component table css start
 ::ng-deep .table-wrapper-trip-dashboard {
   font-family: 'Work Sans';
   margin-top: 1.5rem;
-
-  // .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-  //   font-family: 'Work Sans';
-  //   font-size: 14px;
-  //   opacity: 50%;
-  // }
 
   .ngx-datatable .datatable-body {
     max-height: 80vh !important;
     overflow: hidden auto;
   }
 
-  .datatable-header-cell:last-child {
-    text-align: center;
-  }
 
   .form-check-input {
     background-color: #232e3700;
@@ -392,8 +372,10 @@
   .popover {
     border: 1px solid #ffd600;
   }
-
 }
+//component table css end
+
+
 
 // show map css starts here
 .globe-img {
