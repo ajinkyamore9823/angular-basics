@@ -29,6 +29,7 @@ import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
 import { CampaignSummaryReqDTO } from '../model/campaignSummaryReqDTO';
 import { CampaignSummaryDTO } from '../model/campaignSummaryDTO';
 import { CampaignApprovalReqDTO } from '../model/campaignApprovalReqDTO';
+import { ActiveCampaignRespDTO } from '../model/activeCampaignRespDTO';
 
 
 @Injectable()
@@ -390,5 +391,62 @@ export class CampaignDataResourceService {
         );
     }
  
+
+    /**
+     * To return active campaigns
+     * This api is used to get list of campaigns. The request body consist of customer id and status of campaign.
+     * @param customerId customer_id
+     * @param status status
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCampaignManagerDataUsingGET(customerId: number, status: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<Array<ActiveCampaignRespDTO>>;
+    public getCampaignManagerDataUsingGET(customerId: number, status: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<ActiveCampaignRespDTO>>>;
+    public getCampaignManagerDataUsingGET(customerId: number, status: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<ActiveCampaignRespDTO>>>;
+    public getCampaignManagerDataUsingGET(customerId: number, status: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getCampaignManagerDataUsingGET.');
+        }
+
+        if (status === null || status === undefined) {
+            throw new Error('Required parameter status was null or undefined when calling getCampaignManagerDataUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customer_id', <any>customerId);
+        }
+        if (status) {
+            status.forEach((element) => {
+                queryParameters = queryParameters.append('status', <any>element);
+            })
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<ActiveCampaignRespDTO>>(`${this.basePath}/api/campaign-manager-data`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
 }
