@@ -423,6 +423,12 @@ textarea::placeholder {
 
     }
 
+    .kamp-tabs  {
+      tabs {
+        margin-left: 0px;
+      }
+    }
+
     .snakebar-wrapper {
       border-bottom: 0 !important;
       height: 40px;
@@ -698,3 +704,134 @@ textarea::placeholder {
     background-color: #383f47;
   }
 }
+
+
+
+// kamp ngx data table
+.ngx-datatable.bootstrap .datatable-header {
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
+    border-radius: 8px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+ .ngx-datatable .datatable-body {
+    max-height: 535px !important;
+    overflow: hidden auto;
+  }
+
+   .ngx-datatable.bootstrap
+    .datatable-header
+    .datatable-header-cell {
+    margin-left: 10px;
+    border-bottom: 0px;
+  }
+
+   .ngx-datatable
+    .datatable-body
+    .datatable-row-wrapper:first-child {
+    border-bottom: 0;
+    border-top: 0;
+  }
+
+  .ngx-datatable .datatable-body .datatable-row-wrapper {
+    border-bottom: 0;
+    border-top: 1px solid #7b7b7b;
+  }
+
+  .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+    border-top: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #252d3700;
+  }
+
+  .datatable-row-wrapper {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  .datatable-body-cell {
+    border-right: 0px;
+    padding-left: 1rem;
+  }
+
+  .ngx-datatable.bootstrap
+    .datatable-body
+    .datatable-body-row
+    .datatable-body-cell {
+    padding-left: 1rem;
+  }
+
+  .datatable-body-cell:first-child {
+    padding-left: 1px !important;
+  }
+
+  .ngx-datatable.bootstrap
+    .datatable-body
+    .datatable-body-row.active {
+    background-color: #252d3700;
+  }
+
+  .datatable-body-row.active .datatable-row-group {
+    background-color: #252d3700 !important;
+  }
+
+   datatable-body-cell:not(:first-child) > .datatable-body-cell-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ind-grey {
+    background: #797d8136 !important;
+  }
+
+   .datatable-body-cell:first-child {
+    padding-left: 15px !important;
+    border-radius: 8px 0 0 8px;
+  }
+
+   .datatable-body-cell:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+
+   .ngx-datatable.bootstrap .datatable-footer {
+    display: none;
+  }
+
+ .filterSelect2 .mat-checkbox-layout,
+ .multiSelect .mat-checkbox-layout {
+    display: inline-flex !important;
+  }
+
+  .menu-container {
+    height: 35px !important;
+  }
+
+   .popover {
+    border: 1px solid #ffd600;
+  }
+
+ ngb-popover-window {
+    z-index: 10000000 !important;
+    width: 150px;
+    height: auto;
+  }
+
+  @media screen and (min-width: 1205px) {
+    .header {
+      height: 52px;
+    }
+  }
+
+
+  .alignment {
+    position: relative;
+    bottom: 8px;
+  }
+
+  .delete-button {
+    color: rgb(191, 92, 92);
+  }

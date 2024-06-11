@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
 import { ErrorHandlingService } from 'common-lib';
+import { ColumnMode } from '@swimlane/ngx-datatable';
 
 @Component({
   selector: 'lib-components-for-reference',
@@ -35,6 +36,10 @@ export class ComponentsForReferenceComponent implements OnInit {
   showPassword:boolean=false;
 
   constructor(public errorHandlingService:ErrorHandlingService,private fb:FormBuilder) {}
+  ColumnMode = ColumnMode;
+  rows = [];
+  rows1: any;
+  paginatedRows: any[] = [];
 
   ngOnInit(): void {
     this.exampleForm=this.fb.group({
@@ -62,11 +67,24 @@ export class ComponentsForReferenceComponent implements OnInit {
   afterprev(){
     this.myStepper.previous();
   }
+
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
+
   onNameSelectionChange(selectedVal)
   {
     this.selectedName=selectedVal;
   }
+
+  deleteDataSetRow(row:any) {
+  }
+
+  navigateToEdit(row) {
+  }
+  
+  sort(event) {
+    let sortArr = [...this.rows1];   
+  }
 }
+
