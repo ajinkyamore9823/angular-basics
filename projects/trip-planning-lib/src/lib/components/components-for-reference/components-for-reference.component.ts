@@ -31,7 +31,13 @@ export class ComponentsForReferenceComponent implements OnInit {
   ColumnMode = ColumnMode;
   rows = [];
   rows1: any;
-  paginatedRows: any[] = [];
+  paginatedRows: any[] = [
+      {"firstName":"John", "lastName":"Doe","dateCreated":"2022-12-01T15:30:00Z"},
+      {"firstName":"Anna", "lastName":"Smith","dateCreated" : "2020-11-03T02:59:14Z",},
+      {"firstName":"Peter", "lastName":"Jones","dateCreated" : "2022-12-02T15:51:26Z"}
+    
+  ];
+ 
   constructor() { }
 
   ngOnInit(): void {
