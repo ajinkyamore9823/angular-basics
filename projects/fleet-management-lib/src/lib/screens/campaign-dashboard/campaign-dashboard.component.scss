@@ -162,6 +162,9 @@
 
       .datatable-body-cell-label{
         padding-left: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .datatable-header-cell-template-wrap{
         padding-left: 10px;
