@@ -1,7 +1,7 @@
 :root {
   // Brand colors
   --brand-lightest: #3F6179;
-  --brand-light: #344754;
+  --brand-light: var(--application-background-color-layer-5);
   --brand-regular: #1F2327;
   --brand-dark: #16191C;
 
@@ -11,7 +11,7 @@
   --primary-dark: #FFFFFF;
 
   --white: #FFFFFF;
-  --yellow: #FFAD09;
+  --yellow: var(--application-primary-color);
 
   --text: #F8F9FA;
   --border: #6D6E70;

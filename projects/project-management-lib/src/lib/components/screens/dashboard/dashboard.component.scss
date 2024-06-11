@@ -12,13 +12,13 @@ body {
     position: relative;
 
     .create-project-container {
-      background-color: #202B37;
+      background-color: var(--application-background-color-layer-3);
       border-radius: 8px;
       margin: 1em;
       gap: 16px;
 
       .create-project-outer-div {
-        background-color: #202B37;
+        background-color: var(--application-background-color-layer-3);
         border-radius: 10px;
         padding: 10px;
 
@@ -90,7 +90,7 @@ body {
 
     .project-container {
       .project-box {
-        background-color: rgba(41, 61, 74, 0.46);
+        background-color: var( --application-background-color-layer-3);
         border-radius: 10px;
         padding: 10px;
 
@@ -127,8 +127,8 @@ body {
         gap: 10px;
 
         .submit-btn {
-          background-color: #127ACA;
-          color: white;
+          background-color: var(--primary-button-background);
+          color: var(--primary-button-text-color);
           margin-right: auto;
           border-radius: 5px;
           height: 40px;
@@ -144,7 +144,7 @@ body {
   }
 }
 .dashbord-rows {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   margin-top: 2%;
   border-radius: 12px;
 }
@@ -154,15 +154,7 @@ body {
   padding-left: 3%;
 }
 
-::ng-deep .mat-step-icon-content {
-  display: flex;
-}
 
-
-
-// ::ng-deep  .mat-step-text-label {
-//   color: #FFF !important;
-// }
 
 // ::ng-deep .pie-grid .percent-label {
 //   // fill: white;
@@ -193,19 +185,11 @@ body {
   margin-bottom: 5.5%;
 }
 
-// ::ng-deep .mat-stepper-horizontal-line.ng-tns-c589-2.ng-star-inserted {
-//   margin-top: 10px;
-// }
-
-
-// .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after{
-//   margin-top: 10px;
-// }
 
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -224,10 +208,10 @@ body {
 }
 
 .search-input {
-  background: transparent;
+  background: var(--input-background);
   outline: none;
   border: none;
-  color: var(--text);
+  color: var(--input-text-color);
   width: 100%;
 }
 
@@ -238,51 +222,10 @@ body {
   margin-bottom: 0px;
   margin-left: 40px;
 
-  ::ng-deep {
-    .mat-stepper-horizontal-line {
-      margin-top: 10px;
-    }
+  ::ng-deep .mat-horizontal-content-container {
+    padding: 0px 24px 24px 24px !important;
   }
 
-  ::ng-deep .mat-step-header .mat-step-label {
-    color: white;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon {
-    color: rgba(202, 197, 197, 0.54);
-    background-color: transparent !important;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-state-done,
-  .mat-step-header .mat-step-icon-state-edit {
-    // background-color: #C1D82F !important;
-    background-color: transparent !important;
-    color: #2695DF;
-  }
-
-  ::ng-deep .mat-step-header .mat-step-icon-selected {
-    background-color: transparent !important;
-    color: grey;
-  }
-
-  ::ng-deep .mat-horizontal-stepper-header {
-    pointer-events: none !important;
-  }
-
-  .fa-dot-circle-o {
-    font-size: 25px;
-  }
-}
-
-.content-wrapper {
-
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
-  ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
-  ::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
-    top: 10px !important;
-    width: calc(50% - 12px);
-  }
 }
 
 .project-blocks {
@@ -302,9 +245,9 @@ body {
 
 /* Add this to your component's CSS file or global styles */
 .disabled-button {
-  background-color: #127ACA;
+  background-color: var(--primary-disabled-button-background) !important;
   /* Set the desired background color when disabled */
-  color: white;
+  color: var(--primary-disabled-button-text-color) !important;
   margin-right: auto;
   border-radius: 5px;
   height: 40px;
@@ -317,9 +260,9 @@ body {
 }
 
 .disabled-program-button {
-  background-color: #127ACA;
+  background-color: var(--primary-disabled-button-background) !important;
   /* Set the desired background color when disabled */
-  color: white;
+  color: var(--primary-disabled-button-text-color) !important;
   margin-right: auto;
   border-radius: 5px;
   height: 40px;
@@ -336,7 +279,7 @@ body {
 }
 
 .status-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em;
   gap: 16px;
@@ -426,8 +369,8 @@ right: -50px;
 }
 
 .new-application-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   margin-right: 10px;
   height: 40px;
   width: 194px;
@@ -435,13 +378,13 @@ right: -50px;
 
 
 .edit-button {
-  background-color: transparent;
-  color: white;
+  background-color: var(--secondary-button-with-border-background);
+  color: var(--secondary-button-with-border-text-color);
   margin-right: auto;
   border-radius: 5px;
   height: 40px;
   width: 111px;
-  border: 1px solid white;
+  border: 1px solid var(--secondary-button-with-border-border-color);
   gap: 10px;
 }
 
@@ -457,8 +400,8 @@ right: -50px;
 }
 
 .create-new-version-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   margin-right: 50px;
   border-radius: 5px;
   height: 40px;
@@ -467,8 +410,8 @@ right: -50px;
 }
 
 .add-program-button {
-  background-color: #127ACA;
-  color: white;
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
   border-radius: 5px;
   height: 40px;
   min-width: 194px;
@@ -476,7 +419,7 @@ right: -50px;
 }
 
 .project-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em;
   gap: 16px;

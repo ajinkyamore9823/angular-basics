@@ -1,14 +1,32 @@
 <base-layout [pageTitle]="'Route Management'" [breadcrumb]="'Route Management > Route Dashboard'">
 
   <div class="tab-outer-div mr-20">
-    <div class="tab-inner-div">
+    <!-- <div class="tab-inner-div">
       <button class="primary-button" (click)="onCreateTripClick()">
         CREATE ROUTE
       </button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
       [activeSlide]="activeSlide">
-    </tabs>
+    </tabs> -->
+
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" 
+               [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <button class="primary-button" (click)="onCreateTripClick()">
+            CREATE ROUTE
+          </button>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <div class="page-container">

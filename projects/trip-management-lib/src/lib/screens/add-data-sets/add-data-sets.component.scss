@@ -1,7 +1,7 @@
 .header-row-last {
     overflow-y: auto;
-    background-color: #202B37;
-    border: 1px solid #f7a700;
+    background-color: var(--application-background-color-layer-3);
+    border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
     margin: 0 24px 0 24px;
     font-size: 16px;
@@ -75,8 +75,8 @@
 }
 
 .mat-raised-button[disabled]:not([class*=mat-elevation-z]) {
-    background-color: #127ACA;
-    color: #FFFFFF;
+    background-color: var(--primary-disabled-button-background);
+    color: var(--primary-disabled-button-text-color);
 }
 
 span#signin-span {
@@ -109,7 +109,7 @@ span#loader-signin {
   .sticky-container {
     position: sticky;
     right: 0px;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
     margin-left: 20px;
     max-height: 80vh;
@@ -125,7 +125,7 @@ span#loader-signin {
   }
 
   .cancel-button {
-    color: #ffffff;
+    color: var(--primary-button-text-color);
     background-color: #464545;
     border: 1px solid #111111;
     letter-spacing: 1px;
@@ -134,9 +134,9 @@ span#loader-signin {
   }
 
   .upload-button {
-    color: #ffffff;
-    background-color: #42A5F5;
-    border: 1px solid #42A5F5;
+    color: var(--primary-button-text-color);
+    background-color: var(--primary-button-background);
+    border: 1px solid var(--primary-button-border-color);
     letter-spacing: 1px;
     width: 140px;
     height: 38px;

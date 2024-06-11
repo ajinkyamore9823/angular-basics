@@ -2,222 +2,255 @@
 
 
 .form-flat {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    // padding: 20px 0;
-  }
-  
-  ::ng-deep .form-control,
-  input:disabled,
-  .ng-touched .ng-dirty .ng-valid {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
-    border-radius: 8px;
-    font-family: 'Helvetica Neue';
-  
-    &:focus {
-      background-color: transparent;
-      color: #FFF;
-      border: 1px solid #7B7B7B;
-    }
-  }
-  
-  ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
-    border-left: none;
-    border-radius: 0 8px 8px 0;
-  }
-  
-  ::ng-deep .form-control,
-  input:disabled,
-  .form-select {
-    background-color: transparent !important;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
-    border-radius: 8px 8px 8px 8px;
-  
-    &:focus {
-      background-color: transparent;
-      color: #FFF;
-      border: 1px solid #7B7B7B;
-    }
-  }
-  .form-group {
-      label {
-        color: #BBBDC0;
-        font-size: 14px;
-        letter-spacing: 0;
-        line-height: 16px;
-        font-family: 'Helvetica Neue';
-    
-      }
-    }
-    
-    .mat-row {
-      border: none !important;
-    }
-    
-    .tabs-container {
-      border: 0px !important;
-      background-color: transparent;
-    }
-    
-    .change-btn {
-      display: none !important;
-    }
-    
-    // mat-cell:not(:last-child),
-    // mat-header-cell:not(:last-child),
-    // mat-footer-cell:not(:last-child) {
-    //   flex: 5;
-    // }
-    
-    // mat-cell:last-child,
-    // mat-header-cell:last-child,
-    // mat-footer-cell:last-child {
-    //   flex: 1;
-    // }
-    
-    .page-item {
-      height: 32px;
-      width: 32px;
-      text-align: center;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin: 0 4px;
-      padding: 2px;
-      border-radius: 80px;
-      border: 1.5px solid #6A7987;
-    }
-    ::ng-deep button.mat-menu-item{
-      font-family: 'Helvetica Neue';
-      font-size: 16px;
-    }
-
-    .form-control{
-        width: 400px;
-        height: 50px;
-        padding: 10px !important;
-    }
-
-    .menu-container{
-      min-width: 800px;
-    }
-
-    .custom-dropdown {
-      width: 300px !important; /* Add !important to override any other styles */
-    }
-
-
-  input[type="text" i] {
-    padding: 1px 2px;
-    margin-top: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  // padding: 20px 0;
 }
 
-   
-.binary-screen-page{
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-family: 'Helvetica Neue';
+
+  &:focus {
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
+  }
+}
+
+::ng-deep .input-group-append {
+  border: 1px solid var(--input-border);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+::ng-deep .form-control,
+input:disabled,
+.form-select {
+  background-color: var(--input-background) !important;
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
+  border-radius: 8px 8px 8px 8px;
+
+  &:focus {
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
+  }
+}
+
+.form-group {
+  label {
+    color: #BBBDC0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 16px;
+    font-family: 'Helvetica Neue';
+
+  }
+}
+
+.mat-row {
+  border: none !important;
+}
+
+.tabs-container {
+  border: 0px !important;
+  background-color: transparent;
+}
+
+.change-btn {
+  display: none !important;
+}
+
+// mat-cell:not(:last-child),
+// mat-header-cell:not(:last-child),
+// mat-footer-cell:not(:last-child) {
+//   flex: 5;
+// }
+
+// mat-cell:last-child,
+// mat-header-cell:last-child,
+// mat-footer-cell:last-child {
+//   flex: 1;
+// }
+
+.page-item {
+  height: 32px;
+  width: 32px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 4px;
+  padding: 2px;
+  border-radius: 80px;
+  border: 1.5px solid #6A7987;
+}
+
+::ng-deep button.mat-menu-item {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+}
+
+.form-control {
+  width: 400px;
+  height: 50px;
+  padding: 10px !important;
+}
+
+.menu-container {
+  min-width: 800px;
+}
+
+.custom-dropdown {
+  width: 300px !important;
+  /* Add !important to override any other styles */
+}
+
+
+input[type="text" i] {
+  padding: 1px 2px;
+  margin-top: 0px;
+}
+
+
+.binary-screen-page {
   position: relative;
 
-  .tab-div{
-    position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;
-  }
-  
-  .row-vc{
-    justify-content: center;padding-bottom: 1rem;
-  }
-
-  .binary-form-div{
-    max-width: 60%;flex: 1;margin: 2em auto;
+  .tab-div {
+    position: sticky;
+    top: 0vh;
+    background-color: var(--application-background-color-layer-2);
+    z-index: 10000;
   }
 
-  .binary-left-data{
-    flex: 1;width: 400px;height: 471px;margin-right: 15px;
+  .row-vc {
+    justify-content: center;
+    padding-bottom: 1rem;
   }
 
-  .display-inline-block{
+  .binary-form-div {
+    max-width: 60%;
+    flex: 1;
+    margin: 2em auto;
+  }
+
+  .binary-left-data {
+    flex: 1;
+    width: 400px;
+    height: 471px;
+    margin-right: 15px;
+  }
+
+  .display-inline-block {
     display: inline-block
   }
 
-  .rm-100-px{
+  .rm-100-px {
     margin-right: 100px;
   }
 
-  .rm-120-px{
+  .rm-120-px {
     margin-right: 120px;
   }
 
-  .rm-70-px{
+  .rm-70-px {
     margin-right: 70px;
   }
 
-  .padding-b-9px{
+  .padding-b-9px {
     padding-bottom: 9px;
   }
 
-  .text-danger{
+  .text-danger {
     font-size: 12px;
   }
 
-  .pt-10-px{
+  .pt-10-px {
     padding-top: 10px;
   }
 
-  .pt-12-px{
+  .pt-12-px {
     padding-top: 12px;
   }
 
-  .w-200px{
+  .w-200px {
     width: 200px;
   }
 
-  .w-400px{
+  .w-400px {
     width: 400px;
   }
 
-  .w-240px{
+  .w-240px {
     width: 240px;
   }
 
-  .binary-textarea{
-    height: 160px;max-height: 160px;min-height: 160px;
+  .binary-textarea {
+    height: 160px;
+    max-height: 160px;
+    min-height: 160px;
   }
 
-  .calender-e-date-div{
-    display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                  border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;width: 400px;height: 50px;
+  .calender-e-date-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6D6E70;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    width: 400px;
+    height: 50px;
   }
 
-  .calender-date-format-span{
-    color: #FFF;font-size: 16px;line-height: 19px; 
+  .calender-date-format-span {
+    color: #FFF;
+    font-size: 16px;
+    line-height: 19px;
   }
 
-  .calender-date-format-span-2{
-    color: #6D6E70;font-size: 16px;line-height: 19px;
+  .calender-date-format-span-2 {
+    color: #6D6E70;
+    font-size: 16px;
+    line-height: 19px;
   }
 
-  .cal-block{
-    display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;
+  .cal-block {
+    display: block;
+    position: absolute;
+    left: 30vw;
+    top: 30vh;
+    z-index: 10000;
   }
 
-  .right-data-div{
-    flex: 1;width: 400px;height: 471px;margin-left: 15px;
+  .right-data-div {
+    flex: 1;
+    width: 400px;
+    height: 471px;
+    margin-left: 15px;
   }
 
-  .add-new-page-a{
-    cursor: pointer; color: white;
+  .add-new-page-a {
+    cursor: pointer;
+    color: white;
   }
 
-  .ml-auto{
+  .ml-auto {
     margin-left: auto;
   }
 
-}  
+}
 
-.color-red{
+.color-red {
   color: red;
 }

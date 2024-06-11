@@ -113,7 +113,7 @@ h3{
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   // margin-right: 16px;
   padding: 10px 12px;
@@ -129,10 +129,10 @@ h3{
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
     font-family: 'Helvetica Neue';
     font-family: 16px;
@@ -141,7 +141,7 @@ h3{
 }
 ::ng-deep .sortby .menu-container{
   width: 120px !important;
-  background-color: #1F2327 !important;
+  background-color: var(--application-background-color-layer-2) !important;
   min-width: 120px !important;
   height: 32px;
   white-space: nowrap !important;
@@ -159,7 +159,7 @@ h3{
 
 .nd-upper-container{
   width:100% !important; 
-  background: rgba(41, 61, 74, 0.457425);
+  background: var(--application-background-color-layer-3);
  }
  .nd-frame {
   border-right: 1px solid #636465;  
@@ -187,7 +187,7 @@ h3{
  }
 
  .view-devices{
-  color: #C1D82F;
+  color: var(--application-primary-color);
   white-space: nowrap; 
   cursor: pointer;
  }
@@ -249,7 +249,7 @@ h3{
  }
 .command{
   display: flex;
-  background-color: rgba(41,61,74,0.46); 
+  background-color: var(--application-background-color-layer-3); 
   border-radius: 8px; 
   margin: 2em 0;
   flex-direction: column;
@@ -273,7 +273,7 @@ h3{
   color: #7B7B7B;
 }
 .nd-show-default{
-  background-color: rgba(41,61,74,0.46);
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   margin: 2em 0; padding: 0;
 }

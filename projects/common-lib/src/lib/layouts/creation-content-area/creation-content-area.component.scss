@@ -1,7 +1,7 @@
 .creation-content-wrapper {
-    border: 1px solid var(--yellow);
+    border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
-    background-color: rgba(41, 61, 74, .46);
+    background-color: var(--application-background-color-layer-3);
 }
 
 .cmnStyle {

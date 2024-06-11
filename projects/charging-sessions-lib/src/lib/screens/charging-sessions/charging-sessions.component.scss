@@ -1,7 +1,7 @@
 .cardsContainer {
     height: 100%;
     // background-image: url("assets/img/charging_ecosystem_bg.png");
-    background-color: var(--brand-regular);
+    background-color: var(--application-background-color-layer-2);
     background-size: cover;
     background-position: center;
     color: white;
@@ -105,8 +105,8 @@
     border-left: none;
     border-bottom: none;
     border-right: none;
-    background-color: transparent;
-    color: white;
+    background-color: var(--secondary-button-with-border-background);
+    color: var(--secondary-button-with-border-text-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -122,7 +122,7 @@
     font-size: 16px;
   }
   .buttons > input {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: white;
     height: 1.2rem;
     border-top: none;
@@ -173,7 +173,7 @@
     width: 10rem;
     height: 2.5rem;
     font-size: 15px;
-    background-color: var(--primary);
+    background-color: var(--primary-button-background);
     gap: 5%;
   }
   
@@ -181,7 +181,7 @@
   .download-icon {
     padding: 10px;
     color: white;
-    border: 1px solid var(--primary);
+    border: 1px solid var(--primary-button-border-color);
     border-radius: 4px;
     cursor: pointer;
     //   margin-right: 26px;
@@ -397,8 +397,8 @@
     z-index: 15;
     bottom: 26px;
     right: 20px;
-    background-color: var(--primary);
-    color: #fff;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
   }
   
   .table-class {

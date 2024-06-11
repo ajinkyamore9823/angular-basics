@@ -11,7 +11,7 @@ body {
 }
 
 .style {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em;
   gap: 16px;
@@ -35,7 +35,7 @@ body {
 }
 
 .row-vc1 {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 10px;
   padding: 10px;
 }
@@ -143,15 +143,15 @@ body {
 }
 
 .mat-raised-button {
-  background-color: transparent;
-  color: white;
+  background-color: var(--secondary-button-with-border-background);
+  color: var(--secondary-button-with-border-text-color);
   margin-top: 70px;
   margin-right: 200px;
   border-radius: 5px;
   border-radius: 4px;
   height: 35px;
   width: 100px;
-  border: 1px solid white;
+  border: 1px solid var(--secondary-button-with-border-border-color);
 }
 
 //   .row-sb {
@@ -166,7 +166,7 @@ body {
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -185,10 +185,10 @@ body {
 }
 
 .search-input {
-  background: transparent;
+  background: var(--input-background);
   outline: none;
   border: none;
-  color: var(--text);
+  color: var(--input-text-color);
   width: 100%;
 }
 
@@ -270,9 +270,9 @@ body {
 }
 
 .blue-btn button{
-  border-color: #2695DF;
-  background-color: #2695DF;
-  color: #fff;
+  border-color: var(--primary-button-border-color);
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
 }
 
 .overall-status-title{

@@ -6,7 +6,7 @@ body {
   }
   
   .dashbord-rows {
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
     margin-top: 2%;
     border-radius: 12px;
   }
@@ -67,7 +67,7 @@ body {
   
   .search-wrapper {
     display: flex;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     padding: 10px 12px;
     align-items: center;
@@ -86,10 +86,10 @@ body {
   }
   
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
   
@@ -111,13 +111,13 @@ body {
     }
   
     ::ng-deep .mat-step-header .mat-step-icon {
-      color: rgba(202, 197, 197, 0.54);
+      color: var(--application-stpper-default-color);
       background-color: transparent !important;
     }
   
     ::ng-deep .mat-step-header .mat-step-icon-state-done,
     .mat-step-header .mat-step-icon-state-edit {
-      // background-color: #C1D82F !important;
+      // background-color: var(--application-primary-color) !important;
       background-color: transparent !important;
       color: #2695DF;
     }
@@ -164,9 +164,9 @@ body {
   
   /* Add this to your component's CSS file or global styles */
   .disabled-button {
-    background-color: #127ACA;
+    background-color: var(--primary-disabled-button-background);
     /* Set the desired background color when disabled */
-    color: white;
+    color: var(--primary-disabled-button-text-color);
     margin-right: auto;
     border-radius: 5px;
     height: 40px;
@@ -274,24 +274,24 @@ right: -50px;
   }
   
   .new-application-button {
-    background-color: #127ACA;
-    color: white;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
     margin-right: 10px;
     height: 40px;
     width: 194px;
   }
 
   .new-document-button{
-    background-color: #127ACA;
-    color: white;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
     margin-right: 10px;
     height: 40px;
     min-width: 200px;
   }
 
   .create-new-version-button {
-    background-color: #127ACA;
-    color: white;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
     margin-right: 50px;
     border-radius: 5px;
     height: 40px;
@@ -300,8 +300,8 @@ right: -50px;
   }
   
   .add-program-button {
-    background-color: #127ACA;
-    color: white;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
     border-radius: 5px;
     height: 40px;
     min-width: 194px;
@@ -309,8 +309,8 @@ right: -50px;
   }
 
   .disabled-program-button {
-    background-color: #127ACA;
-    color: white;
+    background-color: var(--primary-disabled-button-background) !important;
+    color: var(--primary-disabled-button-text-color) !important;
     margin-right: auto;
     border-radius: 5px;
     height: 40px;
@@ -322,7 +322,7 @@ right: -50px;
   }
 
   .style {
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
     border-radius: 8px;
     margin: 1em;
     gap: 16px;
@@ -399,14 +399,14 @@ right: -50px;
   }
 
   .row-1{
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px; 
     margin: 1em;
     gap: 16px;
   }
 
   .row-vc-1{
-    background-color:rgba(41,61,74,0.46); 
+    background-color:var(--application-background-color-layer-3); 
     border-radius: 10px; 
     padding: 10px;
   }
@@ -424,7 +424,7 @@ right: -50px;
   }
 
   .row-vc-2{
-    background-color: rgba(41, 61, 74, 0.46); 
+    background-color: var( --application-background-color-layer-3); 
     border-radius: 8px; 
     margin: 1em; 
     gap: 16px;
@@ -529,19 +529,19 @@ right: -50px;
   }
 
   .edit-button{
-    background-color: transparent; 
-    color: white; 
+    background-color: var(--secondary-button-with-border-background); 
+    color: var(--secondary-button-with-border-text-color); 
     margin-right: auto; 
     border-radius: 5px; 
     height: 40px; 
     width: 111px; 
-    border: 1px solid white; 
+    border: 1px solid var(--secondary-button-with-border-border-color); 
     gap: 10px;
   }
 
   .submit-button{
-    background-color: #127ACA; 
-    color: white; 
+    background-color: var(--primary-button-background); 
+    color: var(--primary-button-text-color); 
     margin-right: auto; 
     border-radius: 5px; 
     height: 40px; 

@@ -23,7 +23,7 @@
 
 // .menu-option-wrapper {
 //   background: #202E38 !important;
-//   outline: 1px solid #FFAD09 !important;
+//   outline: var(--application-primary-color) 1px solid !important;
 //   border-radius: 8px !important;
 //   padding: 0 !important;
 //   overflow-y: auto !important;
@@ -50,7 +50,7 @@
 //   border-radius: 8px;
 //   flex-direction: row;
 //   align-items: center;
-//   background: #344754;
+//   background: var(--application-background-color-layer-5);
 //   min-width: 200px;
 //   width: 100%;
 //   overflow: hidden;
@@ -202,7 +202,7 @@
 // }
 
 // ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-//   border: 2px solid #2695df !important;
+//   border: 2px solid var(--primary-button-border-color) !important;
 // }
 
 // ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
@@ -215,7 +215,7 @@
 //   left: 2px;
 //   width: 12px;
 //   height: 12px;
-//   background-color: #2695DF !important;
+//   background-color: var(--primary-button-background) !important;
 // }
 
 // ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
@@ -228,7 +228,7 @@
 //   left: 2px;
 //   width: 12px;
 //   height: 12px;
-//   background-color: #2695DF !important;
+//   background-color: var(--primary-button-background) !important;
 // }
 
 // ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
@@ -241,7 +241,7 @@
 //   left: 2px;
 //   width: 12px;
 //   height: 12px;
-//   background-color: #2695DF !important;
+//   background-color: var(--primary-button-background) !important;
 // }
 
 // .roles-select-footer {
@@ -256,7 +256,7 @@
 //   font-family: 'Helvetica Neue Medium' !important;
 //   width: 66px;
 //   padding: 10px;
-//   background: #6D6E70;
+//   background: var(--secondary-button-background);
 //   border-radius: 4px;
 // }
 
@@ -336,7 +336,7 @@
           padding: 8px 12px;
           border-radius: 8px;
           background: #202E38;
-          border: 1px solid #7b7b7b;
+          border: 1px solid var(--input-border);
           color: #fff;
           padding: 19px;
           max-height: 15px;
@@ -358,7 +358,7 @@
           padding: 8px 12px;
           border-radius: 8px;
           background: #202E38;
-          border: 1px solid #7b7b7b;
+          border: 1px solid var(--input-border);
           color: #fff;
           padding: 19px;
           max-height: 15px;
@@ -375,7 +375,7 @@
     padding-left: 88px;
 
     .add-btn {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
     }
   }
 }

@@ -7,7 +7,7 @@
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -26,7 +26,7 @@
     background: transparent;
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -140,7 +140,7 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
 }
 
 .tab-wrapper-inner {
-  background-color: rgba(41,61,74,0.46);
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px; 
   margin: 1em;
 }

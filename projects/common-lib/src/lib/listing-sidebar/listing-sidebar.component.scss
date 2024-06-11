@@ -98,7 +98,7 @@
 
 // .onclick-active {
 //   display: flex;
-//   background-color: #135686 !important; // rgba(97, 151, 187, 0.5);
+//   background-color: #135686 !important; // var(--application-content-section-header-background);;
 //   justify-content: space-between;
 //   padding: 11px;
 //   border-radius: 8px;
@@ -201,7 +201,7 @@
 }
 
 // // Variables
-// $accent-color: #FFAD09;
+// $accent-color: var(--application-primary-color) 1px solid;
 // $border-color: #7B7B7B;
 
 // // Radio
@@ -320,28 +320,28 @@ option {
 }
 
 ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
+  border: var(--application-primary-color) 1px solid !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .filterSelect2 .mat-checkbox-layout,
@@ -377,127 +377,204 @@ option {
   font-size: 16px;
 }
 
-.filter-btn-class{
-  min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;
+.filter-btn-class {
+  min-width: 40px !important;
+  padding: 0px;
+  border: 1px solid #7B7B7B;
 }
 
-.map-btn{
-  min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;
+.map-btn {
+  min-width: 40px !important;
+  padding: 0px;
+  border: 1px solid #7B7B7B;
 }
 
-.filter{
-  background-color: #24354A;height: 810px;
+.filter {
+  background-color: #24354A;
+  height: 810px;
 
-  .filter-div-1{
-    background-color: #24354A;max-height: 92%;overflow-y: scroll;
+  .filter-div-1 {
+    background-color: #24354A;
+    max-height: 92%;
+    overflow-y: scroll;
   }
 
-  .filter-div-2{
-    border-bottom: solid 0.5px rgba(224,223,223,0.29);
+  .filter-div-2 {
+    border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
   }
 
-  .filter-div-label-name{
-    color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;
+  .filter-div-label-name {
+    color: #FFFFFF;
+    font-family: 'Helvetica Neue';
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 30px;
   }
 
-  .filter-app-dropdown-class{
-    display: block; width: 100%;
+  .filter-app-dropdown-class {
+    display: block;
+    width: 100%;
   }
 
-  .filter-div-para-class{
-    color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0
+  .filter-div-para-class {
+    color: #7B7B7B;
+    font-family: 'Helvetica Neue';
+    font-size: 11px;
+    letter-spacing: 0
   }
 }
 
-.bg-color{
+.bg-color {
   background-color: #24354A;
 }
 
-.right-float{
+.right-float {
   float: right;
 }
 
-.left-float{
+.left-float {
   float: left;
 }
 
-.listoption-sort-class{
-  display: flex; align-items: center; justify-content: center; margin-left: 5px;
+.listoption-sort-class {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
 }
 
-.sort-order-icon{
-  font-size: 14px;height: auto;width: auto;
+.sort-order-icon {
+  font-size: 14px;
+  height: auto;
+  width: auto;
 }
 
 
 
-.list-wrap-div-1{
-  cursor: pointer; height: 50px;
+.list-wrap-div-1 {
+  cursor: pointer;
+  height: 50px;
 
-  .list-wrap-span-1{
-    white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;
+  .list-wrap-span-1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 10px;
   }
 
-  .list-wrap-span-2{
-    white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+  .list-wrap-span-2 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .list-wrap-span-3{
-    font-size: 14px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;
+  .list-wrap-span-3 {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 10px;
   }
 
 
-  .list-wrap-span-4{
-    display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-    background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;  
+  .list-wrap-span-4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 14px;
+    width: 44px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    color: #FFFFFF;
+    border-radius: 8px 0 8px 0;
+    background-color: #E76C6C;
+    font-family: 'Helvetica Neue';
+    font-size: 8px;
+    letter-spacing: 0;
+    line-height: 9px;
   }
 
-  .list-wrap-span-5{
-    display: flex; align-items: center; justify-content: center; height: 50%;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;
+  .list-wrap-span-5 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50%;
+    width: 44px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    color: #FFFFFF;
+    border-radius: 8px 0 8px 0;
+    background-color: #E76C6C;
+    font-family: 'Helvetica Neue';
+    font-size: 8px;
+    letter-spacing: 0;
+    line-height: 9px;
   }
 }
 
-.cur-pointer{
+.cur-pointer {
   cursor: pointer;
 }
 
-.mat-card-for-DM{
-  padding: 0px;border-radius: 8px;margin-bottom: 5%;
+.mat-card-for-DM {
+  padding: 0px;
+  border-radius: 8px;
+  margin-bottom: 5%;
 
-  .mat-card-header-for-DM{
-    padding: 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+  .mat-card-header-for-DM {
+    padding: 10px;
+    font-family: 'Helvetica Neue';
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .mat-card-divider-for-DM{
+  .mat-card-divider-for-DM {
     border-color: #7b7b7b !important;
   }
 
-  .mat-card-div-1-for-DM{
-    padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;
+  .mat-card-div-1-for-DM {
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    text-align: start;
+    border-bottom-left-radius: 8px;
   }
 
-  .flex-1{
+  .flex-1 {
     flex: 1;
   }
 
-  .mat-card-div-2-for-DM{
-    font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;
+  .mat-card-div-2-for-DM {
+    font-family: 'Helvetica Neue Light';
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 24px;
+    font-weight: 500;
   }
 
-  .mat-card-div-3-for-DM{
-    font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;
+  .mat-card-div-3-for-DM {
+    font-family: 'Helvetica Neue';
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 24px;
   }
 
-  .mat-card-div-4-for-DM{
-    flex: 1;margin-left: 10px;
+  .mat-card-div-4-for-DM {
+    flex: 1;
+    margin-left: 10px;
   }
 }
 
-.no-filter-class{
+.no-filter-class {
   font-family: 'Helvetica Neue';
 }
 
-.pagination-div-bg{
+.pagination-div-bg {
   background: #293746;
 }

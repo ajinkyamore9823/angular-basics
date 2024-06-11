@@ -89,7 +89,7 @@
 }
 
 .table-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   padding-top: 20px;
   padding-bottom: 15px;
   overflow-y: auto;
@@ -134,7 +134,7 @@
 
 .training-button {
   border: none;
-  background-color: transparent;
+  background-color: var(--secondary-button-with-border-background);
   margin: 10px 0px;
   padding: 0px;
 
@@ -151,7 +151,7 @@
   border-radius: 8px !important;
   flex-direction: row;
   align-items: center;
-  background: #344754 !important;
+  background: var(--application-background-color-layer-5) !important;
   min-width: 200px;
   width: 100%;
   overflow: hidden;
@@ -207,7 +207,8 @@
 
 //table CSS
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  background: rgb(0, 67, 115) !important;
+  background: var(--application-table-header-background) !important;
+  color: var(--application-table-header-text-color);
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
@@ -293,7 +294,7 @@
 }
 
 .model-training-section {
-  background-color: #202C33;
+  background-color: var(--application-background-color-layer-3);
   font-size: 16px;
   font-family: 'Helvetica Neue';
   margin: 20px;

@@ -114,20 +114,6 @@
 }
 
 
-.snake-bar {
-  background-color: #F7A700;
-  border-radius: 8px 8px 0 0;
-  height: 6px;
-  margin-top: 7%;
-}
-
-.snakebar-lable {
-  color: #F7A700;
-  font-size: 16px;
-  text-align: center;
-  padding: 0;
-}
-
 .customer-text {
   font-family: 'Helvetica Neue';
   font-size: 14px;
@@ -181,10 +167,10 @@ label {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -238,7 +224,7 @@ label {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  // background: rgba(41, 61, 74, 0.457425);
+  // background: var(--application-background-color-layer-3);
   width: 883px;
   height: 282px;
   border: #202e38;
@@ -505,7 +491,7 @@ h3 {
   padding: 2px 0;
 
   &.active {
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
     border-radius: 8px;
   }
 }
@@ -530,14 +516,14 @@ h3 {
 }
 
 .main-content-wrapper {
-  background-color: var(--brand-regular);
+  background-color: var(--application-background-color-layer-2);
   height: 94vh;
   width: 100%;
   color: var(--white);
 }
 
 .list-container {
-  background: #252F38;
+  background: var(--application-background-color-layer-3);
   max-height: 650px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -591,7 +577,7 @@ h3 {
 }
 
 .sort-button {
-  background-color: transparent !important;
+  background-color: var(--secondary-button-with-border-background) !important;
   border: solid 1px #7B7B7B;
   padding: 2px;
 }
@@ -605,8 +591,8 @@ button>span {
 
 
 .menu-btn {
-  background-color: transparent !important;
-  color: white;
+  background-color: var(--secondary-button-with-border-background) !important;
+  color: var(--secondary-button-with-border-text-color);
   font-size: small;
 }
 
@@ -651,7 +637,7 @@ button>span {
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid #2695DF;
+  border: 2px solid var(--primary-button-border-color);
   border-radius: 3px;
   width: 60%;
   background-color: #252F38;
@@ -721,7 +707,7 @@ button>span {
 }
 
 ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 874px;
   z-index: 10000000 !important;
 }
@@ -753,10 +739,10 @@ button>span {
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -775,7 +761,7 @@ button>span {
   gap: 14px;
   width: 100%;
   height: 70px;
-  background: #1F2327;
+  background: var(--application-background-color-layer-2);
   border-bottom: 1px solid #6A7987;
   flex: none;
   order: 0;
@@ -824,7 +810,7 @@ button>span {
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid #FFAD09;
+  border: var(--application-primary-color) 1px solid;
   border-top: none;
 }
 
@@ -832,14 +818,14 @@ button>span {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   background-color: #202E38;
-  border: 1px solid #FFAD09;
+  border: var(--application-primary-color) 1px solid;
   border-bottom: none;
 }
 
 ::ng-deep .azure-maps-control-container .atlas-map-fullscreenMapExpand {
   background-color: #202E38 !important;
   border-radius: 8px;
-  border: 1px solid #FFAD09;
+  border: 1px solid  var(--application-primary-color);
 }
 
 ::ng-deep .editBtn button {
@@ -908,7 +894,7 @@ button>span {
 }
 
 ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 874px;
   z-index: 10000000 !important;
 }
@@ -935,20 +921,20 @@ button>span {
 }
 
 ::ng-deep .app-btn {
-  color: #FFFFFF;
+  color: var(--primary-button-text-color);
   font-family: 'Helvetica Neue Medium' !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 4px;
   min-width: 140px !important;
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
   padding: 10px 30px;
   text-transform: uppercase;
 }
 
 .sec {
-  background-color: #6D6E70;
+  background-color: var(--secondary-button-background);
 }
 
 .tab-container {
@@ -1001,7 +987,7 @@ button>span {
   height: 100%;
   margin-top: 0px;
   margin-left: 0px;
-  background: rgba(41, 61, 74, 0.457425);
+  background: var(--application-background-color-layer-3);
   border-radius: 8px;
 }
 
@@ -1038,7 +1024,7 @@ button>span {
 }
 
 .schedule-now-span {
-  color: #C1D82F;
+  color: var(--application-primary-color);
   font-family: 'Work Sans';
   font-style: normal;
   font-weight: 400;
@@ -1101,7 +1087,7 @@ button>span {
   height: 87px;
   margin: 10px;
   padding: 15px 25px;
-  background: #212C38;
+  background: var(--application-background-color-layer-3);
   border-radius: 8px;
 
   .trip-card-inside {
@@ -1145,7 +1131,7 @@ button>span {
 .sticky-container {
   position: sticky;
   right: 0;
-  background-color: #1f2327;
+  background-color: var(--application-background-color-layer-2);
   z-index: 10000;
 }
 
@@ -1217,7 +1203,7 @@ button>span {
     font-weight: 400;
     font-size: 14px;
     line-height: 16px;
-    color: #C1D82F;
+    color: var(--application-primary-color);
   }
 }
 
@@ -1238,7 +1224,7 @@ button>span {
 
   .vm-details-inner {
     width: 100%;
-    background: rgba(41, 61, 74, 0.457425);
+    background: var(--application-background-color-layer-3);
     height: auto;
   }
 }
@@ -1417,7 +1403,7 @@ button>span {
 .vm-trip-data-container {
   width: 100%;
   height: 95px;
-  background: #212C38;
+  background: var(--application-background-color-layer-3);
   border-radius: 8px;
 
   .vm-trip-data-card {
@@ -1496,7 +1482,7 @@ button>span {
   .data-div {
     text-align: left;
     padding: 10px;
-    background: #212C38;
+    background: var(--application-background-color-layer-3);
   }
 
   .data-label {
@@ -1553,7 +1539,7 @@ button>span {
   position: sticky;
   top: 100px;
   right: 0px;
-  background-color: #1f2327;
+  background-color: var(--application-background-color-layer-2);
   z-index: 10000;
   border-bottom: none;
 
@@ -1590,7 +1576,7 @@ button>span {
   .to-data-div {
     width: 100%;
     height: 95px;
-    background: #212C38;
+    background: var(--application-background-color-layer-3);
     border-radius: 8px;
     margin-left: 0px;
   }
@@ -1653,7 +1639,7 @@ button>span {
     height: 24px;
     text-align: center;
     padding: 30px;
-    background: #212C38;
+    background: var(--application-background-color-layer-3);
     font-family: 'Work Sans';
     font-style: normal;
     font-weight: 500;
@@ -1691,7 +1677,7 @@ button>span {
   width: 100%;
   height: auto;
   border-radius: 8px;
-  background: #212C38;
+  background: var(--application-background-color-layer-3);
   display: block;
 
   .mat-elevation-z8 {
@@ -1699,7 +1685,7 @@ button>span {
   }
 
   .to-mat-header-class {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -1731,7 +1717,7 @@ button>span {
   }
 
   .to-mat-header-row-class {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;
@@ -1750,7 +1736,7 @@ button>span {
   width: 100%;
   height: 699px;
   border-radius: 8px;
-  background: #212C38;
+  background: var(--application-background-color-layer-3);
   display: block;
 
   .to-normal-table-div-1 {
@@ -1790,7 +1776,7 @@ button>span {
 
   .download-btn {
     background: #202b37 !important;
-    border: 1px solid #6d6e70 !important;
+    border: 1px solid var(--secondary-button-border-color) !important;
     cursor: pointer;
     text-align: -webkit-left;
     border-radius: 8px !important;
@@ -1807,7 +1793,7 @@ button>span {
   }
 
   .table-header-class {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -1839,7 +1825,7 @@ button>span {
   }
 
   .row-2-class {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;
@@ -1882,7 +1868,7 @@ button>span {
 }
 
 .tab-file-container {
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: rgba(41,61,74,0.46);
   height: 70%;
   margin-top: 0px;
   position: relative;
@@ -1893,5 +1879,10 @@ button>span {
 }
 
 .download-file-btn {
-  background-color: var(--primary);
+  background-color: var(--primary-button-background);
+}
+.download-file-btn:disabled{
+  background-color: var(--primary-disabled-button-background);
+  color:var(--primary-disabled-button-text-color);
+  border-color:var(--primary-disabled-button-border-color);
 }

@@ -53,7 +53,7 @@ mat-column-firstColumn {
 
   .package-top-div {
     top: 0vh;
-    background-color: #1f2327;
+    background-color: var(--application-background-color-layer-2);
     z-index: 10000;
   }
 
@@ -90,7 +90,7 @@ mat-column-firstColumn {
   }
 
   .package-table-div {
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
     border-radius: 8px;
     margin: 1em;
   }
@@ -100,7 +100,7 @@ mat-column-firstColumn {
   }
 
   .package-table-header {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -124,7 +124,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-header-cell {
-    color: #FFFFFF;
+    color:  var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -148,7 +148,7 @@ mat-column-firstColumn {
   }
 
   .package-cell-div-label {
-    color: #FFFFFF;
+    color: var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -166,7 +166,7 @@ mat-column-firstColumn {
   }
 
   .package-effective-date {
-    color: #FFFFFF;
+    color: var(--application-table-header-text-color);
     font-family: 'Helvetica Neue Medium';
     padding: 0 1em;
     font-size: 12px;
@@ -251,7 +251,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-header-row {
-    background: rgba(8, 80, 128, 0.3);
+    background: var(--application-table-header-background);
     margin: 1em;
     border-bottom: none;
     font-size: 18px;

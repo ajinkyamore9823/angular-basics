@@ -77,7 +77,7 @@
     padding: 2px 0;
   
     &.active {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
       border-radius: 8px;
     }
   }
@@ -102,14 +102,14 @@
   }
   
   .main-content-wrapper {
-    background-color: var(--brand-regular);
+    background-color: var(--application-background-color-layer-2);
     height: calc(100% - 30px);
     width: 100%;
     color: var(--white);
   }
   
   .list-container {
-    background: #252F38;
+    background: var(--application-background-color-layer-3);
     max-height: 650px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -162,7 +162,7 @@
   }
   
   .sort-button {
-    background-color: transparent !important;
+    background-color: var(--secondary-button-with-border-background) !important;
     border: solid 1px #7B7B7B;
     padding: 2px;
   }
@@ -176,8 +176,8 @@
   
   
   .menu-btn {
-    background-color: transparent !important;
-    color: white;
+    background-color: var(--secondary-button-with-border-background) !important;
+    color: var(--secondary-button-with-border-text-color);
     font-size: small;
   }
   

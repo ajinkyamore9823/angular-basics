@@ -25,7 +25,7 @@
   border-top: 1px solid rgba(224,223,223,.29);
 
   .setting-controls {
-    background-color: rgba(41,61,74,.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px;
     width: 30%;
     float: left;
@@ -108,7 +108,7 @@
 
       .reset-btn {
         margin-right: 10px; 
-        background-color: #2695df;
+        background-color: var(--primary-button-background);
       }
     }
     
@@ -222,10 +222,10 @@
   }
 
   .search-input {
-    background: transparent;
+    background:var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -258,7 +258,7 @@ tr.mat-header-row {
   border-radius: 8px !important;
   flex-direction: row;
   align-items: center;
-  background: #344754 !important;
+  background: var(--application-background-color-layer-5) !important;
   min-width: 200px;
   width: 100%;
   overflow: hidden;
@@ -269,7 +269,7 @@ tr.mat-header-row {
 
 .menu-option-wrapper {
   background: #202E38 !important;
-  outline: 1px solid #FFAD09 !important;
+  outline: 1px solid  var(--application-primary-color) !important;
   border-radius: 8px !important;
   padding: 0 !important;
   overflow-y: auto !important;
@@ -296,7 +296,7 @@ tr.mat-header-row {
 }
 
 ::ng-deep .input-group-append{
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-left: none;
   border-radius: 0 8px 8px 0;
   color: #DADDE0;
@@ -304,9 +304,9 @@ tr.mat-header-row {
 }
   
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
-  color: #FFF;
-  border: 1px solid #7B7B7B;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
   font-family: 'Helvetica Neue';
@@ -316,9 +316,9 @@ tr.mat-header-row {
   line-height: 19px;
   
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
   }
 }
   
@@ -353,7 +353,7 @@ tr.mat-header-row {
   // border: 1px solid var(--yellow);
   padding: 1em;
   border-radius: 8px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   
   &::-webkit-scrollbar {
     width: 4px;
@@ -441,26 +441,26 @@ tr.mat-header-row {
 }
 
 ::ng-deep .mat-step-header .mat-step-label{
-  color: rgba(202, 197, 197, 0.54)
+  color: var(--application-stpper-default-color)
 }
 ::ng-deep .mat-step-header .mat-step-icon {
-  color: rgba(202, 197, 197, 0.54);
+  color: var(--application-stpper-default-color);
   background-color: transparent;
 }
 
 ::ng-deep .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
   background-color: transparent !important;
-  color: #007CBB;
+  color: var(--application-active-stpper-color);
   +.mat-step-label{
-    color: #007CBB !important;
+    color: var(--application-active-stpper-color) !important;
   }
 }
 
 ::ng-deep .mat-step-header .mat-step-icon-selected{
   background-color: transparent !important;
-  color: #007CBB;
+  color: var(--application-active-stpper-color);
   +.mat-step-label{
-    color: #007CBB !important;
+    color: var(--application-active-stpper-color) !important;
   }
 }
 
@@ -539,7 +539,7 @@ pointer-events: none !important;
 }
 
 :host ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 80%;
   z-index: 10000000 !important;
 }
@@ -738,7 +738,7 @@ pointer-events: none !important;
   font-size: 16px;
   margin-right: 5px;
   font-family: 'Helvetica Neue';
-  border: 1px solid #2695df;
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
 

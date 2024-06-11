@@ -2,12 +2,22 @@
   breadcrumb="Device Type Management > Device Type Details" [selectedDevice]="selectedDevice">
 
   <div class="row-container" [ngStyle]="">
-    <!-- <tabs-content-area  [mainContentOptions]="mainContentOptions" id="btnRgtMrgn"></tabs-content-area> -->
-    <div class="nd-row-px">
-      <app-button *ngIf="showNewDeviceButton" class="nd-btn"  (click)="onCreateClicked()">New Device Type</app-button>
-      <app-button *ngIf="showEditDeviceButton" class="nd-btn"  (click)="onEditClicked()">Edit Device Type</app-button>
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">New Device Type
+          </app-button>
+          <app-button *ngIf="showEditDeviceButton" (click)="onEditClicked()">Edit Device Type
+          </app-button>
+        </div>
+
+      </div>
     </div>
-    <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions" (afterTabSelected)="afterTabSelected($event)"></tabs>
   </div>
 
     <div class="row row-sx">
@@ -41,7 +51,7 @@
       <!-- <div class="col-xs-12 col" st="height: 64px;">
         <p class="m-0 pt-1"><label st="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">OTA Type</label></p>
         <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.otaType?.otaTypeName}}</p>
-        <h3 class="col-md-2" st="height:32px; position: relative; bottom: 36px; left: 63%; font-size: 16px; font-family: 'Helvetica Neue'; color: #C1D82F; white-space: nowrap;" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices</h3>
+        <h3 class="col-md-2"  mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType()">View Devices</h3>
       </div> -->
       <div class="col-md-12">
         <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
