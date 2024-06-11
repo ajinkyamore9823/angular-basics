@@ -9,13 +9,16 @@ import { Subscription } from 'rxjs';
 })
 export class EvBatteryComponent implements OnInit {
 
-  mainContentOptions = {
-    tabs: ['Data Management', 'Range Prediction']
-  };
-  activeSlide = 'Data Management';
+  DATA_MANAGEMENT = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATA_MANAGEMENT';
+  RANGE_PREDECTION = 'DATA_SCIENCE.EV_RANGE_PREDECTION.RANGE_PREDECTION';
 
-  breadcrumb = 'Data Science > EV Range Prediction > Data Management';
-  pageTitle = 'EV Range Prediction'
+  mainContentOptions = {
+    tabs: [this.DATA_MANAGEMENT, this.RANGE_PREDECTION]
+  };
+  activeSlide = this.DATA_MANAGEMENT;
+
+  breadcrumb = 'DATA_SCIENCE.EV_RANGE_PREDECTION.BREADCRUMB';
+  pageTitle = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EV_RANGE_PREDECTION_TITLE'
   routeSubscribe: Subscription;
 
   selectedAlgorithm = 'EV_RANGE_PREDICTION';

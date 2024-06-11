@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import * as Highcharts from 'highcharts';
@@ -19,6 +20,16 @@ More(Highcharts);
 
 
 export class VehicleInsightsComponent implements OnInit, OnDestroy {
+
+  STATE_OF_HEALTH = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.STATE_OF_HEALTH';
+  CYCLE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CYCLE';
+  POPULATION_AVG = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.POPULATION_AVG';
+  RANGE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.RANGE';
+  TEMP_VARIATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMP_VARIATION';
+  TEMPERATURE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE';
+  CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
+  CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
+
   queryApiResponse = [];
   vehicleId: any;
   options: any;
@@ -27,7 +38,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   chartDataCCTime: any
   routeSubscribe: Subscription;
 
-  constructor(private activatedRoute: ActivatedRoute, private batteryRangeControllerService: BatteryRangeControllerService, private intercom: IntercomService, private route: Router) { }
+  constructor(private activatedRoute: ActivatedRoute, private batteryRangeControllerService: BatteryRangeControllerService, private intercom: IntercomService, private route: Router, private translateService: TranslateService) { }
 
   ngOnDestroy(): void {
     this.routeSubscribe.unsubscribe();
@@ -93,6 +104,12 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
 
   createChartForSOH() {
+
+    const state_of_health = this.translateService.instant (this.STATE_OF_HEALTH);
+    const cycle = this.translateService.instant (this.CYCLE);
+    const population_avg = this.translateService.instant (this.POPULATION_AVG);
+    const range = this.translateService.instant (this.RANGE);
+
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
@@ -108,7 +125,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
         enabled: false
       },
       title: {
-        text: 'State of Health',
+        text: state_of_health,
         align: 'center',
         style: {
           color: 'white'
@@ -127,7 +144,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
         max: this.chartDataSOH.length + 20,
 
         title: {
-          text: 'Cycle',
+          text: cycle,
           margin: 15,
           style: {
             color: 'white',
@@ -172,7 +189,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
 
       series: [{
-        name: 'Population Avg',
+        name: population_avg,
         data: this.getSohMean(),
         zIndex: 1,
         dashStyle: 'dash',
@@ -181,7 +198,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
           enabled: false
         }
       }, {
-        name: 'Range',
+        name: range,
         data: this.getRange(this.chartDataSOH),
         type: 'arearange',
         lineWidth: 0,
@@ -214,6 +231,12 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   }
 
   createChartForTemperature() {
+    const temp_variation = this.translateService.instant (this.TEMP_VARIATION);
+    const cycle = this.translateService.instant (this.CYCLE);
+    const temperature = this.translateService.instant (this.TEMPERATURE);
+    const range = this.translateService.instant (this.RANGE);
+    const population_avg = this.translateService.instant (this.POPULATION_AVG);
+
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
@@ -229,7 +252,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
         enabled: false
       },
       title: {
-        text: 'Temperature Variation',
+        text: temp_variation,
         align: 'center',
         style: {
           color: 'white'
@@ -247,7 +270,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       xAxis: {
         max: this.chartDataTemperature.length + 20,
         title: {
-          text: 'Cycle',
+          text: cycle,
           margin: 15,
           style: {
             color: 'white',
@@ -267,7 +290,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
       yAxis: {
         title: {
-          text: 'Temperature (C)',
+          text: temperature,
           margin: 15,
           style: {
             color: 'white',
@@ -292,7 +315,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
 
       series: [{
-        name: 'Population Avg',
+        name: population_avg,
         data: this.getTempMean(),
         zIndex: 1,
         dashStyle: 'dash',
@@ -301,7 +324,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
           enabled: false
         }
       }, {
-        name: 'Range',
+        name: range,
         data: this.getRangeForTemperature(this.chartDataTemperature),
         type: 'arearange',
         lineWidth: 0,
@@ -315,7 +338,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
       {
         type: 'line',
-        name: 'Temperature (C)',
+        name: temperature,
         data: this.getTempPredMean(),
         marker: {
           symbol: 'circle',
@@ -335,6 +358,13 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
 
   createChartForCCTime() {
+    const cc_degradation = this.translateService.instant (this.CC_DEGRADATION);
+    const cycle = this.translateService.instant (this.CYCLE);
+    const cc_sec = this.translateService.instant (this.CC_SEC);
+    const range = this.translateService.instant (this.RANGE);
+    const population_avg = this.translateService.instant (this.POPULATION_AVG);
+    const temperature = this.translateService.instant (this.TEMPERATURE);
+
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
@@ -350,7 +380,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
         enabled: false
       },
       title: {
-        text: 'CC-Time Degradation',
+        text: cc_degradation,
         align: 'center',
         style: {
           color: 'white'
@@ -368,7 +398,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       xAxis: {
         max: this.chartDataCCTime.length + 20,
         title: {
-          text: 'Cycle',
+          text: cycle,
           margin: 15,
           style: {
             color: 'white',
@@ -388,7 +418,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
       yAxis: {
         title: {
-          text: 'CC-Time (sec)',
+          text: cc_sec,
           margin: 15,
           style: {
             color: 'white',
@@ -413,7 +443,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
 
       series: [{
-        name: 'Population Avg',
+        name: population_avg,
         data: this.getCCMean(),
         zIndex: 1,
         dashStyle: 'dash',
@@ -422,7 +452,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
           enabled: false
         }
       }, {
-        name: 'Range',
+        name: range,
         data: this.getRangeForCCTime(this.chartDataCCTime),
         type: 'arearange',
         lineWidth: 0,
@@ -436,7 +466,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
       {
         type: 'line',
-        name: 'Temperature (C)',
+        name: temperature,
         data: this.getCCPredMean(),
         marker: {
           symbol: 'circle',
