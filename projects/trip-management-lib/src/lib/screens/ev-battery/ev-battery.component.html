@@ -12,11 +12,11 @@
         </tabs>
     </div>
 
-    <div *ngIf="activeSlide === 'Data Management'">
+    <div *ngIf="(activeSlide | translate) === ('Data Management' | translate)">
         <lib-data-management [selectedAlgorithm]="selectedAlgorithm"> </lib-data-management>
     </div>
 
-    <div *ngIf="activeSlide === 'Range Prediction'">
+    <div *ngIf="(activeSlide | translate) === ('Range Prediction' | translate)">
         <lib-battery-range-predicition > </lib-battery-range-predicition>
     </div>
 

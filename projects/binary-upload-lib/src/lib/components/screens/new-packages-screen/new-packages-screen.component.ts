@@ -68,9 +68,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   };
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Back',
-    tab: ['Binary File'],
+    createBtn: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.UPLOAD',
+    cancleBtn: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BACK',
+    tab: ['FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BINARY_FILE'],
     onCreateClicked: this.uploadBinaryFile.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled
