@@ -304,29 +304,29 @@ textarea::placeholder {
   font: normal normal normal 22px/1 FontAwesome !important;
 }
 
-.stepper-icon{
+.stepper-icon {
   font-size: 22px
 }
 
- .mat-step-icon-content {
+.mat-step-icon-content {
   display: flex;
 }
 
- .mat-horizontal-content-container {
+.mat-horizontal-content-container {
   overflow: visible !important;
-	padding: 0px 24px !important;
+  padding: 0px 24px !important;
 }
 
- .mat-step-header .mat-step-label {
+.mat-step-header .mat-step-label {
   color: var(--application-stpper-default-color)
 }
 
- .mat-step-header .mat-step-icon {
+.mat-step-header .mat-step-icon {
   color: var(--application-stpper-default-color);
   background-color: transparent;
 }
 
- .mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-done,
 .mat-step-header .mat-step-icon-state-edit {
   background-color: transparent !important;
   color: var(--application-active-stpper-color);
@@ -336,7 +336,7 @@ textarea::placeholder {
   }
 }
 
- .mat-step-header .mat-step-icon-selected {
+.mat-step-header .mat-step-icon-selected {
   background-color: transparent !important;
   color: var(--application-active-stpper-color);
 
@@ -345,24 +345,24 @@ textarea::placeholder {
   }
 }
 
- .mat-step-text-label {
+.mat-step-text-label {
   color: #FFF !important;
 }
 
- .mat-horizontal-stepper-header {
+.mat-horizontal-stepper-header {
   pointer-events: none !important;
   padding: 0 5px !important;
 }
 
- .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+.mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
   margin-top: 10px !important;
 }
 
- .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
   padding: 5px 0 0 0 !important;
 }
 
- .mat-horizontal-stepper-header-container {
+.mat-horizontal-stepper-header-container {
   margin-top: 10px !important;
   color: var(--application-stepper-line-color);
 }
@@ -423,7 +423,7 @@ textarea::placeholder {
 
     }
 
-    .kamp-tabs  {
+    .kamp-tabs {
       tabs {
         margin-left: 0px;
       }
@@ -483,7 +483,7 @@ textarea::placeholder {
 
 
 // Kamp Secondary button with border
-.kamp-secondary-button-with-border{
+.kamp-secondary-button-with-border {
   color: var(--secondary-button-with-border-text-color);
   background-color: var(--secondary-button-with-border-background);
   border: 1px solid var(--secondary-button-with-border-border-color);
@@ -499,12 +499,12 @@ textarea::placeholder {
 
 
 // kamp trash buttons
-.fa-trash::before{
+.fa-trash::before {
   font-size: 24px;
 }
 
 //kamp primary delete button
-.kamp-primary-delete-button{
+.kamp-primary-delete-button {
   color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
   border: 1px solid var(--primary-button-border-color);
@@ -520,8 +520,7 @@ textarea::placeholder {
 
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled]
-{
+.kamp-primary-delete-button[disabled] {
   color: var(--primary-disabled-button-text-color);
   background-color: var(--primary-disabled-button-background);
   border: 1px solid var(--primary-disabled-button-border-color);
@@ -529,7 +528,7 @@ textarea::placeholder {
 }
 
 //kamp secondary delete button
-.kamp-secondary-delete-button{
+.kamp-secondary-delete-button {
   color: var(--secondary-button-text-color);
   background-color: var(--secondary-button-background);
   border: 1px solid var(--secondary-button-border-color);
@@ -544,7 +543,7 @@ textarea::placeholder {
 }
 
 // kamp secondary delete button with border
-.kamp-secondary-delete-button-with-border{
+.kamp-secondary-delete-button-with-border {
   color: var(--secondary-button-with-border-text-color);
   background-color: var(--secondary-button-with-border-background);
   border: 1px solid var(--secondary-button-with-border-border-color);
@@ -557,131 +556,154 @@ textarea::placeholder {
   height: 40px;
   width: 40px;
 }
+
 // kamp ngx data table
 .ngx-datatable.bootstrap .datatable-header {
-    background: var(--application-table-header-background) !important;
-    color: var(--application-table-header-text-color);
-    border-radius: 8px !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
+  background: var(--application-table-header-background) !important;
+  color: var(--application-table-header-text-color);
+  border-radius: 8px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
 
- .ngx-datatable .datatable-body {
-    max-height: 535px !important;
-    overflow: hidden auto;
-  }
+.ngx-datatable .datatable-body {
+  max-height: 535px !important;
+  overflow: hidden auto;
+}
 
-   .ngx-datatable.bootstrap
-    .datatable-header
-    .datatable-header-cell {
-    margin-left: 10px;
-    border-bottom: 0px;
-  }
+.ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+  margin-left: 0px;
+  border-bottom: 0px;
+}
 
-   .ngx-datatable
-    .datatable-body
-    .datatable-row-wrapper:first-child {
-    border-bottom: 0;
-    border-top: 0;
-  }
+.ngx-datatable .datatable-body .datatable-row-wrapper:hover {
+  background-color: #4B5663;
+}
 
-  .ngx-datatable .datatable-body .datatable-row-wrapper {
-    border-bottom: 0;
-    border-top: 1px solid #7b7b7b;
-  }
+.ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
+  border-bottom: 0;
+  border-top: 0;
+}
 
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-    border-top: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    background-color: #252d3700;
-  }
+.ngx-datatable .datatable-body .datatable-row-wrapper {
+  border-bottom: 0;
+  border-top: 1px solid #7b7b7b;
+}
 
-  .datatable-row-wrapper {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+  border-top: 0 !important;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  background-color: transparent !important;
+}
 
-  .datatable-body-cell {
-    border-right: 0px;
-    padding-left: 1rem;
-  }
+.datatable-row-wrapper {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
 
-  .ngx-datatable.bootstrap
-    .datatable-body
-    .datatable-body-row
-    .datatable-body-cell {
-    padding-left: 1rem;
-  }
+.datatable-body-cell {
+  border-right: 0px;
+  padding-left: 1rem;
+}
 
-  .datatable-body-cell:first-child {
-    padding-left: 1px !important;
-  }
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+}
 
-  .ngx-datatable.bootstrap
-    .datatable-body
-    .datatable-body-row.active {
-    background-color: #252d3700;
-  }
+.datatable-body-cell:first-child {
+  padding-left: 1px !important;
+}
 
-  .datatable-body-row.active .datatable-row-group {
-    background-color: #252d3700 !important;
-  }
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
+  background-color: #252d3700;
+}
 
-   datatable-body-cell:not(:first-child) > .datatable-body-cell-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.datatable-body-row.active .datatable-row-group {
+  background-color: #252d3700 !important;
+}
 
-  .ind-grey {
-    background: #797d8136 !important;
-  }
+datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
 
-   .datatable-body-cell:first-child {
-    padding-left: 15px !important;
-    border-radius: 8px 0 0 8px;
-  }
+.ind-grey {
+  background: #797d8136 !important;
+}
 
-   .datatable-body-cell:last-child {
-    border-radius: 0 8px 8px 0;
-  }
+.datatable-body-cell:first-child {
+  padding-left: 15px !important;
+  border-radius: 8px 0 0 8px;
+}
 
-   .ngx-datatable.bootstrap .datatable-footer {
-    display: none;
-  }
+.datatable-body-cell:last-child {
+  border-radius: 0 8px 8px 0;
+}
 
- .filterSelect2 .mat-checkbox-layout,
- .multiSelect .mat-checkbox-layout {
-    display: inline-flex !important;
-  }
+.ngx-datatable.bootstrap .datatable-footer {
+  display: none;
+}
 
-  .menu-container {
-    height: 35px !important;
-  }
+// mat checkbox css
+input[type=checkbox]:checked {
+  border-color: var(--application-primary-color);
+  background-color: var(--application-primary-color);
+}
 
-   .popover {
-    border: 1px solid #ffd600;
-  }
+.form-check-input:checked {
+  background-color: var(--application-primary-color);
+  border-color: var(--application-primary-color);
+}
 
- ngb-popover-window {
-    z-index: 10000000 !important;
-    width: 150px;
-    height: auto;
-  }
+.mat-checkbox-checked .mat-checkbox-background {
+  background-color: var(--application-primary-color);
+}
 
-  @media screen and (min-width: 1205px) {
-    .header {
-      height: 52px;
-    }
+.mat-checkbox-checked .mat-checkbox-frame {
+  background-color: var(--application-primary-color);
+}
+
+.mat-checkbox-checkmark-path {
+  stroke: black !important;
+}
+// end mat checkbox css
+
+.filterSelect2 .mat-checkbox-layout,
+.multiSelect .mat-checkbox-layout {
+  display: inline-flex !important;
+}
+
+.menu-container {
+  height: 35px !important;
+}
+
+.popover {
+  border: 1px solid #ffd600;
+}
+
+ngb-popover-window {
+  z-index: 10000000 !important;
+  width: 150px;
+  height: auto;
+}
+
+@media screen and (min-width: 1205px) {
+  .header {
+    height: 52px;
   }
+}
 
 
-  .alignment {
-    position: relative;
-    bottom: 8px;
-  }
+.alignment {
+  position: relative;
+  bottom: 8px;
+}
 
-  .delete-button {
-    color: rgb(191, 92, 92);
-  }
+.delete-button {
+  color: rgb(191, 92, 92);
+}

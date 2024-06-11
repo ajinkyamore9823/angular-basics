@@ -172,10 +172,10 @@
       padding-left: 1px !important;
     }
 
-    input[type=checkbox]:checked {
-      border-color:  var(--application-primary-color) !important;
-      background-color:  var(--application-primary-color) !important;
-    }
+    // input[type=checkbox]:checked {
+    //   border-color:  var(--application-primary-color) !important;
+    //   background-color:  var(--application-primary-color) !important;
+    // }
 
     .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
       background-color: #252d3700;

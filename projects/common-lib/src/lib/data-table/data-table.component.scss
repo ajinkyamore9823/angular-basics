@@ -1,10 +1,10 @@
-:host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  color: var(--application-table-header-text-color);
-  background: var(--application-table-header-background) !important;
-  border-radius: 8px !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
+// :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
+//   color: var(--application-table-header-text-color);
+//   background: var(--application-table-header-background) !important;
+//   border-radius: 8px !important;
+//   padding-left: 0 !important;
+//   padding-right: 0 !important;
+// }
 
 ::ng-deep .ngx-datatable .datatable-body {
   max-height: 535px !important;
@@ -50,15 +50,15 @@
   padding-left: 1px !important;
 }
 
-::ng-deep input[type=checkbox]:checked {
-  border-color: var(--application-primary-color) !important;
-  background-color:var(--application-primary-color) !important;
-}
+// ::ng-deep input[type=checkbox]:checked {
+//   border-color: var(--application-primary-color) !important;
+//   background-color:var(--application-primary-color) !important;
+// }
 
-::ng-deep .form-check-input:checked {
-  background-color: var(--application-primary-color);
-  border-color:var(--application-primary-color);
-}
+// ::ng-deep .form-check-input:checked {
+//   background-color: var(--application-primary-color);
+//   border-color:var(--application-primary-color);
+// }
 
 ::ng-deep .form-check-input {
   background-color: #232e3700;
