@@ -319,7 +319,7 @@
                                     autocomplete="off" (change)="checkMultipleSpace($event.target)">
                                     &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                                     *ngIf="errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('scheduleName')).hasError">
-                                    {{ errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('scheduleName')).getErrorMsg }}
+                                    {{ errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('scheduleName')).getErrorMsg | translate}}
                                   </small>
                                 </div>
                             </div>
@@ -394,7 +394,7 @@
                                     autocomplete="off">
                                     &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                                     *ngIf="errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('durationHours')).hasError">
-                                    {{ errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('durationHours')).getErrorMsg }}
+                                    {{ errorHandlingService.getErrorMsgsForFields(scheduleFormGroup.get('durationHours')).getErrorMsg | translate}}
                                   </small>
                                 </div>
                             </div>

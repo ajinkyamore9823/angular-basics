@@ -12,7 +12,7 @@
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('firstName')).getErrorMsg | translate}}
             </small>
 
           </div>
@@ -23,7 +23,7 @@
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('lastName')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -37,7 +37,7 @@
               autocomplete="off">
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('email')).getErrorMsg | translate}}
             </small>
 
           </div>
@@ -93,7 +93,7 @@
             </div>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userRoles')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -114,7 +114,7 @@
             </div>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('selectedCustomers')).getErrorMsg | translate}}
             </small>
           </div>
         </div>

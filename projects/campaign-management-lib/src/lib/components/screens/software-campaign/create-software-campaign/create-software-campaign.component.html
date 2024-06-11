@@ -200,7 +200,7 @@
             <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_DESCRIPTION' | translate}} <span style="color: red;">*</span></label>
             <textarea formControlName="campaignDescription" maxlength=100 id="campaignDesc" name="campaignDesc" placeholder="Enter Campaign Description" class="form-control" type="text" autocomplete="off" style="width: 882px; height: 84px; padding: 12px 4px 4px 12px; border-radius: 8px; border: 1px solid #6D6E7066; gap: 10px;"></textarea>
       &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
-        {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
+        {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg |translate}}
         
       </small>
 

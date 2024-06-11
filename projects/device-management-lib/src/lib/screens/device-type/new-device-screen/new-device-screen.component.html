@@ -14,7 +14,7 @@
                 id="deviceTypeName" class="form-control" type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).getErrorMsg | translate}}
               </small>
             </div>
           </div>
@@ -31,7 +31,7 @@
                 type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceType')).getErrorMsg | translate}}
               </small>
             </div>
           </div>
@@ -48,7 +48,7 @@
                 type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('acronym')).getErrorMsg | translate}}
               </small>
             </div>
           </div>

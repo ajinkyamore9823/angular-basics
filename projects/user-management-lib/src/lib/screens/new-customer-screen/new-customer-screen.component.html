@@ -14,7 +14,7 @@
                   class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>
@@ -31,7 +31,7 @@
                 <input autocomplete='off' placeholder="{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.XYZ@ABCD.COM' | translate}}" formControlName="email" id="email" class="form-control" type="email">
                 &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>
@@ -68,7 +68,7 @@
                   type="text" autocomplete="off">
                   &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>

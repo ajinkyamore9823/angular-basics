@@ -621,6 +621,17 @@
         "CONFIGURATION_TABLES": "Tablas de Configuración",
         "CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS": "Detalles de los Componentes del Paquete de Tablas de Configuración",
         "PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER": "Espere. Actualmente se están Obteniendo los Detalles de la Campaña de Configuración del Servidor.",
+        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco"
+      },
+      "CONFIG_TABLE_DETAILS": {
+        "CONFIGURATION_TABLES_MANAGEMENT": "Gestión de tablas de configuración",
+        "PACKAGE_DETAILS": "Detalles del paquete",
+        "UPLOAD_TABLE_PACKAGES": "Cargar paquetes de tablas",
+        "NO_RECORDS_FOUND": "No se encontraron registros",
+        "NAME": "Nombre",
+        "TARGET_DEVICE_TYPE": "Tipo de dispositivo objetivo",
+        "EFFECTIVE_DATE": "Fecha efectiva",
+        "CREATED_BY": "Creado por",
         "PACKAGES": "Paquetes",
         "DEVICES": "Dispositivos",
         "PACKAGE_IS_SELECTED_OUT_OF": "El paquete se selecciona de",
@@ -1732,6 +1743,7 @@
     "FAILED_TO_SAVE_FILE_DATA_MESSAGE": "No fue posible guardar los datos de este archivo en este momento, por favor inténtelo de nuevo más tarde.",
     "SUBMIT": "Entregar",
     "INVALID_DATE": "Fecha invalida",
-    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!"
+    "SELECT_FUTURE_DATE": "¡Fecha/hora futura seleccionada!\n ¡Seleccione una fecha de inicio válida!",
+    "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco"
   }
 }

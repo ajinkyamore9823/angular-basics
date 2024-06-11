@@ -15,7 +15,7 @@
                     type="text" autocomplete="off">
                 &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).getErrorMsg }}
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).getErrorMsg | translate}}
                 </small>
             </div>
 
@@ -27,7 +27,7 @@
                 &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).hasError">
                     {{
-                    errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).getErrorMsg
+                    errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).getErrorMsg | translate
                     }}
                 </small>
             </div>
