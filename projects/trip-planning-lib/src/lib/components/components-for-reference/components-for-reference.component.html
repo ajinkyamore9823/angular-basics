@@ -228,38 +228,45 @@
     </div>
     <!-- ********************** component end ********************** -->
 
-        <!-- *****************components start*************************  -->
-        <!-- ****************kamp ngx table***************************** -->
-        <div class="kamp-ngx-table">
-            <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize" [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" 
-                [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
-                <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
-                </ngx-datatable-column>
-                <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
-                    [sortable]="true">
-                    <ng-template let-value="value" ngx-datatable-cell-template>
-                        <div>{{ value | date : "medium"}}</div>
-                        <div>-</div>
-                    </ng-template>
-                </ngx-datatable-column>
-                <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
-                    <ng-template let-row="row" ngx-datatable-cell-template>
-                        <span class="alignment">
-                            <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
-                                <mat-icon>edit</mat-icon>
-                            </button>
-                            <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
-                                <mat-icon class="delete-button">delete</mat-icon>
-                            </button>
-                        </span>
-                    </ng-template>
 
-                </ngx-datatable-column>
-
-            </ngx-datatable>
-        </div>
-        <!-- *****************components end**************************** -->
-
+    <div class="margin-for-ref"></div>
+    
+    
+    
+    <!-- *****************components start*************************  -->
+    <!-- ****************kamp ngx table***************************** -->
+    <div class="kamp-primary-div-with-border-box">
+      <div class="kamp-ngx-table">
+        <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
+          [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" [columnMode]="ColumnMode.force" [headerHeight]="50"
+          [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
+          <ngx-datatable-column prop="title" name="NAME" [draggable]="false" [resizeable]="false">
+          </ngx-datatable-column>
+          <ngx-datatable-column prop="dateCreated" name="DATE CREATED" [draggable]="false" [resizeable]="false"
+            [sortable]="true">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <div>{{ value | date : "medium"}}</div>
+              <div>-</div>
+            </ng-template>
+          </ngx-datatable-column>
+          <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <span class="alignment">
+                <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
+                  <mat-icon class="delete-button">delete</mat-icon>
+                </button>
+              </span>
+            </ng-template>
+    
+          </ngx-datatable-column>
+    
+        </ngx-datatable>
+      </div>
+    </div>
+    <!-- *****************components end**************************** -->
 
     <div class="margin-for-ref"></div>
 
