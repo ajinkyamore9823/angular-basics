@@ -489,6 +489,14 @@ textarea::placeholder {
   text-transform: uppercase;
   cursor: pointer;
 }
+.kamp-secondary-button-with-border:disabled,
+.kamp-secondary-button-with-border[disabled]
+{
+  color: var(--secondary-disabled-button-text-color);
+  // background-color: var(--primary-disabled-button-background);
+  border: 1px solid var(--secondary-disabled-button-border-color);
+  cursor: default;
+}
 
 
 
@@ -550,4 +558,143 @@ textarea::placeholder {
   align-items: center;
   height: 40px;
   width: 40px;
+}
+
+
+
+// kamp inputs
+.kamp-input-box {
+  display: flex;
+  flex-direction: column;
+  font-family: "Work Sans";
+  gap: 5px;
+
+  .kamp-input-label {
+    line-height: 24px;
+    font-size: 16px;
+  }
+
+  .kamp-input-label-2 {
+    line-height: 18px;
+    font-size: 14px;
+    opacity: 0.5;
+  }
+
+  .kamp-input,
+  .kamp-input:focus,
+  .kamp-input:active {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #546271;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    height: 48px;
+    width: 218px;
+  }
+
+  .kamp-input:disabled,
+  .kamp-input[disabled] {
+    background-color: rgba(49, 64, 80, 0.50);
+  }
+
+  .input-error-msg {
+    line-height: 18px;
+    font-size: 14px;
+    color: #F67570;
+  }
+
+  .invalid-input,
+  .input-error:focus,
+  .input-error:active {
+    border-color: #F67570 !important;
+  }
+
+  .kamp-selection-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid #546271;
+    border-radius: 8px;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    height: 48px;
+    width: 218px;
+    box-sizing: border-box;
+
+    .mat-form-field-wrapper {
+      padding: 0;
+    }
+
+    .mat-form-field-infix {
+      padding: 0;
+      border-top: 0;
+      line-height: 24px;
+      font-size: 16px;
+    }
+
+    .kamp-selection-panel-header {
+      padding: 0px;
+      font-size: 16px;
+    }
+  }
+
+  .kamp-selection-panel-small {
+    height: 24px;
+  }
+
+  .kamp-input-label-small {
+    line-height: 24px;
+    font-size: 12px;
+  }
+
+  .kamp-input-label-small-2 {
+    line-height: 18px;
+    font-size: 10px;
+    opacity: 0.5;
+  }
+
+  .kamp-password-input-box {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px !important;
+    align-items: center;
+
+    .kamp-password-input {
+      border-radius: 0px;
+      border: 0px;
+      width: 85%;
+    }
+
+    .password-visibility-icon-box {
+      cursor: pointer;
+      display: flex;
+      width: 40px;
+      justify-content: center;
+      align-items: center;
+
+      .password-visibility-icon {
+        color: #546271;
+      }
+    }
+  }
+}
+
+.mat-select-panel {
+  margin: 0px;
+  background-color: #202B37;
+  color: var(--input-text-color);
+  border: 1px solid #546271;
+  border-radius: 8px;
+  position: relative;
+  top: 48px;
+
+  .mat-option {
+    border-bottom: 1px solid var(--input-border);
+  }
+
+  .mat-option.mat-active {
+    background-color: #383f47;
+  }
 }

@@ -15,7 +15,7 @@
       </div> -->
 
       <div *ngIf="selectedStep !== 0" class="back-btn">
-        <button class="kamp-secondary-button" (click)="onBackClick()">
+        <button class="kamp-secondary-button-with-border" (click)="onBackClick()">
           Back
         </button>
       </div>
@@ -198,14 +198,14 @@
                 <div class="trip-inp-div-no-center">
                   <div class="col-3 add-stop-button-div">
 
-                    <button class="kamp-secondary-button h-45 pd-0" 
+                    <button class="kamp-secondary-button-with-border h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/Add.svg" alt="">
                       Add stop
                     </button>
 
-                    <button class="kamp-secondary-button h-45 pd-0"
+                    <button class="kamp-secondary-button-with-border h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/Vector.svg" alt="">
@@ -312,7 +312,7 @@
                 </div>
 
                 <div class="filter-btn-div">
-                  <button (click)="onRestClick()" class="kamp-secondary-button">
+                  <button (click)="onRestClick()" class="kamp-secondary-button-with-border">
                     RESET
                   </button>
                   <button (click)="onApplyFilterClick()" class="kamp-primary-button">

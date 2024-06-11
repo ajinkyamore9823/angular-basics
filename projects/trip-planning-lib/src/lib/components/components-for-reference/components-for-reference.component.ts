@@ -1,6 +1,8 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
+import { ErrorHandlingService } from 'common-lib';
 
 @Component({
   selector: 'lib-components-for-reference',
@@ -20,18 +22,26 @@ export class ComponentsForReferenceComponent implements OnInit {
     tabs: ['sample 1','sample 2','sample 3','sample 4']
   };
   activeSlide: string = 'sample 1';
-  tabs = ['tab-1','tab-1','tab-1','tab-1','tab-1','tab-1'];
+  tabs = ['tab-1','tab-2','tab-3','tab-4','tab-5','tab-6'];
   CURR_PAGE = 1;
   PAGES=10;
   PER_PAGE=5;
   pageSizeOptions=[5,10,15,20];
   selectedPageSize=5;
   @ViewChild('stepper') private myStepper: MatStepper;
+  exampleForm:FormGroup;
+  names=['John','Name 2','Name 3'];
+  selectedName=this.names[0];
+  showPassword:boolean=false;
 
-
-  constructor() { }
+  constructor(public errorHandlingService:ErrorHandlingService,private fb:FormBuilder) {}
 
   ngOnInit(): void {
+    this.exampleForm=this.fb.group({
+      firstName:["",[Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
+        Validators.minLength(3)]],
+      password:["",[Validators.required]]
+    })
   }
 
   selectedTab(e) {
@@ -51,5 +61,12 @@ export class ComponentsForReferenceComponent implements OnInit {
 
   afterprev(){
     this.myStepper.previous();
+  }
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
+  onNameSelectionChange(selectedVal)
+  {
+    this.selectedName=selectedVal;
   }
 }

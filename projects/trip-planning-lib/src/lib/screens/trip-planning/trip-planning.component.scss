@@ -260,8 +260,8 @@
   justify-content: space-between;
   padding: 20px;
 
-  .kamp-secondary-button,
-  .kamp-primary-button {
+  .kamp-secondary-button-with-border,
+  .kamp-secondary-button-with-border {
     width: 96px;
     height: 40px;
     padding: 8px 24px 8px 24px;
@@ -1163,7 +1163,7 @@ th.mat-header-cell {
 // }
 
 ::ng-deep .dropdown-with-search {
-  margin-top: 45px;
+  // margin-top: 45px;
   margin-left: 8px;
 }
 
