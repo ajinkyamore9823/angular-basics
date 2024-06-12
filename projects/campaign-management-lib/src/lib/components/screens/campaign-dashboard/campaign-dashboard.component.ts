@@ -19,165 +19,8 @@ export class CampaignDashboardComponent implements OnInit {
   rowData;
 
   activeCampaigns = [];
-  pausedCampaigns = [
-    {                 
-      "campaignName": 'Test Package  -',
-      "batchCount": 4,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": 'Oct 1, 2023',
-      "status": {
-        "failed": 0,
-        "pending": 0,
-        "inProgress": 50,
-        "complete": 50,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 4,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 0,
-        "pending": 0,
-        "inProgress": 50,
-        "complete": 50,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 27,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 5,
-        "pending": 5,
-        "inProgress": 70,
-        "complete": 20,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 23,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 15,
-        "pending": 25,
-        "inProgress": 60,
-        "complete": 0,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 29,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 5,
-        "pending": 10,
-        "inProgress": 80,
-        "complete": 5,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 67,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 6,
-        "pending": 64,
-        "inProgress": 20,
-        "complete": 10,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 17,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 10,
-        "pending": 20,
-        "inProgress": 70,
-        "complete": 0,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "batchCount": 69,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 20,
-        "pending": 30,
-        "inProgress": 20,
-        "complete": 30,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'IVISoftware_v1 - 00y',
-      "batchCount": 67,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 10,
-        "pending": 20,
-        "inProgress": 40,
-        "complete": 30,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'IVISoftware_v1 - 00y',
-      "batchCount": 67,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 10,
-        "pending": 20,
-        "inProgress": 10,
-        "complete": 60,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'IVISoftware_v1 - 00y',
-      "batchCount": 67,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 10,
-        "pending": 20,
-        "inProgress": 10,
-        "complete": 60,
-        "totalCountOfStatus": 2
-      }
-    },
-    {
-      "campaignName": 'IVISoftware_v1 - 00y',
-      "batchCount": 67,
-      "deviceGroup": 'Peripheral EC',
-      "startOn": '2024-05-21T12:35:44Z',
-      "status": {
-        "failed": 10,
-        "pending": 20,
-        "inProgress": 10,
-        "complete": 60,
-        "totalCountOfStatus": 2
-      }
-    }
-  ];
-  
+  pausedCampaigns = [];
+
   rows: any[] = [];
   activePaginatedRows: any[] = [];
   pausedPaginatedRows: any[] = [];
@@ -244,19 +87,22 @@ export class CampaignDashboardComponent implements OnInit {
     this.activePaginatedRows = [];
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
     this.activeCampaigns = [...res];
-    console.log("active campaign",res);
-
+    // console.log("active campaign",res);
     if (this.activeCampaigns) {
       this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
       this.PAGES = this.activePaginatedRows.length;
       this.CURR_PAGE = 1;
     }
+  });
+    this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId,'PAUSED').subscribe(res => {
+    this.pausedCampaigns = [...res];
+    // console.log("paused campaign",res);
     if (this.pausedCampaigns) {
       this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
       this.P_PAGES = this.pausedPaginatedRows.length;
       this.P_CURR_PAGE = 1;
     }
-    });
+  });
   }
 
   afterSelectingActivePageSize(event) {
