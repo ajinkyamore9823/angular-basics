@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
 })
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
+  @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
   activeSortBy = '';
@@ -177,18 +178,21 @@ export class CampaignDashboardComponent implements OnInit {
     }
   ];
   
-  pageSizeOptions = [
-    { value: "7" },
-    { value: "10" },
-    { value: "15" },
-    // { value: "20" },
-    // { value: "25" },
-  ];
-  selectedPageSize = 7;
-  pausedSelectedPageSize = 7;
   rows: any[] = [];
   activePaginatedRows: any[] = [];
   pausedPaginatedRows: any[] = [];
+
+  // pagination for active
+  CURR_PAGE = 1;
+  PAGES = 0;
+  pageSizeOptions = [];
+  selectedPageSize = 7;
+
+  //pagination for paused 
+  P_CURR_PAGE = 1;
+  P_PAGES = 0;
+  pageSizeOptionsPaused = [];
+  pausedSelectedPageSize = 7;
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -230,17 +234,11 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.getTableData();
+        this.pageSizeOptionsSelection();
+        this.pageSizeOptionsSelectionPaused();
       }
     });
   }
-
-  // pagination for active
-  CURR_PAGE = 1;
-  PAGES = 0;
-
-  //pagination for paused 
-  P_CURR_PAGE = 1;
-  P_PAGES = 0;
 
   getTableData() {
     this.activePaginatedRows = [];
@@ -365,4 +363,55 @@ export class CampaignDashboardComponent implements OnInit {
   tooltip(row){    
     this.rowData = row;
   }
+
+  pageSizeOptionsSelection(){
+    this.pageSizeOptions = [];
+    let count = 0;
+    count = this.activePaginatedRows.length
+    if (count <= 10) {
+      this.pageSizeOptions.push({ value: 7},{ value: 10 });
+      this.selectedPageSize = 10;
+    } else if (count <= 20) {
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 });
+      this.selectedPageSize = 20;
+    } else if (count <= 30) {
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 });
+      this.selectedPageSize = 30;
+    } else if (count <= 50) {
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 },{ value: 50 });
+      this.selectedPageSize = 50;
+    } else if (count > 50) {
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 }, { value: 50 },{ value: 100 });
+      this.selectedPageSize = 100;
+    }
+    if(this.elPagePer){
+      this.elPagePer.setValue(this.selectedPageSize);
+  }
+  }
+
+  pageSizeOptionsSelectionPaused(){
+    this.pageSizeOptionsPaused = [];
+    let count = 0;
+    count = this.pausedPaginatedRows.length
+    if (count <= 10) {
+      this.pageSizeOptionsPaused.push({ value: 7 },{ value: 10 });
+      this.pausedSelectedPageSize = 7;
+    } else if (count <= 20) {
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 });
+      this.pausedSelectedPageSize = 20;
+    } else if (count <= 30) {
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 });
+      this.pausedSelectedPageSize = 30;
+    } else if (count <= 50) {
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 },{ value: 50 });
+      this.pausedSelectedPageSize = 50;
+    } else if (count > 50) {
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 }, { value: 50 },{ value: 100 });
+      this.pausedSelectedPageSize = 100;
+    }
+    if(this.elPagePer){
+      this.elPagePer.setValue(this.pausedSelectedPageSize);
+    }
+  }
+
 }

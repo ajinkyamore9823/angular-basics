@@ -232,7 +232,7 @@
                         <div class="page-size-container" *ngIf="P_PAGES > 1">
                             <span class="page-size-title">Row per page</span>
                             <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class"
-                                [options]="pageSizeOptions" [key]="'value'"
+                                [options]="pageSizeOptionsPaused" [key]="'value'"
                                 (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
                             </app-dropdown>
                         </div>
