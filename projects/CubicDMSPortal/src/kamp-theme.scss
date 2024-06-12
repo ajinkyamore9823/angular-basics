@@ -16,6 +16,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
+  cursor: default;
 }
 
 
@@ -37,6 +38,7 @@
   border: 1px solid var(--secondary-disabled-button-border-color);
   color: var(--secondary-disabled-button-text-color);
   background-color: var(--secondary-disabled-button-background);
+  cursor: default;
 }
 
 .trip-filter-box-menu {
@@ -530,9 +532,9 @@ textarea::placeholder {
 .kamp-primary-delete-button:disabled,
 .kamp-primary-delete-button[disabled]
 {
-  color: var(--primary-disabled-button-text-color);
-  background-color: var(--primary-disabled-button-background);
-  border: 1px solid var(--primary-disabled-button-border-color);
+  color: var(--primary-disabled-button-text-color) !important;
+  background-color: var(--primary-disabled-button-background) !important;
+  border: 1px solid var(--primary-disabled-button-border-color) !important;
   cursor: default;
 }
 
@@ -836,3 +838,22 @@ textarea::placeholder {
   .delete-button {
     color: rgb(191, 92, 92);
   }
+
+
+
+// Kamp Tab area with buttons in inner area
+.kamp-tab-outer-area{
+  position: sticky;
+  right: 0px;
+  background-color: var(--application-background-color-layer-2);
+  z-index: 10000;
+  // margin-left: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+
+  .kamp-tab-inner-area{
+    display: flex;
+    align-items: center;
+  }  
+}
