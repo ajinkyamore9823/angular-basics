@@ -12,23 +12,24 @@
     right: 0px;
     background-color: var(--application-background-color-layer-2);
     z-index: 10000;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
 
-    .back-btn,
-    .cancel-btn {
-      position: absolute;
-      right: 120px;
-      z-index: 10000;
-      top: 0.5em;
-      margin: 0 13px;
-    }
+    .buttons-box{
+      display: flex;
+      align-items: center;
 
-    .next-btn,
-    .submit-btn {
-      position: absolute;
-      right: 0;
-      z-index: 10000;
-      top: 0.5em;
-      margin: 0 13px;
+      .back-btn,
+      .cancel-btn {
+        z-index: 10000;
+        margin: 0 13px;
+      }
+
+      .next-btn,
+      .submit-btn {
+        z-index: 10000;
+      }
     }
   }
 }
@@ -40,13 +41,12 @@
     .date-div {
         align-self: flex-start;
         position: relative;
-    
-        .date-span {
-          color: #fff;
-          font-size: 14px;
-          line-height: 19px;
+        width: 25%;
+
+        .kamp-input-box{
+          width: 100%;
         }
-    
+
         .date-placeholder {
           color: #6d6e70;
           font-size: 14px;
@@ -55,13 +55,8 @@
     
         .date-input {
           display: flex;
-          flex-direction: row;
           align-items: center;
           justify-content: space-between;
-          border: 1px solid #6d6e70;
-          padding: 0.5em 1em;
-          border-radius: 8px;
-          height: 45px;
         }
     
         .calender-box {
@@ -72,9 +67,11 @@
           z-index: 10000;
         }
       }
-      .invalid-input {
-        font-size: 12px;
-        line-height: 41px;
+    }
+    .kamp-input-box{
+      width: 25%;
+      .kamp-input{
+        width: 100%;
       }
     }
     .assign-btn{
