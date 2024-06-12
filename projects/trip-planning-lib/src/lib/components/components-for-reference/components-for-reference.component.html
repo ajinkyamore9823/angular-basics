@@ -240,11 +240,23 @@
         <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
           [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" [columnMode]="ColumnMode.force" [headerHeight]="50"
           [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
+          
           <ngx-datatable-column prop="firstName" name="FIRST NAME" [draggable]="false" [resizeable]="false">
           </ngx-datatable-column>
+          
           <ngx-datatable-column prop="lastName" name="LAST NAME" [draggable]="false" [resizeable]="false"
             [sortable]="true">
           </ngx-datatable-column>
+
+          <ngx-datatable-column prop="dateCreated" name="Date" [draggable]="false" [resizeable]="false"
+            [sortable]="true">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <div>
+                {{value | date: 'medium'}}
+              </div>
+            </ng-template>
+          </ngx-datatable-column>
+          
           <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-row="row" ngx-datatable-cell-template>
               <span class="alignment">
