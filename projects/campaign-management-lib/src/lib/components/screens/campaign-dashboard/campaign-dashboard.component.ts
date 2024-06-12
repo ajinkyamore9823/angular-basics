@@ -245,7 +245,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
     this.activeCampaigns = [...res];
     console.log("active campaign",res);
-    
+
     if (this.activeCampaigns) {
       this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
       this.PAGES = this.activePaginatedRows.length;

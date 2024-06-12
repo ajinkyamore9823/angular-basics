@@ -11,12 +11,6 @@ import { ConfirmationPopupComponent } from './components/confirmation-popup/conf
 import { SuccessPopupComponent } from './components/success-popup/success-popup.component';
 import { DeviceMessageComponent } from './screens/device-message/device-message.component';
 import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboard.component';
-import { CampaignDashboardComponent } from './screens/campaign-dashboard/campaign-dashboard.component'
-import { NgxDatatableModule } from '@swimlane/ngx-datatable';
-import { FormsModule } from '@angular/forms';
-import { MatTooltipModule} from '@angular/material/tooltip';
-import { MatMenuModule } from '@angular/material/menu';
-import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 @NgModule({
@@ -28,7 +22,6 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
     SuccessPopupComponent,
     DeviceMessageComponent,
     FleetDashboardComponent,
-    CampaignDashboardComponent
   ],
   imports: [
     CommonModule,
@@ -36,12 +29,6 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
     CommonLibModule,
     MatIconModule,
     NgxChartsModule,
-    NgxDatatableModule,
-    FormsModule,
-    MatTooltipModule,
-    MatMenuModule,
-    NgbModule,
-    NgbTooltipModule
   ],
   exports: [
     FleetManagementLibComponent,
