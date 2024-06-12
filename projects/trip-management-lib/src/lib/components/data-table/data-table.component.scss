@@ -1,14 +1,13 @@
-:host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  background: var(--application-table-header-background) !important;
-  color: var(--application-table-header-text-color);
-  border-radius: 8px !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
+// :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
+//   background: var(--application-table-header-background) !important;
+//   color: var(--application-table-header-text-color);
+//   border-radius: 8px !important;
+//   padding-left: 0 !important;
+//   padding-right: 0 !important;
+// }
 
 ::ng-deep .ngx-datatable .datatable-body {
   max-height: 80vh !important;
-  overflow: hidden auto;
 }
 
 :host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {

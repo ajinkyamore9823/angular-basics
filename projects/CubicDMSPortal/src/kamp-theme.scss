@@ -708,6 +708,8 @@ textarea::placeholder {
 
 // kamp ngx data table
 .ngx-datatable.bootstrap .datatable-header {
+  display: flex;
+  align-items: center;
   background: var(--application-table-header-background) !important;
   color: var(--application-table-header-text-color);
   border-radius: 8px !important;
@@ -724,7 +726,14 @@ textarea::placeholder {
   margin-left: 0px;
   border-bottom: 0px;
   border-bottom: none !important;
-
+}
+.ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
+  color: #FFF;
+  font-family: "Work Sans";
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  opacity: 0.5; 
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
