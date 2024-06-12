@@ -1,4 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { BatteryRangeControllerService } from 'api-lib';
 import * as Highcharts from 'highcharts';
 @Component({
@@ -7,6 +8,29 @@ import * as Highcharts from 'highcharts';
   styleUrls: ['./model-list.component.scss']
 })
 export class ModelListComponent implements OnInit, OnChanges {
+
+  SOH_TEST_RESULT = 'DATA_SCIENCE.LI_ON_BATTERY.SOH_TEST_RESULT';
+  CELL_CAPACITY_ESTIMATE = 'DATA_SCIENCE.LI_ON_BATTERY.CELL_CAPACITY_ESTIMATE';
+  CELL_CAPACITY = 'DATA_SCIENCE.LI_ON_BATTERY.CELL_CAPACITY';
+  CHANGE_CYCLE_NUMBER = 'DATA_SCIENCE.LI_ON_BATTERY.CHANGE_CYCLE_NUMBER';
+  ACTUAL = 'DATA_SCIENCE.LI_ON_BATTERY.ACTUAL';
+  PREDICTIONN = 'DATA_SCIENCE.LI_ON_BATTERY.PREDICTIONN';
+  ACTUAL_CELL_CAPACITY = 'DATA_SCIENCE.LI_ON_BATTERY.ACTUAL_CELL_CAPACITY';
+  PREDICTED_CELL_CAPACITY = 'DATA_SCIENCE.LI_ON_BATTERY.PREDICTED_CELL_CAPACITY';
+  RUL_RESULT = 'DATA_SCIENCE.LI_ON_BATTERY.RUL_RESULT';
+  CHARGE_ESTIMATION = 'DATA_SCIENCE.LI_ON_BATTERY.CHARGE_ESTIMATION';
+  RUL = 'DATA_SCIENCE.LI_ON_BATTERY.RUL';
+  CHARGE_CYCLE_NO = 'DATA_SCIENCE.LI_ON_BATTERY.CHARGE_CYCLE_NO';
+  ACTUAL_RUL = 'DATA_SCIENCE.LI_ON_BATTERY.ACTUAL_RUL';
+  PREDICTED_RUL = 'DATA_SCIENCE.LI_ON_BATTERY.PREDICTED_RUL';
+  KEY_FACTORS_SOH = 'DATA_SCIENCE.LI_ON_BATTERY.KEY_FACTORS_SOH';
+  FEATURE_RELEVANCE = 'DATA_SCIENCE.LI_ON_BATTERY.FEATURE_RELEVANCE';
+  FEATURE = 'DATA_SCIENCE.LI_ON_BATTERY.FEATURE';
+  FEATUREE = 'DATA_SCIENCE.LI_ON_BATTERY.FEATUREE';
+  FEATURE_RELEVANCE_SCORE = 'DATA_SCIENCE.LI_ON_BATTERY.FEATURE_RELEVANCE_SCORE';
+  KEY_FACTORS_RUL = 'DATA_SCIENCE.LI_ON_BATTERY.KEY_FACTORS_RUL';
+  BASELINE = 'DATA_SCIENCE.LI_ON_BATTERY.BASELINE';
+  CHARGE_CYCLE_NUMBER = 'DATA_SCIENCE.LI_ON_BATTERY.CHARGE_CYCLE_NUMBER';
 
   rows = [];
   @Input() selectedAlgorithm;
@@ -34,7 +58,7 @@ export class ModelListComponent implements OnInit, OnChanges {
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @ViewChild('trainedModel') trainModelDropdown: any;
 
-  constructor(private batteryRangeControllerService: BatteryRangeControllerService) { }
+  constructor(private batteryRangeControllerService: BatteryRangeControllerService, private translateService: TranslateService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
 
@@ -151,6 +175,16 @@ export class ModelListComponent implements OnInit, OnChanges {
   }
 
   createChartForSOH() {
+    const soh_test_result = this.translateService.instant (this.SOH_TEST_RESULT);
+    const cell_capacity_estimate = this.translateService.instant (this.CELL_CAPACITY_ESTIMATE);
+    const cell_capacity_= this.translateService.instant (this.CELL_CAPACITY);
+    const change_cycle_number = this.translateService.instant (this.CHANGE_CYCLE_NUMBER);
+    const actual = this.translateService.instant (this.ACTUAL);
+    const prediction = this.translateService.instant (this.PREDICTIONN);
+    const actual_cell_capacity = this.translateService.instant (this.ACTUAL_CELL_CAPACITY);
+    const predicted_cell_capacity = this.translateService.instant (this.PREDICTED_CELL_CAPACITY);
+    const charge_cycle_number = this.translateService.instant (this.CHARGE_CYCLE_NUMBER);
+
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -166,7 +200,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'SOH TEST RESULT',
+        text: soh_test_result,
         align: 'center',
         style: {
           color: 'white'
@@ -174,7 +208,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       subtitle: {
-        text: 'cell capacity estimation',
+        text: cell_capacity_estimate,
         align: 'center',
         style: {
           color: 'white'
@@ -186,7 +220,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         min: Math.min(Math.min.apply(Math, this.sohActualResult), Math.min.apply(Math, this.sohPredictedResult)),
         max: Math.max(Math.max.apply(Math, this.sohActualResult), Math.max.apply(Math, this.sohPredictedResult)),
         title: {
-          text: 'Cell capacity (unit:Ah)',
+          text: cell_capacity_,
           margin: 15,
           style: {
             color: 'white',
@@ -205,7 +239,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       xAxis: {
         max: this.rulActualResult.length + 10,
         title: {
-          text: 'Charge cycle number',
+          text: change_cycle_number,
           margin: 15,
           style: {
             color: 'white',
@@ -233,14 +267,14 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       series: [{
-        name: 'Actual',
+        name: actual,
         data: this.sohActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
-        name: 'Prediction',
+        name: prediction,
         data: this.sohPredictedResult,
         marker: {
           enabled: false,
@@ -251,10 +285,11 @@ export class ModelListComponent implements OnInit, OnChanges {
       tooltip: {
         formatter: function () {
           if (this.series.userOptions.name == 'Actual') {
-            return 'Actual Cell Capacity (unit Ah) : ' + this.y + ' <br/>Charge cycle number : ' + this.x;
+            return `${actual_cell_capacity} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
           }
           else {
-            return 'Predicted Cell Capacity (unit Ah) : ' + this.y + ' <br/>Charge cycle number : ' + this.x;
+            return `${predicted_cell_capacity} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
+
           }
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
@@ -274,6 +309,17 @@ export class ModelListComponent implements OnInit, OnChanges {
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
 
+    const rul_result = this.translateService.instant (this.RUL_RESULT);
+    const charge_estimation = this.translateService.instant (this.CHARGE_ESTIMATION);
+    const rul = this.translateService.instant (this.RUL);
+    const charge_cycle_no = this.translateService.instant (this.CHARGE_CYCLE_NO);
+    const actual_rul = this.translateService.instant (this.ACTUAL_RUL);
+    const predicted_rul = this.translateService.instant (this.PREDICTED_RUL);
+    const actual = this.translateService.instant (this.ACTUAL);
+    const prediction = this.translateService.instant (this.PREDICTIONN);
+    const charge_cycle_number = this.translateService.instant (this.CHARGE_CYCLE_NUMBER);
+
+
     this.options = {
       chart: {
         zoomType: 'xy',
@@ -287,7 +333,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       title: {
-        text: 'RUL TEST RESULT',
+        text: rul_result,
         align: 'center',
         style: {
           color: 'white'
@@ -295,7 +341,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       subtitle: {
-        text: 'charge cycle number estimation',
+        text: charge_estimation,
         align: 'center',
         style: {
           color: 'white'
@@ -306,7 +352,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         max: Math.max(Math.max.apply(Math, this.rulActualResult), Math.max.apply(Math, this.rulPredictedResult)),
         tickInterval: 20,
         title: {
-          text: 'RUL(charge cycle number)',
+          text: rul,
           margin: 15,
           style: {
             color: 'white',
@@ -325,7 +371,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       xAxis: {
         max: this.rulActualResult.length + 10,
         title: {
-          text: 'Charge cycle number',
+          text: charge_cycle_no,
           margin: 15,
           style: {
             color: 'white',
@@ -353,14 +399,14 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       series: [{
-        name: 'Actual',
+        name: actual,
         data: this.rulActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
-        name: 'Prediction',
+        name: prediction,
         data: this.rulPredictedResult,
         marker: {
           enabled: false,
@@ -371,10 +417,10 @@ export class ModelListComponent implements OnInit, OnChanges {
       tooltip: {
         formatter: function () {
           if (this.series.userOptions.name == 'Actual') {
-            return 'Actual RUL(charge cycle number) : ' + this.y + ' <br/>Charge cycle number : ' + this.x;
+            return `${actual_rul} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
           }
           else {
-            return 'Predicted RUL(charge cycle number) : ' + this.y + ' <br/>Charge cycle number : ' + this.x;
+            return `${predicted_rul} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
           }
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
@@ -393,6 +439,13 @@ export class ModelListComponent implements OnInit, OnChanges {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
+
+    const key_factors_soh = this.translateService.instant (this.KEY_FACTORS_SOH);
+    const feature_relevance = this.translateService.instant (this.FEATURE_RELEVANCE);
+    const feature = this.translateService.instant (this.FEATURE);
+    const featuree = this.translateService.instant (this.FEATUREE);
+    const feature_relevance_score = this.translateService.instant (this.FEATURE_RELEVANCE_SCORE);
+
     this.options = {
       chart: {
         type: 'bar',
@@ -405,7 +458,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Key Factors for SOH',
+        text: key_factors_soh,
         align: 'center',
         style: {
           color: 'white'
@@ -417,7 +470,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         min: 0.00,
         max: 0.10,
         title: {
-          text: 'Feature Relevance Score (MAE)',
+          text: feature_relevance,
           margin: 15,
           style: {
             color: 'white',
@@ -443,7 +496,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       xAxis: {
         categories: this.sohFeature,
         title: {
-          text: 'Feature',
+          text: feature,
           margin: 15,
           style: {
             color: 'white',
@@ -478,7 +531,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
       series: [
         {
-          name: 'Feature Relevance Score (MAE)',
+          name: feature_relevance,
           data: this.sohScore,
           showInLegend: false,
         },
@@ -494,7 +547,7 @@ export class ModelListComponent implements OnInit, OnChanges {
 
       tooltip: {
         formatter: function () {
-          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+          return `${featuree} : ${this.x} <br/>${feature_relevance_score} : ${this.y}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -512,6 +565,12 @@ export class ModelListComponent implements OnInit, OnChanges {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
+
+    const key_factors_rul = this.translateService.instant (this.KEY_FACTORS_RUL);
+    const feature_relevance_score = this.translateService.instant (this.FEATURE_RELEVANCE_SCORE);
+    const baseline = this.translateService.instant (this.BASELINE);
+    const feature = this.translateService.instant (this.FEATURE);
+
     this.options = {
       chart: {
         type: 'bar',
@@ -524,7 +583,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Key Factors for RUL',
+        text: key_factors_rul,
         align: 'center',
         style: {
           color: 'white'
@@ -536,7 +595,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         min: 0,
         max: 100,
         title: {
-          text: 'Feature Relevance Score (MAE)',
+          text: feature_relevance_score,
           margin: 15,
           style: {
             color: 'white',
@@ -551,7 +610,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         },
         gridLineColor: 'grey',
         plotLines: [{
-          name: 'Baseline',
+          name: baseline,
           color: 'orange',
           width: 2,
           value: this.rulBaselineScore,
@@ -563,7 +622,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       xAxis: {
         categories: this.rulFeature,
         title: {
-          text: 'Feature',
+          text: feature,
           margin: 15,
           style: {
             color: 'white',
@@ -599,7 +658,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       },
 
       series: [{
-        name: 'Feature Relevance Score (MAE)',
+        name: feature_relevance_score,
         data: this.rulScore,
         showInLegend: false,
       },
@@ -615,7 +674,7 @@ export class ModelListComponent implements OnInit, OnChanges {
 
       tooltip: {
         formatter: function () {
-          return 'Feature : ' + this.x + ' <br/>Feature Relevance Score (MAE) : ' + this.y;
+          return `${feature} : ${this.x} <br/>${feature_relevance_score} : ${this.y}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {

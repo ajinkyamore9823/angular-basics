@@ -10,6 +10,7 @@ import * as utils from './../../utility'
 import { DataTransferService } from '../../service/data-transfer.service';
 import { Subscription } from 'rxjs';
 import { EpsDataService } from '../../service/eps-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-eps-model-training',
@@ -17,6 +18,15 @@ import { EpsDataService } from '../../service/eps-data.service';
   styleUrls: ['./eps-model-training.component.scss']
 })
 export class EpsModelTrainingComponent implements OnInit {
+
+  PLEASE_WAIT = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PLEASE_WAIT';
+  UPLOADING_NEW_DATA = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOADING_NEW_DATA';
+  SUCCESS = 'DATA_SCIENCE.LI_ON_BATTERY.SUCCESS';
+  MODEL_SUBMIT_SUCCESS = 'DATA_SCIENCE.LI_ON_BATTERY.MODEL_SUBMIT_SUCCESS';
+  IN_PROGRESS = 'DATA_SCIENCE.LI_ON_BATTERY.IN_PROGRESS';
+  IN_PROGRESS_DESC = 'DATA_SCIENCE.LI_ON_BATTERY.IN_PROGRESS_DESC';
+  ERROR = 'DATA_SCIENCE.LI_ON_BATTERY.ERROR';
+
 
   @Input() dataSetList: any = [];
   @Input() datasetId: any;
@@ -59,7 +69,8 @@ export class EpsModelTrainingComponent implements OnInit {
     public dialog: MatDialog,
     private snackBar: MatSnackBar,
     private dataTransferService: DataTransferService,
-    private epsDataService: EpsDataService) { }
+    private epsDataService: EpsDataService,
+    private translateService: TranslateService) { }
 
   ngOnDestroy(): void {
     this.submitButtonSubscription.unsubscribe();
@@ -161,6 +172,14 @@ export class EpsModelTrainingComponent implements OnInit {
   // when user click on submit button
   submit() {
 
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_uploading_new_data = this.translateService.instant (this.UPLOADING_NEW_DATA);
+    const updated_success = this.translateService.instant (this.SUCCESS);
+    const updated_model_submit_success = this.translateService.instant (this.MODEL_SUBMIT_SUCCESS);
+    const updated_in_progress = this.translateService.instant (this.IN_PROGRESS);
+    const updated_in_progress_desc = this.translateService.instant (this. IN_PROGRESS_DESC);
+    const updated_error = this.translateService.instant (this. ERROR);
+
     if (!this.datasetId) {
 
       this.snackBar.open('Please select DataSet', '', {
@@ -193,8 +212,8 @@ export class EpsModelTrainingComponent implements OnInit {
 
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Upload Data",
-        description: 'Do you want to proceed with Uploading Data ?',
+        title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_UPLOAD_DATA",
+        description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_UPLOAD_DATA_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -207,18 +226,14 @@ export class EpsModelTrainingComponent implements OnInit {
       if (d?.data === "success") {
         // submit data for training data
         if (this.trainingData.length > 0 && this.testData.length > 0) {
-          this.intercom.showToaster('Please wait', `Uploading new data !`, TOASTER_TYPES.LOADING, 20);
+          this.intercom.showToaster(updated_please_wait, updated_uploading_new_data, TOASTER_TYPES.LOADING, 20);
           this.epsDataService.submitModelTrainingData(this.datasetId, this.trainingData, this.testData).subscribe(response => {
-            let successMessage = 'Success';
-            let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
-            this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_model_submit_success, TOASTER_TYPES.SUCCESS);
           }, error => {
             if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
-              let title = "Already In Progress"
-              let desc = 'Model training is already in progress for the same dataset.';
-              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_in_progress, updated_in_progress_desc, TOASTER_TYPES.ERROR);
             } else if (error.error && error.error.message) {
-              this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_error, error.error.message, TOASTER_TYPES.ERROR);
             }
           });
         }
