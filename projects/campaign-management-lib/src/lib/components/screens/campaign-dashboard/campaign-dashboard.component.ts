@@ -135,7 +135,6 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
   filterClickHandle(e) {
-    console.log('filterClickHandle called with:', e);
     this.activeSortBy = e;
     let key = '';
   
@@ -151,10 +150,8 @@ export class CampaignDashboardComponent implements OnInit {
       key = 'status.complete';
     }
   
-    console.log('Sorting key:', key);
   
     let sortArr = [...this.activeCampaigns];
-    console.log('Before sorting:', sortArr);
   
     if (key) {
       sortArr.sort((a, b) => {
@@ -177,7 +174,6 @@ export class CampaignDashboardComponent implements OnInit {
     this.CURR_PAGE = 1;
   }
   pausedFilterClickHandle(e) { 
-    console.log('pausedFilterClickHandle called with:', e);
     this.pausedSortBy = e;
     let key = '';
 
@@ -192,11 +188,8 @@ export class CampaignDashboardComponent implements OnInit {
     } else if (this.pausedSortBy === 'Complete') {
       key = 'status.complete';
     }
-
-    console.log('Sorting key:', key);
   
     let sortArr = [...this.pausedCampaigns];
-    console.log('Before sorting:', sortArr);
 
     if (key) {
       sortArr.sort((a, b) => {
