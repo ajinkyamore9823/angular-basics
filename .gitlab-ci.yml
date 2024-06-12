@@ -24,7 +24,7 @@ build:
   script:
     - node --version
     - npm --version
-    - bash build.sh
+    - bash build.sh build:aws-dev
   artifacts:
     paths:
       - dist/CubicDMSPortal/
@@ -88,5 +88,6 @@ deploy-aws-dev:
   only:
     - development
     - feat/aws-ci-cd
+    - development-test
   tags:
     - shell_fmp_04
