@@ -805,6 +805,11 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   border-radius: 0 8px 8px 0;
 }
 
+.ngx-datatable.bootstrap .datatable-body .empty-row {
+  font-size: 18px;
+  padding: 30px 0 15px 10px !important;
+}
+
 .ngx-datatable.bootstrap .datatable-footer {
   display: none;
 }
