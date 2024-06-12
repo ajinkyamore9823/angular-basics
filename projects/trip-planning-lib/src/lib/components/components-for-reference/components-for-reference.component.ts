@@ -34,10 +34,11 @@ export class ComponentsForReferenceComponent implements OnInit {
   names=['John','Name 2','Name 3'];
   selectedName=this.names[0];
   showPassword:boolean=false;
-  paginatedRows: any[] = [
+  paginatedRows: any[] = [[
     {"firstName":"John", "lastName":"Doe","dateCreated":"2022-12-01T15:30:00Z"},
     {"firstName":"Anna", "lastName":"Smith","dateCreated" : "2020-11-03T02:59:14Z",},
     {"firstName":"Peter", "lastName":"Jones","dateCreated" : "2022-12-02T15:51:26Z"}
+  ]
   
 ];
   constructor(public errorHandlingService:ErrorHandlingService,private fb:FormBuilder) {}
