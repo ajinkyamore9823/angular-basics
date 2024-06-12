@@ -289,9 +289,10 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
   filterClickHandle(e) {
+    console.log('filterClickHandle called with:', e);
     this.activeSortBy = e;
     let key = '';
-
+  
     if (this.activeSortBy === 'Sort by Date') {
       key = 'startOn';
     } else if (this.activeSortBy === 'Pending') {
@@ -303,22 +304,34 @@ export class CampaignDashboardComponent implements OnInit {
     } else if (this.activeSortBy === 'Complete') {
       key = 'status.complete';
     }
-
+  
+    console.log('Sorting key:', key);
+  
     let sortArr = [...this.activeCampaigns];
-
+    console.log('Before sorting:', sortArr);
+  
     if (key) {
       sortArr.sort((a, b) => {
-        const valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
-        const valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-        return valueB - valueA;
+        let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
+        let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
+    
+        if (typeof valueA === 'string') {
+          valueA = new Date(valueA).getTime();
+        }
+        if (typeof valueB === 'string') {
+          valueB = new Date(valueB).getTime();
+        }
+    
+        return valueA - valueB;
       });
     }
-
+  
     this.activePaginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
     this.PAGES = this.activePaginatedRows.length;
     this.CURR_PAGE = 1;
   }
-  pausedFilterClickHandle(e) { // Add this method
+  pausedFilterClickHandle(e) { 
+    console.log('pausedFilterClickHandle called with:', e);
     this.pausedSortBy = e;
     let key = '';
 
@@ -334,13 +347,24 @@ export class CampaignDashboardComponent implements OnInit {
       key = 'status.complete';
     }
 
+    console.log('Sorting key:', key);
+  
     let sortArr = [...this.pausedCampaigns];
+    console.log('Before sorting:', sortArr);
 
     if (key) {
       sortArr.sort((a, b) => {
-        const valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
-        const valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-        return valueB - valueA;
+        let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
+        let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
+    
+        if (typeof valueA === 'string') {
+          valueA = new Date(valueA).getTime();
+        }
+        if (typeof valueB === 'string') {
+          valueB = new Date(valueB).getTime();
+        }
+    
+        return valueA - valueB;
       });
     }
 
