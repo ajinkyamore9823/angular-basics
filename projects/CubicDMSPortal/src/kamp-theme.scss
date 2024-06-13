@@ -363,7 +363,7 @@ textarea::placeholder {
 }
 
  .mat-horizontal-stepper-header-container {
-  margin-top: 10px !important;
+  // margin-top: 10px !important;
   color: var(--application-stepper-line-color);
 }
 
@@ -421,6 +421,12 @@ textarea::placeholder {
       margin-right: 1rem;
       border-bottom: 1px solid #7b7b7b;
 
+    }
+
+    .kamp-tabs {
+      tabs {
+        margin-left: 0;
+      }
     }
 
     .snakebar-wrapper {
