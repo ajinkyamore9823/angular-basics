@@ -24,6 +24,7 @@ build:
   script:
     - node --version
     - npm --version
+    - export NODE_OPTIONS="--max-old-space-size=8192"
     - bash build.sh build:aws-dev
   artifacts:
     paths:
