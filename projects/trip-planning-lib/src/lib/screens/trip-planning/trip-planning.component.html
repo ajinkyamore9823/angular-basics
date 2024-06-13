@@ -72,7 +72,7 @@
 
                   <div class="col-3 date-div">
                     <div class="flex-row">
-                      <label class="row-title">Start route date & time <span class="required-fields">*</span></label>
+                      <label class="row-title">Start Route Date & Time <span class="required-fields">*</span></label>
 
                       <div class="input-group date-input" (click)="showFromCalendar()">
                         <div>
@@ -98,7 +98,7 @@
 
                   <div class="col-3 date-div">
                     <div class="flex-row">
-                      <label class="row-title">End route date & time <span class="required-fields">*</span></label>
+                      <label class="row-title">End Route Date & Time <span class="required-fields">*</span></label>
 
                       <div class="input-group date-input" (click)="showFromCalendarForReturn()">
                         <div>
@@ -126,7 +126,7 @@
                 <div class="trip-inp-div-no-center">
 
                   <div class="map-search-input col-3">
-                    <label for="mapSearchInputPickUp">Start location <span class="required-fields">*</span></label>
+                    <label for="mapSearchInputPickUp">Start Location <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
                       <input placeholder="Select Location" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
@@ -198,14 +198,14 @@
                 <div class="trip-inp-div-no-center">
                   <div class="col-3 add-stop-button-div">
 
-                    <button class="kamp-secondary-button h-45 pd-0" 
+                    <button class="kamp-secondary-button-with-border h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/Add.svg" alt="">
                       Add stop
                     </button>
 
-                    <button class="kamp-secondary-button h-45 pd-0"
+                    <button class="kamp-secondary-button-with-border h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/Vector.svg" alt="">
