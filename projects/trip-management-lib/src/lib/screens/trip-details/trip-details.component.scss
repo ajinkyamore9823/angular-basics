@@ -4,7 +4,7 @@
     // flex-direction: column;
     // align-items: flex-start;
     border-radius: 8px;
-    // background: #212C38;
+    // background: var(--application-background-color-layer-3);
     background: white;
     padding: 0px 12px;
 
@@ -73,7 +73,7 @@ table {
 }
 
 tr.mat-header-row {
-    background: rgba(8, 80, 128, 0.3) !important;
+    background: var(--application-table-header-background) !important;
 }
 
 .report-title-container {
@@ -155,7 +155,7 @@ tr.mat-header-row {
     gap: 14px;
     width: 100%;
     height: 70px;
-    background: #1F2327;
+    background: var(--application-background-color-layer-2);
     border-bottom: 1px solid #6A7987;
     flex: none;
     order: 0;
@@ -166,7 +166,7 @@ tr.mat-header-row {
 
 .search-wrapper {
     display: flex;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     padding: 10px 12px;
     align-items: center;
@@ -181,10 +181,10 @@ tr.mat-header-row {
     }
 
     .search-input {
-        background: transparent;
+        background: var(--input-background);
         outline: none;
         border: none;
-        color: var(--text);
+        color: var(--input-text-color);
         width: 100%;
     }
 
@@ -197,7 +197,7 @@ tr.mat-header-row {
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: #344754 !important;
+    background: var(--application-background-color-layer-5) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
@@ -208,7 +208,7 @@ tr.mat-header-row {
 
 .menu-option-wrapper {
     background: #202E38 !important;
-    outline: 1px solid #FFAD09 !important;
+    outline: 1px solid  var(--application-primary-color) !important;
     border-radius: 8px !important;
     padding: 0 !important;
     overflow-y: auto !important;
@@ -312,7 +312,7 @@ tr.mat-header-row {
 }
 
 :host ::ng-deep .mat-drawer {
-    background-color: #1F2327;
+    background-color: var(--application-background-color-layer-2);
     width: 874px;
     z-index: 10000000 !important;
 }
@@ -324,9 +324,9 @@ tr.mat-header-row {
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
     border-radius: 8px;
     height: 45px;
     font-family: 'Helvetica Neue';
@@ -336,9 +336,9 @@ input:disabled,
     line-height: 19px;
 
     &:focus {
-        background-color: transparent;
+        background-color: var(--input-background);
         color: #FFF;
-        border: 1px solid #7B7B7B;
+        border: 1px solid var(--input-border);
     }
 }
 
@@ -508,8 +508,8 @@ input:disabled,
 }
 
 .btnn {
-    background: #2695DF;
-    border: solid 1px #2695DF;
+    background: var(--primary-button-background);
+    border: solid 1px var(--primary-button-border-color);
     border-radius: 8px;
     font-size: 16px;
     font-family: 'Helvetica Neue';
@@ -521,7 +521,7 @@ input:disabled,
     justify-content: center;
     padding: 1em 1.5em;
     text-transform: uppercase;
-    color: #FFFFFF;
+    color: var(--primary-button-text-color);
 }
 
 .second-container {
@@ -536,8 +536,12 @@ input:disabled,
     padding: 16px;
     align-items: flex-start;
     flex: 1 0 0;
-    width: 20%;height: 90px;background: #212C38; border-radius: 8px;
+    width: 20%;
+    height: 90px;
+    background: var(--application-background-color-layer-3);
+    border-radius: 8px;
 }
+
 .icon-container1 {
     display: flex;
     padding: 16px;
@@ -550,7 +554,8 @@ input:disabled,
     flex-direction: column;
     align-items: flex-start;
     flex: 1 0 0;
-    padding-left:20px;padding-top:6px;
+    padding-left: 20px;
+    padding-top: 6px;
 }
 
 #geoFenceMap {
@@ -648,91 +653,136 @@ input:disabled,
 
 
 
-.tab--div-td{
-    position: sticky; right: 0px; background-color: #1f2327; z-index: 10000;
+.tab--div-td {
+    position: sticky;
+    right: 0px;
+    background-color: var(--application-background-color-layer-2);
+    z-index: 10000;
 }
 
-.td-tabs-cls{
-    display: block; margin: 0 10px; position: absolute; z-index: 99999;
-          width: -webkit-fill-available; top: 0;
+.td-tabs-cls {
+    display: block;
+    margin: 0 10px;
+    position: absolute;
+    z-index: 99999;
+    width: -webkit-fill-available;
+    top: 0;
 }
 
-.td-data-container{
+.td-data-container {
     background-color: #1e232700;
 
-    .td-overview-div{
-        background: #212C38; border-radius: 8px; padding: 0px 12px; margin-top: 13px;
+    .td-overview-div {
+        background: var(--application-background-color-layer-3);
+        border-radius: 8px;
+        padding: 0px 12px;
+        margin-top: 13px;
     }
 
-    .td-overview-div-1{
-        border-bottom: .2px solid #4e5458;height: 94px;
-    }
-
-    .td-overview-div-2{
-        border-right: 1px solid #4E5458;padding: 20px;
-    }
-    
-    .td-label-cls{
-        padding-left:20px;margin-bottom: 5px;
-    }
-
-    .td-margin-b-5{
-        margin-bottom: 5px;
-    }
-
-    .td-padding-l-20{
-        padding-left: 20px;
-    }
-
-    .td-p-r-20{
-        padding-right: 20px;
-    }
-    
-    .td-p-20{
-        padding: 20px;
-    }
-
-    .td-overview-driver-div{
-        border-bottom: 1px solid #4E5458;height: 94px;
-    }
-
-    .view-driver-score-btn{
-        color: #c1d82f;cursor: pointer;
-    }
-
-    .td-h-94{
+    .td-overview-div-1 {
+        border-bottom: .2px solid #4e5458;
         height: 94px;
     }
 
-    .td-stop-top-div{
-        height: 97px; margin-top: 18px;border-radius: 8px;
+    .td-overview-div-2 {
+        border-right: 1px solid #4E5458;
+        padding: 20px;
     }
 
-    .td-24-white{
-        color: white; font-size: 24px;
+    .td-label-cls {
+        padding-left: 20px;
+        margin-bottom: 5px;
     }
 
-    .td-value-span{
-        color: #BBBDC0;font-size: 19px;margin-top: 6px;
+    .td-margin-b-5 {
+        margin-bottom: 5px;
     }
 
-    .no-loc-top-div{
-        width:100%;height: 323px;border-radius: 8px;margin-top:20px
+    .td-padding-l-20 {
+        padding-left: 20px;
     }
 
-    .no-loc-inner-div{
-        width: 100%;height: 24px;text-align: center;padding: 30px;background: #212C38;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;padding-bottom: 50px;padding-top: 25px;
+    .td-p-r-20 {
+        padding-right: 20px;
     }
 
-    .map-second-con{
-        height: 500px; margin-top: 18px;
+    .td-p-20 {
+        padding: 20px;
     }
 
-    .chart-top-div{
-        width:100%;height: 100%;border-radius: 8px; background: #202e38;margin-top: 18px;
+    .td-overview-driver-div {
+        border-bottom: 1px solid #4E5458;
+        height: 94px;
     }
 
-    .speed-graph-div{
-        border-bottom: 1px solid rgba(109, 110, 112, 0.4);padding: 24px;font-family: 'Work Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 24px;
+    .view-driver-score-btn {
+        color: var(--application-primary-color);
+        cursor: pointer;
+    }
+
+    .td-h-94 {
+        height: 94px;
+    }
+
+    .td-stop-top-div {
+        height: 97px;
+        margin-top: 18px;
+        border-radius: 8px;
+    }
+
+    .td-24-white {
+        color: white;
+        font-size: 24px;
+    }
+
+    .td-value-span {
+        color: #BBBDC0;
+        font-size: 19px;
+        margin-top: 6px;
+    }
+
+    .no-loc-top-div {
+        width: 100%;
+        height: 323px;
+        border-radius: 8px;
+        margin-top: 20px
+    }
+
+    .no-loc-inner-div {
+        width: 100%;
+        height: 24px;
+        text-align: center;
+        padding: 30px;
+        background: var(--application-background-color-layer-3);
+        font-family: 'Work Sans';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
+        padding-bottom: 50px;
+        padding-top: 25px;
+    }
+
+    .map-second-con {
+        height: 500px;
+        margin-top: 18px;
+    }
+
+    .chart-top-div {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background: #202e38;
+        margin-top: 18px;
+    }
+
+    .speed-graph-div {
+        border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+        padding: 24px;
+        font-family: 'Work Sans';
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
     }
 }

@@ -1,4 +1,4 @@
-@import "../../../../../software-management-lib/src/lib/components/shared.scss" ;
+@import "../../../../../software-management-lib/src/lib/components/shared.scss";
 
 // .form-flat {
 //   display: flex;
@@ -98,37 +98,75 @@
 //   font-family: 'Helvetica Neue';
 //   font-size: 16px;
 // }
-.vc-1{
-    justify-content: center; padding-bottom: 1rem;
+.vc-1 {
+    justify-content: center;
+    padding-bottom: 1rem;
 }
-.vc-2{
-    max-width: 60%;flex: 1;margin: 2em auto;
+
+.vc-2 {
+    max-width: 60%;
+    flex: 1;
+    margin: 2em auto;
 }
-.vc-3{
-    color: #FFFFFF; font-size: 16px;font-family: 'Helvetica Neue'; font-weight: bold; letter-spacing: 0; padding-top: 16px; line-height: 19px
+
+.vc-3 {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-family: 'Helvetica Neue';
+    font-weight: bold;
+    letter-spacing: 0;
+    padding-top: 16px;
+    line-height: 19px
 }
-.labl-1{
+
+.labl-1 {
     padding-bottom: 9px;
 }
-.txt-12{
+
+.txt-12 {
     font-size: 12px;
 }
-.vc-4{
-    color: #FFFFFF; font-size: 16px;font-family: 'Helvetica Neue Bold'; font-weight: bold; padding-top: 16px; letter-spacing: 0; line-height: 19px
+
+.vc-4 {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-family: 'Helvetica Neue Bold';
+    font-weight: bold;
+    padding-top: 16px;
+    letter-spacing: 0;
+    line-height: 19px
 }
-.ms-0{
-    flex: 1;margin: 0 auto;
+
+.ms-0 {
+    flex: 1;
+    margin: 0 auto;
 }
-.mn-2{
-    display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;
+
+.mn-2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6D6E70;
+    padding: 0.5em 1em;
+    border-radius: 8px;
 }
-.date-class{
-    color: #FFF;font-size: 16px;font-family: 'Helvetica Neue';line-height: 19px;
+
+.date-class {
+    color: #FFF;
+    font-size: 16px;
+    font-family: 'Helvetica Neue';
+    line-height: 19px;
 }
-.cal-cs{
-    display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;
+
+.cal-cs {
+    display: block;
+    position: absolute;
+    left: 30vw;
+    top: 30vh;
+    z-index: 10000;
 }
-.w-24{
+
+.w-24 {
     width: 240px;
 }

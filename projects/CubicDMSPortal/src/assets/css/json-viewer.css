@@ -92,9 +92,9 @@ TEXTAREA.rightTEXTAREA {
   border:1px solid #748FB2;
   width:200px; */
   background: #ddf;
-  background-color: transparent;
+  background-color: var(--input-background);
   color: #fff;
-  border: 1px solid #7b7b7b;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 30px;
   /* display: block; */
@@ -120,9 +120,9 @@ INPUT.readOnlyINPUT{
     color:#999;
     pointer-events: none;
     background: #ddf;
-    background-color: transparent;
+    background-color: var(--input-background);
     /* color: #fff; */
-    border: 1px solid #7b7b7b;
+    border: 1px solid var(--input-border);
     border-radius: 8px;
     height: 30px;
     /* display: block; */
@@ -143,9 +143,9 @@ INPUT.checkbox {
 INPUT.leftINPUT {
  background: #ddf;
     /* background: #ddf; */
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #fff;
-    border: 1px solid #7b7b7b;
+    border: 1px solid var(--input-border) ;
     border-radius: 3px;
     height: 30px;
     /* display: block; */
@@ -158,9 +158,9 @@ INPUT.leftINPUT {
 INPUT.readonlyINPUT {
   color:#999;
   background: #ddf;
-    background-color: transparent;
+    background-color: var(--input-background);
     /* color: #fff; */
-    border: 1px solid #7b7b7b;
+    border: 1px solid var(--input-border) ;
     border-radius: 8px;
    height: 30px;
     /* display: block; */

@@ -1,4 +1,4 @@
 <svg width="547" height="10" viewBox="0 0 547 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M5 5H542" stroke="#344754" stroke-width="10" stroke-linecap="round"/>
+<path d="M5 5H542" stroke="var(--application-background-color-layer-5)" stroke-width="10" stroke-linecap="round"/>
 <path d="M5 5H274.652" stroke="#15CB35" stroke-width="10" stroke-linecap="round"/>
 </svg>

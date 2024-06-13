@@ -1,4 +1,4 @@
-@import "../../../../../../common-lib/src/lib/nested-screen.scss" ;
+@import "../../../../../../common-lib/src/lib/nested-screen.scss";
 
 // .example-container {
 //   display: flex;
@@ -12,14 +12,14 @@
 }
 
 .mat-header-cell-wrapper {
-  //color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium'!important;
+  //color: var(--application-table-header-text-color);
+  font-family: 'Helvetica Neue Medium' !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
   // border-right: 1px solid rgba(0, 154, 255, 0.15);
   //justify-content: flex-start;
- // margin: 0 10px;
+  // margin: 0 10px;
   padding: 0;
 }
 
@@ -96,7 +96,7 @@
 
 
 .mat-row {
-  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
   margin: 0 1em;
 }
 
@@ -129,30 +129,33 @@
 //   border: 1.5px solid #6A7987;
 // }
 
-.not-selected-row{
-padding-left: 46px !important;}
+.not-selected-row {
+  padding-left: 46px !important;
+}
 
 
 .row-details {
 
   &:hover {
-    background: rgba(183,226,255,0.1);
+    background: rgba(183, 226, 255, 0.1);
   }
 }
 
-#parentTable > mat-row > mat-cell:first-child > div{
-position: relative;left: 2em;
+#parentTable>mat-row>mat-cell:first-child>div {
+  position: relative;
+  left: 2em;
 }
 
-.notForCampaign{
-mat-row > mat-cell:first-child > div{
-position: relative;left: 1em !important;
-}
+.notForCampaign {
+  mat-row>mat-cell:first-child>div {
+    position: relative;
+    left: 1em !important;
+  }
 }
 
-.first-header{
+.first-header {
 
-padding: 5px 10px 5px 10px !important;
+  padding: 5px 10px 5px 10px !important;
 }
 
 .example-radio-group {
@@ -167,21 +170,23 @@ padding: 5px 10px 5px 10px !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
+  border: var(--application-primary-color) 1px solid !important;
 }
 
 ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
+  background-color: var(--application-primary-color) !important;
 }
 
-::ng-deep .mat-header-cell{
-  font-family: 'Helvetica Neue Medium'!important;
-  
+::ng-deep .mat-header-cell {
+  font-family: 'Helvetica Neue Medium' !important;
+
 }
-::ng-deep .mat-row,mat-footer-row{
+
+::ng-deep .mat-row,
+mat-footer-row {
   min-height: 47px !important;
 }
 
@@ -192,9 +197,7 @@ body {
   background-color: #1d1f20;
 }
 
-.circle {
-  
-}
+.circle {}
 
 a.icon-play {
   position: absolute;
@@ -204,7 +207,7 @@ a.icon-play {
   border-radius: 100px;
   top: 50px;
   left: 50px;
-  
+
   &:before {
     content: "";
     width: 34px;
@@ -215,7 +218,7 @@ a.icon-play {
     top: 23px;
     left: 37px;
   }
-  
+
   &:after {
     content: "";
     position: absolute;
@@ -228,25 +231,32 @@ a.icon-play {
     border-right: 2px solid $border-color;
     border-radius: 5px;
   }
-  
+
   &:hover {
     background-color: rgba(0, 0, 0, 0.5);
   }
 }
 
 .status-container {
-  display: flex; /* Make the container a flex container */
-  align-items: center; /* Align items vertically in the center */
-  gap: 8px; /* Adjust the gap between icon and status text */
-  width: max-content; /* Set the container width to content width */
-  height: 24px; /* Set the container height to match the icon height */
+  display: flex;
+  /* Make the container a flex container */
+  align-items: center;
+  /* Align items vertically in the center */
+  gap: 8px;
+  /* Adjust the gap between icon and status text */
+  width: max-content;
+  /* Set the container width to content width */
+  height: 24px;
+  /* Set the container height to match the icon height */
   border-radius: 20px;
 }
 
 .status-icon {
   /* Add any specific styles for the icons here */
-  width: 24px; /* Adjust icon width as needed */
-  height: 24px; /* Adjust icon height as needed */
+  width: 24px;
+  /* Adjust icon width as needed */
+  height: 24px;
+  /* Adjust icon height as needed */
 }
 
 .finished {
@@ -266,8 +276,10 @@ a.icon-play {
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0 25px 0 0;
-  flex-grow: 1; /* Allow the status text to grow and take available space */
+  flex-grow: 1;
+  /* Allow the status text to grow and take available space */
 }
+
 .circle-element {
   width: 12px;
   height: 12px;
@@ -299,7 +311,8 @@ tr.example-detail-row {
 .resume-button:hover::after {
   content: attr(data-tooltip);
   position: absolute;
-  bottom: -30px; /* Adjust the distance between button and text as needed */
+  bottom: -30px;
+  /* Adjust the distance between button and text as needed */
   left: 50%;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.8);
@@ -357,25 +370,29 @@ tr.example-detail-row {
 .example-element-description-attribution {
   opacity: 0.5;
 }
-.inner-table{
+
+.inner-table {
   width: 100%;
 }
-.example-element-description{
+
+.example-element-description {
   width: 100%;
 }
-.example-element-detail{
+
+.example-element-detail {
   width: 100%;
   pointer-events: none;
 }
+
 .example-element-detail .plus-sign {
   pointer-events: auto;
 }
 
-.name{
-display: flex;
-    float: left;
-    align-items: center;
-    justify-content: center;
+.name {
+  display: flex;
+  float: left;
+  align-items: center;
+  justify-content: center;
 }
 
 // ::ng-deep .mat-header-cell.cdk-column-ACTION1 {
@@ -388,62 +405,103 @@ display: flex;
 
 :host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-SELECT,
 :host ::ng-deep .mat-row .mat-cell.cdk-column-SELECT {
-  max-width:80px;
+  max-width: 80px;
   margin-left: 10px;
 }
-.row-container{
-  overflow-x: hidden;margin: 0;max-height: 500px;width: 100%;
+
+.row-container {
+  overflow-x: hidden;
+  margin: 0;
+  max-height: 500px;
+  width: 100%;
 }
-.pl-10{
+
+.pl-10 {
   padding-left: 10px;
 }
-.mat-cell-1{
-  align-items:initial;font-size: 16px; color: #DADDE0; font-family: 'Helvetica Neue';padding: 10px;position: relative;
+
+.mat-cell-1 {
+  align-items: initial;
+  font-size: 16px;
+  color: var(--application-table-content-text-color);
+  font-family: 'Helvetica Neue';
+  padding: 10px;
+  position: relative;
 }
-.radio-btn{
-  position: absolute;padding: 0px !important;
+
+.radio-btn {
+  position: absolute;
+  padding: 0px !important;
   padding-right: 10px;
 }
-.btn{
-  background: none; border: none; padding: 0;
+
+.btn {
+  background: none;
+  border: none;
+  padding: 0;
 }
-.icon-i{
+
+.icon-i {
   color: #6A7987;
 }
-.mat-cell-2{
-  flex: 0 0 100%;width: 100%;padding: 0;
+
+.mat-cell-2 {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 0;
 }
-.row-p-d{
-  width: 100%; border-radius: 8px; background: transparent;
+
+.row-p-d {
+  width: 100%;
+  border-radius: 8px;
+  background: transparent;
 }
-.td-cell{
-  flex: 1;font-family: 'Helvetica Neue';font-size: 16px;
+
+.td-cell {
+  flex: 1;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
 }
-.header-cell{
-  flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;
+
+.header-cell {
+  flex: 1;
+  font-family: 'Helvetica Neue Medium';
+  font-size: 12px;
 }
-.mt-icon{
+
+.mt-icon {
   cursor: pointer;
 }
-.mt-header-row{
-  background-color: #6D6E70; border: 1px solid #535558; border-radius: 12px;
+
+.mt-header-row {
+  background-color: #6D6E70;
+  border: 1px solid #535558;
+  border-radius: 12px;
 }
-.sm-span{
+
+.sm-span {
   margin: auto
 }
-.div-10{
-  text-align: center; padding: 10px;
+
+.div-10 {
+  text-align: center;
+  padding: 10px;
 }
-.f-500{
+
+.f-500 {
   font-weight: 500
 }
-.tr-l{
-  background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px;
+
+.tr-l {
+  background-color: rgba(156, 211, 250, 0.3);
+  border: 1px solid #535558;
+  border-radius: 12px;
 }
+
 .mat-hr-row {
   position: sticky;
   top: 0;
-  background: #004373 !important ;
+  background: var(--application-table-header-background) !important;
   margin: 1em;
   border-bottom: none !important;
   font-size: 18px;

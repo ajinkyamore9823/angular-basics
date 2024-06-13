@@ -101,12 +101,12 @@ img {
 }
 
 .active-time-slot {
-  color: #c1d82f !important;
+  color: var(--application-primary-color) !important;
   font-weight: 700;
 }
 
 .tab-container{
-  background-color: #212C38 !important;
+  background-color: var(--application-background-color-layer-3) !important;
 }
 
 .tab-container .cell-wrapper,
@@ -215,7 +215,7 @@ p {
 .tabs-position {
   position: sticky;
   right: 0px;
-  background-color: #1f2327;
+  background-color: var(--application-background-color-layer-2);
   z-index: 10000;
 }
 

@@ -3,9 +3,9 @@
   margin-bottom: 50px;
 
   .primary-button {
-    color: #ffffff;
-    background-color: #42A5F5;
-    border: 1px solid #42A5F5;
+    color: var(--primary-button-text-color);
+    background-color: var(--primary-button-background);
+    border: 1px solid var(--primary-button-border-color);
     letter-spacing: 1px;
     height: 44px;
     width: 81px;
@@ -19,11 +19,11 @@
   }
 
   .btn-back {
-    color: #FFFFFF;
+    color: var(--secondary-button-with-border-text-color);
     letter-spacing: 0;
     line-height: 19px;
     border-radius: 8px;
-    background-color: transparent;
+    background-color: var(--secondary-button-with-border-background);
     border: 1px solid #7b7b7b;
     padding: 10px 30px;
     text-transform: uppercase;
@@ -36,7 +36,7 @@
   }
 
   .trip-details {
-    background-color: #212C38;
+    background-color: var(--application-background-color-layer-3);
     border-radius: 10px;
     margin-top: 15px;
     padding: 25px 0;
@@ -102,9 +102,9 @@
 
   .primary-button:disabled,
   .primary-button[disabled] {
-    border: 1px solid #999999;
-    background-color: #cccccc;
-    color: #666666;
+    border: 1px solid var(--primary-disabled-button-border-color);
+    background-color: var(--primary-disabled-button-background);
+    color: var(--primary-disabled-button-text-color);
   }
 
 
@@ -117,7 +117,8 @@
     }
 
     .ngx-datatable.bootstrap .datatable-header {
-      background: #1F2327 !important;
+      background: var(--application-background-color-layer-2) !important;
+      color: var(--application-table-header-text-color);
       border-radius: 0px !important;
       padding-left: 15px !important;
       padding-right: 15px !important;
@@ -172,8 +173,8 @@
     }
 
     input[type=checkbox]:checked {
-      border-color: #FFAD09 !important;
-      background-color: #FFAD09 !important;
+      border-color:  var(--application-primary-color) !important;
+      background-color:  var(--application-primary-color) !important;
     }
 
     .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
@@ -207,7 +208,7 @@
 
   .divider {
     // padding: 15px;
-    background: #1f2327;
+    background: var(--application-background-color-layer-2);
     // margin-top: 35px;
   }
 

@@ -1,7 +1,7 @@
 .table-container {
   height: 100%;
   // background-image: url("assets/img/charging_ecosystem_bg.png");
-  background-color: var(--brand-regular);
+  background-color: var(--application-background-color-layer-2);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -62,9 +62,9 @@ background-color: grey;
   width: 10rem;
   height: 2.5rem;
   font-size: 15px;
-  background-color: var(--primary);
-  color: white;
-  border: 1px solid var(--primary);
+  background-color: var(--primary-button-background);
+  color: var(--primary-button-text-color);
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 4px;
 }
 
@@ -104,8 +104,8 @@ th, td {
   padding: 0.5rem 0.5rem;
   border: 1px solid grey;
   height: 2.5rem;
-  background-color: transparent;
-  color: white;
+  background-color: var(--secondary-button-with-border-background);
+  color: var(--secondary-button-with-border-text-color);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -9,7 +9,7 @@
   }
   
   .popup-input{
-    background-color: transparent !important;
+    background-color: var(--input-background) !important;
       border: solid 0.5px #7B7B7B !important;
       padding: 8px !important;
       color: #ffffff !important;

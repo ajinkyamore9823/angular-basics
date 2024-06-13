@@ -18,7 +18,7 @@
   line-height: 21px;
   font-family: 'Helvetica Neue Bold';
   display: flex;
-  background-color: rgba(97, 151, 187, 0.5);
+  background-color: var(--application-content-section-header-background);;
   padding-left: 5%;
   padding: 1.5%;
   border-top-left-radius: 8px;
@@ -53,7 +53,7 @@
 
 .role-list-container {
   display: flex;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em 0;
   flex-direction: column

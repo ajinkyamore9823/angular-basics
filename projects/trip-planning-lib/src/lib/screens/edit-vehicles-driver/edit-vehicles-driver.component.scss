@@ -6,7 +6,7 @@
     .tab-outer-area {
       position: sticky;
       right: 0px;
-      background-color: #1f2327;
+      background-color: var(--application-background-color-layer-2);
       z-index: 10000;
   
       .tab-inner-area {
@@ -24,9 +24,9 @@
   
     .border-div {
       padding: 30px 20px 50px 20px;
-      border: 1.2px solid #F7A700;
+      border: 1.2px solid var(--application-primary-color);
       border-radius: 8px;
-      background-color: #212c38;
+      background-color: var(--application-background-color-layer-3);
     }
   
     ::ng-deep {
@@ -125,12 +125,12 @@
 }
 
 ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
  
 /* Apply background color to the checkbox's span wrapper when checked */
 ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: #C1D82F !important;
+  background-color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-checkbox-checkmark-path {

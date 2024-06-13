@@ -35,7 +35,7 @@
     height: 40px;
     width: 40px;
     border-radius: 1000px;
-    background-color: var(--yellow);
+    background-color:var(--application-primary-color);
     // display: inline-block;
     text-align: center;
   }
@@ -46,29 +46,29 @@
   }
   
   .alt-content {
-    border: 1px solid var(--yellow);
+    border: var(--application-primary-color) 1px solid;
     padding: 0px !important;
     margin: 2em;
     border-radius: 8px;
-    background-color: rgba(41, 61, 74, .46);
+    background-color: var(--application-background-color-layer-3);
   }
   
   ::ng-deep .input-group-append {
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-left: none;
     border-radius: 0 4px 4px 0;
   }
   
   ::ng-deep .form-control,
   input:disabled {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   
     &:focus {
-      background-color: transparent;
+      background-color: var(--input-background);
       color: #FFF;
-      border: 1px solid #7B7B7B;
+      border: 1px solid var(--input-border);
     }
   }
   
@@ -94,7 +94,7 @@
   }
   
   ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-    color: var(--yellow) !important;
+    color:var(--application-primary-color) !important;
   }
   
   ::ng-deep .mat-tab-header {
@@ -104,7 +104,7 @@
   
   ::ng-deep .mat-tab-group.mat-primary .mat-ink-bar,
   .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-    background-color: var(--yellow);
+    background-color: var(--application-primary-color);
   }
   
   ::ng-deep .mat-ink-bar {
@@ -120,7 +120,7 @@
     // border: 1px solid var(--yellow);
     padding: 0 !important;
     border-radius: 8px;
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
   
     &::-webkit-scrollbar {
       width: 4px;
@@ -165,11 +165,11 @@
     padding-right: 24px !important;
 }
 .nd-form{
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
 }
 .nd-ribbon-wrapper{
     border-radius: 8px 8px 0 0;
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
     border-bottom: 1px solid #7b7b7b;
 }
 .device-type-name{
@@ -269,11 +269,11 @@
   padding-right: 24px !important;
 }
 .pz-2{
-  background-color: rgba(41,61,74,0.46);
+  background-color: var(--application-background-color-layer-3);
 }
 .pz-3{
   border-radius: 8px 8px 0 0;
-  background-color: rgba(41,61,74,0.46);
+  background-color: var(--application-background-color-layer-3);
   border-bottom: 1px solid #7b7b7b;
 }
 .row-pz{

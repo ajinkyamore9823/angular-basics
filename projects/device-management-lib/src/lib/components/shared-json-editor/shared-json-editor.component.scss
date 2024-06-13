@@ -12,10 +12,10 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -94,7 +94,7 @@ LI {
 
 .menu-option-wrapper {
   background: #202E38 !important;
-  outline: 1px solid #FFAD09 !important;
+  outline: var(--application-primary-color) 1px solid !important;
   border-radius: 8px !important;
   padding: 0 !important;
   overflow-y: auto !important;
@@ -178,19 +178,19 @@ LI {
   font-weight: 400;
   font-size: 14px;
   line-height: 16px;
-  color: #2695DF;
+  color: #2695df;
   flex: none;
   order: 0;
   flex-grow: 0;
   background-color: #252F38 !important;
-  border: 1px solid #2695DF;
+  border: 1px solid var(--primary-button-border-color);
   box-shadow: 0px 1px 4px rgb(0 0 0 / 20%);
   border-radius: 8px;
   width: auto;
 
 }
 .outer-container{
-  background-color: rgba(41,61,74,0.46);border-radius: 8px;margin: 2em 0; padding: 0;
+  background-color: var(--application-background-color-layer-3);border-radius: 8px;margin: 2em 0; padding: 0;
   .header-div{
     margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;
     .header{

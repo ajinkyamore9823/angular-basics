@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--brand-regular);
+  background-color: var(--application-background-color-layer-2);
   color: var(--white);
   padding: 8px 20px;
 
@@ -36,10 +36,10 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 }
@@ -110,7 +110,7 @@
     width: 250px;
     top: 60px;
     background-color: #202B37;
-    border: 1px solid #FFA400;
+    border: 1px solid var(--application-primary-color);
     border-radius: 8px;
   }
 

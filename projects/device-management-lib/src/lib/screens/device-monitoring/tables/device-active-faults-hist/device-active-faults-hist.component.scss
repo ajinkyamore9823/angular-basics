@@ -32,14 +32,14 @@ mat-footer-row {
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid #2695df;
+  border: 2px solid var(--primary-button-border-color);
   border-radius: 3px;
   background-color: #252f38;
   height: 30px;
   padding: 0 20px;
 }
 .nd-mat-header-cell{
-  color: #FFFFFF; 
+  color:  var(--application-table-header-text-color); 
   font-family: 'Helvetica Neue Medium'; 
   font-size: 12px; 
   letter-spacing: 0.42px; 
@@ -62,7 +62,7 @@ mat-footer-row {
   cursor: pointer;
 }
 .nd-mat-header-row{
-  background: #004373; 
+  background: var(--application-table-header-background); 
   margin: 1em; 
   border-bottom: none;  
   font-size: 18px; 
