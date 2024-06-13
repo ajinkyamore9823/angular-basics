@@ -7,7 +7,7 @@
 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'deviceType'" >
     <div *ngIf="options&&options.length === 0">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option[key] | translate}}</button>
@@ -19,7 +19,7 @@
 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'deviceType'" >
     <div *ngIf="options&&options.length === 0">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)">{{ option['deviceTypeName']}} - {{ option['deviceType'] | translate}}</button>
@@ -31,7 +31,7 @@
 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'dateCreated'" >
     <div *ngIf="options&&options.length === 0">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options[0] && options[0][key];else showSimpleOptions">
       <button mat-menu-item style="font-size: 16px !important;" *ngFor="let option of options" (click)="onClick(option)"> {{convertDate(option[key]) | date:"medium" | translate}}</button>

@@ -3,6 +3,7 @@ import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
 import * as Highcharts from 'highcharts';
 import { Router } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 
 declare var require: any;
@@ -15,10 +16,18 @@ More(Highcharts);
     styleUrls: ['./fleet-insights.component.scss']
 })
 export class FleetInsightsComponent implements OnInit {
+
+    BATTERY_HEALTH = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.BATTERY_HEALTH';
+    VEHICLE_ID = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.VEHICLE_ID';
+    SOH = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.SOH';
+    HEALTHY = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.HEALTHY';
+    LOW = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.LOW';
+    CRITICAL = 'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.CRITICAL';
+
     options: any;
     chartData: any
 
-    constructor(private intercom: IntercomService, private batteryRangeControllerService: BatteryRangeControllerService,private route: Router) { }
+    constructor(private intercom: IntercomService, private batteryRangeControllerService: BatteryRangeControllerService,private route: Router, private translateService: TranslateService) { }
 
     ngOnInit(): void {
         this.intercom.setSelectedModule("trip-mgmt")
@@ -47,6 +56,12 @@ export class FleetInsightsComponent implements OnInit {
 
     //bar chart creation initialize
     createChart(data) {
+        const batteryhealth = this.translateService.instant (this.BATTERY_HEALTH);
+        const vehicleId= this.translateService.instant (this.VEHICLE_ID);
+        const soh = this.translateService.instant (this.SOH);
+        const healthy = this.translateService.instant (this.HEALTHY);
+        const low = this.translateService.instant (this.LOW);
+        const critical = this.translateService.instant (this.CRITICAL);
 
         const margin = { top: 20, right: 30, bottom: 40, left: 90 };
         const width = 1100 - margin.left - margin.right;
@@ -63,7 +78,7 @@ export class FleetInsightsComponent implements OnInit {
 
             },
             title: {
-                text: 'Battery Health',
+                text: batteryhealth,
                 align: 'center',
                 style: {
                     color: 'white'
@@ -74,7 +89,7 @@ export class FleetInsightsComponent implements OnInit {
                 type: 'datetime',
                 categories: data.map((ele) => ele.vin),
                 title: {
-                    text: 'Vehicle ID',
+                    text: vehicleId,
                     margin: 25,
                     style: {
                         color: 'white',
@@ -95,7 +110,7 @@ export class FleetInsightsComponent implements OnInit {
                 tickInterval: 5,
                 max: 100,
                 title: {
-                    text: 'SOH(%)',
+                    text: soh,
                     align: 'middle',
                     margin: 15,
                     style: {
@@ -124,8 +139,8 @@ export class FleetInsightsComponent implements OnInit {
                     color: 'white',
                 },
                 headerFormat: '',
-                pointFormat: 'Vehicle ID : {point.category}<br>' +
-                    'SOH (%) : {point.y}<br>',
+                pointFormat: `${vehicleId} : {point.category}<br>` +
+                        `${soh} : {point.y}<br>`,
 
             },
 
@@ -173,7 +188,7 @@ export class FleetInsightsComponent implements OnInit {
             },
 
             series: [{
-                name: 'Healthy',
+                name: healthy,
                 type: 'bar',
                 dataLabels: {
                     enabled: false
@@ -200,7 +215,7 @@ export class FleetInsightsComponent implements OnInit {
 
             },
             {
-                name: 'low',
+                name: low,
                 type: 'bar',
                 dataLabels: {
                     enabled: false
@@ -226,7 +241,7 @@ export class FleetInsightsComponent implements OnInit {
                 ]
             },
             {
-                name: 'Critical',
+                name: critical,
                 type: 'bar',
                 dataLabels: {
                     enabled: false

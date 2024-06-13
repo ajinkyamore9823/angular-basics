@@ -14,6 +14,7 @@ import { BinaryFileDetailsDTO } from 'api-lib/model/binaryFileDetailsDTO';
 import { LocalStorageService } from 'common-lib';
 import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.component';
 import { UploadSuccessComponent } from '../../popups/upload-success/upload-success.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-projects',
@@ -22,6 +23,16 @@ import { UploadSuccessComponent } from '../../popups/upload-success/upload-succe
 })
 
 export class ProjectsComponent implements OnInit {
+
+  PLEASE_WAIT = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.PLEASE_WAIT';
+  PROJECT_DELETION_IN_PROGRESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.PROJECT_DELETION_IN_PROGRESS';
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.SUCCESS';
+  PROJECT_DELETED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.PROJECT_DELETED';
+  PROJECT_DELETION_FAILED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.PROJECT_DELETION_FAILED';
+  FAILED_DUE_TO = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.FAILED_DUE_TO';
+  ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.NOT_HAVE_PERMISSION';
+  CONFIRM_DELETION_DESC = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.CONFIRM_DELETION_DESC';
 
   totalProjects: number;
   projects: GetAllProjectDataDTO[] = [];
@@ -32,7 +43,7 @@ export class ProjectsComponent implements OnInit {
     private httpClient: HttpClient,
     private route: ActivatedRoute , // Add ActivatedRoute
     private localStorageService: LocalStorageService,
-
+    private translateService: TranslateService
 
   ) { }
 
@@ -250,8 +261,8 @@ export class ProjectsComponent implements OnInit {
   submitProject(project: GetAllProjectDataDTO, programId: number): void {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Submitting...',
-        description: 'Please wait while the project is being submitted.',
+        title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.SUBMITTING',
+        description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.WAIT_WHILE_SUBMIT',
         showLoading: true,
       },
     });
@@ -264,8 +275,8 @@ export class ProjectsComponent implements OnInit {
 
         const successDialogRef = this.dialog.open(SubmitPopupComponent, {
           data: {
-            title: 'Success',
-            description: response.successMessage || 'Project Submitted Successfully!',
+            title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.SUCCESS',
+            description: response.successMessage || 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.PROJECT_SUBMITTED_SUCCESS',
             progressTitle: '',
             showLoading: false,
           },
@@ -284,8 +295,8 @@ export class ProjectsComponent implements OnInit {
 
         const errorDialogRef = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Error',
-            description: 'Failed to submit the project. Please try again.',
+            title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.ERROR',
+            description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.FAILED_SUBMIT',
             progressTitle: '',
             showLoading: false,
           },
@@ -300,10 +311,16 @@ export class ProjectsComponent implements OnInit {
 
 
   onDeleteClick(project: any) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_project_deletion_in_progress = this.translateService.instant(this.PROJECT_DELETION_IN_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_project_deleted = this.translateService.instant(this.PROJECT_DELETED);
+  
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Project Deletion",
-        description: 'Do you want to proceed with deletion of Project: ' + project.name + ' ?',
+        title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.CONFIRM_DELETION",
+        description: this.translateService.instant(this.CONFIRM_DELETION_DESC, { projectName: project.name }),
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -314,14 +331,14 @@ export class ProjectsComponent implements OnInit {
   
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Project deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_project_deletion_in_progress, TOASTER_TYPES.LOADING, 20);
   
         this.projectResourceService.deleteProjectFileUsingDELETE(project.id).subscribe(
           (resp: any) => {
             if (resp) {
               // Project deleted successfully
-              let successMessage = resp.message ? resp.message : 'Project deleted successfully !';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              let successMessage = resp.message ? resp.message : updated_project_deleted;
+              this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
   
               // Remove the deleted project from the array
               const index = this.projects.findIndex(p => p.id === project.id);
@@ -337,11 +354,12 @@ export class ProjectsComponent implements OnInit {
             }
           },
           (err) => {
-            let title = 'Project Deletion Failed';
-            let desc = `Project deletion failed due to "${err?.error?.detail}"`;
+            let errorDetail = err?.error?.detail||'undefined';
+            let title = this.translateService.instant(this.PROJECT_DELETION_FAILED);
+            let desc = this.translateService.instant(this.FAILED_DUE_TO, { errorDetail });
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           }

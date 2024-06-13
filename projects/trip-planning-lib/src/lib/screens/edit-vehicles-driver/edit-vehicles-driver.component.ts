@@ -328,9 +328,11 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
-        const errorMessage = 'Error !';
-        const desc = error.error.detail;
-        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        this.translateService.get('ERROR').subscribe((translatedError: string) => {
+          const errorMessage = translatedError;
+          const desc = error.error.detail;
+          this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        });
       }
     });
 

@@ -27,7 +27,10 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
   CREATING_DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.CREATING_DEVICE_TYPE';
   DEVICE_TYPE_CREATED_TITLE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_CREATED_TITLE';
   DEVICE_TYPE_CREATED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_CREATED_MESSAGE';
-
+  FAILED_TO_CREATE_DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.FAILED_TO_CREATE_DEVICE_TYPE'
+  DEVICE_TYPE_CREATION_FAILED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.DEVICE_TYPE_CREATION_FAILED'
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.ACCESS_DENIED'
+  NOT_HAVE_PERMISSION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.NEW_DEVICE_TYPE.NOT_HAVE_PERMISSION'
 
   constructor(
     private intercom: IntercomService,
@@ -87,6 +90,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     const updated_creating_device_type = this.translateService.instant(this.CREATING_DEVICE_TYPE);
     const updated_device_type_created_title = this.translateService.instant(this.DEVICE_TYPE_CREATED_TITLE);
     const updated_device_type_created_message = this.translateService.instant(this.DEVICE_TYPE_CREATED_MESSAGE);
+    const updated_device_type_creation_failed = this.translateService.instant(this.DEVICE_TYPE_CREATION_FAILED);
 
     if (!this.validate()) {
       console.log(this.newDeviceForm.hasError);
@@ -127,11 +131,11 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
         this.router.navigateByUrl('/screens/device-mgmt/device-type/' + resp.deviceTypeId);
       }, (err) => {
         console.log("err creating device type", err)
-        let title = "Failed to create device type";
-        let desc = err?.error?.title.split('_').map(w => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ') || `Device type creation failed`;
+        let title = this.translateService.instant(this.FAILED_TO_CREATE_DEVICE_TYPE);
+        let desc = err?.error?.title.split('_').map(w => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ') || updated_device_type_creation_failed;
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
         this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         console.log("err in creating new device", err)

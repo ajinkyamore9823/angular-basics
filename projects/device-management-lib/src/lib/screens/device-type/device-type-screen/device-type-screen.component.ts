@@ -187,8 +187,8 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       // Display a message or popup when no devices are available
       const nodevicesPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "No Devices Available",
-          description: "There are no devices associated with the selected customer.",
+          title: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DEVICES_AVAILABLE",
+          description: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DEVICES_ASSOCIATED",
           type: "WARNING",
         },
       });
@@ -267,7 +267,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.componentSelected = 'software-component';
     this.componentFileUploadMessage = 'Upload Software Components list';
-    this.fileUploadMessage = 'Software components are not selected please upload Software components files';
+    this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFT_COMPONENTS_NOT_SELECTED';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     this.selectedDevice = null; // Reset selectedDevice to null
   

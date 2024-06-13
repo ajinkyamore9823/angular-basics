@@ -277,8 +277,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     console.log('onApproveClick called', selectedItems);
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait while campaign is approving',
-        description: 'Processing…',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_APPROVE',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
       },
@@ -293,8 +293,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefSuccess = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Success',
-            description: 'Campaign approved successfully!',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_APPROVED_SUCCESS',
             progressTitle: '',
             showLoading: false,
           },
@@ -309,8 +309,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefError = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Error',
-            description: 'Error occurred while approving campaigns.',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
             progressTitle: '',
             showLoading: false,
           },
@@ -327,8 +327,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     console.log('onRejectClick called', selectedItems);
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait while campaign is rejecting',
-        description: 'Processing…',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_REJECT',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
       },
@@ -343,8 +343,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefSuccess = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Success',
-            description: 'Campaign rejected successfully!',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_REJECTED_SUCCESS',
             progressTitle: '',
             showLoading: false,
           },
@@ -359,8 +359,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefError = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Error',
-            description: 'Error occurred while rejecting campaigns.',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
             progressTitle: '',
             showLoading: false,
           },

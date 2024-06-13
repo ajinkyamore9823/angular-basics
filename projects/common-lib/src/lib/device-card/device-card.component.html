@@ -195,7 +195,7 @@
           }} <br /></span>
         <div *ngIf="one.deviceType == '47'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Facility Name</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.FACILITY_NAME_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.facilityName?one.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.facilityName?one.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -203,7 +203,7 @@
         </div>
         <div *ngIf="one.deviceType == '47'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Vehicle ID</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.VEHICLE_ID'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.vehicleId?one.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.vehicleId?one.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -212,7 +212,7 @@
         </div>
         <div *ngIf="one.deviceType == '47'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Device Position</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.DEVICE_POSITION_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.position?one.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.position?one.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -221,7 +221,7 @@
         <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
 
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.STATION_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.stationName?one.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)
            }}">{{one.hierarchy.stationName?one.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -229,7 +229,7 @@
         </div>
         <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Sub Station</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.SUB_STATION_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.subStationName?one.hierarchy.subStationName:
             ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.subStationName?one.hierarchy.subStationName:
@@ -238,7 +238,7 @@
         <div *ngIf="one.deviceType == '30'">
           <mat-divider style="padding-top: 7px;"></mat-divider>
 
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Station Device Position</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.STATION_DEVICE_POSITION_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.positionName?one.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.positionName?one.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -246,7 +246,7 @@
         </div>
         <div *ngIf="one.deviceType == '27'">
           <mat-divider style="padding-top: 7px;" *ngIf="one.deviceType == '27'"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Array</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.GATE_ARRAY_BOX'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.arrayName?one.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.arrayName?one.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -254,7 +254,7 @@
         </div>
         <div *ngIf="one.deviceType == '27'">
           <mat-divider style="padding-top: 7px;" *ngIf="one.deviceType == '27'"></mat-divider>
-          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Gate Position</label><br />
+          <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.GATE_POSITION'|translate}}</label><br />
           <span style="white-space: nowrap;
           text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.hierarchy.arrayPosition?one.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.hierarchy.arrayPosition?one.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)
@@ -262,7 +262,7 @@
         </div>
       </div>
         <div *ngIf="showVehicle">
-            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">Model</label><br />
+            <label style="font-weight: 100;font-size: 10px;font-family: 'Helvetica Neue';">{{'COMMON.MODEL'|translate}}</label><br />
             <span style="white-space: nowrap;
             text-overflow: ellipsis;overflow: hidden;font-family: 'Helvetica Neue';" title="{{one.tblVehicleModel ? one.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate)
             }}">{{one.tblVehicleModel ? one.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate)}}

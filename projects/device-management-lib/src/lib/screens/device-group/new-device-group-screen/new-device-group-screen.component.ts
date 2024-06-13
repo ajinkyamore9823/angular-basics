@@ -50,6 +50,10 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED';
   ACCESS_DENIED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED_MESSAGE';
   CREATE_NEW_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. CREATE_NEW_GROUP'
+  DEVICE_GROUP_CREATED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED'
+  NEW_GROUP_CREATED_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. NEW_GROUP_CREATED_SUCCESS'
+  FAILED_CREATE_DEVICE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. FAILED_CREATE_DEVICE_GROUP'
+  DEVICE_CREATION_FAILED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_CREATION_FAILED'
 
 
   isHierarchyDisabled = true;
@@ -602,12 +606,10 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     updated_select_devices_message = this.translateService.instant(this.SELECT_DEVICES_MESSAGE);
     const updated_device_group_name = this.translateService.instant(this.DEVICE_GROUP_NAME_ERROR);
     const updated_device_group_description = this.translateService.instant(this.DEVICE_GROUP_DESCRIPTION_ERROR);
-    const updated_device_group_created_title = this.translateService.instant(this.DEVICE_GROUP_CREATED_TITLE);
-    const updated_device_group_created_message = this.translateService.instant(this.DEVICE_GROUP_CREATED_MESSAGE);
-    const updated_device_group_creation_failed_title = this.translateService.instant(this.DEVICE_GROUP_CREATION_FAILED_TITLE);
-    const updated_device_group_creation_failed_message = this.translateService.instant(this.DEVICE_GROUP_CREATION_FAILED_MESSAGE);
-    const updated_access_denied = this.translateService.instant(this.ACCESS_DENIED);
-    const updated_access_denied_message = this.translateService.instant(this.ACCESS_DENIED_MESSAGE);
+    const updated_device_group_created = this.translateService.instant(this.DEVICE_GROUP_CREATED);
+    const updated_new_group_created_success = this.translateService.instant(this.NEW_GROUP_CREATED_SUCCESS);
+    const updated_failed_create_device_group = this.translateService.instant(this.FAILED_CREATE_DEVICE_GROUP);
+    const updated_device_creation_failed = this.translateService.instant(this.DEVICE_CREATION_FAILED);
 
 
 
@@ -704,22 +706,20 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             this.intercom.setPersist('selectedDevice', resp);
             // this.intercom.selectedDeviceGroup.next(resp);
             this.intercom.publish('selectedDeviceGroup', resp);
-            let title = "Device Group Created";
-            let desc = `New Device Group created successfully`;
 
-            this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_device_group_created, updated_new_group_created_success, TOASTER_TYPES.SUCCESS);
             this.onCancel();
           }, (err) => {
-            let title = "Failed to create Device Group";
-            let desc = `Device creation failed due to`;
+            let title = this.translateService.instant(this.FAILED_CREATE_DEVICE_GROUP);
+            let desc = this.translateService.instant(this.DEVICE_CREATION_FAILED);
             if (err?.error.detail) {
               desc = desc + `: "${err?.error?.detail}"`
             } else {
               desc = desc + `: "${err?.error?.message}"`
             }
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+              desc = this.translateService.instant(this.ACCESS_DENIED_MESSAGE);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

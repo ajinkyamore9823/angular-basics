@@ -6,6 +6,7 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 import { Subscription } from 'rxjs';
 import * as utils from './../../utility'
 import { EpsDataService } from '../../service/eps-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-eps-data-management',
@@ -13,6 +14,15 @@ import { EpsDataService } from '../../service/eps-data.service';
   styleUrls: ['./eps-data-management.component.scss']
 })
 export class EpsDataManagementComponent implements OnInit {
+
+  PLEASE_WAIT = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PLEASE_WAIT';
+  VEHICLE_DELETION_PROGRESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_DELETION_PROGRESS';
+  SUCCESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUCCESS';
+  VEHICLE_DELETED_SUCCESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_DELETED_SUCCESS';
+  VEHICLE_DELETION_FAILED = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_DELETION_FAILED';
+  VEHICLE_DELETION_FAILED_DUE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_DELETION_FAILED_DUE';
+  ACCESS_DENIED = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.NOT_HAVE_PERMISSION';
 
   searchSelectedModel: any;
   rows = [];
@@ -32,7 +42,8 @@ export class EpsDataManagementComponent implements OnInit {
   constructor(private router: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private epsDataService: EpsDataService) { }
+    private epsDataService: EpsDataService,
+    private translateService: TranslateService) { }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt")
@@ -59,10 +70,16 @@ export class EpsDataManagementComponent implements OnInit {
    * @param row comment for tslint
    */
   deleteDataSetRow(row: any) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_vehicle_deletion_progress = this.translateService.instant(this.VEHICLE_DELETION_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_vehicle_deleted_success = this.translateService.instant(this.VEHICLE_DELETED_SUCCESS);
+    
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Vehicle Deletion",
-        description: 'Are you sure to delete this Vehicle?',
+        title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_VEHICLE_DELETION",
+        description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_VEHICLE_DELETION_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -72,17 +89,17 @@ export class EpsDataManagementComponent implements OnInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Vehicle deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_vehicle_deletion_progress, TOASTER_TYPES.LOADING, 20);
         this.epsDataService.deleteVehicleUsingDELETE(row.vehicle_id).subscribe((resp: any) => {
-          let successMessage = 'Vehicle deleted successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_vehicle_deleted_success, TOASTER_TYPES.SUCCESS);
           this.getDataSets();
         }, (err) => {
-          let title = 'Vehicle Deletion Failed';
-          let desc = `Vehicle deletion failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.VEHICLE_DELETION_FAILED);
+          let desc = this.translateService.instant(this.VEHICLE_DELETION_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });

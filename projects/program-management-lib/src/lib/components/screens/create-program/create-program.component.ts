@@ -5,12 +5,26 @@ import { MatStepper } from '@angular/material/stepper';
 import { Router } from '@angular/router';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { CreateProgramDTO, ProgramDataResourceService } from 'api-lib';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-create-program',
   templateUrl: './create-program.component.html',
   styleUrls: ['./create-program.component.scss']
 })
 export class CreateProgramComponent implements OnInit {
+
+  PLEASE_FILL = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PLEASE_FILL';
+  FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.FILL_INFO_FOR';
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUCCESS';
+  PROGRAM_CREATED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_CREATED';
+  PROGRAM_FAILED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_FAILED';
+  PROGRAM_FAILED_DESC = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_FAILED_DESC';
+  ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ACCESS_DENIED';
+  DOSENT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOSENT_HAVE_PERMISSION';
+  EMAIL = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.EMAIL';
+  APPLICATION_NAME = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APPLICATION_NAME';
+  DESCRIPTION_FORM = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION_FORM';
+  LOCALS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.LOCALS';
 
   @ViewChild('stepper')  myStepper: MatStepper;
 
@@ -29,7 +43,8 @@ export class CreateProgramComponent implements OnInit {
     private _formBuilder: FormBuilder,
     private intercom: IntercomService,
     private dialog: MatDialog,
-    public programDataResourceService: ProgramDataResourceService
+    public programDataResourceService: ProgramDataResourceService,
+    private translateService: TranslateService
   ) {
     this.firstFormGroup = this._formBuilder.group({
       programName: ['', [Validators.required, Validators.maxLength(30), Validators.minLength(3)]],
@@ -49,19 +64,22 @@ export class CreateProgramComponent implements OnInit {
   }
 
   programDetailsFormValidation() {
+    const updated_please_fill =  this.translateService.instant(this.PLEASE_FILL);
+    const updated_fill_info_for =  this.translateService.instant(this.FILL_INFO_FOR);
+
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
-      let invalidField = 'email';
+      let invalidField = this.translateService.instant(this.EMAIL);
       if(!this.firstFormGroup.controls['programName'].value) {
-        invalidField = 'application name'
+        invalidField = this.translateService.instant(this.APPLICATION_NAME);
       } else if(!this.firstFormGroup.controls['email'].value) {
-        invalidField = 'email'
+        invalidField =  this.translateService.instant(this.EMAIL);
       } else if(!this.firstFormGroup.controls['description'].value) {
-        invalidField = 'description'
+        invalidField = this.translateService.instant(this.DESCRIPTION_FORM);
       } else if(!this.firstFormGroup.controls['locals'].value) {
-        invalidField = 'locals'
+        invalidField = this.translateService.instant(this.LOCALS);
       }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill, `${updated_fill_info_for} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
       let requestJSON: CreateProgramDTO | any;
@@ -76,10 +94,13 @@ export class CreateProgramComponent implements OnInit {
   }
 
   saveProgram(requestJSON) {
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_program_created =  this.translateService.instant(this.PROGRAM_CREATED);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm New Program Creation",
-        description: 'Do you want to proceed with Program Creation ?',
+        title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CONFIRM_PROGRAM_CREATION",
+        description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DO_U_WANT_PROCEED',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -91,15 +112,16 @@ export class CreateProgramComponent implements OnInit {
       if (d?.data === "success") {
         this.programDataResourceService.createProgramDataUsingPOST(requestJSON).subscribe(
           (resp: any) => {
-            let successMessage = resp.msg ? resp.msg : 'Program Created successfully. !';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.msg ? resp.msg : updated_program_created;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
             this.router.navigate(['/screens/program-management/programs']);
           }, (err) => {
-            let title = 'Program creation failed';
-            let desc = `Program creation failed due to "${err?.error?.detail}"`;
+            let errorDetail = err?.error?.detail||'undefined';
+            let title = this.translateService.instant(this.PROGRAM_FAILED);
+            let desc = this.translateService.instant(this.PROGRAM_FAILED_DESC, { errorDetail });
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+              desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           }

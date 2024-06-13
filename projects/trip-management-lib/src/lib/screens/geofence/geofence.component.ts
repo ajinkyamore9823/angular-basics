@@ -12,6 +12,7 @@ import { Utility } from '../../utility';
 import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqDTO';
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 declare var require: any
 const moment = require('moment-timezone');
 
@@ -54,6 +55,58 @@ declare let FullscreenControl;
   changeDetection: ChangeDetectionStrategy.Default
 })
 export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
+ 
+  GEOFENCE_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS';
+  VIOLATION_REPORT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_REPORT';
+  GEOFENCE_FETCH_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_FETCH_FAILED';
+  GEOFENCE_FETCH_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_FETCH_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NOT_HAVE_PERMISSION';
+  INVALID_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE';
+  SELECT_VALID_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SELECT_VALID_DATE';
+  PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PAST_DATE_SELECTED';
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT';
+  GEO_DELETION_PROGRESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_DELETION_PROGRESS';
+  SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SUCCESS';
+  GEO_DELETED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_DELETED_SUCCESS';
+  GEO_DELETION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_DELETION_FAILED';
+  GEO_DELETION_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_DELETION_FAILED_DUE';
+  GEO_UPDATION_PROGRESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.GEO_UPDATION_PROGRESS';
+  GEO_UPDATED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.GEO_UPDATED_SUCCESS';
+  ADDING_NEW_SCHEDULE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.ADDING_NEW_SCHEDULE';
+  SCHEDULE_ADDED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.SCHEDULE_ADDED_SUCCESS';
+  SCHEDULE_CREATION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.SCHEDULE_CREATION_FAILED';
+  SCHEDULE_CREATION_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.SCHEDULE_CREATION_FAILED_DUE';
+  GEOFENCE_ERROR = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_ERROR';
+  GEO_ID_MISSING = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ID_MISSING';
+  FILL_INFO_FOR = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR';
+  SELECT_FREQUENCY = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_FREQUENCY';
+  SELECT_END = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_END';
+  SELECT_START = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_START';
+  FILL_DURATION_HRS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_DURATION_HRS';
+  SELECT_TIMEZONE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_TIMEZONE';
+  FILL_INFO_FOR_RECIPIENTS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR_RECIPIENTS';
+  FILL_MISSING_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS';
+  FORM_VALIDATION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENTER_VALID_DATA';
+  SELECT_ASSET = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ASSET';
+  GEO_UNMAP_PROGRESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UNMAP_PROGRESS';
+  GEO_UNMAP_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UNMAP_SUCCESS';
+  GEO_UNMAP_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UNMAP_FAILED';
+  GEO_UNMAP_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UNMAP_FAILED_DUE';
+  MAP_ASSET_TO_GEOFENCE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MAP_ASSET_TO_GEOFENCE';
+  ASSET_MAPPED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ASSET_MAPPED';
+  GEO_ASSET_MAP_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ASSET_MAP_FAILED';
+  GEO_ASSET_MAP_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ASSET_MAP_FAILED_DUE';
+  USER_TO_GEO = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.USER_TO_GEO';
+  MAPPED_TO_GEOFENCE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MAPPED_TO_GEOFENCE';
+  GEO_USER_MAP_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_USER_MAP_FAILED';
+  GEO_USER_MAP_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_USER_MAP_FAILED_DUE';
+  REPORT_NOT_FOUND = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REPORT_NOT_FOUND';
+  TRY_AGAIN = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.TRY_AGAIN';
+  DO_U_WANT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DO_U_WANT';
+  GEOFENCE_CONFIRMATION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.GEOFENCE_CONFIRMATION';
+
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
   dataSource = VIOLATION_DATA;
@@ -216,7 +269,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   activeSlide: string = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS';
   activeScheduleSlide: string = 'Schedule Reports';
 
-  tabs: string[] = ['Geofence Details', 'Violation Report'];
+  tabs: string[] = [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT];
   scheduleTabs: string[] = ['Schedule Reports', 'Add New Schedule'];
   selectedGeofence: any = {};
 
@@ -398,7 +451,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     private geofenceUserMappingController: GeofenceUserMappingControllerService,
     public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
     public menuService : MenuService,
-    private userPermission:UserPermissionService) {
+    private userPermission:UserPermissionService,
+    private translateService:TranslateService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
   }
@@ -602,11 +656,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       }
     }, (err) => {
       this.setDefaultGeofenceDetails();
-      let title = 'GeoFence Fetch Failed';
-      let desc = `GeoFence details fetch failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.GEOFENCE_FETCH_FAILED);
+      let desc = this.translateService.instant(this.GEOFENCE_FETCH_FAILED_DUE, { errorDetail });
       if (err.status === 403) {
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
@@ -1074,8 +1129,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   checkDateRange() {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_valid_date = this.translateService.instant(this.SELECT_VALID_DATE);
+
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
-      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_select_valid_date, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;
@@ -1088,9 +1146,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   afterDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.translateService.instant(this.PAST_DATE_SELECTED);
+
     this.fromDate = date;
     if (this.fromDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid start date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_date_selected, TOASTER_TYPES.ERROR);
       this.fromDate = null;
       this.fromDateTimeEl.clearDateTime();
       return;
@@ -1109,9 +1170,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   afterDateSelected2(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.translateService.instant(this.PAST_DATE_SELECTED);
+
     this.toDate = date;
     if (this.toDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_date_selected, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;
@@ -1120,10 +1184,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   onGeofenceDelete(item: any) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_geo_deletion_progress = this.translateService.instant(this.GEO_DELETION_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_deleted_success = this.translateService.instant(this.GEO_DELETED_SUCCESS);
+    const updated_proceed_with_geofence_deletion = this.translateService.instant(this.DO_U_WANT, { geofenceName: item.geofenceBaseConfig.geofenceName });
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence Deletion",
-        description: 'Do you want to proceed with deletion of Geofence: ' + item.geofenceBaseConfig.geofenceName + ' ?',
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_DELETION",
+        description: updated_proceed_with_geofence_deletion,
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -1133,19 +1203,20 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Geofence deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_geo_deletion_progress, TOASTER_TYPES.LOADING, 20);
         this.geofenceConfigControllerService.deleteGeofenceConfigurationUsingDELETE(item.geofenceId).subscribe((resp: any) => {
           if (resp) {
-            let successMessage = resp.message ? resp.message : 'GeoFence deleted successfully !';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.message ? resp.message : updated_geo_deleted_success;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
             this.getAllGeofences();
           }
         }, (err) => {
-          let title = 'GeoFence Deletion Failed';
-          let desc = `GeoFence deletion failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.GEO_DELETION_FAILED);
+          let desc = this.translateService.instant(this.GEO_DELETION_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -1160,44 +1231,55 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   onSelectGeofenceStatus(item: any, event: MouseEvent) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_geo_updation_progress = this.translateService.instant(this.GEO_UPDATION_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_updated_success = this.translateService.instant(this.GEO_UPDATED_SUCCESS);
+
     event.preventDefault();
-    const successPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: "Confirm Geofence Updation",
-        description: `Do you want to ${this.isActive ? "Deactivate" : "Activate"} Geofence: ${item.geofenceBaseConfig.geofenceName} ?`,
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
-      disableClose: true
-    });
-    successPopup.afterClosed().subscribe((t) => {
-      if (t?.data === 'success') {
-        this.intercom.showToaster('Please wait', `Geofence updation is in progress !`, TOASTER_TYPES.LOADING, 20);
-        if (this.isActive) {
-          this.geofenceConfigControllerService.deactivateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
-            if (resp) {
-              let successMessage = resp.message ? resp.message : 'GeoFence updated successfully !';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-              this.isActive = false;
-              this.updateToggleStatus(item.geofenceId, this.isActive);
+    const action = this.isActive ? this.translateService.instant('DEACTIVATE') : this.translateService.instant('ACTIVATE');
+    const geofenceName = item.geofenceBaseConfig.geofenceName;
+
+    this.translateService.get(this.GEOFENCE_CONFIRMATION, { action, geofenceName }).subscribe((translatedMessage: string) => {
+        const successPopup = this.dialog.open(PopupComponent, {
+            data: {
+                title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_GEO_UPDATION",
+                description: translatedMessage,
+                progressTitle: '',
+                showLoading: false,
+                showCompleted: false,
+                showConfirm: true
+            },
+            disableClose: true
+        });
+
+        successPopup.afterClosed().subscribe((t) => {
+            if (t?.data === 'success') {
+                this.intercom.showToaster(updated_please_wait, updated_geo_updation_progress, TOASTER_TYPES.LOADING, 20);
+                if (this.isActive) {
+                    this.geofenceConfigControllerService.deactivateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
+                        if (resp) {
+                            let successMessage = resp.message ? resp.message : updated_geo_updated_success;
+                            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
+                            this.isActive = false;
+                            this.updateToggleStatus(item.geofenceId, this.isActive);
+                        }
+                    });
+                } else {
+                    this.geofenceConfigControllerService.activateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
+                        if (resp) {
+                            let successMessage = resp.message ? resp.message : updated_geo_updated_success;
+                            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
+                            this.isActive = true;
+                            this.updateToggleStatus(item.geofenceId, this.isActive);
+                        }
+                    });
+                }
             }
-          });
-        }
-        else {
-          this.geofenceConfigControllerService.activateGeofenceConfigurationUsingPUT(item.geofenceId).subscribe((resp: any) => {
-            if (resp) {
-              let successMessage = resp.message ? resp.message : 'GeoFence updated successfully !';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
-              this.isActive = true;
-              this.updateToggleStatus(item.geofenceId, this.isActive);
-            }
-          });
-        }
-      }
+        });
     });
-  }
+}
+
 
   updateToggleStatus(geofenceId, status) {
     this.listOptions.list.forEach(data => {
@@ -1226,24 +1308,38 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   saveScheduleDetails(requestBody) {
-    this.intercom.showToaster('Please wait', `Adding new schedule details !`, TOASTER_TYPES.LOADING, 20);
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_adding_new_schedule = this.translateService.instant(this.ADDING_NEW_SCHEDULE);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_schedule_added_success = this.translateService.instant(this.SCHEDULE_ADDED_SUCCESS);
+
+    this.intercom.showToaster(updated_please_wait, updated_adding_new_schedule, TOASTER_TYPES.LOADING, 20);
     this.scheduleControllerService.createScheduleUsingPOST(requestBody).subscribe((resp) => {
-      let successMessage = resp.message ? resp.message : 'Schedule added successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.message ? resp.message : updated_schedule_added_success;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       this.myNav.close();
       this.resetScheduleDetails();
     }, (err) => {
-      let title = 'Schedule creation failed';
-      let desc = `Schedule creation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+        let title = this.translateService.instant(this.SCHEDULE_CREATION_FAILED);
+        let desc = this.translateService.instant(this.SCHEDULE_CREATION_FAILED_DUE, { errorDetail });
       if (err.status === 403) {
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
   }
 
   createSchedule() {
+    const updated_geofence_error = this.translateService.instant(this.GEOFENCE_ERROR);
+    const updated_geo_id_missing = this.translateService.instant(this.GEO_ID_MISSING);
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_form_validation_failed = this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_select_start = this.translateService.instant(this.SELECT_START);
+    const updated_select_end = this.translateService.instant(this.SELECT_END);
+
     const scheduleName = this.scheduleFormGroup.get('scheduleName').value;
     const email = this.scheduleFormGroup.get('recipient').value;
     const mobile = this.scheduleFormGroup.get('mobile').value;
@@ -1259,27 +1355,27 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       let invalidField = '';
 
       if (!this.selectedGeofence.geofenceId) {
-        this.intercom.showToaster('Geofence error', `GeoFence Id missing ! Please select geofence.`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_geofence_error, updated_geo_id_missing, TOASTER_TYPES.ERROR);
         return;
       }
       if (!scheduleName) {
-        invalidField = 'Please fill information for schedule name';
+        invalidField = this.translateService.instant(this.FILL_INFO_FOR);
       } else if (!this.selectedFrequencyOption) {
-        invalidField = 'Please select frequency';
+        invalidField = this.translateService.instant(this.SELECT_FREQUENCY);
       } else if (!this.fromDate || !this.toDate) {
-        invalidField = this.fromDate ? 'Please select End Date' : 'Please select Start Date';
+        invalidField = this.fromDate ? updated_select_end : updated_select_start;
       } else if (!durationHours) {
-        invalidField = 'Please fill duration hours';
+        invalidField = this.translateService.instant(this.FILL_DURATION_HRS);
       } else if (!this.selectedTimezoneOption) {
-        invalidField = 'Please select timezone';
+        invalidField = this.translateService.instant(this.SELECT_TIMEZONE);
       } else if (!email) {
-        invalidField = 'Please fill information for recipients';
+        invalidField = this.translateService.instant(this.FILL_INFO_FOR_RECIPIENTS);
       }
-      this.intercom.showToaster('Please fill missing details', invalidField, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, invalidField, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.scheduleFormGroup.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
     const startDate = moment(this.fromDate).format('YYYY-MM-DD HH:mm:ss');
@@ -1411,26 +1507,37 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.onSelectVehicle(vehicle)
   }
   performVehicleAssetMapping() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);
+
     if (this.selectedVehicles.length === 0) {
-      this.intercom.showToaster('Please fill missing details', `Please select assets for mapping to respective geofence`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset, TOASTER_TYPES.ERROR);
       return;
     } else {
       this.vehicleAssetMapping();
     }
   }
   performVehicleAssetUnMapping() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);
+
     if (this.selectedVehicles.length === 0) {
-      this.intercom.showToaster('Please fill missing details', `Please select assets for mapping to respective geoFence`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset, TOASTER_TYPES.ERROR);
       return;
     } else {
       this.vehicleAssetUnMapping();
     }
   }
   vehicleAssetUnMapping() {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_geo_unmap_progress = this.translateService.instant(this.GEO_UNMAP_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_unmap_success = this.translateService.instant(this.GEO_UNMAP_SUCCESS);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence asset UnMapping",
-        description: 'Do you want to proceed with Geofence asset UnMapping ?',
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -1440,7 +1547,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Geofence asset UnMapping progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_geo_unmap_progress, TOASTER_TYPES.LOADING, 20);
 
         const deleteAssetMappingsReqDTO: DeleteAssetMappingsReqDTO = {
           assetIds: [],
@@ -1464,15 +1571,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           if (resp) {
             this.clearAllSelectedVehicles();
             this.getAllAssetmappings();
-            let successMessage = resp.message ? resp.message : 'GeoFence asset UnMapping successfully !';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.message ? resp.message : updated_geo_unmap_success;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
           }
         }, (err) => {
-          let title = 'GeoFence asset UnMapping Failed';
-          let desc = `GeoFence asset UnMapping failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.GEO_UNMAP_FAILED);
+          let desc = this.translateService.instant(this.GEO_UNMAP_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -1488,10 +1596,15 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.filteredVehicles = [];
   }
   vehicleAssetMapping() {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_map_asset_to_geofence = this.translateService.instant(this.MAP_ASSET_TO_GEOFENCE);
+    const updated_asset_mapped = this.translateService.instant(this.ASSET_MAPPED);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence asset Mapping",
-        description: 'Do you want to proceed with Geofence asset Mapping ?',
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -1501,7 +1614,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Mapping asset to geofence !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_map_asset_to_geofence, TOASTER_TYPES.LOADING, 20);
         const geofenceAssetMapppingReqDTO: GeofenceAssetMapppingReqDTO = {
           assetIds: [],
           assetTypeName: 'VEHICLE',
@@ -1520,15 +1633,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           if (resp) {
             this.clearAllSelectedVehicles();
             this.getAllAssetmappings()
-            let successMessage = resp.msg ? resp.msg : 'Assets are mapped to respective geofence. !';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
           }
         }, (err) => {
-          let title = 'GeoFence asset mapping failed';
-          let desc = `GeoFence asset mapping failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.GEO_ASSET_MAP_FAILED);
+          let desc = this.translateService.instant(this.GEO_ASSET_MAP_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         })
@@ -1581,10 +1695,15 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     })
   }
   addUser(user) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_user_to_geo = this.translateService.instant(this.USER_TO_GEO);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_mapped_to_geofence = this.translateService.instant(this.MAPPED_TO_GEOFENCE);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence User Mapping",
-        description: 'Do you want to proceed with Geofence User Mapping ?',
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_GEOFENCE_USER",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_GEOFENCE_USER_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -1594,7 +1713,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Mapping User to geofence !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_user_to_geo, TOASTER_TYPES.LOADING, 20);
         const geofenceUserMappingReqDTO: GeofenceUserMappingReqDTO = {
           usersIds: [this.selectedUser.userId],
           geofenceId: this.selectedGeofence.geofenceId
@@ -1603,16 +1722,17 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         this.geofenceUserMappingController.createGeofenceUserMappingUsingPOST(geofenceUserMappingReqDTO).subscribe((resp) => {
           if (resp) {
             this.onRowsChange();
-            let successMessage = resp.msg ? resp.msg : 'User are mapped to respective geofence';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.msg ? resp.msg : updated_mapped_to_geofence;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
 
           }
         }, (err) => {
-          let title = 'GeoFence User mapping failed';
-          let desc = `GeoFence User mapping failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.GEO_USER_MAP_FAILED);
+          let desc = this.translateService.instant(this.GEO_USER_MAP_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         })
@@ -1634,6 +1754,9 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   downloadReport(event: any) {
+    const updated_report_not_found = this.translateService.instant(this.REPORT_NOT_FOUND);
+    const updated_try_again = this.translateService.instant(this.TRY_AGAIN);
+
     this.geofenceReportGeneratorControllerService.downloadPdfReportUsingGET(event.violationReportId).subscribe((response: any) => {
       // Create a download link and trigger the download
       const downloadLink = document.createElement('a');
@@ -1641,7 +1764,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       downloadLink.download = `${event.reportName}.pdf`; // Specify a filename for the downloaded file
       downloadLink.click();
     }, error => {
-      this.intercom.showToaster('Report Not Found', ' Please try again later.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_report_not_found, updated_try_again, TOASTER_TYPES.ERROR);
     });
   }
 

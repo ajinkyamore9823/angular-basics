@@ -55,7 +55,7 @@
             (afterTabSelected)="afterTabSelected($event)"></tabs>
     </div>
     <div *ngIf="geoFenceList.length!=0" class="tab-container" style="background-color: #1e232700;">
-        <ng-container *ngIf="(activeSlide | translate) == ('Geofence Details' | translate)">
+        <ng-container *ngIf="activeSlide == GEOFENCE_DETAILS">
             <div id="geofencedetails" style="background: #202C33; border-radius: 8px; padding: 0px 12px;">
                 <div class="row" style="border-bottom: .2px solid #4e5458;">
                     <div class="col-md-4" style="border-right: 1px solid #4E5458;">
@@ -259,7 +259,7 @@
                 </div>
             </div>
         </ng-container>
-        <ng-container *ngIf="(activeSlide | translate) == ('Violation Report' | translate)">
+        <ng-container *ngIf="activeSlide == VIOLATION_REPORT">
             <div *ngIf="geoFenceList.length!=0">
             <div class="report-title-container">
                 <p style="font-size: 16px;">{{violationReportSummary.length}} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_REPORTS_GENERATED' | translate}}</p>

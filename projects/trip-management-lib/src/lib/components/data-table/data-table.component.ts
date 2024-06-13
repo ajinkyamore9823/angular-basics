@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterEvent } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { TblScheduleControllerService, GeofenceUserMappingControllerService } from 'api-lib';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
@@ -12,6 +13,23 @@ import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 })
 export class DataTableComponent implements OnInit {
+
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT';
+  SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SUCCESS';
+  UNMAPIING_USER_GEO = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.UNMAPIING_USER_GEO';
+  USER_UNMAPPED_TO_GEO = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.USER_UNMAPPED_TO_GEO';
+  GEO_USER_UNMAP_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_USER_UNMAP_FAILED';
+  GEO_USER_UNMAP_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEO_USER_UNMAP_FAILED_DUE';
+  SCHEDULE_DELETION_PROGRESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_DELETION_PROGRESS';
+  SCHEDULE_DELETED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_DELETED_SUCCESS';
+  SCHEDULE_DELETION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_DELETION_FAILED';
+  SCHEDULE_DELETION_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_DELETION_FAILED_DUE';
+  SCHEDULE_UPDATION_PROGRESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_UPDATION_PROGRESS';
+  SCHEDULE_DEACTIVATED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_DEACTIVATED_SUCCESS';
+  SCHEDULE_ACTIVATED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_ACTIVATED_SUCCESS';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NOT_HAVE_PERMISSION';
+
 
   @Input() public rows = [];
   @Input() public selected = [];
@@ -65,8 +83,8 @@ export class DataTableComponent implements OnInit {
     private dialog: MatDialog,
     private intercom: IntercomService,
     private tblScheduleControllerService:TblScheduleControllerService,
-    private geofenceUserMappingController:GeofenceUserMappingControllerService
-
+    private geofenceUserMappingController:GeofenceUserMappingControllerService,
+    private translateService: TranslateService
 
   ) { }
 
@@ -127,13 +145,17 @@ export class DataTableComponent implements OnInit {
     })
   }
   deleteUser(event: any) {
-    
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_unmapping_user_to_geo = this.translateService.instant (this.UNMAPIING_USER_GEO);
+    const updated_success = this.translateService.instant (this.SUCCESS);
+    const updated_user_unmapped_to_geo = this.translateService.instant (this.USER_UNMAPPED_TO_GEO);
+
     // const userId = event.id; 
     // Perform the deletion operation using the userId
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence User Mapping",
-        description: 'Do you want to proceed with Geofence User UnMapping:'+event.username+'? ' ,
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_USER_MAPPING",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_USER_MAPPING_DESC'+event.username+'? ' ,
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -143,20 +165,21 @@ export class DataTableComponent implements OnInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if(d?.data === "success"){
-    this.intercom.showToaster('Please wait', `UnMapping User to geofence !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_unmapping_user_to_geo, TOASTER_TYPES.LOADING, 20);
      
     this.geofenceUserMappingController.deleteGeofenceUserMappingByUserIdUsingDELETE(event.geofenceId,event.userId).subscribe((resp) => {
       if(resp) {
         this.rowsChange.emit();
-      let successMessage = resp.msg ? resp.msg : 'User are Unmapped to respective geofence !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.msg ? resp.msg : updated_user_unmapped_to_geo;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
        } 
     }, (err) => {
-      let title = 'GeoFence User Unmapping failed';
-      let desc = `GeoFence User Unmapping failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.GEO_USER_UNMAP_FAILED);
+      let desc = this.translateService.instant(this.GEO_USER_UNMAP_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
@@ -203,10 +226,15 @@ export class DataTableComponent implements OnInit {
 
 
   onDelete(event: any) {
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_schedule_deletion_progress = this.translateService.instant (this.SCHEDULE_DELETION_PROGRESS);
+    const updated_sucess = this.translateService.instant (this.SUCCESS);
+    const updated_schedule_deleted_success = this.translateService.instant (this.SCHEDULE_DELETED_SUCCESS);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Schedule Deletion",
-        description: 'Do you want to proceed with deletion of Schedule: '+event.scheduleName+' ?',
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION_DESC'+event.scheduleName+' ?',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -216,20 +244,21 @@ export class DataTableComponent implements OnInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Schedule deletion in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_schedule_deletion_progress, TOASTER_TYPES.LOADING, 20);
         this.tblScheduleControllerService.deleteScheduleUsingDELETE(event.scheduleId).subscribe((resp: any) => {
           if(resp) {
             this.rowsChange.emit();
-            let successMessage = resp.message ? resp.message : 'Schedule deleted successfully !';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            let successMessage = resp.message ? resp.message : updated_schedule_deleted_success;
+            this.intercom.showToaster(updated_sucess, successMessage, TOASTER_TYPES.SUCCESS);
           }
         }, 
         (err) => {
-          let title = 'Schedule Deletion Failed';
-          let desc = `Schedule deletion failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.SCHEDULE_DELETION_FAILED);
+          let desc = this.translateService.instant(this.SCHEDULE_DELETION_FAILED_DUE, { errorDetail });
           if(err.status === 403){
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -244,14 +273,20 @@ export class DataTableComponent implements OnInit {
     event.preventDefault();
   }
   scheduleStatus(item:any, event: any) {
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_schedule_updation_progress = this.translateService.instant (this.SCHEDULE_UPDATION_PROGRESS);
+    const updated_success = this.translateService.instant (this.SUCCESS);
+    const updated_schedule_deactivated_success = this.translateService.instant (this.SCHEDULE_DEACTIVATED_SUCCESS);
+    const updated_schedule_activated_success = this.translateService.instant (this.SCHEDULE_ACTIVATED_SUCCESS);
+
     event.preventDefault();
-    this.intercom.showToaster('Please wait', `Schedule updation in progress !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_schedule_updation_progress, TOASTER_TYPES.LOADING, 20);
     if(item.status === 'ACTIVE') {
       this.tblScheduleControllerService.deactivateScheduleUsingPUT(item.scheduleId).subscribe((resp: any) => {
       if(resp) {
         this.rowsChange.emit();
-        let successMessage = resp.message ? resp.message : 'Schedule deactivated successfully !';
-        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        let successMessage = resp.message ? resp.message : updated_schedule_deactivated_success;
+        this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
         }
       });
     }
@@ -259,8 +294,8 @@ export class DataTableComponent implements OnInit {
       this.tblScheduleControllerService.activateScheduleUsingPUT(item.scheduleId).subscribe((resp: any) => {
       if(resp) {
         this.rowsChange.emit();
-        let successMessage = resp.message ? resp.message : 'Schedule activated successfully !';
-        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        let successMessage = resp.message ? resp.message : updated_schedule_activated_success;
+        this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       }
       });
     }

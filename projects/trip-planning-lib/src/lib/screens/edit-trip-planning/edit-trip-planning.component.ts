@@ -27,6 +27,12 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   VEHICLE_UNMAP_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_SUCCESS';
   DRIVER_CHANGE_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_CHANGE_PROGRESS';
   CHANGED_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGED_SUCCESS';
+  VEHICLE_UNMAP_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED';
+  VEHICLE_UNMAP_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NOT_HAVE_PERMISSION';
+  CHANGE_DRIVER_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED';
+  CHANGE_DRIVER_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED_DUE';
 
 
   public mainContentOptions = {
@@ -204,11 +210,12 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
           this.intercom.showToaster(updated_success, updated_vehicle_unmap_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
         }, (err) => {
-          let title = 'Vehicle unmap Failed';
-          let desc = `vehicle unmap failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.VEHICLE_UNMAP_FAILED);
+          let desc = this.translateService.instant(this.VEHICLE_UNMAP_FAILED_DUE, { errorDetail }); 
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -250,11 +257,12 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
           this.enableUpdateButton = false;
 
         }, (err) => {
-          let title = 'Change driver Failed';
-          let desc = `Change driver failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.CHANGE_DRIVER_FAILED);
+          let desc = this.translateService.instant(this.CHANGE_DRIVER_FAILED_DUE, { errorDetail }); 
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         })

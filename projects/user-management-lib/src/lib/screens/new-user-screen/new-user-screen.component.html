@@ -84,7 +84,7 @@
             <label for="first_name">{{ 'USER_MANAGEMENT.NEW_USER.ROLE' | translate}}<span style="color: red;margin-left: 5px; font-size: 20px;">*</span></label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input  id="password_input" style="border-right: none;" formControlName="userRoles"
-                class="form-control" type="text" placeholder="Select User Role" autocomplete="off" >
+                class="form-control" type="text" placeholder="{{'USER_MANAGEMENT.NEW_USER.SELECT_USER_ROLE'|translate}}" autocomplete="off" >
               <div class="input-group-append" >
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -105,7 +105,7 @@
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input  id="selectedCustomers" style="border-right: none;"
                 formControlName="selectedCustomers" class="form-control" type="text" autocomplete="off"
-                placeholder="Select Customers">
+                placeholder="{{'USER_MANAGEMENT.NEW_USER.SELECT_CUSTOMERS'|translate}}">
               <div class="input-group-append" >
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

@@ -38,9 +38,9 @@
       <div>
         <form class="login-form">
           <mat-form-field>
-            <label for="selectCommand" class="form-label">Select Command</label>
+            <label for="selectCommand" class="form-label">{{'COMMON.SELECT_COMMAND'|translate}}</label>
             <input matInput style="cursor: none;" id="selectCommand" type="text" class="form-control"
-              name="select command" placeholder="Select Command" disabled [(ngModel)]="executeCommandData.command"
+              name="select command" placeholder="{{'COMMON.SELECT_COMMAND'|translate}}" disabled [(ngModel)]="executeCommandData.command"
               id="command" autocomplete="off">
           </mat-form-field>
           <br>
@@ -51,7 +51,7 @@
                 {{one}}
               </mat-option>
             </mat-select> -->
-            <label for="hc" class="form-label">Hardware Component</label>
+            <label for="hc" class="form-label">{{'COMMON.HARDWARE_COMPONENT'|translate}}</label>
             <select style="background-color: transparent;
     color: white;" id="hc" name="hc" class="form-control" [(ngModel)]="executeCommandData.hardwareComponent">
               <option *ngFor="let one of hardwareComponents" [value]="one">{{one}}</option>
@@ -59,9 +59,9 @@
           </mat-form-field>
           <br>
           <mat-form-field>
-            <label for="id" class="form-label">Command ID</label>
+            <label for="id" class="form-label">{{'COMMON.COMMAND_ID'|translate}}</label>
 
-            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="Command ID"
+            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="{{'COMMON.COMMAND_ID'|translate}}"
               [(ngModel)]="executeCommandData.id" id="commandId">
           </mat-form-field>
         </form>

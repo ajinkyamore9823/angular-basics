@@ -23,8 +23,14 @@ export class EditVehicleMonitoringComponent implements OnInit {
   FILL_INFO_FOR = 'COMMON.FILL_INFO_FOR';
   FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
   ENTER_VALID_DATA = 'COMMON.ENTER_VALID_DATA';
+  VEHICLE_DETAILS_UPDATED = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.VEHICLE_DETAILS_UPDATED';
+  VEHICLE_DETAILS_UPDATE_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.VEHICLE_DETAILS_UPDATE_SUCCESS';
+  FAILED_UPDATE_VEHICLE_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FAILED_UPDATE_VEHICLE_DETAILS';
+  FAILED_UPDATE_VEHICLE_DETAILS_DESC = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FAILED_UPDATE_VEHICLE_DETAILS_DESC';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.NOT_HAVE_PERMISSION';
+  UPDATE_VEHICLE_FAILED_DUE_TO = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.UPDATE_VEHICLE_FAILED_DUE_TO';
 
-  
   licenceNo: string;
   friendlyName: string;
   
@@ -74,6 +80,8 @@ export class EditVehicleMonitoringComponent implements OnInit {
     const updated_fill_info_for = this.translateService.instant(this.FILL_INFO_FOR);
     const updated_form_validation_failed = this.translateService.instant(this.FORM_VALIDATION_FAILED);
     const updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_vehicle_details_updated = this.translateService.instant(this.VEHICLE_DETAILS_UPDATED);
+    const updated_vehicle_details_update_success = this.translateService.instant(this.VEHICLE_DETAILS_UPDATE_SUCCESS);
 
     this.updateData.licenceNo = this.getformControls().licenceNo.value;
     this.updateData.friendlyName = this.getformControls().friendlyName.value;
@@ -115,23 +123,22 @@ export class EditVehicleMonitoringComponent implements OnInit {
       }
           this.trackVehicleControllerService.updateVehicleAdtnlDetailsUsingPUT(params,this.selectedVehicle.vin).subscribe((resp) => {
           this.intercom.publish('selectedVehicle', resp);
-          let title = "Vehicle Details Updated";
-          let desc = `Vehicle Details Updated Successfully`;
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_vehicle_details_updated, updated_vehicle_details_update_success, TOASTER_TYPES.SUCCESS);
           this.onCancel();
           },
           (err)=>{
+              let errorDetail = err?.error?.message||'undefined';
+              let desc = this.translateService.instant(this.UPDATE_VEHICLE_FAILED_DUE_TO, { errorDetail });
               let title = err?.error?.status;
-              let desc = `Update vehicle failed due to "${err?.error?.message}"`;
               if(err.status === 404){
                 this.intercom.showToaster(updated_error, updated_vehicle_id_not_found, TOASTER_TYPES.ERROR);
               }
               if(err.status === 403){
-                title = "Access Denied"
-                desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+                title = this.translateService.instant(this.ACCESS_DENIED);
+                desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
               }if(err.status === 417){
-                title = "Failed to update vehicle details";
-                desc = "The vehicle  is currently being used for onboarded devices."
+                title = this.translateService.instant(this.FAILED_UPDATE_VEHICLE_DETAILS);
+                desc = this.translateService.instant(this.FAILED_UPDATE_VEHICLE_DETAILS_DESC);
               }
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

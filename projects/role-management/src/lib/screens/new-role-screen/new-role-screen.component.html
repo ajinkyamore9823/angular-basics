@@ -9,13 +9,13 @@
             <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';" >{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_NAME' | translate}}<span style="color: red;">*</span></label>
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
-              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              formControlName="roleInput" placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.ENTER_NEW_ROLE' | translate }}" id="role_name" class="form-control"
               type="text" autocomplete="off">
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
-              {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
+              {{ 'ROLE_MANAGEMENT.EDIT_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
             </small>
             <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleExistsError">
-              {{ 'ROLE_MANAGEMENT.CREATE_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
+              {{ 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_NAME_EXISTS' | translate }}
             </small>
             &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
@@ -35,7 +35,7 @@
             <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">{{'ROLE_MANAGEMENT.CREATE_ROLE.DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES' | translate}}
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
+              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.EXISTING_ROLES' | translate }}" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

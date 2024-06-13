@@ -1,4 +1,4 @@
-<base-layout pageTitle="Program Management" breadcrumb="Program Management >  View My Programs">
+<base-layout pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.PROGRAM_MANAGEMENT'| translate}}" breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.VIEW_MY_BREADCRUMB'| translate}}">
   <div class="container-fluid py-4 px-5">
     <div class="py-3">
       <div class="style blue-background">
@@ -9,12 +9,12 @@
               <div class="row-sb p-3  vcenter">
                 <div class="row">
                   <div class="join-text">
-                    My Programs
+                    {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.MY_PROGRAMS'| translate}}
                   </div>
                 </div>
 
                 <div class="search-wrapper mt-3">
-                  <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
+                  <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="searchQuery"
                     (ngModelChange)="applySearch()">
                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                 </div>
@@ -37,11 +37,11 @@
                     </mat-card-footer>
                   </mat-card> -->
                   <div class="view-all-btn blue-btn" *ngIf="showBackCard" >
-                    <button mat-raised-button  (click)="handleBackCardClick()">BACK</button>
+                    <button mat-raised-button  (click)="handleBackCardClick()">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.BACK'| translate}}</button>
                   </div>
                 </div>
                 <div *ngIf="programs.length === 0 && apiCompleted">
-                  <div class="result-not-found">Result not found</div>
+                  <div class="result-not-found">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.RESULT_NOT_FOUND'| translate}}</div>
                 </div>
 
                 <div class="px-3" style="margin-top: 60px;" *ngIf="PAGES > 1">

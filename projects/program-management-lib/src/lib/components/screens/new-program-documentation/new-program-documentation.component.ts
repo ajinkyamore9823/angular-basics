@@ -8,6 +8,7 @@ import { BinaryFileReqDTO, BinaryFileUploadRespDTO, ProgramDataResourceService, 
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { catchError } from 'rxjs/operators';
 import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-new-program-documentation',
@@ -15,6 +16,27 @@ import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.com
   styleUrls: ['./new-program-documentation.component.scss']
 })
 export class NewProgramDocumentationComponent implements OnInit {
+
+  PLEASE_FILL_DETAILS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS';
+  PLEASE_FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR';
+  UPLOAD_DOC_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.UPLOAD_DOC_FILE';
+  FAILED_TO_UPLOAD_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FAILED_TO_UPLOAD_FILE';
+  NOT_POSSIBLE_TO_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.NOT_POSSIBLE_TO_UPLOAD';
+  FILE_PRESENT = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FILE_PRESENT';
+  FAILED_FILE_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FAILED_FILE_UPLOAD';
+  THERE_WAS_ERROR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.THERE_WAS_ERROR';
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.SUCCESS';
+  DOCUMENT_CREATED_SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_CREATED_SUCCESS';
+  DOCUMENT_CREATION_FAILED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_CREATION_FAILED';
+  DOC_CREATION_FAILED_DUE_TO = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOC_CREATION_FAILED_DUE_TO';
+  ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.NOT_HAVE_PERMISSION';
+  SUPPORT_EMAIL = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.SUPPORT_EMAIL';
+  DOCUMENT_NAME = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_NAME';
+  DOCUMENT_VERSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_VERSION';
+  DESCRIPTION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DESCRIPTION';
+  AUTHOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.AUTHOR';
+
 
   @ViewChild('stepper') public myStepper: MatStepper;
 
@@ -27,6 +49,7 @@ export class NewProgramDocumentationComponent implements OnInit {
     public httpClient: HttpClient,
     public programDataResourceService: ProgramDataResourceService,
     private route: ActivatedRoute,
+    private translateService: TranslateService
   ) {
 
     this.route.queryParams
@@ -98,22 +121,26 @@ export class NewProgramDocumentationComponent implements OnInit {
   }
 
   documentDetailsFormValidation() {
+    const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_please_fill_info_for = this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+    const updated_upload_doc_file = this.translateService.instant(this.UPLOAD_DOC_FILE);
+
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
-      let invalidField = 'support email';
+      let invalidField = this.translateService.instant(this.SUPPORT_EMAIL);
       if(!this.firstFormGroup.controls['documentName'].value) {
-        invalidField = 'document name'
+        invalidField = this.translateService.instant(this.DOCUMENT_NAME);
       } else if(!this.firstFormGroup.controls['documentVersion'].value) {
-        invalidField = 'document version'
+        invalidField = this.translateService.instant(this.DOCUMENT_VERSION);
       } else if(!this.firstFormGroup.controls['description'].value) {
-        invalidField = 'description'
+        invalidField = this.translateService.instant(this.DESCRIPTION);
       } else if(!this.firstFormGroup.controls['author_name'].value) {
-        invalidField = 'author '
+        invalidField = this.translateService.instant(this.AUTHOR);
       }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else if(!this.uploadedFileName) {
-      this.intercom.showToaster('Please fill missing details', `Please upload document file`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_upload_doc_file, TOASTER_TYPES.ERROR);
       return;
     }else {
       this.uploadDocumentFile();
@@ -150,10 +177,16 @@ export class NewProgramDocumentationComponent implements OnInit {
   // }
 
   uploadDocumentFile() {
+    const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
+    const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
+    const updated_file_present = this.translateService.instant(this.FILE_PRESENT);
+    const updated_failed_file_upload= this.translateService.instant(this.FAILED_FILE_UPLOAD);
+    const updated_there_was_error = this.translateService.instant(this.THERE_WAS_ERROR);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm New Program Document Creation",
-        description: 'Do you want to proceed with Document Creation ?',
+        title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.CONFIRM_DOC_CREATION",
+        description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.CONFIRM_DOC_CREATION_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -174,7 +207,7 @@ export class NewProgramDocumentationComponent implements OnInit {
         };
         const successDialogRef = this.dialog.open(UploadPopupComponent, {
           data: {
-            title: 'Success',
+            title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.SUCCESS',
             fileName: this.documentFile.name,
             progressTitle: '',
             showLoading: false,
@@ -212,17 +245,17 @@ export class NewProgramDocumentationComponent implements OnInit {
                   this.createDocument(uploadReq);
                 },
                 (error => {
-                  this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+                  this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
                 })
               );
             } else if (x.status == 208) {
-              this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_to_upload_file, updated_file_present, TOASTER_TYPES.ERROR);
             } else {
-              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
             }
           },
           (error => {
-            this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+            this.intercom.showToaster(updated_failed_file_upload, updated_there_was_error, TOASTER_TYPES.ERROR);
           })
         );
       } else {
@@ -232,19 +265,27 @@ export class NewProgramDocumentationComponent implements OnInit {
   }
 
   createDocument(uploadReq: any){
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_document_created_success = this.translateService.instant(this.DOCUMENT_CREATED_SUCCESS);
+    const updated_document_creation_failed = this.translateService.instant(this.DOCUMENT_CREATION_FAILED);
+    const updated_doc_creation_failed_due_to = this.translateService.instant(this.DOC_CREATION_FAILED_DUE_TO);
+    const updated_access_denied = this.translateService.instant(this.ACCESS_DENIED);
+    const updated_not_have_permission= this.translateService.instant(this.NOT_HAVE_PERMISSION);
+
     this.programDataResourceService.createDocumentDataUsingPOST(uploadReq).subscribe(
       (data: any) => {
 
-        let successMessage = data.msg ? data.msg : 'Document Created successfully. !';
-        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        let successMessage = data.msg ? data.msg :updated_document_created_success;
+        this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
         const reqData = { programId: this.data.programId, programName: this.data.programName };
         this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
       }, (err) => {
-        let title = 'Program Document Creation Failed';
-        let desc = `Program Document Creation Failed due to "${err?.error?.detail}"`;
+        let errorDetail = err?.error?.detail||'undefined';
+        let title = this.translateService.instant(this.DOCUMENT_CREATION_FAILED);
+        let desc = this.translateService.instant(this.DOC_CREATION_FAILED_DUE_TO, { errorDetail });
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
         this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       }

@@ -2,7 +2,7 @@
   <div class="container-fluid py-4 px-4">
     <creation-content-area [contentOptions]="contentOptions" id="setWdt">
       <div class="row-vc pt-4 px-4">
-        <div *ngIf="(activeTab | translate) === ('Package Repositories' | translate)">
+        <div *ngIf="activeTab === PACKAGE_REPOSITORIES">
           <div style="
               position: absolute;
               justify-content: left;
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <div *ngIf="activeTab === 'Devices'">
+        <div *ngIf="activeTab === DEVICES">
           <!-- <div style="position: absolute;justify-content: left;    background-color: #344754;
                         padding-left: 10px;
                         padding-right: 10px;
@@ -55,7 +55,7 @@
 
        
         
-        <div *ngIf="(activeTab| translate) === ('Campaign'| translate)">
+        <div *ngIf="activeTab === CAMPAIGN">
           <!-- <lib-create-software-campaign [packageData]="data?.packageData"
            [deviceCount]="deviceCount" [campaignData]="campaignData">
           </lib-create-software-campaign> -->
@@ -68,7 +68,7 @@
         </app-scrollabel-tabs>
       </div>
       
-      <div *ngIf="(activeTab | translate)=== ('Campaign'| translate)" 
+      <div *ngIf="activeTab === CAMPAIGN"
         style="width: calc(100% - 40px); overflow: auto; margin: 20px; padding-bottom: 2.5rem!important;">
         <div class="container-fluid py-4 px-5">
           <!-- Content for the Campaign tab component -->
@@ -80,13 +80,13 @@
         </div>
       </div>
 
-      <div *ngIf="(activeTab | translate) === ('Package Repositories'| translate)">
+      <div *ngIf="activeTab === PACKAGE_REPOSITORIES">
         <div class="">
           <div style="position: relative">
             <div class="py-3">
               <div style="border-radius: 8px; margin: 1em; overflow: auto">
                 <h3 *ngIf="isLoading" class="p-1 px-5" style="align-content: center">
-                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT, CURRENTLY_FETCHING_SOFTWARE_PACKAGES_FROM_THE_SERVER' | translate}}.
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                 </h3>
                 <lib-config-table (packageSelectedEvent)="packageSelectedEvent($event)"
                   [dataSource]="packageDataSource.data[CURR_PAGE - 1]" [forNewCampaign]="true" [forSoftware]="false"
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <div *ngIf="(activeTab | translate)=== ('Devices'| translate)">
+      <div *ngIf="activeTab === DEVICES">
         <div class="">
           <div style="position: relative">
             <div class="py-3">
@@ -143,7 +143,7 @@
                     max-height: 77%;
                     overflow-y: scroll;
                   ">
-                    <div *ngIf="(selectedDevice | translate) === ('Devices'| translate)" style="
+                   <div *ngIf="selectedDevice === DEVICES" style="
                         border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
                       " class="p-3">
                       <div style="
@@ -182,7 +182,7 @@
 
                      </app-select-search> -->
                     </div>
-                    <div *ngIf="(selectedDevice | translate) === ('Devices' | translate)">
+                    <div *ngIf="selectedDevice === DEVICES">
                       <div style="
                           border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
                         " class="p-3">

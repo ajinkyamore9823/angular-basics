@@ -10,7 +10,7 @@
                             <div
                                 style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
                                 <div class="search-wrapper mt-3">
-                                    <input class="search-input" placeholder="Search" type="search"
+                                    <input class="search-input" placeholder="{{'COOMON.SEARCH'|translate}}" type="search"
                                         [ngModel]="packageSearchModel"
                                         (ngModelChange)="updateSearchModel($event,'package')">
                                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -64,7 +64,7 @@
                                 </lib-config-table>
                                 
                                 <h3 *ngIf="isFetchingData" class="p-1 px-5" style="align-content: center;">
-                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                                 </h3>
                                 <h3 *ngIf="!isFetchingData && (!campaignDataSource.data || campaignDataSource.data.length === 0)" class="p-1 px-5" style="align-content: center;">
                                     {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
@@ -83,8 +83,8 @@
               </div>
             <!-- </div> -->
             <div class="row-sb p-3 mt-3 vcenter" *ngIf="isSelected && !areCampaignsApprovedOrRejected()">
-                <button *ngIf="showApproveButton" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; height: 35px; width: 100px;" (click)="onApproveClick(selectedItems)">APPROVE</button>
-                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; height: 35px; width: 100px;" (click)="onRejectClick(selectedItems)">REJECT</button>
+                <button *ngIf="showApproveButton" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; height: 35px; width: 100px;" (click)="onApproveClick(selectedItems)">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.APPROVE'|translate}}</button>
+                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px; height: 35px; width: 100px;" (click)="onRejectClick(selectedItems)">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.REJECT'|translate}}</button>
               </div>
               
             <div class="px-3" *ngIf="PAGES > 1">

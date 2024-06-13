@@ -9,6 +9,7 @@ import { catchError, map } from 'rxjs/operators';
 import { of } from 'rxjs';
 import * as Highcharts from 'highcharts';
 import * as moment_ from 'moment';
+import { TranslateService } from '@ngx-translate/core';
 const moment = moment_;
 
 declare var require: any;
@@ -21,6 +22,15 @@ More(Highcharts);
   styleUrls: ['./battery-range-predicition.component.scss']
 })
 export class BatteryRangePredicitionComponent implements OnInit {
+
+  EV_RANGE_PREDECTION_TITLE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EV_RANGE_PREDECTION_TITLE';
+  DISTANCE_TRAVELLED_KM = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DISTANCE_TRAVELLED_KM';
+  REMAINING_RANGE_KM = 'DATA_SCIENCE.EV_RANGE_PREDECTION.REMAINING_RANGE_KM';
+  START_TIME = 'DATA_SCIENCE.EV_RANGE_PREDECTION.START_TIME';
+  END_TIME = 'DATA_SCIENCE.EV_RANGE_PREDECTION.END_TIME';
+  LATITUDE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.LATITUDE';
+  LONGITUDE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.LONGITUDE';
+
   xaxis: any;
   yaxis: any;
   options: any;
@@ -48,7 +58,7 @@ export class BatteryRangePredicitionComponent implements OnInit {
 
   constructor(private intercom: IntercomService,
     private batteryRangeControllerService: BatteryRangeControllerService,
-    private http: HttpClient) { }
+    private http: HttpClient, private translateService: TranslateService) { }
 
   mainContentOptions = {
     tabs: ['Battery Range Prediction']
@@ -280,6 +290,14 @@ export class BatteryRangePredicitionComponent implements OnInit {
 
 
   chartinitialize() {
+    const evRangePrediction = this.translateService.instant(this.EV_RANGE_PREDECTION_TITLE);
+    const distanceTravelled = this.translateService.instant(this.DISTANCE_TRAVELLED_KM);
+    const remainingRange = this.translateService.instant(this.REMAINING_RANGE_KM);
+    const startTime = this.translateService.instant(this.START_TIME);
+    const endTime = this.translateService.instant(this.END_TIME);
+    const latitude = this.translateService.instant(this.LATITUDE);
+    const longitude = this.translateService.instant(this.LONGITUDE);
+
     this.options = {
       chart: {
         type: 'scatter',
@@ -289,14 +307,14 @@ export class BatteryRangePredicitionComponent implements OnInit {
         backgroundColor: '#202B37'
       },
       title: {
-        text: 'EV Range Prediction',
+        text: evRangePrediction,
         style: {
           color: 'white'
         }
       },
       xAxis: {
         title: {
-          text: 'Distance Travelled (Kms)',
+          text: distanceTravelled,
           style: {
             color: 'white'
           }
@@ -304,7 +322,7 @@ export class BatteryRangePredicitionComponent implements OnInit {
       },
       yAxis: {
         title: {
-          text: 'Remaining Range (Kms)',
+          text: remainingRange,
           style: {
             color: 'white'
           }
@@ -320,9 +338,9 @@ export class BatteryRangePredicitionComponent implements OnInit {
       },
       tooltip: {
         formatter: function () {
-          return 'Remaining Range (Kms): ' + this.y + ' <br/> Distance Travelled (Kms): ' + this.x
-            + '<br/>Start Time: ' + this.point.start_time + '<br/>End Time: ' + this.point.endd_time +
-            '<br/>Latitude: ' + this.point.lat + '<br/>Longitude: ' + this.point.lon;
+          return `${remainingRange}: ${this.y} <br/> ${distanceTravelled}: ${this.x}
+          <br/>${startTime}: ${this.point.start_time}<br/>${endTime}: ${this.point.endd_time}
+          <br/>${latitude}: ${this.point.lat}<br/>${longitude}: ${this.point.lon}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85',
         style: {

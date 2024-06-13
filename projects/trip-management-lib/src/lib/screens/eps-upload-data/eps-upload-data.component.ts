@@ -4,6 +4,7 @@ import { EpsDataService } from '../../service/eps-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FileType, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, CustomErrorStateMatcher } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-eps-upload-data',
@@ -11,6 +12,23 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./eps-upload-data.component.scss']
 })
 export class EpsUploadDataComponent implements OnInit {
+
+  PLEASE_WAIT = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PLEASE_WAIT';
+  INVALID_FIELDS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.INVALID_FIELDS';
+  ENTER_VALID_TITLE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ENTER_VALID_TITLE';
+  UPLOADING_NEW_DATASET = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOADING_NEW_DATASET';
+  VEHICLE_EXIST = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_EXIST';
+  ENTER_VALID_ID = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ENTER_VALID_ID';
+  FILE_UPLOAD_SUCCESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.FILE_UPLOAD_SUCCESS';
+  FILE_NOT_SELECTED = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.FILE_NOT_SELECTED';
+  PLEASE_SELECT_FILE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PLEASE_SELECT_FILE';
+  INVALID_TITLE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.INVALID_TITLE';
+  ENTER_VALID_TITLE_ONLY = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ENTER_VALID_TITLE_ONLY';
+  UPDATING_TITLE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPDATING_TITLE';
+  TITLE_UPDATE_SUCCESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.TITLE_UPDATE_SUCCESS';
+  UPDATION_FAILED = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPDATION_FAILED';
+  UPDATION_FAILED_ERROR = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPDATION_FAILED_ERROR';
+  SUCCESS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUCCESS';
 
   selectedDataType: string;
   activeSlide = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOAD_DATA';
@@ -40,6 +58,7 @@ export class EpsUploadDataComponent implements OnInit {
     private intercom: IntercomService,
     private route: ActivatedRoute,
     public errorHandlingService: ErrorHandlingService,
+    private translateService: TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -71,20 +90,30 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   submitCall() {
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_invalid_fields = this.translateService.instant (this.INVALID_FIELDS);
+    const updated_enter_valid_title = this.translateService.instant (this.ENTER_VALID_TITLE);
+    const updated_uploading_new_dataset = this.translateService.instant (this.UPLOADING_NEW_DATASET);
+    const updated_vehicle_exist = this.translateService.instant (this.VEHICLE_EXIST);
+    const updated_enter_valid_id = this.translateService.instant (this.ENTER_VALID_ID);
+    const updated_success = this.translateService.instant (this.SUCCESS);
+    const updated_file_upload_success = this.translateService.instant (this.FILE_UPLOAD_SUCCESS);
+    const updated_file_not_selected = this.translateService.instant (this.FILE_NOT_SELECTED);
+    const updated_please_select_file = this.translateService.instant (this.PLEASE_SELECT_FILE);
+
     if (this.uploadForm.invalid) {
-      this.intercom.showToaster('Invalid Fields', 'Please enter valid Title & Vehicle ID', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_fields, updated_enter_valid_title, TOASTER_TYPES.ERROR);
       return;
     }
     this.title = this.uploadForm.controls['title'].value;
     this.vehicleId = this.uploadForm.controls['vehicleId'].value;
     if(this.filesToUpload){
-    this.intercom.showToaster(' Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_uploading_new_dataset, TOASTER_TYPES.LOADING, 20);
     this.epsDataService.uploadFiles(this.filesToUpload, this.vehicleId, this.title).subscribe((response: any) => {
       if(response?.status === 'Vehicle Already Exists'){
-        this.intercom.showToaster('Vehicle Already Exists', 'Please enter valid Vehicle ID', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_vehicle_exist, updated_enter_valid_id, TOASTER_TYPES.ERROR);
       } else{
-          let successMessage = 'File Uploaded successfully';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_file_upload_success, TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
       }
         },
@@ -93,7 +122,7 @@ export class EpsUploadDataComponent implements OnInit {
         }
       );
     } else {
-      this.intercom.showToaster('File Not Selected', 'Please select valid file to upload', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_file_not_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
     }
   }
 
@@ -106,14 +135,23 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   updateCall() {
+    const updated_invalid_title = this.translateService.instant (this.INVALID_TITLE);
+    const updated_enter_valid_title_only = this.translateService.instant (this.ENTER_VALID_TITLE_ONLY);
+    const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
+    const updated_updating_title = this.translateService.instant (this.UPDATING_TITLE);
+    const updated_success = this.translateService.instant (this.SUCCESS);
+    const updated_title_update_success = this.translateService.instant (this.TITLE_UPDATE_SUCCESS);
+    const updated_updation_failed = this.translateService.instant (this.UPDATION_FAILED);
+    const updated_updation_failed_error = this.translateService.instant (this.UPDATION_FAILED_ERROR);
+
     if (this.uploadForm.controls['title'].invalid) {
-      this.intercom.showToaster('Invalid Title', 'Please enter valid title !', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_title, updated_enter_valid_title_only, TOASTER_TYPES.ERROR);
       return;
     }
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Title Update",
-        description: 'Do you want to proceed with updation of title ?',
+        title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE",
+        description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -124,14 +162,13 @@ export class EpsUploadDataComponent implements OnInit {
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.title = this.uploadForm.controls['title'].value;
-        this.intercom.showToaster(' Please wait', `Updating the Title !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_updating_title, TOASTER_TYPES.LOADING, 20);
         this.epsDataService.updateTitle(this.oldTitle, this.title).subscribe((response: any) => {
-            let successMessage = 'Title Updated successfully';
-            this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_title_update_success, TOASTER_TYPES.SUCCESS);
             this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
           },
             error => {
-              this.intercom.showToaster('Updation failed', 'error', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_updation_failed, updated_updation_failed_error, TOASTER_TYPES.ERROR);
             }
           );
       }
