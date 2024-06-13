@@ -25,7 +25,7 @@ build:
     - node --version
     - npm --version
     - export NODE_OPTIONS="--max-old-space-size=8192"
-    - bash build.sh build:aws-dev
+    - bash build.sh build:az-dev
   artifacts:
     paths:
       - dist/CubicDMSPortal/
@@ -92,3 +92,20 @@ deploy-aws-dev:
     - development-test
   tags:
     - shell_fmp_04
+
+deploy-az-dev:
+  stage: deploy
+  dependencies:
+    - build
+  script:
+    # - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $DP_AZ_DEV_SA_WEB_STRING
+    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $DP_AZ_DEV_SA_WEB_STRING
+  tags:
+    - shell_fmp_04
+  when: manual
+  only:
+    - dev
+    - rsm-kamp-demo-merge
+    - kamp-demo-rsm
+    - development
+    - development-test
