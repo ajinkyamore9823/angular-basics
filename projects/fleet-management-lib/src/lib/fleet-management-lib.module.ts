@@ -10,7 +10,8 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from './components/success-popup/success-popup.component';
 import { DeviceMessageComponent } from './screens/device-message/device-message.component';
-import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboard.component'
+import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboard.component';
+
 
 @NgModule({
   declarations: [
@@ -20,7 +21,7 @@ import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboa
     ConfirmationPopupComponent,
     SuccessPopupComponent,
     DeviceMessageComponent,
-    FleetDashboardComponent
+    FleetDashboardComponent,
   ],
   imports: [
     CommonModule,
