@@ -1,8 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { IntercomService, PaginationComponent } from 'common-lib';
-import { CampaignDataResourceService } from 'api-lib';
+import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
+import { CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -41,36 +42,14 @@ export class CampaignDashboardComponent implements OnInit {
   selectedCustomerId;
   status = ['IN_PROGRESS'];
 
-  alertsData = [
-    {
-      "campaignName": 'Test Package  -',
-      "description" : 'Engine over heating issue',
-      "reportedDate" : '2024-05-21T12:35:44Z',
-      "severity" : "HIGH",
-    }, 
-    {
-      "campaignName": 'Test Package  -',
-      "description" : 'High voltage isolation fault',
-      "reportedDate" : '2024-05-21T12:35:44Z',
-      "severity" : "HIGH",
-    },
-    {
-      "campaignName": 'Test Package  -',
-      "description" : 'Battery Failure',
-      "reportedDate" : '2024-05-21T12:35:44Z',
-      "severity" : "MEDIUM",
-    }, 
-    {
-      "campaignName": 'Test Package  -',
-      "description" : 'Disk Full',
-      "reportedDate" : '2024-05-21T12:35:44Z',
-      "severity" : "MEDIUM",
-    }, 
-  ]
+  alertsData = [];  
 
   constructor(
     private intercom: IntercomService,
-    private campaignDataResourceService: CampaignDataResourceService) { }
+    private campaignDataResourceService: CampaignDataResourceService,
+    private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -81,6 +60,7 @@ export class CampaignDashboardComponent implements OnInit {
         this.pageSizeOptionsSelectionPaused();
       }
     });
+    this.getAlertData();
   }
 
   getTableData() {
@@ -220,7 +200,24 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_CURR_PAGE = page;
   }
 
-  onResume(event) {
+  onResumeClick(event) {
+    const confirmationPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'Confirmation',
+        description: 'Are you sure you want to resume this campaign?',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true
+      },
+      disableClose: true,
+    });
+    confirmationPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(event.campaignId).subscribe(resp => {
+          this.getTableData();
+        });
+      }
+    });
   }
 
   tooltip(row){    
@@ -275,6 +272,13 @@ export class CampaignDashboardComponent implements OnInit {
     if(this.elPagePer){
       this.elPagePer.setValue(this.pausedSelectedPageSize);
     }
+  }
+
+  getAlertData(){
+    this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(resp => {
+      this.alertsData = resp ;
+      // console.log("alerts data",this.alertsData);
+    });
   }
 
 }

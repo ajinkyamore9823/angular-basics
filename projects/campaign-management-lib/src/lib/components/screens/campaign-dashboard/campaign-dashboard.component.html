@@ -222,7 +222,7 @@
 
                         <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
-                                <button class="kamp-secondary-button" (click)="onResume(row)">Resume</button>
+                                <button class="kamp-secondary-button" (click)="onResumeClick(row)">Resume</button>
                             </ng-template>
                         </ngx-datatable-column>
 
@@ -293,7 +293,7 @@
                 </div>
             </div>
 
-            <div class="links-container mt-30">
+            <div class="links-container mt-30 alert-box">
                 <div class="quick-label">Alerts </div>
                 <div *ngFor="let item of alertsData">
           
@@ -301,9 +301,9 @@
                       <div class="row"
                         [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                         <div class="col-md-11">
-                            <div class="alert-description">{{item?.severity || 'HIGH'}} - {{item?.description}}</div>
+                            <div class="alert-description">{{item?.displayMessage}}</div>
                             <div class="btn-container">
-                                <div class="alerts-date">{{item?.reportedDate | date : "mediumDate"}}</div>
+                                <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
                                 <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
                                     <div class="view-all mr-0"> Reject </div>
                                     <button class="approve">Approve</button>
