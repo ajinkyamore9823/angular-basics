@@ -51,6 +51,10 @@
         "dist/campaign-management-lib/campaign-management-lib",
         "dist/campaign-management-lib"
       ],
+      "certificate-management-lib": [
+        "dist/certificate-management-lib/certificate-management-lib",
+        "dist/certificate-management-lib"
+      ],
       "charging-sessions-lib": [
         "dist/charging-sessions-lib/charging-sessions-lib",
         "dist/charging-sessions-lib"
