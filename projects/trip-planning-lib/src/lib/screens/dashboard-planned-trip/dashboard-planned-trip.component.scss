@@ -300,11 +300,6 @@
   }
 
 
-  .form-check-input {
-    background-color: #232e3700;
-    border-color: var(--input-border);
-  }
-
   .vehicle-count-class{
     display: flex;
     justify-content: center;
@@ -453,23 +448,7 @@
     }
   }
 
-//  /* Apply background color to the checkbox when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-//   background-color: var(--application-primary-color) !important;
-// }
 
-// /* Apply background color to the checkbox's span wrapper when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-//   background-color: var(--application-primary-color) !important;
-// }
-
-// .delete-checkbox{
-//   ::ng-deep input[type=checkbox]:checked {
-//   border-color:  var(--application-primary-color) !important;
-//   background-color: var(--application-primary-color) !important;
-// }
-
-// }
     .mat-snav {
       width: 1322px;
   

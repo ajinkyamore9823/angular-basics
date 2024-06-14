@@ -430,7 +430,11 @@
 }
 
 ::ng-deep .trip-planning-checkbox {
-  width: 100%;
+  
+  .mat-checkbox-inner-container{
+    margin-right: 2em !important;
+  }
+
   .mat-checkbox-label {
     font-size: 1rem !important;
     font-family: "Work Sans" !important;
@@ -669,10 +673,6 @@ input:disabled,
 
 
 
-::ng-deep .mat-checkbox-frame {
-  border-color: var(--border) !important;
-}
-
 ::ng-deep .mat-radio-outer-circle {
   border: 1px solid var(--border) !important;
 }
@@ -688,34 +688,10 @@ input:disabled,
   background-color: var(--yellow) !important;
 }
 
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: var(--application-primary-color) !important;
-}
- 
-/* Apply background color to the checkbox's span wrapper when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: var(--application-primary-color) !important;
-}
-
-::ng-deep .mat-checkbox-checkmark-path {
-  stroke: black !important;
-}
-::ng-deep .card-view-checkbox .mat-checkbox-inner-container {
-  margin-right: 0 !important;
-  background-color: #232E37;
-}
 
 .card-view-checkbox {
   padding: 0 !important;
   cursor: pointer;
-}
-
-::ng-deep .mat-checkbox-inner-container {
-  margin-right: 2em !important;
-}
-
-::ng-deep .mat-checkbox {
-  padding: 5px 10px;
 }
 
 
@@ -730,11 +706,6 @@ input:disabled,
 ::ng-deep .ngx-datatable .datatable-body {
   max-height: 80vh !important;
   overflow: hidden auto;
-}
-
-::ng-deep .form-check-input {
-  background-color: #232e3700;
-  border-color: var(--input-border);
 }
 
 ::ng-deep .ind-green:first-child {

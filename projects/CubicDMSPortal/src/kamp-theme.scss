@@ -1,3 +1,7 @@
+.material-icons {
+  font-family: 'Material Icons' !important;
+}
+
 .kamp-primary-button {
   color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
@@ -80,7 +84,7 @@
 .dropdown-with-search {
   background: #202B37;
   padding: 12px 0 !important;
-  border: 1px solid var(--application-primary-color) !important; 
+  border: 1px solid var(--application-primary-color) !important;
   border-radius: 8px;
   min-width: 100% !important;
   width: auto;
@@ -495,9 +499,9 @@ textarea::placeholder {
   text-transform: uppercase;
   cursor: pointer;
 }
+
 .kamp-secondary-button-with-border:disabled,
-.kamp-secondary-button-with-border[disabled]
-{
+.kamp-secondary-button-with-border[disabled] {
   color: var(--secondary-disabled-button-text-color);
   // background-color: var(--primary-disabled-button-background);
   border: 1px solid var(--secondary-disabled-button-border-color);
@@ -706,6 +710,13 @@ textarea::placeholder {
 
 
 
+
+
+
+
+
+
+//*******************************************************
 // kamp ngx data table
 .ngx-datatable.bootstrap .datatable-header {
   display: flex;
@@ -727,13 +738,14 @@ textarea::placeholder {
   border-bottom: 0px;
   border-bottom: none !important;
 }
+
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
   font-family: "Work Sans";
   font-size: 14px;
   font-weight: bold;
   text-transform: uppercase;
-  opacity: 0.5; 
+  opacity: 0.5;
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
@@ -814,15 +826,54 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   display: none;
 }
 
+//ngx-datatable css end
+//*******************************************************
+
+
+
+
+
+//*******************************************************
 // mat checkbox css
+
+.mat-checkbox-frame {
+  border: var(--checkbox-border-color) 1px solid !important;
+  border-radius: 2px !important;
+  background-color: var(--checkbox-unchecked-background-color) !important;
+}
+
+.mat-checkbox {
+  width: max-content !important;
+}
+
+.mat-checkbox-label {
+  font-size: 16px !important;
+  font-family: 'Helvetica Neue' !important;
+}
+
 input[type=checkbox]:checked {
-  border-color: var(--application-primary-color);
-  background-color: var(--application-primary-color);
+  border-radius: 2px !important;
+  border-color: var(--application-primary-color) !important;
+  background-color: var(--application-primary-color) !important;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 2px !important;
+  cursor: pointer;
+}
+
+.form-check-input {
+  background-color: var(--checkbox-unchecked-background-color) !important;
+  border-color: var(--checkbox-border-color) !important;
 }
 
 .form-check-input:checked {
-  background-color: var(--application-primary-color);
-  border-color: var(--application-primary-color);
+  background-color: var(--application-primary-color) !important;
+  border-color: var(--application-primary-color) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: none !important;
 }
 
 .mat-checkbox-checked .mat-checkbox-background {
@@ -834,14 +885,18 @@ input[type=checkbox]:checked {
 }
 
 .mat-checkbox-checkmark-path {
-  stroke: black !important;
+  stroke: var(--checkbox-stroke-color) !important;
 }
-// end mat checkbox css
 
 .filterSelect2 .mat-checkbox-layout,
 .multiSelect .mat-checkbox-layout {
   display: inline-flex !important;
 }
+
+// end mat checkbox css
+//*******************************************************
+
+
 
 .menu-container {
   height: 35px !important;

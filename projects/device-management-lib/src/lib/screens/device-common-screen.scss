@@ -280,28 +280,12 @@ table {
   color: var(--primary-button-text-color);
 }
 
-::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-  background-color:var(--application-primary-color) !important;
-}
-
-::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color:var(--application-primary-color) !important;
-}
-
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-  background-color:var(--application-primary-color) !important;
-}
 
 .mat-divider {
   border-top-width: 0.5px !important;
   border-color: #7B7B7B !important;
 }
 
-
-::ng-deep .form-check-input:checked {
-  background-color: var(--application-primary-color);
-  border-color: var(--application-primary-color);
-}
 
 .status1 {
   border-left: solid 5px #00B918;
@@ -363,9 +347,7 @@ table {
   display: block !important;
 }
 
-::ng-deep .mat-checkbox-inner-container {
-  margin: 0 auto;
-}
+
 
 .example-radio-group {
   display: flex;
