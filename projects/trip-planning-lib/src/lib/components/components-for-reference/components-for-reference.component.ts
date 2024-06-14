@@ -31,7 +31,7 @@ export class ComponentsForReferenceComponent implements OnInit {
   selectedPageSize=5;
   @ViewChild('stepper') private myStepper: MatStepper;
   exampleForm:FormGroup;
-  names=['John','Name 2','Name 3'];
+  names=['John','Name 2','Name 3','Name 4','Name 5','Name 6','Name 7','Name 8','Name 9','Name 10'];
   selectedName=this.names[0];
   showPassword:boolean=false;
   paginatedRows: any[] = [[

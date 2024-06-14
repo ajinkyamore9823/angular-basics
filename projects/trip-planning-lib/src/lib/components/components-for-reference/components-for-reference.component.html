@@ -311,7 +311,10 @@
               <mat-select panelClass="kamp-selection-panel-header" (selectionChange)="onNameSelectionChange(singleSelect.value)"
                 [value]="selectedName" #singleSelect>
                 <mat-option [selected]=" name == 'Name 1'" *ngFor="let name of names" [value]="name">
-                      {{name}}
+                  <span class="kamp-selection-panel-checkbox">
+                    <img class="disp-none" [class.selection-check]="selectedName==name" src="assets/img/trip_selected_driver.png" alt="">
+                  </span>
+                  {{name}}
                 </mat-option>
               </mat-select>
             </mat-form-field>
