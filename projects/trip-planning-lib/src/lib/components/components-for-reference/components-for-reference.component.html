@@ -364,12 +364,44 @@
       </form>
     </div>
     <!-- ********************** component end ********************** -->
-
-
-
     <div class="margin-for-ref"></div>
-
-
+  <!-- ************************ KAMP mat-table starts here************************ -->
+  <div class="kamp-primary-div-with-border-box">
+    <div class="kamp-mat-table">
+        <mat-table #table [dataSource]="dataSource" class="bootstrap">
+          <ng-container matColumnDef="firstName">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> FIRST NAME </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element"> 
+              <div class="row-container-2">
+              {{element.firstName}}
+            </div> </mat-cell>
+          </ng-container>
+      
+          <ng-container matColumnDef="lastName">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> LAST NAME </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element">
+               <div class="row-container-2">
+              {{element.lastName}}
+            </div></mat-cell>
+          </ng-container>
+      
+          <ng-container matColumnDef="dateCreated">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> DATE </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element">
+               <div class="row-container-2">
+              {{element.dateCreated}}
+            </div></mat-cell>
+          </ng-container>
+      
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row class="row-details row-details-1" *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+      </div>
+      
+    </div>
+  <!-- ************************ KAMP mat-table ends here************************** -->
+    <div class="margin-for-ref"></div>
+    
 
   </div>
 </base-layout>
