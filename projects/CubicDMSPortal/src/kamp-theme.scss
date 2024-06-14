@@ -20,6 +20,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
+  cursor: default;
 }
 
 
@@ -41,6 +42,7 @@
   border: 1px solid var(--secondary-disabled-button-border-color);
   color: var(--secondary-disabled-button-text-color);
   background-color: var(--secondary-disabled-button-background);
+  cursor: default;
 }
 
 .trip-filter-box-menu {
@@ -367,7 +369,7 @@ textarea::placeholder {
 }
 
 .mat-horizontal-stepper-header-container {
-  margin-top: 10px !important;
+  // margin-top: 10px !important;
   color: var(--application-stepper-line-color);
 }
 
@@ -532,10 +534,11 @@ textarea::placeholder {
 
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled] {
-  color: var(--primary-disabled-button-text-color);
-  background-color: var(--primary-disabled-button-background);
-  border: 1px solid var(--primary-disabled-button-border-color);
+.kamp-primary-delete-button[disabled]
+{
+  color: var(--primary-disabled-button-text-color) !important;
+  background-color: var(--primary-disabled-button-background) !important;
+  border: 1px solid var(--primary-disabled-button-border-color) !important;
   cursor: default;
 }
 
@@ -594,11 +597,12 @@ textarea::placeholder {
   .kamp-input:active {
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #546271;
+    border: 1px solid var(--input-border);
     background-color: var(--input-background);
     color: var(--input-text-color);
     height: 48px;
     width: 218px;
+    font-size: 16px;
   }
 
   .kamp-input:disabled,
@@ -624,7 +628,7 @@ textarea::placeholder {
     align-items: center;
     justify-content: center;
     padding: 12px;
-    border: 1px solid #546271;
+    border: 1px solid var(--input-border);
     border-radius: 8px;
     background-color: var(--input-background);
     color: var(--input-text-color);
@@ -692,19 +696,39 @@ textarea::placeholder {
 
 .mat-select-panel {
   margin: 0px;
-  background-color: #202B37;
+  background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #546271;
-  border-radius: 8px;
+  border: 1px solid #C1D82F;
+  border-radius: 8px !important;
   position: relative;
   top: 48px;
+  max-width: 300px;
+  max-height: 500px;
+  overflow: auto;
 
   .mat-option {
+    padding: 12px 20px;
     border-bottom: 1px solid var(--input-border);
+    line-height: 24px;
+
+    .mat-option-text{
+      display: flex;
+      gap: 12px;
+    }
+    .kamp-selection-panel-checkbox{
+      width: 12px;
+      height: 12px;
+    }
+    .disp-none{
+      display: none;
+    }
+    .selection-check{
+      display: inline-block !important;
+    }
   }
 
   .mat-option.mat-active {
-    background-color: #383f47;
+    background-color: #2F404C;
   }
 }
 
@@ -931,3 +955,113 @@ ngb-popover-window {
 .delete-button {
   color: rgb(191, 92, 92);
 }
+
+
+
+// Kamp Tab area with buttons in inner area
+.kamp-tab-outer-area{
+  position: sticky;
+  right: 0px;
+  background-color: var(--application-background-color-layer-2);
+  z-index: 10000;
+  // margin-left: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+
+  .kamp-tab-inner-area{
+    display: flex;
+    align-items: center;
+  }  
+}
+// kapm mat table starts here
+.kamp-mat-table{
+.mat-row {
+  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+}
+
+.row-details {
+  height: 44px;
+
+  &:hover {
+    background: rgba(183, 226, 255, 0.1);
+  }
+}
+
+table {
+  width: 100%;
+}
+
+th.mat-sort-header-sorted {
+  color: black;
+}
+
+.td,
+.mat-footer-cell {
+  font-size: 16px !important;
+}
+
+.mat-column-- {
+  flex: 0 0 7%;
+}
+
+ .mat-row,
+mat-footer-row {
+  min-height: 47px !important;
+}
+
+.wd-100 {
+  width: 100%;
+}
+
+.mat-hdr-c-1 {
+  padding: 0 1em;
+  color: var(--application-table-header-text-color);
+  font-size: 12px;
+  letter-spacing: .42px;
+  line-height: 15px;
+}
+
+.mt-cell {
+  cursor: pointer;
+  padding-left: 1em !important;
+}
+
+.row-container-2 {
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 25px 0 0;
+}
+
+.image-0 {
+  padding: 0;
+  height: 20.53px;
+  width: 23.23px;
+}
+
+
+.row-details-1 {
+  padding: 0 1em;
+  font-family: 'Helvetica Neue';
+  font-size: 16px;
+}
+
+
+mat-header-row, mat-footer-row {
+  margin: 1em;
+  border-bottom: none;
+  font-size: 18px;
+  border-radius: 12px;
+  // min-height: 36px !important;
+  background: var(--application-table-header-background) !important;
+  color: var(--application-table-header-text-color);
+}
+.mat-row {
+  border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
+  margin: 0 1em;
+}
+}
+// kamp mat table ends here

@@ -3,20 +3,6 @@
   margin-left: 20px;
   margin-right: 20px;
 
-  .tab-outer-area {
-    position: sticky;
-    right: 0px;
-    background-color: var(--application-background-color-layer-2);
-    z-index: 10000;
-
-    .tab-inner-area {
-      display: flex;
-      position: absolute;
-      right: 16px;
-      top: 8px;
-      z-index: 10;
-    }
-  }
 
   .submit-button {
     color: var(--primary-button-text-color);
@@ -54,6 +40,11 @@
       .date-div {
           align-self: flex-start;
           position: relative;
+          width: 25%;
+
+          .kamp-input-box{
+            width: 100%;
+          }
       
           .date-span {
             color: #fff;
@@ -69,13 +60,8 @@
       
           .date-input {
             display: flex;
-            flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid #6d6e70;
-            padding: 0.5em 1em;
-            border-radius: 8px;
-            height: 45px;
           }
       
           .calender-box {
@@ -86,8 +72,11 @@
             z-index: 10000;
           }
         }
-        .invalid-input{
-          font-size: 12px; line-height: 41px;
+        .kamp-input-box{
+          width: 25%;
+          .kamp-input{
+            width: 100%;
+          }
         }
       }
   }
@@ -261,7 +250,7 @@
   margin-top: 35px;
   padding: 0 20px;
 
-  .kamp-secondary-button,
+  .kamp-secondary-button-with-border,
   .kamp-primary-button {
     width: 96px;
     height: 40px;

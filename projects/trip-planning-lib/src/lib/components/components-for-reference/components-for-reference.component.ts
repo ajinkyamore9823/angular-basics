@@ -4,6 +4,18 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
 import { ErrorHandlingService } from 'common-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
+import { MatTableDataSource } from '@angular/material/table';
+const ELEMENT_DATA: Element[] = [
+  { firstName: 'John', lastName: 'Doe', dateCreated: '2022-12-01T15:30:00Z'},
+  { firstName: 'Anna', lastName: 'Smith', dateCreated: '2022-12-01T15:30:00Z'},
+  { firstName: 'Peter', lastName: 'Jones', dateCreated: '2020-11-03T02:59:14Z'},
+  { firstName: 'Neha', lastName: 'Kumari', dateCreated: '2022-12-02T15:51:26Z'},
+];
+export interface Element {
+  firstName: string;
+  lastName: string;
+  dateCreated: string;
+}
 
 @Component({
   selector: 'lib-components-for-reference',
@@ -31,7 +43,7 @@ export class ComponentsForReferenceComponent implements OnInit {
   selectedPageSize=5;
   @ViewChild('stepper') private myStepper: MatStepper;
   exampleForm:FormGroup;
-  names=['John','Name 2','Name 3'];
+  names=['John','Name 2','Name 3','Name 4','Name 5','Name 6','Name 7','Name 8','Name 9','Name 10'];
   selectedName=this.names[0];
   showPassword:boolean=false;
   paginatedRows: any[] = [[
@@ -41,19 +53,39 @@ export class ComponentsForReferenceComponent implements OnInit {
   ]
   
 ];
+displayedColumns = ['firstName', 'lastName', 'dateCreated'];
+  dataSource = new MatTableDataSource<Element>(ELEMENT_DATA);
   constructor(public errorHandlingService:ErrorHandlingService,private fb:FormBuilder) {}
   ColumnMode = ColumnMode;
   rows = [];
   rows1: any;
-
+  packageDataSource = new MatTableDataSource<any>();
+  campaignDataSource = new MatTableDataSource<any>();
+  filteredCampaignDataSource: any;
   ngOnInit(): void {
     this.exampleForm=this.fb.group({
       firstName:["",[Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
         Validators.minLength(3)]],
       password:["",[Validators.required]]
     })
+    this.getData();
   }
-
+getData(){
+  let data=[
+    {
+      "NAME": 'Neha',
+      "TARGET DEVICE TYPE": '1234',
+      "EFFECTIVE DATE": '13 june'
+    },
+    {
+      "NAME": 'Neha kumari',
+      "TARGET DEVICE TYPE": '22345',
+      "EFFECTIVE DATE": '13 june'
+    }
+  ];
+  this.packageDataSource.data=data;
+  console.log('this.packageDataSource.data',this.packageDataSource.data)
+}
   selectedTab(e) {
 
   }
@@ -91,5 +123,9 @@ export class ComponentsForReferenceComponent implements OnInit {
   sort(event) {
     let sortArr = [...this.rows1];   
   }
+  campaignRowClicked(event) {
+    console.log("campaignRowClicked", event)
+  }
+
 }
 

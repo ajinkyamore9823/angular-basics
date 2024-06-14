@@ -2,20 +2,17 @@
   padding: 0 20px;
   margin-bottom: 50px;
 
-  .primary-button {
-    color: var(--primary-button-text-color);
-    background-color: var(--primary-button-background);
-    border: 1px solid var(--primary-button-border-color);
-    letter-spacing: 1px;
-    height: 44px;
-    width: 81px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-
   .tab-outer-div {
     margin-right: 0px !important;
     margin-left: 0px !important;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+
+    .tab-inner-div{
+      display: flex;
+      align-items: center;
+    }
   }
 
   .btn-back {
@@ -98,13 +95,6 @@
 
   .mt-20 {
     margin-top: 20px;
-  }
-
-  .primary-button:disabled,
-  .primary-button[disabled] {
-    border: 1px solid var(--primary-disabled-button-border-color);
-    background-color: var(--primary-disabled-button-background);
-    color: var(--primary-disabled-button-text-color);
   }
 
 
