@@ -842,6 +842,10 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   background-color: var(--checkbox-unchecked-background-color) !important;
 }
 
+.mat-checkbox-layout{
+  display: inline-flex !important;
+}
+
 .mat-checkbox {
   width: max-content !important;
 }

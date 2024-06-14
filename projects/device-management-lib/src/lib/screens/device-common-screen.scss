@@ -340,11 +340,14 @@ table {
   color: #a9a9a9 !important;
 }
 
-::ng-deep mat-checkbox>label {
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block !important;
+::ng-deep .device-card-class {
+
+  mat-checkbox>label {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block !important;
+  }
 }
 
 
