@@ -534,8 +534,7 @@ textarea::placeholder {
 
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled]
-{
+.kamp-primary-delete-button[disabled] {
   color: var(--primary-disabled-button-text-color) !important;
   background-color: var(--primary-disabled-button-background) !important;
   border: 1px solid var(--primary-disabled-button-border-color) !important;
@@ -711,18 +710,21 @@ textarea::placeholder {
     border-bottom: 1px solid var(--input-border);
     line-height: 24px;
 
-    .mat-option-text{
+    .mat-option-text {
       display: flex;
       gap: 12px;
     }
-    .kamp-selection-panel-checkbox{
+
+    .kamp-selection-panel-checkbox {
       width: 12px;
       height: 12px;
     }
-    .disp-none{
+
+    .disp-none {
       display: none;
     }
-    .selection-check{
+
+    .selection-check {
       display: inline-block !important;
     }
   }
@@ -866,7 +868,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   background-color: var(--checkbox-unchecked-background-color) !important;
 }
 
-.mat-checkbox-layout{
+.mat-checkbox-layout {
   display: inline-flex !important;
 }
 
@@ -959,7 +961,7 @@ ngb-popover-window {
 
 
 // Kamp Tab area with buttons in inner area
-.kamp-tab-outer-area{
+.kamp-tab-outer-area {
   position: sticky;
   right: 0px;
   background-color: var(--application-background-color-layer-2);
@@ -969,99 +971,103 @@ ngb-popover-window {
   justify-content: space-between;
   flex-direction: row-reverse;
 
-  .kamp-tab-inner-area{
+  .kamp-tab-inner-area {
     display: flex;
     align-items: center;
-  }  
-}
-// kapm mat table starts here
-.kamp-mat-table{
-.mat-row {
-  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
-}
-
-.row-details {
-  height: 44px;
-
-  &:hover {
-    background: rgba(183, 226, 255, 0.1);
   }
 }
 
-table {
-  width: 100%;
+// kapm mat table starts here
+.kamp-mat-table {
+  .mat-row {
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+  }
+
+  .row-details {
+    height: 44px;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
+  }
+
+  table {
+    width: 100%;
+  }
+
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  .td,
+  .mat-footer-cell {
+    font-size: 16px !important;
+  }
+
+  .mat-column-- {
+    flex: 0 0 7%;
+  }
+
+  .mat-row,
+  mat-footer-row {
+    min-height: 47px !important;
+  }
+
+  .wd-100 {
+    width: 100%;
+  }
+
+  .mat-hdr-c-1 {
+    padding: 0 1em;
+    color: var(--application-table-header-text-color);
+    font-size: 12px;
+    letter-spacing: .42px;
+    line-height: 15px;
+  }
+
+  .mt-cell {
+    cursor: pointer;
+    padding-left: 1em !important;
+  }
+
+  .row-container-2 {
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 25px 0 0;
+  }
+
+  .image-0 {
+    padding: 0;
+    height: 20.53px;
+    width: 23.23px;
+  }
+
+
+  .row-details-1 {
+    padding: 0 1em;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+  }
+
+
+  mat-header-row,
+  mat-footer-row {
+    margin: 1em;
+    border-bottom: none;
+    font-size: 18px;
+    border-radius: 12px;
+    // min-height: 36px !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
+  }
+
+  .mat-row {
+    border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
+    margin: 0 1em;
+  }
 }
 
-th.mat-sort-header-sorted {
-  color: black;
-}
-
-.td,
-.mat-footer-cell {
-  font-size: 16px !important;
-}
-
-.mat-column-- {
-  flex: 0 0 7%;
-}
-
- .mat-row,
-mat-footer-row {
-  min-height: 47px !important;
-}
-
-.wd-100 {
-  width: 100%;
-}
-
-.mat-hdr-c-1 {
-  padding: 0 1em;
-  color: var(--application-table-header-text-color);
-  font-size: 12px;
-  letter-spacing: .42px;
-  line-height: 15px;
-}
-
-.mt-cell {
-  cursor: pointer;
-  padding-left: 1em !important;
-}
-
-.row-container-2 {
-  font-family: 'Helvetica Neue';
-  font-size: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin: 0 25px 0 0;
-}
-
-.image-0 {
-  padding: 0;
-  height: 20.53px;
-  width: 23.23px;
-}
-
-
-.row-details-1 {
-  padding: 0 1em;
-  font-family: 'Helvetica Neue';
-  font-size: 16px;
-}
-
-
-mat-header-row, mat-footer-row {
-  margin: 1em;
-  border-bottom: none;
-  font-size: 18px;
-  border-radius: 12px;
-  // min-height: 36px !important;
-  background: var(--application-table-header-background) !important;
-  color: var(--application-table-header-text-color);
-}
-.mat-row {
-  border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
-  margin: 0 1em;
-}
-}
 // kamp mat table ends here
