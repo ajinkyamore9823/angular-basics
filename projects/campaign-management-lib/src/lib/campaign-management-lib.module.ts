@@ -35,6 +35,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RxStompService } from './components/services/rx-stomp.service';
 import { rxStompServiceFactory } from './components/services/rx-stomp-service-factory';
 import { WebSocketServiceService } from './components/services/web-socket-service.service';
+import { CampaignDashboardComponent } from './components/screens/campaign-dashboard/campaign-dashboard.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   declarations: [
@@ -54,7 +57,8 @@ import { WebSocketServiceService } from './components/services/web-socket-servic
     SoftwareNewCampaignScreenComponent,
     MultipleSelectionPopupComponent,
     CreateSoftwareCampaignComponent,
-    BatchCampaignDetailsScreenComponent
+    BatchCampaignDetailsScreenComponent,
+    CampaignDashboardComponent,
   ],
   imports: [
     CommonModule,
@@ -74,7 +78,11 @@ import { WebSocketServiceService } from './components/services/web-socket-servic
     MatButtonModule,
     MatMenuModule,
     MatStepperModule,
-    MatTooltipModule
+    MatTooltipModule,
+    NgxDatatableModule,
+    NgbModule,
+    NgbTooltipModule
+
   ],
   exports: [
     CampaignManagementLibComponent

@@ -28,7 +28,7 @@
             </small>
           </div>
 
-          <div class="col-md-6 form-padding dashboard-drop-down-class">
+          <div class="col-md-6 form-padding">
             <label for="selectedDashboardForm" class="new-role-text-2 font-14">
               Select Dashboard <span class="astriks-color">*</span>
             </label>
@@ -50,11 +50,12 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
-            <small class="form-text text-danger error-font"
+            <small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
               {{
               errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
             </small>
+            &nbsp;
           </div>
 
         </div>
