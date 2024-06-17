@@ -979,17 +979,8 @@ ngb-popover-window {
 
 // kapm mat table starts here
 .kamp-mat-table {
-  .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
-  }
-
-  .row-details {
-    height: 44px;
-
-    &:hover {
-      background: rgba(183, 226, 255, 0.1);
-    }
-  }
+  padding: 1em 1em;
+  
 
   table {
     width: 100%;
@@ -1017,15 +1008,15 @@ ngb-popover-window {
     width: 100%;
   }
 
-  .mat-hdr-c-1 {
-    padding: 0 1em;
+  .mat-header-cell {
+    padding-left: 1em;
     color: var(--application-table-header-text-color);
     font-size: 12px;
     letter-spacing: .42px;
     line-height: 15px;
   }
 
-  .mt-cell {
+  .mat-cell {
     cursor: pointer;
     padding-left: 1em !important;
   }
@@ -1045,17 +1036,9 @@ ngb-popover-window {
     width: 23.23px;
   }
 
-
-  .row-details-1 {
-    padding: 0 1em;
-    font-family: 'Helvetica Neue';
-    font-size: 16px;
-  }
-
-
   mat-header-row,
   mat-footer-row {
-    margin: 1em;
+    // margin: 1em;
     border-bottom: none;
     font-size: 18px;
     border-radius: 12px;
@@ -1065,8 +1048,14 @@ ngb-popover-window {
   }
 
   .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
-    margin: 0 1em;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+    font-size: 16px;
+    cursor: pointer;
+    height: 44px;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
   }
 }
 
