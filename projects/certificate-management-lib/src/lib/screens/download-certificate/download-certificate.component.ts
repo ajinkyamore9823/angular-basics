@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-download-certificate',
@@ -6,10 +7,36 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./download-certificate.component.scss']
 })
 export class DownloadCertificateComponent implements OnInit {
+  mainContentOptions = {
+    tabs: ['Get Certificate']
+  };
+  activeSlide = 'Get Certificate';
+  certificateOption = [
 
-  constructor() { }
+  ];
+  selectedCertId: number ;
+  contentOptions = {
+    
+    tab: ['Get Certificate'],
+  };
+
+  constructor(private route: ActivatedRoute,
+    private router: Router) { }
 
   ngOnInit(): void {
   }
-
+  afterTabSelected(event) {
+    this.router.navigate([`/screens/data-science/battery-range-prediction/${event}`]);
+  }
+  afterSelectingCertificate(event) {
+    console.log("Event Object:", event);
+    this.selectedCertId = event.protocolId;
+  
+    console.log('Selected Protocol Name:', event.protocolName);
+    console.log('Selected Protocol ID:', this.selectedCertId);
+  }
+  download(){
+    
+  }
+  
 }

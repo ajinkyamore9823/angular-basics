@@ -1,3 +1,40 @@
-<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Download Certificate'">
 
+<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Download Certificate'">
+<div class="container-fluid px-5 outer-container">
+<creation-content-area [contentOptions]="contentOptions">
+    <div class="device-form-container">
+        <div class="certifcate-div">
+            <div class="form-group form-flat">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Certificate Type</label>
+                    <app-dropdown id="protocolId" class="protocol-dropdown"
+                    [options]="certificateOption" [key]=""
+                    (afterSelected)="afterSelectingCertificate($event)"
+                    [value]="selectedCertId">
+                  </app-dropdown>
+             
+              </div>
+            </div>
+          </div>
+          <div class="certifcate-div">
+            <div class="form-group form-flat">
+              <div class="p-2"></div>
+              <div class="w-100">
+                <label for="email">Certificate Name</label>
+                    <app-dropdown id="protocolId" class="protocol-dropdown"
+                    [options]="certificateOption" [key]=""
+                    (afterSelected)="afterSelectingCertificate($event)"
+                    [value]="selectedCertId">
+                  </app-dropdown>
+             
+              </div>
+            </div>
+          </div>
+          <div class="btn-class">
+            <app-button class="nd-button"(click)="download()">DOWNLOAD</app-button>
+          </div>
+    </div>
+</creation-content-area>
+</div>
 </base-layout>
