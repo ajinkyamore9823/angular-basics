@@ -1,3 +1,24 @@
-<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Generate Certificate'">
+<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="breadcrumb">
+    
+    <div class="kamp-tabs custom-tabs">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+        </tabs>
+    </div>
+
+    <div class="outer-section">
+        <div *ngIf="activeSlide === tabRoot">
+            <lib-root-certificate></lib-root-certificate>
+        </div>
+
+        <div *ngIf="activeSlide === tabIntermediate">
+            <lib-intermediate-certificate></lib-intermediate-certificate>
+        </div>
+
+        <div *ngIf="activeSlide === tabDefault">
+            <lib-default-certificate></lib-default-certificate>
+        </div>
+
+    </div>  
 
 </base-layout>
