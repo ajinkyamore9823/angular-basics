@@ -12,9 +12,9 @@ const routes: Routes = [
     path: '',
     component: (() => {
       const dashboardUrl = localStorage.getItem('dashboardUrl');
-      if (dashboardUrl === 'screens/fleet-mgmt/fleet-overview') {
+      if (dashboardUrl === '/screens/fleet-mgmt/fleet-overview') {
         return FleetOverviewComponent;
-      } else if (dashboardUrl === 'screens/campaign-management/campaign-dashboard') {
+      } else if (dashboardUrl === '/screens/campaign-management/campaign-dashboard') {
         return CampaignDashboardComponent
       } else {
         return FleetOverviewComponent;
