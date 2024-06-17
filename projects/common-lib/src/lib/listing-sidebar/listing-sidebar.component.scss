@@ -344,10 +344,6 @@ option {
   background-color: var(--application-primary-color) !important;
 }
 
-::ng-deep .filterSelect2 .mat-checkbox-layout,
-::ng-deep .multiSelect .mat-checkbox-layout {
-  display: inline-flex !important;
-}
 
 .selectedCard {
   box-shadow: 0 0 5px 2px #82929d;

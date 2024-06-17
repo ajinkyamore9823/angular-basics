@@ -1,12 +1,13 @@
 <div class="position-relative">
-
-  <div class="cmnStyle">
-    <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
-    <app-button class="margin-l-10" (click)="onCreateClicked()" [isDisabled]="contentOptions.isDisabled">{{
-      contentOptions.createBtn }}</app-button>
+  <div class="kamp-tab-outer-area">
+    <div class="kamp-tab-inner-area cmnStyle">
+      <app-button color="secondary" (click)="onCancleClicked()">{{ contentOptions.cancleBtn }}</app-button>
+      <app-button class="margin-l-10" (click)="onCreateClicked()" [isDisabled]="contentOptions.isDisabled">{{
+        contentOptions.createBtn }}</app-button>
+    </div>
+  
+    <tabs [tabs]='[contentOptions.tab]' class="cca-tabs"></tabs>
   </div>
-
-  <tabs [tabs]='[contentOptions.tab]' class="cca-tabs"></tabs>
   <div class="creation-content-wrapper">
     <ng-content></ng-content>
   </div>

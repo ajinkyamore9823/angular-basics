@@ -1,5 +1,5 @@
 :root {
-  --application-primary-color: #c1d82f;
+  --application-primary-color: #C1D82F;
   --application-background-color-layer-1: #16191C; //Done
   --application-background-color-layer-2: #1f2327; //Done
   --application-background-color-layer-3: #212c38; //Done
@@ -81,4 +81,8 @@
   --application-sidenav-open-collapseable-menu-background: #606060;
   --application-sidenav-menu-text-color: #fff; // Done
   --application-sidenav-submenu-text-color: #fff; // Done
+
+  --checkbox-border-color:#505152;
+  --checkbox-unchecked-background-color: #232e37 ;
+  --checkbox-stroke-color:#172a3f;
 }

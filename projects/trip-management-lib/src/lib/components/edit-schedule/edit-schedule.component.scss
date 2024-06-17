@@ -17,20 +17,7 @@
     }
 }
 
-::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
-}
-  
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-}
-  
-::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
-}
+
   .container-d{
     padding-right: 24px !important;
   }

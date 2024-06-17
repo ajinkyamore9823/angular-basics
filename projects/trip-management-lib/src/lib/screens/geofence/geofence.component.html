@@ -2,19 +2,24 @@
     breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedGeofence"
     [isCardSideBar]="false">
 
-    <div class="button-container">
-        <div class="btn-inner-container">
-            <button *ngIf="isDelete" class="btn btn-danger delete-button"
+    <div class="page-with-tab-and-btns">
+    <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+            <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)"></tabs>
+        </div>
+        <div class="tab-right-side-buttons">
+            <button *ngIf="isDelete" class="kamp-primary-delete-button"
                 (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
                 [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 <i class="fa fa-trash"></i></button>
-            <button type="button" class="btn btn-primary custom-btns"
+            <button type="button" class="kamp-primary-button"
                 (click)="snav4.toggle();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 VIEW ALL GEOFENCE</button>
-            <button *ngIf="isEdit" type="button" class="btn btn-primary custom-btns"
+            <button *ngIf="isEdit" type="button" class="kamp-primary-button"
                 (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 EDIT GEOFENCE</button>
-            <button *ngIf="isCreate" type="button" class="btn btn-primary custom-btns"
+            <button *ngIf="isCreate" type="button" class="kamp-primary-button"
                 (click)="redirectToCreateGeofence();">
                 NEW GEOFENCE</button>
         </div>
@@ -47,9 +52,8 @@
             <button class="btn btn-danger" st="margin-left: 10px;" (click)="openConfirmPopup();" [disabled]="false"
                 title="Delete Geofence" [disabled]="true"><i class="fa fa-trash"></i></button>
         </div> -->
-        <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
-            (afterTabSelected)="afterTabSelected($event)"></tabs>
     </div>
+</div>
     <div *ngIf="geoFenceList.length!=0" class="tab-container">
         <ng-container *ngIf="activeSlide == 'Geofence Details'">
             <div id="geofencedetails" class="geo-details">
