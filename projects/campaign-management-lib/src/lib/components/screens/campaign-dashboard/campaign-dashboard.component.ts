@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
 import { CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -14,6 +14,10 @@ export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any
+  @ViewChild('resumeConfirmationTemplate') resumeConfirmationTemplate: TemplateRef<any>;
+  resumeConfirmationDialogRef: MatDialogRef<any>;
+  @ViewChild('pauseConfirmationTemplate') pauseConfirmationTemplate: TemplateRef<any>;
+  pauseConfirmationDialogRef: MatDialogRef<any>;
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
   activeSortBy = '';
   pausedSortBy = '';
@@ -201,22 +205,37 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onResumeClick(event) {
-    const confirmationPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'Confirmation',
-        description: 'Are you sure you want to resume this campaign?',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
+    this.resumeConfirmationDialogRef = this.dialog.open(this.resumeConfirmationTemplate, {
+      width: '500px',
       disableClose: true,
     });
-    confirmationPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
-        this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(event.campaignId).subscribe(resp => {
-          this.getTableData();
-        });
-      }
+  }
+ 
+  onCancelResume() {
+    this.resumeConfirmationDialogRef.close();
+  }
+ 
+  onConfirmResume() {
+    this.resumeConfirmationDialogRef.close();
+    this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
+      this.getTableData();
+    });
+  }
+  onPauseClick(event) {
+    this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
+      width: '500px',
+      disableClose: true,
+    });
+  }
+ 
+  onCancelPause() {
+    this.pauseConfirmationDialogRef.close();
+  }
+ 
+  onConfirmPause() {
+    this.pauseConfirmationDialogRef.close();
+    this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
+      this.getTableData();
     });
   }
 

@@ -30,7 +30,7 @@
                 <div class="table-container-top">
                     <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]"
                         [columnMode]="ColumnMode.force" [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
-                        [messages]="{emptyMessage: 'No planned trip data available'}">
+                        [messages]="{emptyMessage: 'No Active Campaign data available'}">
                         <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
                             <ng-template class="p-20" let-value="value" ngx-datatable-cell-template>
@@ -82,6 +82,11 @@
                                 </div>
                               </ng-template>
 
+                        </ngx-datatable-column>
+                        <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                <button class="kamp-secondary-button" (click)="onPauseClick(row)">Pause</button>
+                            </ng-template>
                         </ngx-datatable-column>
                     </ngx-datatable>
 
@@ -161,7 +166,7 @@
                 <div class="table-container-top">
                     <ngx-datatable class="bootstrap" [rows]="pausedPaginatedRows[P_CURR_PAGE - 1]"
                         [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44"
-                        rowHeight="44" [messages]="{emptyMessage: 'No planned trip data available'}">
+                        rowHeight="44" [messages]="{emptyMessage: 'No Paused Campaign data available'}">
 
                         <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name" prop="campaignName" [draggable]="false" [resizeable]="false"
                             [sortable]="false">
@@ -286,7 +291,7 @@
                 <div class="link-color" [routerLink]="['/screens/campaign-management/software-list']"> Manage Campaigns</div>
                 <div class="link-color" [routerLink]="['/screens/package-management/packages']"> Manage Packages</div>
                 <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-monitoring']"> Device Monitoring</div>
-                <div class="link-color" [routerLink]="['']"> Config Tables Management</div>
+                <!-- <div class="link-color" [routerLink]="['']"> Config Tables Management</div> -->
                 <div class="link-color" [routerLink]="['/screens/user-mgmt/user-details']"> Manage Users</div>
                 <div class="link-color" [routerLink]="['/screens/device-mgmt/device-type']"> Manage Device Type</div>
                 <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-group']"> Manage Device Groups
@@ -325,6 +330,39 @@
 
 
     </div>
+    <ng-template #resumeConfirmationTemplate>
+        <div mat-dialog-content class="resolution-class">
+        <div class="popup-heading">
+                        Confirmation
+        </div>
+        <div class="bottom-line"></div>
+        <div class="campaign-text">
+        <li>Are you sure you want to resume this campaign?</li> <br>
+                        Please click "Yes" to proceed.
+        </div>
+        </div>
+        <div class="position">
+        <button class="kamp-secondary-button mr-15" (click)="onCancelResume()">Cancel</button>
+        <button class="kamp-primary-button" (click)="onConfirmResume()">Yes</button>
+        </div>
+    </ng-template>
+
+    <ng-template #pauseConfirmationTemplate>
+        <div mat-dialog-content class="resolution-class">
+        <div class="popup-heading">
+                        Confirmation
+        </div>
+        <div class="bottom-line"></div>
+        <div class="campaign-text">
+        <li>Are you sure you want to pause this campaign?</li> <br>
+                        Please click "Yes" to proceed.
+        </div>
+        </div>
+        <div class="position">
+        <button class="kamp-secondary-button mr-15" (click)="onCancelPause()">Cancel</button>
+        <button class="kamp-primary-button" (click)="onConfirmPause()">Yes</button>
+        </div>
+    </ng-template>
 
 </base-layout>
 
