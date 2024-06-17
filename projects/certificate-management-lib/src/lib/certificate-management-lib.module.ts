@@ -8,6 +8,7 @@ import { RootCertificateComponent } from './screens/root-certificate/root-certif
 import { IntermediateCertificateComponent } from './screens/intermediate-certificate/intermediate-certificate.component';
 import { DefaultCertificateComponent } from './screens/default-certificate/default-certificate.component';
 import { CommonModule } from '@angular/common';
+import { DownloadCertificateComponent } from './screens/download-certificate/download-certificate.component';
 
 
 @NgModule({
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
     RootCertificateComponent,
     IntermediateCertificateComponent,
     DefaultCertificateComponent,
+    DownloadCertificateComponent,
   ],
   imports: [
     CertificateManagementLibRoutingModule,
