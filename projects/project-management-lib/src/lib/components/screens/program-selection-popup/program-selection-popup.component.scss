@@ -10,33 +10,6 @@
   overflow-y: auto;
 }
 
-::ng-deep .roles-select-body .mat-checkbox{
-    margin: 5px 10px;
-  }
-  ::ng-deep .roles-select-body .mat-checkbox-layout {
-    width: 100%;
-  }
-  
-  ::ng-deep .roles-select-body .mat-checkbox-label {
-    width: 88%;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-  }
-  ::ng-deep .roles-select-body mat-checkbox>label {
-    display: inline-flex !important;
-  }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
-  
-  ::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
-  }
 
   .program-container {
     display: flex;

@@ -86,39 +86,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     console.log("selected device ids", this.selectedDeviceIds);
     this.buttonClicked = false;
     this.helpBoxOpen = false;
-    const deviceCountValidator: ValidatorFn = (control: AbstractControl): { [key: string]: any } | null => {
-      const deviceCountPerBatch = control.value; 
-      const selectedDevicesCount = this.selectedDevicesCount;
     
-      console.log('deviceCountPerBatch', deviceCountPerBatch);
-      console.log('selectedDevicesCount', selectedDevicesCount);
     
-      if (deviceCountPerBatch && selectedDevicesCount && deviceCountPerBatch > selectedDevicesCount) {
-        console.log('Validation Failed');
-        return { 'deviceCountInvalid': true };
-      }
     
-      console.log('Validation Passed');
-      return null;
-    };
-    
-    this.newCampaignForm = new FormGroup({
-      campaignNamePrefix: new FormControl(this.data?.title, [
-        Validators.required,
-      ]),
-      campaignName: new FormControl('', [
-        Validators.maxLength(50),
-      ]),
-      campaignDescription: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_ ]+$/),
-      Validators.maxLength(100), Validators.minLength(3)]),
-      selectedOrchestrationType: new FormControl(false),
-      batchOrchestrationType: new FormControl('automatic'),
-      deviceCount: new FormControl({ value: null, disabled: true }, [Validators.required, deviceCountValidator]),
-      batchExecutionPercentage: new FormControl({ value: null, disabled: true }, [Validators.required,
-         Validators.min(1), Validators.max(100)]),
-      selectedPriority: new FormControl(this.priorityOptions[0], [Validators.required]),
-      numberOfRetries: new FormControl(1, [Validators.required, Validators.min(1), Validators.max(10)])
-    });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     if (this.data && this.formFieldsTouched) {
       this.buttonClicked = true;
@@ -149,6 +119,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    this.createForm();
     console.log('ngOnChanges called');
     console.log('changes.data:', changes.data);
     console.log('changes.selectedDeviceIds:', changes.selectedDeviceIds);
@@ -158,6 +129,44 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     } else {
       console.log('this.data is undefined or null');
     }
+  }
+
+  createForm() {
+
+    const deviceCountValidator: ValidatorFn = (control: AbstractControl): { [key: string]: any } | null => {
+      const deviceCountPerBatch = control.value;
+      const selectedDevicesCount = this.selectedDevicesCount;
+
+      console.log('deviceCountPerBatch', deviceCountPerBatch);
+      console.log('selectedDevicesCount', selectedDevicesCount);
+
+      if (deviceCountPerBatch && selectedDevicesCount && deviceCountPerBatch > selectedDevicesCount) {
+        console.log('Validation Failed');
+        return { 'deviceCountInvalid': true };
+      }
+
+      console.log('Validation Passed');
+      return null;
+    };
+
+
+    this.newCampaignForm = new FormGroup({
+      campaignNamePrefix: new FormControl(this.data?.title, [
+        Validators.required,
+      ]),
+      campaignName: new FormControl('', [
+        Validators.maxLength(50),
+      ]),
+      campaignDescription: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_ ]+$/),
+      Validators.maxLength(100), Validators.minLength(3)]),
+      selectedOrchestrationType: new FormControl(false),
+      batchOrchestrationType: new FormControl('automatic'),
+      deviceCount: new FormControl({ value: null, disabled: true }, [Validators.required, deviceCountValidator]),
+      batchExecutionPercentage: new FormControl({ value: null, disabled: true }, [Validators.required,
+      Validators.min(1), Validators.max(100)]),
+      selectedPriority: new FormControl(this.priorityOptions[0], [Validators.required]),
+      numberOfRetries: new FormControl(1, [Validators.required, Validators.min(1), Validators.max(10)])
+    });
   }
 
   toggleFormControls(selectedOrchestrationType) {

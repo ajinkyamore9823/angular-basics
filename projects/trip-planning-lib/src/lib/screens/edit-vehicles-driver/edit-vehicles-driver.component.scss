@@ -8,12 +8,13 @@
       right: 0px;
       background-color: var(--application-background-color-layer-2);
       z-index: 10000;
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row-reverse;
   
       .tab-inner-area {
         display: flex;
-        position: absolute;
-        right: 16px;
-        top: 8px;
+        align-items: center;
         z-index: 10;
       }
     }
@@ -88,9 +89,7 @@
 ::ng-deep .assigned-row {
   background-color: #383f47 !important;
 }
-.trip-planning-checkbox{
-  width: 100%;
-}
+
 .border-div {
   .body-wrap {
     .table-div {
@@ -115,24 +114,19 @@
   }
 }
 
-:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
-  border-bottom: 0;
-  border-top: 1px solid #6D6E70;
-}
 
 :host::ng-deep .filter-car-type-heading{
   padding-bottom: 10px;
 }
 
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: var(--application-primary-color) !important;
-}
- 
-/* Apply background color to the checkbox's span wrapper when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: var(--application-primary-color) !important;
-}
+::ng-deep .trip-planning-checkbox {
 
-::ng-deep .mat-checkbox-checkmark-path {
-  stroke: black !important;
+  .mat-checkbox-inner-container{
+    margin-right: 2em !important;
+  }
+  
+  .mat-checkbox-label {
+    font-size: 1rem !important;
+    font-family: "Work Sans" !important;
+  }
 }

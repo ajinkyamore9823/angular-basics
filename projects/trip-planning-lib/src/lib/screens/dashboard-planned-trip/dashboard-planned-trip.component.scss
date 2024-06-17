@@ -289,127 +289,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+//component table css start
 ::ng-deep .table-wrapper-trip-dashboard {
   font-family: 'Work Sans';
   margin-top: 1.5rem;
-
-  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-    font-family: 'Work Sans';
-    font-size: 14px;
-    opacity: 50%;
-  }
-
-  .ngx-datatable.bootstrap .datatable-header {
-    background: var(--application-table-header-background) !important;
-    color: var(--application-table-header-text-color);
-    border-radius: 8px !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
 
   .ngx-datatable .datatable-body {
     max-height: 80vh !important;
     overflow: hidden auto;
   }
 
-  .mat-checkbox-checkmark-path {
-    stroke: black !important;
-  }
-
-  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-    border-bottom: 0px;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-    border-bottom: 0;
-    border-top: 0;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper {
-    border-bottom: 0;
-    border-top: 1px solid  #6D6E7066;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
-    background-color: #4B5663;
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-    border-top: 0;
-    padding-top: 4px;
-    padding-bottom: 4px;
-    padding-right: 0px;
-    // padding-left: 7px;
-    background-color: #252d3700;
-  }
-
-  .datatable-row-wrapper {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
-
-  .datatable-body-cell {
-    border-right: 0px;
-    padding-left: 1rem;
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 12px;
-    display: flex;
-    align-items: center;
-
-  }
-
-  // .datatable-body-cell:first-child {
-  //   padding-left: 1px !important;
-  // }
-
-  .datatable-header-cell:last-child {
-    text-align: center;
-  }
-
-  input[type=checkbox]:checked {
-    border-color:var(--application-primary-color) !important;
-    background-color: var(--application-primary-color) !important;
-  }
-
-
-  .form-check-input:checked {
-    background-color: var(--application-primary-color);
-    border-color: var(--application-primary-color);
-  }
-
-  .form-check-input {
-    background-color: #232e3700;
-    border-color: var(--input-border);
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-    background-color: #252d3700;
-  }
-
-  .datatable-body-row.active .datatable-row-group {
-    background-color: #252d3700 !important;
-  }
-
-  datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    width: 100%;
-  }
 
   .vehicle-count-class{
     display: flex;
@@ -446,73 +335,10 @@
     }
   }
 
-  .ind-green:first-child {
-    border-left: 5px solid #00B918;
-  }
-
-  .ind-yellow:first-child {
-    border-left: 5px solid #FFD600;
-  }
-
-  .ind-orange:first-child {
-    border-left: 5px solid #F77C00;
-  }
-
-  .ind-red:first-child {
-    border-left: 5px solid #C01109;
-  }
-
-  .ind-grey {
-    background: #797d8136 !important;
-  }
-
-  .datatable-body-cell:first-child {
-    // padding-left: 15px !important;
-    border-radius: 8px 0 0 8px
-  }
-
-  .datatable-body-cell:last-child {
-    border-radius: 0 8px 8px 0
-  }
-
-  .ngx-datatable.bootstrap .datatable-footer {
-    display: none;
-  }
-
-  .filterSelect2 .mat-checkbox-layout,
-  .multiSelect .mat-checkbox-layout {
-    display: inline-flex !important;
-  }
-
-  .menu-container {
-    height: 35px !important;
-  }
-
-  .popover {
-    border: 1px solid #ffd600;
-  }
-
-
-  .inner-table {
-    position: relative;
-
-    .ngx-datatable.bootstrap .datatable-header {
-      background: transparent !important;
-      color: var(--application-table-header-text-color);
-      border-radius: 8px !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    .ngx-datatable .datatable-body {
-      background: #3D50614D;
-    }
-
-    datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-      width: 100%;
-    }
-  }
 }
+//component table css end
+
+
 
 // show map css starts here
 .globe-img {
@@ -622,23 +448,7 @@
     }
   }
 
-//  /* Apply background color to the checkbox when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-//   background-color: var(--application-primary-color) !important;
-// }
 
-// /* Apply background color to the checkbox's span wrapper when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-//   background-color: var(--application-primary-color) !important;
-// }
-
-// .delete-checkbox{
-//   ::ng-deep input[type=checkbox]:checked {
-//   border-color:  var(--application-primary-color) !important;
-//   background-color: var(--application-primary-color) !important;
-// }
-
-// }
     .mat-snav {
       width: 1322px;
   
@@ -673,23 +483,6 @@
         }
       }
     }
-}
-
-.checkbox{
-::ng-deep input[type=checkbox]:checked {
-  border-color: var(--application-primary-color) !important;
-  background-color:  var(--application-primary-color) !important;
-}
-
- /* Apply background color to the checkbox when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: var(--application-primary-color) !important;
-}
-
-/* Apply background color to the checkbox's span wrapper when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: var(--application-primary-color) !important;
-}
 }
 
 .disabled-delete-icon {

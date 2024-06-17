@@ -27,7 +27,6 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/dashboard-planned-trip.component';
-import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-trip-planning.component';
@@ -50,7 +49,6 @@ import { ComponentsForReferenceComponent } from './components/components-for-ref
     TripPlanningLibComponent,
     TripPlanningComponent, 
     DashboardPlannedTripComponent, 
-    TripAssignDriverComponent, 
     TripSuccessPopupComponent,
     EditTripPlanningComponent,
     EditTripDetailsComponent,
