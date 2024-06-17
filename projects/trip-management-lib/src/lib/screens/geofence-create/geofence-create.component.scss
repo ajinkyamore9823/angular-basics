@@ -370,10 +370,6 @@ tr.mat-header-row {
   }
 }
 
-::ng-deep .mat-horizontal-content-container {
-  padding: 0px 24px !important;
-}
-
 ::ng-deep .mat-form-field-flex {
   display: flex !important;
   align-items: center !important;
@@ -434,42 +430,6 @@ tr.mat-header-row {
 
 ::ng-deep .map-container-ota-group {
   padding: 20px 0px 0px 24px !important;
-}
-
-::ng-deep .mat-step-icon-content {
-  display: flex;
-}
-
-::ng-deep .mat-step-header .mat-step-label{
-  color: var(--application-stpper-default-color)
-}
-::ng-deep .mat-step-header .mat-step-icon {
-  color: var(--application-stpper-default-color);
-  background-color: transparent;
-}
-
-::ng-deep .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
-  background-color: transparent !important;
-  color: var(--application-active-stpper-color);
-  +.mat-step-label{
-    color: var(--application-active-stpper-color) !important;
-  }
-}
-
-::ng-deep .mat-step-header .mat-step-icon-selected{
-  background-color: transparent !important;
-  color: var(--application-active-stpper-color);
-  +.mat-step-label{
-    color: var(--application-active-stpper-color) !important;
-  }
-}
-
-::ng-deep  .mat-step-text-label {
-  color: #FFF !important;
-}
-
-::ng-deep .mat-horizontal-stepper-header {
-pointer-events: none !important;   
 }
 
 ::ng-deep .h-100 {
