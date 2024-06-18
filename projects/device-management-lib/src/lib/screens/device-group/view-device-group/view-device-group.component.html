@@ -1,9 +1,9 @@
 <listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details"
   [selectedDevice]="selectedDeviceGroup">
 
-  <div class="ex-container"  [ngStyle]="">
-    <div class="ex-container-1">
-      <div class="ex-container-2">
+  <div class="kamp-tab-outer-area"  [ngStyle]="">
+    <!-- <div class="ex-container-1"> -->
+      <div class="kamp-tab-inner-area">
 
         <ng-container *hasPermission="createPermission">
           <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">NEW
@@ -15,7 +15,7 @@
           </app-button>
         </ng-container>
       </div>
-    </div>
+    <!-- </div> -->
   </div>
   <div class="py-2 py-div" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
     <div class="row  row-div ">

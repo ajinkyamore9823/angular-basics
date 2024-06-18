@@ -87,11 +87,6 @@ body {
   border: 1px dashed #979797 !important;
 }
 
-.ngx-datatable.bootstrap .datatable-body .empty-row {
-  font-size: 18px;
-  padding: 30px 0 15px 10px !important;
-}
-
 
 // global tab screens
 
@@ -217,11 +212,6 @@ body {
   align-items: center;
 }
 
-.mat-checkbox-label {
-  font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
-}
-
 .mat-drawer-inner-container {
   overflow-y: scroll !important;
 }
@@ -255,9 +245,9 @@ body {
 
   .tab-inner-div {
     display: flex;
-    position: absolute;
-    right: 16px;
-    top: 8px;
+    // position: absolute;
+    // right: 16px;
+    // top: 8px;
     z-index: 10;
   }
 }

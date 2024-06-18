@@ -1,7 +1,7 @@
 <base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
     <section class="assign-trip">
-        <div class="tab-outer-area">
-            <div class="tab-inner-area">
+        <div class="kamp-tab-outer-area">
+            <div class="kamp-tab-inner-area">
                 <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> Cancel </button>
                 <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> Save </button>
             </div>
@@ -200,23 +200,18 @@
 
                             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                                 <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                                  <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                                  <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
                                     [checked]="selectedVins.includes(row.vin)">
-                                    {{row.make}} {{value}}
                                   </mat-checkbox>
           
                                 </ng-template>
                               </ngx-datatable-column>
 
-                            <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
-                                [sortable]="false">
-                                <!-- <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                                    <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
-                                        [checked]="selectedVins.includes(row.vin)">
-                                        {{row.make}} {{value}}
-                                    </mat-checkbox>
-
-                                </ng-template> -->
+                            <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false" [sortable]="false">
+                              <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                {{row.make}} {{value}}
+                              </ng-template>
+                            
                             </ngx-datatable-column>
 
                             <ngx-datatable-column prop="registrationNumber" name="Registration Number"

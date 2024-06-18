@@ -1,7 +1,4 @@
-::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
-  }
-  
+
   ::ng-deep .mat-radio-outer-circle {
     border: 1px solid var(--border) !important;
   }
@@ -30,18 +27,6 @@
   .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
     background-color: var(--yellow) !important;
   }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
-  
-  ::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
-  }
-  
   
   ::ng-deep .mat-checkbox-inner-container {
     margin-right: 2em !important;

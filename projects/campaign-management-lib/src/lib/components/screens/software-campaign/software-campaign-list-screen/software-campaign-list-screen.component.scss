@@ -143,6 +143,7 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   background-color: var(--application-background-color-layer-3);
   border-radius: 8px; 
   margin: 1em;
+  margin-top: 0px;
 }
 
 .no-records-found {

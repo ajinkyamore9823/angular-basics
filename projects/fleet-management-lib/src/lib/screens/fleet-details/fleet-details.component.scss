@@ -170,11 +170,6 @@ label {
   right: 1px;
 }
 
-::ng-deep .filterSelect2 .mat-checkbox-layout,
-::ng-deep .multiSelect .mat-checkbox-layout {
-  display: inline-flex !important;
-}
-
 .notification-bar {
   background-color: var(--brand-light);
   padding: 0.5em 1em;

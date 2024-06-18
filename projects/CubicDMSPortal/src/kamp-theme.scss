@@ -1,3 +1,7 @@
+.material-icons {
+  font-family: 'Material Icons' !important;
+}
+
 .kamp-primary-button {
   color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
@@ -16,6 +20,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
+  cursor: default;
 }
 
 
@@ -37,6 +42,7 @@
   border: 1px solid var(--secondary-disabled-button-border-color);
   color: var(--secondary-disabled-button-text-color);
   background-color: var(--secondary-disabled-button-background);
+  cursor: default;
 }
 
 .trip-filter-box-menu {
@@ -80,7 +86,7 @@
 .dropdown-with-search {
   background: #202B37;
   padding: 12px 0 !important;
-  border: 1px solid var(--application-primary-color);
+  border: 1px solid var(--application-primary-color) !important;
   border-radius: 8px;
   min-width: 100% !important;
   width: auto;
@@ -173,12 +179,12 @@
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class {
-  margin-top: 35px;
-  margin-left: 10px;
+  margin-top: 0px;
+  margin-left: 7px;
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class-new-role {
-  margin-top: 50px;
+  margin-top: 0px;
   margin-left: 7px;
 }
 
@@ -304,29 +310,29 @@ textarea::placeholder {
   font: normal normal normal 22px/1 FontAwesome !important;
 }
 
-.stepper-icon{
+.stepper-icon {
   font-size: 22px
 }
 
- .mat-step-icon-content {
+.mat-step-icon-content {
   display: flex;
 }
 
- .mat-horizontal-content-container {
+.mat-horizontal-content-container {
   overflow: visible !important;
-	padding: 0px 24px !important;
+  padding: 0px 24px !important;
 }
 
- .mat-step-header .mat-step-label {
+.mat-step-header .mat-step-label {
   color: var(--application-stpper-default-color)
 }
 
- .mat-step-header .mat-step-icon {
+.mat-step-header .mat-step-icon {
   color: var(--application-stpper-default-color);
   background-color: transparent;
 }
 
- .mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-done,
 .mat-step-header .mat-step-icon-state-edit {
   background-color: transparent !important;
   color: var(--application-active-stpper-color);
@@ -336,7 +342,7 @@ textarea::placeholder {
   }
 }
 
- .mat-step-header .mat-step-icon-selected {
+.mat-step-header .mat-step-icon-selected {
   background-color: transparent !important;
   color: var(--application-active-stpper-color);
 
@@ -345,20 +351,20 @@ textarea::placeholder {
   }
 }
 
- .mat-step-text-label {
+.mat-step-text-label {
   color: #FFF !important;
 }
 
- .mat-horizontal-stepper-header {
+.mat-horizontal-stepper-header {
   pointer-events: none !important;
   padding: 0 5px !important;
 }
 
- .mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
+.mat-stepper-label-position-bottom .mat-stepper-horizontal-line {
   margin-top: 10px !important;
 }
 
- .mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
+.mat-stepper-label-position-bottom .mat-horizontal-stepper-header .mat-step-label {
   padding: 5px 0 0 0 !important;
 }
 
@@ -425,7 +431,7 @@ textarea::placeholder {
 
     .kamp-tabs {
       tabs {
-        margin-left: 0;
+        margin-left: 0px;
       }
     }
 
@@ -483,7 +489,7 @@ textarea::placeholder {
 
 
 // Kamp Secondary button with border
-.kamp-secondary-button-with-border{
+.kamp-secondary-button-with-border {
   color: var(--secondary-button-with-border-text-color);
   background-color: var(--secondary-button-with-border-background);
   border: 1px solid var(--secondary-button-with-border-border-color);
@@ -496,15 +502,23 @@ textarea::placeholder {
   cursor: pointer;
 }
 
+.kamp-secondary-button-with-border:disabled,
+.kamp-secondary-button-with-border[disabled] {
+  color: var(--secondary-disabled-button-text-color);
+  // background-color: var(--primary-disabled-button-background);
+  border: 1px solid var(--secondary-disabled-button-border-color);
+  cursor: default;
+}
+
 
 
 // kamp trash buttons
-.fa-trash::before{
+.fa-trash::before {
   font-size: 24px;
 }
 
 //kamp primary delete button
-.kamp-primary-delete-button{
+.kamp-primary-delete-button {
   color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
   border: 1px solid var(--primary-button-border-color);
@@ -520,16 +534,15 @@ textarea::placeholder {
 
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled]
-{
-  color: var(--primary-disabled-button-text-color);
-  background-color: var(--primary-disabled-button-background);
-  border: 1px solid var(--primary-disabled-button-border-color);
+.kamp-primary-delete-button[disabled] {
+  color: var(--primary-disabled-button-text-color) !important;
+  background-color: var(--primary-disabled-button-background) !important;
+  border: 1px solid var(--primary-disabled-button-border-color) !important;
   cursor: default;
 }
 
 //kamp secondary delete button
-.kamp-secondary-delete-button{
+.kamp-secondary-delete-button {
   color: var(--secondary-button-text-color);
   background-color: var(--secondary-button-background);
   border: 1px solid var(--secondary-button-border-color);
@@ -544,7 +557,7 @@ textarea::placeholder {
 }
 
 // kamp secondary delete button with border
-.kamp-secondary-delete-button-with-border{
+.kamp-secondary-delete-button-with-border {
   color: var(--secondary-button-with-border-text-color);
   background-color: var(--secondary-button-with-border-background);
   border: 1px solid var(--secondary-button-with-border-border-color);
@@ -557,3 +570,504 @@ textarea::placeholder {
   height: 40px;
   width: 40px;
 }
+
+
+
+// kamp inputs
+.kamp-input-box {
+  display: flex;
+  flex-direction: column;
+  font-family: "Work Sans";
+  gap: 5px;
+
+  .kamp-input-label {
+    line-height: 24px;
+    font-size: 16px;
+  }
+
+  .kamp-input-label-2 {
+    line-height: 18px;
+    font-size: 14px;
+    opacity: 0.5;
+  }
+
+  .kamp-input,
+  .kamp-input:focus,
+  .kamp-input:active {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    height: 48px;
+    width: 218px;
+    font-size: 16px;
+  }
+
+  .kamp-input:disabled,
+  .kamp-input[disabled] {
+    background-color: rgba(49, 64, 80, 0.50);
+  }
+
+  .input-error-msg {
+    line-height: 18px;
+    font-size: 14px;
+    color: #F67570;
+  }
+
+  .invalid-input,
+  .input-error:focus,
+  .input-error:active {
+    border-color: #F67570 !important;
+  }
+
+  .kamp-selection-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    height: 48px;
+    width: 218px;
+    box-sizing: border-box;
+
+    .mat-form-field-wrapper {
+      padding: 0;
+    }
+
+    .mat-form-field-infix {
+      padding: 0;
+      border-top: 0;
+      line-height: 24px;
+      font-size: 16px;
+    }
+
+    .kamp-selection-panel-header {
+      padding: 0px;
+      font-size: 16px;
+    }
+  }
+
+  .kamp-selection-panel-small {
+    height: 24px;
+  }
+
+  .kamp-input-label-small {
+    line-height: 24px;
+    font-size: 12px;
+  }
+
+  .kamp-input-label-small-2 {
+    line-height: 18px;
+    font-size: 10px;
+    opacity: 0.5;
+  }
+
+  .kamp-password-input-box {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px !important;
+    align-items: center;
+
+    .kamp-password-input {
+      border-radius: 0px;
+      border: 0px;
+      width: 85%;
+    }
+
+    .password-visibility-icon-box {
+      cursor: pointer;
+      display: flex;
+      width: 40px;
+      justify-content: center;
+      align-items: center;
+
+      .password-visibility-icon {
+        color: #546271;
+      }
+    }
+  }
+}
+
+.mat-select-panel {
+  margin: 0px;
+  background-color: #202E38;
+  color: var(--input-text-color);
+  border: 1px solid #C1D82F;
+  border-radius: 8px !important;
+  position: relative;
+  top: 48px;
+  max-width: 300px;
+  max-height: 500px;
+  overflow: auto;
+
+  .mat-option {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--input-border);
+    line-height: 24px;
+
+    .mat-option-text {
+      display: flex;
+      gap: 12px;
+    }
+
+    .kamp-selection-panel-checkbox {
+      width: 12px;
+      height: 12px;
+    }
+
+    .disp-none {
+      display: none;
+    }
+
+    .selection-check {
+      display: inline-block !important;
+    }
+  }
+
+  .mat-option.mat-active {
+    background-color: #2F404C;
+  }
+}
+
+
+
+
+
+
+
+
+
+//*******************************************************
+// kamp ngx data table
+.ngx-datatable.bootstrap .datatable-header {
+  display: flex;
+  align-items: center;
+  background: var(--application-table-header-background) !important;
+  color: var(--application-table-header-text-color);
+  border-radius: 8px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.ngx-datatable .datatable-body {
+  max-height: 535px !important;
+  overflow: hidden auto;
+}
+
+.ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
+  margin-left: 0px;
+  border-bottom: 0px;
+  border-bottom: none !important;
+}
+
+.ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
+  color: #FFF;
+  font-family: "Work Sans";
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.ngx-datatable .datatable-body .datatable-row-wrapper:hover {
+  background-color: #4B5663;
+}
+
+.ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
+  border-bottom: 0;
+  border-top: 0;
+}
+
+.ngx-datatable .datatable-body .datatable-row-wrapper {
+  border-bottom: 0;
+  border-top: 1px solid #6d6E7066;
+}
+
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row {
+  border-top: 0 !important;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  background-color: transparent !important;
+}
+
+.datatable-row-wrapper {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.datatable-body-cell {
+  border-right: 0px;
+  padding-left: 1rem;
+}
+
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.datatable-body-cell:first-child {
+  padding-left: 1px !important;
+}
+
+.ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
+  background-color: #252d3700;
+}
+
+.datatable-body-row.active .datatable-row-group {
+  background-color: #252d3700 !important;
+}
+
+datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.ind-grey {
+  background: #797d8136 !important;
+}
+
+.datatable-body-cell:first-child {
+  padding-left: 15px !important;
+  border-radius: 8px 0 0 8px;
+}
+
+.datatable-body-cell:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.ngx-datatable.bootstrap .datatable-body .empty-row {
+  font-size: 18px;
+  padding: 30px 0 15px 10px !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer {
+  display: none;
+}
+
+//ngx-datatable css end
+//*******************************************************
+
+
+
+
+
+//*******************************************************
+// mat checkbox css
+
+.mat-checkbox-frame {
+  border: var(--checkbox-border-color) 1px solid !important;
+  border-radius: 2px !important;
+  background-color: var(--checkbox-unchecked-background-color) !important;
+}
+
+.mat-checkbox-layout {
+  display: inline-flex !important;
+}
+
+.mat-checkbox {
+  width: max-content !important;
+}
+
+.mat-checkbox-label {
+  font-size: 16px !important;
+  font-family: 'Helvetica Neue' !important;
+}
+
+input[type=checkbox]:checked {
+  border-radius: 2px !important;
+  border-color: var(--application-primary-color) !important;
+  background-color: var(--application-primary-color) !important;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 2px !important;
+  cursor: pointer;
+}
+
+.form-check-input {
+  background-color: var(--checkbox-unchecked-background-color) !important;
+  border-color: var(--checkbox-border-color) !important;
+}
+
+.form-check-input:checked {
+  background-color: var(--application-primary-color) !important;
+  border-color: var(--application-primary-color) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: none !important;
+}
+
+.mat-checkbox-checked .mat-checkbox-background {
+  background-color: var(--application-primary-color);
+}
+
+.mat-checkbox-checked .mat-checkbox-frame {
+  background-color: var(--application-primary-color);
+}
+
+.mat-checkbox-checkmark-path {
+  stroke: var(--checkbox-stroke-color) !important;
+}
+
+.filterSelect2 .mat-checkbox-layout,
+.multiSelect .mat-checkbox-layout {
+  display: inline-flex !important;
+}
+
+// end mat checkbox css
+//*******************************************************
+
+
+
+.menu-container {
+  height: 35px !important;
+}
+
+.popover {
+  border: 1px solid #ffd600;
+}
+
+ngb-popover-window {
+  z-index: 10000000 !important;
+  width: 150px;
+  height: auto;
+}
+
+@media screen and (min-width: 1205px) {
+  .header {
+    height: 52px;
+  }
+}
+
+
+.alignment {
+  position: relative;
+  bottom: 8px;
+}
+
+.delete-button {
+  color: rgb(191, 92, 92);
+}
+
+
+
+// Kamp Tab area with buttons in inner area
+.kamp-tab-outer-area {
+  position: sticky;
+  right: 0px;
+  background-color: var(--application-background-color-layer-2);
+  z-index: 10000;
+  // margin-left: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+
+  .kamp-tab-inner-area {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// kapm mat table starts here
+.kamp-mat-table {
+  .mat-row {
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+  }
+
+  .row-details {
+    height: 44px;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
+  }
+
+  table {
+    width: 100%;
+  }
+
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  .td,
+  .mat-footer-cell {
+    font-size: 16px !important;
+  }
+
+  .mat-column-- {
+    flex: 0 0 7%;
+  }
+
+  .mat-row,
+  mat-footer-row {
+    min-height: 47px !important;
+  }
+
+  .wd-100 {
+    width: 100%;
+  }
+
+  .mat-hdr-c-1 {
+    padding: 0 1em;
+    color: var(--application-table-header-text-color);
+    font-size: 12px;
+    letter-spacing: .42px;
+    line-height: 15px;
+  }
+
+  .mt-cell {
+    cursor: pointer;
+    padding-left: 1em !important;
+  }
+
+  .row-container-2 {
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 25px 0 0;
+  }
+
+  .image-0 {
+    padding: 0;
+    height: 20.53px;
+    width: 23.23px;
+  }
+
+
+  .row-details-1 {
+    padding: 0 1em;
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+  }
+
+
+  mat-header-row,
+  mat-footer-row {
+    margin: 1em;
+    border-bottom: none;
+    font-size: 18px;
+    border-radius: 12px;
+    // min-height: 36px !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
+  }
+
+  .mat-row {
+    border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
+    margin: 0 1em;
+  }
+}
+
+// kamp mat table ends here
