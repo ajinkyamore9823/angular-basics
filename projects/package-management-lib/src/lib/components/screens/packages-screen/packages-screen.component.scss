@@ -20,6 +20,12 @@
   background-color: var(--yellow) !important;
 }
 
+mat-cell:first-of-type, 
+mat-header-cell:first-of-type, 
+mat-footer-cell:first-of-type{
+  max-width: 85px;
+}
+
 .menu-option-wrapper {
   max-height: none !important;
 }
@@ -103,16 +109,6 @@ mat-column-firstColumn {
     width: 100%;
   }
 
-  .package-table-header {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-    max-width: 70px;
-  }
-
   .package-mat-cell {
     padding-left: 2em !important;
     max-width: 70px;
@@ -127,20 +123,6 @@ mat-column-firstColumn {
     margin: 0 0px 0 0;
   }
 
-  .package-mat-header-cell {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-    margin-left: 30px;
-  }
-
-  .padding-left-2em {
-    padding-left: 2em !important;
-  }
-
   .package-mat-cell-element {
     font-family: 'Helvetica Neue';
     font-size: 16px;
@@ -149,15 +131,6 @@ mat-column-firstColumn {
     text-overflow: ellipsis;
     margin: 0 0px 0 0;
     cursor: pointer;
-  }
-
-  .package-cell-div-label {
-    color: var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px
   }
 
   .package-status-div {

@@ -301,16 +301,14 @@ mat-sidenav .mat-cell {
 }
 
 
-.row-details {
-
-  &:hover {
-    background: rgba(183, 226, 255, 0.1);
-  }
-}
 
 #parentTable>mat-row>mat-cell:first-child>div {
   position: relative;
-  left: 2em;
+  // left: 2em;
+}
+.radio-btn{
+  position: relative;
+  padding-right: 10px !important;
 }
 
 .notForCampaign {
@@ -320,10 +318,7 @@ mat-sidenav .mat-cell {
   }
 }
 
-.first-header {
 
-  padding: 5px 10px 5px 10px !important;
-}
 
 .example-radio-group {
   display: flex;
@@ -345,16 +340,6 @@ mat-sidenav .mat-cell {
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
   background-color: var(--application-primary-color) !important;
-}
-
-::ng-deep .mat-header-cell {
-  font-family: 'Helvetica Neue Medium' !important;
-
-}
-
-::ng-deep .mat-row,
-mat-footer-row {
-  min-height: 47px !important;
 }
 
 
