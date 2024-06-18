@@ -1,6 +1,6 @@
 
 <div class="container-fluid px-5 outer-container">
-    <div class="device-form-container">
+  <form [formGroup]="intermediateCertForm" (ngSubmit)="saveCertificate()" class="device-form-container">
         <div class="certifcate-div">
             <div class="form-group form-flat">
               <div class="p-2"></div>
@@ -20,7 +20,7 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Intermediate Certificate Name</label>
-                <input placeholder="Enter Intermediate Certificate Name" class="form-control"
+                <input placeholder="Enter Intermediate Certificate Name" class="form-control" formControlName="certificateName"
                 type="text" autocomplete="off">
              
               </div>
@@ -31,7 +31,7 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">Intermediate CA Prefix</label>
-                <input placeholder="Enter Intermediate CA Prefix" class="form-control"
+                <input placeholder="Enter Intermediate CA Prefix" class="form-control" formControlName="intermediateCA"
                 type="text" autocomplete="off">
              
               </div>
@@ -41,5 +41,5 @@
           <div class="btn-class">
             <app-button class="nd-button"(click)="download()">GENERATE</app-button>
           </div>
-    </div>
+  </form>
 </div>

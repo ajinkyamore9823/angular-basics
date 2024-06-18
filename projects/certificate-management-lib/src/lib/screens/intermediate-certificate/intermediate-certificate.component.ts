@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -19,10 +19,15 @@ export class IntermediateCertificateComponent implements OnInit {
     
     tab: ['Intermediate Certificate'],
   };
-  
+  intermediateCertForm:FormGroup;
   constructor() { }
 
   ngOnInit(): void {
+    this.intermediateCertForm=new FormGroup({
+      certificateName: new FormControl(null, []),
+      intermediateCA:new FormControl(null,[])
+
+    })
   }
   afterTabSelected(event) {
   }
@@ -36,5 +41,7 @@ export class IntermediateCertificateComponent implements OnInit {
   download(){
     
   }
-
+  saveCertificate(){
+    
+  }
 }
