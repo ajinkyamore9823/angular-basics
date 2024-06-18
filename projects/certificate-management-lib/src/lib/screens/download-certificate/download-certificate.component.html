@@ -1,9 +1,13 @@
 
 <base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Download Certificate'">
-<div class="container-fluid px-5 outer-container">
-<creation-content-area [contentOptions]="contentOptions">
+<div class="kamp-tabs custom-tabs">
+  <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+      (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+  </tabs>
+</div>
+<div class=" outer-container outer-section">
+<!-- <creation-content-area [contentOptions]="contentOptions"> -->
   <form [formGroup]="downloadCerticateForm" (ngSubmit)="saveCertificate()" class="device-form-container">
-    <!-- <div class="device-form-container"> -->
         <div class="certifcate-div">
             <div class="form-group form-flat">
               <div class="p-2"></div>
@@ -35,8 +39,7 @@
           <div class="btn-class">
             <app-button class="nd-button"(click)="download()">DOWNLOAD</app-button>
           </div>
-    <!-- </div> -->
   </form>
-</creation-content-area>
+<!-- </creation-content-area> -->
 </div>
 </base-layout>
