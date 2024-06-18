@@ -1,1 +1,60 @@
-<p>default-certificate works!</p>
+
+<div class="container-fluid px-5 outer-container">
+    <form [formGroup]="defaultCertForm" (ngSubmit)="saveCertificate()" class="device-form-container">
+          <div class="certifcate-div">
+              <div class="form-group form-flat">
+                <div class="p-2"></div>
+                <div class="w-100">
+                  <label for="email">Select Root Certificate</label>
+                      <app-dropdown id="protocolId" class="protocol-dropdown"
+                      [options]="RootCertificateOption" [key]=""
+                      (afterSelected)="afterSelectingRootCert($event)"
+                      [value]="selectedCertId">
+                    </app-dropdown>
+               
+                </div>
+              </div>
+            </div>
+            <div class="certifcate-div">
+                <div class="form-group form-flat">
+                  <div class="p-2"></div>
+                  <div class="w-100">
+                    <label for="email">Select Intermediate Certificate</label>
+                        <app-dropdown id="protocolId" class="protocol-dropdown"
+                        [options]="intermediateCertificateOption" [key]=""
+                        (afterSelected)="afterSelectingIntrCert($event)"
+                        [value]="selectedInterCertId">
+                      </app-dropdown>
+                 
+                  </div>
+                </div>
+              </div>
+            <div class="certifcate-div">
+              <div class="form-group form-flat">
+                <div class="p-2"></div>
+                <div class="w-100">
+                  <label for="email">Default Certificate Name</label>
+                  <input placeholder="Enter Default Certificate Name" class="form-control" formControlName="defaultCertificateName"
+                  type="text" autocomplete="off">
+               
+                </div>
+              </div>
+            </div>
+            <div class="certifcate-div">
+              <div class="form-group form-flat">
+                <div class="p-2"></div>
+                <div class="w-100">
+                  <label for="email">Default CA Prefix</label>
+                  <input placeholder="Enter Default CA Prefix" class="form-control" formControlName="defaultCA"
+                  type="text" autocomplete="off">
+               
+                </div>
+              </div>
+            </div>
+         
+            <div class="btn-class">
+              <app-button class="nd-button"(click)="download()">GENERATE</app-button>
+            </div>
+    </form>
+  </div>
+  
