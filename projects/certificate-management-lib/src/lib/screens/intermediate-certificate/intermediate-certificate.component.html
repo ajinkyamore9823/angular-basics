@@ -19,8 +19,8 @@
             <div class="form-group form-flat">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Intermediate Certificate Name</label>
-                <input placeholder="Enter Intermediate Certificate Name" class="form-control" formControlName="certificateName"
+                <label for="email">Intermediate Certificate Name <span class="astriks-color">*</span></label>
+                <input placeholder="Enter Intermediate Certificate Name" class="form-control shadow-none kamp-input" formControlName="certificateName"
                 type="text" autocomplete="off">
              
               </div>
@@ -30,8 +30,8 @@
             <div class="form-group form-flat">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Intermediate CA Prefix</label>
-                <input placeholder="Enter Intermediate CA Prefix" class="form-control" formControlName="intermediateCA"
+                <label for="email">Intermediate CA Prefix <span class="astriks-color">*</span></label>
+                <input placeholder="Enter Intermediate CA Prefix" class="form-control shadow-none kamp-input" formControlName="intermediateCA"
                 type="text" autocomplete="off">
              
               </div>
@@ -39,7 +39,7 @@
           </div>
        
           <div class="btn-class">
-            <app-button class="nd-button"(click)="download()">GENERATE</app-button>
+            <app-button [isDisabled]="!intermediateCertForm.valid" class="nd-button"(click)="download()">GENERATE</app-button>
           </div>
   </form>
 </div>

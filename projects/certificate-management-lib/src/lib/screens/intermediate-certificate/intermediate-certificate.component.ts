@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ErrorHandlingService } from 'common-lib';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -20,12 +21,13 @@ export class IntermediateCertificateComponent implements OnInit {
     tab: ['Intermediate Certificate'],
   };
   intermediateCertForm:FormGroup;
-  constructor() { }
+  constructor(private formBuilder: FormBuilder,
+    public errorHandlingService: ErrorHandlingService,) { }
 
   ngOnInit(): void {
     this.intermediateCertForm=new FormGroup({
-      certificateName: new FormControl(null, []),
-      intermediateCA:new FormControl(null,[])
+      certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), Validators.maxLength(20)]),
+      intermediateCA:new FormControl(null,[Validators.required,Validators.minLength(3), Validators.maxLength(20)])
 
     })
   }
