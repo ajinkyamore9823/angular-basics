@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
@@ -10,8 +9,6 @@ import { Subscription } from 'rxjs';
 })
 export class GenerateCertificateComponent implements OnInit {
   
-  dataUploadForm: FormGroup;
-
   tabRoot = 'Root Certificate';
   tabIntermediate = 'Intermediate Certificate';
   tabDefault = 'Default Certificate';
