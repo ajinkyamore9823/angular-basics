@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -6,10 +7,34 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./intermediate-certificate.component.scss']
 })
 export class IntermediateCertificateComponent implements OnInit {
+  mainContentOptions = {
+    tabs: ['Intermediate Certificate']
+  };
+  activeSlide = 'Intermediate Certificate';
+  certificateOption = [
 
+  ];
+  selectedCertId: number ;
+  contentOptions = {
+    
+    tab: ['Intermediate Certificate'],
+  };
+  
   constructor() { }
 
   ngOnInit(): void {
+  }
+  afterTabSelected(event) {
+  }
+  afterSelectingCertificate(event) {
+    console.log("Event Object:", event);
+    this.selectedCertId = event.protocolId;
+  
+    console.log('Selected Protocol Name:', event.protocolName);
+    console.log('Selected Protocol ID:', this.selectedCertId);
+  }
+  download(){
+    
   }
 
 }

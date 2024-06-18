@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -19,7 +19,7 @@ export class DownloadCertificateComponent implements OnInit {
     
     tab: ['Get Certificate'],
   };
-
+  downloadCerticateForm:FormGroup;
   constructor(private route: ActivatedRoute,
     private router: Router) { }
 
@@ -38,5 +38,7 @@ export class DownloadCertificateComponent implements OnInit {
   download(){
     
   }
-  
+  saveCertificate(){
+
+  }
 }

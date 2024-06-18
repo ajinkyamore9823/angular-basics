@@ -10,12 +10,16 @@
 
 .outer-container {
     padding-right: 24px !important;
+    ::ng-deep .menu-container{
+        height: 50px !important;
+        background: var(--application-background-color-layer) !important;
+      }
   
     .device-form-container {
       max-width: 60%;
       flex: 1;
       margin: 0 auto;
-      height: 400px;
+      height: 360px;
       color: var(--Theme-Text-color---FFFFFF, #FFF);
         font-family: "Work Sans";
         font-size: 16px;
@@ -23,7 +27,7 @@
         font-weight: 400;
         line-height: 24px; /* 150% */
      .certifcate-div{
-        padding: 20px 0;
+        padding: 13px 0;
       }
       .protocol-dropdown{
         display: block;line-height: 1.5;
@@ -38,7 +42,4 @@
     margin-top: 20px;
     margin-bottom: 23px;
   }
-  ::ng-deep .menu-container{
-    height: 50px !important;
-    background: var(--application-background-color-layer) !important;
-  }
+ 
