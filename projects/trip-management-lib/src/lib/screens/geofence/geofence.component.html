@@ -589,7 +589,7 @@
                         <div  *ngFor="let one of vehicles" class="col-4 mt-2 mb-2 view-content">
                           <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
                         </div>
-                        <!-- <span *ngIf="selectedGeofence?.assetsCount == 0" st="font-family: 'Helvetica Neue';">No data available.</span> -->
+                        <!-- <span *ngIf="selectedGeofence?.assetsCount == 0" st="font-family: var(--work-sans-regular);">No data available.</span> -->
                     </div>
                 </ng-container>
               </div>

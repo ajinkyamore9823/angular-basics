@@ -87,7 +87,7 @@
 
 
 .customer-text {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   line-height: 16px;
   color: #DADDE0;
@@ -96,13 +96,13 @@
 label {
   color: #DADDE0;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   ;
   line-height: 16px;
 }
 
 .customer-info {
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-size: 16px;
   line-height: 19px;
 }
@@ -113,7 +113,7 @@ label {
 
 .wordWrap {
   font-size: 30px;
-  font-family: "Helvetica Neue Bold";
+  font-family: var(--work-sans-bold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -347,7 +347,7 @@ h5 {
 
   width: 111px;
   height: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -367,7 +367,7 @@ h3 {
   width: 148px;
   height: 19px;
 
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -396,7 +396,7 @@ h3 {
 
 .content-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -404,7 +404,7 @@ h3 {
 
 .content-heading-data {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-size: 30px;
   letter-spacing: 0;
   line-height: 40px;
@@ -412,7 +412,7 @@ h3 {
 
 .other-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -420,7 +420,7 @@ h3 {
 
 .other-heading-data {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
@@ -429,7 +429,7 @@ h3 {
 
 .list-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -437,7 +437,7 @@ h3 {
 
 .listing-head-data {
   color: #FFFFFF;
-  font-family: 'Helvetica NeueBold';
+  font-family: var(--work-sans-bold);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 19px;
@@ -445,7 +445,7 @@ h3 {
 
 .listing-timestamp {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 14px;
@@ -453,7 +453,7 @@ h3 {
 
 .view-history-icon {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 9px;
   letter-spacing: 0;
   line-height: 10px;
@@ -566,7 +566,7 @@ h3 {
 
 
 button>span {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
 }
 
 
@@ -614,7 +614,7 @@ button>span {
 
 .btnClr {
   color: #BBBDC0;
-  font-family: "Helvetica Neue Medium" !important;
+  font-family: var(--work-sans-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -814,9 +814,8 @@ button>span {
 }
 
 ::ng-deep .newBtn button mat-button-wrapper {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 16px;
   line-height: 24px;
   /* identical to box height, or 150% */
@@ -1007,9 +1006,8 @@ button>span {
 }
 
 .view-more {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 16px;
   color: var(--application-primary-color);
@@ -1021,9 +1019,8 @@ button>span {
 
 .map-content {
   padding: 10px;
-  font-family: 'Roboto';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 16px;
   line-height: 22px;
   align-items: center;
@@ -1074,7 +1071,7 @@ button>span {
   flex: none;
   order: 1;
   flex-grow: 0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;

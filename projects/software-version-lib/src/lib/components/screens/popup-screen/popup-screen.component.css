@@ -13,7 +13,7 @@
       border: solid 0.5px #7B7B7B !important;
       padding: 8px !important;
       color: #ffffff !important;
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
       font-size: 14px;
   }
   
@@ -24,10 +24,10 @@
     border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;
   }
   .h2-l8{
-    font-family: 'Helvetica Neue Bold';font-size: 18px;
+    font-family: var(--work-sans-bold);font-size: 18px;
   }
   .row-sm{
-    font-size: 12px;font-family: 'Helvetica Neue';
+    font-size: 12px;font-family: var(--work-sans-regular);
   }
   .red-cl{
     color: red;
@@ -36,7 +36,7 @@
     font-size: 12px; line-height: 41ppx;
   }
   .div-mt{
-    font-size: 16px;font-family: 'Helvetica Neue';
+    font-size: 16px;font-family: var(--work-sans-regular);
   }
   .mt-m{
     display: inline-block;

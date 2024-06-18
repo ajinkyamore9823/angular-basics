@@ -3,9 +3,8 @@
     width: 80%;
 
     .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-      font-family: 'Work Sans';
+      font-family: var(--work-sans-medium);
       font-size: 14px;
-      font-weight: 700;
       text-transform: initial; // change to uppercase if needed 
       font-style: normal;
       line-height: 24px;
@@ -77,9 +76,8 @@
       display: flex;
       justify-content: space-between;
       padding: 0 10px;
-      font-family: 'Work Sans';
+      font-family: var(--work-sans-regular);
       font-style: normal;
-      font-weight: 400;
       font-size: 14px;
       line-height: 24px;
       color: #FFFFFF;
@@ -180,7 +178,7 @@
     display: flex;
     column-gap: 20px;
     padding: 20px 30px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
   }
   
   .campaign-container {
@@ -193,9 +191,8 @@
   
   .title {
     flex-grow: 1;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-bold);
     font-size: 18px;
-    font-weight: 700;
     line-height: 24px;
   }
   
@@ -205,9 +202,8 @@
   }
   
   .view-all {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-size: 14px;
-    font-weight: 400;
     line-height: 24px;
     color: #2695DF;
     margin-right: 30px;
@@ -231,9 +227,8 @@
   }
   
   .quick-label {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-bold);
     font-size: 18px;
-    font-weight: 700;
     line-height: 24px;
     border-bottom: 1px solid rgba(109, 110, 112, 0.4);
     padding: 10px 20px;
@@ -244,7 +239,7 @@
   }
   
   .link-color {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
@@ -296,7 +291,7 @@
     border-top: none;
 
     .page-size-title{
-      font-family: 'Work Sans';
+      font-family: var(--work-sans-regular);
       font-size: 16px;
     }
   }
@@ -333,9 +328,8 @@
     margin-left: 10px;
     width: 244px;
     height: max-content;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 19px;
     color: rgba(255, 255, 255, 0.8);
@@ -345,9 +339,8 @@
     margin-left: 10px;
     margin-top: 8px;
     height: 14px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 11px;
     line-height: 12px;
     color: #7B7B7B;

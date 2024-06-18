@@ -67,8 +67,7 @@
   }
 
   .text-span {
-    font-family: "Work Sans";
-    font-weight: 400;
+    font-family: var(--work-sans-regular);
     font-size: 16px;
   }
 
@@ -577,7 +576,7 @@ textarea::placeholder {
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: "Work Sans";
+  font-family: var(--work-sans-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -767,9 +766,8 @@ textarea::placeholder {
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: "Work Sans";
+  font-family: var(--work-sans-medium);
   font-size: 14px;
-  font-weight: bold;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -878,7 +876,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 
 .mat-checkbox-label {
   font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--work-sans-regular) !important;
 }
 
 input[type=checkbox]:checked {
@@ -1031,7 +1029,7 @@ ngb-popover-window {
   }
 
   .row-container-2 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -1048,7 +1046,7 @@ ngb-popover-window {
 
   .row-details-1 {
     padding: 0 1em;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
   }
 

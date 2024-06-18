@@ -1,6 +1,6 @@
 .nd-mat-header-cell{
     color:  var(--application-table-header-text-color); 
-    font-family: 'Helvetica Neue Medium'; 
+    font-family: var(--work-sans-medium); 
     font-size: 12px; 
     letter-spacing: 0.42px; 
     line-height: 15px ;  
@@ -9,7 +9,7 @@
   
   .nd-mat-cell{
     color: #DADDE0; 
-    font-family: 'Helvetica Neue'; 
+    font-family: var(--work-sans-regular); 
     font-size: 16px; 
     letter-spacing: 0px; 
     line-height: 19px
@@ -19,9 +19,9 @@
     margin: 1em; 
     border-bottom: none; 
     color: #FFFFFF; 
-    font-family: Helvetica Neue; 
+    font-family: var(--work-sans-regular); 
     color: #FFFFFF; 
-    font-family: 'Helvetica Neue Medium'; 
+    font-family: var(--work-sans-medium); 
     font-size: 18px; 
     border-radius: 8px; 
     letter-spacing: 0.42px; 
@@ -34,5 +34,5 @@
   }
   .nd-h3{
     align-content: center;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
   }

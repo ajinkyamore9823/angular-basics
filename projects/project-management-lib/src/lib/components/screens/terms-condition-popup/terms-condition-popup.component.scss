@@ -14,17 +14,15 @@
 
         .popup-header {
             margin: 0 0 10px;
-            font-family: 'Work Sans';
+            font-family: var(--work-sans-regular);
             font-style: normal;
-            font-weight: 400;
             font-size: 25px;
             line-height: 40px;
         }
 
         .terms-conditions-div {
-            font-family: 'Work Sans';
+            font-family: var(--work-sans-regular);
             font-style: normal;
-            font-weight: 400;
             font-size: 20px;
             line-height: 23px;
 
@@ -46,24 +44,28 @@
         }
     }
 }
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+
+.label {
+    font-size: 12px;
+    font-family: var(--work-sans-regular);
+    color: #BBBDC0;
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+.label-text {
+    font-size: 14px;
+    font-family: var(--work-sans-regular);
 }
 
-.divider{
+.divider {
     position: absolute;
     width: 90%;
     left: 25px;
-    color: rgba(109,110,112,.33);
+    color: rgba(109, 110, 112, .33);
     border: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-::ng-deep .declineBtn button{
-    background-color:#202e3800!important;
+::ng-deep .declineBtn button {
+    background-color: #202e3800 !important;
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }

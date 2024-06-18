@@ -137,7 +137,7 @@
 }
 
 ::ng-deep app-button .app-btn {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   width: 66px;
   padding: 10px;
   background: var(--secondary-button-background);
@@ -150,9 +150,7 @@
 }
 
 .login-check-inp-div {
-  font-family: 'Roboto';
-  font-style: normal;
-  font-weight: 500;
+  font-family: var(--work-sans-medium);
   font-size: 16px;
   line-height: 19px;
   color: #FFFFFF;

@@ -115,7 +115,7 @@
 
 
 .customer-text {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   line-height: 16px;
   color: #DADDE0;
@@ -124,13 +124,13 @@
 label {
   color: #DADDE0;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   ;
   line-height: 16px;
 }
 
 .customer-info {
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-size: 16px;
   line-height: 19px;
 }
@@ -141,7 +141,7 @@ label {
 
 .wordWrap {
   font-size: 30px;
-  font-family: "Helvetica Neue Bold";
+  font-family: var(--work-sans-bold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -361,7 +361,7 @@ h5 {
 
   width: 111px;
   height: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -381,7 +381,7 @@ h3 {
   width: 148px;
   height: 19px;
 
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -410,7 +410,7 @@ h3 {
 
 .content-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -418,7 +418,7 @@ h3 {
 
 .content-heading-data {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-size: 30px;
   letter-spacing: 0;
   line-height: 40px;
@@ -426,7 +426,7 @@ h3 {
 
 .other-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -434,7 +434,7 @@ h3 {
 
 .other-heading-data {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
@@ -443,7 +443,7 @@ h3 {
 
 .list-heading {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 16px;
@@ -451,7 +451,7 @@ h3 {
 
 .listing-head-data {
   color: #FFFFFF;
-  font-family: 'Helvetica NeueBold';
+  font-family: var(--work-sans-bold);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 19px;
@@ -459,7 +459,7 @@ h3 {
 
 .listing-timestamp {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 14px;
@@ -467,7 +467,7 @@ h3 {
 
 .view-history-icon {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 9px;
   letter-spacing: 0;
   line-height: 10px;
@@ -581,7 +581,7 @@ h3 {
 
 
 button>span {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
 }
 
 
@@ -629,7 +629,7 @@ button>span {
 
 .btnClr {
   color: #BBBDC0;
-  font-family: "Helvetica Neue Medium" !important;
+  font-family: var(--work-sans-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -830,9 +830,8 @@ button>span {
 }
 
 ::ng-deep .newBtn button mat-button-wrapper {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 16px;
   line-height: 24px;
   /* identical to box height, or 150% */
@@ -918,7 +917,7 @@ button>span {
 
 ::ng-deep .app-btn {
   color: var(--primary-button-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -1021,9 +1020,8 @@ button>span {
 
 .schedule-now-span {
   color: var(--application-primary-color);
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   padding-left: 0px;
@@ -1047,9 +1045,8 @@ button>span {
 }
 
 .text-span {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   color: #FFFFFF;
@@ -1060,9 +1057,8 @@ button>span {
 }
 
 .sub-text-span {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 18px;
   color: #FFFFFF;
@@ -1104,18 +1100,16 @@ button>span {
   }
 
   .trip-value {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
   }
 
   .trip-label {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: #FFFFFF;
@@ -1166,9 +1160,8 @@ button>span {
   }
 
   .card-span {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: #FFFFFF;
@@ -1177,9 +1170,8 @@ button>span {
   }
 
   .card-value-div {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1194,9 +1186,8 @@ button>span {
   .card-btn-span {
     width: 70px;
     height: 20px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 16px;
     color: var(--application-primary-color);
@@ -1296,9 +1287,8 @@ button>span {
 
   .map-heading-div {
     padding: 10px;
-    font-family: 'Roboto';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 22px;
     align-items: center;
@@ -1328,9 +1318,8 @@ button>span {
 
   .ota-div-heading {
     padding: 10px;
-    font-family: 'Roboto';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 22px;
     align-items: center;
@@ -1353,9 +1342,8 @@ button>span {
 
   .ota-data-label {
     height: 14px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1368,9 +1356,8 @@ button>span {
   .ota-due-label {
     margin-top: 15px;
     width: 244px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 13px;
     line-height: 15px;
     color: #FFFFFF;
@@ -1422,9 +1409,8 @@ button>span {
   }
 
   .vm-trip-card-span {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: #FFFFFF;
@@ -1432,9 +1418,8 @@ button>span {
   }
 
   .vm-trip-card-div {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1451,9 +1436,8 @@ button>span {
   height: 48px;
 
   .from-date-span {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1482,9 +1466,8 @@ button>span {
   }
 
   .data-label {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1492,9 +1475,8 @@ button>span {
   }
 
   .data-label-static {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: #FFFFFF;
@@ -1517,9 +1499,8 @@ button>span {
 .trip-side-heading {
   height: 88px;
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 30px;
   line-height: 40px;
   padding-top: 0px;
@@ -1552,9 +1533,8 @@ button>span {
 
   .trip-overview-div-3 {
     float: left;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
-    font-weight: 500;
     font-size: 24px;
     line-height: 24px;
   }
@@ -1605,9 +1585,8 @@ button>span {
   }
 
   .to-data-span {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: #FFFFFF;
@@ -1615,9 +1594,8 @@ button>span {
   }
 
   .to-data-value-div {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 16px;
     line-height: 24px;
     color: #FFFFFF;
@@ -1636,9 +1614,8 @@ button>span {
     text-align: center;
     padding: 30px;
     background: var(--application-background-color-layer-3);
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
-    font-weight: 500;
     font-size: 16px;
     line-height: 24px;
     padding-bottom: 50px;
@@ -1661,9 +1638,8 @@ button>span {
   .to-graph-div-1 {
     border-bottom: 1px solid rgba(109, 110, 112, 0.4);
     padding: 24px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
-    font-weight: 500;
     font-size: 16px;
     line-height: 24px;
   }
@@ -1682,7 +1658,7 @@ button>span {
 
   .to-mat-header-class {
     color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     padding: 0 1em;
     font-size: 12px;
     letter-spacing: 0.42px;
@@ -1703,7 +1679,7 @@ button>span {
     padding-left: 1em !important;
 
     .to-mat-cell-div {
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
       font-size: 16px;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -1741,9 +1717,8 @@ button>span {
   }
 
   .to-normal-table-span {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-style: normal;
-    font-weight: 400;
     font-size: 24px;
     line-height: 30px;
     color: #FFFFFF;
@@ -1757,7 +1732,7 @@ button>span {
     padding: 5%;
     padding-bottom: 30px;
     width: 79%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
   }
 
@@ -1778,7 +1753,7 @@ button>span {
     border-radius: 8px !important;
     margin-top: 0.6em;
     font-size: 16px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 
     .download-icon-class {
       color: rgb(123, 123, 123);
@@ -1790,7 +1765,7 @@ button>span {
 
   .table-header-class {
     color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     padding: 0 1em;
     font-size: 12px;
     letter-spacing: 0.42px;
@@ -1807,7 +1782,7 @@ button>span {
   }
 
   .data-div {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -1834,7 +1809,7 @@ button>span {
   align-content: center;
   font-weight: 500;
   font-size: 15px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-left: 20px;
 }
 

@@ -11,7 +11,7 @@
   span{
     padding-left: 1rem;
     font-size: 1rem;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
   }
 }
 
@@ -43,12 +43,12 @@
   width: 120px;
   font-size: 50px;
   font-weight: 400;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-right: 0.8em;
   border-radius: 50%;
 }
 label{
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -56,7 +56,7 @@ label{
   color:#DADDE0;
 }
 .bindWord{
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-weight: 700;
   font-size: 30px;
   line-height: 37px;
@@ -71,7 +71,7 @@ label{
 
 .textBind{
   text-overflow: ellipsis;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 12px;
   line-height: 19px;
   width: 150px;
@@ -107,7 +107,7 @@ label{
 }
 
 .customer-css {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   line-height: 19px;
 }

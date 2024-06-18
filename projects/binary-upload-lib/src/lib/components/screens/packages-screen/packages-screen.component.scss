@@ -48,7 +48,7 @@
     }
   
     .ff-Helvetica {
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
     }
   
     .devices-count-span1 {
@@ -93,7 +93,7 @@
   
     .prm-table-mat-header-cell {
       color: var(--application-table-header-text-color);
-      font-family: 'Helvetica Neue Medium';
+      font-family: var(--work-sans-medium);
       font-size: 12px;
       letter-spacing: 0.42px;
       line-height: 15px;
@@ -108,7 +108,7 @@
     }
   
     .prm-mat-cell-div {
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
       font-size: 16px;
       white-space: nowrap;
       overflow: hidden;
@@ -130,7 +130,7 @@
   
     .no-record {
       align-content: center;
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
       font-size: 16px;
     }
   

@@ -21,7 +21,7 @@
 }
 ::ng-deep .mat-header-cell{
   font-size: 12px;
-  font-family: 'Helvetica Neue Medium'!important;
+  font-family: var(--work-sans-medium) !important;
 }
 ::ng-deep .mat-row,mat-footer-row{
   min-height: 47px !important;
@@ -32,7 +32,7 @@
   align-items: center;
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     color: #DADDE0;;
     margin-right: 10px;
   }
@@ -73,7 +73,7 @@
   border-radius: 8px;
   margin-right: 5px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-weight: bolder;
 }
 
@@ -85,7 +85,7 @@
 .page-size-title {
   margin-right: 5px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 .custom-icon.mat-icon {
   width: 20px; /* Adjust the width as needed */

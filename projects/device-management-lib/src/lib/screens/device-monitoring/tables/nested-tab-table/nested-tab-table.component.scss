@@ -13,7 +13,7 @@
 
 .mat-header-cell-wrapper {
   //color:  var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
@@ -131,13 +131,13 @@
   max-height: 500px;
  }
  .nd-mat-header-cell{
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-size: 12px;
  }
  .nd-mat-cell{
   font-size: 16px; 
   color: #DADDE0; 
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   padding: 10px;
  }
  .nd-mat-cell1{
@@ -168,13 +168,13 @@
   overflow-x: hidden;
  }
  .row-container3{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
  .description-content{
-  font-family: 'Helvetica Neue'; 
+  font-family: var(--work-sans-regular); 
   font-size: 14px;
   margin-top: 1%;
  }
@@ -184,21 +184,21 @@
   overflow-x: hidden;
  }
  .row-container4{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
 
  .nd-stepname{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
 
  .nd-description{
-  font-family: 'Helvetica Neue'; 
+  font-family: var(--work-sans-regular); 
   font-size: 14px;
   margin-top: 1%;
  }
@@ -208,11 +208,11 @@
   margin: 1em; 
   border-bottom: none; 
   font-size: 18px;
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   border-radius: 5px;
   min-height: 36px;
  }
  .nd-h3{
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
  }

@@ -14,7 +14,7 @@
 
 .mat-header-cell-wrapper {
   //color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
@@ -145,7 +145,7 @@ small,
 input,
 select,
 option {
-  font-family: 'Helvetica Neue ';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 }
 
@@ -163,7 +163,7 @@ option {
 
 .mat-header-class {
   color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
@@ -174,7 +174,7 @@ option {
 .mat-cell-class {
   font-size: 16px !important;
   color: #DADDE0;
-  font-family: 'Helvetica Neue ' !important;
+  font-family: var(--work-sans-regular) !important;
   padding: 10px;
 }
 
@@ -224,7 +224,7 @@ option {
 
 .mat-cell-header-wrapper {
   color: var(--application-table-header-text-color) !important;
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   padding: 10 16px !important;
   font-size: 12px !important;
   letter-spacing: 0.42px !important;
@@ -237,7 +237,7 @@ option {
   text-overflow: ellipsis !important;
   padding-left: 12px !important;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue Bold' !important;
+  font-family: var(--work-sans-bold) !important;
   line-height: 20px !important;
 }
 
@@ -257,14 +257,14 @@ option {
   border-right: 1px solid #3A4F5F !important;
   padding: 0 1.8em !important;
   font-size: 12px !important;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
 }
 
 .mat-cell-class-1 {
   flex: 1 !important;
   padding-left: 2.2em !important;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 
 }
 
@@ -283,7 +283,7 @@ option {
   align-content: center !important;
   font-weight: 500 !important;
   font-size: 15px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--work-sans-regular) !important;
 }
 
 .mat-row-100 {

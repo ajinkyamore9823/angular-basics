@@ -12,7 +12,7 @@
   
   .mat-header-cell-wrapper {
     color: var(--application-table-header-text-color);
-    //font-family: 'Helvetica Neue Medium'!important;
+    //font-family: var(--work-sans-medium)!important;
     font-size: 12px;
     letter-spacing: 0.42px;
     line-height: 15px;
@@ -137,7 +137,7 @@
     border: 1.5px solid #6A7987;
   }
 //   p, div, small, input, select, option {
-//     font-family: 'Helvetica Neue ';
+//     font-family: var(--work-sans-regular);
 //     font-size: 16px;
 //   }
   ::ng-deep .mat-row,mat-footer-row{

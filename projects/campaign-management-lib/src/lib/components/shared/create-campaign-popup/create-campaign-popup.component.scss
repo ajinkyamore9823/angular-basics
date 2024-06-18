@@ -17,7 +17,7 @@
   border: solid 0.5px var(--input-border) !important;
   padding: 8px !important;
   color: #ffffff !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 14px;
 }
 
@@ -116,7 +116,7 @@ input:disabled,
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -180,7 +180,7 @@ mat-sidenav .mat-cell {
 
 .mat-header-cell-wrapper {
   //color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
@@ -348,7 +348,7 @@ mat-sidenav .mat-cell {
 }
 
 ::ng-deep .mat-header-cell {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
 
 }
 
@@ -602,19 +602,19 @@ tr.example-detail-row {
 
 .td-c {
   flex: 1;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 }
 
 .mt-cl-class {
   flex: 1;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-size: 12px;
 }
 
 .mt-cell-class {
   flex: 1;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 }
 

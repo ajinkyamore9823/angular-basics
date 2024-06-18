@@ -5,9 +5,8 @@ mat-row {
 
 .group-list {
   color: #DADDE0;
-  font-family: "Helvetica Neue Bold";
+  font-family: var(--work-sans-bold);
   font-size: 16px;
-  font-weight: bold;
   letter-spacing: 0;
   line-height: 24px;
 }
@@ -32,7 +31,7 @@ mat-footer-row {
 
 ::ng-deep .mat-cell-header {
   color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue ';
+  font-family: var(--work-sans-regular);
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
@@ -40,7 +39,7 @@ mat-footer-row {
 
 ::ng-deep .nd-mat-cell {
   color: #DADDE0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   letter-spacing: 0px;
   line-height: 19px;
@@ -49,7 +48,7 @@ mat-footer-row {
 
 ::ng-deep .nd-mat-cell1 {
   color: #DADDE0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   letter-spacing: 0px;
   line-height: 19px
@@ -57,7 +56,7 @@ mat-footer-row {
 
 ::ng-deep .nd-mat-cell2 {
   color: #DADDE0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   letter-spacing: 0px;
   line-height: 19px
@@ -65,7 +64,7 @@ mat-footer-row {
 
 ::ng-deep .nd-mat-cell3 {
   color: #DADDE0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   letter-spacing: 0px;
   line-height: 19px
@@ -86,7 +85,7 @@ mat-footer-row {
 
 .nd-h5 {
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .nd-group-list {

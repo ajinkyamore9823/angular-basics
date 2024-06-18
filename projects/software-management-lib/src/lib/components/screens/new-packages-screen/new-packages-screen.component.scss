@@ -7,7 +7,7 @@
 
     .upload-att-text-div {
         color: #FFFFFF;
-        font-family: 'Helvetica Neue';
+        font-family: var(--work-sans-regular);
         font-size: 16px;
         letter-spacing: 0.1px;
         line-height: 19px;
@@ -24,13 +24,13 @@
     }
 
     .font-f-Helvetica {
-        font-family: 'Helvetica Neue';
+        font-family: var(--work-sans-regular);
     }
 
     .browse-text {
         cursor: pointer;
         color: #009AFF;
-        font-family: 'Helvetica Neue';
+        font-family: var(--work-sans-regular);
     }
 
     .new-package-flex-div {
@@ -40,7 +40,7 @@
 
     .new-package-screen-div-2 {
         color: #FFFFFF;
-        font-family: 'Helvetica Neue';
+        font-family: var(--work-sans-regular);
         font-size: 16px;
         letter-spacing: 0.1px;
         line-height: 19px;

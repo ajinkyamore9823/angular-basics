@@ -33,7 +33,7 @@
 
 .header-content {
   color:  var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   padding: 0 1em;
   font-size: 12px;
   letter-spacing: 0.42px;
@@ -41,7 +41,7 @@
 }
 
 .rows-content {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   white-space: nowrap;
   text-overflow: ellipsis;

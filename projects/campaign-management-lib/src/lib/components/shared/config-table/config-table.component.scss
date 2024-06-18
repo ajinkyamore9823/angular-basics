@@ -13,7 +13,7 @@
 
 .mat-header-cell-wrapper {
   //color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
@@ -181,7 +181,7 @@
 }
 
 ::ng-deep .mat-header-cell {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--work-sans-medium) !important;
 
 }
 
@@ -424,7 +424,7 @@ tr.example-detail-row {
   align-items: initial;
   font-size: 16px;
   color: var(--application-table-content-text-color);
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   padding: 10px;
   position: relative;
 }
@@ -459,13 +459,13 @@ tr.example-detail-row {
 
 .td-cell {
   flex: 1;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 }
 
 .header-cell {
   flex: 1;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-size: 12px;
 }
 

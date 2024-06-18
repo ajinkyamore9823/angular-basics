@@ -32,7 +32,7 @@
 
   .platform-name {
     border-left: 1px solid #979797;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
   }
 
   .cus-name-div {
@@ -55,7 +55,7 @@
   .logout-btn {
     background-color: #202e38;
     color: white;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
   }
 }
 

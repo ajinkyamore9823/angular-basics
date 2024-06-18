@@ -13,7 +13,7 @@
 .form-group {
 	label {
 		font-size: 16px;
-		font-family: 'Helvetica Neue';
+		font-family: var(--work-sans-regular);
 		color: #DADDE0;
 		margin-bottom: 2px;
 	}
@@ -45,7 +45,7 @@ input:disabled,
 	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
-	font-family: 'Helvetica Neue';
+	font-family: var(--work-sans-regular);
 	font-style: normal;
 	font-weight: 400;
 	font-size: 16px;
