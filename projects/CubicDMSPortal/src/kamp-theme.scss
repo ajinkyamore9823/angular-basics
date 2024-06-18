@@ -1045,6 +1045,7 @@ ngb-popover-window {
     // min-height: 36px !important;
     background: var(--application-table-header-background) !important;
     color: var(--application-table-header-text-color);
+    padding: 0 1em;
   }
 
   .mat-row {
@@ -1052,6 +1053,7 @@ ngb-popover-window {
     font-size: 16px;
     cursor: pointer;
     height: 44px;
+    padding: 0 1em;
 
     &:hover {
       background: rgba(183, 226, 255, 0.1);
