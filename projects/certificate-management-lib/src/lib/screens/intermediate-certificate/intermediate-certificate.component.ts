@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
 
 @Component({
@@ -8,31 +8,23 @@ import { ErrorHandlingService } from 'common-lib';
   styleUrls: ['./intermediate-certificate.component.scss']
 })
 export class IntermediateCertificateComponent implements OnInit {
-  mainContentOptions = {
-    tabs: ['Intermediate Certificate']
-  };
-  activeSlide = 'Intermediate Certificate';
+  
   certificateOption = [
-
   ];
-  selectedCertId: number ;
-  contentOptions = {
-    
-    tab: ['Intermediate Certificate'],
-  };
+  selectedCertId: number;
   intermediateCertForm:FormGroup;
-  constructor(private formBuilder: FormBuilder,
+  constructor(
     public errorHandlingService: ErrorHandlingService,) { }
 
   ngOnInit(): void {
-    this.intermediateCertForm=new FormGroup({
-      certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), Validators.maxLength(20)]),
-      intermediateCA:new FormControl(null,[Validators.required,Validators.minLength(3), Validators.maxLength(20)])
-
+    this.intermediateCertForm = new FormGroup({
+      certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
+      Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
+      intermediateCA:new FormControl(null,[Validators.required,Validators.minLength(3), 
+      Validators.maxLength(20),Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
     })
   }
-  afterTabSelected(event) {
-  }
+ 
   afterSelectingCertificate(event) {
     console.log("Event Object:", event);
     this.selectedCertId = event.protocolId;

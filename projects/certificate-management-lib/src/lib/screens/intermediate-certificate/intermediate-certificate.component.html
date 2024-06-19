@@ -1,45 +1,33 @@
+<div>
+  <form [formGroup]="intermediateCertForm" (ngSubmit)="saveCertificate()" class="upload-form">
+    <div class="kamp-input-box m-24">
+      <label class="kamp-input-label">Select Root Certificate <span class="astriks-color">*</span></label>
+      <app-dropdown id="protocolId" [options]="certificateOption" [key]=""
+        (afterSelected)="afterSelectingCertificate($event)" [value]="selectedCertId">
+      </app-dropdown>
+    </div>
 
-<div class="outer-container">
-  <form [formGroup]="intermediateCertForm" (ngSubmit)="saveCertificate()" class="device-form-container">
-        <div class="certifcate-div">
-            <div class="form-group form-flat">
-              <div class="p-2"></div>
-              <div class="w-100">
-                <label for="email">Select Root Certificate</label>
-                    <app-dropdown id="protocolId" class="protocol-dropdown"
-                    [options]="certificateOption" [key]=""
-                    (afterSelected)="afterSelectingCertificate($event)"
-                    [value]="selectedCertId">
-                  </app-dropdown>
-             
-              </div>
-            </div>
-          </div>
-          <div class="certifcate-div">
-            <div class="form-group form-flat">
-              <div class="p-2"></div>
-              <div class="w-100">
-                <label for="email">Intermediate Certificate Name <span class="astriks-color">*</span></label>
-                <input placeholder="Enter Intermediate Certificate Name" class="form-control shadow-none kamp-input" formControlName="certificateName"
-                type="text" autocomplete="off">
-             
-              </div>
-            </div>
-          </div>
-          <div class="certifcate-div">
-            <div class="form-group form-flat">
-              <div class="p-2"></div>
-              <div class="w-100">
-                <label for="email">Intermediate CA Prefix <span class="astriks-color">*</span></label>
-                <input placeholder="Enter Intermediate CA Prefix" class="form-control shadow-none kamp-input" formControlName="intermediateCA"
-                type="text" autocomplete="off">
-             
-              </div>
-            </div>
-          </div>
-       
-          <div class="btn-class">
-            <app-button [isDisabled]="!intermediateCertForm.valid" class="nd-button"(click)="download()">GENERATE</app-button>
-          </div>
+    <div class="kamp-input-box m-24">
+      <label class="kamp-input-label">Intermediate Certificate Name <span class="astriks-color">*</span></label>
+      <input placeholder="Enter Intermediate Certificate Name" class="form-control shadow-none kamp-input"
+        formControlName="certificateName" type="text" autocomplete="off">
+      <small class="input-error-msg"
+        *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
+        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg}}
+      </small>
+    </div>
+    <div class="kamp-input-box m-24">
+      <label class="kamp-input-label">Intermediate CA Prefix <span class="astriks-color">*</span></label>
+      <input placeholder="Enter Intermediate CA Prefix" class="form-control shadow-none kamp-input"
+        formControlName="intermediateCA" type="text" autocomplete="off">
+      <small class="input-error-msg"
+        *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
+        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg}}
+      </small>
+    </div>
+
+    <button class="kamp-primary-button" [disabled]="!intermediateCertForm.valid" (click)="download()">
+      Generate
+    </button>
   </form>
 </div>

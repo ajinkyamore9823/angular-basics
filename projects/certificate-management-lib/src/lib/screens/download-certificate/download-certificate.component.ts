@@ -13,24 +13,22 @@ export class DownloadCertificateComponent implements OnInit {
   activeSlide = 'Get Certificate';
   certificateOption = [];
   selectedCertId: number ;
-  selectedCerNametId: number ;
+  selectedCerNameId: number ;
   contentOptions = {
     
     tab: ['Get Certificate'],
   };
-  downloadCerticateForm:FormGroup;
+  downloadCertificateForm:FormGroup;
   certificateNameOption=[]
   constructor(private route: ActivatedRoute,
     private router: Router) { }
 
   ngOnInit(): void {
-    this.downloadCerticateForm=new FormGroup({
+    this.downloadCertificateForm = new FormGroup({
 
     })
   }
-  afterTabSelected(event) {
-    this.router.navigate([`/screens/data-science/battery-range-prediction/${event}`]);
-  }
+
   afterSelectingCertificate(event) {
     console.log("Event Object:", event);
     this.selectedCertId = event.id;
@@ -39,13 +37,13 @@ export class DownloadCertificateComponent implements OnInit {
     console.log('Selected Protocol ID:', this.selectedCertId);
   }
   afterSelectingCertificateName(event){
-    this.selectedCerNametId=event.id
+    this.selectedCerNameId=event.id
 
   }
   download(){
     console.log('download')
   }
   saveCertificate(){
-console.log('hello')
+  console.log('hello')
   }
 }

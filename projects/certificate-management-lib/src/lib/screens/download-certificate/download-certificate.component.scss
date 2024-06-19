@@ -1,58 +1,15 @@
-
-.upload-form {
-    width: 50%;
-    display: flex;
-    flex-direction: column;
-    margin-top: 20px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.outer-container {
-    // padding-right: 24px !important;
-    ::ng-deep .menu-container{
-        height: 50px !important;
-        background: var(--application-background-color-layer) !important;
-      }
-  
-    .device-form-container {
-      max-width: 60%;
-      flex: 1;
-      margin: 0 auto;
-      // height: 360px;
-      color: var(--Theme-Text-color---FFFFFF, #FFF);
-        font-family: "Work Sans";
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px; /* 150% */
-     .certifcate-div{
-        padding: 13px 0;
-      }
-      .protocol-dropdown{
-        display: block;line-height: 1.5;
-        background: var(--application-background-color-layer) !important;
-      }
-    }
-  }
-  .nd-button{
-    margin-left: 4px;
-  }
-  .btn-class{
-    margin-top: 20px;
-    margin-bottom: 23px;
-  }
+@import '../certificate.scss';
  
-  .custom-tabs {
+.custom-tabs {
     padding: 20px 30px 0 30px;
     margin-left: 15px;
 }
 
 .outer-section {
-    overflow-y: auto;
-    background-color: var(--application-background-color-layer-3);
-    border: var(--application-primary-color) 1px solid;
-    border-radius: 8px;
-    margin: 0px 30px;
-    padding: 50px 0px;
+  overflow-y: auto;
+  background-color: var(--application-background-color-layer-3);
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 8px;
+  margin: 0px 30px;
+  padding: 50px 0px;
 }

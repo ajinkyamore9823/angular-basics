@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ErrorHandlingService } from 'common-lib';
 
 @Component({
   selector: 'lib-default-certificate',
@@ -7,30 +8,25 @@ import { FormControl, FormGroup } from '@angular/forms';
   styleUrls: ['./default-certificate.component.scss']
 })
 export class DefaultCertificateComponent implements OnInit {
-  mainContentOptions = {
-    tabs: ['Intermediate Certificate']
-  };
-  activeSlide = 'Intermediate Certificate';
   RootCertificateOption=[]
   selectedCertId: number ;
-  contentOptions = {
-    
-    tab: ['Intermediate Certificate'],
-  };
   defaultCertForm:FormGroup;
   intermediateCertificateOption=[];
   selectedInterCertId:number;
-  constructor() { }
+  constructor(
+    public errorHandlingService: ErrorHandlingService
+  ) { }
 
   ngOnInit(): void {
-    this.defaultCertForm=new FormGroup({
-      defaultCertificateName: new FormControl(null, []),
-      defaultCA:new FormControl(null,[])
+    this.defaultCertForm = new FormGroup({
+      defaultCertificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
+      Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
+      defaultCA:new FormControl(null,[Validators.required,Validators.minLength(3), 
+      Validators.maxLength(20),Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
 
     })
   }
-  afterTabSelected(event) {
-  }
+
   afterSelectingRootCert(event) {
     console.log("Event Object:", event);
     this.selectedInterCertId = event.id;
