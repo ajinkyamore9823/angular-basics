@@ -72,7 +72,7 @@
 }
 
 ::ng-deep .form-control::placeholder {
-  color: #899499 !important;
+  color: var(--input-placeholder-color) !important;
 }
 
 .custom-label {

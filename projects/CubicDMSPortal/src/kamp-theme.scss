@@ -234,12 +234,12 @@
 }
 
 input::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
 textarea::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
