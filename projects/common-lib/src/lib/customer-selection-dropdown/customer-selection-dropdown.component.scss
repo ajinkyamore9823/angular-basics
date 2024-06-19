@@ -47,7 +47,7 @@
 .user-fab {
   border-radius: 500px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-right: 8px;
   display: inline-block;
   height: 25px;
@@ -93,7 +93,7 @@
   }
 
   .name-value {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     font-size: 16px;
     width: 100%;
   }
@@ -128,7 +128,7 @@
   }
 
   .drop-name {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     font-size: 16px;
   }
 
@@ -146,7 +146,7 @@
   }
 
   .cust-name-div {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     font-size: 16px;
   }
 
@@ -159,6 +159,6 @@
 
   .ff-Helvetica-14 {
     font-size: 14px;
-    font-family: 'Helvetica Neue'
+    font-family: var(--work-sans-regular)
   }
 }

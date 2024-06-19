@@ -57,7 +57,7 @@
   }
   
   ::ng-deep app-button .app-btn {
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--work-sans-medium) !important;
     width: 66px;
     padding: 10px;
     background: var(--secondary-button-background);

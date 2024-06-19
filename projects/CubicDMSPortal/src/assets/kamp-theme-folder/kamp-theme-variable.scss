@@ -60,6 +60,7 @@
   --input-border: #7b7b7b;
   --input-background: transparent;
   --input-text-color: #fff;
+  --input-placeholder-color: #546271;
 
   // TO-DO - 
   // 1) var(--yellow) color need to be replaced with --application-primary-color//Done
@@ -85,4 +86,11 @@
   --checkbox-border-color:#505152;
   --checkbox-unchecked-background-color: #232e37 ;
   --checkbox-stroke-color:#172a3f;
+
+  //font variables
+  --work-sans-regular:'work sans';
+  --work-sans-medium:'work sans medium';
+  --work-sans-bold:'work sans bold';
+  --font-family-default:'work sans'; //this is applied to HTML and Body.
+
 }

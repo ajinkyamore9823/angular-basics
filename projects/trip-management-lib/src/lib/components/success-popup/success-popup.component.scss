@@ -1,48 +1,75 @@
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+.label {
+    font-size: 12px;
+    font-family: var(--work-sans-regular);
+    color: #BBBDC0;
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+.label-text {
+    font-size: 14px;
+    font-family: var(--work-sans-regular);
 }
 
-.divider{
+.divider {
     position: absolute;
     width: 90%;
     left: 25px;
-    color: rgba(109,110,112,.33);
+    color: rgba(109, 110, 112, .33);
     border: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-::ng-deep .cancelBtn button{
-    background-color:#202e3800!important;
+::ng-deep .cancelBtn button {
+    background-color: #202e3800 !important;
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }
-.row-content{
+
+.row-content {
     position: relative;
     border: solid 1px#009AFF;
-    border-radius: 20px; 
-    background-color: #202E38; 
-    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    border-radius: 20px;
+    background-color: #202E38;
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
     padding: 1em 0px;
-    color: #FFF; position: relative;
+    color: #FFF;
+    position: relative;
 }
-.container-f{
-    width: 410px;height: 129px;text-align: center;margin-bottom: 0px !important;
+
+.container-f {
+    width: 410px;
+    height: 129px;
+    text-align: center;
+    margin-bottom: 0px !important;
 }
-.container-f-2{
-    cursor: pointer;width: 100px;height: 100px;
+
+.container-f-2 {
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
 }
-.cont-vc{
-    width: 410px;height: 129px;text-align: center;margin-bottom: 0px !important;
+
+.cont-vc {
+    width: 410px;
+    height: 129px;
+    text-align: center;
+    margin-bottom: 0px !important;
 }
-.image-cl{
-    cursor: pointer;width: 100px;height: 100px;
+
+.image-cl {
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
 }
-.row-mn{
-    margin-top: 0px !important;text-align: center;margin-bottom: 9px;padding:10px;
+
+.row-mn {
+    margin-top: 0px !important;
+    text-align: center;
+    margin-bottom: 9px;
+    padding: 10px;
 }
-.row-nm{
-    font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 20px;line-height: 23px;
+
+.row-nm {
+    font-family: var(--work-sans-regular);
+    font-style: normal;
+    font-size: 20px;
+    line-height: 23px;
 }

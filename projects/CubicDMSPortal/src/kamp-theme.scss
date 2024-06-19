@@ -67,8 +67,7 @@
   }
 
   .text-span {
-    font-family: "Work Sans";
-    font-weight: 400;
+    font-family: var(--work-sans-regular);
     font-size: 16px;
   }
 
@@ -235,12 +234,12 @@
 }
 
 input::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
 textarea::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
@@ -577,7 +576,7 @@ textarea::placeholder {
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: "Work Sans";
+  font-family: var(--work-sans-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -697,7 +696,7 @@ textarea::placeholder {
   margin: 0px;
   background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
   top: 48px;
@@ -767,9 +766,8 @@ textarea::placeholder {
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: "Work Sans";
+  font-family: var(--work-sans-medium);
   font-size: 14px;
-  font-weight: bold;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -878,7 +876,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 
 .mat-checkbox-label {
   font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--work-sans-regular) !important;
 }
 
 input[type=checkbox]:checked {
@@ -1011,9 +1009,12 @@ ngb-popover-window {
   .mat-header-cell {
     padding-left: 1em;
     color: var(--application-table-header-text-color);
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: .42px;
     line-height: 15px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-family: var(--work-sans-medium);
   }
 
   .mat-cell {
@@ -1022,7 +1023,7 @@ ngb-popover-window {
   }
 
   .row-container-2 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;

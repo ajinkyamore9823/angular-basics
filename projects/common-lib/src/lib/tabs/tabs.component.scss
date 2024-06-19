@@ -28,14 +28,14 @@
   padding: 0;
   width: auto;
   padding: 1em 1em;
-  font-family: "Helvetica Neue";
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   line-height: 25px;
 
   &.active {
      font-size: 18px;
     color: var(--application-primary-color);
-    font-family: "Helvetica Neue Bold";
+    font-family: var(--work-sans-bold);
     //  font-style: normal;
     // font-weight: 700;
     line-height: 21px;

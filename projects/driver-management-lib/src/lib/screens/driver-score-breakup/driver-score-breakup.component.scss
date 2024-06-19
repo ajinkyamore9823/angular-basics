@@ -23,9 +23,8 @@
   align-content: center;
   height: 50px;
   padding-left: 30px;
-  font-family: Roboto;
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 15px;
   line-height: 22px;
   align-self: center;
@@ -62,7 +61,7 @@
 }
 
 div,p,label,h3,button,span{
-  font-family: 'Work Sans' !important;
+  font-family: var(--work-sans-regular) !important;
 }
 label {
   font-style: normal;

@@ -74,7 +74,7 @@ mat-footer-row {
 }
 
 .device-class {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .tl-1 {
@@ -119,7 +119,7 @@ mat-footer-row {
 
 .mat-hdr-c-1 {
   color: var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium ';
+  font-family: var(--work-sans-medium);
   padding: 0 1em;
   font-size: 12px;
   letter-spacing: 0.42px;
@@ -132,7 +132,7 @@ mat-footer-row {
 }
 
 .row-container-2 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
@@ -148,7 +148,7 @@ mat-footer-row {
 .span-3 {
   padding-right: 12px;
   padding-left: 0.7em !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .image-0 {
@@ -180,20 +180,20 @@ mat-footer-row {
   margin: 1em;
   border-bottom: none;
   font-size: 18px;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   border-radius: 12px;
   min-height: 36px !important;
 }
 
 .row-details-1 {
   padding: 0 1em;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 }
 
 .pm-1 {
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .mn-1 {

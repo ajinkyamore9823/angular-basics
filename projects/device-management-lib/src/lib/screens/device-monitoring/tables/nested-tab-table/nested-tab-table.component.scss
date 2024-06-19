@@ -7,18 +7,6 @@
 //   min-width: 300px;
 // }
 
-// .mat-header-cell-wrapper {
-//   //color:  var(--application-table-header-text-color);
-//   font-family: 'Helvetica Neue Medium';
-//   //font-size: 12px;
-//   //letter-spacing: 0.42px;
-//   //line-height: 15px;
-//   // border-right: 1px solid rgba(0, 154, 255, 0.15);
-//   //justify-content: flex-start;
-//   margin: 0 10px;
-//   padding: 0;
-// }
-
 ::ng-deep #parentTable mat-header-row {
   //background-color: rgba(121, 135, 148, 1);
   //position: sticky;
@@ -64,13 +52,13 @@
   overflow-x: hidden;
  }
  .row-container3{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
  .description-content{
-  font-family: 'Helvetica Neue'; 
+  font-family: var(--work-sans-regular); 
   font-size: 14px;
   margin-top: 1%;
  }
@@ -80,27 +68,27 @@
   overflow-x: hidden;
  }
  .row-container4{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
 
  .nd-stepname{
-  font-family: 'Helvetica Neue Medium'; 
+  font-family: var(--work-sans-medium); 
   font-size: 16px; 
   font-weight: 500;
   margin-bottom: 0.5%;
  }
 
  .nd-description{
-  font-family: 'Helvetica Neue'; 
+  font-family: var(--work-sans-regular); 
   font-size: 14px;
   margin-top: 1%;
  }
  .nd-h3{
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-top: 16px;
 }
 .kamp-mat-table{

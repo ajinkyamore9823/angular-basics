@@ -86,7 +86,7 @@
   // }
   
   // ::ng-deep app-button .app-btn {
-  //   font-family: 'Helvetica Neue Medium' !important;
+  //   font-family: var(--work-sans-medium) !important;
   //   width: 66px;
   //   padding: 10px;
   //   background: var(--secondary-button-background);
@@ -100,9 +100,7 @@
     margin-bottom: 6px;
   width: 61px;
   height: 16px;
-  font-family: 'Roboto';
-  font-style: normal;
-  font-weight: 400;
+  font-family: var(--work-sans-regular);
   font-size: 14px;
   color: #FFFFFF;
   }

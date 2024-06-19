@@ -1,6 +1,6 @@
 .nd-h3{
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-top: 16px;
 }
 .kamp-mat-table{

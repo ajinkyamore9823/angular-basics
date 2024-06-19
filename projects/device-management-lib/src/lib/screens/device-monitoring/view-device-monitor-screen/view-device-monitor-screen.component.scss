@@ -60,7 +60,7 @@
   
 //     width: 111px;
 //     height: 16px;  
-//     font-family: 'Helvetica Neue';
+//     font-family: var(--work-sans-regular);
 //     font-style: normal;
 //     font-weight: 400;
 //     font-size: 14px;
@@ -79,7 +79,7 @@
 //     width: 148px;
 //     height: 19px;
 
-//     font-family: 'Helvetica Neue Medium';
+//     font-family: var(--work-sans-medium);
 //     font-style: normal;
 //     font-weight: 500;
 //     font-size: 16px;
@@ -136,7 +136,7 @@ h3{
     border: none;
     color: var(--input-text-color);
     width: 100%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-family: 16px;
   }
 
@@ -201,7 +201,7 @@ h3{
  .nd-toolbar{
   flex: 1 1 auto;
   font-size: 32px;
-  font-family: 'Helvetica Neue ';
+  font-family: var(--work-sans-regular);
   font-weight: 400;
  }
  .nd-button{
@@ -243,7 +243,7 @@ h3{
  }
 
 .nd-device-count{
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
  }
 
 .nd-container{
@@ -312,7 +312,7 @@ h3{
 .software-manifest{
   background: rgba(0,169,255,0.06); 
   padding: 1em; 
-  border-radius: 8px;font-family: 'Helvetica Neue';
+  border-radius: 8px;font-family: var(--work-sans-regular);
 }
 
 .nd-device-properties{

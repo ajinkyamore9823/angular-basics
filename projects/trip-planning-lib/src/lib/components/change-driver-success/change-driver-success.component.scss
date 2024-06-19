@@ -28,7 +28,7 @@
 
 .resolution-popup-class {
   padding: 30px 40px;
-  font-family: "Helvetica Neue";
+  font-family: var(--work-sans-regular);
   font-size: 15px;
 
   .popup-heading {
@@ -40,9 +40,8 @@
   }
 
   .trip-heading {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-size: 30px;
-    font-weight: 400;
     line-height: 40px;
     text-align: center;
   }
@@ -52,10 +51,9 @@
   }
 
   .trip-text {
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     margin-top: 15px;
-    font-weight: 400;
     line-height: 24px;
     text-align: center;
   }

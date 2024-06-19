@@ -11,7 +11,7 @@
 // .form-group{
 //   label{
 //       font-size: 14px;
-//       font-family: 'Helvetica Neue';
+//       font-family: var(--work-sans-regular);
 //       color: #DADDE0;
 //   }
 // }
@@ -53,7 +53,7 @@
   background-color: var(--input-background);
   color: #FFF;
   border: 1px solid var(--input-border);
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
 
   &:focus {
@@ -65,7 +65,7 @@
 
 .devLabel{
   font-size: 14px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 .outer-container {
   padding-right: 24px !important;

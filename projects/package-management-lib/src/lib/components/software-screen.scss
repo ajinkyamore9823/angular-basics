@@ -219,7 +219,7 @@
   
   .pckg-label {
     margin-right: 10px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-weight: 400;
     font-size: 16px;
     line-height: 20px;
@@ -228,7 +228,7 @@
   }
   
   .pckg-span {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-style: normal;
     font-weight: 700;
     font-size: 16px;

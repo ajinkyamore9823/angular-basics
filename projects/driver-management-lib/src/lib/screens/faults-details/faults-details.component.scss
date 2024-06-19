@@ -32,7 +32,7 @@
 }
 
 .rows-content {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   white-space: nowrap;
   text-overflow: ellipsis;

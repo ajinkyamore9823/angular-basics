@@ -14,7 +14,7 @@
 
 .table-primary-btn{
   color: #bbbdc0;
-  font-family: "Helvetica Neue Medium" !important;
+  font-family: var(--work-sans-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -24,13 +24,12 @@
   height: 30px;
   padding: 0 20px;
 }
-
 .image{
   cursor: pointer;
 }
 
 .nd-h3{
   align-content: center;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   margin-top: 16px;
 }

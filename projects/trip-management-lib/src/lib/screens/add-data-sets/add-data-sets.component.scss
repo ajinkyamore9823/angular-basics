@@ -45,7 +45,7 @@
 }
 
 :host ::ng-deep .mat-input-element::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--input-placeholder-color);
 }
 
 .forLabel {
