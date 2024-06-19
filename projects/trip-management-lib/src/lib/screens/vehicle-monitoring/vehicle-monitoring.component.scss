@@ -1676,18 +1676,6 @@ button>span {
   background: var(--application-background-color-layer-3);
   display: block;
 
-  .mat-elevation-z8 {
-    padding-top: 10px;
-  }
-
-  .to-mat-header-class {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-  }
 
   .mat-tab-img {
     width: auto;
@@ -1695,37 +1683,18 @@ button>span {
   }
 
   .to-mat-button {
-    position: absolute;
-    right: 3.5em;
+    position: relative;
+    right: -3em;
   }
 
-  .to-mat-cell {
-    padding-left: 1em !important;
-
-    .to-mat-cell-div {
-      font-family: 'Helvetica Neue';
-      font-size: 16px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      margin: 0 25px 0 0;
-      cursor: pointer;
-    }
+  .to-mat-cell-div {
+    font-family: 'Helvetica Neue';
+    font-size: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin: 0 25px 0 0;
+    cursor: pointer;
   }
-
-  .to-mat-header-row-class {
-    background: var(--application-table-header-background);
-    margin: 1em;
-    border-bottom: none;
-    font-size: 18px;
-    border-radius: 12px;
-    min-height: 36px;
-  }
-
-}
-
-.row-details {
-  margin: 0px 23px;
-  border-bottom: 1px solid rgba(109, 110, 112, 0.4);
 }
 
 .to-normal-table-container {
@@ -1788,22 +1757,9 @@ button>span {
     }
   }
 
-  .table-header-class {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px
-  }
-
   .sort-img {
     width: auto;
     height: auto;
-  }
-
-  .padding-left-1em {
-    padding-left: 1em !important;
   }
 
   .data-div {
@@ -1820,14 +1776,6 @@ button>span {
     height: 24px;
   }
 
-  .row-2-class {
-    background: var(--application-table-header-background);
-    margin: 1em;
-    border-bottom: none;
-    font-size: 18px;
-    border-radius: 12px;
-    min-height: 36px;
-  }
 }
 
 .no-recore-div {
