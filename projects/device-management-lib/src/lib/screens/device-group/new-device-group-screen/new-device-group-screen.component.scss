@@ -114,16 +114,6 @@ table {
 }
 
 
-::ng-deep mat-checkbox>label {
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block !important;
-}
-
-::ng-deep .mat-checkbox-inner-container {
-  margin: 0 auto;
-}
 
 .example-radio-group {
   display: flex;

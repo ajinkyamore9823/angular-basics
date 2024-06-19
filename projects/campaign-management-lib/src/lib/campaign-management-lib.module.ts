@@ -85,7 +85,8 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
   ],
   exports: [
-    CampaignManagementLibComponent
+    CampaignManagementLibComponent,
+    CampaignDashboardComponent
   ],
      schemas: [CUSTOM_ELEMENTS_SCHEMA],
      providers: [MatSelect, WebSocketServiceService,

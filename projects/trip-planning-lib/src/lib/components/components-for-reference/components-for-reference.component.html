@@ -8,6 +8,7 @@
             4. kamp primary and secondary buttons - class ->  kamp-primary-button &  kamp-secondary-button
             5. kamp horizontal scrollbar
             6. kamp pagination with dropdown - class -> kamp-pagination-with-dropdown
+            7. Kamp all types of inputs - class -> kamp-input-box
             -->
 
 
@@ -228,9 +229,193 @@
     <!-- ********************** component end ********************** -->
 
 
+    <div class="margin-for-ref"></div>
+    
+    
+    
+    <!-- *****************components start*************************  -->
+    <!-- ****************kamp ngx table***************************** -->
+    <div class="kamp-primary-div-with-border-box">
+      <div class="kamp-ngx-table">
+        <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
+          [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" [columnMode]="ColumnMode.force" [headerHeight]="50"
+          [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
+          
+          <ngx-datatable-column prop="firstName" name="FIRST NAME" [draggable]="false" [resizeable]="false">
+          </ngx-datatable-column>
+          
+          <ngx-datatable-column prop="lastName" name="LAST NAME" [draggable]="false" [resizeable]="false"
+            [sortable]="true">
+          </ngx-datatable-column>
+
+          <ngx-datatable-column prop="dateCreated" name="Date" [draggable]="false" [resizeable]="false"
+            [sortable]="true">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <div>
+                {{value | date: 'medium'}}
+              </div>
+            </ng-template>
+          </ngx-datatable-column>
+          
+          <ngx-datatable-column prop="action" name="ACTION" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+              <span class="alignment">
+                <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
+                  <mat-icon class="delete-button">delete</mat-icon>
+                </button>
+              </span>
+            </ng-template>
+    
+          </ngx-datatable-column>
+    
+        </ngx-datatable>
+      </div>
+    </div>
+    <!-- *****************components end**************************** -->
+
+    <div class="margin-for-ref"></div>
 
 
 
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp all types of inputs -->
+    <div class="kamp-primary-div-with-border-box">
+      <form [formGroup]="exampleForm">
+        <div class="comp-inputs">
+
+          <div class="kamp-input-box">
+            <label class="kamp-input-label" for="first_name">First Name </label>
+            <input placeholder="John" id="first_name" formControlName="firstName"
+              class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+              [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(exampleForm.get('firstName')).hasError">
+            <small class="input-error-msg"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(exampleForm.get('firstName')).hasError">
+              {{
+              errorHandlingService.getErrorMsgsForFields(exampleForm.get('firstName')).getErrorMsg}}
+            </small>
+          </div>
+
+          <div class="kamp-input-box">
+            <label class="kamp-input-label" for="first_name">First Name </label>
+            <input disabled placeholder="John" id="first_name" formControlName="firstName"
+              class="form-control kamp-input" type="text" autocomplete="off">
+          </div>
+          
+          <div class="kamp-input-box">
+            <label class="kamp-input-label" for="first_name">First Name </label>
+            <mat-form-field class="kamp-selection-panel">
+              <mat-select panelClass="kamp-selection-panel-header" (selectionChange)="onNameSelectionChange(singleSelect.value)"
+                [value]="selectedName" #singleSelect>
+                <mat-option [selected]=" name == 'Name 1'" *ngFor="let name of names" [value]="name">
+                  <span class="kamp-selection-panel-checkbox">
+                    <img class="disp-none" [class.selection-check]="selectedName==name" src="assets/img/trip_selected_driver.png" alt="">
+                  </span>
+                  {{name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="kamp-input-box">
+            <label class="kamp-input-label" for="first_name">First Name </label>
+            <label class="kamp-input-label-2" for="first_name">First Name </label>
+            <mat-form-field class="kamp-selection-panel">
+              <mat-select panelClass="kamp-selection-panel-header" (selectionChange)="onNameSelectionChange(singleSelect.value)"
+                [value]="selectedName" #singleSelect>
+                <mat-option [selected]=" name == 'Name 1'" *ngFor="let name of names" [value]="name">
+                      {{name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="kamp-input-box">
+            <label class="kamp-input-label-small" for="first_name">First Name </label>
+            <label class="kamp-input-label-small-2" for="first_name">First Name </label>
+            <mat-form-field class="kamp-selection-panel kamp-selection-panel-small">
+              <mat-select panelClass="kamp-selection-panel-header" (selectionChange)="onNameSelectionChange(singleSelect.value)"
+                [value]="selectedName" #singleSelect>
+                <mat-option [selected]=" name == 'Name 1'" *ngFor="let name of names" [value]="name">
+                      {{name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          
+          <div class="kamp-input-box">
+            <label class="kamp-input-label" for="password">Create Password </label>
+            <div class="kamp-password-input-box kamp-input" [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(exampleForm.get('password')).hasError">
+              <input placeholder="Enter password" id="password" [type]="showPassword ? 'text' : 'password'"
+                formControlName="password" class="form-control shadow-none kamp-password-input kamp-input" type="password" autocomplete="off">
+                <div class="password-visibility-icon-box">
+                  <mat-icon class="password-visibility-icon" (click)="togglePasswordVisibility()">{{ showPassword ? 'visibility_off' :
+                'visibility' }}</mat-icon>
+                </div>
+            </div>
+            <small class="input-error-msg"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(exampleForm.get('password')).hasError">
+              {{
+              errorHandlingService.getErrorMsgsForFields(exampleForm.get('password')).getErrorMsg}}
+            </small>
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <!-- ********************** component end ********************** -->
+    <div class="margin-for-ref"></div>
+  <!-- ************************ KAMP mat-table starts here************************ -->
+  <div class="kamp-primary-div-with-border-box">
+    <div class="kamp-mat-table">
+        <mat-table #table [dataSource]="dataSource" class="bootstrap">
+          <ng-container matColumnDef="firstName">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> FIRST NAME </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element"> 
+              <div class="row-container-2">
+              {{element.firstName}}
+            </div> </mat-cell>
+          </ng-container>
+      
+          <ng-container matColumnDef="lastName">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> LAST NAME </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element">
+               <div class="row-container-2">
+              {{element.lastName}}
+            </div></mat-cell>
+          </ng-container>
+      
+          <ng-container matColumnDef="dateCreated">
+            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> DATE </mat-header-cell>
+            <mat-cell class="mt-cell" *matCellDef="let element">
+               <div class="row-container-2">
+              {{element.dateCreated}}
+            </div></mat-cell>
+          </ng-container>
+      
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row class="row-details row-details-1" *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+      </div>
+      
+    </div>
+  <!-- ************************ KAMP mat-table ends here************************** -->
+    <div class="margin-for-ref"></div>
+    
+
+
+    <div class="kamp-primary-div-with-border-box">
+      <div style="display: flex; flex-direction: column;">
+        <mat-checkbox > sample checkbox 1 </mat-checkbox>
+        <mat-checkbox > sample checkbox 2 </mat-checkbox>
+        <mat-checkbox > sample checkbox 3 </mat-checkbox>
+  
+      </div>
+      
+    </div>
 
 
   </div>

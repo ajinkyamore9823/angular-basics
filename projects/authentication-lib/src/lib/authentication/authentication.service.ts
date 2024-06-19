@@ -291,7 +291,8 @@ export class AuthenticationService  {
         this.localStorageService.removeItem('userData');
         this.localStorageService.removeItem('vehicleStatesCount');
         this.localStorageService.removeItem('historyStateData');
-        this.localStorageService.removeItem('regionsData');        
+        this.localStorageService.removeItem('regionsData');   
+        this.localStorageService.removeItem('dashboardUrl');        
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
         this.keyclockService.getKeycloakInstance().clearToken();
