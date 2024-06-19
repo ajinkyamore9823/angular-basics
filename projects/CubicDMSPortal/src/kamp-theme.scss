@@ -696,7 +696,7 @@ textarea::placeholder {
   margin: 0px;
   background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
   top: 48px;
