@@ -90,6 +90,14 @@
   margin-left: 9px;
 }
 
+::ng-deep .role-based-dashboard-dropdown{
+  .mat-select-arrow{
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
 .duplicate-block {
   max-width: 60%;
   flex: 1;
