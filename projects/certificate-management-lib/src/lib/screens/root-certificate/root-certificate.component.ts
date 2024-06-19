@@ -11,11 +11,50 @@ export class RootCertificateComponent implements OnInit {
 
   dataUploadForm: FormGroup;
   year: number;
-  countries = [];
+  countries = [
+    {
+      countryName: 'India'
+    },
+    {
+      countryName: 'UK'
+    },
+    {
+      countryName: 'Germany'
+    },
+    {
+      countryName: 'Japan'
+    },
+  ];
   selectedCountry: string;
-  states = [];
+  states = [
+    {
+      stateName: 'Maharashtra'
+    },
+    {
+      stateName: 'Gujrat'
+    },
+    {
+      stateName: 'Andhra Pradesh'
+    },
+    {
+      stateName: 'Karnataka'
+    },
+  ];
   selectedState: string;
-  cities = [];
+  cities = [
+    {
+      cityName: 'Mumbai'
+    },
+    {
+      cityName: 'Pune'
+    },
+    {
+      cityName: 'Nagpur'
+    },
+    {
+      cityName: 'Nashik'
+    },
+  ];
   selectedCity:string;
 
   constructor(
@@ -33,13 +72,13 @@ export class RootCertificateComponent implements OnInit {
 
   createForm() {
     this.dataUploadForm = this.formBuilder.group({
-      rootName: ["", [Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
-      Validators.minLength(3), Validators.maxLength(20)]],
-      organizationName: ["", [Validators.required,Validators.pattern(/^(?! )[A-Za-z0-9 ]*$/),
-      Validators.minLength(3), Validators.maxLength(20)]],
+      rootName: ["", [Validators.required,Validators.pattern(/^[a-zA-Z0-9-]+$/),
+      Validators.minLength(3), Validators.maxLength(64)]],
+      organizationName: ["", [Validators.required,Validators.pattern(/^[a-zA-Z0-9-]+$/),
+      Validators.minLength(3), Validators.maxLength(64)]],
       year : [1],
       days: ['365 days'],
-      prefixName: ["", [Validators.required,Validators.minLength(3), Validators.maxLength(20)]],
+      prefixName: ["", [Validators.required,Validators.minLength(3), Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-.]+$/)]],
     });
   }
 

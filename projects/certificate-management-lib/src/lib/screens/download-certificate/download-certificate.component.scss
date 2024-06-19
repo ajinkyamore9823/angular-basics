@@ -9,7 +9,7 @@
 }
 
 .outer-container {
-    padding-right: 24px !important;
+    // padding-right: 24px !important;
     ::ng-deep .menu-container{
         height: 50px !important;
         background: var(--application-background-color-layer) !important;
@@ -19,7 +19,7 @@
       max-width: 60%;
       flex: 1;
       margin: 0 auto;
-      height: 360px;
+      // height: 360px;
       color: var(--Theme-Text-color---FFFFFF, #FFF);
         font-family: "Work Sans";
         font-size: 16px;
@@ -54,5 +54,5 @@
     border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
     margin: 0px 30px;
-    // height: 300px; //remove
+    padding: 50px 0px;
 }

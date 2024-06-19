@@ -3,7 +3,7 @@
 
         <div class="kamp-input-box m-24">
             <label class="kamp-input-label">Root Certificate Name <span class="astriks-color">*</span></label>
-            <input placeholder="Enter Name" id="root_name" formControlName="rootName" class="form-control shadow-none kamp-input" type="text" autocomplete="off">
+            <input placeholder="Enter Root Certificate Name" id="root_name" formControlName="rootName" class="form-control shadow-none kamp-input" type="text" autocomplete="off">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
                 {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg}}
@@ -39,21 +39,21 @@
         <div class="row-div  m-24">
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">Country <span class="astriks-color">*</span></label>
-                <app-dropdown id="country" [options]="countries" [key]=""
-                    (afterSelected)="afterSelectingCountry($event)" [value]="selectedCountry">
-                </app-dropdown>
+                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="country" [options]="countries" 
+                [key]="'countryName'" (afterSelected)="afterSelectingCountry($event)" [value]="selectedCountry">
+                </app-select-search>
             </div>
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">State <span class="astriks-color">*</span></label>
-                <app-dropdown id="state" [options]="states" [key]=""
-                    (afterSelected)="afterSelectingState($event)" [value]="selectedState">
-                </app-dropdown>
+                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="state" [options]="states" 
+                    [key]="'stateName'" (afterSelected)="afterSelectingState($event)" [value]="selectedState">
+                </app-select-search>
             </div>
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">City <span class="astriks-color">*</span></label>
-                <app-dropdown id="city" [options]="cities" [key]=""
-                    (afterSelected)="afterSelectingCity($event)" [value]="selectedCity">
-                </app-dropdown>
+                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="city" [options]="cities" 
+                    [key]="'cityName'" (afterSelected)="afterSelectingCity($event)" [value]="selectedCity">
+                </app-select-search>
             </div>
         </div>
         <div class="kamp-input-box m-24">
