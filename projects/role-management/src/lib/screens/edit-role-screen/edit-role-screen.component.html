@@ -33,9 +33,9 @@
             <label for="selectedDashboardForm" class="new-role-text-2 font-14">
               Select Dashboard <span class="astriks-color">*</span>
             </label>
-            <mat-form-field class="filter-dropdown-form-field"
+            <mat-form-field class="filter-dropdown-form-field" [floatLabel]="'never'"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
-              <mat-label *ngIf="!selectedDashboard">Select</mat-label>
+              <mat-label class="material-select-placeholder" >Select dashboard</mat-label>
               <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm"
                 id="selectedDashboardForm" (selectionChange)="onDashboardSelect($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
