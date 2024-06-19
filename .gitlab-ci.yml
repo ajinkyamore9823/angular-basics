@@ -6,6 +6,7 @@ stages:
   - POSTBUILD
   - deploy
   - deploy-aws-dev
+  - deploy-az-dev
 
 #Including Katapult Jobs
 #include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
@@ -85,6 +86,7 @@ deploy-aws-dev:
     - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
     - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
     - set +o allexport
+    - bash build.sh build:aws-dev
   when: manual
   only:
     - development
@@ -100,6 +102,7 @@ deploy-az-dev:
   script:
     # - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $DP_AZ_DEV_SA_WEB_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $DP_AZ_DEV_SA_WEB_STRING
+    - bash build.sh build:az-dev
   tags:
     - shell_fmp_04
   when: manual
