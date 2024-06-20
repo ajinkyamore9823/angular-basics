@@ -1063,3 +1063,36 @@ ngb-popover-window {
 }
 
 // kamp mat table ends here
+
+
+
+// Kamp radio button
+.mat-radio-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  width: 24px !important;
+
+  .mat-radio-outer-circle {
+    top: unset !important;
+    height: 24px !important;
+    width: 24px !important;
+  }
+
+  .mat-radio-inner-circle {
+    position: static !important;
+  }
+}
+
+.mat-radio-label-content {
+  line-height: 24px !important;
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: var(--application-primary-color) 2px solid !important;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: var(--application-primary-color) !important;
+}

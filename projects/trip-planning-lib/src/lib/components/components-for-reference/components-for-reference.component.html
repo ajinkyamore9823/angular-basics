@@ -374,7 +374,8 @@
         <mat-table #table [dataSource]="dataSource">
           <ng-container matColumnDef="firstName">
             <mat-header-cell *matHeaderCellDef> FIRST NAME </mat-header-cell>
-            <mat-cell *matCellDef="let element"> 
+            <mat-cell *matCellDef="let element">
+              <mat-radio-button></mat-radio-button> 
               <div class="row-container-2">
               {{element.firstName}}
             </div> </mat-cell>
@@ -432,6 +433,22 @@
       </div>
       
     </div>
+
+
+    <div class="margin-for-ref"></div>
+    
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp Radio Button -->
+    <div class="kamp-primary-div-with-border-box">
+      <div style="display: flex; flex-direction: column;">
+        <div><mat-radio-button></mat-radio-button></div>
+        <div><mat-radio-button>Option 2</mat-radio-button></div>
+        <div><mat-radio-button>Option 3</mat-radio-button></div>
+      </div>
+      
+    </div>
+    <!-- *****************components end**************************** -->
 
 
   </div>
