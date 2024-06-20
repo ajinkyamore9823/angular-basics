@@ -37,7 +37,7 @@
                                 {{value}}
                             </ng-template>
                         </ngx-datatable-column>
-                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70"  name="Batch" prop="batchCount" [draggable]="false"
+                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70"  name="Batch Count" prop="batchCount" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
@@ -52,7 +52,7 @@
                         <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
-                                {{value | date : "medium"}}
+                                {{value | date : "mediumDate"}}
                             </ng-template>
                         </ngx-datatable-column>
                         <ngx-datatable-column prop="status" [draggable]="false" [resizeable]="false"
@@ -148,7 +148,7 @@
                             <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
                         </button>
                         <mat-menu class="trip-filter-box-menu" #pausedFilterMenu="matMenu" xPosition="before">
-                          <div *ngFor="let item of sortFilterArray">
+                          <div *ngFor="let item of pausedsortFilterArray">
                               <div mat-menu-item (click)="pausedFilterClickHandle(item)" class="filter-menu-item"
                                   [ngClass]="pausedSortBy === item ? 'selected-item': ''">
                                   <span [class]="pausedSortBy ? 'select-icon-span' : ''">
@@ -175,7 +175,7 @@
                             </ng-template>
                         </ngx-datatable-column>
 
-                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70" name="Batch" prop="batchCount" [draggable]="false"
+                        <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class"  [width]="70" name="Batch Count" prop="batchCount" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
                                 {{value}}
@@ -192,7 +192,7 @@
                         <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false"
                             [resizeable]="false" [sortable]="false">
                             <ng-template let-value="value" ngx-datatable-cell-template>
-                                {{value | date : "medium"}}
+                                {{value | date : "mediumDate"}}
                             </ng-template>
                         </ngx-datatable-column>
 
@@ -211,14 +211,14 @@
                             <ng-template let-row="row" ngx-datatable-cell-template>
                                 <div class="progress-bar">
                                   <div class="progress-container" 
-                                       [ngbTooltip]="tooltipTemplate" 
+                                       [ngbTooltip]="pausedtooltipTemplate" 
                                        tooltipClass="my-custom-class" 
                                        container="body"
                                        placement="bottom"
                                        (mouseenter)="tooltip(row)">
                                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
-                                    <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
+                                    <div class="progress-section paused" [style.width.%]="row.status.inProgress"></div>
                                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
                                   </div>
                                 </div>
@@ -257,11 +257,11 @@
                                 Pending
                             </div>
                             <div class="mr-25">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#0676ED"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE"
                                     class="bi bi-circle-fill" viewBox="0 0 16 16">
                                     <circle cx="8" cy="8" r="8" />
                                 </svg>
-                                In-Progress
+                                Paused
                             </div>
                             <div>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35"
@@ -310,9 +310,42 @@
                             <div class="btn-container">
                                 <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
                                 <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
-                                    <div class="view-all mr-0"> Reject </div>
-                                    <button class="approve">Approve</button>
+                                    <div class="view-all mr-0" (click)="onRejectClick(item)"> Reject </div>
+                                    <button class="approve" (click)="onApproveClick(item)">Approve</button>
                                 </div>
+                                <ng-template #rejectConfirmationTemplate>
+                                    <div mat-dialog-content class="resolution-class">
+                                        <div class="popup-heading">
+                                            Rejecting Alert
+                                        </div>
+                                        <div class="bottom-line"></div>
+                                        <div class="campaign-text">  
+                                            <li>You're about to reject the alert. Are you sure you want to proceed?</li><br>
+                                            Please click "Yes" to confirm.
+                                        </div>
+                                    </div>
+                                    <div class="position">
+                                        <button class="kamp-secondary-button mr-15" (click)="onCancelReject()">Cancel</button>
+                                        <button class="kamp-primary-button" (click)="onConfirmReject()">Yes</button>
+                                    </div>
+                                </ng-template>
+                                     
+                                    <ng-template #approveConfirmationTemplate>
+                                    <div mat-dialog-content class="resolution-class">  
+                                    <div class="popup-heading">
+                                          Approving Alert  
+                                    </div>
+                                    <div class="bottom-line"></div>
+                                    <div class="campaign-text">
+                                    <li>You're about to approve the alert. Are you sure you want to proceed?</li><br>
+                                          Please click "Yes" to confirm.
+                                    </div>
+                                    </div>  
+                                    <div class="position">
+                                    <button class="kamp-secondary-button mr-15" (click)="onCancelApprove()">Cancel</button>
+                                    <button class="kamp-primary-button" (click)="onConfirmApprove()">Yes</button>
+                                    </div>
+                                    </ng-template>
                                 <div *ngIf="item.severity === 'HIGH'" class="action-btns">
                                     <button class="approve">View</button>
                                 </div>
@@ -333,11 +366,12 @@
     <ng-template #resumeConfirmationTemplate>
         <div mat-dialog-content class="resolution-class">
         <div class="popup-heading">
-                        Confirmation
+                        Resuming {{rowData.campaignName}}
         </div>
         <div class="bottom-line"></div>
         <div class="campaign-text">
-        <li>Are you sure you want to resume this campaign?</li> <br>
+        <li>You're about to resume {{rowData.campaignName}}, performing this action will resume all paused campaigns in it.</li><br>
+                <li>Are you sure you want to resume this campaigns?</li><br>
                         Please click "Yes" to proceed.
         </div>
         </div>
@@ -350,11 +384,13 @@
     <ng-template #pauseConfirmationTemplate>
         <div mat-dialog-content class="resolution-class">
         <div class="popup-heading">
-                        Confirmation
+                        Pausing {{rowData.campaignName}}
         </div>
         <div class="bottom-line"></div>
+        <div class="bottom-line"></div>
         <div class="campaign-text">
-        <li>Are you sure you want to pause this campaign?</li> <br>
+        <li>You're about to pause {{rowData.campaignName}}, performing this action will pause all campaigns are in-progress.</li><br>
+                <li>Are you sure you want to pause this campaigns?</li><br>
                         Please click "Yes" to proceed.
         </div>
         </div>
@@ -377,6 +413,26 @@
             <circle cx="8" cy="8" r="8" />
         </svg> {{rowData.status.pending | number:'1.0-1'}}%
         <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#0676ED" class="bi bi-circle-fill ml-15"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.inProgress | number:'1.0-1'}}%
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill ml-15"
+                viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.complete | number:'1.0-1'}}%
+    </div>
+</ng-template>
+<ng-template #pausedtooltipTemplate>
+    <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.failed | number:'1.0-1'}}%
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill ml-15"
+            viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="8" />
+        </svg> {{rowData.status.pending | number:'1.0-1'}}%
+        <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
             viewBox="0 0 16 16">
             <circle cx="8" cy="8" r="8" />
         </svg> {{rowData.status.inProgress | number:'1.0-1'}}%

@@ -4,6 +4,7 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
 import { CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -17,11 +18,17 @@ export class CampaignDashboardComponent implements OnInit {
   @ViewChild('resumeConfirmationTemplate') resumeConfirmationTemplate: TemplateRef<any>;
   resumeConfirmationDialogRef: MatDialogRef<any>;
   @ViewChild('pauseConfirmationTemplate') pauseConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>; 
+  @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
+  pausedsortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'Paused', 'Complete'];
   activeSortBy = '';
   pausedSortBy = '';
   rowData;
+  selectedItem: any;
+  rejectConfirmationDialogRef: MatDialogRef<any>;
+  approveConfirmationDialogRef: MatDialogRef<any>;
 
   activeCampaigns = [];
   pausedCampaigns = [];
@@ -53,6 +60,7 @@ export class CampaignDashboardComponent implements OnInit {
     private campaignDataResourceService: CampaignDataResourceService,
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
+    private router: Router, private activatedRoute: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
@@ -167,7 +175,7 @@ export class CampaignDashboardComponent implements OnInit {
       key = 'status.pending';
     } else if (this.pausedSortBy === 'Failed') {
       key = 'status.failed';
-    } else if (this.pausedSortBy === 'In-Progress') {
+    } else if (this.pausedSortBy === 'Paused') {
       key = 'status.inProgress';
     } else if (this.pausedSortBy === 'Complete') {
       key = 'status.complete';
@@ -204,7 +212,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_CURR_PAGE = page;
   }
 
-  onResumeClick(event) {
+  onResumeClick(row) {
+    this.rowData = row
     this.resumeConfirmationDialogRef = this.dialog.open(this.resumeConfirmationTemplate, {
       width: '500px',
       disableClose: true,
@@ -221,7 +230,8 @@ export class CampaignDashboardComponent implements OnInit {
       this.getTableData();
     });
   }
-  onPauseClick(event) {
+  onPauseClick(row) {
+    this.rowData = row;
     this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
       width: '500px',
       disableClose: true,
@@ -241,6 +251,9 @@ export class CampaignDashboardComponent implements OnInit {
 
   tooltip(row){    
     this.rowData = row;
+  }
+  onRowClick(rows){
+    this.rowData.Data = rows;
   }
 
   pageSizeOptionsSelection(){
@@ -264,9 +277,11 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedPageSize = 100;
     }
     if(this.elPagePer){
-      this.elPagePer.setValue(this.selectedPageSize);
+      if (this.elPagePer.afterSelected){
+        this.elPagePer.afterSelected.emit(this.selectedPageSize);
+      }
   }
-  }
+}
 
   pageSizeOptionsSelectionPaused(){
     this.pageSizeOptionsPaused = [];
@@ -289,8 +304,37 @@ export class CampaignDashboardComponent implements OnInit {
       this.pausedSelectedPageSize = 100;
     }
     if(this.elPagePer){
-      this.elPagePer.setValue(this.pausedSelectedPageSize);
-    }
+      if (this.elPagePer.afterSelected){
+        this.elPagePer.afterSelected.emit(this.pausedSelectedPageSize);
+      }
+  }
+}
+onRejectClick(item) {
+  this.selectedItem = item;
+  this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
+    width: '500px',
+    disableClose: true,
+  });
+}
+onApproveClick(item) {
+  this.selectedItem = item;
+  this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
+    width: '500px',
+    disableClose: true,
+  });
+}
+onCancelReject() {   
+  this.rejectConfirmationDialogRef.close(); 
+}
+
+onConfirmReject() {   
+  this.rejectConfirmationDialogRef.close();
+  }
+  onCancelApprove() {   
+    this.approveConfirmationDialogRef.close(); 
+  }
+  onConfirmApprove() {   
+    this.approveConfirmationDialogRef.close();   // Add your logic to handle the approve action here 
   }
 
   getAlertData(){

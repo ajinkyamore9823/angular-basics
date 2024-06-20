@@ -3,6 +3,28 @@
     .campaign-table-wrapper { 
       color: #ffffff !important;
       width: 80% !important;
+
+      .ngx-datatable.bootstrap .datatable-body .datatable-body-row{
+        position:relative;
+      }
+      .ngx-datatable.bootstrap .datatable-body .datatable-body-row::before{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 3px solid transparent;
+        pointer-events: none;
+      }
+      .ngx-datatable.bootstrap .datatable-body .datatable-body-row:hover::before{
+        border-color: #0096E54E;
+        background-color: rgba(57, 140, 185, 0.305);
+      }
+      .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active::before{
+        border-color: #0096E54E;
+        background-color: rgba(0, 150, 229, 0.3047);
+      }
   
       .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
         font-family: 'Work Sans' !important;
@@ -118,6 +140,10 @@
         background-color: #0676ED;
         border-radius: 10px
       }
+      .progress-section.paused {
+        background-color: #B0C4DE;
+        border-radius: 10px
+      }
     
       .progress-section.complete {
         background-color: #15CB35;
@@ -145,7 +171,7 @@
       .batch-count-class {
         display: flex !important;
         justify-content: center;
-        width: 70px !important;
+        width: 100px !important;
       
         .datatable-body-cell-label {
           display: flex;
@@ -452,7 +478,7 @@
       flex-direction: column;
       align-items: flex-start;
       padding: 0px !important;
-      width: 100% !important;
+      width: 150% !important;
       height: auto;
       left: 561px;
       color: #fff;
@@ -498,7 +524,7 @@
     
       .mr-15 {
         margin-right: 15px;
-        background-color: #7B7B7B;
+        background-color: transparent;
         font-family: 'Work Sans';
         width: 25px;
         height: 40px !important;
