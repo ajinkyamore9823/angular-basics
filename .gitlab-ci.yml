@@ -29,7 +29,7 @@ build:
     - bash build.sh build:az-dev
   artifacts:
     paths:
-      - dist/CubicDMSPortal/
+      - dist/DataPlatformPortal/
   tags:
     - shell_fmp_04
 
