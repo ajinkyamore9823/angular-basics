@@ -149,7 +149,7 @@ export class ErrorHandlingService {
       } else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
         returnValue.getErrorMsg = 'Must starts & ends with Alphabets,Space are allowed';
       } else if (pattern.requiredPattern === alphaNumericHyphen) {
-        returnValue.getErrorMsg = 'Must contain alphanumeric characters and dash';
+        returnValue.getErrorMsg = 'Please follow naming rules as per instructions provided in (i)';
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
         returnValue.getErrorMsg = 'Must contain alphanumeric characters, dash and dot';
       }

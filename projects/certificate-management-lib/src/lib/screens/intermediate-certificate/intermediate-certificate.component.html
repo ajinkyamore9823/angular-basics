@@ -10,7 +10,8 @@
     <div class="kamp-input-box m-24">
       <label class="kamp-input-label">Intermediate Certificate Name <span class="astriks-color">*</span></label>
       <input placeholder="Enter Intermediate Certificate Name" class="form-control shadow-none kamp-input"
-        formControlName="certificateName" type="text" autocomplete="off">
+        formControlName="certificateName" type="text" autocomplete="off"
+        [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
         {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg}}
@@ -19,7 +20,8 @@
     <div class="kamp-input-box m-24">
       <label class="kamp-input-label">Intermediate CA Prefix <span class="astriks-color">*</span></label>
       <input placeholder="Enter Intermediate CA Prefix" class="form-control shadow-none kamp-input"
-        formControlName="intermediateCA" type="text" autocomplete="off">
+        formControlName="intermediateCA" type="text" autocomplete="off"
+        [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
         {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg}}

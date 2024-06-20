@@ -9,6 +9,8 @@ import { IntermediateCertificateComponent } from './screens/intermediate-certifi
 import { DefaultCertificateComponent } from './screens/default-certificate/default-certificate.component';
 import { CommonModule } from '@angular/common';
 import { DownloadCertificateComponent } from './screens/download-certificate/download-certificate.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatIconModule } from '@angular/material/icon'
 
 
 @NgModule({
@@ -26,6 +28,8 @@ import { DownloadCertificateComponent } from './screens/download-certificate/dow
     FormsModule,
     ReactiveFormsModule,
     CommonModule,
+    NgbModule,
+    MatIconModule,
   ],
   exports: [
     CertificateManagementLibComponent

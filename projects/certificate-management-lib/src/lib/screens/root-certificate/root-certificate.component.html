@@ -3,7 +3,8 @@
 
         <div class="kamp-input-box m-24">
             <label class="kamp-input-label">Root Certificate Name <span class="astriks-color">*</span></label>
-            <input placeholder="Enter Root Certificate Name" id="root_name" formControlName="rootName" class="form-control shadow-none kamp-input" type="text" autocomplete="off">
+            <input placeholder="Enter Root Certificate Name" id="root_name" formControlName="rootName" class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+            [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
                 {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg}}
@@ -13,7 +14,8 @@
             <div class="kamp-input-box wd-533">
                 <label class="kamp-input-label">Organization Name <span class="astriks-color">*</span></label>
                 <input placeholder="Enter Organization Name" id="organization_name" formControlName="organizationName"
-                    class="form-control shadow-none kamp-input" type="text" autocomplete="off">
+                    class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+                    [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
                 <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
                     {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg}}
@@ -25,7 +27,7 @@
                     <span class="icon" (click)="onDecrement()">
                         <img src="assets/img/Remove.svg" alt="">
                     </span>
-                    <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year">
+                    <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year" readonly>
                     <span class="icon" (click)="onIncrement()">
                         <img src="assets/img/Add.svg" alt="">
                     </span>
@@ -58,7 +60,8 @@
         </div>
         <div class="kamp-input-box m-24">
             <label class="kamp-input-label">Root CA Prefix <span class="astriks-color">*</span></label>
-            <input placeholder="Enter Root CA Prefix" id="prefix" formControlName="prefixName" class="form-control shadow-none kamp-input" type="text" autocomplete="off">
+            <input placeholder="Enter Root CA Prefix" id="prefix" formControlName="prefixName" class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+            [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
                 {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg}}
