@@ -17,7 +17,7 @@
 
         <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)" *ngIf="showSelection">
 
-          <mat-radio-button class="radio-btn"  [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
+          <mat-radio-button [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
 
 
           </mat-radio-button>

@@ -1078,6 +1078,7 @@ ngb-popover-window {
     top: unset !important;
     height: 24px !important;
     width: 24px !important;
+    border: 2px solid #FFF !important;
   }
 
   .mat-radio-inner-circle {
@@ -1087,6 +1088,7 @@ ngb-popover-window {
 
 .mat-radio-label-content {
   line-height: 24px !important;
+  color: var(--primary-button-text-color);
 }
 
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {

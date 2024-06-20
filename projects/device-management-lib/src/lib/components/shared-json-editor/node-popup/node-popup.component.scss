@@ -184,65 +184,9 @@
 //       border: 0.2px solid #293645;
 //       border-radius: 4px;
 //     }
-
-//     mat-radio-button {
-//       display: block;
-//       width: 100%;
-//       padding: 0.5em;
-//     }
 //   }
 // }
 
-
-// ::ng-deep .mat-radio-outer-circle {
-//   width: 16px !important;
-//   height: 16px !important;
-//   border: 1px solid var(--border) !important;
-//   color: #7B7B7B;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-//   border: 2px solid var(--primary-button-border-color) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-// .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-// .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-// .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-//   right: 25%;
-//   bottom: 25%;
-//   top: 2px;
-//   left: 2px;
-//   width: 12px;
-//   height: 12px;
-//   background-color: var(--primary-button-background) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-// .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-// .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-// .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-//   right: 25%;
-//   bottom: 25%;
-//   top: 2px;
-//   left: 2px;
-//   width: 12px;
-//   height: 12px;
-//   background-color: var(--primary-button-background) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-// .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-// .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-// .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-//   right: 25%;
-//   bottom: 25%;
-//   top: 2px;
-//   left: 2px;
-//   width: 12px;
-//   height: 12px;
-//   background-color: var(--primary-button-background) !important;
-// }
 
 // .roles-select-footer {
 //   padding: 1em;
@@ -264,19 +208,6 @@
   overflow: hidden !important;
 }
 
-// ::ng-deep .mat-radio-button label {
-//   height: auto;
-// }
-
-// ::ng-deep .mat-radio-label-content {
-//   margin-bottom: 6px;
-//   width: 61px;
-//   height: 16px;
-//   font-style: normal;
-//   font-weight: 400;
-//   font-size: 14px;
-//   color: #FFFFFF;
-// }
 
 .roles-select-wrapper {
   .roles-select-header {

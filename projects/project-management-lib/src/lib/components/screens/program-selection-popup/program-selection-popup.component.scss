@@ -104,7 +104,3 @@
   border: 1px solid var(--secondary-button-with-border-border-color);
   margin-right: 10px;
 }
-
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
-  background-color: var(--yellow) !important;
-}

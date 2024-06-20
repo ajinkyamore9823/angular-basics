@@ -16,10 +16,6 @@
   /* Adjust the spacing between radio group and button container */
 }
 
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
-  background-color: var(--yellow) !important;
-}
-
 mat-cell:first-of-type, 
 mat-header-cell:first-of-type, 
 mat-footer-cell:first-of-type{
