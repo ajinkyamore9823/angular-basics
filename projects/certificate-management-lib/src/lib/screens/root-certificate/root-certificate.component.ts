@@ -11,6 +11,7 @@ export class RootCertificateComponent implements OnInit {
 
   dataUploadForm: FormGroup;
   year: number;
+  public driverSearchText;
   countries = [
     {
       countryName: 'India'
@@ -25,7 +26,8 @@ export class RootCertificateComponent implements OnInit {
       countryName: 'Japan'
     },
   ];
-  selectedCountry: string;
+  allCountry=[];
+  selectedCountry="";
   states = [
     {
       stateName: 'Maharashtra'
@@ -56,6 +58,8 @@ export class RootCertificateComponent implements OnInit {
     },
   ];
   selectedCity:string;
+  countryNam=[];
+  selectedCountryName: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -64,6 +68,7 @@ export class RootCertificateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.allCountry=this.countries
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
       this.updateDays(value);
@@ -78,6 +83,7 @@ export class RootCertificateComponent implements OnInit {
       Validators.minLength(3), Validators.maxLength(64)]],
       year : [1],
       days: ['365 days'],
+      countryName:[''],
       prefixName: ["", [Validators.required,Validators.minLength(3), Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-.]+$/)]],
     });
   }
@@ -115,5 +121,58 @@ export class RootCertificateComponent implements OnInit {
 
   onGenerateClick() {
 
+  }
+  public onCountrySelect(event) {
+    console.log('event',event);
+    console.log('this.formGroup',this.dataUploadForm.value)
+    this.selectedCountryName=event.value.countryName
+  
+  }
+  public filterDriver(event) {
+    this.selectedCountry=event
+    if(event !=""){
+      this.countryNam = this.countries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
+      console.log(' this.countryNam', this.countryNam);
+      this.countries= this.countryNam;
+    } else {
+      this.countries= [
+        {
+          countryName: 'India'
+        },
+        {
+          countryName: 'UK'
+        },
+        {
+          countryName: 'Germany'
+        },
+        {
+          countryName: 'Japan'
+        },]
+    }
+    
+  }
+  public getLabelForDriver(row) {
+  }
+  public onClose() {
+    this.selectedCountry = '';
+    console.log('on close',this.selectedCountry);
+    this.countries= [
+      {
+        countryName: 'India'
+      },
+      {
+        countryName: 'UK'
+      },
+      {
+        countryName: 'Germany'
+      },
+      {
+        countryName: 'Japan'
+      },]
+  
+
+  }
+  public getValue(row) {
+    
   }
 }

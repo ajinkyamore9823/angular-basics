@@ -39,9 +39,35 @@
         <div class="row-div  m-24">
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">Country <span class="astriks-color">*</span></label>
-                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="country" [options]="countries" 
+                <!-- <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="country" [options]="countries" 
                 [key]="'countryName'" (afterSelected)="afterSelectingCountry($event)" [value]="selectedCountry">
-                </app-select-search>
+                </app-select-search> -->
+                <mat-form-field class="driver-dropdown-form-field">
+                    <mat-select (selectionChange)="onCountrySelect($event)" panelClass="dropdown-with-search" formControlName="countryName"
+                      #singleSelect [value]="selectedCountryName" (closed)="onClose()" >
+  
+                      <!-- <mat-select-trigger>hh{{selectedCountry}}</mat-select-trigger> -->
+  
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="selectedCountry" (keyup)="filterDriver($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>
+  
+    
+                      <mat-option *ngIf="!countries.length" [disabled]="true"> No Driver Found </mat-option>
+  
+                      <mat-option *ngFor="let driver of countries" [value]="driver.countryName">
+                        <div class="driver-dropdown-options">
+                          <div class="option-name-class">
+                           {{driver.countryName}}
+                          </div>
+                        </div>
+                      </mat-option>
+  
+                    </mat-select>
+                  </mat-form-field>
             </div>
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">State <span class="astriks-color">*</span></label>

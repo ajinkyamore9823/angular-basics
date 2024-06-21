@@ -9,7 +9,9 @@ import { IntermediateCertificateComponent } from './screens/intermediate-certifi
 import { DefaultCertificateComponent } from './screens/default-certificate/default-certificate.component';
 import { CommonModule } from '@angular/common';
 import { DownloadCertificateComponent } from './screens/download-certificate/download-certificate.component';
-
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -26,6 +28,10 @@ import { DownloadCertificateComponent } from './screens/download-certificate/dow
     FormsModule,
     ReactiveFormsModule,
     CommonModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatInputModule
+
   ],
   exports: [
     CertificateManagementLibComponent
