@@ -30,6 +30,7 @@ import { CampaignSummaryReqDTO } from '../model/campaignSummaryReqDTO';
 import { CampaignSummaryDTO } from '../model/campaignSummaryDTO';
 import { CampaignApprovalReqDTO } from '../model/campaignApprovalReqDTO';
 import { ActiveCampaignRespDTO } from '../model/activeCampaignRespDTO';
+import { AlertsCampaignRespDTO } from '../model/alertsCampaignRespDTO';
 
 
 @Injectable()
@@ -503,5 +504,41 @@ export class CampaignDataResourceService {
                }
            );
        }
+
+        /**
+     * To return alerts of campaign
+     * This api is used to get list of campaigns alert.
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getCampaignalertsUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<AlertsCampaignRespDTO>>;
+    public getCampaignalertsUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<AlertsCampaignRespDTO>>>;
+    public getCampaignalertsUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<AlertsCampaignRespDTO>>>;
+    public getCampaignalertsUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<AlertsCampaignRespDTO>>(`${this.basePath}/api/campaign/alerts`,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
 
 }
