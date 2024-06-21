@@ -199,10 +199,19 @@
   border-radius: 5px;
 }
 
-.table-css{
+::ng-deep .table-css{
   height: 240px;
   padding: 10px 0px;
+  overflow: auto;
+
+  .kamp-mat-table{
+    height: 100% !important;
+    padding-top: 0;
+  }
+
 }
+
+
 
 .chart-4 {
   grid-area: chart-4;

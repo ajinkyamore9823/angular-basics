@@ -751,6 +751,7 @@ textarea::placeholder {
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+  height: 48px !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -1018,8 +1019,8 @@ ngb-popover-window {
   }
 
   .mat-cell {
-    cursor: pointer;
     padding-left: 1em !important;
+    font-size: 16px;
   }
 
   .row-container-2 {
@@ -1047,12 +1048,13 @@ ngb-popover-window {
     background: var(--application-table-header-background) !important;
     color: var(--application-table-header-text-color);
     padding: 0 1em;
+    min-height: 48px !important;
   }
 
   .mat-row {
     border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
     font-size: 16px;
-    cursor: pointer;
+    // cursor: pointer;
     height: 44px;
     padding: 0 1em;
 
