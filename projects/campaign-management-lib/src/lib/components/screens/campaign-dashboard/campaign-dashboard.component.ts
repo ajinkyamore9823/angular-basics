@@ -2,8 +2,9 @@ import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
-import { CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -17,11 +18,26 @@ export class CampaignDashboardComponent implements OnInit {
   @ViewChild('resumeConfirmationTemplate') resumeConfirmationTemplate: TemplateRef<any>;
   resumeConfirmationDialogRef: MatDialogRef<any>;
   @ViewChild('pauseConfirmationTemplate') pauseConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('successPopupTemplate') successPopupTemplate: TemplateRef<any>;
+  @ViewChild('pausedsuccessPopupTemplate') pausedsuccessPopupTemplate: TemplateRef<any>;
+  @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
+  pausedsortFilterArray = ['Sort by Date', 'Failed', 'Paused', 'Complete'];
   activeSortBy = '';
   pausedSortBy = '';
   rowData;
+  selectedItem: any;
+  successMessage: string;
+  resumedCampaignName: string;
+  successPopupDialogRef: MatDialogRef<any>;
+  pausedCampaignName: string;
+  pausedsuccessPopupDialogRef: MatDialogRef<any>;
+  approveConfirmationDialogRef: MatDialogRef<any>;
+  rejectConfirmationDialogRef: MatDialogRef<any>;
+  selectedAlert: any;
+
 
   activeCampaigns = [];
   pausedCampaigns = [];
@@ -53,6 +69,9 @@ export class CampaignDashboardComponent implements OnInit {
     private campaignDataResourceService: CampaignDataResourceService,
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
+    private router: Router, 
+    private activatedRoute: ActivatedRoute,
+    private batchDetailResourceService: BatchDetailResourceService,
   ) { }
 
   ngOnInit(): void {
@@ -163,11 +182,9 @@ export class CampaignDashboardComponent implements OnInit {
 
     if (this.pausedSortBy === 'Sort by Date') {
       key = 'startOn';
-    } else if (this.pausedSortBy === 'Pending') {
-      key = 'status.pending';
     } else if (this.pausedSortBy === 'Failed') {
       key = 'status.failed';
-    } else if (this.pausedSortBy === 'In-Progress') {
+    } else if (this.pausedSortBy === 'Paused') {
       key = 'status.inProgress';
     } else if (this.pausedSortBy === 'Complete') {
       key = 'status.complete';
@@ -204,7 +221,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_CURR_PAGE = page;
   }
 
-  onResumeClick(event) {
+  onResumeClick(row) {
+    this.rowData = row
     this.resumeConfirmationDialogRef = this.dialog.open(this.resumeConfirmationTemplate, {
       width: '500px',
       disableClose: true,
@@ -218,10 +236,25 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmResume() {
     this.resumeConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
+      // Open the success popup
+      this.openSuccessPopup( this.rowData.campaignName,'Resumed');
+      // Refresh the table data
       this.getTableData();
     });
   }
-  onPauseClick(event) {
+  openSuccessPopup(message: string, campaignName: string): void {
+    this.successMessage = message;
+    this.resumedCampaignName = campaignName;
+    this.successPopupDialogRef = this.dialog.open(this.successPopupTemplate, {
+      width: '500px',
+    });
+  }
+   
+  onCloseSuccessPopup(): void {
+    this.successPopupDialogRef.close();
+  }
+  onPauseClick(row) {
+    this.rowData = row;
     this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
       width: '500px',
       disableClose: true,
@@ -235,24 +268,39 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmPause() {
     this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
+      this.openPausedSuccessPopup( this.rowData.campaignName,'Paused');
       this.getTableData();
     });
+  }
+  openPausedSuccessPopup(message: string, campaignName: string): void {
+    this.successMessage = message;
+    this.pausedCampaignName = campaignName;
+    this.pausedsuccessPopupDialogRef = this.dialog.open(this.pausedsuccessPopupTemplate, {
+      width: '500px',
+    });
+  }
+   
+  onClosePausedSuccessPopup(): void {
+    this.pausedsuccessPopupDialogRef.close();
   }
 
   tooltip(row){    
     this.rowData = row;
+  }
+  onRowClick(rows){
+    this.rowData.Data = rows;
   }
 
   pageSizeOptionsSelection(){
     this.pageSizeOptions = [];
     let count = 0;
     count = this.activePaginatedRows.length
-    if (count <= 10) {
+    if (count <= 7) {
       this.pageSizeOptions.push({ value: 7},{ value: 10 });
-      this.selectedPageSize = 10;
-    } else if (count <= 20) {
+      this.selectedPageSize = 7;
+    } else if (count <= 10) {
       this.pageSizeOptions.push({ value: 10 }, { value: 20 });
-      this.selectedPageSize = 20;
+      this.selectedPageSize = 10;
     } else if (count <= 30) {
       this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 });
       this.selectedPageSize = 30;
@@ -264,15 +312,17 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedPageSize = 100;
     }
     if(this.elPagePer){
-      this.elPagePer.setValue(this.selectedPageSize);
+      if (this.elPagePer.afterSelected){
+        this.elPagePer.afterSelected.emit(this.selectedPageSize);
+      }
   }
-  }
+}
 
   pageSizeOptionsSelectionPaused(){
     this.pageSizeOptionsPaused = [];
     let count = 0;
     count = this.pausedPaginatedRows.length
-    if (count <= 10) {
+    if (count <= 7) {
       this.pageSizeOptionsPaused.push({ value: 7 },{ value: 10 });
       this.pausedSelectedPageSize = 7;
     } else if (count <= 20) {
@@ -289,15 +339,70 @@ export class CampaignDashboardComponent implements OnInit {
       this.pausedSelectedPageSize = 100;
     }
     if(this.elPagePer){
-      this.elPagePer.setValue(this.pausedSelectedPageSize);
+      if (this.elPagePer.afterSelected){
+        this.elPagePer.afterSelected.emit(this.pausedSelectedPageSize);
+      }
+  }
+}
+
+  onViewClick(item: any) {
+    console.log('View button clicked for item:', item);
+    if (item.severity === 'HIGH') {
+      console.log('Navigating to software-details with campaign ID:', item.campaignId);
+      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
     }
   }
 
-  getAlertData(){
+  getAlertData() {
     this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(resp => {
-      this.alertsData = resp ;
-      // console.log("alerts data",this.alertsData);
+      this.alertsData = resp.map(alert => ({
+        ...alert,
+        campaignId: this.extractCampaignId(alert.displayMessage)
+      }));
+      console.log("alerts data", this.alertsData);
     });
+  }
+  onApproveClick(alert: any) {
+    this.selectedAlert = alert;
+    this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
+      width: '500px',
+      disableClose: true,
+      panelClass: 'centered-dialog'
+    });
+  }
+
+  onRejectClick(alert: any) {
+    this.selectedAlert = alert;
+    this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
+      width: '500px',
+      disableClose: true,
+      panelClass: 'centered-dialog'
+    });
+  }
+
+  confirmApprove() {
+    console.log('Approving alert:', this.selectedAlert);
+    this.approveConfirmationDialogRef.close();
+    this.getAlertData();
+  }
+
+  confirmReject() {
+    console.log('Rejecting alert:', this.selectedAlert);
+    this.rejectConfirmationDialogRef.close();
+    this.getAlertData();
+  }
+
+  cancelApprove() {
+    this.approveConfirmationDialogRef.close();
+  }
+
+  cancelReject() {
+    this.rejectConfirmationDialogRef.close();
+  }
+
+  private extractCampaignId(description: string): string {
+    const match = description.match(/Campaign ID (\d+)/);
+    return match ? match[1] : '';
   }
 
 }
