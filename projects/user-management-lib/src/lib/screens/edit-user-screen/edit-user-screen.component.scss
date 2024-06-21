@@ -53,8 +53,8 @@
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
   height: 45px;
 }
-::ng-deep .form-control, input:disabled, .form-select {
-  background-color: var(--input-background)!important;
+::ng-deep .form-control, .form-select {
+  background-color: var(--input-background);
   color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px 8px 8px 8px;
@@ -69,6 +69,10 @@
     color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
+}
+
+::ng-deep input:disabled{
+  background-color: rgba(49, 64, 80, 0.50) !important;
 }
 
 // ::ng-deep .mat-tab-label .mat-tab-label-content {

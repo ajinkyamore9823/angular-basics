@@ -178,12 +178,12 @@
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class {
-  margin-top: 35px;
-  margin-left: 10px;
+  margin-top: 0px;
+  margin-left: 7px;
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class-new-role {
-  margin-top: 50px;
+  margin-top: -10px;
   margin-left: 7px;
 }
 
@@ -570,6 +570,11 @@ textarea::placeholder {
   width: 40px;
 }
 
+.material-select-placeholder{
+  color: #546271 !important;
+  font-size: 16px;
+}
+
 
 
 // kamp inputs
@@ -703,6 +708,11 @@ textarea::placeholder {
   max-width: 300px;
   max-height: 500px;
   overflow: auto;
+  padding: 0;
+
+  .mat-option:last-child{
+    border-bottom:0;
+  }
 
   .mat-option {
     padding: 12px 20px;

@@ -38,6 +38,7 @@ import { WebSocketServiceService } from './components/services/web-socket-servic
 import { CampaignDashboardComponent } from './components/screens/campaign-dashboard/campaign-dashboard.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -81,11 +82,13 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
     MatTooltipModule,
     NgxDatatableModule,
     NgbModule,
-    NgbTooltipModule
+    NgbTooltipModule,
+    MatDialogModule
 
   ],
   exports: [
-    CampaignManagementLibComponent
+    CampaignManagementLibComponent,
+    CampaignDashboardComponent
   ],
      schemas: [CUSTOM_ELEMENTS_SCHEMA],
      providers: [MatSelect, WebSocketServiceService,
