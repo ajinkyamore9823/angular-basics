@@ -11,7 +11,7 @@
                     <app-dropdown id="protocolId" class="protocol-dropdown"
                     [options]="certificateOption" [key]=""
                     (afterSelected)="afterSelectingCertificate($event)"
-                    [value]="selectedCertId">
+                    [value]="selectedCertType">
                   </app-dropdown>
              
               </div>
@@ -19,13 +19,13 @@
               <div class="kamp-input-box m-24">
                 <label class="kamp-input-label">Certificate Name <span class="astriks-color">*</span></label>
                     <app-dropdown id="protocolId" class="protocol-dropdown"
-                    [options]="certificateNameOption" [key]=""
+                    [options]="certificateNameOption" [key]="" [label]="certName"
                     (afterSelected)="afterSelectingCertificateName($event)"
-                    [value]="selectedCerNameId">
+                    [value]="selectedCerName">
                   </app-dropdown>
           </div>
 
-          <button class="kamp-primary-button" [disabled]="!downloadCertificateForm.valid" (click)="download()">
+          <button class="kamp-primary-button" [disabled]="isDisabled" (click)="download()">
             Download
           </button>
   </form>
