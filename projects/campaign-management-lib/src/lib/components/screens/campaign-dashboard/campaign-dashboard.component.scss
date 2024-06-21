@@ -14,14 +14,9 @@
         left: 0;
         right: 0;
         bottom: 0;
-        border: 3px solid transparent;
         pointer-events: none;
       }
       .ngx-datatable.bootstrap .datatable-body .datatable-body-row:hover::before{
-        border-color: #0096E54E;
-        background-color: rgba(57, 140, 185, 0.305);
-      }
-      .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active::before{
         border-color: #0096E54E;
         background-color: rgba(0, 150, 229, 0.3047);
       }
@@ -485,8 +480,10 @@
     }
     
     .resolution-class {
-      padding: 24px 30px 30px 30px;
-      width: 470px;
+      padding: 24px 30px 30px 30px !important;
+      width: 500px;
+      overflow: hidden !important;
+      text-align: center;
     
       .popup-heading {
         font-family: 'Work Sans';
@@ -494,10 +491,12 @@
         font-weight: 400;
         line-height: 40px;
         margin-bottom: 15px;
+        text-align: center !important;
       }
     
       .bottom-line {
-        border-bottom: 1px solid grey;
+        border-bottom: 0.5px solid grey;
+        margin-left: 35px;
       }
     
       li {
@@ -531,4 +530,10 @@
         font-size: 15px;
       }
     
+    }
+    .success-icon{
+      display:flex;
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
     }
