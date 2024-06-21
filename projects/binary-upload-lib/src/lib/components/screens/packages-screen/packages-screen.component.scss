@@ -48,7 +48,7 @@
     }
   
     .ff-Helvetica {
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
     }
   
     .devices-count-span1 {
@@ -91,14 +91,6 @@
       width: 100%;
     }
   
-    .prm-table-mat-header-cell {
-      color: var(--application-table-header-text-color);
-      font-family: 'Helvetica Neue Medium';
-      font-size: 12px;
-      letter-spacing: 0.42px;
-      line-height: 15px;
-    }
-  
     .pb-5px {
       padding-bottom: 5px;
     }
@@ -107,30 +99,9 @@
       cursor: pointer;
     }
   
-    .prm-mat-cell-div {
-      font-family: 'Helvetica Neue';
-      font-size: 16px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  
-    .prm-mat-header-row {
-      background: var(--application-table-header-background);
-      margin: 1em;
-      border-bottom: none;
-      font-size: 18px;
-      border-radius: 12px;
-      min-height: 36px;
-    }
-  
-    .row-details {
-      padding: 0 1em;
-    }
-  
     .no-record {
       align-content: center;
-      font-family: 'Helvetica Neue';
+      font-family: var(--work-sans-regular);
       font-size: 16px;
     }
   

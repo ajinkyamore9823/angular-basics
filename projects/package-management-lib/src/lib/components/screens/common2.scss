@@ -78,5 +78,5 @@
     box-shadow: 0 0 5px 4px #13496d;
   }
   ::ng-deep button.mat-menu-item {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
   }

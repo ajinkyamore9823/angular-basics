@@ -1,9 +1,9 @@
-<mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource"
-  class="row-container" multiTemplateDataRows>
+<div class="kamp-mat-table">
+<mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
+      <mat-header-cell *matHeaderCellDef>
         <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
           [ngClass]="column === 'NAME' ? 'first-header' : ''">
           {{ column | uppercase }}
@@ -13,11 +13,11 @@
 
       </mat-header-cell>
 
-      <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}" class="mat-cell-1">
+      <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}">
 
         <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)" *ngIf="showSelection">
 
-          <mat-radio-button class="radio-btn"  [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
+          <mat-radio-button [value]="element.data.packageVersionId" *ngIf="column === 'NAME'">
 
 
           </mat-radio-button>
@@ -110,8 +110,7 @@
   </ng-container>
   <!-- Expandable Table -->
   <ng-container matColumnDef="expandedDetail">
-    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length"
-      class="mat-cell-2">
+    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length">
 
       <div class="p-2 example-element-detail row-p-d"
         *ngIf="element?.children?.length > 0 || element?.children2?.length > 0"
@@ -185,11 +184,11 @@
                     <mat-table #innerTables [dataSource]="dataSource[0].children">
 
                       <ng-container *ngFor="let innerColumn of innerDisplayedColumns" matColumnDef="{{innerColumn}}">
-                        <mat-header-cell class="header-cell" 
+                        <mat-header-cell 
                           *matHeaderCellDef mat-sort-header>
                           {{innerColumn}}
                         </mat-header-cell>
-                        <mat-cell class="td-cell" 
+                        <mat-cell 
                           *matCellDef="let element">
 
                           <span *ngIf="innerColumn != 'DOWNLOAD'">{{element[innerColumn]}}</span>
@@ -198,7 +197,7 @@
                           </div>
                         </mat-cell>
                       </ng-container>
-                      <mat-header-row class="mt-header-row"
+                      <mat-header-row
                        
                         *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
                       <mat-row *matRowDef="let innerRow; columns: innerDisplayedColumns; let i = dataIndex"></mat-row>
@@ -234,7 +233,7 @@
       </div>
     </mat-cell>
   </ng-container>
-  <mat-header-row class="mat-hr-row"
+  <mat-header-row
     *matHeaderRowDef="displayedColumns"></mat-header-row>
 
   <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"
@@ -250,3 +249,4 @@
 
 
 </mat-table>
+</div>

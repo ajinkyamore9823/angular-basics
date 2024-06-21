@@ -59,15 +59,16 @@
 
 
             <mat-sidenav-content class="full-width">
-
+            
+              <div class="kamp-mat-table">
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="'Action'">
-                  <mat-header-cell *matHeaderCellDef class="package-table-header">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Action' | uppercase }}&nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="mat-column-firstColumn package-mat-cell">
+                  <mat-cell *matCellDef="let element">
                     <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)"
                       *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
                     <div class="mat-table-data-div" title="{{element['Action']}}">
@@ -78,11 +79,11 @@
 
 
                 <ng-container [matColumnDef]="'Name'">
-                  <mat-header-cell *matHeaderCellDef class="package-mat-header-cell">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Name' | uppercase}} &nbsp;
                     <img (click)="sort('Name')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="padding-left-2em">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-mat-cell-element" (click)="onExternalLinkClicked(element)"
                       title="{{element['Name']}}"> {{
                       element['Name'] }}</div>
@@ -90,43 +91,42 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Description'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Description' | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="padding-left-2em">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-mat-cell-element" title="{{element['Description']}}"> {{ element['Description']
                       }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Target Device'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Target Device' | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="padding-left-2em">
-                    <div class="package-mat-cell-element" title="{{element['Target Device']}}"> {{ element['Target
-                      Device'] }}</div>
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-cell-element" title="{{element['Target Device']}}"> {{ element['Target Device'] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Status'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Status' | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="padding-left-2em">
+                  <mat-cell *matCellDef="let element">
                     <div *ngIf="element['Status']" [style]="getCircleStyles(element['Status'])"></div>
                     <div class="package-status-div" title="{{element['Status']}}"> {{ element['Status'] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Effective Date'">
-                  <mat-header-cell *matHeaderCellDef class="package-effective-date">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Effective Date' | uppercase }}&nbsp;
                     <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="package-mat-no-space">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-flex-div" title="{{element['Effective Date'] | date : 'MMM d, y, h:mm:ss a'}}">
                       <span class="package-span-flex">
                         {{ element['Effective Date'] | date : 'MMM d, y, h:mm:ss a' }}
@@ -146,11 +146,11 @@
 
 
                 <ng-container [matColumnDef]="'Upload Information'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Upload Information' | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="pl-3-em">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-upload-info" title="{{element['Upload Information']}}">
                       {{ element['Upload Information'] }}
                     </div>
@@ -158,7 +158,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="' '">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ ' ' | uppercase}} &nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element" class="package-download-mat-cell">
@@ -170,10 +170,10 @@
 
 
                 <ng-container [matColumnDef]="'Created By'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Created By' | uppercase}}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="pl-3-em">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-mat-created-by" title="{{element[displayedColumns[5]]}}">
                       {{ element['Created By'] }}
                     </div>
@@ -181,11 +181,11 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Action Taken By'">
-                  <mat-header-cell *matHeaderCellDef class="package-cell-div-label">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'Action Taken By' | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="pl-3-em">
+                  <mat-cell *matCellDef="let element">
                     <div class="package-mat-action-taken-by" title="{{element[displayedColumns[5]]}}">
                       {{ element['Action Taken By'] }}
                     </div>
@@ -194,15 +194,15 @@
 
 
 
-                <mat-header-row *matHeaderRowDef="displayedColumns" class="package-mat-header-row">
+                <mat-header-row *matHeaderRowDef="displayedColumns">
                 </mat-header-row>
-                <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
-                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" class="package-mat-row">
+                <mat-row *matRowDef="let row; columns: displayedColumns;"
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
 
               </mat-table>
 
-
+            </div>
             </mat-sidenav-content>
           </mat-sidenav-container>
 

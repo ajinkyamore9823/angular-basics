@@ -16,8 +16,10 @@
   /* Adjust the spacing between radio group and button container */
 }
 
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
-  background-color: var(--yellow) !important;
+mat-cell:first-of-type, 
+mat-header-cell:first-of-type, 
+mat-footer-cell:first-of-type{
+  max-width: 85px;
 }
 
 .menu-option-wrapper {
@@ -103,23 +105,13 @@ mat-column-firstColumn {
     width: 100%;
   }
 
-  .package-table-header {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-    max-width: 70px;
-  }
-
   .package-mat-cell {
     padding-left: 2em !important;
     max-width: 70px;
   }
 
   .mat-table-data-div {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -127,22 +119,8 @@ mat-column-firstColumn {
     margin: 0 0px 0 0;
   }
 
-  .package-mat-header-cell {
-    color:  var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-    margin-left: 30px;
-  }
-
-  .padding-left-2em {
-    padding-left: 2em !important;
-  }
-
   .package-mat-cell-element {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -151,17 +129,8 @@ mat-column-firstColumn {
     cursor: pointer;
   }
 
-  .package-cell-div-label {
-    color: var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
-    padding: 0 1em;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px
-  }
-
   .package-status-div {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -171,7 +140,7 @@ mat-column-firstColumn {
 
   .package-effective-date {
     color: var(--application-table-header-text-color);
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--work-sans-medium);
     padding: 0 1em;
     font-size: 12px;
     letter-spacing: 0.42px;
@@ -191,7 +160,7 @@ mat-column-firstColumn {
   .package-span-flex {
     flex: 1;
     padding-right: 0px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
   }
 
   .package-cal-img {
@@ -206,7 +175,7 @@ mat-column-firstColumn {
     position: absolute;
     bottom: 0px;
     z-index: 5;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
   }
 
   .pl-3-em {
@@ -214,7 +183,7 @@ mat-column-firstColumn {
   }
 
   .package-upload-info {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -237,7 +206,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-created-by {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -246,7 +215,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-action-taken-by {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -269,7 +238,7 @@ mat-column-firstColumn {
 
   .package-no-record {
     align-content: center;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
   }
 

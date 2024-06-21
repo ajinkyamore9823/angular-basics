@@ -85,9 +85,8 @@
     height: 35px;
     margin-top: 15px;
     padding-left: 20px;
-    font-family: 'Roboto';
+    font-family: var(--work-sans-bold);
     font-style: normal;
-    font-weight: 700;
     font-size: 16px;
     line-height: 22px;
   }
@@ -98,7 +97,7 @@
 
   .resolution-class {
     margin-left: 10px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
     font-weight: 500;
     font-size: 10px;
@@ -114,9 +113,8 @@
     margin-left: 10px;
     width: 244px;
     height: max-content;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
-    font-weight: 500;
     font-size: 14px;
     line-height: 19px;
     color: rgba(255, 255, 255, 0.8);
@@ -129,9 +127,8 @@
   .vin-fault {
     margin-left: 10px;
     height: 14px;
-    font-family: 'Work Sans';
+    font-family: var(--work-sans-medium);
     font-style: normal;
-    font-weight: 500;
     font-size: 10px;
     line-height: 12px;
     text-transform: uppercase;
@@ -166,7 +163,6 @@
   }
 }
 
-
 .no-fleet {
   width: 100%;
   height: 100px;
@@ -174,7 +170,7 @@
   border-radius: 5px;
   display: flex;
   font-size: 20px;
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
 }
 
 .chart-1 {
@@ -203,10 +199,19 @@
   border-radius: 5px;
 }
 
-.table-css{
+::ng-deep .table-css{
   height: 240px;
   padding: 10px 0px;
+  overflow: auto;
+
+  .kamp-mat-table{
+    height: 100% !important;
+    padding-top: 0;
+  }
+
 }
+
+
 
 .chart-4 {
   grid-area: chart-4;
@@ -257,9 +262,8 @@
   height:35px;
   margin-top:15px;
   padding-left:30px;
-  font-family:'Roboto';
+  font-family:var(--work-sans-bold);
   font-style:normal;
-  font-weight:700;
   font-size:16px;
   line-height:22px;
 }
@@ -339,7 +343,7 @@
 ::ng-deep .ngx-charts .label {
   fill: #BBBDC0 !important;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -396,9 +400,8 @@
 
 
 ::ng-deep #tabl1 .mat-cell div {
-  font-family: 'Work Sans' !important;
+  font-family: var(--work-sans-regular) !important;
   font-style: normal !important;
-  font-weight: 400 !important;
   font-size: 16px !important;
   line-height: 19px !important;
   padding-left: 0px !important;
@@ -427,9 +430,8 @@
   text-align: center;
   width: 115px;
   height: 29px;
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 18px;
   line-height: 23px;
   color: #FFFFFF;
@@ -442,9 +444,8 @@
 .header-span {
   width: 21px;
   height: 29px;
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 18px;
   line-height: 23px;
   color: #FFFFFF;
@@ -470,9 +471,8 @@
   width: 250px;
 }
 .map-text {
-  font-family:'Roboto';
+  font-family:var(--work-sans-regular);
   font-style:normal;
-  font-weight:400;
   font-size:14px;
   line-height:22px;
   letter-spacing:0.861588px;
@@ -488,18 +488,16 @@
   text-align: center;
 }
 .vehicles-text {
-  font-family: 'Roboto';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
   color: #BBBDC0;
 }
 .vehicles-count {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 40px;
   line-height: 47px;
   cursor: pointer;
@@ -513,9 +511,8 @@
   padding-left: 30px;
   width: 160px;
   height: 22px;
-  font-family: 'Roboto';
+  font-family: var(--work-sans-bold);
   font-style: normal;
-  font-weight: 700;
   font-size: 14px;
   line-height: 22px;
   display: flex;
@@ -556,18 +553,16 @@
   border-right: 1px solid rgba(109, 110, 112, 0.4);
 }
 .vehicle-status-count {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 40px;
   line-height: 47px;
   text-align: left;
   margin-left: 20px;
 }
 .vehicle-status-text {
-  font-family: 'Roboto';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
@@ -590,9 +585,8 @@
   padding-left: 30px;
   width: 200px;
   height: 22px;
-  font-family: 'Roboto';
+  font-family: var(--work-sans-bold);
   font-style: normal;
-  font-weight: 700;
   font-size: 14px;
   line-height: 22px;
   display: flex;
@@ -635,18 +629,16 @@
   border-right: none;
 }
 .chart-item-count {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-bold);
   font-style: normal;
-  font-weight: 700;
   font-size: 16px;
   line-height: 19px;
   text-align: left;
   margin-left: 20px;
 }
 .chart-item-text {
-  font-family: 'Work Sans';
+  font-family: var(--work-sans-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 16px;
   text-align: left;
@@ -654,9 +646,8 @@
   margin-top: 5px;
 }
 .chart-item-trips {
-  font-family:'Roboto';
+  font-family:var(--work-sans-regular);
   font-style:normal;
-  font-weight:400;
   font-size:14px;
   line-height:22px;
   letter-spacing:0.861588px;
@@ -693,9 +684,8 @@
 }
 .list-heading {
   margin-left:0px;
-  font-family:'Work Sans';
+  font-family:var(--work-sans-medium);
   font-style:normal;
-  font-weight:500;
   font-size:16px;
   line-height:19px;
   color:var(--application-primary-color);
@@ -757,7 +747,7 @@
     flex: none;
     order: 1;
     flex-grow: 0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -780,7 +770,7 @@
     flex: none;
     order: 1;
     flex-grow: 0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;

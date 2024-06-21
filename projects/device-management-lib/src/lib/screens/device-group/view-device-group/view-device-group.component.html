@@ -654,27 +654,27 @@
             <div class="device-commands-container">
               <div class="list-container list-cnt" >
                 <div class="data-table-container">
-                  <div class="data-table">
+                  <div class="kamp-mat-table">
                     <mat-table [dataSource]="dataSource">
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
-                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
+                        <mat-header-cell *matHeaderCellDef>
                           Command </mat-header-cell>
-                        <mat-cell *matCellDef="let element" class="mat-cs">
+                        <mat-cell *matCellDef="let element">
                           {{element.commandName}} </mat-cell>
                       </ng-container>
                       <!-- Name Column -->
                       <ng-container matColumnDef="description">
-                        <mat-header-cell class="mat-cell-class" *matHeaderCellDef >
+                        <mat-header-cell *matHeaderCellDef >
                           Message </mat-header-cell>
-                        <mat-cell  class="mat-cs" *matCellDef="let element">
+                        <mat-cell *matCellDef="let element">
                           {{element.description}} </mat-cell>
                       </ng-container>
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
-                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
+                        <mat-header-cell *matHeaderCellDef>
                           Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element" class="mat-cs-1"
+                        <mat-cell *matCellDef="let element"
                           (click)="executeCommand(element)">
                           Execute {{element.commandName}}
                         </mat-cell>
@@ -686,10 +686,9 @@
                             src="assets/img/Send.png" alt="send-icon">
                         </mat-cell>
                       </ng-container>
-                      <mat-header-row *matHeaderRowDef="displayedColumns" class="row-mat-class"
-                      >
+                      <mat-header-row *matHeaderRowDef="displayedColumns">
                       </mat-header-row>
-                      <mat-row *matRowDef="let row; columns: displayedColumns;" class="row-cs"></mat-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
                     </mat-table>
                   </div>
                 </div>

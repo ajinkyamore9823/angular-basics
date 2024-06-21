@@ -1,69 +1,73 @@
 .form-flat {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    margin: 1.5em 0;
-  }
-  
-  .form-group {
-    label {
-      font-size: 12px;
-    }
-  }
-  
-  .new-vehicle-text{
-    font-size: 14px;
-    line-height: 16px;
-    color:#DADDE0; 
-    font-family: 'Helvetica Neue ';
-  }
-  
-  .eye-grey {
-    color: #4C555C;
-  }
-  
-  .ribbon-wrapper {
-    padding: 12px;
-    background: rgba(52, 79, 97, 0.69);
-  }
-  
-  ::ng-deep .input-group-append {
-    border: 1px solid var(--input-border);
-    border-left: none;
-    border-radius: 0 8px 8px 0;
-    height: 45px;
-  }
-  
-  ::ng-deep .form-control,
-  input:disabled,
-  .form-select {
-    background-color:var(--input-background) !important;
-    color: var(--input-text-color);
-    border: 1px solid var(--input-border);
-    border-radius: 8px 8px 8px 8px;
-    height: 45px;
-    font-size: 16px;
-    font-family: 'Helvetica Neue';
-  
-    &:focus {
-      background-color: var(--input-background);
-      color: var(--input-text-color);
-      border: 1px solid var(--input-border);
-    }
-  }
-  .ps-1{
-    padding-right: 24px !important;
-  }
-  .row-s{
-    max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;
-  }
-  .vehicle-txt{
-    font-size: 14px;font-family: 'Helvetica Neue';
-  }
-  .f-12{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 1.5em 0;
+}
+
+.form-group {
+  label {
     font-size: 12px;
   }
-  
-  
-  
-  
+}
+
+.new-vehicle-text {
+  font-size: 14px;
+  line-height: 16px;
+  color: #DADDE0;
+  font-family: var(--work-sans-regular);
+}
+
+.eye-grey {
+  color: #4C555C;
+}
+
+.ribbon-wrapper {
+  padding: 12px;
+  background: rgba(52, 79, 97, 0.69);
+}
+
+::ng-deep .input-group-append {
+  border: 1px solid var(--input-border);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  height: 45px;
+}
+
+::ng-deep .form-control,
+input:disabled,
+.form-select {
+  background-color: var(--input-background) !important;
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
+  border-radius: 8px 8px 8px 8px;
+  height: 45px;
+  font-size: 16px;
+  font-family: var(--work-sans-regular);
+
+  &:focus {
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
+  }
+}
+
+.ps-1 {
+  padding-right: 24px !important;
+}
+
+.row-s {
+  max-width: 60%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 2em 1em 1em 1em;
+}
+
+.vehicle-txt {
+  font-size: 14px;
+  font-family: var(--work-sans-regular);
+}
+
+.f-12 {
+  font-size: 12px;
+}

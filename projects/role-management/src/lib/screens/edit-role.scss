@@ -15,7 +15,7 @@
     font-size: 14px;
     line-height: 16px;
     color:#DADDE0; 
-    font-family: 'Helvetica Neue ';
+    font-family: var(--work-sans-regular);
   }
   
   .eye-grey {
@@ -43,7 +43,7 @@
     border-radius: 8px 8px 8px 8px;
     height: 45px;
     font-size: 16px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
   
     &:focus {
       background-color: var(--input-background);
@@ -85,7 +85,7 @@
 
 .role-name-label {
   font-size: 14px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .assign-pri {
@@ -93,7 +93,7 @@
   flex: 1;
   margin: auto;
   color: #DADDE0;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--work-sans-bold);
   font-size: 16px;
   padding-left: 5px;
 }
@@ -115,7 +115,7 @@
 }
 
 .font-16 {
-  font-family: 'Helvetica Neue Bold'; 
+  font-family: var(--work-sans-bold); 
   font-size: 16px;
 }
 
@@ -124,12 +124,12 @@
   line-height: 16px;
   white-space: pre-wrap;
   font-weight: 400;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .font-14 {
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .error-font {

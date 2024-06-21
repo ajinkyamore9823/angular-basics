@@ -48,7 +48,7 @@
       border-radius: 8px;
       align-items: center;
       margin-bottom: 0.8em;
-      font-family: 'Roboto';
+      font-family: var(--work-sans-regular);
 
       div {
         flex: 1;
@@ -114,7 +114,7 @@
   align-items: center;
   margin-bottom: 0.8em;
   font-size: 14px !important;
-  font-family: 'Roboto Bold' !important;
+  font-family: var(--work-sans-bold) !important;
 
   div {
     flex: 1;
@@ -127,16 +127,16 @@
 
 .other-txt{
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: var(--work-sans-regular);
 }
 
 .active-txt{
   font-size: 14px !important;
-  font-family: 'Roboto Bold' !important;
+  font-family: var(--work-sans-bold) !important;
 }
 
 .font-css {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
 }
 
 .icon-class {

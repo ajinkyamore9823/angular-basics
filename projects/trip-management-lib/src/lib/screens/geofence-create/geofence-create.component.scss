@@ -12,7 +12,7 @@
 .form-group{
   label{
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     color: #DADDE0;;
   }
 }
@@ -43,7 +43,7 @@
 
       .row-details {
         font-size: 12px;
-        font-family: "Helvetica Neue";
+        font-family: var(--work-sans-regular);
         color: #dadde0;
       }
     }
@@ -127,7 +127,7 @@
 
       .page-size-title {
         font-size: 14px;
-        font-family: 'Helvetica Neue';
+        font-family: var(--work-sans-regular);
         color: #DADDE0;;
         margin-right: 10px;
       }
@@ -185,7 +185,7 @@
         align-items: center;
         .col-title {
           font-size: 12px;
-          font-family: "Helvetica Neue";
+          font-family: var(--work-sans-regular);
           color: #dadde0;
         }
       }
@@ -309,7 +309,7 @@ tr.mat-header-row {
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -488,7 +488,7 @@ tr.mat-header-row {
 }
 
 ::ng-deep button.mat-menu-item {
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
@@ -516,7 +516,7 @@ tr.mat-header-row {
   align-items: center;
   width: 100%;
   height: 48px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   font-size: 32px;
   font-weight: 400;
   line-height: 38px;
@@ -577,14 +577,14 @@ tr.mat-header-row {
 .select-date {
   color: #FFF;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   line-height: 19px;
 }
 
 .placeholder-text {
   color: #6D6E70;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   line-height: 19px;
 }
 
@@ -673,7 +673,7 @@ tr.mat-header-row {
 
 .text-font {
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .custom-position {
@@ -687,7 +687,7 @@ tr.mat-header-row {
   margin-left: 4px;
   word-spacing: -0.5px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   opacity: 0.5;
 }
 
@@ -697,7 +697,7 @@ tr.mat-header-row {
   position: relative;
   font-size: 16px;
   margin-right: 5px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
   border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
@@ -718,7 +718,7 @@ tr.mat-header-row {
 }
 
 .select-msg {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--work-sans-medium);
   font-size: 18px;
   width: 35%;
   margin: 0px auto;
@@ -755,7 +755,7 @@ tr.mat-header-row {
   margin-left: 47%;
   height: 32px;
   width: 120px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--work-sans-regular);
 }
 
 .view-cards {

@@ -4,7 +4,7 @@
 
 .row-upload {
     color: #FFFFFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     letter-spacing: 0.1px;
     line-height: 19px;
@@ -21,17 +21,17 @@
 }
 
 .mn-1 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 }
 
 .p-cs {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 }
 
 .a-1 {
     cursor: pointer;
     color: #009AFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 }
 
 .ps-1 {
@@ -41,7 +41,7 @@
 
 .row-fn {
     color: #FFFFFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
     font-size: 16px;
     letter-spacing: 0.1px;
     line-height: 19px;
@@ -60,9 +60,9 @@
 }
 
 .h3-l {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 }
 
 .ps-2 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--work-sans-regular);
 }
