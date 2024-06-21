@@ -1,18 +1,4 @@
-.upload-form {
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    margin-top: 20px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.kamp-input-box {
-
-    .kamp-input {
-        width: 100%;
-    }
-}
+@import '../certificate.scss';
  
 .row-div {
     display: flex;
@@ -22,10 +8,6 @@
 .wd-533 {
     width: -moz-available;
     width: -webkit-fill-available;
-}
-
-.m-24 {
-    margin-bottom: 24px;
 }
 
 .validity-class {
@@ -66,13 +48,6 @@ input[type=number] {
     margin-top: 29px;
     text-align: center;
 }
-
-::ng-deep .menu-container{
-    height: 47px !important;
-    background: var(--application-background-color-layer) !important;
-    border: 1px solid #546271 !important;
-    cursor: pointer;
-  }
 
 .flex-css {
     flex: 1 1 calc(33.33% - 20px);

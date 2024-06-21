@@ -12,6 +12,9 @@ import { DownloadCertificateComponent } from './screens/download-certificate/dow
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatIconModule } from '@angular/material/icon'
+
 
 @NgModule({
   declarations: [
@@ -30,8 +33,9 @@ import { MatInputModule } from '@angular/material/input';
     CommonModule,
     MatSelectModule,
     MatFormFieldModule,
-    MatInputModule
-
+    MatInputModule,
+    NgbModule,
+    MatIconModule,
   ],
   exports: [
     CertificateManagementLibComponent

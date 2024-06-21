@@ -22,7 +22,8 @@
                 <div class="kamp-input-box m-24">
                   <label class="kamp-input-label">Default Certificate Name <span class="astriks-color">*</span></label>
                   <input placeholder="Enter Default Certificate Name" class="form-control shadow-none kamp-input" formControlName="defaultCertificateName"
-                  type="text" autocomplete="off">
+                  type="text" autocomplete="off"
+                  [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
                     {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg}}
@@ -31,7 +32,8 @@
                 <div class="kamp-input-box m-24">
                   <label class="kamp-input-label">Default CA Prefix <span class="astriks-color">*</span></label>
                   <input placeholder="Enter Default CA Prefix" class="form-control shadow-none kamp-input" formControlName="defaultCA"
-                  type="text" autocomplete="off">
+                  type="text" autocomplete="off"
+                  [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
                     {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg}}
