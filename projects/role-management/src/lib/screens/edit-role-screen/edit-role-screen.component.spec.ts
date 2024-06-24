@@ -27,6 +27,7 @@ describe('EditRoleScreenComponent', () => {
     });
     const userResourceServiceStub = () => ({
       getAllRolesUsingGET: () => ({ subscribe: f => f({}) }),
+      getDashboardNameUsingGET: () => ({ subscribe: f => f({}) }),
       authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
     });
     const errorHandlingServiceStub = () => ({});
