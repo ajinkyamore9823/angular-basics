@@ -1098,6 +1098,7 @@
                   *ngIf="selectedFilterTypeOption == 'Assigned Drivers'"
                   class="p-3 device-card-container"
                 >
+                <div class="kamp-mat-table">
                   <table mat-table [dataSource]="dataSource">
                     <!-- Driver Name Column -->
                     <ng-container matColumnDef="name">
@@ -1137,6 +1138,7 @@
                       *matRowDef="let row; columns: displayedColumns"
                     ></tr>
                   </table>
+                </div>
                 </div>
               </div>
               <div *ngIf="PAGES >= 1" class="pagination-container">

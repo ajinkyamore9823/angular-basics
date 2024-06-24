@@ -30,7 +30,7 @@
 .form-group {
 	label {
 		font-size: 16px;
-		font-family: 'Helvetica Neue';
+		font-family: var(--application-primary-font-regular);
 		color: #DADDE0;
 		margin-bottom: 2px;
 	}
@@ -44,15 +44,7 @@
 	height: 45px;
 }
 
-input::placeholder {
-	color: #909090;
-	opacity: 1;
-}
 
-textarea::placeholder {
-	color: #909090;
-	opacity: 1;
-}
 
 ::ng-deep .form-control,
 input:disabled,
@@ -62,7 +54,7 @@ input:disabled,
 	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-style: normal;
 	font-weight: 400;
 	font-size: 16px;
@@ -294,7 +286,7 @@ input:disabled,
 }
 
 .drag-drop {
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-size: 12px;
 	margin: 0;
 }

@@ -1,3 +1,7 @@
+.material-icons {
+  font-family: 'Material Icons' !important;
+}
+
 .kamp-primary-button {
   color: var(--primary-button-text-color);
   background-color: var(--primary-button-background);
@@ -63,8 +67,7 @@
   }
 
   .text-span {
-    font-family: "Work Sans";
-    font-weight: 400;
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -82,7 +85,7 @@
 .dropdown-with-search {
   background: #202B37;
   padding: 12px 0 !important;
-  border: 1px solid var(--application-primary-color) !important; 
+  border: 1px solid var(--application-primary-color) !important;
   border-radius: 8px;
   min-width: 100% !important;
   width: auto;
@@ -175,12 +178,12 @@
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class {
-  margin-top: 35px;
-  margin-left: 10px;
+  margin-top: 0px;
+  margin-left: 7px;
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class-new-role {
-  margin-top: 50px;
+  margin-top: -10px;
   margin-left: 7px;
 }
 
@@ -231,12 +234,12 @@
 }
 
 input::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
 textarea::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
@@ -427,7 +430,7 @@ textarea::placeholder {
 
     .kamp-tabs {
       tabs {
-        margin-left: 0;
+        margin-left: 0px;
       }
     }
 
@@ -497,9 +500,9 @@ textarea::placeholder {
   text-transform: uppercase;
   cursor: pointer;
 }
+
 .kamp-secondary-button-with-border:disabled,
-.kamp-secondary-button-with-border[disabled]
-{
+.kamp-secondary-button-with-border[disabled] {
   color: var(--secondary-disabled-button-text-color);
   // background-color: var(--primary-disabled-button-background);
   border: 1px solid var(--secondary-disabled-button-border-color);
@@ -530,8 +533,7 @@ textarea::placeholder {
 
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled]
-{
+.kamp-primary-delete-button[disabled] {
   color: var(--primary-disabled-button-text-color) !important;
   background-color: var(--primary-disabled-button-background) !important;
   border: 1px solid var(--primary-disabled-button-border-color) !important;
@@ -568,13 +570,18 @@ textarea::placeholder {
   width: 40px;
 }
 
+.material-select-placeholder{
+  color: #546271 !important;
+  font-size: 16px;
+}
+
 
 
 // kamp inputs
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -593,7 +600,7 @@ textarea::placeholder {
   .kamp-input:active {
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #546271;
+    border: 1px solid var(--input-border);
     background-color: var(--input-background);
     color: var(--input-text-color);
     height: 48px;
@@ -624,7 +631,7 @@ textarea::placeholder {
     align-items: center;
     justify-content: center;
     padding: 12px;
-    border: 1px solid #546271;
+    border: 1px solid var(--input-border);
     border-radius: 8px;
     background-color: var(--input-background);
     color: var(--input-text-color);
@@ -692,24 +699,59 @@ textarea::placeholder {
 
 .mat-select-panel {
   margin: 0px;
-  background-color: #202B37;
+  background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #546271;
-  border-radius: 8px;
+  border: 1px solid var(--application-primary-color);
+  border-radius: 8px !important;
   position: relative;
   top: 48px;
+  max-width: 300px;
+  max-height: 500px;
+  overflow: auto;
+  padding: 0;
+
+  .mat-option:last-child{
+    border-bottom:0;
+  }
 
   .mat-option {
+    padding: 12px 20px;
     border-bottom: 1px solid var(--input-border);
+    line-height: 24px;
+
+    .mat-option-text {
+      display: flex;
+      gap: 12px;
+    }
+
+    .kamp-selection-panel-checkbox {
+      width: 12px;
+      height: 12px;
+    }
+
+    .disp-none {
+      display: none;
+    }
+
+    .selection-check {
+      display: inline-block !important;
+    }
   }
 
   .mat-option.mat-active {
-    background-color: #383f47;
+    background-color: #2F404C;
   }
 }
 
 
 
+
+
+
+
+
+
+//*******************************************************
 // kamp ngx data table
 .ngx-datatable.bootstrap .datatable-header {
   display: flex;
@@ -719,6 +761,7 @@ textarea::placeholder {
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+  height: 48px !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -731,13 +774,13 @@ textarea::placeholder {
   border-bottom: 0px;
   border-bottom: none !important;
 }
+
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-medium);
   font-size: 14px;
-  font-weight: bold;
   text-transform: uppercase;
-  opacity: 0.5; 
+  opacity: 0.5;
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
@@ -818,15 +861,58 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   display: none;
 }
 
+//ngx-datatable css end
+//*******************************************************
+
+
+
+
+
+//*******************************************************
 // mat checkbox css
+
+.mat-checkbox-frame {
+  border: var(--checkbox-border-color) 1px solid !important;
+  border-radius: 2px !important;
+  background-color: var(--checkbox-unchecked-background-color) !important;
+}
+
+.mat-checkbox-layout {
+  display: inline-flex !important;
+}
+
+.mat-checkbox {
+  width: max-content !important;
+}
+
+.mat-checkbox-label {
+  font-size: 16px !important;
+  font-family: var(--application-primary-font-regular) !important;
+}
+
 input[type=checkbox]:checked {
-  border-color: var(--application-primary-color);
-  background-color: var(--application-primary-color);
+  border-radius: 2px !important;
+  border-color: var(--application-primary-color) !important;
+  background-color: var(--application-primary-color) !important;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 2px !important;
+  cursor: pointer;
+}
+
+.form-check-input {
+  background-color: var(--checkbox-unchecked-background-color) !important;
+  border-color: var(--checkbox-border-color) !important;
 }
 
 .form-check-input:checked {
-  background-color: var(--application-primary-color);
-  border-color: var(--application-primary-color);
+  background-color: var(--application-primary-color) !important;
+  border-color: var(--application-primary-color) !important;
+}
+
+.form-check-input:focus {
+  box-shadow: none !important;
 }
 
 .mat-checkbox-checked .mat-checkbox-background {
@@ -838,14 +924,18 @@ input[type=checkbox]:checked {
 }
 
 .mat-checkbox-checkmark-path {
-  stroke: black !important;
+  stroke: var(--checkbox-stroke-color) !important;
 }
-// end mat checkbox css
 
 .filterSelect2 .mat-checkbox-layout,
 .multiSelect .mat-checkbox-layout {
   display: inline-flex !important;
 }
+
+// end mat checkbox css
+//*******************************************************
+
+
 
 .menu-container {
   height: 35px !important;
@@ -880,7 +970,7 @@ ngb-popover-window {
 
 
 // Kamp Tab area with buttons in inner area
-.kamp-tab-outer-area{
+.kamp-tab-outer-area {
   position: sticky;
   right: 0px;
   background-color: var(--application-background-color-layer-2);
@@ -890,99 +980,133 @@ ngb-popover-window {
   justify-content: space-between;
   flex-direction: row-reverse;
 
-  .kamp-tab-inner-area{
+  .kamp-tab-inner-area {
     display: flex;
     align-items: center;
-  }  
-}
-// kapm mat table starts here
-.kamp-mat-table{
-.mat-row {
-  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
-}
-
-.row-details {
-  height: 44px;
-
-  &:hover {
-    background: rgba(183, 226, 255, 0.1);
   }
 }
 
-table {
-  width: 100%;
+// kapm mat table starts here
+.kamp-mat-table {
+  padding: 1em 1em;
+  
+
+  table {
+    width: 100%;
+  }
+
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  .td,
+  .mat-footer-cell {
+    font-size: 16px !important;
+  }
+
+  .mat-column-- {
+    flex: 0 0 7%;
+  }
+
+  .mat-row,
+  mat-footer-row {
+    min-height: 47px !important;
+  }
+
+  .wd-100 {
+    width: 100%;
+  }
+
+  .mat-header-cell {
+    padding-left: 1em;
+    color: var(--application-table-header-text-color);
+    font-size: 14px;
+    letter-spacing: .42px;
+    line-height: 15px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-family: var(--application-primary-font-medium);
+  }
+
+  .mat-cell {
+    padding-left: 1em !important;
+    font-size: 16px;
+  }
+
+  .row-container-2 {
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 25px 0 0;
+  }
+
+  .image-0 {
+    padding: 0;
+    height: 20.53px;
+    width: 23.23px;
+  }
+
+  mat-header-row,
+  mat-footer-row {
+    // margin: 1em;
+    border-bottom: none;
+    font-size: 18px;
+    border-radius: 12px;
+    // min-height: 36px !important;
+    background: var(--application-table-header-background) !important;
+    color: var(--application-table-header-text-color);
+    padding: 0 1em;
+    min-height: 48px !important;
+  }
+
+  .mat-row {
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+    font-size: 16px;
+    // cursor: pointer;
+    height: 44px;
+    padding: 0 1em;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
+  }
 }
 
-th.mat-sort-header-sorted {
-  color: black;
-}
-
-.td,
-.mat-footer-cell {
-  font-size: 16px !important;
-}
-
-.mat-column-- {
-  flex: 0 0 7%;
-}
-
- .mat-row,
-mat-footer-row {
-  min-height: 47px !important;
-}
-
-.wd-100 {
-  width: 100%;
-}
-
-.mat-hdr-c-1 {
-  padding: 0 1em;
-  color: var(--application-table-header-text-color);
-  font-size: 12px;
-  letter-spacing: .42px;
-  line-height: 15px;
-}
-
-.mt-cell {
-  cursor: pointer;
-  padding-left: 1em !important;
-}
-
-.row-container-2 {
-  font-family: 'Helvetica Neue';
-  font-size: 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin: 0 25px 0 0;
-}
-
-.image-0 {
-  padding: 0;
-  height: 20.53px;
-  width: 23.23px;
-}
-
-
-.row-details-1 {
-  padding: 0 1em;
-  font-family: 'Helvetica Neue';
-  font-size: 16px;
-}
-
-
-mat-header-row, mat-footer-row {
-  margin: 1em;
-  border-bottom: none;
-  font-size: 18px;
-  border-radius: 12px;
-  // min-height: 36px !important;
-  background: var(--application-table-header-background) !important;
-  color: var(--application-table-header-text-color);
-}
-.mat-row {
-  border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
-  margin: 0 1em;
-}
-}
 // kamp mat table ends here
+
+
+
+// Kamp radio button
+.mat-radio-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  width: 24px !important;
+
+  .mat-radio-outer-circle {
+    top: unset !important;
+    height: 24px !important;
+    width: 24px !important;
+    border: 2px solid #FFF !important;
+  }
+
+  .mat-radio-inner-circle {
+    position: static !important;
+  }
+}
+
+.mat-radio-label-content {
+  line-height: 24px !important;
+  color: var(--primary-button-text-color);
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: var(--application-primary-color) 2px solid !important;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: var(--application-primary-color) !important;
+}

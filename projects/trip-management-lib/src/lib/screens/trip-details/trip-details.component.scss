@@ -58,12 +58,12 @@
 
 .content-heading {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
 }
 
 .content-desc {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     min-height: 20px;
 }
@@ -105,12 +105,12 @@ tr.mat-header-row {
 
         .row-title {
             font-size: 14px;
-            font-family: "Helvetica Neue";
+            font-family: var(--application-primary-font-regular);
             color: #BBBDC0;
         }
 
         .row-details {
-            font-family: 'Helvetica Neue';
+            font-family: var(--application-primary-font-regular);
             font-size: 16px;
             padding-top: 5px;
         }
@@ -329,7 +329,7 @@ input:disabled,
     border: 1px solid var(--input-border);
     border-radius: 8px;
     height: 45px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -342,28 +342,6 @@ input:disabled,
     }
 }
 
-::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
-}
-
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-}
-
-::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-        background-color: var(--yellow) !important;
-    }
-}
-
-// ::ng-deep .mat-checkbox-inner-container {
-//     margin-right: 2em !important;
-// }
-
-// ::ng-deep .mat-checkbox {
-//     padding: 5px 10px;
-// }
 
 ::ng-deep .popover {
     background-color: #212529 !important;
@@ -512,7 +490,7 @@ input:disabled,
     border: solid 1px var(--primary-button-border-color);
     border-radius: 8px;
     font-size: 16px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     min-width: auto;
     width: auto;
     text-align: center;
@@ -643,10 +621,9 @@ input:disabled,
 .txt {
     color: #FFF;
     text-align: center;
-    font-family: Work Sans;
+    font-family: var(--application-primary-font-medium);
     font-size: 24px;
     font-style: normal;
-    font-weight: 500;
     line-height: 34px;
     /* 141.667% */
 }
@@ -754,9 +731,8 @@ input:disabled,
         text-align: center;
         padding: 30px;
         background: var(--application-background-color-layer-3);
-        font-family: 'Work Sans';
+        font-family: var(--application-primary-font-medium);
         font-style: normal;
-        font-weight: 500;
         font-size: 16px;
         line-height: 24px;
         padding-bottom: 50px;
@@ -779,9 +755,8 @@ input:disabled,
     .speed-graph-div {
         border-bottom: 1px solid rgba(109, 110, 112, 0.4);
         padding: 24px;
-        font-family: 'Work Sans';
+        font-family: var(--application-primary-font-medium);
         font-style: normal;
-        font-weight: 500;
         font-size: 16px;
         line-height: 24px;
     }

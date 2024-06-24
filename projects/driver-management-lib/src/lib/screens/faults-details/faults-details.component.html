@@ -1,12 +1,12 @@
 <div class="upper-container row fault-content">
-  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8 pt-10">
+  <div class="kamp-mat-table">
+  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]">
     <ng-container *ngFor="let col of faultDisplayedColumns" [matColumnDef]="col">
-      <mat-header-cell *matHeaderCellDef
-        class="header-content">
+      <mat-header-cell *matHeaderCellDef>
         <div>{{ col | uppercase}} &nbsp;</div>
       </mat-header-cell>
 
-      <mat-cell *matCellDef="let element" class="pd-l">
+      <mat-cell *matCellDef="let element">
         <div *ngIf="col !== 'date Time'"
           class="rows-content"
           title="{{element[col]}}"> {{element[col] || '-' }}</div>
@@ -18,13 +18,12 @@
 
       </mat-cell>
     </ng-container>
-    <mat-header-row *matHeaderRowDef="faultDisplayedColumns"
-      class="fault-header-col">
-    </mat-header-row>
-    <mat-row class="row-details fault-col" *matRowDef="let row; columns: faultDisplayedColumns;" (mouseenter)="mouseEnter(row)"
+    <mat-header-row *matHeaderRowDef="faultDisplayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: faultDisplayedColumns;" (mouseenter)="mouseEnter(row)"
       (mouseleave)="mouseLeave(row)">
     </mat-row>
   </mat-table>
+</div>
 
   <div class="row-sb p-3 vcenter page-container-top border-none">
     <div class="page-size-container padding-30">

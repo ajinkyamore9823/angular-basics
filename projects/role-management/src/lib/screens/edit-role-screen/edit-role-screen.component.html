@@ -11,8 +11,9 @@
           <!-- <img class="mt-1" src="assets/img/customer-icon.svg" alt="user-icon">
           <div class="p-2"></div> -->
           <div class="col-md-6 form-padding">
-            <label for="role_name" class="new-role-text role-name-label">Role Name <span class="astriks-color">*</span></label>
-            <input [(ngModel)]="selectedRole.name"
+            <label for="role_name" class="new-role-text role-name-label">Role Name <span
+                class="astriks-color">*</span></label>
+            <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
               type="text" autocomplete="off">
@@ -32,12 +33,13 @@
             <label for="selectedDashboardForm" class="new-role-text-2 font-14">
               Select Dashboard <span class="astriks-color">*</span>
             </label>
-            <mat-form-field class="filter-dropdown-form-field"
+            <mat-form-field class="filter-dropdown-form-field role-based-dashboard-dropdown" [floatLabel]="'never'"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
-              <mat-label *ngIf="!selectedDashboard">Select</mat-label>
-              <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm" id="selectedDashboardForm"
-                (selectionChange)="onDashboardSelect($event)" panelClass="dropdown-with-search below-dropdown-class" #singleSelect>
-          
+              <mat-label class="material-select-placeholder">Select dashboard</mat-label>
+              <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm"
+                id="selectedDashboardForm" (selectionChange)="onDashboardSelect($event)"
+                panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
+
                 <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu">
                   <div class="filter-dropdown-options">
                     <div class="option-name-class">
@@ -49,6 +51,8 @@
                   </div>
                 </mat-option>
               </mat-select>
+              <img *ngIf="!singleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+              <img *ngIf="singleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
             </mat-form-field>
             <small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
@@ -65,13 +69,12 @@
           </div>
         </div>
         <div class="form-group form-flat error-block pd-duplicate">
-          <img class="mt-1 hide-icon" src="assets/img/customer-icon.svg" alt="user-icon">
-          <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name" class="new-role-text role-name-label">Duplicate privileges from existing roles
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input formControlName="selectedRoleInput" id="password_input" class="form-control br-none" type="text" placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
+              <input formControlName="selectedRoleInput" id="password_input" class="form-control br-none" type="text"
+                placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -87,7 +90,7 @@
 
     <div class="my-2 alt-content">
       <div class="br-b">
-        <div class="error-block" id="rolemgmtTab">
+        <div class="error-block role-padding-b-2" id="rolemgmtTab">
           <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
         </div>
       </div>

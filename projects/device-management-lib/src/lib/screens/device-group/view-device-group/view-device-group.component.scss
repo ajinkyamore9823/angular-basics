@@ -367,7 +367,7 @@
   justify-self: stretch;
   align-self: center;
   grid-area: search-input;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 
@@ -460,7 +460,7 @@
       border-radius: 8px;
       align-items: center;
       margin-bottom: 0.8em;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
 
       div {
         flex: 1;
@@ -492,7 +492,7 @@
     border: none;
     color: var(--input-text-color);
     width: 100%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -527,7 +527,7 @@
   align-items: center;
   margin-bottom: 0.8em;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 
   div {
     flex: 1;
@@ -561,7 +561,7 @@
 }
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 16px !important;
 }
 
@@ -572,7 +572,7 @@
 .upper-status-values {
   width: 111px;
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 19px;
   font-weight: bold;
   letter-spacing: 0;
@@ -911,7 +911,7 @@
   span {
     padding-left: 1rem;
     font-size: 1rem;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
   }
 }
 
@@ -927,7 +927,7 @@
 
 .label-F16 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   font-weight: bold;
   letter-spacing: 0;
@@ -958,7 +958,7 @@
   border-radius: 4px;
   background-color: var(--application-background-color-layer-1);
   font-size: 14px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 #content {
@@ -975,7 +975,7 @@
   background-color: var(--secondary-button-with-border-background) !important;
   color: var(--secondary-button-with-border-text-color);
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 ::ng-deep .mat-menu-content {
@@ -1044,7 +1044,7 @@
 //   color: #c2c4c7;
 // }
 .forText {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: 400;
   line-height: 19px;
@@ -1069,7 +1069,7 @@
 }
 
 .upper-card-labels {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -1081,7 +1081,7 @@
 }
 
 .upper-card-text {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -1096,7 +1096,7 @@
 }
 
 .upper-card-text2 {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -1121,7 +1121,7 @@
   padding-top: 12px;
   display: inline-block;
   vertical-align: middle;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .connected-card {
@@ -1298,7 +1298,7 @@
 }
 
 .card-header-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
   padding: 5px;
@@ -1309,7 +1309,7 @@
 }
 
 .div-sm-4 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 25px;
@@ -1317,7 +1317,7 @@
 }
 
 .div-sm-5 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0;
 }
@@ -1345,7 +1345,7 @@
 }
 
 .sx-div {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 25px;
@@ -1353,7 +1353,7 @@
 }
 
 .sx-div-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0;
 }
@@ -1394,7 +1394,7 @@
 .search-cs {
   display: inline-block;
   width: 100%;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 
@@ -1404,17 +1404,17 @@
 
 .mat-cell-class {
   font-size: 16px;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
 }
 
 .mat-cs {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px
 }
 
 .mat-cs-1 {
   cursor: pointer;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
 }
 

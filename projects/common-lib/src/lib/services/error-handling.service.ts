@@ -73,6 +73,7 @@ export class ErrorHandlingService {
     const alphaNumericUnderscore = '/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/';
     const alphabetsSpaceOnly = '/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/';
     const alphabetsSpaceHypenOnly = '/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/';
+    const noSpaceAtStart = '/^\\S(.*\\S)?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const alphaNumericHyphen = '/^[a-zA-Z0-9-]+$/';
     const alphaNumericHyphenDot = '/^[a-zA-Z0-9-.]+$/';
@@ -152,6 +153,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'Please follow naming rules as per instructions provided in (i)';
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
         returnValue.getErrorMsg = 'Must contain alphanumeric characters, dash and dot';
+      }else if(pattern.requiredPattern === noSpaceAtStart){
+        returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
       }
     } else {
       returnValue.getErrorMsg = '';

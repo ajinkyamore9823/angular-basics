@@ -15,7 +15,7 @@
     font-size: 14px;
     line-height: 16px;
     color:#DADDE0; 
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
   }
   
   .eye-grey {
@@ -43,7 +43,7 @@
     border-radius: 8px 8px 8px 8px;
     height: 45px;
     font-size: 16px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
   
     &:focus {
       background-color: var(--input-background);
@@ -68,7 +68,11 @@
   max-width: 60%;
   flex: 1;
   margin: 0 auto;
-  padding: 2em 1em 1em 1em;
+  padding: 2em 0 0 0;
+}
+
+.role-padding-b-2{
+  padding-bottom: 2em;
 }
 
 .mt-1 {
@@ -81,7 +85,7 @@
 
 .role-name-label {
   font-size: 14px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .assign-pri {
@@ -89,8 +93,9 @@
   flex: 1;
   margin: auto;
   color: #DADDE0;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
+  padding-left: 5px;
 }
 
 .hide-icon {
@@ -110,7 +115,7 @@
 }
 
 .font-16 {
-  font-family: 'Helvetica Neue Bold'; 
+  font-family: var(--application-primary-font-bold); 
   font-size: 16px;
 }
 
@@ -119,12 +124,12 @@
   line-height: 16px;
   white-space: pre-wrap;
   font-weight: 400;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .font-14 {
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .error-font {

@@ -32,7 +32,7 @@
         border-radius: 8px;
         align-items: center;
         margin-bottom: 0.8em;
-        font-family: 'Helvetica Neue';
+        font-family: var(--application-primary-font-regular);
   
         div {
           flex: 1;
@@ -96,7 +96,7 @@
   //   align-items: center;
   //   margin-bottom: 0.8em;
   //   font-size: 16px !important;
-  //   font-family: 'Helvetica Neue Medium' !important;
+  //   font-family: var(--application-primary-font-medium) !important;
   //   box-shadow: 0 10px 10px 5px rgba(0, 0, 0, 0.2);
   //   transition: .2s linear;
   
@@ -112,11 +112,11 @@
   
   // .other-txt {
   //   font-size: 14px;
-  //   font-family: 'Helvetica Neue';
+  //   font-family: var(--application-primary-font-regular);
   // }
   
   // .active-txt {
   //   font-size: 16px !important;
-  //   font-family: 'Helvetica Neue Medium' !important;
+  //   font-family: var(--application-primary-font-medium) !important;
   // }
   

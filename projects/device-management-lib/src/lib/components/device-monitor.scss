@@ -20,7 +20,7 @@
       border: none;
       color: var(--input-text-color);
       width: 100%;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
     }
   
   }
@@ -78,17 +78,6 @@
     color: var(--primary-button-text-color);
   }
   
-  ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-    background-color: var(--application-primary-color) !important;
-  }
-  
-  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--application-primary-color) !important;
-  }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-    background-color: var(--application-primary-color) !important;
-  }
   
   .mat-divider{
       border-top-width: 0.5px !important;
@@ -109,11 +98,6 @@
   
   :host::ng-deep .mapboxgl-canvas {
     outline: none;
-  }
-  
-  ::ng-deep .form-check-input:checked {
-      background-color: var(--application-primary-color);
-      border-color: var(--application-primary-color);
   }
   
   .status1{
