@@ -43,7 +43,7 @@ mat-footer-cell:last-child {
 
 .mat_header_cell {
   color: var(--application-table-header-text-color);
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-size: 12px;
   letter-spacing: 0.42px;
   line-height: 15px;
@@ -52,7 +52,7 @@ mat-footer-cell:last-child {
 .mat_cell {
   font-size: 16px;
   color: #DADDE0;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .mat_icon {
@@ -86,13 +86,13 @@ mat-footer-cell:last-child {
 }
 
 .step-name {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   margin-bottom: 0.5%;
 }
 
 .step-description {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   margin-top: 1%;
 }

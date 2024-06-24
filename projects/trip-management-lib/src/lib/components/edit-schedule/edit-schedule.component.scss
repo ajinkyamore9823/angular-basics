@@ -6,7 +6,7 @@ input:disabled,
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -62,14 +62,14 @@ input:disabled,
 .form-date {
   color: #FFF;
   font-size: 14px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   line-height: 19px;
 }
 
 .start-date {
   color: #6D6E70;
   font-size: 14px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   line-height: 19px;
 }
 

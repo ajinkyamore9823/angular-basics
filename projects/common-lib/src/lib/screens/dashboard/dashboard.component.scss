@@ -4,7 +4,7 @@
 
 .card-heading {
   color: #FFFFFF;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 18px;
   letter-spacing: 0;
   line-height: 25px;
@@ -32,7 +32,7 @@
 }
 
 .hello-text {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 30px;
   color: #F7A700;
   letter-spacing: 1.28px;
@@ -41,7 +41,7 @@
 }
 
 .button-text {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   color: #232E37;
   font-size: 14px;
   font-weight: 500;
@@ -65,7 +65,7 @@
 ::ng-deep .pie-grid .percent-label {
   // fill: white;
   color: #FFFFFF;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 20px;
   letter-spacing: 0;
   line-height: 24px;
@@ -75,7 +75,7 @@
 ::ng-deep .ngx-charts .label {
   fill: #BBBDC0 !important;
   font-size: 16px !important;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -113,7 +113,7 @@
 .total-campaigns-graph-text {
   font-size: 12px;
   color: #BBBDC0;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .circle-total-campaigns {
@@ -136,7 +136,7 @@
 }
 
 .row-content-1 {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: 300;
   color: #BBBDC0;
@@ -160,7 +160,7 @@
 }
 
 .row-container {
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-size: 18px;
   color: #FFFFFF;
   letter-spacing: 0.77px;
@@ -194,7 +194,7 @@
 
 .p-22 {
   color: #BBBDC0;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -207,7 +207,7 @@
 
 .row-device {
   color: #BBBDC0;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 30px;

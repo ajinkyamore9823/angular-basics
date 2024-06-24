@@ -85,7 +85,7 @@
     height: 35px;
     margin-top: 15px;
     padding-left: 20px;
-    font-family: var(--work-sans-bold);
+    font-family: var(--application-primary-font-bold);
     font-style: normal;
     font-size: 16px;
     line-height: 22px;
@@ -97,7 +97,7 @@
 
   .resolution-class {
     margin-left: 10px;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-style: normal;
     font-weight: 500;
     font-size: 10px;
@@ -113,7 +113,7 @@
     margin-left: 10px;
     width: 244px;
     height: max-content;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-style: normal;
     font-size: 14px;
     line-height: 19px;
@@ -127,7 +127,7 @@
   .vin-fault {
     margin-left: 10px;
     height: 14px;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-style: normal;
     font-size: 10px;
     line-height: 12px;
@@ -170,7 +170,7 @@
   border-radius: 5px;
   display: flex;
   font-size: 20px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .chart-1 {
@@ -262,7 +262,7 @@
   height:35px;
   margin-top:15px;
   padding-left:30px;
-  font-family:var(--work-sans-bold);
+  font-family:var(--application-primary-font-bold);
   font-style:normal;
   font-size:16px;
   line-height:22px;
@@ -343,7 +343,7 @@
 ::ng-deep .ngx-charts .label {
   fill: #BBBDC0 !important;
   font-size: 16px !important;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -400,7 +400,7 @@
 
 
 ::ng-deep #tabl1 .mat-cell div {
-  font-family: var(--work-sans-regular) !important;
+  font-family: var(--application-primary-font-regular) !important;
   font-style: normal !important;
   font-size: 16px !important;
   line-height: 19px !important;
@@ -430,7 +430,7 @@
   text-align: center;
   width: 115px;
   height: 29px;
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-size: 18px;
   line-height: 23px;
@@ -444,7 +444,7 @@
 .header-span {
   width: 21px;
   height: 29px;
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-size: 18px;
   line-height: 23px;
@@ -471,7 +471,7 @@
   width: 250px;
 }
 .map-text {
-  font-family:var(--work-sans-regular);
+  font-family:var(--application-primary-font-regular);
   font-style:normal;
   font-size:14px;
   line-height:22px;
@@ -488,7 +488,7 @@
   text-align: center;
 }
 .vehicles-text {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-size: 14px;
   line-height: 22px;
@@ -496,7 +496,7 @@
   color: #BBBDC0;
 }
 .vehicles-count {
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-size: 40px;
   line-height: 47px;
@@ -511,7 +511,7 @@
   padding-left: 30px;
   width: 160px;
   height: 22px;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-style: normal;
   font-size: 14px;
   line-height: 22px;
@@ -553,7 +553,7 @@
   border-right: 1px solid rgba(109, 110, 112, 0.4);
 }
 .vehicle-status-count {
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-size: 40px;
   line-height: 47px;
@@ -561,7 +561,7 @@
   margin-left: 20px;
 }
 .vehicle-status-text {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-size: 14px;
   line-height: 22px;
@@ -585,7 +585,7 @@
   padding-left: 30px;
   width: 200px;
   height: 22px;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-style: normal;
   font-size: 14px;
   line-height: 22px;
@@ -629,7 +629,7 @@
   border-right: none;
 }
 .chart-item-count {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-style: normal;
   font-size: 16px;
   line-height: 19px;
@@ -637,7 +637,7 @@
   margin-left: 20px;
 }
 .chart-item-text {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-size: 14px;
   line-height: 16px;
@@ -646,7 +646,7 @@
   margin-top: 5px;
 }
 .chart-item-trips {
-  font-family:var(--work-sans-regular);
+  font-family:var(--application-primary-font-regular);
   font-style:normal;
   font-size:14px;
   line-height:22px;
@@ -684,7 +684,7 @@
 }
 .list-heading {
   margin-left:0px;
-  font-family:var(--work-sans-medium);
+  font-family:var(--application-primary-font-medium);
   font-style:normal;
   font-size:16px;
   line-height:19px;
@@ -747,7 +747,7 @@
     flex: none;
     order: 1;
     flex-grow: 0;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -770,7 +770,7 @@
     flex: none;
     order: 1;
     flex-grow: 0;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;

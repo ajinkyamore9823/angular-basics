@@ -111,7 +111,7 @@ mat-column-firstColumn {
   }
 
   .mat-table-data-div {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -120,7 +120,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-cell-element {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -130,7 +130,7 @@ mat-column-firstColumn {
   }
 
   .package-status-div {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -140,7 +140,7 @@ mat-column-firstColumn {
 
   .package-effective-date {
     color: var(--application-table-header-text-color);
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     padding: 0 1em;
     font-size: 12px;
     letter-spacing: 0.42px;
@@ -160,7 +160,7 @@ mat-column-firstColumn {
   .package-span-flex {
     flex: 1;
     padding-right: 0px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
   }
 
   .package-cal-img {
@@ -175,7 +175,7 @@ mat-column-firstColumn {
     position: absolute;
     bottom: 0px;
     z-index: 5;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
   }
 
   .pl-3-em {
@@ -183,7 +183,7 @@ mat-column-firstColumn {
   }
 
   .package-upload-info {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -206,7 +206,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-created-by {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -215,7 +215,7 @@ mat-column-firstColumn {
   }
 
   .package-mat-action-taken-by {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -238,7 +238,7 @@ mat-column-firstColumn {
 
   .package-no-record {
     align-content: center;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 

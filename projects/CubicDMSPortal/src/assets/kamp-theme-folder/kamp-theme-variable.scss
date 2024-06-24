@@ -1,60 +1,51 @@
 :root {
   --application-primary-color: #C1D82F;
-  --application-background-color-layer-1: #16191C; //Done
-  --application-background-color-layer-2: #1f2327; //Done
-  --application-background-color-layer-3: #212c38; //Done
+  --application-background-color-layer-1: #16191C;
+  --application-background-color-layer-2: #1f2327;
+  --application-background-color-layer-3: #212c38;
   --application-background-color-layer-4: #293746;
-  --application-background-color-layer-5: #344754; // Done
+  --application-background-color-layer-5: #344754;
   
-  --application-content-section-header-background: rgba(97, 151, 187, 0.5);//Done
+  --application-content-section-header-background: rgba(97, 151, 187, 0.5);
   
 
   // table colors
-  --application-table-header-background: #004373; //Done
-  --application-table-header-text-color: #fff; // Done
-  --application-table-content-text-color: #fff; // Done
+  --application-table-header-background: #004373;
+  --application-table-header-text-color: #fff;
+  --application-table-content-text-color: #fff;
 
   // primary buttons colors
-  --primary-button-background: #2695DF; //Done
-  --primary-button-text-color: #FFFFFF; //Done
-  --primary-button-border-color: #2695DF; //Done
-  // TO-DO -
-  // var(--primary) color need to be replaced with --primary-button-background
-  // #42a5f5 color need to be replaced with --primary-button-background
-  
+  --primary-button-background: #2695DF;
+  --primary-button-text-color: #FFFFFF;
+  --primary-button-border-color: #2695DF;
  
   // disabled btn
-  --primary-disabled-button-background: #cccccc; //Done
-  --primary-disabled-button-text-color: #666666; //Done
-  --primary-disabled-button-border-color: #999999; //Done
+  --primary-disabled-button-background: #cccccc;
+  --primary-disabled-button-text-color: #666666;
+  --primary-disabled-button-border-color: #999999;
  
   // secondary buttons colors
-  --secondary-button-background: #6d6e70; //Done
-  --secondary-button-text-color: #FFFFFF; //Done
-  --secondary-button-border-color: #6d6e70; //Done
+  --secondary-button-background: #6d6e70;
+  --secondary-button-text-color: #FFFFFF;
+  --secondary-button-border-color: #6d6e70;
  
-  // secondary buttons with borders // Abhishek
-  --secondary-button-with-border-background: transparent; //Done
-  --secondary-button-with-border-text-color: #ffffff; //Done
-  --secondary-button-with-border-border-color: #ffffff; //Done
+  // secondary buttons with borders 
+  --secondary-button-with-border-background: transparent; 
+  --secondary-button-with-border-text-color: #ffffff; 
+  --secondary-button-with-border-border-color: #ffffff;
  
   // secondary disabled btn colors
-  --secondary-disabled-button-background: #6d6e70; //Done
-  --secondary-disabled-button-text-color: #666666; //Done
-  --secondary-disabled-button-border-color: #999999; //Done
+  --secondary-disabled-button-background: #6d6e70; 
+  --secondary-disabled-button-text-color: #666666; 
+  --secondary-disabled-button-border-color: #999999;
 
   //  tab colors
-  --scrollable-active-tab-background-color: #2695DF; //Done
-  --scrollable-active-tab-text-color: #fff; //Done
-  --scrollable-tab-background-color: #04304c; //Done
-  --scrollable-tab-text-color: #bbbdc0; //Done
-  --scrollable-tab-border-color: #6d7986; //Done
-  --scrollable-tab-inner-border-right-color: #404040; //Done
-
-  // TO-DO - 
-  // 1) #0c7fcc color need to be replaced with --scrollable-active-tab-background-color
-  
-
+  --scrollable-active-tab-background-color: #2695DF; 
+  --scrollable-active-tab-text-color: #fff; 
+  --scrollable-tab-background-color: #04304c; 
+  --scrollable-tab-text-color: #bbbdc0; 
+  --scrollable-tab-border-color: #6d7986; 
+  --scrollable-tab-inner-border-right-color: #404040; 
 
   // input color
   --input-border: #7b7b7b;
@@ -62,35 +53,32 @@
   --input-text-color: #fff;
   --input-placeholder-color: #546271;
 
-  // TO-DO - 
-  // 1) var(--yellow) color need to be replaced with --application-primary-color//Done
-  // 2) #f7a700 color need to be replaced with --application-primary-color//Done
-  // 3) #FFAD09 color need to be replaced with --application-primary-color//Done
 
   // select document / upload document section
-  --primary-select-file-background-color: rgba(0, 84, 143, 0.16); // Done
+  --primary-select-file-background-color: rgba(0, 84, 143, 0.16);
 
   // stepper colors
-  --application-active-stpper-color: #2695DF; // Done
-  --application-stpper-default-color: rgba(202, 197, 197, 0.54); // Done
+  --application-active-stpper-color: #2695DF;
+  --application-stpper-default-color: rgba(202, 197, 197, 0.54);
   --application-stepper-line-color: #6D7986;
 
   // application header color
-  --application-header-background : #000 ; // Done
-  --application-header-text-color : #FFFFFF ; // Done
-  --application-sidenav-active-menu-background: #2a2b2d; // Done
+  --application-header-background : #000 ; 
+  --application-header-text-color : #FFFFFF ; 
+  --application-sidenav-active-menu-background: #2a2b2d; 
   --application-sidenav-open-collapseable-menu-background: #606060;
-  --application-sidenav-menu-text-color: #fff; // Done
-  --application-sidenav-submenu-text-color: #fff; // Done
+  --application-sidenav-menu-text-color: #fff; 
+  --application-sidenav-submenu-text-color: #fff; 
 
+  // checbox css and colors
   --checkbox-border-color:#505152;
   --checkbox-unchecked-background-color: #232e37 ;
   --checkbox-stroke-color:#172a3f;
 
   //font variables
-  --work-sans-regular:'work sans';
-  --work-sans-medium:'work sans medium';
-  --work-sans-bold:'work sans bold';
-  --font-family-default:'work sans'; //this is applied to HTML and Body.
+  --application-primary-font-regular:'work sans'; 
+  --application-primary-font-medium:'work sans medium';
+  --application-primary-font-bold:'work sans bold'; 
+  --font-family-default:'work sans';
 
 }

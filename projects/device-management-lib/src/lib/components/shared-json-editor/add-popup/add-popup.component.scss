@@ -136,7 +136,7 @@
   // }
   
   // ::ng-deep app-button .app-btn {
-  //   font-family: var(--work-sans-medium) !important;
+  //   font-family: var(--application-primary-font-medium) !important;
   //   width: 66px;
   //   padding: 10px;
   //   background: var(--secondary-button-background);
@@ -189,7 +189,7 @@
       height: 70px;
       .radio-label{
         width: 100%;
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-style: normal;
         font-size: 16px;
         line-height: 24px;
@@ -209,7 +209,7 @@
       .key-input-div{
         margin-bottom: 15px;
         .key-label{
-          font-family: var(--work-sans-regular);
+          font-family: var(--application-primary-font-regular);
         font-style: normal;font-size: 16px;
         line-height: 24px;
         color: #FFFFFF;    padding-bottom: 5px;
@@ -228,7 +228,7 @@
       .value-input-div{
         .value-label
         {
-          font-family: var(--work-sans-regular);
+          font-family: var(--application-primary-font-regular);
           font-style: normal;
           font-size: 16px;
           line-height: 24px;

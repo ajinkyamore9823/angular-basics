@@ -97,7 +97,7 @@
 
 
 .customer-text {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   line-height: 16px;
   color: #DADDE0;
@@ -106,13 +106,13 @@
 label {
   color: #DADDE0;
   font-size: 14px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   ;
   line-height: 16px;
 }
 
 .customer-info {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   line-height: 19px;
 }
@@ -123,7 +123,7 @@ label {
 
 .wordWrap {
   font-size: 30px;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -207,7 +207,7 @@ label {
 
 //     width: 111px;
 //     height: 16px;  
-//     font-family: var(--work-sans-regular);
+//     font-family: var(--application-primary-font-regular);
 //     font-style: normal;
 //     font-weight: 400;
 //     font-size: 14px;
@@ -226,7 +226,7 @@ label {
 //     width: 148px;
 //     height: 19px;
 
-//     font-family: var(--work-sans-medium);
+//     font-family: var(--application-primary-font-medium);
 //     font-style: normal;
 //     font-weight: 500;
 //     font-size: 16px;
@@ -431,7 +431,7 @@ label {
 
 .upload-button,
 .view-files-button {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 
@@ -513,7 +513,7 @@ label {
     flex: 2;
     justify-content: start;
     color: #FFFFFF;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-style: normal;
     font-weight: 700;
     font-size: 16px;

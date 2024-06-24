@@ -41,7 +41,7 @@
     .trip-title {
       padding-left: 25px;
       padding-bottom: 20px;
-      font-family: var(--work-sans-bold);
+      font-family: var(--application-primary-font-bold);
       font-size: 20px;
       color: #fff;
       text-transform: uppercase;
@@ -60,14 +60,14 @@
       border: 0.5px solid #8080805c;
 
       span {
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-size: 14px;
         color: #fff;
         opacity: 0.5;
       }
 
       p {
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-size: 17px;
         color: #fff;
       }

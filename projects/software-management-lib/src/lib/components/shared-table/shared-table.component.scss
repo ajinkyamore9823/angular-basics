@@ -15,7 +15,7 @@
 //   border: 1px solid #7B7B7B;
 //   border-radius: 8px;
 //   font-size: 16px;
-//   font-family: var(--work-sans-regular);
+//   font-family: var(--application-primary-font-regular);
 
 //   &:focus {
 //     background-color: transparent;
@@ -49,7 +49,7 @@
 //   label {
 //     color: #BBBDC0;
 //     font-size: 14px;
-//     font-family: var(--work-sans-regular);
+//     font-family: var(--application-primary-font-regular);
 //     letter-spacing: 0;
 //     line-height: 16px;
 
@@ -96,7 +96,7 @@
 //   border: 1.5px solid #6A7987;
 // }
 // ::ng-deep button.mat-menu-item{
-//   font-family: var(--work-sans-regular);
+//   font-family: var(--application-primary-font-regular);
 //   font-size: 16px;
 // }
 .row-vc-1 {
@@ -124,7 +124,7 @@
 
 .version-no {
     color: #FFFFFF;
-    font-family: var(--work-sans-bold);
+    font-family: var(--application-primary-font-bold);
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 0;
