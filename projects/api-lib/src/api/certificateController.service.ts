@@ -26,6 +26,8 @@ import { RootRequestDTO } from '../model/rootRequestDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS }   from '../variables';
 import { Configuration } from '../configuration';
+import { CountryDTO } from '../model/countryDTO';
+import { StateDTO } from '../model/stateDTO';
 
 
 @Injectable()
@@ -523,5 +525,128 @@ export class CertificateControllerService {
             }
         );
     }
+ 
+     /**
+      * API to get all cities in a state of a country
+      * 
+      * @param country country
+      * @param state state
+      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+      * @param reportProgress flag to report request and response progress.
+      */
+     public getAllCitiesInStateUsingGET(country: string, state: string, observe?: 'body', reportProgress?: boolean): Observable<Array<string>>;
+     public getAllCitiesInStateUsingGET(country: string, state: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<string>>>;
+     public getAllCitiesInStateUsingGET(country: string, state: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<string>>>;
+     public getAllCitiesInStateUsingGET(country: string, state: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (country === null || country === undefined) {
+             throw new Error('Required parameter country was null or undefined when calling getAllCitiesInStateUsingGET.');
+         }
+ 
+         if (state === null || state === undefined) {
+             throw new Error('Required parameter state was null or undefined when calling getAllCitiesInStateUsingGET.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<Array<string>>(`${this.basePath}/api/v1/certificate/${encodeURIComponent(String(country))}/${encodeURIComponent(String(state))}`,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+ 
+     /**
+      * API to get all countries with respective iso2 codes
+      * 
+      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+      * @param reportProgress flag to report request and response progress.
+      */
+     public getAllCountriesUsingGET(observe?: 'body', reportProgress?: boolean): Observable<Array<CountryDTO>>;
+     public getAllCountriesUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CountryDTO>>>;
+     public getAllCountriesUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CountryDTO>>>;
+     public getAllCountriesUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<Array<CountryDTO>>(`${this.basePath}/api/v1/certificate/country`,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+ 
+     /**
+      * API to get the states in a particular country
+      * 
+      * @param country country
+      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+      * @param reportProgress flag to report request and response progress.
+      */
+     public getAllStatesInCountryUsingGET(country: string, observe?: 'body', reportProgress?: boolean): Observable<Array<StateDTO>>;
+     public getAllStatesInCountryUsingGET(country: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<StateDTO>>>;
+     public getAllStatesInCountryUsingGET(country: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<StateDTO>>>;
+     public getAllStatesInCountryUsingGET(country: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (country === null || country === undefined) {
+             throw new Error('Required parameter country was null or undefined when calling getAllStatesInCountryUsingGET.');
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<Array<StateDTO>>(`${this.basePath}/api/v1/certificate/state/${encodeURIComponent(String(country))}`,
+             {
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
 
 }

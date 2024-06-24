@@ -41,47 +41,75 @@
         <div class="row-div  m-24">
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">Country <span class="astriks-color">*</span></label>
-                <!-- <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="country" [options]="countries" 
-                [key]="'countryName'" (afterSelected)="afterSelectingCountry($event)" [value]="selectedCountry">
-                </app-select-search> -->
-                <mat-form-field class="driver-dropdown-form-field">
-                    <mat-select (selectionChange)="onCountrySelect($event)" panelClass="dropdown-with-search" formControlName="countryName"
+                <mat-form-field class="filter-dropdown-form-field" [floatLabel]="'never'">
+                    <mat-label>Select</mat-label>
+                    <mat-select (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search" formControlName="countryName"
                       #singleSelect [value]="selectedCountryName" (closed)="onClose()" >
-  
-                      <!-- <mat-select-trigger>hh{{selectedCountry}}</mat-select-trigger> -->
-  
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
-                          [(ngModel)]="selectedCountry" (keyup)="filterDriver($event.target.value)"
+                          [(ngModel)]="countrySearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllCountries($event.target.value)"
                           (keydown)="$event.stopPropagation()">
                         <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-                      </div>
-  
-    
-                      <mat-option *ngIf="!countries.length" [disabled]="true"> No Driver Found </mat-option>
-  
-                      <mat-option *ngFor="let driver of countries" [value]="driver.countryName">
-                        <div class="driver-dropdown-options">
-                          <div class="option-name-class">
-                           {{driver.countryName}}
-                          </div>
-                        </div>
+                      </div>    
+                      <mat-option *ngIf="!countries.length" [disabled]="true"> No Country Found </mat-option>
+                      <mat-option *ngFor="let item of countries" [value]="item.countryName">
+                            <div class="option-name-class">
+                              <span *ngIf="item.countryName == selectedCountryName">
+                                <img src="assets/img/trip_selected_driver.png" alt="">
+                              </span>
+                              {{item.countryName}}
+                            </div>
                       </mat-option>
-  
                     </mat-select>
                   </mat-form-field>
             </div>
             <div class="kamp-input-box col-4 flex-css">
                 <label class="kamp-input-label">State <span class="astriks-color">*</span></label>
-                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="state" [options]="states" 
-                    [key]="'stateName'" (afterSelected)="afterSelectingState($event)" [value]="selectedState">
-                </app-select-search>
+                <mat-form-field class="filter-dropdown-form-field" [floatLabel]="'never'">
+                    <mat-label>Select</mat-label>
+                    <mat-select (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search" formControlName="stateName"
+                      #singleSelect [value]="selectedStateName" (closed)="onClose()" >
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="stateSearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllStates($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>    
+                      <mat-option *ngIf="!states.length" [disabled]="true"> No State Found </mat-option>
+                      <mat-option *ngFor="let item of states" [value]="item.stateName">
+                        <div class="option-name-class">
+                            <span *ngIf="item.stateName == selectedStateName">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item.stateName}}
+                        </div>   
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
             </div>
             <div class="kamp-input-box col-4 flex-css">
-                <label class="kamp-input-label">City <span class="astriks-color">*</span></label>
-                <app-select-search [isSelectAll]="false" [isSearch]="true" [isCheckbox]="false" id="city" [options]="cities" 
-                    [key]="'cityName'" (afterSelected)="afterSelectingCity($event)" [value]="selectedCity">
-                </app-select-search>
+                <label class="kamp-input-label">Locality <span class="astriks-color">*</span></label>
+                <mat-form-field class="filter-dropdown-form-field" [floatLabel]="'never'">
+                    <mat-label>Select</mat-label>
+                    <mat-select (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search" formControlName="cityName"
+                      #singleSelect [value]="selectedCityName" (closed)="onClose()" >
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="citySearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllCities($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>    
+                      <mat-option *ngIf="!cities.length" [disabled]="true"> No City Found </mat-option>
+                      <mat-option *ngFor="let item of cities" [value]="item">
+                        <div class="option-name-class">
+                            <span *ngIf="item == selectedCityName">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item}}
+                        </div> 
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
             </div>
         </div>
         <div class="kamp-input-box m-24">

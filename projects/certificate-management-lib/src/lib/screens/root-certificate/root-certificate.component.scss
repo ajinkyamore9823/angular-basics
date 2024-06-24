@@ -60,3 +60,12 @@ input[type=number] {
 .driver-dropdown-form-field {
     height: 45px;
 }
+
+.mat-option {
+    font-family: 'Work Sans';   
+    font-size: 16px;
+    padding: 0 40px;
+}
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    padding: 0px 40px 0px 10px;
+}
