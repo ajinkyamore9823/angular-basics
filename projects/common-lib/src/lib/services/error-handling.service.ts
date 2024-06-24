@@ -148,7 +148,7 @@ export class ErrorHandlingService {
       }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
         returnValue.getErrorMsg = 'Must starts & ends with Alphabets,Space are allowed';
       }else if(pattern.requiredPattern === noSpaceAtStart){
-        returnValue.getErrorMsg = 'Please ensure the string does not start or end with spaces.';
+        returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
       }
     } else {
       returnValue.getErrorMsg = '';
