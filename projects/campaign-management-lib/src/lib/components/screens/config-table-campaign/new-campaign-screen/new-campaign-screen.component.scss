@@ -4,7 +4,7 @@
 
 .select-package-message {
   color: #bbbdc0;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;  
@@ -60,7 +60,7 @@
 
 .dropdown-section-label {
   color: #ffffff;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -74,7 +74,7 @@
 
 .dropdown-section-second-label {
   color: #7b7b7b;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0;
 }
@@ -133,7 +133,7 @@
 
 .menu-container1-inner {
   font:300 16px / 20px ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .menu-option-wrapper1 {
@@ -147,7 +147,7 @@
   margin-left: 4px;
   word-spacing: -0.5px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   opacity: 0.5;
 }
 
@@ -156,7 +156,7 @@
   position: relative;
   top: 29px;
   left: 50px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
@@ -168,7 +168,7 @@
   margin-right: 5px;
   padding-top: 29px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   display: inline-flex;
 }
 
@@ -179,7 +179,7 @@
   padding-top: 29px;
   padding-bottom: 24px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .filter-btn {
@@ -194,7 +194,7 @@
   padding-top: 29px; 
   padding-bottom: 24px; 
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .filter-select-dropdown6 {
@@ -204,7 +204,7 @@
   padding-top: 29px; 
   padding-bottom: 24px; 
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .toolbar-filler1 {
@@ -232,7 +232,7 @@
 .sort-by-app-dropdown {
   display: block;
   float: right;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   margin-right: 5px;
   margin-left: 47%;
   height: 32px;
@@ -266,7 +266,7 @@
 }
 
 .msg-area-body {
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-size: 18px;
   width: 35%;
   margin: 0px auto;

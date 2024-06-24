@@ -23,7 +23,7 @@
   align-content: center;
   height: 50px;
   padding-left: 30px;
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
   font-size: 15px;
   line-height: 22px;
@@ -61,7 +61,7 @@
 }
 
 div,p,label,h3,button,span{
-  font-family: var(--work-sans-regular) !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 label {
   font-style: normal;

@@ -91,7 +91,7 @@
 }
 
 * {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .fix-screen-height {
@@ -196,7 +196,7 @@
 
   .page-size-title {
     font-size: 14px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;
     margin-right: 10px;
   }
@@ -212,7 +212,7 @@
 
   .selected-span-text {
     color: #FFF;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 1.5rem;
     font-style: normal;
     line-height: 1.875rem;
@@ -265,7 +265,7 @@
 }
 
 .filter-heading {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 1rem;
   font-style: normal;
   line-height: 1.5rem;
@@ -284,7 +284,7 @@
 .filter-car-type-heading {
   margin-bottom: 4px;
   margin-top: 30px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 1rem;
   font-style: normal;
 }
@@ -378,7 +378,7 @@ input:disabled,
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  // font-family: var(--work-sans-regular);
+  // font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -394,7 +394,7 @@ input:disabled,
 
 .btn-find-car {
   color: var(--primary-button-text-color);
-  font-family: var(--work-sans-medium) !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -409,7 +409,7 @@ input:disabled,
 
 .btn-view-car {
   color: var(--secondary-button-with-border-text-color);
-  font-family: var(--work-sans-medium) !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -620,7 +620,7 @@ input:disabled,
     color: #FFFFFF;
     border-radius: 8px;
     border-left: 5px solid #15CB35;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     max-width: 600px;
 
     .card-top-row {
@@ -631,7 +631,7 @@ input:disabled,
 
       .model-name {
         font-size: 1rem;
-        font-family: var(--work-sans-bold);
+        font-family: var(--application-primary-font-bold);
         line-height: 1.5rem;
       }
 

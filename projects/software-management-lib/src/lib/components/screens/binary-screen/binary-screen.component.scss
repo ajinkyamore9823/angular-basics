@@ -15,7 +15,7 @@ input:disabled,
   color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 
   &:focus {
     background-color: var(--input-background);
@@ -51,7 +51,7 @@ input:disabled,
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
 
   }
 }
@@ -97,7 +97,7 @@ input:disabled,
 }
 
 ::ng-deep button.mat-menu-item {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 

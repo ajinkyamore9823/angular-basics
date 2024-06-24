@@ -67,7 +67,7 @@
   }
 
   .text-span {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -581,7 +581,7 @@ textarea::placeholder {
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -777,7 +777,7 @@ textarea::placeholder {
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-size: 14px;
   text-transform: uppercase;
   opacity: 0.5;
@@ -887,7 +887,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 
 .mat-checkbox-label {
   font-size: 16px !important;
-  font-family: var(--work-sans-regular) !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 input[type=checkbox]:checked {
@@ -1025,7 +1025,7 @@ ngb-popover-window {
     line-height: 15px;
     text-transform: uppercase;
     opacity: 0.5;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
   }
 
   .mat-cell {
@@ -1034,7 +1034,7 @@ ngb-popover-window {
   }
 
   .row-container-2 {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;

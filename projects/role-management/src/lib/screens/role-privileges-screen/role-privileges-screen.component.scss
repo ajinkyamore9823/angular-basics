@@ -16,7 +16,7 @@
 .dispalye-role-name {
   font-size: 16px;
   line-height: 21px;
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   display: flex;
   background-color: var(--application-content-section-header-background);;
   padding-left: 5%;
@@ -84,7 +84,7 @@
 }
 
 .name-css {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   font-weight: 700;
   line-height: 20px;
@@ -92,7 +92,7 @@
 }
 
 .desc-css {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   font-weight: 400;
   line-height: 17px;

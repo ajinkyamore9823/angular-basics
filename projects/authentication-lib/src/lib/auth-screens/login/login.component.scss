@@ -29,7 +29,7 @@
 
         img {
             width: 100%;
-            font-family: var(--work-sans-medium);
+            font-family: var(--application-primary-font-medium);
         }
 
         hr {
@@ -48,7 +48,7 @@
             color: var(--primary-dark);
             font-size: 20px;
             line-height: 30px;
-            font-family: var(--work-sans-bold);
+            font-family: var(--application-primary-font-bold);
             text-align: right;
             margin-top: 0.5em;
         }
@@ -64,7 +64,7 @@
     height: 51px;
     width: 157px;
     color: #F7A700;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-size: 30px;
     font-weight: 400;
     letter-spacing: 0.05em;
@@ -76,14 +76,14 @@
     height: 16px;
     width: 206px;
     color: #FFFFFF;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
 }
 
 label {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -106,7 +106,7 @@ label {
     height: 41px;
     // width: 120%;
     border-radius: 8px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -171,7 +171,7 @@ label {
     letter-spacing: 1px;
     line-height: 16px;
     opacity: 0.75;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
 }
 
 a#forgot {
@@ -179,7 +179,7 @@ a#forgot {
     text-align: right;
     cursor: pointer;
 
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -188,7 +188,7 @@ a#forgot {
 
 .submit-button {
     width: 100%;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 1.33px;
@@ -199,7 +199,7 @@ a#forgot {
 
 .sso-button {
     width: 100%;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 1.33px;
@@ -221,7 +221,7 @@ span#signin-span {
     display: inline-flex;
     justify-content: center;
     flex-basis: 100%;
-    font-family: var(--work-sans-medium);
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
 }
 
@@ -234,7 +234,7 @@ span#loader-signin {
 .login-error-msg {
     height: 14px;
     color: #DE350B;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-size: 12px;
     letter-spacing: 0;
     line-height: 14px;
@@ -242,7 +242,7 @@ span#loader-signin {
 }
 
 .logo-label {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-size: 18px;
     font-weight: 600;
@@ -265,7 +265,7 @@ span#loader-signin {
 }
 
 .sso-btn-text {
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -288,7 +288,7 @@ span#loader-signin {
         height: 51px;
         width: 157px;
         color: #F7A700;
-        font-family: var(--work-sans-medium);
+        font-family: var(--application-primary-font-medium);
         font-size: 39px;
         font-weight: 500;
         letter-spacing: 0;
@@ -316,7 +316,7 @@ span#loader-signin {
                 font-size: 20px;
                 font-weight: bold;
                 line-height: 26px;
-                font-family: var(--work-sans-bold);
+                font-family: var(--application-primary-font-bold);
             }
         }
     }
@@ -325,7 +325,7 @@ span#loader-signin {
         height: 16px;
         width: 206px;
         color: #FFFFFF;
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-size: 14px;
         letter-spacing: 0;
         line-height: 16px;

@@ -135,7 +135,7 @@
     }
 
     .menu-container-inner-div {
-      font: 300 16px / 20px var(--work-sans-regular);
+      font: 300 16px / 20px var(--application-primary-font-regular);
     }
 
     .menu-option-wrapper {
@@ -148,7 +148,7 @@
       margin-top: 7px;
       margin-left: 4px;
       word-spacing: -0.5px;
-      font: 300 16px / 20px var(--work-sans-regular);
+      font: 300 16px / 20px var(--application-primary-font-regular);
       opacity: 0.5;
     }
 
@@ -158,7 +158,7 @@
       top: 29px;
       left: 20px;
       font-size: 16px;
-      font-family: var(--work-sans-regular);
+      font-family: var(--application-primary-font-regular);
       border: 1px solid var(--primary-button-border-color);
       border-radius: 8px;
     }
@@ -240,7 +240,7 @@
     }
 
     .no-device-view-desc {
-      font-family: var(--work-sans-bold);
+      font-family: var(--application-primary-font-bold);
       font-size: 18px;
       width: 35%;
       margin: 0px auto;

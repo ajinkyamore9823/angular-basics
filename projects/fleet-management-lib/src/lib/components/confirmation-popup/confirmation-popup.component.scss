@@ -15,14 +15,14 @@
 
     h2 {
         margin: 0 0 10px;
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-style: normal;
         font-size: 20px;
         line-height: 40px;
     }
 
     .message {
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-style: normal;
         font-size: 20px;
         line-height: 23px;
@@ -30,7 +30,7 @@
 
     .sub-text {
         padding-top: 35px;
-        font-family: var(--work-sans-regular);
+        font-family: var(--application-primary-font-regular);
         font-style: normal;
         font-size: 16px;
         line-height: 19px;
@@ -51,13 +51,13 @@
 
 .label {
     font-size: 12px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
     color: #BBBDC0;
 }
 
 .label-text {
     font-size: 14px;
-    font-family: var(--work-sans-regular);
+    font-family: var(--application-primary-font-regular);
 }
 
 .divider {

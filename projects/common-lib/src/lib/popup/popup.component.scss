@@ -4,13 +4,13 @@
   color: var(--application-primary-color);
   margin-bottom: 10px;
   font-size: 20px;
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
 }
 
 .popup-description {
   font-size: 14px;
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 // .x-icon-wrapper {
@@ -160,19 +160,19 @@ select>option {
 
 
 .error-title {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   color: #DF1E16;
 }
 
 .success-title {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   color: #F7A700;
 }
 
 .regular-title {
-  font-family: var(--work-sans-bold);
+  font-family: var(--application-primary-font-bold);
   font-size: 16px;
   color: white
 }
@@ -203,13 +203,13 @@ select>option {
 }
 
 .span-content {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .small-content {
   color: #2695DF;
   font-size: 9px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .w-100 {

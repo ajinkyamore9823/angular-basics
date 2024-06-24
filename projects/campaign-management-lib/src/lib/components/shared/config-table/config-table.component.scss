@@ -9,7 +9,7 @@
 
 .mat-header-cell-wrapper {
   //color: var(--application-table-header-text-color);
-  font-family: var(--work-sans-medium) !important;
+  font-family: var(--application-primary-font-medium) !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
@@ -332,7 +332,7 @@ tr.example-detail-row {
 
 .td-cell {
   flex: 1;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 

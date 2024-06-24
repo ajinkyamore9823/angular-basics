@@ -25,7 +25,7 @@
   height: 9px;
   width: 26px;
   color: #4C555C;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 8px;
   letter-spacing: 0;
   line-height: 9px;
@@ -38,7 +38,7 @@ input:disabled,
   color: #FFF;
   border: 1px solid var(--input-border);
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 
   &:focus {
     background-color: var(--input-background);
@@ -198,11 +198,11 @@ table {
 }
 
 .label-1 {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .sm-2 {
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .sm-3 {
@@ -233,7 +233,7 @@ table {
 
 .row-5 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -249,7 +249,7 @@ table {
 
 .div-card1 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -258,7 +258,7 @@ table {
 .ps-1 {
   color: #7B7B7B;
   ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -274,7 +274,7 @@ table {
 
 .div-card3 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -283,7 +283,7 @@ table {
 .ps-2 {
   color: #7B7B7B;
   ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -299,7 +299,7 @@ table {
 
 .div-card4 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -308,7 +308,7 @@ table {
 .ps-3 {
   color: #7B7B7B;
   ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -324,7 +324,7 @@ table {
 
 .div-card6 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -333,7 +333,7 @@ table {
 .ps-4 {
   color: #7B7B7B;
   ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -349,7 +349,7 @@ table {
 
 .row-div2 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -357,7 +357,7 @@ table {
 
 .pa-1 {
   color: #7B7B7B;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -373,7 +373,7 @@ table {
 
 .div-card9 {
   color: #FFFFFF;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -382,7 +382,7 @@ table {
 .pa-2 {
   color: #7B7B7B;
   ;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -433,7 +433,7 @@ table {
   margin-right: 5px;
   padding-top: 29px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .col-3 {
@@ -455,7 +455,7 @@ table {
 }
 
 .container-1 {
-  font: 300 16px / 20px var(--work-sans-regular);
+  font: 300 16px / 20px var(--application-primary-font-regular);
 }
 
 .option-wrapper-1 {
@@ -468,7 +468,7 @@ table {
   margin-top: 7px;
   margin-left: 4px;
   word-spacing: -0.5px;
-  font: 300 16px / 20px f var(--work-sans-regular);
+  font: 300 16px / 20px f var(--application-primary-font-regular);
   opacity: 0.5;
 }
 
@@ -478,7 +478,7 @@ table {
   top: 29px;
   left: 50px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
@@ -490,7 +490,7 @@ table {
   padding-top: 29px;
   padding-bottom: 24px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .md-btn-2 {
@@ -505,7 +505,7 @@ table {
   padding-top: 29px;
   padding-bottom: 24px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .select-search {
@@ -515,7 +515,7 @@ table {
   padding-top: 29px;
   padding-bottom: 24px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
 }
 
 .span-2 {
@@ -547,7 +547,7 @@ table {
   width: 25%;
   margin-top: 10px;
   font-size: 16px;
-  font-family: var(--work-sans-regular);
+  font-family: var(--application-primary-font-regular);
   margin-left: 47%;
   height: 32px;
   width: 120px;
@@ -566,7 +566,7 @@ table {
 }
 
 .container-5 {
-  font-family: var(--work-sans-medium);
+  font-family: var(--application-primary-font-medium);
   font-size: 18px;
   width: 35%;
   margin: 0px auto;
