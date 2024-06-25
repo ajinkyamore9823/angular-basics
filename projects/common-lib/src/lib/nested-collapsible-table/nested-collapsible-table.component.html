@@ -1,18 +1,18 @@
-<mat-table *ngIf="forSoftware; else notForSoftware" #table id="parentTable" [dataSource]="dataSource"
-   class="mat-table-class" multiTemplateDataRows>
+<div class="kamp-mat-table">
+<mat-table *ngIf="forSoftware; else notForSoftware" #table [dataSource]="dataSource" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-class" >
+      <mat-header-cell *matHeaderCellDef>
         {{ column }}
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="mat-cell-class" >
-        <div class="div-cell">{{element[column]}}</div>
+      <mat-cell *matCellDef="let element">
+        <div class="row-container-2">{{element[column]}}</div>
       </mat-cell>
     </div>
     <ng-template #showE>
-      <mat-header-cell *matHeaderCellDef class="fx-5"></mat-header-cell>
-      <mat-cell *matCellDef="let element" class="fx-5">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let element">
         <div *ngIf="expandedElement != element" class="expand_btn">
           <mat-icon>expand_more</mat-icon>
         </div>
@@ -24,7 +24,7 @@
   </ng-container>
 
   <ng-container matColumnDef="expandedDetail">
-    <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length" class="mat-cell-1">
+    <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length">
       <div class="example-element-detail element-details" *ngIf="element?.submanifest?.length"
         [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
@@ -33,9 +33,9 @@
               <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
               <mat-cell *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
             </ng-container>
-            <mat-header-row class="mat-row-header-class" 
+            <mat-header-row 
               *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
-            <mat-row class="mat-row-class" 
+            <mat-row
               *matRowDef="let row; columns: innerDisplayedColumns;"></mat-row>
           </mat-table>
         </div>
@@ -43,33 +43,32 @@
     </mat-cell>
   </ng-container>
 
-  <mat-header-row class="mat-header-row-class"
+  <mat-header-row
     *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; let i = dataIndex; columns: displayedColumns;" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === element" (click)="toggleRow(element, i)">
   </mat-row>
   <mat-row *matRowDef="let row; columns: ['expandedDetail']"
-    [ngStyle]="{'display': expandedElement === row ? 'block' : 'none'}" class="example-detail-row">
+    [ngStyle]="{'display': expandedElement === row ? 'block' : 'none'}">
   </mat-row>
 
 </mat-table>
 
 <ng-template #notForSoftware>
-  <mat-table class="mt-500" #table id="parentTable" [dataSource]="dataSource" 
+  <mat-table #table [dataSource]="dataSource" 
     multiTemplateDataRows>
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
-        <mat-header-cell *matHeaderCellDef
-          class="mat-header-cell-wrapper mat-cell-header-wrapper">
+        <mat-header-cell *matHeaderCellDef>
           {{ column | uppercase }}
         </mat-header-cell>
-        <mat-cell *matCellDef="let element" title="{{ element[column] }}" class="custom-cell">
-          <div class="div-col-20"  *ngIf="column !== ' '">{{ element[column]}} </div>
+        <mat-cell *matCellDef="let element" title="{{ element[column] }}">
+          <div class="row-container-2"  *ngIf="column !== ' '">{{ element[column]}} </div>
           <mat-icon *ngIf="isdownload == true && column === ' '"  cursor="pointer" (click)="callParent(element)">download</mat-icon>
         </mat-cell>
       </div>
       <ng-template #showE>
-        <mat-header-cell *matHeaderCellDef class="fx-5" ></mat-header-cell>
+        <mat-header-cell *matHeaderCellDef></mat-header-cell>
         <mat-cell *matCellDef="let element">
           <div *ngIf="expandedElement != element" class="page-item">
             <mat-icon>expand_more</mat-icon>
@@ -84,17 +83,17 @@
     <!-- Expandable Table -->
     <ng-container matColumnDef="expandedDetail">
       <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" >
-        <div  class="p-2 example-element-detail div-expandable-100" 
+        <div 
           *ngIf="element?.children?.length > 0;else showElse"
           [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
               <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                <mat-header-cell class="mat-header-class-cell" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
-                <mat-cell class="mat-cell-class-1"  *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
+                <mat-cell  *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
               </ng-container>
-              <mat-header-row class="mat-header-row-cs"  *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
-              <mat-row class="row-class"
+              <mat-header-row *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
+              <mat-row
                 *matRowDef="let row; columns: innerDisplayedColumns;"></mat-row>
             </mat-table>
           </div>
@@ -110,13 +109,14 @@
     
     </ng-container>
 
-    <mat-header-row class="mat-row-100"
+    <mat-header-row
       *matHeaderRowDef="displayedColumns"></mat-header-row>
     <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
       [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
     </mat-row>
     <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
-      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" [class.having-child]="true" class="example-detail-row">
+      [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" [class.having-child]="true">
     </mat-row>
   </mat-table>
 </ng-template>
+</div>

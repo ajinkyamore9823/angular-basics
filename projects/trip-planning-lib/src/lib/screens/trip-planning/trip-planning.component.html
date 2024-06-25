@@ -72,9 +72,9 @@
                     </small>
                   </div>  
 
-                  <div class="col-3 date-div">
-                    <div class="flex-row">
-                      <label class="row-title">Start Route Date & Time <span class="required-fields">*</span></label>
+                  <div class="date-div">
+                    <div class="kamp-input-box">
+                      <label class="kamp-input-label">Start Route Date & Time <span class="required-fields">*</span></label>
 
                       <div class="shadow-none kamp-input date-input" (click)="showFromCalendar()">
                         <div>
@@ -98,9 +98,9 @@
                     </div>
                   </div>
 
-                  <div class="col-3 date-div">
-                    <div class="flex-row">
-                      <label class="row-title">End Route Date & Time <span class="required-fields">*</span></label>
+                  <div class="date-div">
+                    <div class="kamp-input-box">
+                      <label class="kamp-input-label">End Route Date & Time <span class="required-fields">*</span></label>
 
                       <div class="shadow-none kamp-input date-input" (click)="showFromCalendarForReturn()">
                         <div>
@@ -374,23 +374,17 @@
 
                     <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                        <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                        <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
-                          {{row.make}} {{value}}
                         </mat-checkbox>
 
                       </ng-template>
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false"
-                      [sortable]="false">
-                      <!-- <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                        <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
-                          [checked]="selectedVins.includes(row.vin)">
-                          {{row.make}} {{value}}
-                        </mat-checkbox>
-
-                      </ng-template> -->
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false" [sortable]="false">
+                      <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        {{row.make}} {{value}}
+                      </ng-template>
                     </ngx-datatable-column>
 
                     <ngx-datatable-column prop="registrationNumber" name="registration Number" [draggable]="false"

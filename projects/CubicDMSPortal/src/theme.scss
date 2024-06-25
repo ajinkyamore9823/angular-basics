@@ -52,7 +52,6 @@
   // //--background-tertiary-shadow:
 
   // /* font */
-  // --font-family-default: 'Roboto', sans-serif;
   // --font-weight-regular: 400;
   // --font-weight-medium: 500;
   // --font-weight-light: 300;
@@ -60,63 +59,21 @@
   // --font-size-16: 16px;
 }
 
-@font-face {
-  font-family: 'Helvetica Neue Bold';
-  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
+@font-face{
+  font-family: 'work sans';
+  src: url('assets/fonts/WorkSans-Regular.ttf') format('truetype');
 }
 
-@font-face {
-  font-family: 'Helvetica Neue Medium';
-  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+@font-face{
+  font-family: 'work sans medium';
+  src: url('assets/fonts/WorkSans-Medium.ttf') format('truetype');
 }
 
-@font-face {
-  font-family: 'Helvetica Neue';
-  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
+@font-face{
+  font-family: 'work sans bold';
+  src: url('assets/fonts/WorkSans-Bold.ttf') format('truetype');
 }
 
-body {
-  background: var(--background-default);
-  color: var(--foreground-default);
-  font-weight: var(--font-weight-regular);
-  font-size: var(--font-size-14);
-}
-
-h1, h2, h3, h4, h5, h6{
-  font-family: 'Helvetica Neue Bold';
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-family-default);
-}
-
-@font-face {
-  font-family: 'Helvetica Neue Bold';
-  src: url('assets/fonts/Helvetica-Neue-Bold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Helvetica Neue Medium';
-  src: url('assets/fonts/Helvetica-Neue.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Roboto';
-  src: url('assets/fonts/Roboto-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Roboto Regular';
-  src: url('assets/fonts/Roboto-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Roboto Bold';
-  src: url('assets/fonts/Roboto-Bold.ttf') format('truetype');
-}
 
 body {
   background: var(--background-default);
@@ -126,23 +83,20 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6{
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
 }
 
 p,  small, input, select, option {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-family-default);
+  font-family: var(--font-family-default) !important;
 }
 
-::ng-deep .mat-checkbox-frame{
-  border-radius: 2px !important;
-}
 
 
 *::-webkit-scrollbar {

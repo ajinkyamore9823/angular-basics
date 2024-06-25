@@ -114,7 +114,7 @@
 
 .name-label {
   margin: 0;
-  font-family: 'Roboto Bold';
+  font-family: var(--application-primary-font-bold);
   line-height: 1.1em;
   word-break: break-all;
 }

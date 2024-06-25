@@ -57,14 +57,12 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   cancleClicked() {
     this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
+
   validate() {
     this.missedFields = [];
-    this.newRoleForm.markAllAsTouched();
-    if (this.getVal('roleInput').length === 0) {
-      return false;
-    }
-    if (this.getVal('selectedDashboardForm').length === 0) {
-      return false;
+    if (!this.newRoleForm.valid) {
+      this.newRoleForm.markAllAsTouched();
+      return false
     }
     return true;
   }
@@ -80,7 +78,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
   createRole() {
     if (!this.validate()) {
-      this.intercom.showToaster('Please fill missing details', `Please fill information for Role Name `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster('Please fill missing details', `Please fill all required information.`, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -163,7 +161,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     });
 
     this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      roleInput: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
       selectedDashboardForm: new FormControl(null, Validators.required),
       selectedRoleInput: new FormControl(null)
     });

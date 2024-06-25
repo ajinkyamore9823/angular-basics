@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from "common-lib";
+import { CertificateControllerService } from 'api-lib';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -11,64 +12,27 @@ export class RootCertificateComponent implements OnInit {
 
   dataUploadForm: FormGroup;
   year: number;
-  public driverSearchText;
-  countries = [
-    {
-      countryName: 'India'
-    },
-    {
-      countryName: 'UK'
-    },
-    {
-      countryName: 'Germany'
-    },
-    {
-      countryName: 'Japan'
-    },
-  ];
-  allCountry=[];
-  selectedCountry="";
-  states = [
-    {
-      stateName: 'Maharashtra'
-    },
-    {
-      stateName: 'Gujrat'
-    },
-    {
-      stateName: 'Andhra Pradesh'
-    },
-    {
-      stateName: 'Karnataka'
-    },
-  ];
-  selectedState: string;
-  cities = [
-    {
-      cityName: 'Mumbai'
-    },
-    {
-      cityName: 'Pune'
-    },
-    {
-      cityName: 'Nagpur'
-    },
-    {
-      cityName: 'Nashik'
-    },
-  ];
-  selectedCity:string;
-  countryNam=[];
+  countries = [];
+  states = [];
+  cities = [];
+  filterCountries = [];
+  filterStates = [];
+  filterCities = [];
+  countrySearchText;
+  stateSearchText;
+  citySearchText;
+  selectedCityName: any;
   selectedCountryName: any;
+  selectedStateName: any;
 
   constructor(
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
-
+    private certificateService: CertificateControllerService,
   ) { }
 
   ngOnInit(): void {
-    this.allCountry=this.countries
+    this.getCountries();
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
       this.updateDays(value);
@@ -77,14 +41,16 @@ export class RootCertificateComponent implements OnInit {
 
   createForm() {
     this.dataUploadForm = this.formBuilder.group({
-      rootName: ["", [Validators.required,Validators.pattern(/^[a-zA-Z0-9-]+$/),
+      rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
-      organizationName: ["", [Validators.required,Validators.pattern(/^[a-zA-Z0-9-]+$/),
+      organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
-      year : [1],
+      year: [1],
       days: ['365 days'],
-      countryName:[''],
-      prefixName: ["", [Validators.required,Validators.minLength(3), Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-.]+$/)]],
+      countryName: ['', [Validators.required]],
+      stateName: ['', [Validators.required]],
+      cityName: ['', [Validators.required]],
+      prefixName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-.]+$/)]],
     });
   }
 
@@ -94,7 +60,7 @@ export class RootCertificateComponent implements OnInit {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
     }
   }
-   
+
   onDecrement() {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear > 1) {
@@ -107,72 +73,63 @@ export class RootCertificateComponent implements OnInit {
     this.dataUploadForm.get('days').setValue(`${days} days`);
   }
 
+  getCountries() {
+    this.certificateService.getAllCountriesUsingGET().subscribe((resp) => {
+      this.countries = resp;
+      this.filterCountries = resp;
+    });
+  }
+
+  getStatesOfSelectedCountry() {
+    this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
+      this.states = resp;
+      this.filterStates = resp;
+    });
+  }
+
+  getCitiesOfSelectedState() {
+    this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
+      this.cities = resp;
+      this.filterCities = resp;
+    });
+  }
+
+  filterAllCountries(event) {
+    this.countries = this.filterCountries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  filterAllStates(event) {
+    this.states = this.filterStates.filter((ele: any) => ele.stateName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  filterAllCities(event) {
+    this.cities = this.filterCities.filter((ele: any) => ele.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  onClose() {
+    this.countries = this.filterCountries;
+    this.countrySearchText = '';
+    this.states = this.filterStates;
+    this.stateSearchText = '';
+    this.cities = this.filterCities;
+    this.citySearchText = '';
+  }
+
   afterSelectingCountry(event) {
-    console.log(event);
+    this.selectedCountryName = event.value;
+    this.getStatesOfSelectedCountry();
   }
 
   afterSelectingState(event) {
-    console.log(event);
+    this.selectedStateName = event.value;
+    this.getCitiesOfSelectedState();
   }
-  
+
   afterSelectingCity(event) {
-    console.log(event);
+    this.selectedCityName = event.value;
   }
 
   onGenerateClick() {
 
-  }
-  public onCountrySelect(event) {
-    console.log('event',event);
-    console.log('this.formGroup',this.dataUploadForm.value)
-    this.selectedCountryName=event.value.countryName
-  
-  }
-  public filterDriver(event) {
-    this.selectedCountry=event
-    if(event !=""){
-      this.countryNam = this.countries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
-      console.log(' this.countryNam', this.countryNam);
-      this.countries= this.countryNam;
-    } else {
-      this.countries= [
-        {
-          countryName: 'India'
-        },
-        {
-          countryName: 'UK'
-        },
-        {
-          countryName: 'Germany'
-        },
-        {
-          countryName: 'Japan'
-        },]
-    }
-    
-  }
-  public getLabelForDriver(row) {
-  }
-  public onClose() {
-    this.selectedCountry = '';
-    console.log('on close',this.selectedCountry);
-    this.countries= [
-      {
-        countryName: 'India'
-      },
-      {
-        countryName: 'UK'
-      },
-      {
-        countryName: 'Germany'
-      },
-      {
-        countryName: 'Japan'
-      },]
-  
-
-  }
-  public getValue(row) {
-    
   }
 }

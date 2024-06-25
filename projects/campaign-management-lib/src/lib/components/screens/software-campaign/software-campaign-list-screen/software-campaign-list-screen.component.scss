@@ -68,7 +68,7 @@
   align-items: center;
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;;
     margin-right: 10px;
   }
@@ -76,7 +76,7 @@
 .page-size-title {
   margin-right: 5px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 // ::ng-deep #parentTable>mat-row>mat-cell:last-child,
 // #parentTable>mat-header-row>mat-header-cell:last-child,
@@ -123,7 +123,7 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   border-radius: 8px;
   margin-right: 5px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-weight: bolder;
 }
 .total-packages {

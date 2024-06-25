@@ -57,6 +57,21 @@ input[type=number] {
     width: fit-content;
     margin-bottom: 16px;
 }
-.driver-dropdown-form-field {
-    height: 45px;
+
+.mat-option {
+    padding: 0 40px;
+}
+
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    padding: 0px 40px 0px 10px;
+}
+
+::ng-deep .root-dropdown {
+    font-size: 16px;
+
+    .mat-select-arrow {
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+    }
 }

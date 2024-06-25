@@ -89,9 +89,7 @@
 ::ng-deep .assigned-row {
   background-color: #383f47 !important;
 }
-.trip-planning-checkbox{
-  width: 100%;
-}
+
 .border-div {
   .body-wrap {
     .table-div {
@@ -121,15 +119,14 @@
   padding-bottom: 10px;
 }
 
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: var(--application-primary-color) !important;
-}
- 
-/* Apply background color to the checkbox's span wrapper when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: var(--application-primary-color) !important;
-}
+::ng-deep .trip-planning-checkbox {
 
-::ng-deep .mat-checkbox-checkmark-path {
-  stroke: black !important;
+  .mat-checkbox-inner-container{
+    margin-right: 2em !important;
+  }
+  
+  .mat-checkbox-label {
+    font-size: 1rem !important;
+    font-family: var(--application-primary-font-regular) !important;
+  }
 }

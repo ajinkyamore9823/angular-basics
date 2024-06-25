@@ -40,7 +40,7 @@
     justify-content: center;
     background-color: var(--scrollable-tab-background-color);
     font-size: 16px;
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
     color: var(--scrollable-tab-text-color);
     margin-left: 0 !important;
     border: none !important;
@@ -214,12 +214,12 @@
   //   content: none; /* Hide the line after the last step */
   // }
   .li-font {
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
   }
 
   .tab-class {
     font-size: 16px;
     padding: 0.5em 2em;
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
     color: var(--scrollable-tab-text-color)
   }

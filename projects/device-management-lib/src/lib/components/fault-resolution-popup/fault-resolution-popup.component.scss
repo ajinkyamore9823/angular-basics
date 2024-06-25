@@ -26,7 +26,7 @@
 
 .resolution-popup-class {
     padding: 30px 40px;
-    font-family: "Helvetica Neue";
+    font-family: var(--application-primary-font-regular);
     font-size: 15px;
 
     .popup-heading {

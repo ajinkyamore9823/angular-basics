@@ -61,7 +61,7 @@
   
   .pckg-label {
     margin-right: 10px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-weight: 400;
     font-size: 16px;
     line-height: 20px;
@@ -70,7 +70,7 @@
   }
   
   .pckg-span {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 700;
     font-size: 16px;

@@ -53,14 +53,16 @@
                 <div class="example-element-detail"
                   [@detailExpand]="innerElement == expandedElement2 ? 'expanded' : 'collapsed'">
                   <div class="example-element-description">
-                    <mat-table #innerTables [dataSource]="innerTableDataSource" class="inner-mat-table">
+                    <div class="kamp-mat-table">
+                    <mat-table #innerTables [dataSource]="innerTableDataSource">
                       <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
-                        <mat-header-cell class="mt-cl-class"  *matHeaderCellDef>{{ column }}</mat-header-cell>
-                        <mat-cell class="mt-cell-class"  *matCellDef="let innerRow">{{ innerRow[column] }}</mat-cell>
+                        <mat-header-cell  *matHeaderCellDef>{{ column }}</mat-header-cell>
+                        <mat-cell *matCellDef="let innerRow">{{ innerRow[column] }}</mat-cell>
                       </ng-container>
-                      <mat-header-row class="header-row-cl" *matHeaderRowDef="displayedColumns"></mat-header-row>
+                      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                       <mat-row *matRowDef="let innerRow; columns: displayedColumns;"></mat-row>
                     </mat-table>
+                    </div>
                     <h3 *ngIf="loadingData" class="p-1 px-5 al-c">
                       Please wait, currently fetching software campaign devices details from the server.
                     </h3>

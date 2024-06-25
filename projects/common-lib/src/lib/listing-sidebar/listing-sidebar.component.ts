@@ -336,7 +336,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     if (this.selectedModule === 'user-mgmt') {
       this.selectedUser = this.intercom.getPersist('selectedUser');
       // console.log('this.user', this.selectedUser);
-      this.selectSidebarItem(this.selectedUser);
+      // this.selectSidebarItem(this.selectedUser);
     }
     else if (this.selectedModule === 'customer-mgmt') {
       this.selectedCustomer = this.intercom.getPersist('selectionCustomer');

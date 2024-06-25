@@ -11,10 +11,9 @@
 
     .inner-popup-div {
         color: var(--Theme-Text-color---FFFFFF, #FFF);
-        font-family: Work Sans;
+        font-family: var(--application-primary-font-bold);
         font-size: 22px;
         font-style: normal;
-        font-weight: 600;
         line-height: 40px;
         .popup-row{
             position: absolute;
@@ -27,10 +26,9 @@
         }
         .popup-message{
             color: var(--Theme-Text-color---FFFFFF, #FFF);
-             font-family: Work Sans;
+             font-family: var(--application-primary-font-regular);
              font-size: 16px;
              font-style: normal;
-             font-weight: 400;
              line-height: 24px;
              margin-top: 30px;
              margin-bottom: 17px;
@@ -42,7 +40,7 @@
             display: inline-block;
             .okay-btn{
                 color: var(--primary-button-text-color);
-                font-family: 'Helvetica Neue Medium' !important;
+                font-family: var(--application-primary-font-medium) !important;
                 font-size: 14px;
                 letter-spacing: 0;
                 line-height: 19px;

@@ -1,73 +1,95 @@
-::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  height: 45px;
+  font-family: var(--application-primary-font-regular);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+
+  &:focus {
     background-color: var(--input-background);
     color: var(--input-text-color);
     border: 1px solid var(--input-border);
-    border-radius: 8px;
-    height: 45px;
-    font-family: 'Helvetica Neue';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 19px;
-    
-    &:focus {
-      background-color: var(--input-background);
-      color: var(--input-text-color);
-      border: 1px solid var(--input-border);
-    }
+  }
 }
 
-::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
+
+.container-d {
+  padding-right: 24px !important;
 }
-  
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
+
+.form-content {
+  padding: 40px 1em;
+  width: 100%;
+  margin-bottom: 7em;
 }
-  
-::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
+
+.text-1 {
+  font-size: 12px;
+  line-height: 41ppx;
 }
-  .container-d{
-    padding-right: 24px !important;
-  }
-.form-content{
-  padding: 40px 1em; width: 100%;margin-bottom: 7em;
-}
-.text-1{
-  font-size: 12px; line-height: 41ppx;
-}
-.row-xc-p{
+
+.row-xc-p {
   padding-bottom: 20px;
 }
-.m-dropdown{
-  display: block; width: 100%;font-size: 16px;
+
+.m-dropdown {
+  display: block;
+  width: 100%;
+  font-size: 16px;
 }
-.row-xc-b{
+
+.row-xc-b {
   padding-bottom: 10px;
 }
-.row-input-group{
-  display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                    border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;
+
+.row-input-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #6D6E70;
+  padding: 0.5em 1em;
+  border-radius: 8px;
 }
-.form-date{
-  color: #FFF;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;
+
+.form-date {
+  color: #FFF;
+  font-size: 14px;
+  font-family: var(--application-primary-font-regular);
+  line-height: 19px;
 }
-.start-date{
-  color: #6D6E70;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;
+
+.start-date {
+  color: #6D6E70;
+  font-size: 14px;
+  font-family: var(--application-primary-font-regular);
+  line-height: 19px;
 }
-.cal-desc{
-  display: block; position: absolute; left: 25vw; top: 30vh;z-index: 10000;
+
+.cal-desc {
+  display: block;
+  position: absolute;
+  left: 25vw;
+  top: 30vh;
+  z-index: 10000;
 }
-.select-search{
-  display: block; width: 100%
+
+.select-search {
+  display: block;
+  width: 100%
 }
-.f-12{
+
+.f-12 {
   font-size: 12px;
 }
-.ml-10{
+
+.ml-10 {
   margin-left: 10px;
 }
