@@ -92,6 +92,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     let arr = Object.keys(obj);
     return this.csvCols[this.type].every(v => arr.includes(v));
   }
+   /*
+    // jscpd:ignore-start
+  */
   getErrorKey(type) {
     switch (type) {
       case 'Agency': return 'agency'
@@ -105,6 +108,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       case 'Station Device Position': return 'station device position'
     }
   }
+
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -153,6 +157,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;

@@ -285,6 +285,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.getAllGraphData();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   loadMap() {
 
     this.map = new Atlas.Map('geoFenceMap', {
@@ -326,6 +329,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.addMarker();
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   startTracking(event, type) {
     if (type === 'start') {

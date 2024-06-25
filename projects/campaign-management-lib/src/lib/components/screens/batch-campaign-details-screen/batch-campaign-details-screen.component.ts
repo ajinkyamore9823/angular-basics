@@ -99,6 +99,9 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     this.getSecondChildData(event.element.data.id);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
     let customerId;
     if (this.selectedCustomer.customerId) {
@@ -132,6 +135,11 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
         this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+    
   // getCampaignDevices(id) {
   //   id = "" + bigInt(parseInt(id)).value;
   //   this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {

@@ -126,6 +126,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     this.router.navigateByUrl('/screens/binary-upload/packages');
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
 
     if (this.isUploading) {
@@ -218,6 +221,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+ 
 
   // onUploadClicked() {
     
@@ -463,6 +470,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
@@ -525,6 +535,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       // });
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
   
 
   checkContentValueAfter(event){

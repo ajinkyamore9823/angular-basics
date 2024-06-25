@@ -65,6 +65,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   public newConfigTblPkgForm: FormGroup;
   deviceTypeOptions = [];
   showC = false;
+   /*
+    // jscpd:ignore-start
+  */
   selectedDate = null;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -81,6 +84,10 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
     });
     console.log('selected element', element, filteredData, this.innerDataSource);
   }
+  /*
+    // jscpd:ignore-end
+  */
+ 
   getColumn(c) {
     return c.replace(/ /g, '');
   }

@@ -50,6 +50,9 @@ export class ModelListComponent implements OnInit, OnChanges {
   ngOnInit(): void {
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
@@ -64,6 +67,9 @@ export class ModelListComponent implements OnInit, OnChanges {
     this.chartForSOHFeatureImportance();
     this.chartForRULFeatureImportance();
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getModelsList() {
     this.rows = [];

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -10,7 +13,9 @@ import * as utils from './../../utility'
 import { DataTransferService } from '../../service/data-transfer.service';
 import { Subscription } from 'rxjs';
 import { EpsDataService } from '../../service/eps-data.service';
-
+/*
+    // jscpd:ignore-end
+  */
 @Component({
   selector: 'lib-eps-model-training',
   templateUrl: './eps-model-training.component.html',

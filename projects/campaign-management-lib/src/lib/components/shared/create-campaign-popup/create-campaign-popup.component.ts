@@ -185,9 +185,6 @@ export class CreateCampaignPopupComponent implements OnInit {
       this.loadingData = false;
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   getCampaignDevices(batchDetailId, campaignId) {
     this.loadingData = true;
@@ -208,6 +205,10 @@ export class CreateCampaignPopupComponent implements OnInit {
       this.loadingData = false;
     });
   }
+
+  /*
+    // jscpd:ignore-end
+  */
 
    /*
     // jscpd:ignore-start

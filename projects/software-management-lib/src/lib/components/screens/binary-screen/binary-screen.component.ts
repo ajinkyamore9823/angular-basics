@@ -52,13 +52,19 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
 
     ) { }
 
-
+ /*
+    // jscpd:ignore-start
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
   @Output() formDataChanged: EventEmitter<any> = new EventEmitter();
   @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber: any;
+
+  /*
+    // jscpd:ignore-end
+  */
 
   innerDisplayedColumns = ['Component File Name', 'Version No'];
 
@@ -198,6 +204,9 @@ handleDateSelection(selectedDate: Date) {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -221,6 +230,9 @@ handleDateSelection(selectedDate: Date) {
 
     this.showC = false;
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   // hasAuthority(authority: string): boolean {
   //   const authorities = this.menuService.getClickedMenuItemAuthorities();

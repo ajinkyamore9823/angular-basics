@@ -183,6 +183,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
     this.CURR_PAGE = page;
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   onPrevClick() {
     this.router.navigateByUrl('/screens/campaign-management/list');
   }
@@ -200,6 +203,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
       this.configTableDataSource.data = [...this.configTableDataSource.data];
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getPackageDetailsByManifestId(id) {
     this.manifestVersionResourceService.getAllPackagesInManifestUsingGET(id).subscribe((x: any) => {

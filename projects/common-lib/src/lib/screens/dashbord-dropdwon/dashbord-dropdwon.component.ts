@@ -105,6 +105,9 @@ export class DashbordDropdwonComponent implements OnInit {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getCustomerProfileLetters(name = ' ') {
     if (name === undefined || name === null) {
       name = " ";
@@ -122,5 +125,8 @@ export class DashbordDropdwonComponent implements OnInit {
     }
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

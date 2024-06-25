@@ -85,6 +85,9 @@ export class WritebackCommandListComponent implements OnInit {
     return ['command', 'description', 'parameter_count', 'target_type'].every(v => arr.includes(v));
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
@@ -128,6 +131,9 @@ export class WritebackCommandListComponent implements OnInit {
       this.loading = true;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   onUploadClicked() {

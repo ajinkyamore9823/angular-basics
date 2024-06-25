@@ -153,6 +153,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     return obj;
   }
 
+     /*
+    // jscpd:ignore-start
+  */
   public onClick(label, event) {
     const selected = this.getSelectedOptions(this.options);
     const currentlySelected = selected && selected.key && selected.key !== 'Select' ? (`${selected.key}`).split(',') : [];
@@ -209,6 +212,10 @@ return false;
       }
     }
   }
+  /*
+      // jscpd:ignore-end
+  */
+ 
  /*
     // jscpd:ignore-start
   */

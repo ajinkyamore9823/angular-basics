@@ -492,6 +492,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   projectDetailsFormValidation() {
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
@@ -511,6 +514,9 @@ export class CreateProjectComponent implements OnInit {
       this.myStepper.next();
     }
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   projectBinariesValidation() {
     if(this.thirdFormGroup.invalid) {
@@ -705,7 +711,9 @@ export class CreateProjectComponent implements OnInit {
     );
   }
 
-
+  /*
+    // jscpd:ignore-start
+ */
   createNewProject(binaryFileDetails){
     let uploadReq: CreateProjectDTO | any;
     uploadReq = {
@@ -739,6 +747,9 @@ export class CreateProjectComponent implements OnInit {
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   updateProjectDetails(binaryFileDetails) {

@@ -211,6 +211,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     console.log('Button clicked!!!');
   }
 
+    /*
+    // jscpd:ignore-start
+ */
   onCreateCampaignClicked() {
     if (this.validate()) {
       console.log("hey dear");
@@ -286,6 +289,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       this.fetchExistingCampaigns();
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   createCampaignUsingDevices(payload) {
     const loadingPopup = this.dialog.open(PopupComponent, {

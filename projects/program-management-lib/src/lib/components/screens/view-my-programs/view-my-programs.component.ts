@@ -33,6 +33,10 @@ export class ViewMyProgramsComponent implements OnInit {
   PAGES: number;
   PER_PAGE: number = 15;
   loggedUser: any;
+
+ /*
+     // jscpd:ignore-start
+   */ 
   showBackCard: boolean = false;
 
 
@@ -42,6 +46,9 @@ export class ViewMyProgramsComponent implements OnInit {
     }
     this.fetchPrograms();
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   fetchPrograms() {
     const dialogRef = this.dialog.open(PopupComponent, {

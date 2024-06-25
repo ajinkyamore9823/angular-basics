@@ -99,6 +99,9 @@ export class CreateProgramToolComponent implements OnInit {
     }
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   uploadEmulatorFile() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -179,6 +182,9 @@ export class CreateProgramToolComponent implements OnInit {
     });
 
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start

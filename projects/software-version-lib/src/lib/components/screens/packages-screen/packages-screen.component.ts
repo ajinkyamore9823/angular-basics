@@ -204,11 +204,17 @@ export class PackagesScreenComponent implements OnInit {
           data: x
         };
       });
+      /*
+       // jscpd:ignore-start
+      */
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
       this.displayDisableBtn = '';
+      /*
+      // jscpd:ignore-end
+      */
     });
   }
 

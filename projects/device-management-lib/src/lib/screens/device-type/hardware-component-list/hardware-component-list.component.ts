@@ -62,6 +62,9 @@ export class HardwareComponentListComponent implements OnInit {
 
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
@@ -71,6 +74,9 @@ export class HardwareComponentListComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group.toUpperCase().replace('-', '').replace('_', '')

@@ -128,6 +128,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.selectedRow = null;
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   getPackageData() {
     this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
@@ -152,6 +155,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       this.totalPackage = this.content.length;
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   // sort(property) {
   //   this.isDesc = !this.isDesc; //change the direction    

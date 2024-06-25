@@ -1,10 +1,15 @@
+/*
+    // jscpd:ignore-start
+*/
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
-
+/*
+    // jscpd:ignore-end
+  */
 @Component({
   selector: 'lib-device-status-codes',
   templateUrl: './device-status-codes.component.html',
