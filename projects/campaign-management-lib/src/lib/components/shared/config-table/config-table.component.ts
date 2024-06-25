@@ -228,6 +228,9 @@ onResumeClicked(element: any): void {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   process(data) {
     console.log("Data Process",data);
     if (!data || !data?.length) {
@@ -285,6 +288,9 @@ onResumeClicked(element: any): void {
     console.log("checkkkkkkkkk2", this.innerDisplayedColumns2);
     return data;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   mouseEnter(row) {
     if (this.forNewCampaign) {

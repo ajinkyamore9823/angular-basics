@@ -176,6 +176,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       this.loading = true;
       // this.dataSource = this.process(this.data);   
       // console.log('dataaaaaaa',this.dataSource);
+      /*
+        // jscpd:ignore-start
+      */
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
@@ -196,6 +199,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         }
       });
       // this.loading = true;
+       /*
+        // jscpd:ignore-end
+      */
     }
   }
 

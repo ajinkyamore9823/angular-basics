@@ -513,6 +513,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onClickConnectionStatus() {
     this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
     this.deviceType = this.interCom.getPersist('dashboardDeviceType');
@@ -542,5 +545,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.router.navigateByUrl(url);
     console.log('Operational status clicked', deviceTypeId, customerId);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

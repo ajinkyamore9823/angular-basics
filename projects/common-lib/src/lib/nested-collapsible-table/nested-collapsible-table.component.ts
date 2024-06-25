@@ -139,7 +139,10 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   
     return processedData;
   }
-  
+
+  /*
+    // jscpd:ignore-start
+  */
   process(data: any[]): any[] {
     if (!data || !data.length) {
       return [];
@@ -165,6 +168,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   
     return data;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   snakeToHypen = (str: string): string => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
     group

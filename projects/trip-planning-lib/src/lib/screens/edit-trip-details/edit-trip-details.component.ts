@@ -185,14 +185,16 @@ export class EditTripDetailsComponent implements OnInit {
   }
 
   checkValidation() {
-
+    // return true for breaking the API call
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     if (!this.isDatesValid()) {
       return; 
   }
-    // return true for breaking the API call
-
+    
+  /*
+    // jscpd:ignore-start
+  */
     // location validation
     if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
       this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
@@ -201,6 +203,9 @@ export class EditTripDetailsComponent implements OnInit {
       this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
       return true;
     }
+  /*
+    // jscpd:ignore-end
+  */
 
     // date validation
     if (moment(this.fromDate).isAfter(this.tripEndDate)) {

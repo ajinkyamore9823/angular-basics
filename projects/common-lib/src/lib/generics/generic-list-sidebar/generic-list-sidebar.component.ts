@@ -77,9 +77,8 @@ export class GenericListSidebarComponent implements OnInit {
       });
     }
   }
-
   /*
-  // jscpd:ignore-end
-*/
+    // jscpd:ignore-end
+  */
 
 }
