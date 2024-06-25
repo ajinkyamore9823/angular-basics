@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -12,10 +13,11 @@ export class IntermediateCertificateComponent implements OnInit {
   
   certificateOption = [
   ];
-  selectedCertId: number;
+  selectedCertName: any;
   intermediateCertForm:FormGroup;
+  selectedCustomerSubscription: Subscription;
   constructor(
-    public errorHandlingService: ErrorHandlingService,
+    public errorHandlingService: ErrorHandlingService, private intercom: IntercomService,
     private certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
@@ -25,18 +27,32 @@ export class IntermediateCertificateComponent implements OnInit {
       intermediateCA:new FormControl(null,[Validators.required,Validators.minLength(3), 
       Validators.maxLength(20),Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
     })
-    this.getRootCertificate()
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.getRootCertificate()
+    });
   }
  
   afterSelectingCertificate(event) {
     console.log("Event Object:", event);
-    this.selectedCertId = event.protocolId;
-  
-    console.log('Selected Protocol Name:', event.protocolName);
-    console.log('Selected Protocol ID:', this.selectedCertId);
+    this.selectedCertName = event;
   }
   download(){
-    
+    let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
+    console.log('defaultCertForm',this.intermediateCertForm.value)
+    let payload:any={
+      customerId:selectedCustomer.customerId,
+      intermediateCaPrefix:this.intermediateCertForm.value.intermediateCA,
+      intermediateCnName:this.intermediateCertForm.value.certificateName,
+      rootCnName:this.selectedCertName,
+
+    }
+    this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
+       if(res){
+        this.intercom.showToaster('Genearted Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+       }
+    },(err)=>{
+      this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+    })
   }
   saveCertificate(){
     
@@ -47,8 +63,8 @@ export class IntermediateCertificateComponent implements OnInit {
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId).subscribe((certDetails:any)=>{
       console.log('response is here',certDetails);
       certDetails.certificateNames.map((name)=>{
-console.log('names',name)
-this.certificateOption.push(name)
+      console.log('names',name)
+      this.certificateOption.push(name)
       })
     })
   }

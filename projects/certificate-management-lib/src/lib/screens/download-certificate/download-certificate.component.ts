@@ -4,6 +4,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService,TOASTER_TYPES } from 'common-lib';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -24,7 +25,8 @@ export class DownloadCertificateComponent implements OnInit {
   };
   downloadCertificateForm:FormGroup;
   certificateNameOption=[];
-  certName:any
+  certName:any;
+  selectedCustomerSubscription: Subscription;
   constructor(private route: ActivatedRoute,private dialog: MatDialog,
     private intercom: IntercomService,
     private router: Router,private certificateService:CertificateControllerService) { }
@@ -33,6 +35,9 @@ export class DownloadCertificateComponent implements OnInit {
     this.downloadCertificateForm = new FormGroup({
 
     })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+   
+    });
   }
  getCertificateName(){
   let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
