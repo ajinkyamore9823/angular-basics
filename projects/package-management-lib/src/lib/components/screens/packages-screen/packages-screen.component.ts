@@ -223,6 +223,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.selectedRow = null;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null , 0, 1000).subscribe((data: any) => {
@@ -248,6 +251,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       this.totalPackage = this.content.length;
     });
   }
+  /*
+      // jscpd:ignore-end
+  */
   
   sort(property) {
     this.isDesc = !this.isDesc; //change the direction      

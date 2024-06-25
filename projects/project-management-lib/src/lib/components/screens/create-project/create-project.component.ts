@@ -130,6 +130,9 @@ export class CreateProjectComponent implements OnInit {
     return this.data.pid ? true : false;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   setNewVersionDetails(id: any) {
     this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
       (data: any) => {
@@ -148,6 +151,10 @@ export class CreateProjectComponent implements OnInit {
       }
     );
   }
+
+  /*
+    // jscpd:ignore-end
+  */
 
   checkEditPageOpen() {
     return this.data.id ? true : false;

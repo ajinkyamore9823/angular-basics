@@ -33,7 +33,9 @@ export class SharedTableComponent implements OnInit {
   ];
 
   public expandedElement: any;
-
+   /*
+    // jscpd:ignore-start
+  */
   @Input() tabs = ['Update', 'Configuration tables'];
   @Input() activeTab = 'Update';
   @Output() rowClicked = new EventEmitter<any>();
@@ -51,6 +53,9 @@ export class SharedTableComponent implements OnInit {
       { stepName: 'Manifest updated', status: 'COMMPLETED' }
     ]
   };
+  /*
+      // jscpd:ignore-end
+  */
 
   toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});

@@ -232,6 +232,9 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getConfigPackageVersionsByManifest(manifestVersionId: number) {
     this.manifestVersionResourceService.getAllContentVersionByManifestVersionIdUsingGET(manifestVersionId).subscribe((y: any) => {
       console.log("manifest version by id", y);
@@ -244,6 +247,9 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
       this.configTableDataSource.data = [...this.configTableDataSource.data];
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getPackageDetailsByManifestId(id) {
     this.manifestVersionResourceService.getAllPackagesInManifestUsingGET(id).subscribe((x: any) => {

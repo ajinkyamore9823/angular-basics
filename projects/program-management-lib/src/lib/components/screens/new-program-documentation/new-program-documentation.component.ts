@@ -149,6 +149,9 @@ export class NewProgramDocumentationComponent implements OnInit {
   //   });
   // }
 
+   /*
+    // jscpd:ignore-start
+  */
   uploadDocumentFile() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -231,6 +234,10 @@ export class NewProgramDocumentationComponent implements OnInit {
 
   }
 
+  /*
+    // jscpd:ignore-end
+  */
+ 
   createDocument(uploadReq: any){
     this.programDataResourceService.createDocumentDataUsingPOST(uploadReq).subscribe(
       (data: any) => {

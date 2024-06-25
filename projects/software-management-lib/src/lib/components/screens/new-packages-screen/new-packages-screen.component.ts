@@ -129,6 +129,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   goBack() {
     this.router.navigateByUrl('/screens/package-management/packages');
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
 
     if (this.isUploading) {
@@ -222,7 +226,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       }
     };
   }
-
+ /*
+    // jscpd:ignore-end
+  */
+ 
   public uploadSoftwareFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);

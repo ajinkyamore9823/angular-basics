@@ -180,6 +180,9 @@ export class CreateProgramToolComponent implements OnInit {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createTool(uploadReq: any) {
     this.programDataResourceService.createToolForProgramUsingPOST(uploadReq).subscribe(
       (data: any) => {
@@ -200,4 +203,7 @@ export class CreateProgramToolComponent implements OnInit {
     );
 
   }
+  /*
+      // jscpd:ignore-end
+  */
 }

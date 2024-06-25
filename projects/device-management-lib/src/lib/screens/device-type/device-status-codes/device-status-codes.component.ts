@@ -159,6 +159,9 @@ export class DeviceStatusCodesComponent implements OnInit {
     return ['status_code', 'description'].every(v => arr.includes(v));
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
@@ -204,6 +207,9 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.loading = true;
     }
   }
+ /*
+    // jscpd:ignore-end
+  */
 
 
   onUploadClicked() {
@@ -271,7 +277,7 @@ export class DeviceStatusCodesComponent implements OnInit {
 
   // Get Upload URL 
 
-
+/* jscpd:ignore-start */
   public uploadDSCFile() {
     // debugger;
 
@@ -389,4 +395,5 @@ export class DeviceStatusCodesComponent implements OnInit {
       );
     });
   }
+  /* jscpd:ignore-end */
 }

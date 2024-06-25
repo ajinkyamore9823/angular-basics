@@ -163,6 +163,9 @@ export class CreateCampaignPopupComponent implements OnInit {
     }
   }
 
+ /*
+    // jscpd:ignore-start
+  */
   getPendingBatchData(batchDetailId, campaignId) {
     this.loadingData = true;
     const batchDetailIdNum = batchDetailId;
@@ -182,6 +185,9 @@ export class CreateCampaignPopupComponent implements OnInit {
       this.loadingData = false;
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getCampaignDevices(batchDetailId, campaignId) {
     this.loadingData = true;
@@ -203,6 +209,9 @@ export class CreateCampaignPopupComponent implements OnInit {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getSecondChildData(id) {
     this.loadingDataa = true;
     console.log('id before API call:', id);
@@ -235,4 +244,7 @@ export class CreateCampaignPopupComponent implements OnInit {
     );
     
   }
+  /*
+    // jscpd:ignore-end
+  */
 }

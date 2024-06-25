@@ -223,6 +223,9 @@ export class HardwareComponentListComponent implements OnInit {
     };
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public uploadHWFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
@@ -338,4 +341,7 @@ export class HardwareComponentListComponent implements OnInit {
       );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 }

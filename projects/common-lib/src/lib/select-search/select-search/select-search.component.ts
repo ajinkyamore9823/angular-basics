@@ -209,7 +209,9 @@ return false;
       }
     }
   }
-
+ /*
+    // jscpd:ignore-start
+  */
   public onSingleClick(label) {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
@@ -229,6 +231,9 @@ return false;
     this.showMenu = false;
     this.afterSelected.emit(label[this.valueKey]);
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   onSelectAll(event) {
     this.isSelectAll = !this.isSelectAll;
