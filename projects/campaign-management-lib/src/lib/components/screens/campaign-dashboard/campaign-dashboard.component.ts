@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib';
+import { IntercomService, PaginationComponent } from 'common-lib';
 import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -74,7 +74,7 @@ export class CampaignDashboardComponent implements OnInit {
     private campaignDataResourceService: CampaignDataResourceService,
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
-    private router: Router, 
+    private router: Router,
     private activatedRoute: ActivatedRoute,
     private batchDetailResourceService: BatchDetailResourceService,
   ) { }
@@ -94,23 +94,21 @@ export class CampaignDashboardComponent implements OnInit {
   getTableData() {
     this.activePaginatedRows = [];
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
-    this.activeCampaigns = [...res];
-    // console.log("active campaign",res);
-    if (this.activeCampaigns) {
-      this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
-      this.PAGES = this.activePaginatedRows.length;
-      this.CURR_PAGE = 1;
-    }
-  });
-    this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId,'PAUSED').subscribe(res => {
-    this.pausedCampaigns = [...res];
-    // console.log("paused campaign",res);
-    if (this.pausedCampaigns) {
-      this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
-      this.P_PAGES = this.pausedPaginatedRows.length;
-      this.P_CURR_PAGE = 1;
-    }
-  });
+      this.activeCampaigns = [...res];
+      if (this.activeCampaigns) {
+        this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
+        this.PAGES = this.activePaginatedRows.length;
+        this.CURR_PAGE = 1;
+      }
+    });
+    this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
+      this.pausedCampaigns = [...res];
+      if (this.pausedCampaigns) {
+        this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
+        this.P_PAGES = this.pausedPaginatedRows.length;
+        this.P_CURR_PAGE = 1;
+      }
+    });
   }
 
   afterSelectingActivePageSize(event) {
@@ -145,7 +143,7 @@ export class CampaignDashboardComponent implements OnInit {
   filterClickHandle(e) {
     this.activeSortBy = e;
     let key = '';
-  
+
     if (this.activeSortBy === 'Sort by Date') {
       key = 'startOn';
     } else if (this.activeSortBy === 'Pending') {
@@ -157,31 +155,31 @@ export class CampaignDashboardComponent implements OnInit {
     } else if (this.activeSortBy === 'Complete') {
       key = 'status.complete';
     }
-  
-  
+
+
     let sortArr = [...this.activeCampaigns];
-  
+
     if (key) {
       sortArr.sort((a, b) => {
         let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
         let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-    
+
         if (typeof valueA === 'string') {
           valueA = new Date(valueA).getTime();
         }
         if (typeof valueB === 'string') {
           valueB = new Date(valueB).getTime();
         }
-    
+
         return valueA - valueB;
       });
     }
-  
+
     this.activePaginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
     this.PAGES = this.activePaginatedRows.length;
     this.CURR_PAGE = 1;
   }
-  pausedFilterClickHandle(e) { 
+  pausedFilterClickHandle(e) {
     this.pausedSortBy = e;
     let key = '';
 
@@ -194,21 +192,21 @@ export class CampaignDashboardComponent implements OnInit {
     } else if (this.pausedSortBy === 'Complete') {
       key = 'status.complete';
     }
-  
+
     let sortArr = [...this.pausedCampaigns];
 
     if (key) {
       sortArr.sort((a, b) => {
         let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
         let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-    
+
         if (typeof valueA === 'string') {
           valueA = new Date(valueA).getTime();
         }
         if (typeof valueB === 'string') {
           valueB = new Date(valueB).getTime();
         }
-    
+
         return valueA - valueB;
       });
     }
@@ -233,16 +231,16 @@ export class CampaignDashboardComponent implements OnInit {
       disableClose: true,
     });
   }
- 
+
   onCancelResume() {
     this.resumeConfirmationDialogRef.close();
   }
- 
+
   onConfirmResume() {
     this.resumeConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
       // Open the success popup
-      this.openSuccessPopup( this.rowData.campaignName,'Resumed');
+      this.openSuccessPopup(this.rowData.campaignName, 'Resumed');
       // Refresh the table data
       this.getTableData();
     });
@@ -261,7 +259,7 @@ export class CampaignDashboardComponent implements OnInit {
       this.closeSuccessPopup();
     }, 5000);
   }
-   
+
   closeSuccessPopup(): void {
     if (this.successPopupDialogRef) {
       this.successPopupDialogRef.close();
@@ -275,15 +273,15 @@ export class CampaignDashboardComponent implements OnInit {
       disableClose: true,
     });
   }
- 
+
   onCancelPause() {
     this.pauseConfirmationDialogRef.close();
   }
- 
+
   onConfirmPause() {
     this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
-      this.openPausedSuccessPopup( this.rowData.campaignName,'Paused');
+      this.openPausedSuccessPopup(this.rowData.campaignName, 'Paused');
       this.getTableData();
     });
   }
@@ -301,47 +299,47 @@ export class CampaignDashboardComponent implements OnInit {
       this.closePausedSuccessPopup();
     }, 5000);
   }
-   
+
   closePausedSuccessPopup(): void {
     if (this.pausedsuccessPopupDialogRef) {
       this.pausedsuccessPopupDialogRef.close();
     }
   }
-  tooltip(row){    
+  tooltip(row) {
     this.rowData = row;
   }
-  onRowClick(rows){
+  onRowClick(rows) {
     this.rowData.Data = rows;
   }
 
-  pageSizeOptionsSelection(){
+  pageSizeOptionsSelection() {
     this.pageSizeOptions = [];
     let count = 0;
     count = this.activePaginatedRows.length
     if (count <= 7) {
-      this.pageSizeOptions.push({ value: 7});
+      this.pageSizeOptions.push({ value: 7 });
       this.selectedPageSize = 7;
     } else if (count <= 10) {
       this.pageSizeOptions.push({ value: 10 }, { value: 20 });
       this.selectedPageSize = 10;
     } else if (count <= 30) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 });
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 });
       this.selectedPageSize = 30;
     } else if (count <= 50) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 },{ value: 50 });
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 });
       this.selectedPageSize = 50;
     } else if (count > 50) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 },{ value: 30 }, { value: 50 },{ value: 100 });
+      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 }, { value: 100 });
       this.selectedPageSize = 100;
     }
-    if(this.elPagePer){
-      if (this.elPagePer.afterSelected){
+    if (this.elPagePer) {
+      if (this.elPagePer.afterSelected) {
         this.elPagePer.afterSelected.emit(this.selectedPageSize);
       }
+    }
   }
-}
 
-  pageSizeOptionsSelectionPaused(){
+  pageSizeOptionsSelectionPaused() {
     this.pageSizeOptionsPaused = [];
     let count = 0;
     count = this.pausedPaginatedRows.length
@@ -352,103 +350,99 @@ export class CampaignDashboardComponent implements OnInit {
       this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 });
       this.pausedSelectedPageSize = 20;
     } else if (count <= 30) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 });
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 });
       this.pausedSelectedPageSize = 30;
     } else if (count <= 50) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 },{ value: 50 });
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 });
       this.pausedSelectedPageSize = 50;
     } else if (count > 50) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 },{ value: 30 }, { value: 50 },{ value: 100 });
+      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 }, { value: 100 });
       this.pausedSelectedPageSize = 100;
     }
-    if(this.elPagePer){
-      if (this.elPagePer.afterSelected){
+    if (this.elPagePer) {
+      if (this.elPagePer.afterSelected) {
         this.elPagePer.afterSelected.emit(this.pausedSelectedPageSize);
       }
-  }
-}
-
-getAlertData() {
-  this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
-    (resp) => {
-      this.alertsData = resp.map(alert => ({
-        ...alert,
-        // campaignId: this.extractCampaignId(alert.displayMessage)
-      }));
-      console.log("alerts data", this.alertsData);
-    },
-    (error) => {
-      console.error("Error fetching alerts:", error);
-      this.alertsData = [];
     }
-  );
-}
-
-onApproveClick(alert: any) {
-  this.selectedAlert = alert;
-  this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
-    width: '500px',
-    disableClose: true,
-    panelClass: 'centered-dialog'
-  });
-}
-
-onRejectClick(alert: any) {
-  this.selectedAlert = alert;
-  this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
-    width: '500px',
-    disableClose: true,
-    panelClass: 'centered-dialog'
-  });
-}
-
-confirmApprove() {
-  if (this.selectedAlert && this.selectedAlert.campaignId) {
-    const campaignId = [this.selectedAlert.campaignId];
-    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-      campaignIds: campaignId,
-    };
-    this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO,'body')
-      .subscribe(
-        (response) => {
-          this.approveConfirmationDialogRef.close();
-          this.openApproveSuccessPopup();
-          this.getAlertData();
-          this.getTableData();
-        }
-      );
-  } else {
-    this.approveConfirmationDialogRef.close();
   }
-}
 
-confirmReject() {
-  if (this.selectedAlert && this.selectedAlert.campaignId) {
-    const campaignId = [this.selectedAlert.campaignId];
-    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-      campaignIds: campaignId,
-    };
-    this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO,'body')
-      .subscribe(
-        (response) => {
-          this.rejectConfirmationDialogRef.close();
-          this.openRejectSuccessPopup();
-          this.getAlertData();
-          this.getTableData();
-        }
-      );
-  } else {
-    this.rejectConfirmationDialogRef.close();
+  getAlertData() {
+    this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
+      (resp) => {
+        this.alertsData = resp.map(alert => ({
+          ...alert,
+        }));
+      },
+      (error) => {
+        console.error("Error fetching alerts:", error);
+        this.alertsData = [];
+      }
+    );
   }
-}
 
-onViewClick(item: any) {
-  console.log('View button clicked for item:', item);
-  if (item.severity === 'HIGH') {
-    console.log('Navigating to software-details with campaign ID:', item.campaignId);
-    this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+  onApproveClick(alert: any) {
+    this.selectedAlert = alert;
+    this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
+      width: '500px',
+      disableClose: true,
+      panelClass: 'centered-dialog'
+    });
   }
-}
+
+  onRejectClick(alert: any) {
+    this.selectedAlert = alert;
+    this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
+      width: '500px',
+      disableClose: true,
+      panelClass: 'centered-dialog'
+    });
+  }
+
+  confirmApprove() {
+    if (this.selectedAlert && this.selectedAlert.campaignId) {
+      const campaignId = [this.selectedAlert.campaignId];
+      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+        campaignIds: campaignId,
+      };
+      this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+        .subscribe(
+          (response) => {
+            this.approveConfirmationDialogRef.close();
+            this.openApproveSuccessPopup();
+            this.getAlertData();
+            this.getTableData();
+          }
+        );
+    } else {
+      this.approveConfirmationDialogRef.close();
+    }
+  }
+
+  confirmReject() {
+    if (this.selectedAlert && this.selectedAlert.campaignId) {
+      const campaignId = [this.selectedAlert.campaignId];
+      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+        campaignIds: campaignId,
+      };
+      this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+        .subscribe(
+          (response) => {
+            this.rejectConfirmationDialogRef.close();
+            this.openRejectSuccessPopup();
+            this.getAlertData();
+            this.getTableData();
+          }
+        );
+    } else {
+      this.rejectConfirmationDialogRef.close();
+    }
+  }
+
+  onViewClick(item: any) {
+    if (item.severity === 'HIGH') {
+      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+    }
+  }
 
 
   cancelApprove() {
