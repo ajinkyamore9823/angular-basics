@@ -48,7 +48,7 @@ export class IntermediateCertificateComponent implements OnInit {
     }
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
-        this.intercom.showToaster('Genearted Successfully',`Default certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster('Genearted Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
        }
     },(err)=>{
       this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
