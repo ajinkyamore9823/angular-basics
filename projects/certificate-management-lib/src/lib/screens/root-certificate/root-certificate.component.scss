@@ -75,3 +75,9 @@ input[type=number] {
         border-top: 0 !important;
     }
 }
+
+.filter-dropdown-form-field {
+    &.mat-form-field-invalid {
+        border-color: #546271 !important;
+    }
+}

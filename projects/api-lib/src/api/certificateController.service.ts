@@ -562,7 +562,7 @@ export class CertificateControllerService {
          const consumes: string[] = [
          ];
  
-         return this.httpClient.get<Array<string>>(`${this.basePath}/api/v1/certificate/${encodeURIComponent(String(country))}/${encodeURIComponent(String(state))}`,
+         return this.httpClient.get<Array<string>>(`${this.basePath}/api/v1/certificate/locality/${encodeURIComponent(String(country))}/${encodeURIComponent(String(state))}`,
              {
                  withCredentials: this.configuration.withCredentials,
                  headers: headers,

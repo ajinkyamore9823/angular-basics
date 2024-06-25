@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService } from "common-lib";
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -24,11 +25,17 @@ export class RootCertificateComponent implements OnInit {
   selectedCityName: any;
   selectedCountryName: any;
   selectedStateName: any;
+  selectedCountryCode:any;
+  selectedStateCode: any;
+  public selectedCustomerId;
+  public selectedCustomerSubscription: Subscription;
 
   constructor(
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
+    private intercom: IntercomService,
+
   ) { }
 
   ngOnInit(): void {
@@ -37,6 +44,11 @@ export class RootCertificateComponent implements OnInit {
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
       this.updateDays(value);
     })
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.selectedCustomerId = data.customerId;
+      }
+    });
   }
 
   createForm() {
@@ -48,8 +60,8 @@ export class RootCertificateComponent implements OnInit {
       year: [1],
       days: ['365 days'],
       countryName: ['', [Validators.required]],
-      stateName: ['', [Validators.required]],
-      cityName: ['', [Validators.required]],
+      stateName: [''],
+      cityName: [''],
       prefixName: ["", [Validators.required, Validators.minLength(3), Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-.]+$/)]],
     });
   }
@@ -116,12 +128,16 @@ export class RootCertificateComponent implements OnInit {
   }
 
   afterSelectingCountry(event) {
-    this.selectedCountryName = event.value;
+    const selectedCountry = this.countries.find(ct => ct.countryName === event.value);
+    this.selectedCountryName = selectedCountry.countryName;
+    this.selectedCountryCode = selectedCountry.iso2Code;
     this.getStatesOfSelectedCountry();
   }
 
   afterSelectingState(event) {
-    this.selectedStateName = event.value;
+    const selectedState = this.states.find(st => st.stateName === event.value);
+    this.selectedStateName = selectedState.stateName;
+    this.selectedStateCode = selectedState.stateCode;
     this.getCitiesOfSelectedState();
   }
 
@@ -130,6 +146,46 @@ export class RootCertificateComponent implements OnInit {
   }
 
   onGenerateClick() {
+    if (this.dataUploadForm.valid) {
+      const formValues = this.dataUploadForm.value;
+      const payload = {
+        rootCnName: formValues.rootName,
+        country: this.selectedCountryCode,
+        state: this.selectedStateCode,
+        locality: formValues.cityName,
+        orgName: formValues.organizationName,
+        daysTillExpire: formValues.days.slice(0, -5),
+        rootCaPrefix: formValues.prefixName,
+        customerId: this.selectedCustomerId,
+      };
+      this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
+        if (resp) {
+          this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
+          this.resetFormValues();
+        }
+      }, (err) => {
+        this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+      }
+      );
+    }
+  }
 
+  resetFormValues(){
+    this.dataUploadForm.reset({
+      rootName:'',
+      organizationName:'',
+      year: 1,
+      days: '365 days',
+      prefixName:''
+    });
+    this.states = [];
+    this.filterStates = [];
+    this.cities = [];
+    this.filterCities = [];
+    this.selectedCountryName = null;
+    this.selectedStateName = null;
+    this.selectedCityName = null;
+    this.selectedCountryCode = null;
+    this.selectedStateCode = null;
   }
 }
