@@ -312,7 +312,7 @@
       margin-top: 30px;
     }
   
-    ::ng-deep .my-custom-class-active .tooltip-inner {
+    ::ng-deep .my-custom-tooltip .tooltip-inner {
       background-color: #04304C;
       border: 1px solid var(--application-primary-color) ;
       font-size:16px;
@@ -323,21 +323,9 @@
       position:relative;
       justify-content: left;
     }
-    ::ng-deep .my-custom-class-paused .tooltip-inner {
-      background-color: #04304C;
-      border: 1px solid var(--application-primary-color) ;
-      font-size:16px;
-      min-width: 249px;
-      font-weight: 400px;
-      padding: 10px;
-      padding-top: 0;
-      position:relative;
-      justify-content: left;
-    }
-    ::ng-deep .my-custom-class-active .tooltip-inner::before {
+    ::ng-deep .my-custom-tooltip .tooltip-inner::before {
       content: "";
       position: relative;
-      // bottom: 82%;
       top: -8px;
       left: 50%;
       margin-left: -5px;
@@ -351,22 +339,9 @@
       border-right: 0;
       border-bottom: 0;
     }
-    ::ng-deep .my-custom-class-paused .tooltip-inner::before {
-      content: "";
-      position: relative;
-      // bottom: 82%;
-      top: -8px;
-      left: 50%;
-      margin-left: -5px;
-      border: 1px solid var(--application-primary-color);
-      display: block;
-      width: 15px;
-      height: 15px;
-      transform: rotate(45deg);
-      opacity: 1;
-      background-color: #04304c;
-      border-right: 0;
-      border-bottom: 0;
+    ::ng-deep .paused-tooltip .tooltip-inner{
+      min-width: 250px;
+      max-width: 250px;
     }
   
   
