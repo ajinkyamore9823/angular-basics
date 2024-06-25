@@ -1,7 +1,11 @@
+.active-campaigns, .paused-campaigns{
+  background-color: var(--application-background-color-layer-3);
+}
+
 :host ::ng-deep {
   .campaign-dashboard {
     .campaign-table-wrapper { 
-      color: #ffffff !important;
+      color: var(--application-table-header-text-color) !important;
       width: 80% !important;
       overflow: hidden !important;
 
@@ -52,9 +56,7 @@
         display: flex;
         justify-content: space-between;
         padding: 0 10px;
-        font-family: 'Work Sans';
         font-style: normal;
-        font-weight: 400;
         font-size: 14px;
         line-height: 24px;
         color: #FFFFFF;
@@ -191,11 +193,11 @@
       display: flex;
       column-gap: 20px;
       padding: 20px 30px;
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-regular);
     }
     
     .campaign-container {
-      background-color: #202B37;
+      // background-color: #202B37;
       padding: 20px;
       display: flex;
       justify-content: space-between;
@@ -204,9 +206,8 @@
     
     .title {
       flex-grow: 1;
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-bold);
       font-size: 18px;
-      font-weight: 700;
       line-height: 24px;
     }
     
@@ -216,9 +217,8 @@
     }
     
     .view-all {
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-regular);
       font-size: 14px;
-      font-weight: 400;
       line-height: 24px;
       color: #2695DF;
       margin-right: 30px;
@@ -242,9 +242,8 @@
     }
     
     .quick-label {
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-bold);
       font-size: 18px;
-      font-weight: 700;
       line-height: 24px;
       border-bottom: 1px solid rgba(109, 110, 112, 0.4);
       padding: 10px 20px;
@@ -255,31 +254,28 @@
     }
     
     .link-color {
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-regular);
       font-size: 16px;
-      font-weight: 400;
       line-height: 24px;
       padding: 10px 20px;
-      color: #C1D82F;
+      color: var(--application-primary-color);
       cursor: pointer;
       border-bottom: 1px solid rgba(109, 110, 112, 0.4);
     }
     
     .table-container-top {
-      background-color: #212C38;
+      // background-color: var(--application-background-color-layer-3);
     }
     
     .paused-campaigns {
       margin-top: 30px;
     }
     
-    .kamp-secondary-button {
+    .kamp-secondary-button-with-border {
       height: 30px;
       padding: 0;
       margin-bottom: 9px;
       text-transform: capitalize;
-      background-color: #202B37;
-      border: 1px solid white;
       border-radius: 0px;
     }
     
@@ -304,10 +300,10 @@
     }
     
     .page-container-top {
-      border-top: none;
+      border-top: 1px solid #6d6E7066;
   
       .page-size-title{
-        font-family: 'Work Sans';
+        font-family: var(--application-primary-font-regular);
         font-size: 16px;
       }
     }
@@ -317,46 +313,60 @@
     }
   
     ::ng-deep .my-custom-class-active .tooltip-inner {
-      background-color: rgba(4, 48, 76, 1);
-      border: 1px solid rgba(193, 216, 47, 1) ;
+      background-color: #04304C;
+      border: 1px solid var(--application-primary-color) ;
       font-size:16px;
       min-width: 314px;
       font-weight: 400px;
-      height: 52px;
       padding: 10px;
+      padding-top: 0;
       position:relative;
       justify-content: left;
     }
     ::ng-deep .my-custom-class-paused .tooltip-inner {
-      background-color: rgba(4, 48, 76, 1);
-      border: 1px solid rgba(193, 216, 47, 1) ;
+      background-color: #04304C;
+      border: 1px solid var(--application-primary-color) ;
       font-size:16px;
       min-width: 249px;
       font-weight: 400px;
-      height: 52px;
       padding: 10px;
+      padding-top: 0;
       position:relative;
       justify-content: left;
     }
     ::ng-deep .my-custom-class-active .tooltip-inner::before {
       content: "";
-      position: absolute;
-      bottom: 100%;
+      position: relative;
+      // bottom: 82%;
+      top: -8px;
       left: 50%;
       margin-left: -5px;
-      border-width: 10px;
-      border-style: solid;
-      border-color: transparent transparent #04304C transparent;
+      border: 1px solid var(--application-primary-color);
+      display: block;
+      width: 15px;
+      height: 15px;
+      transform: rotate(45deg);
+      opacity: 1;
+      background-color: #04304c;
+      border-right: 0;
+      border-bottom: 0;
     }
     ::ng-deep .my-custom-class-paused .tooltip-inner::before {
       content: "";
-      position: absolute;
-      bottom: 100%;
+      position: relative;
+      // bottom: 82%;
+      top: -8px;
       left: 50%;
       margin-left: -5px;
-      border-width: 10px;
-      border-style: solid;
-      border-color: transparent transparent #04304C transparent;
+      border: 1px solid var(--application-primary-color);
+      display: block;
+      width: 15px;
+      height: 15px;
+      transform: rotate(45deg);
+      opacity: 1;
+      background-color: #04304c;
+      border-right: 0;
+      border-bottom: 0;
     }
   
   
@@ -368,9 +378,8 @@
       margin-left: 10px;
       width: 244px;
       height: max-content;
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-regular);
       font-style: normal;
-      font-weight: 400;
       font-size: 16px;
       line-height: 19px;
       color: rgba(255, 255, 255, 0.8);
@@ -380,9 +389,8 @@
       margin-left: 10px;
       margin-top: 8px;
       height: 14px;
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-regular);
       font-style: normal;
-      font-weight: 400;
       font-size: 11px;
       line-height: 12px;
       color: #7B7B7B;
@@ -423,9 +431,9 @@
     }
   
     .approve {
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
       border: none;
-      color: white;
+      color: var(--primary-button-text-color);
       font-size: 11px;
       width: 65px;
     }
@@ -678,4 +686,3 @@
       margin-top: 20px;
       margin-bottom: 20px;
     }
-    
