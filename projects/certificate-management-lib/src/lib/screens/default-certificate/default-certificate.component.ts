@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-default-certificate',
@@ -18,6 +19,7 @@ export class DefaultCertificateComponent implements OnInit {
   selectedInterCertId:number;
   selectedRootName: any;
   selectInterCnName: any;
+  selectedCustomerSubscription: Subscription;
   constructor(
     public errorHandlingService: ErrorHandlingService,private dialog: MatDialog,
     private intercom: IntercomService,
@@ -32,8 +34,12 @@ export class DefaultCertificateComponent implements OnInit {
       Validators.maxLength(20),Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
 
     })
-    this.getRootCertificate();
+    // this.getRootCertificate();
+    // this.getInterMCertificate();
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.getRootCertificate();
     this.getInterMCertificate();
+    });
   }
 
   afterSelectingRootCert(event) {
