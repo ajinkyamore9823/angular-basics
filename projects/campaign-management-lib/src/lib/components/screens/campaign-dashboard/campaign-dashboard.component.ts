@@ -5,6 +5,7 @@ import { IntercomService, PaginationComponent, PopupComponent } from 'common-lib
 import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -22,6 +23,10 @@ export class CampaignDashboardComponent implements OnInit {
   @ViewChild('pausedsuccessPopupTemplate') pausedsuccessPopupTemplate: TemplateRef<any>;
   @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
   @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('approveSuccessPopupTemplate') approveSuccessPopupTemplate: TemplateRef<any>;
+  @ViewChild('rejectSccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
+  approveSuccessPopupDialogRef: MatDialogRef<any>;
+  rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
   sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
   pausedsortFilterArray = ['Sort by Date', 'Failed', 'Paused', 'Complete'];
@@ -62,7 +67,7 @@ export class CampaignDashboardComponent implements OnInit {
   selectedCustomerId;
   status = ['IN_PROGRESS'];
 
-  alertsData = [];  
+  alertsData: any[] = [];
 
   constructor(
     private intercom: IntercomService,
@@ -185,7 +190,7 @@ export class CampaignDashboardComponent implements OnInit {
     } else if (this.pausedSortBy === 'Failed') {
       key = 'status.failed';
     } else if (this.pausedSortBy === 'Paused') {
-      key = 'status.inProgress';
+      key = 'status.paused';
     } else if (this.pausedSortBy === 'Complete') {
       key = 'status.complete';
     }
@@ -247,16 +252,26 @@ export class CampaignDashboardComponent implements OnInit {
     this.resumedCampaignName = campaignName;
     this.successPopupDialogRef = this.dialog.open(this.successPopupTemplate, {
       width: '500px',
+      disableClose: true,
+      backdropClass: 'success-popup-backdrop'
     });
+
+    // Automatically close the popup after 5 seconds
+    setTimeout(() => {
+      this.closeSuccessPopup();
+    }, 5000);
   }
    
-  onCloseSuccessPopup(): void {
-    this.successPopupDialogRef.close();
+  closeSuccessPopup(): void {
+    if (this.successPopupDialogRef) {
+      this.successPopupDialogRef.close();
+    }
   }
   onPauseClick(row) {
     this.rowData = row;
     this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
-      width: '500px',
+      width: '644px',
+      height: '248px',
       disableClose: true,
     });
   }
@@ -277,13 +292,21 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedCampaignName = campaignName;
     this.pausedsuccessPopupDialogRef = this.dialog.open(this.pausedsuccessPopupTemplate, {
       width: '500px',
+      disableClose: true,
+      backdropClass: 'success-popup-backdrop'
     });
+
+    // Automatically close the popup after 5 seconds
+    setTimeout(() => {
+      this.closePausedSuccessPopup();
+    }, 5000);
   }
    
-  onClosePausedSuccessPopup(): void {
-    this.pausedsuccessPopupDialogRef.close();
+  closePausedSuccessPopup(): void {
+    if (this.pausedsuccessPopupDialogRef) {
+      this.pausedsuccessPopupDialogRef.close();
+    }
   }
-
   tooltip(row){    
     this.rowData = row;
   }
@@ -296,7 +319,7 @@ export class CampaignDashboardComponent implements OnInit {
     let count = 0;
     count = this.activePaginatedRows.length
     if (count <= 7) {
-      this.pageSizeOptions.push({ value: 7},{ value: 10 });
+      this.pageSizeOptions.push({ value: 7});
       this.selectedPageSize = 7;
     } else if (count <= 10) {
       this.pageSizeOptions.push({ value: 10 }, { value: 20 });
@@ -323,7 +346,7 @@ export class CampaignDashboardComponent implements OnInit {
     let count = 0;
     count = this.pausedPaginatedRows.length
     if (count <= 7) {
-      this.pageSizeOptionsPaused.push({ value: 7 },{ value: 10 });
+      this.pageSizeOptionsPaused.push({ value: 7 });
       this.pausedSelectedPageSize = 7;
     } else if (count <= 20) {
       this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 });
@@ -345,52 +368,88 @@ export class CampaignDashboardComponent implements OnInit {
   }
 }
 
-  onViewClick(item: any) {
-    console.log('View button clicked for item:', item);
-    if (item.severity === 'HIGH') {
-      console.log('Navigating to software-details with campaign ID:', item.campaignId);
-      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
-    }
-  }
-
-  getAlertData() {
-    this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(resp => {
+getAlertData() {
+  this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
+    (resp) => {
       this.alertsData = resp.map(alert => ({
         ...alert,
-        campaignId: this.extractCampaignId(alert.displayMessage)
+        // campaignId: this.extractCampaignId(alert.displayMessage)
       }));
       console.log("alerts data", this.alertsData);
-    });
-  }
-  onApproveClick(alert: any) {
-    this.selectedAlert = alert;
-    this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
-      width: '500px',
-      disableClose: true,
-      panelClass: 'centered-dialog'
-    });
-  }
+    },
+    (error) => {
+      console.error("Error fetching alerts:", error);
+      this.alertsData = [];
+    }
+  );
+}
 
-  onRejectClick(alert: any) {
-    this.selectedAlert = alert;
-    this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
-      width: '500px',
-      disableClose: true,
-      panelClass: 'centered-dialog'
-    });
-  }
+onApproveClick(alert: any) {
+  this.selectedAlert = alert;
+  this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
+    width: '500px',
+    disableClose: true,
+    panelClass: 'centered-dialog'
+  });
+}
 
-  confirmApprove() {
-    console.log('Approving alert:', this.selectedAlert);
+onRejectClick(alert: any) {
+  this.selectedAlert = alert;
+  this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
+    width: '500px',
+    disableClose: true,
+    panelClass: 'centered-dialog'
+  });
+}
+
+confirmApprove() {
+  if (this.selectedAlert && this.selectedAlert.campaignId) {
+    const campaignId = [this.selectedAlert.campaignId];
+    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+      campaignIds: campaignId,
+    };
+    this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO,'body')
+      .subscribe(
+        (response) => {
+          this.approveConfirmationDialogRef.close();
+          this.openApproveSuccessPopup();
+          this.getAlertData();
+          this.getTableData();
+        }
+      );
+  } else {
     this.approveConfirmationDialogRef.close();
-    this.getAlertData();
   }
+}
 
-  confirmReject() {
-    console.log('Rejecting alert:', this.selectedAlert);
+confirmReject() {
+  if (this.selectedAlert && this.selectedAlert.campaignId) {
+    const campaignId = [this.selectedAlert.campaignId];
+    const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+      campaignIds: campaignId,
+    };
+    this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO,'body')
+      .subscribe(
+        (response) => {
+          this.rejectConfirmationDialogRef.close();
+          this.openRejectSuccessPopup();
+          this.getAlertData();
+          this.getTableData();
+        }
+      );
+  } else {
     this.rejectConfirmationDialogRef.close();
-    this.getAlertData();
   }
+}
+
+onViewClick(item: any) {
+  console.log('View button clicked for item:', item);
+  if (item.severity === 'HIGH') {
+    console.log('Navigating to software-details with campaign ID:', item.campaignId);
+    this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+  }
+}
+
 
   cancelApprove() {
     this.approveConfirmationDialogRef.close();
@@ -399,10 +458,40 @@ export class CampaignDashboardComponent implements OnInit {
   cancelReject() {
     this.rejectConfirmationDialogRef.close();
   }
+  openApproveSuccessPopup(): void {
+    this.approveSuccessPopupDialogRef = this.dialog.open(this.approveSuccessPopupTemplate, {
+      width: '500px',
+      backdropClass: 'success-popup-backdrop',
+      panelClass: 'success-popup-panel'
+    });
 
-  private extractCampaignId(description: string): string {
-    const match = description.match(/Campaign ID (\d+)/);
-    return match ? match[1] : '';
+    setTimeout(() => {
+      this.closeApproveSuccessPopup();
+    }, 5000);
+  }
+
+  closeApproveSuccessPopup(): void {
+    if (this.approveSuccessPopupDialogRef) {
+      this.approveSuccessPopupDialogRef.close();
+    }
+  }
+
+  openRejectSuccessPopup(): void {
+    this.rejectSuccessPopupDialogRef = this.dialog.open(this.rejectSuccessPopupTemplate, {
+      width: '500px',
+      backdropClass: 'success-popup-backdrop',
+      panelClass: 'success-popup-panel'
+    });
+
+    setTimeout(() => {
+      this.closeRejectSuccessPopup();
+    }, 5000);
+  }
+
+  closeRejectSuccessPopup(): void {
+    if (this.rejectSuccessPopupDialogRef) {
+      this.rejectSuccessPopupDialogRef.close();
+    }
   }
 
 }
