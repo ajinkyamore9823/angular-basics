@@ -85,7 +85,7 @@
                         </ngx-datatable-column>
                         <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
-                                <button class="kamp-secondary-button" (click)="onPauseClick(row)">Pause</button>
+                                <button class="kamp-secondary-button-with-border" (click)="onPauseClick(row)">Pause</button>
                             </ng-template>
                         </ngx-datatable-column>
                     </ngx-datatable>
@@ -227,7 +227,7 @@
 
                         <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false" [resizeable]="false" [sortable]="false">
                             <ng-template let-row="row" ngx-datatable-cell-template>
-                                <button class="kamp-secondary-button" (click)="onResumeClick(row)">Resume</button>
+                                <button class="kamp-secondary-button-with-border" (click)="onResumeClick(row)">Resume</button>
                             </ng-template>
                         </ngx-datatable-column>
 
@@ -369,7 +369,7 @@
         </div>
         </div>
         <div class="position">
-        <button class="kamp-secondary-button mr-15" (click)="onCancelResume()">Cancel</button>
+        <button class="kamp-secondary-button-with-border mr-15" (click)="onCancelResume()">Cancel</button>
         <button class="kamp-primary-button" (click)="onConfirmResume()">Yes</button>
         </div>
     </ng-template>
@@ -399,7 +399,7 @@
         </div>
         </div>
         <div class="position">
-        <button class="kamp-secondary-button mr-15" (click)="onCancelPause()">Cancel</button>
+        <button class="kamp-secondary-button-with-border mr-15" (click)="onCancelPause()">Cancel</button>
         <button class="kamp-primary-button" (click)="onConfirmPause()">Yes</button>
         </div>
     </ng-template>
