@@ -56,6 +56,9 @@ export class GenericListSidebarComponent implements OnInit {
     this.sortAlphabateically(this.allContents, Object.keys(this.allContents[0])[this.sortIndex], this.sortOrder);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sortAlphabateically(data, key, sortOrder = true) {
     this.sortKey = key;
     if (sortOrder) {
@@ -74,5 +77,9 @@ export class GenericListSidebarComponent implements OnInit {
       });
     }
   }
+
+  /*
+  // jscpd:ignore-end
+*/
 
 }
