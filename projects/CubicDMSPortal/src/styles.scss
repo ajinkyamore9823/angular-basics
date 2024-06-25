@@ -26,7 +26,7 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--application-primary-font-regular);
 }
 
 .mat-flat-button.mat-primary,
@@ -113,7 +113,7 @@ body {
 }
 
 .mat-tab-label .mat-tab-label-content {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 16px !important;
 }
 
@@ -186,14 +186,14 @@ body {
 .f-16-F {
   font-size: 16px !important;
   line-height: 21px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 
 .f-18-F {
   font-size: 18px !important;
   line-height: 25px !important;
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
 }
 
 
@@ -202,7 +202,7 @@ body {
 .f-18-FB {
   font-size: 18px !important;
   line-height: 25px !important;
-  font-family: 'Helvetica Neue Bold' !important;
+  font-family: var(--application-primary-font-bold) !important;
 }
 
 
@@ -218,7 +218,7 @@ body {
 
 .menu-container {
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .mat-button-toggle-button {
@@ -261,7 +261,7 @@ body {
 
     .page-size-title {
       font-size: 14px;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
       color: #DADDE0;
       margin-right: 10px;
 

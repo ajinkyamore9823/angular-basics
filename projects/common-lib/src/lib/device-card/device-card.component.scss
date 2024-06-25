@@ -12,7 +12,7 @@
 
 .dc-div-1 {
   padding: 10px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 30px;
@@ -41,28 +41,28 @@
 }
 
 .dc-data-label-1 {
-  font-family: 'Helvetica Neue Light';
+  font-family: 'var(--application-primary-font-regular) Light';
   font-size: 10px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-label-2 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 10px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-value-div-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-value-div-2 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -80,7 +80,7 @@
 }
 
 .dc-fault-code-div {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -97,7 +97,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .info-outlined-btn-out {
@@ -113,14 +113,14 @@
 .info-icon-popup-label {
   font-weight: 100;
   font-size: 10px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .info-icon-popup-label-span {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .p-top-7px{

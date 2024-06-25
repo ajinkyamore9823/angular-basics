@@ -71,7 +71,7 @@
 
 .components {
   color: #FFFFFF;
-  font-family: "Helvetica Neue Medium";
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 21px;
@@ -96,7 +96,7 @@
 
 .animation-graphics {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.35px;
@@ -105,7 +105,7 @@
 
 .upload-components-files {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 21px;
@@ -114,9 +114,8 @@
 
 .upload-components-message {
   color: #FFFFFF;
-  font-family: "Open Sans";
+  font-family: var(--application-primary-font-bold);
   font-size: 14px;
-  font-weight: bold;
   letter-spacing: 0.35px;
   line-height: 19px;
   margin-top: 30px;
@@ -137,7 +136,7 @@
 }
 
 .toggleText {
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-weight: bold;
   font-size: 14px;
   letter-spacing: 0.35px;
@@ -145,7 +144,7 @@
 }
 
 .uploadContent {
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
   letter-spacing: 0.1px;
   color: #BBBDC0;
 }
@@ -265,14 +264,14 @@
     border: none;
     color: var(--input-text-color);
     width: 100%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
 }
 
 .upper-card-labels {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
 }
 
@@ -280,7 +279,7 @@
   width: 146px;
   height: 19px;
 
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -360,14 +359,14 @@
   bottom: 36px;
   left: 63%;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   color: var(--application-primary-color);
   white-space: nowrap;
 }
 
 .md-span {
   flex: 1 1 auto;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .btn1 {
@@ -397,7 +396,7 @@
 }
 
 .no-record {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .md-count {
@@ -407,7 +406,7 @@
 
 .h2 {
   flex: 1 1 auto;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .btn2 {
@@ -444,12 +443,12 @@
 
 .btn3 {
   width: 210.75px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 
 .div-upload {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 

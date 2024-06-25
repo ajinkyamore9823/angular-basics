@@ -20,8 +20,8 @@ describe('NewRoleScreenComponent', () => {
   const mockDashboardList = [{ name: 'Dashboard 1' }, { name: 'Dashboard 2' }];
 
   beforeEach(() => {
-    const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
-    userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
+    // const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
+    // userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
     const matDialogStub = () => ({
       open: (rolesSelectionPopupComponent, object) => ({
         afterClosed: () => ({ subscribe: f => ({}) })
@@ -34,6 +34,7 @@ describe('NewRoleScreenComponent', () => {
     });
     const userResourceServiceStub = () => ({
       getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
+      getDashboardNameUsingGET: () => ({ subscribe: f => ({}) }),
       authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
     });
     const errorHandlingServiceStub = () => ({});
@@ -58,7 +59,7 @@ describe('NewRoleScreenComponent', () => {
         { provide: UserResourceService, useFactory: userResourceServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: UserResourceService, useValue: userServiceSpy }
+        // { provide: UserResourceService, useFactory: userResourceServiceStub }
       ]
     });
     fixture = TestBed.createComponent(NewRoleScreenComponent);
@@ -67,7 +68,7 @@ describe('NewRoleScreenComponent', () => {
     component.newRoleForm = new FormGroup({
       roleInput: new FormControl('', [Validators.required]),
     });
-    userService = TestBed.inject(UserResourceService);
+    // userService = TestBed.inject(UserResourceService);
   });
 
 

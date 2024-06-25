@@ -1,6 +1,6 @@
 .page-container {
   padding: 20px 20px 50px;
-  font-family: 'Work Sans';
+  font-family: var(--application-primary-font-regular);
 
 }
 
@@ -291,7 +291,7 @@
 
 //component table css start
 ::ng-deep .table-wrapper-trip-dashboard {
-  font-family: 'Work Sans';
+  font-family: var(--application-primary-font-regular);
   margin-top: 1.5rem;
 
   .ngx-datatable .datatable-body {
@@ -458,7 +458,7 @@
   
         .map-header {
           flex: 1 1 auto;
-          font-family: 'Helvetica Neue';
+          font-family: var(--application-primary-font-regular);
         }
   
         .map-close-btn {
@@ -497,7 +497,6 @@
 .trip-filter-icon{
   width: 40px;          
   height: 31px; 
-  filter: invert(1);
 }
 
 .page-container-top{

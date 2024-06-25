@@ -48,7 +48,7 @@
 .user-fab {
   border-radius: 50%;
   font-size: 14px;
-  font-family: 'Helvetica Neue ';
+  font-family: var(--application-primary-font-regular);
   margin-right: 8px;
   display: inline-block;
   height: 30px;
@@ -92,7 +92,7 @@
 }
 
 .row-name {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
   width: 100%;
 }
@@ -132,7 +132,7 @@
 }
 
 .cust-name {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
 }
 
@@ -145,5 +145,5 @@
 
 .users-count {
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }

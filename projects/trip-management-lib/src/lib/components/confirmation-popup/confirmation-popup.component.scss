@@ -1,49 +1,75 @@
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+.label {
+    font-size: 12px;
+    font-family: var(--application-primary-font-regular);
+    color: #BBBDC0;
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+.label-text {
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
 }
 
-.divider{
+.divider {
     position: absolute;
     width: 90%;
     left: 25px;
-    color: rgba(109,110,112,.33);
+    color: rgba(109, 110, 112, .33);
     border: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-::ng-deep .cancelBtn button{
-    background-color:#202e3800!important;
+::ng-deep .cancelBtn button {
+    background-color: #202e3800 !important;
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }
-.container-m{
-    position: relative; 
-    border: solid 1px#009AFF; 
-    border-radius: 20px; 
-    background-color: #202e38; 
-    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32); padding: 1em 2em; color: #fff; position: relative;
+
+.container-m {
+    position: relative;
+    border: solid 1px#009AFF;
+    border-radius: 20px;
+    background-color: #202e38;
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
+    padding: 1em 2em;
+    color: #fff;
+    position: relative;
 }
-.mx-d{
-    width: 410px; height: 169px;
+
+.mx-d {
+    width: 410px;
+    height: 169px;
 }
-.h2-title{
-    margin: 0 0 10px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 40px;
+
+.h2-title {
+    margin: 0 0 10px;
+    font-family: var(--application-primary-font-regular);
+    font-style: normal;
+    font-size: 20px;
+    line-height: 40px;
 }
-.msg-m{
-    font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 23px;
+
+.msg-m {
+    font-family: var(--application-primary-font-regular);
+    font-style: normal;
+    font-size: 20px;
+    line-height: 23px;
 }
-.sub-text{
-    padding-top: 35px; font-family: 'Work Sans'; font-style: normal; font-weight: 400; font-size: 16px; line-height: 19px;
+
+.sub-text {
+    padding-top: 35px;
+    font-family: var(--application-primary-font-regular);
+    font-style: normal;
+    font-size: 16px;
+    line-height: 19px;
 }
-.mx-txt{
+
+.mx-txt {
     text-align: right;
 }
-.row-btn{
+
+.row-btn {
     display: inline-block;
 }
-.ml{
+
+.ml {
     margin-left: 10px;
 }

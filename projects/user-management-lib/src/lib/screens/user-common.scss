@@ -1,14 +1,15 @@
 .content-heading {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
+    width: auto;
   }
   
   .content-heading-data {
     color: #FFFFFF;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     font-size: 30px;
     letter-spacing: 0;
     line-height: 40px;
@@ -16,7 +17,7 @@
   
   .other-heading {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
@@ -24,7 +25,7 @@
   
   .other-heading-data {
     color: #FFFFFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
@@ -33,7 +34,7 @@
   
   .list-heading {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
@@ -41,7 +42,7 @@
   
   .listing-head-data {
     color: #FFFFFF;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     font-size: 16px;
     letter-spacing: 0;
     line-height: 19px;
@@ -49,7 +50,7 @@
   
   .listing-timestamp {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 12px;
     letter-spacing: 0;
     line-height: 14px;
@@ -57,7 +58,7 @@
   
   .view-history-icon {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 9px;
     letter-spacing: 0;
     line-height: 10px;
@@ -170,7 +171,7 @@
   
   
   button>span {
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
   }
   
   

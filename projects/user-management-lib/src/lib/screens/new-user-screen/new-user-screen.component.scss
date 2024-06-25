@@ -12,7 +12,7 @@
 // .form-group{
 //   label{
 //       font-size: 14px;
-//       font-family: 'Helvetica Neue';
+//       font-family: var(--application-primary-font-regular);
 //       color: #DADDE0;;
 //   }
 // }
@@ -58,7 +58,7 @@
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -72,7 +72,7 @@
 }
 
 ::ng-deep .form-control::placeholder {
-  color: #899499 !important;
+  color: var(--input-placeholder-color) !important;
 }
 
 .custom-label {

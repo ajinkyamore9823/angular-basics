@@ -67,8 +67,7 @@
   }
 
   .text-span {
-    font-family: "Work Sans";
-    font-weight: 400;
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -235,12 +234,12 @@
 }
 
 input::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
 textarea::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
@@ -582,7 +581,7 @@ textarea::placeholder {
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -702,7 +701,7 @@ textarea::placeholder {
   margin: 0px;
   background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
   top: 48px;
@@ -762,6 +761,7 @@ textarea::placeholder {
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+  height: 48px !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -777,9 +777,8 @@ textarea::placeholder {
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-medium);
   font-size: 14px;
-  font-weight: bold;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -888,7 +887,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 
 .mat-checkbox-label {
   font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 input[type=checkbox]:checked {
@@ -989,17 +988,8 @@ ngb-popover-window {
 
 // kapm mat table starts here
 .kamp-mat-table {
-  .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
-  }
-
-  .row-details {
-    height: 44px;
-
-    &:hover {
-      background: rgba(183, 226, 255, 0.1);
-    }
-  }
+  padding: 1em 1em;
+  
 
   table {
     width: 100%;
@@ -1027,21 +1017,24 @@ ngb-popover-window {
     width: 100%;
   }
 
-  .mat-hdr-c-1 {
-    padding: 0 1em;
+  .mat-header-cell {
+    padding-left: 1em;
     color: var(--application-table-header-text-color);
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: .42px;
     line-height: 15px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-family: var(--application-primary-font-medium);
   }
 
-  .mt-cell {
-    cursor: pointer;
+  .mat-cell {
     padding-left: 1em !important;
+    font-size: 16px;
   }
 
   .row-container-2 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -1055,29 +1048,65 @@ ngb-popover-window {
     width: 23.23px;
   }
 
-
-  .row-details-1 {
-    padding: 0 1em;
-    font-family: 'Helvetica Neue';
-    font-size: 16px;
-  }
-
-
   mat-header-row,
   mat-footer-row {
-    margin: 1em;
+    // margin: 1em;
     border-bottom: none;
     font-size: 18px;
     border-radius: 12px;
     // min-height: 36px !important;
     background: var(--application-table-header-background) !important;
     color: var(--application-table-header-text-color);
+    padding: 0 1em;
+    min-height: 48px !important;
   }
 
   .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
-    margin: 0 1em;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+    font-size: 16px;
+    // cursor: pointer;
+    height: 44px;
+    padding: 0 1em;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
   }
 }
 
 // kamp mat table ends here
+
+
+
+// Kamp radio button
+.mat-radio-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  width: 24px !important;
+
+  .mat-radio-outer-circle {
+    top: unset !important;
+    height: 24px !important;
+    width: 24px !important;
+    border: 2px solid #FFF !important;
+  }
+
+  .mat-radio-inner-circle {
+    position: static !important;
+  }
+}
+
+.mat-radio-label-content {
+  line-height: 24px !important;
+  color: var(--primary-button-text-color);
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: var(--application-primary-color) 2px solid !important;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: var(--application-primary-color) !important;
+}

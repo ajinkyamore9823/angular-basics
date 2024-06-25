@@ -1,21 +1,24 @@
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+.label {
+    font-size: 12px;
+    font-family: var(--application-primary-font-regular);
+    color: #BBBDC0;
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+.label-text {
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
 }
 
-.divider{
+.divider {
     position: absolute;
     width: 90%;
     left: 25px;
-    color: rgba(109,110,112,.33);
+    color: rgba(109, 110, 112, .33);
     border: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-::ng-deep .cancelBtn button{
-    background-color:#202e3800!important;
+::ng-deep .cancelBtn button {
+    background-color: #202e3800 !important;
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }
@@ -51,9 +54,8 @@
         padding: 10px;
 
         .message-data {
-            font-family: 'Work Sans';
+            font-family: var(--application-primary-font-regular);
             font-style: normal;
-            font-weight: 400;
             font-size: 20px;
             line-height: 23px;
         }

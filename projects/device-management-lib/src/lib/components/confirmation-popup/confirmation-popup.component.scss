@@ -1,41 +1,50 @@
-.popup-outer-container{
+.popup-outer-container {
     position: relative;
     border: solid 1px#009AFF;
-    border-radius: 20px; 
-    background-color: #202E38; 
-    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+    border-radius: 20px;
+    background-color: #202E38;
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
     padding: 2em 2em;
-    color: #FFF; 
+    color: #FFF;
     position: relative;
 }
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+
+.label {
+    font-size: 12px;
+    font-family: var(--application-primary-font-regular);
+    color: #BBBDC0;
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+.label-text {
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
 }
 
-.divider{
-        position: absolute;
+.divider {
+    position: absolute;
     width: 100%;
     left: -8px;
-    color: rgba(109,110,112,0.33);
+    color: rgba(109, 110, 112, 0.33);
 }
-.secondary-header{
-    font-family: 'Helvetica Neue Bold';
+
+.secondary-header {
+    font-family: var(--application-primary-font-bold);
     font-size: 18px;
 }
-.confirm-msg-div{
-    font-size: 16px; 
-    font-family: 'Helvetica Neue Medium';
+
+.confirm-msg-div {
+    font-size: 16px;
+    font-family: var(--application-primary-font-medium);
 }
-.confirm-btns-div{
+
+.confirm-btns-div {
     display: inline-block;
 }
-.confirm-btn{
+
+.confirm-btn {
     margin-left: 10px;
 }
-.confirm-btns-outer-div{
+
+.confirm-btns-outer-div {
     text-align: right;
 }
