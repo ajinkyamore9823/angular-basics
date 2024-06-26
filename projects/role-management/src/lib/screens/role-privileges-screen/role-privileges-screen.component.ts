@@ -50,6 +50,9 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
       UserAuthority.ROLE.CREATE_ROLE,
       UserAuthority.ROLE.UPDATE_ROLE,
     ],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
+
   };
 
   constructor(
