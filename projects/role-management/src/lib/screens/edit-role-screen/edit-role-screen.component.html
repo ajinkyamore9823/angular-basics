@@ -35,12 +35,12 @@
             </label>
             <mat-form-field class="filter-dropdown-form-field role-based-dashboard-dropdown" [floatLabel]="'never'"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
-              <mat-label class="material-select-placeholder">Select dashboard</mat-label>
+              <mat-label class="material-select-placeholder">Select Dashboard</mat-label>
               <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm"
                 id="selectedDashboardForm" (selectionChange)="onDashboardSelect($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
 
-                <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu">
+                <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu" class="role-options-class">
                   <div class="filter-dropdown-options">
                     <div class="option-name-class">
                       <span *ngIf="menu === selectedDashboard">
