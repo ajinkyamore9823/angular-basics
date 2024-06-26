@@ -381,7 +381,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 /*
     // jscpd:ignore-end
   */
- 
+
   setupWebSocketSubscription() {
     this.webSocketService.subscribeToTopic(this.queueName, (message: any) => {
       console.log('Received message from WebSocket:', message);

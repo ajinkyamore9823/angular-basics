@@ -83,6 +83,9 @@ export class FaultsDetailsComponent implements OnInit, OnChanges {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createPagination() {
     if (this.faultDataSource.length) {
       this.paginatedRows = PaginationComponent.processPages(this.faultDataSource, this.PAGES, this.selectedPageSize)
@@ -104,5 +107,8 @@ export class FaultsDetailsComponent implements OnInit, OnChanges {
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

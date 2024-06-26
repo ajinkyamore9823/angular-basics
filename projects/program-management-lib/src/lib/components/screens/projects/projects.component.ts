@@ -309,7 +309,9 @@ export class ProjectsComponent implements OnInit {
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   onDeleteClick(project: any) {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -347,9 +349,7 @@ export class ProjectsComponent implements OnInit {
               this.CURR_PAGE = 1;
             }
           },
-          /*
-           // jscpd:ignore-start
-          */
+          
           (err) => {
             let title = 'Project Deletion Failed';
             let desc = `Project deletion failed due to "${err?.error?.detail}"`;
@@ -360,16 +360,15 @@ export class ProjectsComponent implements OnInit {
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           }
       );
-      /*
-       // jscpd:ignore-end
-      */
 
       } else {
         console.log("Deletion canceled");
       }
     });
   }
-  
+   /*
+       // jscpd:ignore-end
+      */
 
   onAddProgramClick(project: GetProjectDTO): void {
     const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {

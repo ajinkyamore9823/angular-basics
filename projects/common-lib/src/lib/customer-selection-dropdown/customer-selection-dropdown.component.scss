@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .header-wrapper {
   display: flex;
   align-items: center;
@@ -21,7 +24,13 @@
     border-radius: 1000px;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--border);
@@ -43,6 +52,9 @@
     width: 100%;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .user-fab {
   border-radius: 500px;

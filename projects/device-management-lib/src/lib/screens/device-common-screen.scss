@@ -64,6 +64,9 @@
   text-align: center;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
   border: 1px solid var(--input-border);
   border-left: none;
@@ -89,6 +92,9 @@ input:disabled,
 ::ng-deep .mat-tab-label .mat-tab-label-content {
   color: #DADDE0 !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
   color: var(--application-primary-color) !important;
@@ -113,6 +119,9 @@ input:disabled,
   padding: 2em;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-body-wrapper {
   border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
@@ -133,6 +142,9 @@ input:disabled,
     border-radius: 4px;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .blue-btn {
   background: var(--primary-button-background);

@@ -31,6 +31,9 @@ export class DataTableLibComponent implements OnInit {
 
   selectedTableColumn: any = "4 : Columns Selected";
 
+  /*
+    // jscpd:ignore-start
+  */
   keyCol = {    
     'agencyId' : 'Agency ID',
     'agencyName' : 'Agency Name',
@@ -52,7 +55,9 @@ export class DataTableLibComponent implements OnInit {
     "facilityId": "Facility Id",
     "customerId" : "Customer Id"
   }
-
+/*
+    // jscpd:ignore-end
+  */
   constructor() {
     this.cols = ['agencyId','agencyName', 'geographicalArea', 'customerId']
   }

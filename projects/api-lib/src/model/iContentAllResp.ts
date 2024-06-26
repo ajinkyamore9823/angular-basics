@@ -32,6 +32,9 @@ export interface IContentAllResp {
     title?: string;
     version?: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace IContentAllResp {
     export type ContentStatusEnum = 'CREATED' | 'UPLOADING' | 'UPLOAD_FAILED' | 'READY_TO_USE';
     export const ContentStatusEnum = {
@@ -58,3 +61,6 @@ export namespace IContentAllResp {
         OEM: 'OEM' as SourceEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

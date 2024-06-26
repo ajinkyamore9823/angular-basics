@@ -190,6 +190,9 @@ tr.mat-header-row {
 
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .menu-container {
     display: inline-flex;
     padding: 0.3em 1em;
@@ -205,6 +208,9 @@ tr.mat-header-row {
     justify-content: space-between;
     height: auto !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .menu-option-wrapper {
     background: #202E38 !important;

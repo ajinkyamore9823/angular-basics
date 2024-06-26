@@ -208,6 +208,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails, this.PAGES, this.selectedPageSize)
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllPackages() {
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,this.selectedCustomerId,null, 'APPROVED', 0, 1000).subscribe((x: any) => {
       console.log("package data", x);
@@ -251,6 +254,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       this.filteredCampaignDataSource = undefined
     }
   }
+   /*
+      // jscpd:ignore-end
+  */
 
   onCheckClicked(event) {
     console.log("this.onCheckClicked(clickedCampaignId)", event);

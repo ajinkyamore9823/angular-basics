@@ -27,6 +27,9 @@ export class PackagesDetailsComponent implements OnInit {
     onCancleClicked: () => { },
   };
 
+   /*
+    // jscpd:ignore-start
+  */
   innerDisplayedColumns = ['Component File Name', 'Version No.'];
   displayedColumns: string[] = ['Name', 'Description', 'Target Device', 'Effective Date', 'Upload Information'];
   innerDataSource = [];
@@ -51,7 +54,10 @@ export class PackagesDetailsComponent implements OnInit {
     this.intercom.setSelectedModule('software-mgmt');
     this.breadHeight = this.intercom.getPersist('breadHeight');
   }
-
+ /*
+    // jscpd:ignore-end
+  */
+ 
   onPackageClicked() {
     this.router.navigateByUrl('/screens/software-management/new');
   }

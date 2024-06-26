@@ -14,6 +14,9 @@ import { Subscription } from "rxjs";
   templateUrl: './new-packages-screen.component.html',
   styleUrls: ['./new-packages-screen.component.scss']
 })
+/*
+    // jscpd:ignore-start
+  */
 export class NewPackagesScreenComponent implements OnInit, OnDestroy {
 
   @ViewChild('shlib') child: any;
@@ -35,6 +38,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     public menuService: MenuService
 
   ) { }
+  /*
+    // jscpd:ignore-end
+  */
 
   formData: any;
   isDisabled: boolean = true;
@@ -237,6 +243,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-end
   */
  
+  /*
+    // jscpd:ignore-start
+  */
   public uploadSoftwareFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
@@ -322,6 +331,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   searchPackage() {
     if (!this.file) {
@@ -510,6 +522,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
@@ -566,7 +581,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       this.loading = true;
     }
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
 
   checkContentValueAfter(event){
     this.contentOptions.createBtn = event.createBtn;

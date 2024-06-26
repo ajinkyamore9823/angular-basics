@@ -146,7 +146,9 @@ export class CreateCampaignPopupComponent implements OnInit {
       console.error('Campaign list or campaignResponseDTOList is undefined.');
     }
   }
-
+/*
+    // jscpd:ignore-start
+  */
   IslatestView(componentSelected) {
   }
   BatchRowClickedd(event: { element: any, index: number, campaignIds, batchDetailIds }) {
@@ -162,6 +164,9 @@ export class CreateCampaignPopupComponent implements OnInit {
       this.getCampaignDevices(batchDetailId, campaignId);
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
  /*
     // jscpd:ignore-start

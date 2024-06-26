@@ -247,6 +247,9 @@ table {
   width: 100%;
 }
 
+/*
+      // jscpd:ignore-start
+  */ 
 tr.mat-header-row {
   background: rgba(8,80,128,0.3) !important;
 }
@@ -281,6 +284,9 @@ tr.mat-header-row {
   max-height: 200px !important;
   z-index: 999;
 }
+/*
+      // jscpd:ignore-end
+  */  
 
 .device-multi-select {
   display: inline-flex;

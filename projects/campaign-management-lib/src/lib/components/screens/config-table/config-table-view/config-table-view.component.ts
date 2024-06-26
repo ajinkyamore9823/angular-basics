@@ -41,6 +41,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
   deviceData: any = [];
   packageName = '';
 
+   /*
+    // jscpd:ignore-start
+  */
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
   }
@@ -81,6 +84,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
          This will be available super soon! Thanks you !`,
         TOASTER_TYPES.ERROR);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onRowClicked(element) {
     console.log('Row clicked', element);

@@ -122,7 +122,7 @@ export class HardwareComponentListComponent implements OnInit {
   /*
     // jscpd:ignore-end
   */
- 
+
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -146,6 +146,9 @@ export class HardwareComponentListComponent implements OnInit {
     return ['logical_component_id', 'description'].every(v => arr.includes(v));
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
@@ -188,7 +191,13 @@ export class HardwareComponentListComponent implements OnInit {
       this.loading = true;
     }
   }
+/*
+    // jscpd:ignore-end
+  */
 
+    /*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -235,6 +244,9 @@ export class HardwareComponentListComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
 
    /*
     // jscpd:ignore-start

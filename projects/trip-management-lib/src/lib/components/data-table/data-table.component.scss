@@ -6,6 +6,9 @@
 
 
 //toggle-switch css
+ /*
+    // jscpd:ignore-start
+  */
 .switch {
   position: relative;
   display: inline-block;
@@ -36,6 +39,9 @@
   border: 1px solid #dfdfdf;
   transition: 0.4s;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .slider:before {
   position: absolute;

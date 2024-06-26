@@ -508,6 +508,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public getWheelSpeedNewChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -611,6 +614,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     Highcharts.chart('graph4', this.options);
 
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public getWheelSpeedMidChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement

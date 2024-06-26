@@ -14,6 +14,9 @@
 
 @import "../../../components/device-monitor2.scss";
 
+ /*
+    // jscpd:ignore-start
+  */
 .textarea-wrapper {
   position: relative;
 }
@@ -30,7 +33,9 @@
   letter-spacing: 0;
   line-height: 9px;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {

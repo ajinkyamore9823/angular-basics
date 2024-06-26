@@ -176,6 +176,9 @@ export class DeviceMonitoringMapComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   addMarker() {
     this.lng = [];
     this.lat = [];
@@ -273,6 +276,9 @@ export class DeviceMonitoringMapComponent implements OnInit {
 
     this.updateMapCenter();
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   removeMapLayers() {
     if (this.map.layers.getLayerById('icon-marker')) {

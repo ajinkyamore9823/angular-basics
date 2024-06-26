@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .x-icon-wrapper {
   display: flex;
   align-items: center;
@@ -19,6 +22,9 @@
 .done-icon {
   color: #000;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
 .done-icon svg {

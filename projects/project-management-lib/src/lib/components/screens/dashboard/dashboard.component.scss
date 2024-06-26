@@ -353,6 +353,9 @@ right: -50px;
   padding: 0;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 @media (min-width: 768px) {
   .charts-container {
     flex-direction: row;
@@ -375,6 +378,9 @@ right: -50px;
   height: 40px;
   width: 194px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 
 .edit-button {

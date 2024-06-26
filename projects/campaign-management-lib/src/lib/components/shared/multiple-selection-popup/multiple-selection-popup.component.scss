@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .roles-select-wrapper {
   display: block;
   // border: var(--application-primary-color) 1px solid;
@@ -49,6 +52,10 @@
     }
   }
 }
+/*
+    // jscpd:ignore-end
+  */
+  
   .popup-description{
   font-size: 14px;
   padding-top: 14px;

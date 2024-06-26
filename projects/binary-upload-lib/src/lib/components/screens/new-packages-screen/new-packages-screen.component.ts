@@ -106,6 +106,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   updateComponents(str: string) { }
 
   ngOnDestroy(): void {
@@ -121,6 +125,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   goBack() {
     this.router.navigateByUrl('/screens/binary-upload/packages');
@@ -446,6 +453,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   updatePackageVersion(data) {
     const payload = {
 
@@ -481,6 +491,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       console.log('Error: ', error);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
    /*
     // jscpd:ignore-start

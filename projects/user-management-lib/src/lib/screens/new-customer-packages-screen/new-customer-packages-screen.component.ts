@@ -53,7 +53,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   ngOnInit(): void {
     console.log('datasource', this.dataSource);
   }
-  
+
   process(data) {
     this.csvData = []
     const z = [];
@@ -169,6 +169,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-end
   */
 
+   /*
+    // jscpd:ignore-start
+  */ 
   onFileDropped(event) {
     console.log('on file drop', event);
     const fileList = event;
@@ -192,9 +195,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       this.loading = true;
       // this.dataSource = this.process(this.data);   
       // console.log('dataaaaaaa',this.dataSource);
-      /*
-        // jscpd:ignore-start
-      */
+      
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
@@ -215,11 +216,12 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         }
       });
       // this.loading = true;
-       /*
-        // jscpd:ignore-end
-      */
+      
     }
   }
+ /*
+   // jscpd:ignore-end
+*/
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group

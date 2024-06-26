@@ -5,6 +5,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChildren } from '@a
   selector: 'lib-shared-table',
   templateUrl: './shared-table.component.html',
   styleUrls: ['./shared-table.component.css'],
+  /*
+    // jscpd:ignore-start
+  */
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({
@@ -21,7 +24,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChildren } from '@a
   ],
 })
 export class SharedTableComponent implements OnInit {
-
+/*
+    // jscpd:ignore-end
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
 

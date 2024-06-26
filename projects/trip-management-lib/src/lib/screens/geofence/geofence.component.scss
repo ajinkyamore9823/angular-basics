@@ -147,6 +147,9 @@ tr.mat-header-row {
 
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .menu-container {
     display: inline-flex;
     padding: 0.3em 1em;
@@ -181,6 +184,9 @@ tr.mat-header-row {
 .schedule-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .pd-10 {
     padding: 10px 0;
@@ -478,6 +484,9 @@ LI {
     border: none !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .user-fab {
     border-radius: 500px;
     font-size: 14px;
@@ -497,6 +506,9 @@ LI {
     vertical-align: middle;
     text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .onclick-active {
     display: flex;

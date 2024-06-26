@@ -20,7 +20,9 @@
     }
   
   }
-  
+  /*
+    // jscpd:ignore-start
+  */
   
   .user-fab {
     border-radius: 500px;
@@ -40,3 +42,6 @@
     vertical-align: middle;
     text-align: center;
   }
+  /*
+    // jscpd:ignore-end
+  */

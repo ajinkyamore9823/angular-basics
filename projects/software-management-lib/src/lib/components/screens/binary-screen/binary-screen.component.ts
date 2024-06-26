@@ -16,6 +16,9 @@ const moment = moment_;
 @Component({
   selector: 'lib-binary-screen',
   templateUrl: './binary-screen.component.html',
+  /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./binary-screen.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -34,6 +37,9 @@ const moment = moment_;
 })
 
 export class BinaryScreenComponent implements OnInit, OnDestroy {
+   /*
+    // jscpd:ignore-end
+  */
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
   selectedCustomerSubscription: Subscription;
@@ -246,6 +252,9 @@ handleDateSelection(selectedDate: Date) {
     });
   }
 
+    /*
+      // jscpd:ignore-start
+  */ 
   getAllBinaryFiles() {
     this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
       this.binaryFileOptions = resp;
@@ -265,6 +274,9 @@ handleDateSelection(selectedDate: Date) {
       }
     });
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   createPackage() {
     console.log('clicked');

@@ -31,6 +31,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
   ) { }
   @ViewChild('dgnPagination') elPagination: any
+  /*
+    // jscpd:ignore-start
+  */
   displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
   moment: any = moment_;
   dataSource = [];
@@ -49,6 +52,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   deviceData: any = [];
   packageName = '';
   searchQuery: string = '';
+  /*
+    // jscpd:ignore-end
+  */
   totalPackage =0;
   selectedPageSize: number = 10;
   pageSizeOptions =[

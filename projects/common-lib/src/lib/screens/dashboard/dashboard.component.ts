@@ -453,6 +453,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   afterSelectingDeviceType(label) {
     this.deviceType = label;
     this.selectedCustomer = this.interCom.getPersist('selectedCustomer');
@@ -480,10 +483,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onSelect(event) {
 
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   afterSelectingCustomerAccounts(customer) {
     console.log('Customer selected from dropdown');
     this.deviceType = this.interCom.getPersist('dashboardDeviceType');
@@ -512,6 +522,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start

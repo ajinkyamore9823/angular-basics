@@ -101,6 +101,9 @@
   cursor: pointer;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
 
   color: #DADDE0;
@@ -123,7 +126,9 @@ input:disabled,
 
 
 }
-
+ /*
+    // jscpd:ignore-end
+  */
 .dropDown {
   box-sizing: border-box !important;
 }

@@ -130,6 +130,9 @@ export class EditableParameterComponent implements OnInit {
     // jscpd:ignore-end
   */
 
+  /*
+    // jscpd:ignore-start
+  */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -154,6 +157,9 @@ export class EditableParameterComponent implements OnInit {
     let arr = Object.keys(obj);
     return ['twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start

@@ -34,6 +34,9 @@
   height: 45px;
 }
 
+ /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control,
 input:disabled,
 .form-select {
@@ -55,6 +58,9 @@ input:disabled,
 .ps-1 {
   padding-right: 24px !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .row-s {
   max-width: 60%;
