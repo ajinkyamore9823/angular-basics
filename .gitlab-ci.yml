@@ -64,7 +64,7 @@ deploy-frontend:
     - build
   script:
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/DataPlatformPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   tags:
     - shell_fmp_04
   when: manual
@@ -84,7 +84,7 @@ deploy-aws-dev:
     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
     - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
     - aws configure set default.region $AWS_DEFAULT_REGION
-    - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
+    - aws s3 sync dist/DataPlatformPortal s3://dp-dev-as1-dataplatform-frontend-bucket
     - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
     - set +o allexport
   when: manual
@@ -102,7 +102,7 @@ deploy-az-dev:
   script:
     - bash build.sh build:az-dev
     # - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $DP_AZ_DEV_SA_WEB_STRING
-    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $DP_AZ_DEV_SA_WEB_STRING
+    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/DataPlatformPortal/ --connection-string $DP_AZ_DEV_SA_WEB_STRING
   tags:
     - shell_fmp_04
   when: manual
