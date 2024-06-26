@@ -17,7 +17,8 @@ export class IntermediateCertificateComponent implements OnInit {
   intermediateCertForm:FormGroup;
   selectedCustomerSubscription: Subscription;
   constructor(
-    public errorHandlingService: ErrorHandlingService, private intercom: IntercomService,
+    public errorHandlingService: ErrorHandlingService, 
+    private intercom: IntercomService,
     private certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
@@ -33,12 +34,10 @@ export class IntermediateCertificateComponent implements OnInit {
   }
  
   afterSelectingCertificate(event) {
-    console.log("Event Object:", event);
     this.selectedCertName = event;
   }
   download(){
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
-    console.log('defaultCertForm',this.intermediateCertForm.value)
     let payload:any={
       customerId:selectedCustomer.customerId,
       intermediateCaPrefix:this.intermediateCertForm.value.intermediateCA,
@@ -48,22 +47,18 @@ export class IntermediateCertificateComponent implements OnInit {
     }
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
-        this.intercom.showToaster('Genearted Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster('Generated Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
        }
     },(err)=>{
       this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
     })
   }
-  saveCertificate(){
-    
-  }
+
   getRootCertificate(){
     let certificate='root';
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId).subscribe((certDetails:any)=>{
-      console.log('response is here',certDetails);
       certDetails.certificateNames.map((name)=>{
-      console.log('names',name)
       this.certificateOption.push(name)
       })
     })

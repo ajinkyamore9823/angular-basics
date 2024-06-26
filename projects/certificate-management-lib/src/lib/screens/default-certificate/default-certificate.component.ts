@@ -1,7 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
@@ -21,9 +19,9 @@ export class DefaultCertificateComponent implements OnInit {
   selectInterCnName: any;
   selectedCustomerSubscription: Subscription;
   constructor(
-    public errorHandlingService: ErrorHandlingService,private dialog: MatDialog,
+    public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    private router: Router,private certificateService:CertificateControllerService
+    private certificateService:CertificateControllerService
   ) { }
 
   ngOnInit(): void {
@@ -38,12 +36,11 @@ export class DefaultCertificateComponent implements OnInit {
     // this.getInterMCertificate();
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.getRootCertificate();
-    this.getInterMCertificate();
+      this.getInterMCertificate();
     });
   }
 
   afterSelectingRootCert(event) {
-    console.log("Event Object:", event);
     this.selectedRootName=''
     this.selectedRootName = event;
   
@@ -53,7 +50,6 @@ export class DefaultCertificateComponent implements OnInit {
   }
   saveCertificate(){
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
-    console.log('defaultCertForm',this.defaultCertForm.value)
     let payload={
       customerId:selectedCustomer.customerId,
       defaultCaPrefix:this.defaultCertForm.value.defaultCA,
@@ -80,23 +76,19 @@ export class DefaultCertificateComponent implements OnInit {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='root';
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId).subscribe((res)=>{
-      console.log('response of root=>',res);
       res.certificateNames.forEach((cert)=>{
         this.rootCertificateOption.push(cert)
       })
-      console.log('this.certificateNameOption=>',this.rootCertificateOption);
-    })
+    });
 
   }
   getInterMCertificate(){
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='intermediate'
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId).subscribe((res)=>{
-      console.log('response of default=>',res);
       res.certificateNames.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })
-      console.log('this.certificateNameOption=>',this.intermediateCertificateOption);
-    })
+    });
   }
 }
