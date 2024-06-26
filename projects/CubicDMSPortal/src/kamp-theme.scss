@@ -1079,6 +1079,23 @@ ngb-popover-window {
       background: rgba(183, 226, 255, 0.1);
     }
   }
+
+  .having-child, .example-detail-row{
+    padding-top: 5px;
+    height: auto !important;
+
+    .mat-column-expandedDetail{
+      background-color: rgba(41, 61, 74, 0.46);
+    }
+
+    .mat-row{
+      height: auto !important;
+    }
+
+    .mat-header-row{
+      background-color: rgba(156, 211, 250, 0.3) !important;
+    }
+  }
 }
 
 // kamp mat table ends here
