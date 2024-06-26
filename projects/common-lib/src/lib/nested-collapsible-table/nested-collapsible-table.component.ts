@@ -19,7 +19,7 @@ import { DeviceControllerService } from 'api-lib';
         height: '*',
         visibility: 'visible'
       })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      transition('expanded <=> collapsed', animate('400ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
@@ -48,7 +48,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});
-    this.expandedElement = this.expandedElement === element ? null : element;
+    this.expandedElement = this.expandedElement === element ? 0 : element;
   }
 
   constructor(
