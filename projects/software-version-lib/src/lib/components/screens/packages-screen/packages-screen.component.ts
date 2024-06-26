@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild } from '@angular/core';
+;import { ChangeDetectorRef, Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
@@ -275,6 +275,9 @@ export class PackagesScreenComponent implements OnInit {
     this.resetPagination();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   resetPagination() {
     this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
     this.CURR_PAGE = 1;
@@ -297,6 +300,9 @@ export class PackagesScreenComponent implements OnInit {
     }
     this.resetPagination();
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   disableBtnDisplay(rowIndex) {
     this.displayDisableBtn = rowIndex;

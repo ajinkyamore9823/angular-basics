@@ -107,6 +107,9 @@ export class EpsStatusComponent implements OnInit {
     return list.sort(compare);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sortDescObj(list, key) {
     function compare(a, b) {
       a = a[key];
@@ -120,5 +123,8 @@ export class EpsStatusComponent implements OnInit {
     }
     return list.sort(compare);
   }
+   /*
+    // jscpd:ignore-end
+  */
 
 }

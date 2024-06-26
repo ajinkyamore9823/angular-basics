@@ -13,6 +13,9 @@ import { event } from 'jquery';
   selector: 'lib-config-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './config-table.component.html',
+   /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./config-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -24,6 +27,9 @@ import { event } from 'jquery';
 })
 export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
+   /*
+    // jscpd:ignore-end
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
  

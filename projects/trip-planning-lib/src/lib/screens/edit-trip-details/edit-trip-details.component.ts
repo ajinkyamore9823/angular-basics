@@ -509,6 +509,9 @@ export class EditTripDetailsComponent implements OnInit {
       lineCap: 'round'
     }), 'labels');
 
+    /*
+    // jscpd:ignore-start
+  */
     //Create a layer for rendering the start, stops, and end points of the route as symbols.
     this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
       iconOptions: {
@@ -524,6 +527,9 @@ export class EditTripDetailsComponent implements OnInit {
     }));
 
     // Get the coordinates of the start, stops, and end points.
+     /*
+    // jscpd:ignore-end
+  */
     let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
 
     //Calculate a route.

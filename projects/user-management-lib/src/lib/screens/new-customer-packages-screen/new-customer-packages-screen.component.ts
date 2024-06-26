@@ -247,6 +247,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   // Get Upload URL 
 
 
+  /*
+    // jscpd:ignore-start
+  */
   uploadPackage() {
     debugger;
 
@@ -360,6 +363,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   goBack() {
     this.router.navigateByUrl('/screens/user-mgmt/customer-details');

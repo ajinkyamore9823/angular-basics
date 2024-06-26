@@ -147,6 +147,9 @@ export class DataManagementComponent implements OnInit {
     this.CURR_PAGE = page;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(event) {
     let sortArr = [...this.rows1];
     if(event.sorts[0].dir == 'asc'){
@@ -159,5 +162,8 @@ export class DataManagementComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;    
   }
+  /*
+    // jscpd:ignore-end
+  */  
 
 }

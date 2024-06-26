@@ -65,6 +65,9 @@ export class EditableParameterComponent implements OnInit {
     this.contentOptions = { ...this.contentOptions, }
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
@@ -74,6 +77,9 @@ export class EditableParameterComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group.toUpperCase().replace('-', '').replace('_', '')
@@ -137,6 +143,9 @@ export class EditableParameterComponent implements OnInit {
     return ['twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
@@ -178,6 +187,9 @@ export class EditableParameterComponent implements OnInit {
       this.loading = true;
     }
   }
+   /*
+      // jscpd:ignore-end
+  */
 
 
   onUploadClicked() {

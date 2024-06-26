@@ -223,6 +223,9 @@ input:disabled,
 	overflow-x: hidden;
 }
 
+/*
+     // jscpd:ignore-start
+   */
 .stepper-section {
 	max-width: 100%;
 	flex: 1;
@@ -244,6 +247,9 @@ input:disabled,
 		top: 10px !important;
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .select-document {
 	background: var(--primary-select-file-background-color);

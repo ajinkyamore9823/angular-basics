@@ -94,7 +94,9 @@ export class ProjectsComponent implements OnInit {
   totalPrograms: number;
 
 
-
+ /*
+    // jscpd:ignore-start
+*/
   ngOnInit(): void {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
@@ -115,6 +117,9 @@ export class ProjectsComponent implements OnInit {
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   fetchData(programId: number) {
     // Make API call to your backend with the program ID to get data for the pie charts

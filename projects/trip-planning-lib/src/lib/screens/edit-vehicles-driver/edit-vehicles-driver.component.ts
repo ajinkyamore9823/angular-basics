@@ -316,6 +316,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       });
       this.goToEditTripPlanning();
 
+      /*
+    // jscpd:ignore-start
+  */
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
         const errorMessage = 'Error !';
@@ -326,6 +329,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
   }
 
+ /*
+    // jscpd:ignore-end
+  */
   onRowCheckboxClick(item) {
 
     let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin);

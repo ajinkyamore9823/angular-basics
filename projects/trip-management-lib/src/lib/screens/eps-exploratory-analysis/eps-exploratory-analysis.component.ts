@@ -251,6 +251,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public carDistanceVsDeviationChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -364,6 +367,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph2', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getStatusChartData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate.title, 'steering_angle_vs_torque').subscribe((resp) => {

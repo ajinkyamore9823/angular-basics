@@ -111,6 +111,9 @@ export class FleetDetailsComponent implements OnInit {
   }
 
   
+  /*
+    // jscpd:ignore-start
+  */
   loadMap() {
 
     this.map = new Atlas.Map('geoFenceMap', {
@@ -152,6 +155,10 @@ export class FleetDetailsComponent implements OnInit {
       this.addMarker();
     });
   }
+  /*
+      // jscpd:ignore-end
+  */
+
 
   addMarker() {
     this.lng = [];

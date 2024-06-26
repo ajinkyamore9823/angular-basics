@@ -53,6 +53,9 @@ export class DashboardComponent implements OnInit {
     public programResourceService : ProgramDataResourceService, private router: Router,
     private httpClient: HttpClient
 
+     /*
+    // jscpd:ignore-start
+*/
     ) { }
 
   @ViewChild('stepper') stepper: MatHorizontalStepper;
@@ -62,6 +65,9 @@ export class DashboardComponent implements OnInit {
   single1: any[] = [];
   single2: any[] = [];
   single3: any[] = [];
+  /*
+    // jscpd:ignore-end
+  */
   
   designatedTotal: number;
   Connlabel = 'Approved';

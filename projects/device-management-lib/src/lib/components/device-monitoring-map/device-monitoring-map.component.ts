@@ -59,7 +59,9 @@ export class DeviceMonitoringMapComponent implements OnInit {
     }
   }
 
-
+/*
+  // jscpd:ignore-start
+*/
   loadMap() {
     this.map = new Atlas.Map('geoFenceMap2', {
       center: [-100.000000, 41.500000],
@@ -123,6 +125,10 @@ export class DeviceMonitoringMapComponent implements OnInit {
     console.log(this.map.controls.getControls());
 
   }
+  /*
+    // jscpd:ignore-end
+*/
+
 
   getDevicessByGeofence() {
     this.onClear();

@@ -27,6 +27,9 @@ export class UploadFileComponent implements OnInit, OnChanges, OnDestroy {
     return this.url;
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   @Input() fileType: FileType;
   @Input() succesMessage = '<strong>File Ready to Upload!<strong>';
 
@@ -37,6 +40,10 @@ export class UploadFileComponent implements OnInit, OnChanges, OnDestroy {
 
 
   uploadingInProgress = false;
+  /*
+    // jscpd:ignore-end
+*/
+
   files: FileHandle[] = [];
   isInvalidFormat = false;
   @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;

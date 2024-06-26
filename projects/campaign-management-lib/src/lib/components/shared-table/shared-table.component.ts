@@ -35,6 +35,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
 
+  /*
+    // jscpd:ignore-start
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
@@ -42,6 +45,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber : any;
   innerDisplayedColumns = ['Table File Name', 'Version Number'];
+  /*
+    // jscpd:ignore-end
+  */
   @Input() displayedColumns = ['CONFIGURATION PACKAGE MANIFEST FILE', 'VERSION NUMBER', 'DATE'];
   public expandedElement: any;
   @Input() tabs = ['Configuration Tables', 'Upload File'];

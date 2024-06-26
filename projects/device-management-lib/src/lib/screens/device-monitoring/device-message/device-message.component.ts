@@ -120,7 +120,7 @@ export class DeviceMessageComponent implements OnInit {
     });
   }
   /*
-    // jscpd:ignore-start
+    // jscpd:ignore-end
   */
 
 

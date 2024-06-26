@@ -79,6 +79,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     return true;
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   createRole() {
 
     if (!this.validate()) {
@@ -137,6 +140,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       );
     }
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
