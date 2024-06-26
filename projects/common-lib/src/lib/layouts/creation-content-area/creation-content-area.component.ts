@@ -11,7 +11,9 @@ export class CreationContentAreaComponent implements OnInit {
     createBtn: 'Create New',
     cancleBtn: 'Cancel',
     tab: ['New Something'],
-    permissions:[]
+    permissions:[],
+    cancelBtnMinWidth:'',
+    createBtnMinWidth:''
   };
 
   tabs = [];
