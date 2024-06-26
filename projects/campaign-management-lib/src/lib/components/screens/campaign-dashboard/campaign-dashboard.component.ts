@@ -25,6 +25,8 @@ export class CampaignDashboardComponent implements OnInit {
   @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
   @ViewChild('approveSuccessPopupTemplate') approveSuccessPopupTemplate: TemplateRef<any>;
   @ViewChild('rejectSuccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialogTemplate: TemplateRef<any>;
+  errorDialogRef: MatDialogRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
@@ -238,13 +240,32 @@ export class CampaignDashboardComponent implements OnInit {
 
   onConfirmResume() {
     this.resumeConfirmationDialogRef.close();
-    this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
-      // Open the success popup
-      this.openSuccessPopup(this.rowData.campaignName, 'Resumed');
-      // Refresh the table data
-      this.getTableData();
+    this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
+      resp => {
+        this.openSuccessPopup(this.rowData.campaignName, 'Resumed');
+        this.getTableData();
+      },
+      error => {
+        this.openErrorDialog('Resume', true);
+      }
+    );
+  }
+
+  openErrorDialog(action: string, isApiError: boolean): void {
+    this.errorDialogRef = this.dialog.open(this.errorDialogTemplate, {
+      width: '644px',
+      data: { action, isApiError },
+    });
+
+    this.errorDialogRef.afterClosed().subscribe(result => {
     });
   }
+  closeErrorDialog(): void {
+    if (this.errorDialogRef) {
+      this.errorDialogRef.close()
+    }
+  }
+  
   openSuccessPopup(message: string, campaignName: string): void {
     this.successMessage = message;
     this.resumedCampaignName = campaignName;
@@ -280,10 +301,15 @@ export class CampaignDashboardComponent implements OnInit {
 
   onConfirmPause() {
     this.pauseConfirmationDialogRef.close();
-    this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(resp => {
-      this.openPausedSuccessPopup(this.rowData.campaignName, 'Paused');
-      this.getTableData();
-    });
+    this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
+      resp => {
+        this.openPausedSuccessPopup(this.rowData.campaignName, 'Paused');
+        this.getTableData();
+      },
+      error => {
+        this.openErrorDialog('Pause', true);
+      }
+    );
   }
   openPausedSuccessPopup(message: string, campaignName: string): void {
     this.successMessage = message;

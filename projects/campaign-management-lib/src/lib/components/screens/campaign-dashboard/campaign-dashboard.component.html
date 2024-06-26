@@ -449,6 +449,22 @@
       </div>
     </div>
   </ng-template>
+  <!-- API Error Popup -->
+  <!-- Error Dialog Template -->
+  <ng-template #errorDialog let-data>
+    <div class="popup-container-error">
+      <h2 mat-dialog-title class="popup-title-error">Error</h2>
+      <div class="popup-divider"></div>
+      <mat-dialog-content class="popup-text-error">
+        <p *ngIf="data.isApiError">
+          An error occurred while trying to {{data.action.toLowerCase()}} the {{rowData.campaignName}}, Please try again later.
+        </p>
+        <p *ngIf="!data.isApiError">
+          {{rowData.campaignName}} could not be {{data.action.toLowerCase()}}d. Please try again later.
+        </p>
+      </mat-dialog-content>
+    </div>
+  </ng-template>
 
 
 </base-layout>
