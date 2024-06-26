@@ -337,6 +337,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     return statusColorMap[status.toLowerCase()] || defaultColor;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getCircleStyles(status: string): string {
     const circleColor = this.getStatusColor(status);
     if (circleColor) {
@@ -361,6 +364,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;

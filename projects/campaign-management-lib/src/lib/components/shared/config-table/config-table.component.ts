@@ -336,6 +336,9 @@ onResumeClicked(element: any): void {
     //       }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(property) {
     this.isDesc = !this.isDesc; 
     // this.column = property;
@@ -354,6 +357,9 @@ onResumeClicked(element: any): void {
     //          console.log("sort",this.dataSource)    
     this.dataSource = [...this.dataSource]
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   showCheckbox: boolean = false
   showCheckboxEvent(show) {

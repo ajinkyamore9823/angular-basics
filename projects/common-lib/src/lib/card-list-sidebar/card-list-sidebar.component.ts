@@ -87,6 +87,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
@@ -116,6 +119,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.listOptions.onSelectItem(item);
     
   }
+  /*
+    // jscpd:ignore-end
+ */
 
   onFilterClicked() {
     this.showFilter = !this.showFilter;

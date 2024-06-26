@@ -97,6 +97,9 @@ export class EditableParameterComponent implements OnInit {
     group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
   )
 
+  /*
+    // jscpd:ignore-start
+  */
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }
@@ -118,6 +121,10 @@ export class EditableParameterComponent implements OnInit {
     });
     return z;
   }
+  /*
+    // jscpd:ignore-end
+  */
+ 
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,

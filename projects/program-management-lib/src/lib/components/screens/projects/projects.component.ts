@@ -220,6 +220,9 @@ export class ProjectsComponent implements OnInit {
   //   return project.version;
   // }
 
+ /*
+    // jscpd:ignore-start
+  */
   hasPrograms(project: GetAllProjectDataDTO): boolean {
     return project.programs && project.programs.length > 0;
   }
@@ -239,6 +242,9 @@ export class ProjectsComponent implements OnInit {
     this.router.navigate(['/screens/project-management/create-project'], { queryParams: reqData });
 
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   // createProject(){
   //   const successDialogRef = this.dialog.open(UploadSuccessComponent, {

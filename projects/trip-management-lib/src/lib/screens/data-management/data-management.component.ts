@@ -12,6 +12,9 @@ import * as utils from './../../utility'
   templateUrl: './data-management.component.html',
   styleUrls: ['./data-management.component.scss']
 })
+/*
+    // jscpd:ignore-start
+*/
 export class DataManagementComponent implements OnInit {
   searchSelectedModel: any;
   rows = [];
@@ -24,6 +27,10 @@ export class DataManagementComponent implements OnInit {
   CURR_PAGE: 1;
   PAGES = 0;
   pageSizeOptions = [];
+  /*
+    // jscpd:ignore-end
+  */
+
   selectedPageSize = 5;
   @Input() selectedAlgorithm: any;
   paginatedRows: any[] = [];

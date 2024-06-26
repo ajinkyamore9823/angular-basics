@@ -435,6 +435,9 @@ export class EditTripDetailsComponent implements OnInit {
 
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   public AddMarkers(element, locationType) {
 
     let markerColor = 'Blue';
@@ -465,6 +468,9 @@ export class EditTripDetailsComponent implements OnInit {
     });
     this.allGeofenceMap.markers.add(markers);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.

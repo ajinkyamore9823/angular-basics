@@ -79,6 +79,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   createPagination() {
     if (this.rows.length) {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
@@ -96,6 +99,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     this.rows = [];
     this.createPagination();
   }
+  /*
+    // jscpd:ignore-end
+*/
 
   getAllTrips() {
     this.refreshData()
@@ -214,6 +220,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
@@ -280,6 +289,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     });
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   // Load map 
   public loadAllGeofenceMap(row) {

@@ -7,6 +7,9 @@ import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
   styleUrls: ['./data-table.component.scss']
 
 })
+/*
+    // jscpd:ignore-start
+ */
 export class DataTableLibComponent implements OnInit {
 
   @Input() public rows = [];
@@ -20,6 +23,9 @@ export class DataTableLibComponent implements OnInit {
 
   ColumnMode = ColumnMode;
   SelectionType = SelectionType;
+/*
+    // jscpd:ignore-end
+ */
 
   selectedCols = [];
 

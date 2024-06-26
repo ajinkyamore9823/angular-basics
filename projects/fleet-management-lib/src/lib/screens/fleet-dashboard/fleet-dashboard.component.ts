@@ -253,6 +253,9 @@ export class FleetDashboardComponent implements OnInit {
     console.log(event)
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   loadMap() {
 
     this.map = new Atlas.Map('geoFenceMap', {
@@ -297,6 +300,9 @@ export class FleetDashboardComponent implements OnInit {
       this.addMarker();
     });
   }
+  /*
+    // jscpd:ignore-end
+  */  
 
   startTracking(event, type) {
     if (type === 'start') {

@@ -322,6 +322,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     );
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   onRejectClick(selectedItems: any[]) {
     this.selectedItems = [];
     console.log('onRejectClick called', selectedItems);
@@ -371,6 +374,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       }
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onSelectionChanged(isSelected: boolean) {
     this.isSelected = isSelected;

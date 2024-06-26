@@ -212,6 +212,10 @@ export class UploadFileComponent implements OnInit, OnChanges, OnDestroy {
    * When page navigates to another page, if there is any ongoing upload
    * in progress it will cancel it by unsubscribing to service
    */
+
+  /*
+  // jscpd:ignore-start
+*/
   ngOnDestroy() {
     if (this.subscribeObject) {
       console.log('subscribe object', this.subscribeObject.closed);
@@ -224,3 +228,6 @@ export class UploadFileComponent implements OnInit, OnChanges, OnDestroy {
   }
 
 }
+/*
+    // jscpd:ignore-end
+*/

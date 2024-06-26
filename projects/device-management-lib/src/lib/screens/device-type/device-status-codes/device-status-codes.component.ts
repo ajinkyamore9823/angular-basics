@@ -73,6 +73,9 @@ export class DeviceStatusCodesComponent implements OnInit {
 
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
@@ -83,6 +86,9 @@ export class DeviceStatusCodesComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>

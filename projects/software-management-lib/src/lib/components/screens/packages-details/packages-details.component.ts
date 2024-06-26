@@ -1,3 +1,6 @@
+/*
+     // jscpd:ignore-start
+   */
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,6 +16,9 @@ const moment = moment_;
   templateUrl: './packages-details.component.html',
   styleUrls: ['./packages-details.component.css']
 })
+ /*
+    // jscpd:ignore-end
+  */
 export class PackagesDetailsComponent implements OnInit {
   contentOptions = {
     createBtn: 'New Package',

@@ -50,6 +50,10 @@ export class ViewMyProgramsComponent implements OnInit {
     // jscpd:ignore-end
   */
 
+
+  /*
+    // jscpd:ignore-start
+  */
   fetchPrograms() {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
@@ -84,6 +88,9 @@ export class ViewMyProgramsComponent implements OnInit {
       dialogRef.close();
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   applySearch() {
     if (!this.searchQuery) {

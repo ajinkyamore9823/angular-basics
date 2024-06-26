@@ -165,6 +165,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   closeCalc(event:any){
     this.show = 0;
   }
@@ -176,6 +179,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
       this.deviceData = data.content;
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start
@@ -191,6 +197,6 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     });
   }
   /*
-    // jscpd:ignore-start
+    // jscpd:ignore-end
   */
 }

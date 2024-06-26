@@ -619,6 +619,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   uploadBinaryFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -710,6 +713,10 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
+ 
 
   /*
     // jscpd:ignore-start

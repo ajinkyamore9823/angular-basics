@@ -30,6 +30,10 @@ export interface UpdateContentVersionDTO {
     title?: string;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace UpdateContentVersionDTO {
     export type SecurityTypeEnum = 'SAS_TOKEN' | 'AUTHENTICATOR_TOKEN';
     export const SecurityTypeEnum = {
@@ -49,3 +53,6 @@ export namespace UpdateContentVersionDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

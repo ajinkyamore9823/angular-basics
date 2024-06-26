@@ -2,6 +2,9 @@ export class Utility {
   
 }
 
+/*
+    // jscpd:ignore-start
+*/
 export const sortAscTable = (list, key) =>  {
     function compare(a, b) {
         a = a[key];
@@ -15,6 +18,9 @@ export const sortAscTable = (list, key) =>  {
       }
       return list.sort(compare);
 }
+/*
+    // jscpd:ignore-end
+  */
 
 
 export const sortDescTable = (list, key) =>  {

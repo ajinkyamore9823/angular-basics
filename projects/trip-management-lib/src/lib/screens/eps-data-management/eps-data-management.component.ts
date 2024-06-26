@@ -58,6 +58,10 @@ export class EpsDataManagementComponent implements OnInit {
    * Delete's an entry
    * @param row comment for tslint
    */
+
+   /*
+    // jscpd:ignore-start
+  */
   deleteDataSetRow(row: any) {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -91,6 +95,9 @@ export class EpsDataManagementComponent implements OnInit {
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();

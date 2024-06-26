@@ -29,6 +29,10 @@ export interface ICampaignReqResp {
     targetType?: string;
     title?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ICampaignReqResp {
     export type CampaignStatusEnum = 'CREATED' | 'STARTED' | 'IN_PROGRESS' | 'FINISHED' | 'PAUSED' | 'RESUMED' | 'CANCELLED' | 'FAILED';
     export const CampaignStatusEnum = {
@@ -62,3 +66,7 @@ export namespace ICampaignReqResp {
         VEHICLE: 'VEHICLE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */
+

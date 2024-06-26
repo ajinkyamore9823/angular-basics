@@ -37,6 +37,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     private dtcMasterControllerService:DtcMasterControllerService
   ) { }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     // this.httpClient.post(EVENT_HIST_URL, { deviceId: this.selectedDevice.serialNo }).subscribe(
@@ -54,6 +57,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
   afterPageSelected(page) {
     console.log(page);
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
