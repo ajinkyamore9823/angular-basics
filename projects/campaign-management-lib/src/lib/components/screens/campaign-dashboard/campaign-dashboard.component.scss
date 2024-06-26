@@ -253,9 +253,9 @@
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-.table-container-top {
-  // background-color: var(--application-background-color-layer-3);
-}
+// .table-container-top {
+//   // background-color: var(--application-background-color-layer-3);
+// }
 
 .paused-campaigns {
   margin-top: 30px;
@@ -609,7 +609,7 @@
   font-style: normal;
   font-weight: 400;
   font-size: 30px;
-  justify-content: center;
+  text-align: center !important;
   line-height: 32px;
   color: #ea0b0b;
 }
