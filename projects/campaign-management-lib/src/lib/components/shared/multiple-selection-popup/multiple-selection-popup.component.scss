@@ -1,7 +1,7 @@
 .roles-select-wrapper {
   display: block;
-  // border: var(--application-primary-color) 1px solid;
-  box-shadow: 0 0 32px 8px var(--application-primary-color);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 20px;
   max-width: 550px;
   position: absolute;
