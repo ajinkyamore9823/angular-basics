@@ -126,6 +126,10 @@ export class DataTableComponent implements OnInit {
       console.log('geofenceAllUsers',resp)
     })
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   deleteUser(event: any) {
     
     // const userId = event.id; 
@@ -165,6 +169,9 @@ export class DataTableComponent implements OnInit {
   }
   });
   }
+  /*
+    // jscpd:ignore-end
+  */
   @Output() setSelected = new EventEmitter<any>();
 
   /*

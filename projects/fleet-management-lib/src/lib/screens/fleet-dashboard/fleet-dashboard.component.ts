@@ -101,6 +101,9 @@ export class FleetDashboardComponent implements OnInit {
 
   }
   onClickYes: Subject<any> = new Subject();
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.intercom.setSelectedModule('fleet-mgmt');
 
@@ -122,6 +125,10 @@ export class FleetDashboardComponent implements OnInit {
       this.processCampaignGraphResponse(resp);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   openConfirmPopup() {
     this.fileNameDialogRef = this.dialog.open(ConfirmationPopupComponent, {

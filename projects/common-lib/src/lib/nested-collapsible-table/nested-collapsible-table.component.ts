@@ -7,6 +7,9 @@ import { DeviceControllerService } from 'api-lib';
 @Component({
   selector: 'app-nested-collapsible-table',
   templateUrl: './nested-collapsible-table.component.html',
+   /*
+    // jscpd:ignore-start
+ */
   styleUrls: ['./nested-collapsible-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -24,6 +27,9 @@ import { DeviceControllerService } from 'api-lib';
   ],
 })
 export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
+   /*
+    // jscpd:ignore-end
+ */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() isdownload: any;

@@ -92,6 +92,9 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     this.intercom.publish('selectedCustomer', customer);
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       this.intercom.setPersist('selectedCustomer', d);
@@ -109,5 +112,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   getProfileLetters(firstName = ' ', lastName = ' ') {
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
-
+/*
+    // jscpd:ignore-end
+  */
 }

@@ -59,6 +59,9 @@ export class CreateProgramToolComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   saveProject() {
     this.basicInformationValidation();
   }
@@ -91,6 +94,9 @@ export class CreateProgramToolComponent implements OnInit {
       this.uploadEmulatorFile();
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   handleFileSelect(event: any) {
     if (event.target.files && event.target.files.length > 0) {

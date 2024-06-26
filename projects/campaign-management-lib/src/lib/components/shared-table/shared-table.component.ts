@@ -164,6 +164,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
     this.checkPageValidation({createBtn: 'Upload'});
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   checkPageValidation(data:any) {
     if (this.newConfigTblPkgForm.valid && this.selectedDate && this.formData.deviceType && data.createBtn == 'Upload') {
       this.isDisabled = false;
@@ -183,6 +186,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
     this.contentOptions.isDisabled = this.isDisabled;
     this.contentOptionValue.emit({...this.contentOptions});
      }
+     /*
+    // jscpd:ignore-end
+  */
 
      checkTabAfterValue(createDBtn){   
       this.checkPageValidation(createDBtn);

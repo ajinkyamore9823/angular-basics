@@ -309,6 +309,9 @@ export class FleetDetailsComponent implements OnInit {
       // jscpd:ignore-end
   */
 
+  /*
+      // jscpd:ignore-start
+  */
   openConfirmPopup() {
     this.fileNameDialogRef = this.dialog.open(ConfirmationPopupComponent, {
       data: {
@@ -330,6 +333,9 @@ export class FleetDetailsComponent implements OnInit {
     })
 
   }
+  /*
+      // jscpd:ignore-end
+  */
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {

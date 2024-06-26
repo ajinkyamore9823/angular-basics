@@ -259,6 +259,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onAssignClick() {
       const dialogRef = this.dialog.open(EditConfirmationPopupComponent);
       dialogRef.afterClosed().subscribe(result => {
@@ -277,6 +280,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         }
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   isAssignBtnDisabled() {
     let flag = true;

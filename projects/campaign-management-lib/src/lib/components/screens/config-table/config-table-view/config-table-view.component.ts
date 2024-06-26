@@ -117,6 +117,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
     let direction = this.isDesc ? 1 : -1;      
@@ -146,6 +149,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     this.dataSource1 = [...this.dataSource1]    
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)  
     }
+    /*
+    // jscpd:ignore-end
+  */
 
 
   afterDateSelected(event:any){

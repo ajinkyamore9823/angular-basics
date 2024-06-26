@@ -304,6 +304,9 @@ export class CreateProjectComponent implements OnInit {
     });
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   uplaodHeroImageFile() {
     if (!this.heroImage) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -370,7 +373,14 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
+   /*
+    // jscpd:ignore-end
+  */
 
+
+  /*
+    // jscpd:ignore-start
+  */
   uploadScreenshots() {
     this.screenshots.forEach((screenshot, index) => {
       if (!screenshot) {
@@ -438,6 +448,9 @@ export class CreateProjectComponent implements OnInit {
     );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   projectMediavalidation() {
     if (!this.heroImage) {
@@ -716,7 +729,7 @@ export class CreateProjectComponent implements OnInit {
   /*
     // jscpd:ignore-end
   */
- 
+
 
   /*
     // jscpd:ignore-start

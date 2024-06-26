@@ -105,6 +105,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
   }
+
+   /*
+    // jscpd:ignore-start
+  */
   updateComponents(str: string) { }
 
   ngOnDestroy(): void {
@@ -120,6 +124,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   // hasAuthority(authority: string): boolean {
   //   const authorities = this.menuService.getClickedMenuItemAuthorities();

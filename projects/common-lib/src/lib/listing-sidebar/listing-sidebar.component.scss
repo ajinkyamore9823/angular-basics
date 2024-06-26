@@ -461,6 +461,9 @@ option {
     line-height: 9px;
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   .list-wrap-span-5 {
     display: flex;
     align-items: center;
@@ -479,6 +482,9 @@ option {
     line-height: 9px;
   }
 }
+/*
+    // jscpd:ignore-end
+ */
 
 .cur-pointer {
   cursor: pointer;

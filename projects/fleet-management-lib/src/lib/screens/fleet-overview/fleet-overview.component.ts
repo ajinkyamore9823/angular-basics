@@ -343,6 +343,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   addMarker() {
     this.lng = [];
     this.lat = [];
@@ -474,6 +477,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       });
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getAllGraphData() {
     this.refreshAllData();

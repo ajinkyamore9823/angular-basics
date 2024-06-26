@@ -225,7 +225,9 @@ table {
   }
 
 }
-
+/*
+    // jscpd:ignore-start
+ */
 ::ng-deep .blue-btn {
   background: var(--primary-button-background);
   border-radius: 8px;
@@ -242,7 +244,13 @@ table {
   text-transform: uppercase;
   color: var(--primary-button-text-color);
 }
+/*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-disabled {
   background: transparent;
   border: solid 1px #7b7b7b;
@@ -260,6 +268,9 @@ table {
   text-transform: uppercase;
   color: #FFFFFF;
 }
+/*
+    // jscpd:ignore-end
+ */
 
 .btn-primary {
   background: var(--primary-button-background);

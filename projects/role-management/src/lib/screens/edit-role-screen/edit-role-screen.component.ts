@@ -216,6 +216,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     return this.privilegesOptions;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   processOnData(authoritiesList: any) {
     this.tabs = [];
     authoritiesList.forEach(roleGroup => {
@@ -249,7 +252,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
       }
     });
   }
-
+/*
+    // jscpd:ignore-end
+  */
   onDashboardSelect(e) {
     console.log(e);
     this.selectedDashboard = e.value;

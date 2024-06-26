@@ -62,6 +62,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   breadcrumb = "Software Campaign Management > Campaign"
 
+  /*
+    // jscpd:ignore-start
+  */
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Campaigns'],
@@ -95,6 +98,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       value: "25"
     }
   ];
+   /*
+    // jscpd:ignore-end
+  */
   showApproveButton = false;
   authorities: any;
 

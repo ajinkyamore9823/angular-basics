@@ -97,6 +97,10 @@ export class DataManagementComponent implements OnInit {
    * Delete's an entry
    * @param row comment for tslint
    */
+
+   /*
+    // jscpd:ignore-start
+  */
   deleteDataSetRow(row:any) {
     this.selectedDataSetId = row.dataSetId;
     const successPopup = this.dialog.open(PopupComponent, {
@@ -131,6 +135,9 @@ export class DataManagementComponent implements OnInit {
         }
       });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();

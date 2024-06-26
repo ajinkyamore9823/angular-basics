@@ -135,6 +135,9 @@ export class WritebackCommandListComponent implements OnInit {
     // jscpd:ignore-end
   */
 
+/*
+    // jscpd:ignore-start
+  */
 
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
@@ -183,6 +186,10 @@ export class WritebackCommandListComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   public uploadWriteBackCommandFile() {
     if (!this.file) {

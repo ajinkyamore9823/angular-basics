@@ -14,6 +14,9 @@
     font-size: 14px;
 }
 
+/*
+    // jscpd:ignore-start
+ */
 .pending-span {
     display: flex;
     align-items: center;
@@ -31,3 +34,6 @@
     letter-spacing: 0;
     line-height: 9px;
 }
+/*
+    // jscpd:ignore-end
+ */

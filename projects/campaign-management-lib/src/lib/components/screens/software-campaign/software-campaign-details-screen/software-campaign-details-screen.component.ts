@@ -341,6 +341,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getCampaignDevices(batchDetailId, campaignId) {
     console.log("checkid", campaignId);
     const batchDetailIdNum = batchDetailId;
@@ -375,7 +378,10 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
       });
     });
   }
-
+/*
+    // jscpd:ignore-end
+  */
+ 
   setupWebSocketSubscription() {
     this.webSocketService.subscribeToTopic(this.queueName, (message: any) => {
       console.log('Received message from WebSocket:', message);

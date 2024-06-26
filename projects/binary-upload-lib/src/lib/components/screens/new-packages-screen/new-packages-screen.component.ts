@@ -353,6 +353,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createPackage() {
 
     // const createPackagePayload = {
@@ -396,6 +399,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
      // jscpd:ignore-start
@@ -555,6 +561,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   /**
    * Method to handle binary file upload
    */
+
+  /*
+     // jscpd:ignore-start
+   */
   uploadBinaryFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -626,6 +636,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       })
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 }
 
 

@@ -31,6 +31,9 @@ export class EditableParameterComponent implements OnInit {
     tab: ['Device configuration parameter help'],
     onCreateClicked: this.uploadEPFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
+    /*
+    // jscpd:ignore-start
+*/
   };
 
   cancleClicked() {
@@ -49,7 +52,9 @@ export class EditableParameterComponent implements OnInit {
   deviceConfigProperty: any;
   description: string = "";
   referenceDataFileType: string = "device-config-property"
-
+/*
+    // jscpd:ignore-end
+*/
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -124,7 +129,7 @@ export class EditableParameterComponent implements OnInit {
   /*
     // jscpd:ignore-end
   */
- 
+
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,

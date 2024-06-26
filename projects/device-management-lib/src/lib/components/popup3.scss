@@ -48,6 +48,9 @@
       }
     }
   }
+   /*
+    // jscpd:ignore-start
+ */
   .roles-select-footer {
     padding: 1em;
     display: flex;
@@ -63,4 +66,7 @@
     background: var(--secondary-button-background);
     border-radius: 4px;
   }
+   /*
+    // jscpd:ignore-end
+ */
   

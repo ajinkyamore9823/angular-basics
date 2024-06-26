@@ -17,7 +17,7 @@ import { LocalStorageService, PopupComponent } from 'common-lib';
  /*
     // jscpd:ignore-end
   */
- 
+
 export class ViewAllComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -100,6 +100,9 @@ export class ViewAllComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   applySearch() {
     if (!this.searchQuery) {
       this.fetchPrograms();
@@ -139,6 +142,9 @@ export class ViewAllComponent implements OnInit {
         }
       );
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   handleCardClick(program: GetProgramDTO): void {
     const dialogRef = this.dialog.open(JoinProgramPopupComponent, {

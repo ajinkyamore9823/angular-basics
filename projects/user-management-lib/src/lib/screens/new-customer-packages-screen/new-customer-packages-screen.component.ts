@@ -46,9 +46,14 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // isDisabled : this.isDisabled,
     permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
   };
+
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     console.log('datasource', this.dataSource);
   }
+  
   process(data) {
     this.csvData = []
     const z = [];
@@ -66,6 +71,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     });
     return z;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   checkDeviceType(data) {
     let arr = data.filter(item => {

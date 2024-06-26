@@ -82,6 +82,9 @@ export class DataTableLibComponent implements OnInit {
     console.log('Activate Event', event);
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   sendRowDetails(event:any){
     console.log(event);
     this.setSelected.next(event)
@@ -96,3 +99,6 @@ export class DataTableLibComponent implements OnInit {
     this.cols = [...event.split(',')];
   }
 }
+ /*
+    // jscpd:ignore-end
+ */

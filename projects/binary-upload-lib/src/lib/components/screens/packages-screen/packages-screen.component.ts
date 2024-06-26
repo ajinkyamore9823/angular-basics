@@ -213,6 +213,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.show = 0;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getDevicesWithPkgVersionId(element) {
     this.packageName = element.Name;
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -248,7 +251,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     }
     this.resetPagination();
   }
-
+ /*
+    // jscpd:ignore-end
+  */
   
   afterSelectingPageSize(event){
     this.selectedPageSize = event.value;

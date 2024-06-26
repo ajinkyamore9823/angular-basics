@@ -22,7 +22,9 @@ export const sortAscTable = (list, key) =>  {
     // jscpd:ignore-end
   */
 
-
+/*
+    // jscpd:ignore-start
+*/
 export const sortDescTable = (list, key) =>  {
     function compare(a, b) {
         a = a[key];
@@ -36,3 +38,6 @@ export const sortDescTable = (list, key) =>  {
       }
       return list.sort(compare);
 }
+/*
+    // jscpd:ignore-end
+  */

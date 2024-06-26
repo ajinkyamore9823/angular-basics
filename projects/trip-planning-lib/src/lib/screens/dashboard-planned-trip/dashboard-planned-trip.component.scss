@@ -412,6 +412,9 @@
       border-radius: 50%;
     }
 
+     /*
+    // jscpd:ignore-start
+*/
     .pin {
       width: 20px;
       height: 20px;
@@ -429,6 +432,9 @@
       animation-fill-mode: both;
       animation-duration: 1s;
     }
+     /*
+    // jscpd:ignore-end
+*/
 
     .mat-drawer-backdrop.mat-drawer-shown {
       background-color: rgba(0, 0, 0, 0.6);

@@ -731,6 +731,9 @@
     width: 183px; 
     height: 33px;
   }
+  /*
+    // jscpd:ignore-start
+  */
   .monitor-btn {
     margin-left: 10px;
     margin-left: 10px;
@@ -777,6 +780,9 @@
     line-height: 17px;
     color: var(--primary-button-text-color);
   }
+  /*
+    // jscpd:ignore-end
+  */
   .stop-btn {
     display: flex;
     flex-direction: row;

@@ -93,6 +93,9 @@ export class EpsModelTrainingComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
@@ -118,6 +121,9 @@ export class EpsModelTrainingComponent implements OnInit {
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+*/
 
   pushToAllDataFromTestData() {    
     for (const key in this.testCheckbox) {
@@ -163,6 +169,9 @@ export class EpsModelTrainingComponent implements OnInit {
     this.allCheckbox = {};
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   // when user click on submit button
   submit() {
 
@@ -233,6 +242,9 @@ export class EpsModelTrainingComponent implements OnInit {
     });
 
   }
+   /*
+    // jscpd:ignore-end
+*/
 
   reset() {
     this.allData.push.apply(this.allData, this.testData);

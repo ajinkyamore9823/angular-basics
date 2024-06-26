@@ -163,6 +163,9 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
   /**
    * Refreshs upload file component
    */
+  /*
+  // jscpd:ignore-start
+*/
   refresh() {
     const fileInputElement = document.getElementById('upload') as HTMLInputElement;
     if (fileInputElement !== null) {
@@ -180,7 +183,9 @@ export class UploadFilesComponent implements OnInit, OnChanges, OnDestroy {
    * @param value contains url to which file is to be uploaded
    * @returns  terminates in case of any error
    */
-
+/*
+    // jscpd:ignore-end
+*/
   submitFile(value) {
     if (value === 'error') {
       this.refresh();

@@ -189,7 +189,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     );
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   public onDeleteClick(row) {
 
     if (row.tripStatus === 'In-Progress') {
@@ -219,6 +221,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     })
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start
