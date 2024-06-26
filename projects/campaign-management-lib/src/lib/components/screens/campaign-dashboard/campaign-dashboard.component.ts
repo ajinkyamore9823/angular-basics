@@ -24,7 +24,7 @@ export class CampaignDashboardComponent implements OnInit {
   @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
   @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
   @ViewChild('approveSuccessPopupTemplate') approveSuccessPopupTemplate: TemplateRef<any>;
-  @ViewChild('rejectSccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
+  @ViewChild('rejectSuccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
@@ -409,8 +409,10 @@ export class CampaignDashboardComponent implements OnInit {
           (response) => {
             this.approveConfirmationDialogRef.close();
             this.openApproveSuccessPopup();
-            this.getAlertData();
-            this.getTableData();
+            setTimeout(() => {
+              this.getTableData(); 
+              this.getAlertData(); 
+            }, 1500);
           }
         );
     } else {
@@ -429,8 +431,10 @@ export class CampaignDashboardComponent implements OnInit {
           (response) => {
             this.rejectConfirmationDialogRef.close();
             this.openRejectSuccessPopup();
-            this.getAlertData();
-            this.getTableData();
+            setTimeout(() => {
+              this.getAlertData();
+              this.getTableData();
+            },1500)
           }
         );
     } else {
