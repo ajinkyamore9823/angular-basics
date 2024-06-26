@@ -949,7 +949,7 @@ input[type=checkbox]:checked {
 }
 
 .popover {
-  border: 1px solid #ffd600;
+  border: 1px solid var(--application-primary-color);
 }
 
 ngb-popover-window {
