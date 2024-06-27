@@ -34,10 +34,12 @@
             <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template class="p-20" let-value="value" ngx-datatable-cell-template>
-                {{value}}
+                <div [title]="value">
+                  {{value}}
+                  </div>
               </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class" [width]="70"
+            <ngx-datatable-column [width]="85"
               name="Batch Count" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
@@ -166,19 +168,21 @@
 
             <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
-              <ng-template let-value="value" ngx-datatable-cell-template>
+              <ng-template let-value="value"  ngx-datatable-cell-template>
+                <div [title]="value">
                 {{value}}
+                </div>
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="batch-count-class" cellClass="batch-count-class" [width]="70"
+            <ngx-datatable-column  [width]="85"
               name="Batch Count" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Device Group" prop="deviceGroup" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column name="Device Group"  prop="deviceGroup" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
