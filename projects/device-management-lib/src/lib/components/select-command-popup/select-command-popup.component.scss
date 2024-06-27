@@ -38,7 +38,8 @@ input:disabled,
 .popup-outer-container {
   border-radius: 20px;
   background-color: #202E38;
-  box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   padding: 2em 4em;
   color: #FFF;
   position: relative;
