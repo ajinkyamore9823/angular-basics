@@ -3,7 +3,7 @@
     <form [formGroup]="defaultCertForm" (ngSubmit)="saveCertificate()" class="upload-form">
                 <div class="kamp-input-box m-24">
                   <label class="kamp-input-label">Select Root Certificate <span class="astriks-color">*</span></label>
-                      <app-dropdown id="protocolId" class="protocol-dropdown"
+                      <app-dropdown #elRootDrop id="protocolId" class="protocol-dropdown"
                       [options]="rootCertificateOption" [key]=""
                       (afterSelected)="afterSelectingRootCert($event)"
                       [value]="selectedCertId">
@@ -12,7 +12,7 @@
                 </div>
                   <div class="kamp-input-box m-24">
                     <label class="kamp-input-label">Select Intermediate Certificate <span class="astriks-color">*</span></label>
-                        <app-dropdown id="protocolId" class="protocol-dropdown"
+                        <app-dropdown #elInterDrop id="protocolId" class="protocol-dropdown"
                         [options]="intermediateCertificateOption" [key]=""
                         (afterSelected)="afterSelectingIntrCert($event)"
                         [value]="selectedInterCertId">

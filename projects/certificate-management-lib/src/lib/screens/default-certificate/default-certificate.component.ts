@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -10,6 +10,10 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./default-certificate.component.scss']
 })
 export class DefaultCertificateComponent implements OnInit {
+  
+  @ViewChild('elRootDrop') elRootDrop: any
+  @ViewChild('elInterDrop') elInterDrop: any
+
   rootCertificateOption=[]
   selectedCertId: number ;
   defaultCertForm:FormGroup;
@@ -60,10 +64,20 @@ export class DefaultCertificateComponent implements OnInit {
     this.certificateService.defaultCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
         this.intercom.showToaster('Genearted Successfully',`Default certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+        this.defaultCertForm.reset();
+        this.elRootDrop.resetLabel();
+        this.elInterDrop.resetLabel();
        }
-    },(err)=>{
-      this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-    })
+      }, (err) => {
+        let title = "Certificate Name Already In Use"
+        let desc = "Certificate with below Name or CA Prefix already in use."
+        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        } else {
+          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
+      }
+  )
     
   }
   afterSelectingIntrCert(event){

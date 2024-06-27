@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -9,6 +9,8 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./download-certificate.component.scss']
 })
 export class DownloadCertificateComponent implements OnInit {
+  @ViewChild('elCertType') elCertType: any
+  @ViewChild('elCertName') elCertName: any
   mainContentOptions = {
     tabs: ['Get Certificate']
   };
@@ -63,9 +65,15 @@ export class DownloadCertificateComponent implements OnInit {
   }
 
   download() {
-    this.certificateService.downloadCertificateByNameUsingGET(this.selectedCerName).subscribe((res) => {
+    this.certificateService.downloadCertificateByNameUsingGET(this.selectedCerName).subscribe((res: any) => {
       if (res) {
-        this.intercom.showToaster('Downloaded Successfully', `Download certificate downloaded successfully`, TOASTER_TYPES.SUCCESS);
+        const downloadLink = document.createElement('a');
+        downloadLink.href = URL.createObjectURL(res);
+        downloadLink.download = `${this.selectedCerName}.pem`; // Specify a filename for the downloaded file
+        downloadLink.click();
+        this.intercom.showToaster('Success', `Certificate downloaded successfully`, TOASTER_TYPES.SUCCESS);
+        this.elCertType.resetLabel();
+        this.elCertName.resetLabel();
       }
     }, (err: any) => {
       this.intercom.showToaster('Failed to download file', 'It was not possible to download this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);

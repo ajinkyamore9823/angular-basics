@@ -2,7 +2,7 @@
   <form [formGroup]="intermediateCertForm" class="upload-form">
     <div class="kamp-input-box m-24">
       <label class="kamp-input-label">Select Root Certificate <span class="astriks-color">*</span></label>
-      <app-dropdown id="protocolId" [options]="certificateOption" [key]=""
+      <app-dropdown #elRootDrop id="protocolId" [options]="certificateOption" [key]=""
         (afterSelected)="afterSelectingCertificate($event)" [value]="selectedCertName">
       </app-dropdown>
     </div>

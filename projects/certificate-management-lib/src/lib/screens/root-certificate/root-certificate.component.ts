@@ -164,7 +164,13 @@ export class RootCertificateComponent implements OnInit {
           this.resetFormValues();
         }
       }, (err) => {
-        this.intercom.showToaster('Failed to generate file', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        let title = "Certificate Name Already In Use"
+        let desc = "Certificate with below Name or CA Prefix already in use."
+        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        } else {
+          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        }
       }
       );
     }
