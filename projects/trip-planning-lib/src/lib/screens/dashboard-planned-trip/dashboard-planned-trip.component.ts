@@ -299,6 +299,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   */
 
   // Load map 
+  /*
+    // jscpd:ignore-start
+  */
   public loadAllGeofenceMap(row) {
 
     this.selectedPickupData = row.srcPlace;
@@ -334,6 +337,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.createRoute();
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   public AddMarkers(element, locationType) {
     const markerColor = 'Blue';

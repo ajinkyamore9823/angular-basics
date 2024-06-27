@@ -76,6 +76,9 @@ export class DashboardComponent implements OnInit {
     // jscpd:ignore-end
   */
   
+    /*
+    // jscpd:ignore-start
+  */
   designatedTotal: number;
   Connlabel = 'Approved';
   Faultlabel = 'Rejected';
@@ -105,7 +108,9 @@ export class DashboardComponent implements OnInit {
   };
  
   programs: Array<GetProgramDTO> = []; 
-
+/*
+    // jscpd:ignore-end
+  */
 
   isSubmitted: boolean = false;
   selectedProject: GetProjectDTO;

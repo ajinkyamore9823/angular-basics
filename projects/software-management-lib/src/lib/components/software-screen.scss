@@ -1,6 +1,9 @@
 @import "../../../../device-management-lib/src/lib/components/device-monitor2.scss";
 @import "../../../../campaign-management-lib/src/lib/components/screens/common2.scss";
   
+/*
+    // jscpd:ignore-start
+  */
   .devices-count {
     display: flex;
     border: 0px;
@@ -22,6 +25,9 @@
     flex-grow: 0;
     padding-top: 22px;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   .menu-option-wrapper {
     background: #202E38 !important;

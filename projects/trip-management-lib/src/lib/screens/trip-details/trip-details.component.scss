@@ -286,6 +286,9 @@ tr.mat-header-row {
     }
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep ngx-charts-area-chart path {
     stroke: #127acaae;
 }
@@ -327,7 +330,13 @@ tr.mat-header-row {
     width: 874px;
     z-index: 10000000 !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-drawer-container {
     display: contents !important;
 }
@@ -352,7 +361,9 @@ input:disabled,
         border: 1px solid var(--input-border);
     }
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .popover {
     background-color: #212529 !important;

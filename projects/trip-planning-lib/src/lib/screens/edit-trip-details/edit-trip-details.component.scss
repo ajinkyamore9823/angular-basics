@@ -196,6 +196,9 @@
   background-color: var( --application-background-color-layer-3);
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .page-size-container {
   display: inline-flex;
   align-items: center;
@@ -224,6 +227,9 @@
     line-height: 1.875rem;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start

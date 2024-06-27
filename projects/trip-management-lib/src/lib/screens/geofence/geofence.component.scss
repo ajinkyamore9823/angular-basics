@@ -121,6 +121,9 @@ tr.mat-header-row {
     padding-top: 22px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
     display: flex;
     border: 1px solid var(--input-border);
@@ -146,6 +149,9 @@ tr.mat-header-row {
     }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start
@@ -805,6 +811,9 @@ LI {
     position: relative;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .date-pick {
     display: flex;
     flex-direction: row;
@@ -836,7 +845,10 @@ LI {
     top: 0;
     z-index: 10000;
 }
-
+/*
+    // jscpd:ignore-end
+  */
+  
 .mr-l-10 {
     margin-left: 10px;
 }

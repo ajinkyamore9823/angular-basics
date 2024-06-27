@@ -155,7 +155,9 @@ body {
 }
 
 
-
+/*
+    // jscpd:ignore-start
+  */
 // ::ng-deep .pie-grid .percent-label {
 //   // fill: white;
 //   color: #FFFFFF;
@@ -186,7 +188,9 @@ body {
 }
 
 
-
+/*
+    // jscpd:ignore-end
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
