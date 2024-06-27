@@ -44,6 +44,8 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions: [UserAuthority.ROLE.UPDATE_ROLE, UserAuthority.ROLE.UPDATE_ROLE],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
   };
 
   cancleClicked() {
