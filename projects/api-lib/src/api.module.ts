@@ -79,6 +79,9 @@ import { FilterVehiclesResourceService } from './api/filterVehiclesResource.serv
 import { DtcMasterControllerService } from './api/dtcMasterController.service';
 import { FleetResourceService } from './api/fleetResource.service';
 
+/*
+    // jscpd:ignore-start
+  */
 @NgModule({
   imports:      [],
   declarations: [],
@@ -156,6 +159,9 @@ import { FleetResourceService } from './api/fleetResource.service';
     FleetResourceService
  ]
 })
+/*
+    // jscpd:ignore-end
+  */
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
         return {

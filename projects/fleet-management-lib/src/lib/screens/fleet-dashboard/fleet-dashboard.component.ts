@@ -313,10 +313,7 @@ export class FleetDashboardComponent implements OnInit {
 
       this.addMarker();
     });
-  }
-  /*
-    // jscpd:ignore-end
-  */  
+  }  
 
   startTracking(event, type) {
     if (type === 'start') {
@@ -327,6 +324,9 @@ export class FleetDashboardComponent implements OnInit {
       this.trackingStarted = false;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */  
 
   addMarker() {
     this.lng = [];

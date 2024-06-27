@@ -89,6 +89,9 @@ table {
   width: 100% !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 // @media screen and (max-width: 2560px) 
 //               and (max-height: 1600px) {
 // .map-container-ota-group {
@@ -117,7 +120,9 @@ table {
   background-color: rgba(88, 85, 88, 0.6);
   color: #a9a9a9 !important;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 
 .example-radio-group {

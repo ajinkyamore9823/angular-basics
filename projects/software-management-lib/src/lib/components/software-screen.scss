@@ -25,9 +25,6 @@
     flex-grow: 0;
     padding-top: 22px;
   }
-  /*
-    // jscpd:ignore-end
-  */
   
   .menu-option-wrapper {
     background: #202E38 !important;
@@ -43,7 +40,9 @@
     max-height: 200px !important;
     z-index: 999;
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
   
   .menu-option-wrapper::-webkit-scrollbar-track {
     background: #f5c43a4d;

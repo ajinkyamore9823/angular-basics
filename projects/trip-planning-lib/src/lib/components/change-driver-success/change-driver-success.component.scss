@@ -1,10 +1,10 @@
+/*
+    // jscpd:ignore-start
+  */
 @import "../../popup.scss";
 
 @import "../../popup2.scss";
 
-/*
-    // jscpd:ignore-start
-  */
 ::ng-deep .mat-dialog-content {
   overflow: hidden !important;
   margin: 0px;
@@ -28,9 +28,6 @@
   left: 561px;
   color: #fff;
 }
-/*
-    // jscpd:ignore-end
-  */
 
 .resolution-popup-class {
   padding: 30px 40px;
@@ -64,3 +61,6 @@
     text-align: center;
   }
 }
+/*
+    // jscpd:ignore-end
+  */

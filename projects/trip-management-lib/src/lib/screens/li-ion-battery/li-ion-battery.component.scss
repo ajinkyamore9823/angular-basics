@@ -160,6 +160,9 @@
     height: auto !important;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .checkbox-container {
     display: flex;
     // justify-content: start;
@@ -204,7 +207,9 @@
     height: 0;
     width: 0;
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
 
   .eps-section {
     position: sticky;

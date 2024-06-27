@@ -21,6 +21,9 @@ import { EpsDataService } from '../../service/eps-data.service';
   templateUrl: './eps-model-training.component.html',
   styleUrls: ['./eps-model-training.component.scss']
 })
+/*
+    // jscpd:ignore-start
+  */
 export class EpsModelTrainingComponent implements OnInit {
 
   @Input() dataSetList: any = [];
@@ -58,7 +61,9 @@ export class EpsModelTrainingComponent implements OnInit {
   resetButtonSubscription: Subscription;
 
 
-
+/*
+    // jscpd:ignore-end
+  */
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,

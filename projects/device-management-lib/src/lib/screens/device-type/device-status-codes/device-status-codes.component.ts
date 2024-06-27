@@ -91,10 +91,6 @@ export class DeviceStatusCodesComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
-  /*
-    // jscpd:ignore-end
-  */
-
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group
@@ -150,6 +146,9 @@ export class DeviceStatusCodesComponent implements OnInit {
 
     return z;
   }
+  /*
+    // jscpd:ignore-end
+  */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,

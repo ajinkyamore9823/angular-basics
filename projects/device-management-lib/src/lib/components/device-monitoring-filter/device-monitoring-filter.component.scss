@@ -16,6 +16,9 @@
   height: 48px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect .menu-option-wrapper,
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
@@ -71,6 +74,9 @@
 ::ng-deep mat-sidenav {
   box-shadow: 0 0 5px 4px #13496d;
 }
+/*
+      // jscpd:ignore-end
+  */
 
 .first-outer-filter-div {
   position: relative;

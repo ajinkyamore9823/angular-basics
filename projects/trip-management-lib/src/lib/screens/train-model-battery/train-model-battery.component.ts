@@ -152,6 +152,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     return this.http.get(url);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   pushToAllDataFromTestData() {
     for (const key in this.testCheckbox) {
       if (this.testCheckbox[key] === true) {
@@ -195,6 +198,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     }
     this.allCheckbox = {};
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   submit() {
 

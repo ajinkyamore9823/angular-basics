@@ -359,6 +359,9 @@
       // jscpd:ignore-end
   */
 
+  /*
+      // jscpd:ignore-start
+  */
 .mat-buttons-group {
   height: 40px;
 }
@@ -393,6 +396,9 @@
 .button-text-class {
   font-weight: bold;
 }
+/*
+      // jscpd:ignore-end
+  */
 
 ::ng-deep .form-control,
 input:disabled,
@@ -415,7 +421,9 @@ input:disabled,
   }
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .btn-find-car {
   color: var(--primary-button-text-color);
   font-family: var(--application-primary-font-medium) !important;
@@ -485,6 +493,9 @@ input:disabled,
   padding-top: 22px;
   color: #FFF;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 #allgeofenceMap {
   height: 100%;

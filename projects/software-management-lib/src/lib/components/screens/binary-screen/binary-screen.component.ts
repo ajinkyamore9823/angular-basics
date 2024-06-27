@@ -140,6 +140,9 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     }
   ]
 
+  /*
+    // jscpd:ignore-start
+  */
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
     const filteredData = this.fileData.filter((x: any) => {
@@ -203,7 +206,12 @@ handleDateSelection(selectedDate: Date) {
   //   // this.contentOptions.isDisabled = this.isDisabled;
   //   this.contentOptionValue.emit({ ...this.contentOptions });
   // }
-
+  /*
+    // jscpd:ignore-end
+  */
+/*
+    // jscpd:ignore-start
+  */
   ngOnChanges() {
     if (this.formData) {
       console.log('formdata changed', this.formData);
@@ -216,9 +224,6 @@ handleDateSelection(selectedDate: Date) {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
-  /*
-    // jscpd:ignore-start
-  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId

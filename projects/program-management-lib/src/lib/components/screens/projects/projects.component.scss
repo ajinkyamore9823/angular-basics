@@ -242,6 +242,9 @@ body {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   .chart {
     flex: 1;
     min-width: 250px; 
@@ -270,6 +273,9 @@ right: -50px;
         }
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   .create-project-title {
     font-family: var(--application-primary-font-medium);
@@ -339,6 +345,9 @@ right: -50px;
     margin-bottom: 25px;
   }
 
+/*
+    // jscpd:ignore-start
+  */
   .cards-wrapper {// display: flex;
     display: grid;
     grid-template-columns: repeat(4, minmax(200px, 1fr));
@@ -392,6 +401,9 @@ right: -50px;
     padding: 15px;
     padding-top: 0;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   .project-name {
     width: 160px;

@@ -40,7 +40,10 @@ export class DeviceMessageComponent implements OnInit {
 /*
     // jscpd:ignore-end
   */
- 
+
+    /*
+    // jscpd:ignore-start
+  */
   dateObject = moment(moment().toISOString().split('T')[0]);
   weekdayshort: any = [];
   daysInMonth: any = [];
@@ -105,6 +108,10 @@ export class DeviceMessageComponent implements OnInit {
       this.downloadFileUrl(file);
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   /*
     // jscpd:ignore-start

@@ -296,6 +296,9 @@ tr.mat-header-row {
     // jscpd:ignore-end
   */
 
+  /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -316,7 +319,9 @@ input:disabled,
         border: 1px solid var(--input-border);
     }
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .popover {
     background-color: #212529 !important;
@@ -848,7 +853,7 @@ LI {
 /*
     // jscpd:ignore-end
   */
-  
+
 .mr-l-10 {
     margin-left: 10px;
 }

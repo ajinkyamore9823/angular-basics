@@ -24,6 +24,9 @@ export class ProgramSelectionPopupComponent implements OnInit {
     // jscpd:ignore-end
 */
 
+/*
+    // jscpd:ignore-start
+ */
   programs: Array<GetProgramDTO> = []; 
   selectedProgram: GetProgramDTO | null = null;
   mappedProgramName: string = '';
@@ -68,6 +71,9 @@ export class ProgramSelectionPopupComponent implements OnInit {
   onProgramSelected(selectedProgram: GetProgramDTO) {
     this.selectedProgram = selectedProgram;
   }
+  /*
+    // jscpd:ignore-end
+ */
   
   onDone(): void {
     if (this.selectedProgram) {

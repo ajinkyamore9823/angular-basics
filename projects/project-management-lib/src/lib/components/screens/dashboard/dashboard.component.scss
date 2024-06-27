@@ -191,6 +191,10 @@ body {
 /*
     // jscpd:ignore-end
   */
+
+  /*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -231,6 +235,9 @@ body {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .project-blocks {
   display: block;

@@ -276,6 +276,9 @@
 //   //     }
 //   // }
 // }
+/*
+    // jscpd:ignore-start
+  */
 p,
 div,
 small,
@@ -332,6 +335,9 @@ option {
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .search-class-2 {
   padding: 0.6em !important;

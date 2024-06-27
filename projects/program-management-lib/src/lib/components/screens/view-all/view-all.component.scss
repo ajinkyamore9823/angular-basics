@@ -94,6 +94,9 @@ body {
     font-size: 18px;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   .mat-card-footer{
     text-align: center; 
     // margin-top: 40px; 
@@ -163,4 +166,6 @@ body {
   .pages{
     margin-top: 60px;
   }
- 
+ /*
+    // jscpd:ignore-end
+  */

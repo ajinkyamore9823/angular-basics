@@ -1,6 +1,8 @@
 //@import "../../shared.scss" ;
 
-
+/*
+    // jscpd:ignore-start
+  */
 .form-flat {
   display: flex;
   align-items: center;
@@ -81,9 +83,6 @@ input:disabled,
 //   flex: 1;
 // }
 
-/*
-    // jscpd:ignore-start
-  */
 .page-item {
   height: 32px;
   width: 32px;

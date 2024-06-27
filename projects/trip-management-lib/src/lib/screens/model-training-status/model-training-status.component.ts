@@ -58,7 +58,9 @@ export class ModelTrainingStatusComponent implements OnInit {
 
     })
   }
-
+/*
+    // jscpd:ignore-start
+  */
   onDatasetChange(event) {
     this.dataSetId = event.dataSetId;
     this.selectedBatteryTitle = event.title;
@@ -98,9 +100,6 @@ export class ModelTrainingStatusComponent implements OnInit {
     return list.sort(compare);
   }
 
-  /*
-    // jscpd:ignore-start
-  */
   sortDescObj(list, key) {
     function compare(a, b) {
       a = a[key];

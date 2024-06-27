@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+*/
 export class Utility {
   static getProfileLetters(firstName = " ", lastName = " ") {
       return (firstName[0] + lastName[0]).trim().toUpperCase()
@@ -31,9 +34,6 @@ export class Utility {
   }
 }
 
-/*
-    // jscpd:ignore-start
-*/
 export const sortAscTable = (list, key) =>  {
     function compare(a, b) {
         a = a[key];

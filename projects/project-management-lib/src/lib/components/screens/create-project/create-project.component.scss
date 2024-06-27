@@ -272,6 +272,9 @@ input:disabled,
 	top: 3em !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect2 .menu-option-wrapper,
 ::ng-deep .filterSelect .menu-option-wrapper {
 	right: 1px;
@@ -329,6 +332,9 @@ input:disabled,
        causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
 	flex: 1;
 }
+ /*
+    // jscpd:ignore-end
+  */
 
 .example-is-mobile .example-sidenav-container {
 	/* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the

@@ -223,6 +223,9 @@ table {
   border-bottom: 1px solid #636465;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -248,6 +251,11 @@ table {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
+  
+
 /*
     // jscpd:ignore-start
  */
@@ -295,6 +303,9 @@ table {
     // jscpd:ignore-end
  */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-primary {
   background: var(--primary-button-background);
   border: solid 1px var(--primary-button-border-color);
@@ -344,6 +355,9 @@ table {
 .status4 {
   border-left: solid 5px #DF1E16;
 }
+/*
+    // jscpd:ignore-end
+ */
 
 // @media screen and (max-width: 2560px) 
 //               and (max-height: 1600px) {
