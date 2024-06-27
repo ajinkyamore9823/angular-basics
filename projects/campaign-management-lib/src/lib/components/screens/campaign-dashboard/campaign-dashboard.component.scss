@@ -438,8 +438,8 @@
   top: auto;
   transform: none;
   background: #202E38;
-  border: 1px solid #C1D82F;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.315803);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 10px;
 }
 
@@ -526,12 +526,12 @@
 
 .popup-container.success-popup {
   background-color: #202E38;
-  border: 1px solid var(--Theme-Secondary---FFAD09, #C1D82F);
   border-radius: 10px;
   padding: 20px;
   position: relative;
   text-align: center;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   width: 644px;
   height: 314px;
   left: auto;
@@ -590,8 +590,8 @@
   top: auto;
   transform: none;
   background: #202E38;
-  border: 1px solid #C1D82F;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.315803);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 10px;
 }
 .popup-text-error {

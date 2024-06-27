@@ -733,20 +733,12 @@
   }
   .monitor-btn {
     margin-left: 10px;
-    margin-left: 10px;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
     padding: 5px;
-    gap: 10px;
-    width:60px;
+    width:63px;
     height: 28px;
     background: var(--primary-button-background);
     border: 1px solid var(--primary-button-border-color);
     border-radius: 4px;
-    flex: none;
-    order: 1;
-    flex-grow: 0;
     font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;

@@ -180,7 +180,6 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onExternalLinkClicked(element) {
-    console.log(element);
     this.intercom.setPersist('selectedPackage', element);
     this.router.navigateByUrl(`/screens/software-packagenew/details/${element.Id}`);
   }

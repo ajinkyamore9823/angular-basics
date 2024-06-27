@@ -93,11 +93,15 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   }
 
   getCustomerProfileLetters(name = ' ') {
-    const result = name.split(' ');
-    if (result.length === 1) {
-      return this.getProfileLetters(name, name);
+    if (name !== undefined) {
+      const result = name?.split(' ');
+      if (result?.length === 1) {
+        return this.getProfileLetters(name, name);
+      }
+      if (result !== undefined) {
+        return this.getProfileLetters(result[0], result[result?.length - 1]);
+      }
     }
-    return this.getProfileLetters(result[0], result[result.length - 1]);
   }
 
   getProfileLetters(firstName = ' ', lastName = ' ') {
