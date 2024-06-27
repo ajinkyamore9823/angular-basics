@@ -90,8 +90,8 @@
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container" *ngIf="PAGES > 1">
-              <span class="page-size-title">Row per page</span>
+            <div class="page-size-container campaign-page-size-container">
+              <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingActivePageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
@@ -126,7 +126,7 @@
                 Complete
               </div>
             </div>
-            <div class="px-3" *ngIf="PAGES > 1">
+            <div class="px-3 right-padding-4" *ngIf="PAGES > 1">
               <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterActivePageSelected($event)" [currentPage]="CURR_PAGE">
               </pagination>
@@ -232,8 +232,8 @@
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container" *ngIf="P_PAGES > 1">
-              <span class="page-size-title">Row per page</span>
+            <div class="page-size-container campaign-page-size-container">
+              <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptionsPaused"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
               </app-dropdown>
@@ -261,7 +261,7 @@
                 Complete
               </div>
             </div>
-            <div class="px-3" *ngIf="P_PAGES > 1">
+            <div class="px-3 right-padding-4" *ngIf="P_PAGES > 1">
               <pagination #ndgFPg [pageCount]="P_PAGES" [visiblePages]="pausedSelectedPageSize"
                 (afterPageSelected)="afterPageSelected($event)" [currentPage]="P_CURR_PAGE">
               </pagination>
