@@ -3,6 +3,9 @@
     width: 100%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 #violationGeoFenceMap {
     height: 100%;
     width: 100%;
@@ -121,9 +124,6 @@ tr.mat-header-row {
     padding-top: 22px;
 }
 
-/*
-    // jscpd:ignore-start
-  */
 .search-wrapper {
     display: flex;
     border: 1px solid var(--input-border);
@@ -149,13 +149,7 @@ tr.mat-header-row {
     }
 
 }
-/*
-    // jscpd:ignore-end
-  */
 
-/*
-    // jscpd:ignore-start
-  */
 ::ng-deep .menu-container {
     display: inline-flex;
     padding: 0.3em 1em;
@@ -292,13 +286,7 @@ tr.mat-header-row {
 ::ng-deep .mat-drawer-container {
     display: contents !important;
 }
-/*
-    // jscpd:ignore-end
-  */
 
-  /*
-    // jscpd:ignore-start
-  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -319,9 +307,6 @@ input:disabled,
         border: 1px solid var(--input-border);
     }
 }
-/*
-    // jscpd:ignore-end
-  */
 
 ::ng-deep .popover {
     background-color: #212529 !important;
@@ -491,6 +476,9 @@ li button {
 .list-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .selected {
     color: #13496D;

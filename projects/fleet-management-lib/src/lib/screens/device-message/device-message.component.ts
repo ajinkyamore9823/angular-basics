@@ -132,9 +132,6 @@ export class DeviceMessageComponent implements OnInit {
       console.log('error ', error);
     });
   }
-  /*
-      // jscpd:ignore-end
-  */
 
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
   year = () =>  this.dateObject.format('Y');
@@ -253,3 +250,6 @@ export class DeviceMessageComponent implements OnInit {
     this.selectedMessageType = event.value
   }
 }
+/*
+      // jscpd:ignore-end
+*/

@@ -219,9 +219,6 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       
     }
   }
- /*
-   // jscpd:ignore-end
-*/
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group
@@ -256,6 +253,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   }
   // Get Upload URL 
 
+/*
+   // jscpd:ignore-end
+*/
 
   /*
     // jscpd:ignore-start

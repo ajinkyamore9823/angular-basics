@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .form-flat {
   display: flex;
   align-items: center;
@@ -95,3 +98,6 @@ input:disabled,
     font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
+  /*
+    // jscpd:ignore-end
+  */

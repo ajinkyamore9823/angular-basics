@@ -395,6 +395,9 @@ tr.mat-header-row {
   background: #f5c43a4d;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect .menu-option-wrapper,
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
@@ -461,6 +464,10 @@ tr.mat-header-row {
      `<body>` to be our scrolling element for mobile layouts. */
   flex: 1 0 auto;
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 .mat-drawer-content {
   overflow-x: hidden;

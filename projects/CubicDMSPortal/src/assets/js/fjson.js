@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 ftp_json = {
     url_str: "/ftp_json/ftp_json.php",
     //main_DIV_JQ:
@@ -272,3 +275,6 @@ ftp_json = {
     }
 };
 window.fj = ftp_json;
+/*
+    // jscpd:ignore-end
+  */

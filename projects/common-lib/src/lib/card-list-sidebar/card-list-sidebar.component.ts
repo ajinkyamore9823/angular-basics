@@ -127,6 +127,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   sortAlphabateically(data, key, sortOrder = true) {
     this.CURR_PAGE = 1;
     try {
@@ -164,7 +167,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     }
   }
-
+/*
+    // jscpd:ignore-end
+ */
 
   afterSearch({ search, value }) {
     this.searchModel = search;

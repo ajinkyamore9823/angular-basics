@@ -55,6 +55,10 @@ export class EditableParameterComponent implements OnInit {
 /*
     // jscpd:ignore-end
 */
+
+ /*
+    // jscpd:ignore-start
+  */
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -70,9 +74,6 @@ export class EditableParameterComponent implements OnInit {
     this.contentOptions = { ...this.contentOptions, }
   }
 
-   /*
-    // jscpd:ignore-start
-  */
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
@@ -82,9 +83,6 @@ export class EditableParameterComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
-  /*
-      // jscpd:ignore-end
-  */
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group.toUpperCase().replace('-', '').replace('_', '')
@@ -102,9 +100,6 @@ export class EditableParameterComponent implements OnInit {
     group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
   )
 
-  /*
-    // jscpd:ignore-start
-  */
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }

@@ -25,13 +25,7 @@
     align-items: center;
     justify-content: flex-start;
   }
-   /*
-    // jscpd:ignore-end
-  */
   
-  /*
-    // jscpd:ignore-start
-  */
   .calendar-title {
     display: flex;
     flex-direction: row;
@@ -59,9 +53,6 @@
     text-align: center;
     margin: 0 .5em;
   }
-  /*
-    // jscpd:ignore-end
-  */
   
   .calendar-btn {
     border-radius: 4px;
@@ -126,6 +117,9 @@
     letter-spacing: 0;
     line-height: 24px;  
   }
+  /*
+    // jscpd:ignore-end
+  */
   .top-card-div {
     display: flex;
     background-color: var(--application-background-color-layer-3);

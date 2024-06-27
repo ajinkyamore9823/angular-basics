@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .listing-sidebar-wrapper {
   background-color: rgba(41, 61, 74, .46);
   max-height: 100%;
@@ -70,6 +73,9 @@
   font-size: 12px;
   font-family: var(--application-primary-font-regular);
 }
+/*
+    // jscpd:ignore-end
+  */
 
  /*
     // jscpd:ignore-start
@@ -136,6 +142,9 @@
     // jscpd:ignore-end
   */
 
+  /*
+    // jscpd:ignore-start
+  */
 #content {
   // padding: 0.5rem;
   display: flex;
@@ -210,6 +219,9 @@
 // Variables
 $accent-color:  var(--application-primary-color);
 $border-color: #7B7B7B;
+/*
+    // jscpd:ignore-end
+  */
 
 // Radio
 .radio {

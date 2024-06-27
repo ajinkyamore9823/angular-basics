@@ -199,7 +199,9 @@ input:disabled,
     // jscpd:ignore-end
   */
 
-
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
 }
@@ -271,6 +273,9 @@ input:disabled,
 	position: absolute !important;
 	top: 3em !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start

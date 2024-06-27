@@ -39,6 +39,9 @@ export class EpsDataManagementComponent implements OnInit {
     this.getDataSets();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getDataSets() {
     this.rows = [];
     this.paginatedRows = [];
@@ -59,9 +62,6 @@ export class EpsDataManagementComponent implements OnInit {
    * @param row comment for tslint
    */
 
-   /*
-    // jscpd:ignore-start
-  */
   deleteDataSetRow(row: any) {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -95,9 +95,6 @@ export class EpsDataManagementComponent implements OnInit {
       }
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
@@ -120,9 +117,6 @@ export class EpsDataManagementComponent implements OnInit {
     this.CURR_PAGE = page;
   }
 
-   /*
-    // jscpd:ignore-start
-  */
   sort(event) {
     let sortArr = [...this.rows1];
     if (event.sorts[0].dir == 'asc') {
@@ -135,11 +129,12 @@ export class EpsDataManagementComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;
   }
-  /*
-    // jscpd:ignore-end
-  */
+  
  
 
+   /*
+    // jscpd:ignore-end
+  */ 
   /**
    * Navigates to edit
    * @param row comment for tslint

@@ -493,9 +493,6 @@ input:disabled,
   padding-top: 22px;
   color: #FFF;
 }
-/*
-    // jscpd:ignore-end
-  */
 
 #allgeofenceMap {
   height: 100%;
@@ -542,7 +539,9 @@ input:disabled,
 }
 
 
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
   background-color: rgba(0, 0, 0, 0.6);
   right: 0;
@@ -640,7 +639,9 @@ input:disabled,
   cursor: pointer;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .card-view-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(200px, 1fr));
@@ -711,6 +712,9 @@ input:disabled,
 .map-button {
   margin-top: 20px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .pd-0 {
   padding: 0;

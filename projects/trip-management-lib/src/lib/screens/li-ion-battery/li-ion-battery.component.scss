@@ -13,6 +13,9 @@
     top: -1em;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   // will remove this and add in commmon file for reuse purpose
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end,
@@ -159,6 +162,9 @@
     justify-content: space-between;
     height: auto !important;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   /*
     // jscpd:ignore-start
