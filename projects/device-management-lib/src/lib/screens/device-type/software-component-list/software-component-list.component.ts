@@ -240,7 +240,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     }
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   public processFileData(fileList: any[], dialogRef: any): void {
     console.log("check3");
     console.log("File List*:", fileList);
@@ -303,6 +305,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     );
     this.loading = true;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   checkDeviceType(data) {

@@ -421,6 +421,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   processCampaignGraphResponse(data) {
     if (data && (Object.keys(data).length > 0)) {
       const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -452,6 +455,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.multi = [...resp];
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start

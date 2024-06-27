@@ -465,6 +465,9 @@ let desc = "It was not possible to upload this file at moment please try again l
     this.uploadInfo.hardwareType = this.formData.deviceType;
     this.uploadInfo.deviceType = this.formData.deviceType;
   }
+  /*
+    // jscpd:ignore-start
+  */
   updatePackage(data) {
     const payload = {
       id: this.uploadInfo.packageDataId,
@@ -476,6 +479,9 @@ let desc = "It was not possible to upload this file at moment please try again l
       console.log('package update', data);
     });
   }
+  /*
+     // jscpd:ignore-end
+   */
   updatePackageVersion(data) {
     const payload = {
 

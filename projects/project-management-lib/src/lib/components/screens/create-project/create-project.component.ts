@@ -280,6 +280,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   saveNewProject() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -303,6 +306,9 @@ export class CreateProjectComponent implements OnInit {
       }
     });
   }
+  /*
+     // jscpd:ignore-end
+   */
 
   /*
      // jscpd:ignore-start

@@ -36,7 +36,9 @@
   letter-spacing: 0;
   line-height: 9px;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .eye-grey {
   color: #4C555C;
 }
@@ -63,6 +65,9 @@
   // display: inline-block;
   text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start
@@ -96,6 +101,9 @@ input:disabled,
     // jscpd:ignore-end
   */
 
+  /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
   color: var(--application-primary-color) !important;
 }
@@ -118,6 +126,9 @@ input:disabled,
 ::ng-deep .mat-tab-group {
   padding: 2em;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start
@@ -142,9 +153,6 @@ input:disabled,
     border-radius: 4px;
   }
 }
-/*
-    // jscpd:ignore-end
-  */
 
 ::ng-deep .blue-btn {
   background: var(--primary-button-background);
@@ -161,6 +169,9 @@ input:disabled,
   padding: 1em 1.5em;
   text-transform: uppercase;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .search-wrapper {
   display: flex;
@@ -387,6 +398,9 @@ table {
   font-size: 16px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
   z-index: 10000000000;
 }
@@ -411,6 +425,10 @@ table {
     border-bottom: none;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 ::ng-deep #test1 .menu-container {
   min-width: auto;

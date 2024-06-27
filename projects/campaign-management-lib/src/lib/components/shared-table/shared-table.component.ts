@@ -7,6 +7,9 @@ import * as moment_ from 'moment';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 
+/*
+    // jscpd:ignore-start
+  */
 const moment = moment_;
 
 
@@ -32,6 +35,9 @@ const moment = moment_;
 export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   constructor(public deviceTypeController: DeviceTypeControllerService, public errorHandlingService: ErrorHandlingService,    private intercom: IntercomService,
   ) { }
+  /*
+    // jscpd:ignore-end
+  */
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
 

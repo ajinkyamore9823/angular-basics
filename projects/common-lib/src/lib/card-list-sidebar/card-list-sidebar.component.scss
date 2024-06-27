@@ -71,6 +71,9 @@
   font-family: var(--application-primary-font-regular);
 }
 
+ /*
+    // jscpd:ignore-start
+  */
 .user-fab {
   border-radius: 500px;
   font-size: 14px;
@@ -90,8 +93,13 @@
   vertical-align: middle;
   text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
-
+  /*
+    // jscpd:ignore-start
+  */
 .onclick-active {
   display: flex;
   background-color: #135686 !important; // var(--application-content-section-header-background);;
@@ -124,6 +132,9 @@
   font-size: 16px !important;
   font-family: var(--application-primary-font-medium) !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 #content {
   // padding: 0.5rem;

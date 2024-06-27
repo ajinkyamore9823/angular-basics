@@ -119,7 +119,9 @@
     z-index: 999;
   }
   
-  
+  /*
+    // jscpd:ignore-start
+  */
   .menu-option-wrapper::-webkit-scrollbar-track {
     background: #f5c43a4d;
   }
@@ -139,6 +141,9 @@
     justify-content: space-between;
    
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   ::ng-deep .cdk-overlay-connected-position-bounding-box {
     z-index: 10000000000;

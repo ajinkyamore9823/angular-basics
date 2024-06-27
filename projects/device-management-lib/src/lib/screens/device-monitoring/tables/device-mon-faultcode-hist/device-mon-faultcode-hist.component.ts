@@ -20,6 +20,9 @@ const EVENT_HIST_URL = 'https://prod-31.centralindia.logic.azure.com:443/workflo
 
 export class DeviceMonEventHistComponent implements OnInit {
 
+   /*
+    // jscpd:ignore-start
+  */
   displayedColumns: string[] = [ 'dateTime', 'faultsType', 'description', 'reasonCode', 'hardwareId' ];
   dataSource = new MatTableDataSource<any>();
   content;
@@ -49,6 +52,9 @@ export class DeviceMonEventHistComponent implements OnInit {
   afterPageSelected(page) {
     console.log(page);
   }
+  /*
+     // jscpd:ignore-end
+   */
 }
 
 

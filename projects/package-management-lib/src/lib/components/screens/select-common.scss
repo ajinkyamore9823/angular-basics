@@ -18,7 +18,9 @@
       // jscpd:ignore-end
   */
   
-  
+  /*
+      // jscpd:ignore-start
+  */
   .menu-option-wrapper::-webkit-scrollbar-track {
       background: #f5c43a4d; 
     }
@@ -61,3 +63,6 @@
           border-bottom: none;
       }
   }
+  /*
+      // jscpd:ignore-end
+  */

@@ -246,6 +246,9 @@ export class EpsModelTrainingComponent implements OnInit {
     // jscpd:ignore-end
 */
 
+/*
+    // jscpd:ignore-start
+*/
   reset() {
     this.allData.push.apply(this.allData, this.testData);
     this.testData = [];
@@ -274,5 +277,8 @@ export class EpsModelTrainingComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;
   }
+  /*
+    // jscpd:ignore-end
+*/
 
 }

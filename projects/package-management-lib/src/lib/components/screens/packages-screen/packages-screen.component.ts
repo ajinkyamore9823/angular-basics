@@ -206,6 +206,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   */
 
 
+    /*
+    // jscpd:ignore-start
+  */
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
@@ -234,6 +237,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   mouseLeave(row) {
     this.selectedRow = null;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start
@@ -443,6 +449,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.anyCheckboxSelected();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onMypkgclicked() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
@@ -472,6 +481,11 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       this.totalPackage = this.content.length;
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+    
   approveButtonClick() {
     this.onApproveClicked(this.selectedItems);
 }

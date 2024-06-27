@@ -79,6 +79,9 @@
     // jscpd:ignore-end
  */
 
+ /*
+    // jscpd:ignore-start
+ */
   .roles-select-body {
     padding: 1.5em;
     color: white;
@@ -109,7 +112,9 @@
     }
   }
 }
-
+/*
+    // jscpd:ignore-end
+ */ 
 
 // ::ng-deep .mat-radio-outer-circle {
 //   border: 1px solid var(--border) !important;

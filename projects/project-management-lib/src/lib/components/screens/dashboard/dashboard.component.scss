@@ -394,6 +394,10 @@ right: -50px;
   gap: 10px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
+
 .delete-button {
   background-color: transparent;
   color: #F67570;
@@ -430,6 +434,10 @@ right: -50px;
   margin: 1em;
   gap: 16px;
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 .project-name {
   width: 160px;

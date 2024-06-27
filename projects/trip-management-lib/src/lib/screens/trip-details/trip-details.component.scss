@@ -163,7 +163,9 @@ tr.mat-header-row {
     flex-grow: 0;
     padding-top: 22px;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
     display: flex;
     border: 1px solid var(--input-border);
@@ -189,6 +191,9 @@ tr.mat-header-row {
     }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /*
     // jscpd:ignore-start

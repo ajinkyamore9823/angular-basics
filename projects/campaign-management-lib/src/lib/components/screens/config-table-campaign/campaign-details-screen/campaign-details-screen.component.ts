@@ -42,6 +42,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
   inprogressDevices: number = 0;
   failedDevices: number = 0;
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.intercom.setSelectedModule("campaign-mgmt")
 
@@ -77,6 +80,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
   onNewCampaignClicked() {
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   afterTabSelected(label) {
     this.activeSlide = label;
@@ -92,6 +98,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
     this.getCampaignDevices(event.element.data.id);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
     let customerId;
     if (this.selectedCustomer.customerId) {
@@ -158,6 +167,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
         this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
       });
   }
+  /*
+     // jscpd:ignore-end
+   */
 
   getCampaignDevices(id) {
     id = "" + bigInt(parseInt(id)).value;

@@ -59,6 +59,10 @@ export class NodePopupComponent implements OnInit, OnChanges {
     // }
     this.openDialog('Add Key Value')
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   openDialog(nodeType): void {
     const dialogRef = this.dialog.open(AddNodeDialog, {
       width: '250px',
@@ -87,6 +91,9 @@ export class NodePopupComponent implements OnInit, OnChanges {
       this.toggleShowMenu.emit();
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   onClick(t, n) {

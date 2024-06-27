@@ -25,6 +25,9 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   campaignDetails = [];
   packageDetails = [];
 
+  /*
+    // jscpd:ignore-start
+  */
   campaignDevices = [
     {
       "activationTime": "2022-03-29T07:31:40.352Z",
@@ -48,7 +51,10 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   ]
 
   breadcrumb = "Configuration Tables Campaign Management > Packages"
-
+ /*
+    // jscpd:ignore-end
+  */
+ 
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Campaign'],

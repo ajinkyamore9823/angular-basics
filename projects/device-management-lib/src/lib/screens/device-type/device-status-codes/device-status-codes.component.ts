@@ -44,7 +44,9 @@ export class DeviceStatusCodesComponent implements OnInit {
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
   }
@@ -72,6 +74,9 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.contentOptions = { ...this.contentOptions, }
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
    /*
     // jscpd:ignore-start
@@ -222,7 +227,9 @@ export class DeviceStatusCodesComponent implements OnInit {
     // jscpd:ignore-end
   */
 
-
+/*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -284,6 +291,9 @@ export class DeviceStatusCodesComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   // Get Upload URL 

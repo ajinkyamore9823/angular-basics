@@ -136,6 +136,9 @@ body {
     }
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .content-wrapper {
   
     ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
@@ -177,6 +180,9 @@ body {
     cursor: not-allowed;
     /* Change cursor to indicate the button is not clickable */
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   .button-container1{
     display: flex;

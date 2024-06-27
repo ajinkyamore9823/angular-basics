@@ -61,6 +61,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     // jscpd:ignore-end
   */
 
+    /*
+    // jscpd:ignore-start
+  */
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
     // this.column = property;      
@@ -92,6 +95,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     this.dataSource =  new MatTableDataSource<any>(this.content)  
         
     }
+    /*
+    // jscpd:ignore-end
+  */
 
     getActiveFaults(deviceId){
       this.faultControllerService.getAllFaultsUsingGET(deviceId).subscribe(

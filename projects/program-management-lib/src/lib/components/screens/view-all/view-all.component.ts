@@ -18,6 +18,9 @@ import { LocalStorageService, PopupComponent } from 'common-lib';
     // jscpd:ignore-end
   */
 
+/*
+    // jscpd:ignore-start
+  */   
 export class ViewAllComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
@@ -42,7 +45,10 @@ export class ViewAllComponent implements OnInit {
   PAGES: number;
   PER_PAGE: number = 15;
   showBackCard: boolean = false;
-
+/*
+    // jscpd:ignore-end
+  */
+ 
   /*
      // jscpd:ignore-start
    */

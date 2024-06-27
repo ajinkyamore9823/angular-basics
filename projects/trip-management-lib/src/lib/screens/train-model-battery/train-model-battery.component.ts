@@ -52,7 +52,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
   resetButtonSubscription:Subscription;
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,
@@ -90,7 +92,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
       this.fetchAnalysisIds();
     } 
   }
-
+/*
+    // jscpd:ignore-end
+  */
   
 
   

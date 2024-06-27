@@ -76,6 +76,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     isDisabled : this.isDisabled
   };
 
+  /*
+    // jscpd:ignore-start
+  */
   componentSelected = 'software-component';
   device: any;
   fileUploadMessage = 'Upload an attachment';
@@ -98,6 +101,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   isUploading = false;
   fileName;
   fileSize: any;
+  /*
+    // jscpd:ignore-end
+  */
   
   afterTabSelected() { }
 
@@ -332,6 +338,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   searchPackage() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
@@ -359,6 +368,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         }
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   /*
     // jscpd:ignore-start

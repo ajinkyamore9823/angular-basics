@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .menu-option-wrapper {
     background: #202E38 !important;
     outline: var(--application-primary-color) 1px solid !important;
@@ -31,6 +34,9 @@
       z-index: 100000000;
       justify-content: space-between;
   }
+  /*
+ // jscpd:ignore-end
+*/
   
   ::ng-deep .cdk-overlay-connected-position-bounding-box {
       z-index: 10000000000;

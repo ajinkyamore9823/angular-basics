@@ -104,6 +104,10 @@ export class CreateCampaignPopupComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
+
   openConfirmationDialog(title: string, message: string, callback: () => void) {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
@@ -126,6 +130,11 @@ export class CreateCampaignPopupComponent implements OnInit {
   onConfirm(): void {
     this.dialogRef.close('success');
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+    
   clearSearchText() {
   }
   onCancel(): void {

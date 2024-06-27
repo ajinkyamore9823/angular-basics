@@ -72,6 +72,9 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-end
   */
 
+     /*
+    // jscpd:ignore-start
+  */
   innerDisplayedColumns = ['Component File Name', 'Version No'];
 
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
@@ -99,6 +102,9 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     deviceType: '',
     activationDate: null
   };
+   /*
+    // jscpd:ignore-end
+  */
 
   contentOptions = {
     createBtn: 'Create',

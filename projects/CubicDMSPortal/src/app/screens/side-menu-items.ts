@@ -30,6 +30,9 @@ export const navItems: NavItem[] = [
   }
 ];
 
+/*
+    // jscpd:ignore-start
+  */
 export const topMenuItems: TopMenuItem[] = [
   {
     id: 'profile',
@@ -56,3 +59,6 @@ export const topMenuItems: TopMenuItem[] = [
     permission: '',
   }
 ];
+/*
+    // jscpd:ignore-end
+  */

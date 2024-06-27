@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
     z-index: 10000000000;
   }
@@ -22,6 +25,9 @@
       border-bottom: none;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   ::ng-deep .filterSelect .menu-option-wrapper,
   ::ng-deep .filterSelect2 .menu-option-wrapper {

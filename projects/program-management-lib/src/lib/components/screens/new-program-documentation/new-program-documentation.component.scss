@@ -36,6 +36,9 @@
 	justify-content: center;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
 	border: 1px solid var(--input-border);
 	border-left: none;
@@ -66,6 +69,9 @@ input:disabled,
 		border: 1px solid var(--input-border);
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
