@@ -1,5 +1,5 @@
 :root {
-  --application-primary-color: #C1D82F;
+  --application-primary-color: #C1D82F; // #3CBD7A
   --application-background-color-layer-1: #16191C;
   --application-background-color-layer-2: #1f2327;
   --application-background-color-layer-3: #212c38;
@@ -15,9 +15,9 @@
   --application-table-content-text-color: #fff;
 
   // primary buttons colors
-  --primary-button-background: #2695DF;
+  --primary-button-background: #2695DF; //#3CBD7A
   --primary-button-text-color: #FFFFFF;
-  --primary-button-border-color: #2695DF;
+  --primary-button-border-color: #2695DF; //#3CBD7A
  
   // disabled btn
   --primary-disabled-button-background: #cccccc;
@@ -65,8 +65,11 @@
   // application header color
   --application-header-background : #000 ; 
   --application-header-text-color : #FFFFFF ; 
-  --application-sidenav-active-menu-background: #2a2b2d; 
-  --application-sidenav-open-collapseable-menu-background: #606060;
+
+  // sidebar colors
+  --application-sidenav-background-color: #16191C;// #606060
+  --application-sidenav-active-menu-background: #2a2b2d; // #343e39
+  --application-sidenav-open-collapseable-menu-background: #606060; //#3CBD7A
   --application-sidenav-menu-text-color: #fff; 
   --application-sidenav-submenu-text-color: #fff; 
 
