@@ -65,18 +65,16 @@
   }
 
   .change-btn {
-    height: 50px;
+    height: 47px;
     width: 20px;
     font-size: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #b5b5b5;
-    border-radius: 4px;
+    border: 0;
     position: absolute;
-    top: 0;
+    // top: 1;
     z-index: 10;
-    background: white;
     cursor: pointer;
   }
 
@@ -87,17 +85,21 @@
   }
 
   .change-btn.prev {
-    left: 0;
+    left: 1px;
     background: #0A4A74;
     border-color: #03253B;
-    // border-radius: 8px 0 0 8px;
+    border-radius: 8px 0 0 8px;
   }
 
   .change-btn.next {
-    right: 0;
+    right: 1px;
     background: #0A4A74;
     border-color: #03253B;
-    // border-radius: 0px 8px 8px 0px;
+    border-radius: 0px 8px 8px 0px;
+  }
+
+  .arr-m-b-4{
+    margin-bottom: 4px;
   }
 
   LI {

@@ -277,7 +277,7 @@ body {
 
 .ngb-popover-class {
   .popover {
-    border: 1px solid #FFD600;
+    border: 1px solid var(--application-primary-color);
   }
 
   .popover-body div {

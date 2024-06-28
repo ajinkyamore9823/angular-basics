@@ -34,6 +34,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions: [UserAuthority.ROLE.CREATE_ROLE, UserAuthority.ROLE.CREATE_ROLE],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
   };
 
   selectedCustomerSubscription: Subscription;

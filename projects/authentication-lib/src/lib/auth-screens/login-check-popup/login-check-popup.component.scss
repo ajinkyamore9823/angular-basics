@@ -55,8 +55,8 @@
     // jscpd:ignore-start
  */
 .roles-select-wrapper {
-  border: 1px solid #2695DF;
-  box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 8px;
   display: block;
   border-radius: 8px;
