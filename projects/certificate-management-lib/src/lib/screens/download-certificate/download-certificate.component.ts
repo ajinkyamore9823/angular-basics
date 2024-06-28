@@ -15,29 +15,24 @@ export class DownloadCertificateComponent implements OnInit {
     tabs: ['Get Certificate']
   };
   activeSlide = 'Get Certificate';
-  certificateOption = ['Root' , 'Intermediate', 'Default'];
-  selectedCertType: any ;
-  selectedCerName: any ;
-  isDisabled=true
+  certificateOption = ['Root', 'Intermediate', 'Default'];
+  selectedCertType: any;
+  selectedCerName: any;
+  isDisabled = true
   contentOptions = {
-    
     tab: ['Get Certificate'],
   };
-  downloadCertificateForm:FormGroup;
-  certificateNameOption=[];
-  certName:any;
+  downloadCertificateForm: FormGroup;
+  certificateNameOption = [];
+  certName: any;
   selectedCustomerSubscription: Subscription;
   constructor(
     private intercom: IntercomService,
     private certificateService: CertificateControllerService) { }
 
   ngOnInit(): void {
-    this.downloadCertificateForm = new FormGroup({
-
-    })
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-   
-    });
+    this.downloadCertificateForm = new FormGroup({})
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {});
   }
 
   getCertificateName() {

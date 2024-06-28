@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DownloadCertificateComponent } from './download-certificate.component';
+import { IntercomService } from 'common-lib';
+import { of } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { CertificateControllerService } from 'api-lib';
 
 describe('DownloadCertificateComponent', () => {
   let component: DownloadCertificateComponent;
@@ -8,7 +12,17 @@ describe('DownloadCertificateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DownloadCertificateComponent ]
+      declarations: [ DownloadCertificateComponent ],
+      providers: [ MatSnackBar,
+        { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
+        {
+          provide: CertificateControllerService,
+          useValue: {
+            fetchCertificateNamesUsingGET: jasmine.createSpy().and.returnValue(of([])),
+            downloadCertificateByNameUsingGET: jasmine.createSpy().and.returnValue(of([])),
+          },
+        },
+      ]
     })
     .compileComponents();
   });

@@ -1,14 +1,35 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DefaultCertificateComponent } from './default-certificate.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ErrorHandlingService, IntercomService, SnackBarService } from 'common-lib';
+import { of } from 'rxjs';
+import { CertificateControllerService } from 'api-lib';
+import { OverlayModule } from '@angular/cdk/overlay';
 
 describe('DefaultCertificateComponent', () => {
   let component: DefaultCertificateComponent;
   let fixture: ComponentFixture<DefaultCertificateComponent>;
 
   beforeEach(async () => {
+    const errorHandlingServiceStub = () => ({
+      getErrorMsgsForFields: (string) => ({}),
+    });
     await TestBed.configureTestingModule({
-      declarations: [ DefaultCertificateComponent ]
+      declarations: [ DefaultCertificateComponent ],
+      providers: [
+        MatSnackBar,SnackBarService,OverlayModule,
+        { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
+        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        {
+          provide: CertificateControllerService,
+          useValue: {
+            fetchCertificateNamesUsingGET: jasmine.createSpy().and.returnValue(of([])),
+            downloadCertificateByNameUsingGET: jasmine.createSpy().and.returnValue(of([])),
+            defaultCertificateUsingPOST: jasmine.createSpy().and.returnValue(of([])),
+          },
+        },
+      ]
     })
     .compileComponents();
   });
