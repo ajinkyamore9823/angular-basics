@@ -11,7 +11,6 @@ import { Address } from 'cluster';
 import { event } from 'jquery';
 @Component({
   selector: 'lib-config-table',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './config-table.component.html',
   styleUrls: ['./config-table.component.scss'],
   animations: [
@@ -93,10 +92,9 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   ngOnInit(): void {
+ console.log(this.forSoftware);
  
-    console.log('dataSourceChecklines:', this.dataSource);
     this.process(this.dataSource);
-    console.log("datasource&&&&&&&&&&", this.dataSource);
     if (typeof this.openedElement === 'number') {
       this.expandedElement = -1; // this.openedElement; // parseInt(this.openedElement, 0);
       this.fontStyleBold = 'font-weight: bold';
@@ -186,15 +184,11 @@ onResumeClicked(element: any): void {
     }
     if (element && element?.children2?.length > 0) {
       if (this.expandedElement == index) {
-        this.expandedElement = null;
+        this.expandedElement = -1;
       } else {
         this.expandedElement = index;
       }
-    }
-    console.log("shshs",element.children)
-    console.log("expanssssas", this.expandedElement);
-    console.log("expanssssas", element);
-   
+    }   
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
  
@@ -224,7 +218,7 @@ onResumeClicked(element: any): void {
     this.process(this.dataSource);
     //}
     if (typeof this.openedElement === 'number') {
-      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
+      // this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
 
@@ -265,12 +259,9 @@ onResumeClicked(element: any): void {
           .filter(column => column !== null);
       }
 
-      console.log("checkkk",data[0])
       if (data[0]?.children?.length > 0) {
        
-        console.log("testingggg",data[0].children.length >0)
         this.innerDisplayedColumns = Object.keys(data[0]?.children[0]);
-        console.log("testinggggafter",data[0]?.children);
        
         this.changeDetectorRef.detectChanges()
       }
@@ -279,10 +270,6 @@ onResumeClicked(element: any): void {
       this.displayedColumns = labels;
      
     }
-   
-    console.log("checkkkkkkkkk", this.displayedColumns);
-    console.log("checkkkkkkkkk1", this.innerDisplayedColumns);
-    console.log("checkkkkkkkkk2", this.innerDisplayedColumns2);
     return data;
   }
 

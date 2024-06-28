@@ -2,7 +2,6 @@
 
 @import "../../popup3.scss" ;
 
-@import "../../../../../../user-management-lib/src/lib/popups/selection-popup2.scss" ;
 // .x-icon-wrapper {
 //   display: flex;
 //   align-items: center;
@@ -101,26 +100,6 @@
 // }
 
 
-// ::ng-deep .mat-radio-outer-circle{
-//     border: 1px solid var(--border) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle{
-//     border: 1px solid var(--yellow) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-//     background-color: var(--yellow) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-//     background-color: var(--yellow) !important;
-// }
-
-// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle, .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple), .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple, .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple{
-//     background-color: var(--yellow) !important;
-// }
-
 // .roles-select-footer{
 //   padding: 1em;
 //   display: flex;
@@ -130,7 +109,7 @@
 // }
 
 // ::ng-deep app-button .app-btn{
-//   font-family: 'Helvetica Neue Medium' !important;
+//   font-family: var(--application-primary-font-medium) !important;
 //     width: 66px;
 //     padding: 10px;
 //     background: var(--secondary-button-background);
@@ -140,14 +119,14 @@
 .popup-outer-container{
   color: white;
   .popup-label{
-    margin-left: 8px;font-weight: bolder;
+    margin-left: 8px;
+    font-weight: bolder;
   }
   .roles-select-body{
     color: white;
     .confirmation-text{
-      font-family: 'Roboto';
+      font-family: var(--application-primary-font-medium);
       font-style: normal;
-      font-weight: 500;
       font-size: 16px;
       line-height: 19px;
       color: #FFFFFF;

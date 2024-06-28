@@ -100,7 +100,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
      
 
     });
-
+    
+    this.queueName = "DO_NOT_BIND_QUEUE@KPIT.COM";
+    this.emailId = "DO_NOT_BIND_QUEUE@KPIT.COM";
     this.rxStompService.configure(myRxStompConfig);
     this.rxStompService.activate();
     this.intercom.setSelectedModule("software-mgmt");

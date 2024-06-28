@@ -117,7 +117,6 @@
 }
 .card-text {
     color: #546271;
-    // font-family: Roboto;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
@@ -132,7 +131,6 @@
     background-color: #3F51B5;
 
     color: #FFFFFF;
-    // font-family: Roboto;
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
@@ -289,7 +287,6 @@
     background-color: var(--primary-button-background);
 
     color: var(--primary-button-text-color);
-    // font-family: Roboto;
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0;
@@ -331,8 +328,7 @@
 /// Vertical progress bar css
 
 .history-tl-container{
-    font-family: "Roboto",sans-serif;
-  // width:50%;
+  font-family:var(--application-primary-font-regular);
   margin:auto;
   display:block;
   position:relative;
@@ -374,7 +370,6 @@
 ul.tl li .item-title{
     height: 16px;
     color: #546271;
-//    font-family: Roboto;
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;

@@ -44,6 +44,8 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions: [UserAuthority.ROLE.UPDATE_ROLE, UserAuthority.ROLE.UPDATE_ROLE],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
   };
 
   cancleClicked() {
@@ -60,7 +62,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     private router: Router) {
 
     this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      roleInput: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^\S(.*\S)?$/)), Validators.maxLength(50), Validators.minLength(3)]),
       selectedDashboardForm: new FormControl(null, Validators.required),
       selectedRoleInput: new FormControl(null)
     });
@@ -71,11 +73,18 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     this.tab = e;
   }
 
-  createRole() {
-
+  validate() {
     if (!this.newRoleForm.valid) {
       this.newRoleForm.markAllAsTouched();
-      this.intercom.showToaster('Please fill missing details', `Please fill information for Role Name `, TOASTER_TYPES.ERROR);
+      return false
+    }
+    return true;
+  }
+
+  createRole() {
+
+    if (!this.validate()) {
+      this.intercom.showToaster('Please fill missing details', `Please fill all required information `, TOASTER_TYPES.ERROR);
       return;
     }
 

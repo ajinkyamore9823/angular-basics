@@ -52,15 +52,15 @@
 
             <mat-sidenav-content class="wd-100">
 
-
+              <div class="kamp-mat-table">
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell class="mt-cell" *matCellDef="let element"
+                  <mat-cell *matCellDef="let element"
                     (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}">
                     <div class="row-container-2">{{
                       element[displayedColumns[0]] }}</div>
@@ -68,24 +68,24 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element"  class="pl-1">
+                  <mat-cell *matCellDef="let element">
                     <div class="row-container-2" > {{
                       element[displayedColumns[1]] }} </div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div class="w-55">
-                      <div class="row-container-3">
+                      <div class="row-container-2">
                         <span class="span-3" 
                           title="{{element[displayedColumns[2]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[2]]
                           | date : 'MMM d, y, h:mm:ss a'}}</span>
@@ -105,7 +105,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
@@ -117,24 +117,24 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ displayedColumns[4] | uppercase}} &nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="mt-cell-cs" >
+                  <mat-cell *matCellDef="let element">
                       <mat-icon class="mt-t-1" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
                       <mat-icon class="icon-cl"  (click)="downloadPackage(element);">download</mat-icon>
                   </mat-cell>
                 </ng-container>
 
 
-                <mat-header-row *matHeaderRowDef="displayedColumns" class="mt-hdr-r">
+                <mat-header-row *matHeaderRowDef="displayedColumns">
                 </mat-header-row>
-                <mat-row class="row-details row-details-1" *matRowDef="let row; columns: displayedColumns;"  
+                <mat-row *matRowDef="let row; columns: displayedColumns;"  
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
               </mat-table>
 
-
+            </div>
             </mat-sidenav-content>
           </mat-sidenav-container>
 

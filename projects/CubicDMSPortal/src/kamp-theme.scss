@@ -67,8 +67,7 @@
   }
 
   .text-span {
-    font-family: "Work Sans";
-    font-weight: 400;
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -82,13 +81,17 @@
   }
 }
 
+.driver-dropdown-for-route{
+  min-width: 100% !important;
+}
+
 //driver dropdown with search
 .dropdown-with-search {
   background: #202B37;
-  padding: 12px 0 !important;
+  padding: 0 ;
   border: 1px solid var(--application-primary-color) !important;
   border-radius: 8px;
-  min-width: 100% !important;
+  // min-width: 100% !important;
   width: auto;
   margin: 0;
   max-height: 340px !important;
@@ -101,7 +104,7 @@
     padding: 10px 12px;
     align-items: center;
     height: 48px;
-    margin: 0 20px 15px 20px;
+    margin: 15px 20px 15px 20px;
 
     .search-icon {
       height: 16px;
@@ -184,14 +187,14 @@
 }
 
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class-new-role {
-  margin-top: 0px;
+  margin-top: -10px;
   margin-left: 7px;
 }
 
 
 
 .filter-dropdown-form-field {
-  border: 1px solid #546271;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   padding: 10px;
   color: white;
@@ -200,6 +203,10 @@
   align-items: center !important;
   width: 100%;
 
+
+  .mat-form-field-label-wrapper{
+    top: -1.1em;
+  }
 
   .mat-form-field-wrapper {
     width: 100%;
@@ -215,7 +222,6 @@
 
   &.mat-form-field-invalid {
     border-color: var(--bs-form-invalid-border-color);
-    ;
   }
 
   .mat-form-field-wrapper {
@@ -235,12 +241,12 @@
 }
 
 input::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
 textarea::placeholder {
-  color: #546271 !important;
+  color: var(--input-placeholder-color) !important;
   opacity: 1;
 }
 
@@ -571,13 +577,18 @@ textarea::placeholder {
   width: 40px;
 }
 
+.material-select-placeholder{
+  color: var(--input-placeholder-color) !important;
+  font-size: 16px;
+}
+
 
 
 // kamp inputs
 .kamp-input-box {
   display: flex;
   flex-direction: column;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   gap: 5px;
 
   .kamp-input-label {
@@ -697,13 +708,18 @@ textarea::placeholder {
   margin: 0px;
   background-color: #202E38;
   color: var(--input-text-color);
-  border: 1px solid #C1D82F;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
   top: 48px;
   max-width: 300px;
   max-height: 500px;
   overflow: auto;
+  padding: 0;
+
+  .mat-option:last-child{
+    border-bottom:0;
+  }
 
   .mat-option {
     padding: 12px 20px;
@@ -730,7 +746,7 @@ textarea::placeholder {
   }
 
   .mat-option.mat-active {
-    background-color: #2F404C;
+    background-color: #2F404C !important;
   }
 }
 
@@ -752,6 +768,7 @@ textarea::placeholder {
   border-radius: 8px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+  height: 48px !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -767,9 +784,8 @@ textarea::placeholder {
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
   color: #FFF;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-medium);
   font-size: 14px;
-  font-weight: bold;
   text-transform: uppercase;
   opacity: 0.5;
 }
@@ -878,7 +894,7 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 
 .mat-checkbox-label {
   font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 input[type=checkbox]:checked {
@@ -933,7 +949,7 @@ input[type=checkbox]:checked {
 }
 
 .popover {
-  border: 1px solid #ffd600;
+  border: 1px solid var(--application-primary-color);
 }
 
 ngb-popover-window {
@@ -979,17 +995,8 @@ ngb-popover-window {
 
 // kapm mat table starts here
 .kamp-mat-table {
-  .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
-  }
-
-  .row-details {
-    height: 44px;
-
-    &:hover {
-      background: rgba(183, 226, 255, 0.1);
-    }
-  }
+  padding: 1em 1em;
+  
 
   table {
     width: 100%;
@@ -1017,21 +1024,24 @@ ngb-popover-window {
     width: 100%;
   }
 
-  .mat-hdr-c-1 {
-    padding: 0 1em;
+  .mat-header-cell {
+    padding-left: 1em;
     color: var(--application-table-header-text-color);
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: .42px;
     line-height: 15px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    font-family: var(--application-primary-font-medium);
   }
 
-  .mt-cell {
-    cursor: pointer;
+  .mat-cell {
     padding-left: 1em !important;
+    font-size: 16px;
   }
 
   .row-container-2 {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -1045,29 +1055,88 @@ ngb-popover-window {
     width: 23.23px;
   }
 
-
-  .row-details-1 {
-    padding: 0 1em;
-    font-family: 'Helvetica Neue';
-    font-size: 16px;
-  }
-
-
   mat-header-row,
   mat-footer-row {
-    margin: 1em;
+    // margin: 1em;
     border-bottom: none;
     font-size: 18px;
     border-radius: 12px;
     // min-height: 36px !important;
     background: var(--application-table-header-background) !important;
     color: var(--application-table-header-text-color);
+    padding: 0 1em;
+    min-height: 48px !important;
   }
 
   .mat-row {
-    border-bottom: 1px solid rgba(109, 110, 112, .4) !important;
-    margin: 0 1em;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+    font-size: 16px;
+    // cursor: pointer;
+    height: 44px;
+    padding: 0 1em;
+
+    &:hover {
+      background: rgba(183, 226, 255, 0.1);
+    }
+  }
+
+  .having-child, .example-detail-row{
+    padding-top: 5px;
+    height: auto !important;
+
+    .mat-column-expandedDetail{
+      background-color: rgba(41, 61, 74, 0.46);
+    }
+
+    .mat-row{
+      height: auto !important;
+    }
+
+    .mat-header-row{
+      background-color: rgba(156, 211, 250, 0.3) !important;
+    }
   }
 }
 
 // kamp mat table ends here
+
+
+
+// Kamp radio button
+.mat-radio-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  width: 24px !important;
+
+  .mat-radio-outer-circle {
+    top: unset !important;
+    height: 24px !important;
+    width: 24px !important;
+    border: 2px solid #FFF !important;
+  }
+
+  .mat-radio-inner-circle {
+    position: static !important;
+  }
+}
+
+.mat-radio-label-content {
+  line-height: 24px !important;
+  color: var(--primary-button-text-color);
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: var(--application-primary-color) 2px solid !important;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: var(--application-primary-color) !important;
+}
+
+
+//mat flat button css
+.mat-flat-button{
+  min-width: 140px !important;
+}

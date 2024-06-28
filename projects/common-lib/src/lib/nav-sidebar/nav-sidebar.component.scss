@@ -7,7 +7,7 @@
 .nav-sidebar {
   width: 67px;
   // max-width: 67px;
-  background-color: var(--application-background-color-layer-1);
+  background-color: var(--application-sidenav-background-color);
   height: 100%;
   // width: 100%;
   color: var(--white);
@@ -63,9 +63,9 @@
 ::ng-deep .mat-tooltip {
   border: var(--application-primary-color) 1px solid;
   border-radius: 4px;
-  background-color: var(--application-background-color-layer-1);
+  background-color: var(--application-sidenav-background-color);
   font-size: 18px;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   max-width: 500px !important;
 }
 
@@ -99,7 +99,7 @@ a:hover {
   }
 
   .sidebar-close-btn {
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     font-size: 15px;
     font-size: 17px;
     display: inline-block;
@@ -146,9 +146,8 @@ a:hover {
       display: block;
       padding-left: 55px;
       padding-right: 10px;
-      font-family: "Work Sans";
+      font-family: var(--application-primary-font-regular);
       font-size: 15px;
-      font-weight: 400;
 
       div {
         padding: 10px 10px;
@@ -201,9 +200,8 @@ a:hover {
     padding: 20px 21px;
     height: 60px;
     position: relative;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
-    font-weight: 500;
 
     .active-menu {
       background-color: var(--application-primary-color);
@@ -252,7 +250,7 @@ a:hover {
   }
 
   ::ng-deep .mat-drawer-inner-container {
-    background-color: var(--application-background-color-layer-1);
+    background-color: var(--application-sidenav-background-color);
     color: var(--application-sidenav-submenu-text-color);
     min-width: 67px;
     overflow-y: auto !important;
@@ -309,7 +307,7 @@ a:hover {
 
   .sub-menu-style {
     width: 300px;
-    background-color: var(--application-background-color-layer-1);
+    background-color: var(--application-sidenav-background-color);
     border: 0.3px solid var(--application-primary-color);
     z-index: 1000000;
     text-align: left;

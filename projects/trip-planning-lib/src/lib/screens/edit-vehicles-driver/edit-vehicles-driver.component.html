@@ -34,7 +34,7 @@
                         to a single selection
                       </span>
                         <mat-form-field class="filter-dropdown-form-field">
-                          <mat-select panelClass="dropdown-with-search filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
+                          <mat-select panelClass="dropdown-with-search driver-dropdown-for-route filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
     
                             <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
                               <div class="filter-dropdown-options">
@@ -229,7 +229,7 @@
                                     <mat-form-field class="driver-dropdown-form-field">
                                         <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
                                             (selectionChange)="onDriverSelect($event,row)"
-                                            panelClass="dropdown-with-search" #singleSelect [value]="getValue(row)"
+                                            panelClass="dropdown-with-search driver-dropdown-for-route" #singleSelect [value]="getValue(row)"
                                             (closed)="onCloseDriver()">
 
                                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
