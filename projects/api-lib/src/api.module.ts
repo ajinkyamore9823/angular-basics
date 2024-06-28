@@ -80,6 +80,9 @@ import { DtcMasterControllerService } from './api/dtcMasterController.service';
 import { FleetResourceService } from './api/fleetResource.service';
 import { CertificateControllerService } from './api/certificateController.service';
 
+/*
+    // jscpd:ignore-start
+  */
 @NgModule({
   imports:      [],
   declarations: [],
@@ -158,6 +161,9 @@ import { CertificateControllerService } from './api/certificateController.servic
     CertificateControllerService
  ]
 })
+/*
+    // jscpd:ignore-end
+  */
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
         return {

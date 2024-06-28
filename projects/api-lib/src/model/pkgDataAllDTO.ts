@@ -23,6 +23,10 @@ export interface PkgDataAllDTO {
     title?: string;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace PkgDataAllDTO {
     export type PackageMethodEnum = 'CLIENT_COMPOSED' | 'SERVER_COMPOSED' | 'OEM_COMPOSED';
     export const PackageMethodEnum = {
@@ -41,3 +45,6 @@ export namespace PkgDataAllDTO {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

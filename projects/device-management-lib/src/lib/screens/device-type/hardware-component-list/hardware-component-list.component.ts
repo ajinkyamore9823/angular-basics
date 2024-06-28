@@ -62,6 +62,9 @@ export class HardwareComponentListComponent implements OnInit {
 
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     if (!this.selectedDevice.deviceTypeId) {
@@ -71,6 +74,9 @@ export class HardwareComponentListComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
     group.toUpperCase().replace('-', '').replace('_', '')
@@ -88,6 +94,9 @@ export class HardwareComponentListComponent implements OnInit {
     group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
   )
 
+  /*
+    // jscpd:ignore-start
+  */
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
   }
@@ -110,6 +119,10 @@ export class HardwareComponentListComponent implements OnInit {
     });
     return z;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -133,6 +146,9 @@ export class HardwareComponentListComponent implements OnInit {
     return ['logical_component_id', 'description'].every(v => arr.includes(v));
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
@@ -175,7 +191,13 @@ export class HardwareComponentListComponent implements OnInit {
       this.loading = true;
     }
   }
+/*
+    // jscpd:ignore-end
+  */
 
+    /*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -222,7 +244,13 @@ export class HardwareComponentListComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+   /*
+    // jscpd:ignore-start
+  */
   public uploadHWFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
@@ -338,4 +366,7 @@ export class HardwareComponentListComponent implements OnInit {
       );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 }

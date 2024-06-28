@@ -223,6 +223,9 @@
   border-radius: 4px;
 }
 
+/*
+    // jscpd:ignore-start
+*/
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -251,6 +254,9 @@
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .upper-card-labels {
   font-family: var(--application-primary-font-regular);

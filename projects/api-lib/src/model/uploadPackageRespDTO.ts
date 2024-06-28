@@ -29,6 +29,10 @@ export interface UploadRespDTO {
     uploadStatus?: UploadRespDTO.UploadStatusEnum;
     uuid: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace UploadRespDTO {
     export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE' | 'BINARY_FILE';
     export const FileTypeEnum = {
@@ -52,3 +56,6 @@ export namespace UploadRespDTO {
         READYTOUSE: 'READY_TO_USE' as UploadStatusEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

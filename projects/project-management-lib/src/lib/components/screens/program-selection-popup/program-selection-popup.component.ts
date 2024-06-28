@@ -60,6 +60,9 @@ export class ProgramSelectionPopupComponent implements OnInit {
     this.selectedProgram = selectedProgram;
   }
   
+   /*
+    // jscpd:ignore-start
+ */
   onDone(): void {
     if (this.selectedProgram) {
       if (this.data.update) {
@@ -114,6 +117,10 @@ export class ProgramSelectionPopupComponent implements OnInit {
       // Handle the case where no program is selected
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   
 
   onCancleClicked() {

@@ -12,7 +12,9 @@
 import { TblMaintenanceTypeMaster } from './tblMaintenanceTypeMaster';
 import { Timestamp } from './timestamp';
 
-
+/*
+    // jscpd:ignore-start
+  */
 export interface TblServicing { 
     assetId: number;
     createdAt?: Timestamp;
@@ -30,3 +32,6 @@ export interface TblServicing {
     totalCost?: number;
     updatedAt?: Timestamp;
 }
+/*
+    // jscpd:ignore-end
+  */

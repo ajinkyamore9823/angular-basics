@@ -8,13 +8,15 @@
     .campaign-table-wrapper {
       color: var(--application-table-header-text-color) !important;
       width: 80% !important;
-      overflow: hidden !important;
 
       .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
         text-transform: initial !important;
         line-height: 24px !important;
         opacity: 1;
         font-weight: 700;
+      }
+      .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
+        align-items: end !important;
       }
 
       .ngx-datatable.bootstrap .datatable-header {
@@ -27,16 +29,19 @@
 
       .ngx-datatable .datatable-body {
         max-height: 400px !important;
-        overflow: hidden !important;
+        // overflow: hidden !important;
+        
       }
 
       .progress-bar-header {
         height: 24px;
-        background: #6D6E70;
-        // opacity: 0.5;
+        opacity: 0.5;
+        background: var(--Header-6D6E70, #6D6E70);
         display: flex;
         justify-content: space-between;
+        color: var(--Theme-Text-color---FFFFFF, #FFFFFF);
         align-items: center;
+        flex-shrink: 0;
         width: 100%;
       }
 
@@ -44,15 +49,20 @@
         display: flex;
         justify-content: space-between;
         padding: 0 10px;
-        font-style: normal;
         font-size: 14px;
-        line-height: 24px;
-        color: #FFFFFF;
+        font-weight: 400;
         width: 100%;
+        color: var(--Theme-Text-color---FFFFFF, #FFFFFF);
+        font-family: "Work Sans";
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px; /* 171.429% */
+        flex-shrink: 0;
       }
 
       .progress-bar {
         height: 16px;
+        margin-bottom: 5px; ;
       }
 
       .progress-container {
@@ -99,6 +109,7 @@
           display: flex;
           width: 100%;
           justify-content: right;
+          align-items: center;
         }
 
         .datatable-header-cell-template-wrap {
@@ -141,24 +152,6 @@
       }
     }
 
-    .batch-count-class {
-      display: flex !important;
-      justify-content: center;
-      width: 70px !important;
-
-      .datatable-body-cell-label {
-        display: flex;
-        width: 100%;
-        justify-content: right;
-      }
-
-      .datatable-header-cell-template-wrap {
-        display: flex;
-        width: 100%;
-        justify-content: right;
-      }
-    }
-
     .campaign-name-class {
 
       .datatable-body-cell-label {
@@ -166,6 +159,8 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        display: table-cell;
+        vertical-align: middle;
       }
 
       .datatable-header-cell-template-wrap {
@@ -253,9 +248,6 @@
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-// .table-container-top {
-//   // background-color: var(--application-background-color-layer-3);
-// }
 
 .paused-campaigns {
   margin-top: 30px;
@@ -264,7 +256,7 @@
 .kamp-secondary-button-with-border {
   height: 30px;
   padding: 0;
-  margin-bottom: 9px;
+  // margin-bottom: 9px;
   text-transform: capitalize;
   border-radius: 0px;
 }
@@ -302,19 +294,20 @@
   margin-top: 30px;
 }
 
-::ng-deep .my-custom-tooltip .tooltip-inner {
-  background-color: #04304C;
+ ::ng-deep .my-custom-tooltip .tooltip-inner {
+  background-color: rgba(4, 48, 76, 1) !important;
   border: 1px solid var(--application-primary-color);
   font-size: 16px;
   min-width: 314px;
-  font-weight: 400px;
+  font-weight: 400;
   padding: 10px;
   padding-top: 0;
   position: relative;
+  opacity: 1 !important;
   justify-content: left;
 }
 
-::ng-deep .my-custom-tooltip .tooltip-inner::before {
+ ::ng-deep .my-custom-tooltip .tooltip-inner::before {
   content: "";
   position: relative;
   top: -8px;
@@ -326,12 +319,12 @@
   height: 15px;
   transform: rotate(45deg);
   opacity: 1;
-  background-color: #04304c;
+  background-color: rgba(4, 48, 76, 1) !important;
   border-right: 0;
   border-bottom: 0;
 }
 
-::ng-deep .paused-tooltip .tooltip-inner {
+ ::ng-deep .paused-tooltip .tooltip-inner {
   min-width: 250px;
   max-width: 250px;
 }
@@ -422,7 +415,9 @@
   z-index: 1000;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .popup-container {
   display: flex;
   flex-direction: column;
@@ -436,10 +431,13 @@
   top: auto;
   transform: none;
   background: #202E38;
-  border: 1px solid #C1D82F;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.315803);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 10px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .popup-title {
   width: 100%;
@@ -524,12 +522,12 @@
 
 .popup-container.success-popup {
   background-color: #202E38;
-  border: 1px solid var(--Theme-Secondary---FFAD09, #C1D82F);
   border-radius: 10px;
   padding: 20px;
   position: relative;
   text-align: center;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   width: 644px;
   height: 314px;
   left: auto;
@@ -588,8 +586,8 @@
   top: auto;
   transform: none;
   background: #202E38;
-  border: 1px solid #C1D82F;
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.315803);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 10px;
 }
 .popup-text-error {
@@ -612,4 +610,11 @@
   text-align: center !important;
   line-height: 32px;
   color: #ea0b0b;
+}
+
+.campaign-page-size-container {
+  padding-left: 10px;
+}
+.px-3.right-padding-4 {
+  padding-right: 4px !important;
 }

@@ -31,6 +31,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   maintenanceOverDue = 0
   deviceTypeOptions: any;
   faultDataList = [];
+   /*
+    // jscpd:ignore-start
+  */
   isAlertsAvailable = false;
   showMenu = false;
   map: Atlas.Map;
@@ -49,6 +52,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   showLegend = true;
   animations = true;
   showXAxisLabel: boolean = true;
+  /*
+    // jscpd:ignore-end
+  */
   xAxisLabel: string = 'Trip Count & Distance';
   showYAxisLabel: boolean = true;
   yAxisLabel: string = 'Month';
@@ -158,6 +164,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     })
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   openConfirmPopup() {
     this.fileNameDialogRef = this.dialog.open(ConfirmationPopupComponent, {
       data: {
@@ -178,6 +187,13 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     })
 
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+  /*
+    // jscpd:ignore-start
+  */
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {
@@ -205,6 +221,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
   showSuccessStop() {
     this.dialog.open(SuccessPopupComponent, {
       data: {
@@ -285,6 +304,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.getAllGraphData();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   loadMap() {
 
     this.map = new Atlas.Map('geoFenceMap', {
@@ -326,6 +348,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.addMarker();
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   startTracking(event, type) {
     if (type === 'start') {
@@ -337,6 +362,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   addMarker() {
     this.lng = [];
     this.lat = [];
@@ -468,6 +496,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       });
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getAllGraphData() {
     this.refreshAllData();

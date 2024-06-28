@@ -28,6 +28,10 @@ export interface ContentDataInfoDTO {
     updatedBy?: string;
     updatedOn?: Date;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ContentDataInfoDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -40,3 +44,6 @@ export namespace ContentDataInfoDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

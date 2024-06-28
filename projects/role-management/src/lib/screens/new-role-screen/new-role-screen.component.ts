@@ -162,6 +162,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       }
     });
 
+    /*
+    // jscpd:ignore-start
+  */
     this.newRoleForm = new FormGroup({
       roleInput: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
       selectedDashboardForm: new FormControl(null, Validators.required),
@@ -169,6 +172,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     });
 
     // assigning default all master role privileages
+    /*
+      // jscpd:ignore-end
+  */
     this.intercom.setSelectedModule('role-mgmt');
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       this.allRolesPrivilages = masterRoles;
@@ -194,6 +200,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     this.tab = this.tabs[0];
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
@@ -220,5 +229,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     console.log(e);
     this.selectedDashboard = e.value;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

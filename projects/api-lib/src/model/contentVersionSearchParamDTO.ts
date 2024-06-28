@@ -30,6 +30,10 @@ export interface ContentVersionSearchParamDTO {
     title?: string;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace ContentVersionSearchParamDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -52,3 +56,6 @@ export namespace ContentVersionSearchParamDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

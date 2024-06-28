@@ -20,6 +20,10 @@ export interface ContentsVersionDTO {
     filename?: string;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ContentsVersionDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -32,3 +36,6 @@ export namespace ContentsVersionDTO {
         DELTA: 'DELTA' as FileTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

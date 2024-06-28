@@ -7,7 +7,7 @@
 .nav-sidebar {
   width: 67px;
   // max-width: 67px;
-  background-color: var(--application-background-color-layer-1);
+  background-color: var(--application-sidenav-background-color);
   height: 100%;
   // width: 100%;
   color: var(--white);
@@ -63,7 +63,7 @@
 ::ng-deep .mat-tooltip {
   border: var(--application-primary-color) 1px solid;
   border-radius: 4px;
-  background-color: var(--application-background-color-layer-1);
+  background-color: var(--application-sidenav-background-color);
   font-size: 18px;
   font-family: var(--application-primary-font-medium);
   max-width: 500px !important;
@@ -250,7 +250,7 @@ a:hover {
   }
 
   ::ng-deep .mat-drawer-inner-container {
-    background-color: var(--application-background-color-layer-1);
+    background-color: var(--application-sidenav-background-color);
     color: var(--application-sidenav-submenu-text-color);
     min-width: 67px;
     overflow-y: auto !important;
@@ -307,7 +307,7 @@ a:hover {
 
   .sub-menu-style {
     width: 300px;
-    background-color: var(--application-background-color-layer-1);
+    background-color: var(--application-sidenav-background-color);
     border: 0.3px solid var(--application-primary-color);
     z-index: 1000000;
     text-align: left;

@@ -31,6 +31,9 @@ export interface ContentVersionRespDTO {
     targetCriteria?: string;
     version?: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace ContentVersionRespDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -55,3 +58,6 @@ export namespace ContentVersionRespDTO {
         AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

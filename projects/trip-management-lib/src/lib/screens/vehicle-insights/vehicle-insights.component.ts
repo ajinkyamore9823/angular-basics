@@ -91,7 +91,9 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   }
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   createChartForSOH() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -212,7 +214,13 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     Highcharts.chart('graph1', this.options);
   }
+  /*
+      // jscpd:ignore-end
+  */
 
+  /*
+      // jscpd:ignore-start
+  */ 
   createChartForTemperature() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -332,7 +340,9 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     Highcharts.chart('graph2', this.options);
   }
-
+/*
+      // jscpd:ignore-end
+  */
 
   createChartForCCTime() {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };

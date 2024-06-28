@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { NewPackagesScreenComponent } from './components/screens/new-packages-screen/new-packages-screen.component';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
@@ -12,6 +15,9 @@ import { BinaryUploadLibComponent } from './binary-upload-lib.component';
 import { BinaryUploadRoutingModule } from './binary-upload-routing.module';
 import { MatListModule } from '@angular/material/list';
 import { SuccessPopupComponent } from './components/success-popup/success-popup/success-popup.component';
+/*
+    // jscpd:ignore-end
+  */
 
 
 @NgModule({

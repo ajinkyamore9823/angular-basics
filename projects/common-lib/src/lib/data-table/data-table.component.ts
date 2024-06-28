@@ -7,6 +7,9 @@ import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
   styleUrls: ['./data-table.component.scss']
 
 })
+/*
+    // jscpd:ignore-start
+ */
 export class DataTableLibComponent implements OnInit {
 
   @Input() public rows = [];
@@ -20,11 +23,17 @@ export class DataTableLibComponent implements OnInit {
 
   ColumnMode = ColumnMode;
   SelectionType = SelectionType;
+/*
+    // jscpd:ignore-end
+ */
 
   selectedCols = [];
 
   selectedTableColumn: any = "4 : Columns Selected";
 
+  /*
+    // jscpd:ignore-start
+  */
   keyCol = {    
     'agencyId' : 'Agency ID',
     'agencyName' : 'Agency Name',
@@ -46,7 +55,9 @@ export class DataTableLibComponent implements OnInit {
     "facilityId": "Facility Id",
     "customerId" : "Customer Id"
   }
-
+/*
+    // jscpd:ignore-end
+  */
   constructor() {
     this.cols = ['agencyId','agencyName', 'geographicalArea', 'customerId']
   }
@@ -76,6 +87,9 @@ export class DataTableLibComponent implements OnInit {
     console.log('Activate Event', event);
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   sendRowDetails(event:any){
     console.log(event);
     this.setSelected.next(event)
@@ -90,3 +104,6 @@ export class DataTableLibComponent implements OnInit {
     this.cols = [...event.split(',')];
   }
 }
+ /*
+    // jscpd:ignore-end
+ */

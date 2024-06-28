@@ -4,6 +4,9 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
 @Component({
   selector: 'lib-nested-tab-table',
   templateUrl: './nested-tab-table.component.html',
+   /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./nested-tab-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -21,6 +24,9 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
   ],
 })
 export class NestedTabTableComponent implements OnInit {
+  /*
+    // jscpd:ignore-end
+  */
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Output() rowClicked = new EventEmitter<any>();

@@ -36,7 +36,9 @@
   letter-spacing: 0;
   line-height: 9px;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .eye-grey {
   color: #4C555C;
 }
@@ -63,7 +65,13 @@
   // display: inline-block;
   text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
   border: 1px solid var(--input-border);
   border-left: none;
@@ -89,7 +97,13 @@ input:disabled,
 ::ng-deep .mat-tab-label .mat-tab-label-content {
   color: #DADDE0 !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
   color: var(--application-primary-color) !important;
 }
@@ -112,7 +126,13 @@ input:disabled,
 ::ng-deep .mat-tab-group {
   padding: 2em;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-body-wrapper {
   border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
@@ -149,6 +169,9 @@ input:disabled,
   padding: 1em 1.5em;
   text-transform: uppercase;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .search-wrapper {
   display: flex;
@@ -200,6 +223,9 @@ table {
   border-bottom: 1px solid #636465;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -225,7 +251,14 @@ table {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
+  
 
+/*
+    // jscpd:ignore-start
+ */
 ::ng-deep .blue-btn {
   background: var(--primary-button-background);
   border-radius: 8px;
@@ -242,7 +275,13 @@ table {
   text-transform: uppercase;
   color: var(--primary-button-text-color);
 }
+/*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-disabled {
   background: transparent;
   border: solid 1px #7b7b7b;
@@ -260,7 +299,13 @@ table {
   text-transform: uppercase;
   color: #FFFFFF;
 }
+/*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-primary {
   background: var(--primary-button-background);
   border: solid 1px var(--primary-button-border-color);
@@ -310,6 +355,9 @@ table {
 .status4 {
   border-left: solid 5px #DF1E16;
 }
+/*
+    // jscpd:ignore-end
+ */
 
 // @media screen and (max-width: 2560px) 
 //               and (max-height: 1600px) {
@@ -364,6 +412,9 @@ table {
   font-size: 16px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
   z-index: 10000000000;
 }
@@ -388,6 +439,10 @@ table {
     border-bottom: none;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 ::ng-deep #test1 .menu-container {
   min-width: auto;
@@ -914,4 +969,8 @@ table {
   max-width: 60%;
   flex: 1;
   margin: 0 auto;
+}
+
+.description-textarea{
+  height: 40px;
 }

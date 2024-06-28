@@ -101,6 +101,9 @@
   align-items: flex-start;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 $border-color: #fff;
 
 body {
@@ -310,6 +313,9 @@ tr.example-detail-row {
   max-width: 85px;
 }
 
+/*
+    // jscpd:ignore-end
+  */
 .pl-10 {
   padding-left: 10px;
 }

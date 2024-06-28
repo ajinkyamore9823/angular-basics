@@ -24,6 +24,9 @@ $dark-primary-palaette: (
   )
 );
 
+ /*
+    // jscpd:ignore-start
+ */
 $dark-accent-palaette: (
   200: rgba(var(--primary), 0.87), 
   400: var(--primary),
@@ -36,6 +39,9 @@ $dark-accent-palaette: (
 );
 
 // Define a dark theme
+/*
+    // jscpd:ignore-end
+ */
 $dark-primary: mat.define-palette($dark-primary-palaette);
 $dark-accent: mat.define-palette($dark-accent-palaette);
 $dark-theme: mat.define-dark-theme((

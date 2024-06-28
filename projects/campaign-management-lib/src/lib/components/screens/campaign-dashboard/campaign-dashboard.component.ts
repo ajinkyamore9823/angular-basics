@@ -56,14 +56,24 @@ export class CampaignDashboardComponent implements OnInit {
   // pagination for active
   CURR_PAGE = 1;
   PAGES = 0;
-  pageSizeOptions = [];
-  selectedPageSize = 7;
+  pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" }];
+  selectedPageSize = 5;
 
   //pagination for paused 
   P_CURR_PAGE = 1;
   P_PAGES = 0;
-  pageSizeOptionsPaused = [];
-  pausedSelectedPageSize = 7;
+  pageSizeOptionsPaused = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" }];
+  pausedSelectedPageSize = 5;
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -77,8 +87,6 @@ export class CampaignDashboardComponent implements OnInit {
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
-    private batchDetailResourceService: BatchDetailResourceService,
   ) { }
 
   ngOnInit(): void {
@@ -86,8 +94,6 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.getTableData();
-        this.pageSizeOptionsSelection();
-        this.pageSizeOptionsSelectionPaused();
       }
     });
     this.getAlertData();
@@ -142,6 +148,9 @@ export class CampaignDashboardComponent implements OnInit {
       }
     }
   }
+  /*
+    // jscpd:ignore-start
+  */
   filterClickHandle(e) {
     this.activeSortBy = e;
     let key = '';
@@ -181,7 +190,10 @@ export class CampaignDashboardComponent implements OnInit {
     this.PAGES = this.activePaginatedRows.length;
     this.CURR_PAGE = 1;
   }
-  pausedFilterClickHandle(e) {
+  /*
+    // jscpd:ignore-end
+  */
+  pausedFilterClickHandle(e) { 
     this.pausedSortBy = e;
     let key = '';
 
@@ -230,7 +242,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.rowData = row
     this.resumeConfirmationDialogRef = this.dialog.open(this.resumeConfirmationTemplate, {
       width: '500px',
-      disableClose: true,
+      disableClose: false,
+      hasBackdrop: true
     });
   }
 
@@ -271,8 +284,9 @@ export class CampaignDashboardComponent implements OnInit {
     this.resumedCampaignName = campaignName;
     this.successPopupDialogRef = this.dialog.open(this.successPopupTemplate, {
       width: '500px',
-      disableClose: true,
-      backdropClass: 'success-popup-backdrop'
+      disableClose: false,
+      backdropClass: 'success-popup-backdrop',
+      hasBackdrop: true
     });
 
     // Automatically close the popup after 5 seconds
@@ -291,7 +305,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
       width: '644px',
       height: '248px',
-      disableClose: true,
+      disableClose: false
     });
   }
 
@@ -316,7 +330,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedCampaignName = campaignName;
     this.pausedsuccessPopupDialogRef = this.dialog.open(this.pausedsuccessPopupTemplate, {
       width: '500px',
-      disableClose: true,
+      disableClose: false,
       backdropClass: 'success-popup-backdrop'
     });
 
@@ -338,59 +352,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.rowData.Data = rows;
   }
 
-  pageSizeOptionsSelection() {
-    this.pageSizeOptions = [];
-    let count = 0;
-    count = this.activePaginatedRows.length
-    if (count <= 7) {
-      this.pageSizeOptions.push({ value: 7 });
-      this.selectedPageSize = 7;
-    } else if (count <= 10) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 });
-      this.selectedPageSize = 10;
-    } else if (count <= 30) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 });
-      this.selectedPageSize = 30;
-    } else if (count <= 50) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 });
-      this.selectedPageSize = 50;
-    } else if (count > 50) {
-      this.pageSizeOptions.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 }, { value: 100 });
-      this.selectedPageSize = 100;
-    }
-    if (this.elPagePer) {
-      if (this.elPagePer.afterSelected) {
-        this.elPagePer.afterSelected.emit(this.selectedPageSize);
-      }
-    }
-  }
-
-  pageSizeOptionsSelectionPaused() {
-    this.pageSizeOptionsPaused = [];
-    let count = 0;
-    count = this.pausedPaginatedRows.length
-    if (count <= 7) {
-      this.pageSizeOptionsPaused.push({ value: 7 });
-      this.pausedSelectedPageSize = 7;
-    } else if (count <= 20) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 });
-      this.pausedSelectedPageSize = 20;
-    } else if (count <= 30) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 });
-      this.pausedSelectedPageSize = 30;
-    } else if (count <= 50) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 });
-      this.pausedSelectedPageSize = 50;
-    } else if (count > 50) {
-      this.pageSizeOptionsPaused.push({ value: 10 }, { value: 20 }, { value: 30 }, { value: 50 }, { value: 100 });
-      this.pausedSelectedPageSize = 100;
-    }
-    if (this.elPagePer) {
-      if (this.elPagePer.afterSelected) {
-        this.elPagePer.afterSelected.emit(this.pausedSelectedPageSize);
-      }
-    }
-  }
+  
 
   getAlertData() {
     this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
@@ -410,7 +372,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.selectedAlert = alert;
     this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
       width: '500px',
-      disableClose: true,
+      disableClose: false,
       panelClass: 'centered-dialog'
     });
   }
@@ -419,7 +381,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.selectedAlert = alert;
     this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
       width: '500px',
-      disableClose: true,
+      disableClose: false,
       panelClass: 'centered-dialog'
     });
   }

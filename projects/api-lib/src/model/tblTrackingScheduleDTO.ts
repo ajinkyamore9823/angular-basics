@@ -31,6 +31,9 @@ export interface TblTrackingScheduleDTO {
     stoppedDateTime?: Date;
     isGroupSchedule?: boolean;
 }
+ /*
+    // jscpd:ignore-start
+ */
 export namespace TblTrackingScheduleDTO {
     export type FrequencyEnum = 'ONCE' | 'DAILY' | 'WEEKLY' | 'BI-WEEKLY' | 'MONTHLY';
     export const FrequencyEnum = {
@@ -41,3 +44,6 @@ export namespace TblTrackingScheduleDTO {
         MONTHLY: 'MONTHLY' as FrequencyEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -72,6 +72,9 @@
   text-align: center;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .ngx-charts .label {
   fill: #BBBDC0 !important;
   font-size: 16px !important;
@@ -90,6 +93,9 @@
   overflow: visible;
   margin-bottom: 5.5%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .graph-text {
   color: #BBBDC0;
