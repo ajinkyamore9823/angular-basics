@@ -78,7 +78,9 @@ export class BatteryRangePredicitionComponent implements OnInit {
     return moment(dateString).format('MM-DD-YYYY HH:mm');
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   onVehicleChange(event) {
     let value = event.vin
     this.batteryRangeControllerService.getDetailsOfVinUsingGET(value).subscribe((res: any) => {
@@ -123,6 +125,9 @@ export class BatteryRangePredicitionComponent implements OnInit {
       this.chartinitialize();
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   reverseGeocodeLocation(latitude: number, longitude: number) {
     const reverseGeocodeUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`;

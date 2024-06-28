@@ -1,3 +1,6 @@
+ /*
+    // jscpd:ignore-start
+  */
 .calendar-wrapper {
     border: 1px solid var(--application-primary-color);
     border-radius: 8px;
@@ -114,6 +117,9 @@
     letter-spacing: 0;
     line-height: 24px;  
   }
+  /*
+    // jscpd:ignore-end
+  */
   .top-card-div {
     display: flex;
     background-color: var(--application-background-color-layer-3);

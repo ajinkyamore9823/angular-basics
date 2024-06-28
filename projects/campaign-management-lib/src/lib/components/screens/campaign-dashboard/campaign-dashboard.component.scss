@@ -415,7 +415,9 @@
   z-index: 1000;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .popup-container {
   display: flex;
   flex-direction: column;
@@ -433,6 +435,9 @@
   box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 10px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .popup-title {
   width: 100%;

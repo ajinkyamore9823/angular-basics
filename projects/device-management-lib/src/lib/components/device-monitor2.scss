@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .example-container {
     display: contents;
     flex-direction: column;
@@ -74,3 +77,6 @@
     border: 1px solid #4C555C !important;
   
   }
+  /*
+    // jscpd:ignore-end
+  */

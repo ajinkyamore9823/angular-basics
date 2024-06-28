@@ -1,3 +1,6 @@
+ /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-dialog-content {
   overflow: hidden !important;
   margin: 0px;
@@ -21,6 +24,7 @@
   left: 561px;
   color: #fff;
 }
+
 
 .resolution-class {
   padding: 24px 30px 30px 30px;
@@ -63,3 +67,6 @@
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */

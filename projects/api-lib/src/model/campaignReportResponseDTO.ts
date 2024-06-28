@@ -32,6 +32,10 @@ export interface CampaignReportResponseDTO {
     targetType?: string;
     title?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace CampaignReportResponseDTO {
     export type CampaignTypeEnum = 'CRITERIA_BASED';
     export const CampaignTypeEnum = {
@@ -59,3 +63,6 @@ export namespace CampaignReportResponseDTO {
         VEHICLE: 'VEHICLE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+*/

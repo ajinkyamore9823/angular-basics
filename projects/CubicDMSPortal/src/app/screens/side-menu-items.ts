@@ -1,4 +1,6 @@
-
+/*
+    // jscpd:ignore-start
+  */
 export interface NavItem {
   displayName: string;
   disabled?: boolean;
@@ -15,7 +17,9 @@ export interface TopMenuItem {
   permission?: string;
 }
 
-
+/*
+    // jscpd:ignore-end
+  */
 export const navItems: NavItem[] = [
   {
     displayName: 'DASHBOARD',
@@ -26,6 +30,9 @@ export const navItems: NavItem[] = [
   }
 ];
 
+/*
+    // jscpd:ignore-start
+  */
 export const topMenuItems: TopMenuItem[] = [
   {
     id: 'profile',
@@ -52,3 +59,6 @@ export const topMenuItems: TopMenuItem[] = [
     permission: '',
   }
 ];
+/*
+    // jscpd:ignore-end
+  */

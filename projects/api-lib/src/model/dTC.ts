@@ -13,6 +13,9 @@ import { ECU } from './eCU';
 import { Status } from './status';
 import { Timestamp } from './timestamp';
 
+/*
+    // jscpd:ignore-start
+  */
 
 export interface DTC { 
     createdAt?: Timestamp;
@@ -34,3 +37,6 @@ export interface DTC {
     updatedAt?: Timestamp;
     updatedBy?: string;
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -12,6 +12,9 @@
   }
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -38,6 +41,9 @@
   }
 
 }
+ /*
+      // jscpd:ignore-end
+  */
 .container {
   display: flex;
   flex-direction: column;

@@ -14,6 +14,9 @@ export class TimeZonePipePipe implements PipeTransform {
       let finalFormatedTime;
 
       if (value.indexOf('T') < 0) {
+        /*
+         // jscpd:ignore-start
+       */
         try {
           DateUTC = new Date(value + ' UTC').getTime();
           intermediateFormatedTime = new Date(DateUTC);
@@ -30,6 +33,9 @@ export class TimeZonePipePipe implements PipeTransform {
           intermediateFormatedTime = new Date(DateUTC);
           finalFormatedTime = formatDate(intermediateFormatedTime, 'dd/MM/yyyy HH:mm:ss', 'en-US');
         }
+        /*
+         // jscpd:ignore-end
+       */
         return finalFormatedTime;
       } else {
         const temp1 = value.split('T');

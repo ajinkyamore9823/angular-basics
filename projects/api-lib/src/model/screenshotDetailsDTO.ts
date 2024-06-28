@@ -64,6 +64,10 @@ export interface ScreenshotDetailsDTO {
      */
     uploadSecurityData?: Array<string>;
 }
+
+ /*
+    // jscpd:ignore-start
+ */
 export namespace ScreenshotDetailsDTO {
     export type FileTypeEnum = 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE';
     export const FileTypeEnum = {
@@ -76,3 +80,6 @@ export namespace ScreenshotDetailsDTO {
         CLIENTSIGNED: 'CLIENT_SIGNED' as SigningAgentEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

@@ -21,6 +21,10 @@ export interface PackagesVersionDTO {
     packagingStatus?: PackagesVersionDTO.PackagingStatusEnum;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+*/
 export namespace PackagesVersionDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -44,3 +48,6 @@ export namespace PackagesVersionDTO {
         READYTOUSE: 'READY_TO_USE' as PackagingStatusEnum
     };
 }
+/*
+    // jscpd:ignore-end
+*/

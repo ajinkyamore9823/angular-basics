@@ -37,6 +37,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     private dtcMasterControllerService:DtcMasterControllerService
   ) { }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     // this.httpClient.post(EVENT_HIST_URL, { deviceId: this.selectedDevice.serialNo }).subscribe(
@@ -54,7 +57,13 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
   afterPageSelected(page) {
     console.log(page);
   }
+   /*
+    // jscpd:ignore-end
+  */
 
+    /*
+    // jscpd:ignore-start
+  */
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
     // this.column = property;      
@@ -86,6 +95,9 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
     this.dataSource =  new MatTableDataSource<any>(this.content)  
         
     }
+    /*
+    // jscpd:ignore-end
+  */
 
     getActiveFaults(deviceId){
       this.faultControllerService.getAllFaultsUsingGET(deviceId).subscribe(

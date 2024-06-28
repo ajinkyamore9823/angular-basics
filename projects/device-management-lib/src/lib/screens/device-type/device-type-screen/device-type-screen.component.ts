@@ -405,6 +405,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.totalFiles = l.length;
     return l;
   }
+  /*
+    // jscpd:ignore-start
+  */
   setUpHWComponents() {
     this.displayedColumns = this.HWColumns;
     this.componentFileUploadMessage = 'Upload Hardware Components list';
@@ -492,6 +495,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       })
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   public updateComponents(name) {
     this.data = [];

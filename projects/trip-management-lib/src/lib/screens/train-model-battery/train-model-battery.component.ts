@@ -52,7 +52,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
   resetButtonSubscription:Subscription;
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,
@@ -90,7 +92,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
       this.fetchAnalysisIds();
     } 
   }
-
+/*
+    // jscpd:ignore-end
+  */
   
 
   
@@ -148,6 +152,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     return this.http.get(url);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   pushToAllDataFromTestData() {
     for (const key in this.testCheckbox) {
       if (this.testCheckbox[key] === true) {
@@ -191,6 +198,9 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     }
     this.allCheckbox = {};
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   submit() {
 

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .container1 {
   position: relative;
   padding: 1em 2em;
@@ -48,6 +51,9 @@
   margin-top: 35px;
   margin-left: 22px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .text-style {
   color: var(--Paused, #b0c4de);

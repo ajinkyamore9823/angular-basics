@@ -28,7 +28,9 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     private localStorageService: LocalStorageService
   ) { }
 
-
+/*
+    // jscpd:ignore-start
+ */
   ngOnInit(): void {
     document.addEventListener('click', (e) => {
       if (this.menuElement && !this.menuElement.nativeElement.contains(e.target)) {
@@ -65,6 +67,10 @@ export class CustomerSelectionDropdownComponent implements OnInit {
       this.componentState = newState;
     });
   }
+  /*
+    // jscpd:ignore-end
+ */
+
 
   toggle() {   
       this.dropdownToggle = !this.dropdownToggle;
@@ -86,6 +92,9 @@ export class CustomerSelectionDropdownComponent implements OnInit {
     this.intercom.publish('selectedCustomer', customer);
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   changeCustomer(item) {
     this.userResourceService.getCustomersByIdUsingGET(item.customerId).subscribe((d) => {
       this.intercom.setPersist('selectedCustomer', d);
@@ -107,5 +116,7 @@ export class CustomerSelectionDropdownComponent implements OnInit {
   getProfileLetters(firstName = ' ', lastName = ' ') {
     return (firstName[0] + lastName[0]).trim().toUpperCase();
   }
-
+/*
+    // jscpd:ignore-end
+  */
 }

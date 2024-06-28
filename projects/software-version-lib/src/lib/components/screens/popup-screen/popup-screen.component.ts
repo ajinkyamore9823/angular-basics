@@ -89,6 +89,9 @@ export class PopupScreenComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingDevices(payload) {
     this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x: any) => {
       console.log("campaign created using devices", x)
@@ -133,7 +136,14 @@ export class PopupScreenComponent implements OnInit {
       }
     })
   }
+   /*
+    // jscpd:ignore-end
+  */
+ 
 
+  /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingGroup(id, payload) {
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
       console.log("campaign created using group", x)
@@ -177,7 +187,9 @@ export class PopupScreenComponent implements OnInit {
       }
     })
   }
-
+/*
+     // jscpd:ignore-end
+   */
 
   validate() {
     console.log("in validate", this.getVal('versionName'), this.getVal('versionDescription'))

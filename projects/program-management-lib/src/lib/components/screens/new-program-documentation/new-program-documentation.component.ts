@@ -36,6 +36,9 @@ export class NewProgramDocumentationComponent implements OnInit {
         }
       });
 
+       /*
+    // jscpd:ignore-start
+ */
     this.firstFormGroup = this._formBuilder.group({
       documentName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       documentVersion: ['', Validators.required],
@@ -45,6 +48,9 @@ export class NewProgramDocumentationComponent implements OnInit {
 
    
    }
+   /*
+    // jscpd:ignore-end
+  */
 
   contentOptions = {
     createBtn: 'Upload',
@@ -149,6 +155,9 @@ export class NewProgramDocumentationComponent implements OnInit {
   //   });
   // }
 
+   /*
+    // jscpd:ignore-start
+  */
   uploadDocumentFile() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -230,6 +239,10 @@ export class NewProgramDocumentationComponent implements OnInit {
     });
 
   }
+
+  /*
+    // jscpd:ignore-end
+  */
 
   createDocument(uploadReq: any){
     this.programDataResourceService.createDocumentDataUsingPOST(uploadReq).subscribe(

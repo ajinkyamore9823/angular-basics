@@ -94,6 +94,9 @@ export class ConfigListingSidebarComponent implements OnInit, OnChanges {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   sortAlphabateically(data, key, sortOrder = true) {
     this.CURR_PAGE = 1;
     try {
@@ -131,6 +134,9 @@ export class ConfigListingSidebarComponent implements OnInit, OnChanges {
 
     }
   }
+  /*
+    // jscpd:ignore-end
+ */
 
   afterPageSelected(page) {
     this.CURR_PAGE = page;

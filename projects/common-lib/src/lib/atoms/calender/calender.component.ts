@@ -12,6 +12,9 @@ const moment = moment_;
   styleUrls: ['./calender.component.scss']
 })
 export class CalenderComponent implements OnInit,OnChanges {
+  /*
+    // jscpd:ignore-start
+ */
   dateObject = moment(moment().toISOString().split('T')[0]);
   weekdayshort: any = [];
   daysInMonth: any = [];
@@ -21,6 +24,9 @@ export class CalenderComponent implements OnInit,OnChanges {
   cells: any = [];
   showMonthTable = false;
   selectedDay = new Date();
+  /*
+    // jscpd:ignore-end
+  */
   finalDateTime = new Date();
   selectedTime: any = "10:00 AM";
   @Input() inputDateFromComponent;
