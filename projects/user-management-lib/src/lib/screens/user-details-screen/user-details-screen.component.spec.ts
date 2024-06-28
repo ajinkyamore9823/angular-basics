@@ -9,6 +9,8 @@ import { Utility } from '../../utility';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription } from 'rxjs';
+import { of } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
 
 describe('UserDetailsScreenComponent', () => {
   let component: UserDetailsScreenComponent;
@@ -171,3 +173,104 @@ describe('UserDetailsScreenComponent', () => {
   });
 
 });
+
+
+
+describe('UserDetailsScreenComponent', () => {
+  let component: UserDetailsScreenComponent;
+  let fixture: ComponentFixture<UserDetailsScreenComponent>;
+  let router: Router;
+  let userResourceService: UserResourceService;
+  let intercomService: IntercomService;
+  beforeEach(() => {
+    const activatedRouteStub = () => ({});
+    const routerStub = () => ({ navigateByUrl: string => ({}) });
+    const intercomServiceStub = () => ({
+      setPersist: (string, arg) => ({}),
+      getPersist: string => ({}),
+      setSelectedModule: string => ({}),
+      setComponentState: (string, sHOW) => ({}),
+      getISub: string => ({ subscribe: f => f({}) })
+    });
+    const userResourceServiceStub = () => ({
+      usersWithCustomerIdUsingGET: (customerId, number, number1) => ({
+        subscribe: f => f({})
+      }),
+      getUserDetailsByIdUsingGET: userId => ({ subscribe: f => f({}) }),
+      getCustomersByIdUsingGET: customerId => ({ subscribe: f => f({}) })
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      imports: [HttpClientModule, HttpClientTestingModule],
+      declarations: [UserDetailsScreenComponent],
+      providers: [
+        { provide: ActivatedRoute, useFactory: activatedRouteStub },
+        { provide: Router, useFactory: routerStub },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
+        AccountResourceService
+      ]
+    });
+    fixture = TestBed.createComponent(UserDetailsScreenComponent);
+    component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+    userResourceService = TestBed.inject(UserResourceService);
+  });
+  it('can load instance', () => {
+    expect(component).toBeTruthy();
+  });
+  describe('updateList', () => {
+    // Mock response data
+    const mockUserList = new HttpResponse({
+      body: {
+        size: 2,
+        content: [
+          { userId: 1, firstName: 'John', lastName: 'Doe', roleName: 'User', imageUrl: '' },
+          { userId: 2, firstName: 'Jane', lastName: 'Smith', roleName: 'Admin', imageUrl: '' },
+          { userId: 1, firstName: 'John', lastName: 'Doe', roleName: 'Admin', imageUrl: '' }
+        ]
+      }
+    });
+    const mockEmptyUserList = new HttpResponse({
+      body: {
+        size: 0,
+        content: []
+      }
+    });
+    it('should not update the list if no customer or customerId is provided', () => {
+      component.updateList(null);
+      expect(component.listOptions.list).toEqual([{}]);
+    });
+    /*
+    it('should update the list with filtered users and select the first user', () => {
+      spyOn(userResourceService, 'usersWithCustomerIdUsingGET').and.returnValue(of(mockUserList));
+      spyOn(component, 'selectSidebarItem');
+      const customer = { customerId: 2, name: 'Example Customer' };
+      component.updateList(customer);
+      fixture.detectChanges();
+      expect(component.listOptions.list.length).toBe(2);
+      expect(component.selectedUser).toEqual(jasmine.objectContaining({ userId: 2 }));
+      expect(component.selectSidebarItem).toHaveBeenCalledWith(jasmine.objectContaining({ userId: 1 }));
+    }); */
+    it('should handle an empty user list', () => {
+      spyOn(userResourceService, 'usersWithCustomerIdUsingGET').and.returnValue(of(mockEmptyUserList));
+      spyOn(component, 'selectSidebarItem');
+      const customer = { customerId: 1, name: 'Example Customer' };
+      component.updateList(customer);
+      fixture.detectChanges();
+      expect(component.listOptions.list).toEqual([{}]);
+      expect(component.selectSidebarItem).toHaveBeenCalledWith({});
+    });
+  });
+  describe('getCustomerProfileLetters', () => {
+    it('should return profile letters when name contains multiple parts', () => {
+      const result = component.getCustomerProfileLetters('John Doe');
+      expect(result).toBe('JD');
+    });
+    it('should return profile letters when name contains one part', () => {
+      const result = component.getCustomerProfileLetters('John');
+      expect(result).toBe('JJ');
+    });
+  });
+ });
+ 

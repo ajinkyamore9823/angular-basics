@@ -64,5 +64,19 @@ describe('ProgramSelectionPopupComponent', () => {
     component.onCancleClicked();
     expect(mockDialogRef.close).toHaveBeenCalledWith(null);
   });
+  it('should call onDone', () => {
+    component.onDone();
+    const mockProgram: GetProgramDTO = { id: 1, 
+      name: 'Program 1',
+      createdBy: 'John Doe',
+      createdOn: new Date(),
+      description: 'Description of Program 1',
+      documentationUrl: 'https://example.com/docs/program-1',
+      email: 'john.doe@example.com', };
+
+  component.onProgramSelected(mockProgram);
+  expect(component.selectedProgram).toEqual(mockProgram);
+
+  });
 
 });

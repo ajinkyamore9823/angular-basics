@@ -1699,4 +1699,7 @@ describe('CustomerDetailsScreenComponent', () => {
     // Assert
     expect(result).toBe('Station Device Positions');
   });
+
 });
+
+
