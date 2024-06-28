@@ -346,7 +346,7 @@ option {
 }
 
 ::ng-deep .popover {
-  border: 1px solid #FFD600;
+  border: 1px solid var(--application-primary-color);
 }
 
 ::ng-deep .popover-body div {

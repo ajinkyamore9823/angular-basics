@@ -25,10 +25,10 @@
 
 .row-content {
     position: relative;
-    border: solid 1px#009AFF;
+    border: solid 1px var(--application-primary-color);
     border-radius: 20px;
     background-color: #202E38;
-    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
+    box-shadow: 0 0 30px 0 #c1d82F33;
     padding: 1em 0px;
     color: #FFF;
     position: relative;
