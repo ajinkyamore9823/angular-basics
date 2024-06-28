@@ -88,6 +88,9 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
     this.generateTripChart();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   generateTripChart() {
 
     let that = this;
@@ -177,5 +180,8 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
 
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

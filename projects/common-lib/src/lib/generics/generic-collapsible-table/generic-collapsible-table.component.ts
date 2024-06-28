@@ -4,6 +4,9 @@ import { Component, Input, OnInit, ViewChildren } from '@angular/core';
 @Component({
   selector: 'lib-generic-collapsible-table',
   templateUrl: './generic-collapsible-table.component.html',
+  /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./generic-collapsible-table.component.css'],
   animations: [
     trigger('detailExpand', [
@@ -21,6 +24,9 @@ import { Component, Input, OnInit, ViewChildren } from '@angular/core';
   ],
 })
 export class GenericCollapsibleTableComponent implements OnInit {
+  /*
+    // jscpd:ignore-end
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
 

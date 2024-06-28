@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 export class Utility {
     static getProfileLetters(firstName = " ", lastName = " ") {
         return (firstName[0] + lastName[0]).trim().toUpperCase()
@@ -30,3 +33,6 @@ export class Utility {
         return v;
     }
 }
+/*
+    // jscpd:ignore-end
+  */

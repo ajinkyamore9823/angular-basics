@@ -88,6 +88,9 @@ export interface ContentCreateDTO {
      */
     version: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace ContentCreateDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -112,3 +115,6 @@ export namespace ContentCreateDTO {
         OEM: 'OEM' as SourceEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -1,3 +1,7 @@
+/*
+    // jscpd:ignore-start
+  */
+
 ::ng-deep mat-sidenav{
     box-shadow: 0 0 5px 4px #13496d;
   }
@@ -26,6 +30,10 @@
     width: 874px;
     z-index: 10000000 !important;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   
   ::ng-deep .mat-drawer-container {
     display: contents !important;

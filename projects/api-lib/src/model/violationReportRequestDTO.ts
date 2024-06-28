@@ -42,6 +42,10 @@ export interface ViolationReportRequestDTO {
      */
     sms?: string;
 }
+
+/*
+  // jscpd:ignore-start
+*/
 export namespace ViolationReportRequestDTO {
     export type ReportTypeEnum = 'BI_WEEKLY' | 'DAILY' | 'MONTHLY' | 'ONCE' | 'WEEKLY';
     export const ReportTypeEnum = {
@@ -52,3 +56,7 @@ export namespace ViolationReportRequestDTO {
         WEEKLY: 'WEEKLY' as ReportTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+*/
+

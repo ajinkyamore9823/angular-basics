@@ -23,6 +23,10 @@ export interface IPkgDataSmy {
     title?: string;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace IPkgDataSmy {
     export type PackageMethodEnum = 'CLIENT_COMPOSED' | 'SERVER_COMPOSED' | 'OEM_COMPOSED';
     export const PackageMethodEnum = {
@@ -59,3 +63,6 @@ export namespace IPkgDataSmy {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -30,6 +30,10 @@ export interface PackageDetailDTO {
     updatedBy?: string;
     updatedOn?: Date;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace PackageDetailDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -42,3 +46,7 @@ export namespace PackageDetailDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */
+

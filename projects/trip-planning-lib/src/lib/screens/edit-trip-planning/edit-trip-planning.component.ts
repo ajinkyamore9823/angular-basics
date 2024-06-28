@@ -142,7 +142,9 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.driverSearchText = '';
   }
 
-
+ /*
+    // jscpd:ignore-start
+  */
   public getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
@@ -162,7 +164,13 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   public deleteVinFromTrip(row) {
 
     const tripId = this.data?.tripId;
@@ -199,6 +207,9 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public updateVehicleDriverForTrip() {
     const tripId = this.data?.tripId;

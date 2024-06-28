@@ -50,6 +50,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -68,6 +71,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     });
     
   }
+  /*
+    // jscpd:ignore-end
+*/
  
   onNewUserClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-user');

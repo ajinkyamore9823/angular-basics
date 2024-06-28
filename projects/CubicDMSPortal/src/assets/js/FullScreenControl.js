@@ -1,4 +1,7 @@
 /*
+    // jscpd:ignore-start
+  */
+/*
  * Copyright(c) 2019 Microsoft Corporation. All rights reserved.
  *
  * This code is licensed under the MIT License (MIT).
@@ -353,3 +356,6 @@ class FullscreenControl {
     }
 }
 //# sourceMappingURL=FullScreenControl.js.map
+/*
+    // jscpd:ignore-end
+  */

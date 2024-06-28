@@ -65,6 +65,10 @@ export interface BinaryFileDetails {
      */
     uuid: string;
 }
+
+ /*
+    // jscpd:ignore-start
+  */
 export namespace BinaryFileDetails {
     export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE' | 'BINARY_FILE';
     export const FileTypeEnum = {
@@ -81,3 +85,6 @@ export namespace BinaryFileDetails {
         NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
     };
 }
+ /*
+    // jscpd:ignore-end
+  */

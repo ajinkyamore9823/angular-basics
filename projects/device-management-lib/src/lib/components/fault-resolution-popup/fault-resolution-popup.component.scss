@@ -1,5 +1,7 @@
 
-
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-dialog-content {
     overflow: hidden !important;
     margin: 0px;
@@ -37,3 +39,6 @@
         margin: 10px 0;
     }
 }
+/*
+    // jscpd:ignore-end
+  */

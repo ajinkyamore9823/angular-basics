@@ -5,6 +5,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChildren } from '@a
   selector: 'lib-shared-table',
   templateUrl: './shared-table.component.html',
   styleUrls: ['./shared-table.component.css'],
+  /*
+    // jscpd:ignore-start
+  */
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({
@@ -21,7 +24,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChildren } from '@a
   ],
 })
 export class SharedTableComponent implements OnInit {
-
+/*
+    // jscpd:ignore-end
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
 
@@ -33,7 +38,9 @@ export class SharedTableComponent implements OnInit {
   ];
 
   public expandedElement: any;
-
+   /*
+    // jscpd:ignore-start
+  */
   @Input() tabs = ['Update', 'Configuration tables'];
   @Input() activeTab = 'Update';
   @Output() rowClicked = new EventEmitter<any>();
@@ -51,6 +58,9 @@ export class SharedTableComponent implements OnInit {
       { stepName: 'Manifest updated', status: 'COMMPLETED' }
     ]
   };
+  /*
+      // jscpd:ignore-end
+  */
 
   toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});

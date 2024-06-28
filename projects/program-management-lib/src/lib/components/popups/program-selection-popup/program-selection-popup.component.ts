@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+*/
 import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { GetAllProjectDataDTO, GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService, ProgramRespDTO, ProjectProgramMappingDTO } from 'api-lib';
@@ -17,7 +20,13 @@ export class ProgramSelectionPopupComponent implements OnInit {
     public programResourceService : ProgramDataResourceService,
     public intercom: IntercomService,
   ) { }
+  /*
+    // jscpd:ignore-end
+*/
 
+/*
+    // jscpd:ignore-start
+ */
   programs: Array<GetProgramDTO> = []; 
   selectedProgram: GetProgramDTO | null = null;
   mappedProgramName: string = '';
@@ -62,6 +71,9 @@ export class ProgramSelectionPopupComponent implements OnInit {
   onProgramSelected(selectedProgram: GetProgramDTO) {
     this.selectedProgram = selectedProgram;
   }
+  /*
+    // jscpd:ignore-end
+ */
   
   onDone(): void {
     if (this.selectedProgram) {

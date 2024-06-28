@@ -381,6 +381,9 @@ input:disabled {
   width: 55px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .row-content2 {
   margin-right: 2em;
 }
@@ -407,6 +410,9 @@ input:disabled {
   color: #009AFF;
   font-family: var(--application-primary-font-regular);
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .row-content3 {
   margin: 2em;

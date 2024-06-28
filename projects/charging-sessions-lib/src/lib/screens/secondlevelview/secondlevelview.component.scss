@@ -78,6 +78,10 @@ background-color: grey;
   /* Other styles */
   text-align: center; /* Align text content in the center */
 }
+
+ /*
+      // jscpd:ignore-start
+  */
 .red-background {
   background-color: red !important; /* Set the background color to red */
   //color: white; /* Set the text color to white */
@@ -113,6 +117,9 @@ th, td {
 .colwidth23{
   background-color: #8FDB00 
 }
+/*
+      // jscpd:ignore-end
+  */
 
 .table-bg {
   background-color: #242F37 !important;

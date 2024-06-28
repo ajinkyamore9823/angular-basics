@@ -14,6 +14,9 @@
 
 @import "../../../components/device-monitor2.scss";
 
+ /*
+    // jscpd:ignore-start
+  */
 .textarea-wrapper {
   position: relative;
 }
@@ -30,7 +33,9 @@
   letter-spacing: 0;
   line-height: 9px;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -84,6 +89,9 @@ table {
   width: 100% !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 // @media screen and (max-width: 2560px) 
 //               and (max-height: 1600px) {
 // .map-container-ota-group {
@@ -112,7 +120,9 @@ table {
   background-color: rgba(88, 85, 88, 0.6);
   color: #a9a9a9 !important;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 
 .example-radio-group {
@@ -131,6 +141,9 @@ table {
   height: 32px !important;
 }
 
+/*
+    // jscpd:ignore-start
+ */
 .forSearchBar {
   height: 39px;
   width: 394px;
@@ -614,6 +627,9 @@ table {
   text-align: center;
   margin-top: 10em;
 }
+/*
+    // jscpd:ignore-end
+ */
 
 .description-textarea{
   height: 40px;

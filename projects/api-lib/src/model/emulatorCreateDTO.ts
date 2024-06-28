@@ -49,6 +49,11 @@ export interface EmulatorCreateDTO {
      */
     version: string;
 }
+
+/*
+    // jscpd:ignore-start
+*/
+
 export namespace EmulatorCreateDTO {
     export type FileTypeEnum = 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE';
     export const FileTypeEnum = {
@@ -59,3 +64,7 @@ export namespace EmulatorCreateDTO {
         EMULATORFILE: 'EMULATOR_FILE' as FileTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */
+

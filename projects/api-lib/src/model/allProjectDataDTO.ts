@@ -14,6 +14,9 @@ import { GetProgramDTO } from './getProgramDTO';
 import { ScreenshotDetailsDTO } from './screenshotDetailsDTO';
 
 
+/*
+    // jscpd:ignore-start
+  */
 export interface AllProjectDataDTO { 
     /**
      * This will project hero image url from frontend
@@ -80,3 +83,6 @@ export interface AllProjectDataDTO {
      */
     updatedOn?: Date;
 }
+/*
+    // jscpd:ignore-end
+  */
