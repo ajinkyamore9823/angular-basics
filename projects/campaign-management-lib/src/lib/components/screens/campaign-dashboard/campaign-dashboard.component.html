@@ -98,39 +98,49 @@
             </div>
             <div class="legend-class">
               <div class="mr-25">
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Failed
               </div>
               <div class="mr-25">
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Pending
               </div>
               <div class="mr-25">
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#0676ED" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 In-Progress
               </div>
               <div>
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Complete
               </div>
             </div>
+            <div class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="PAGES > 1">
-              <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+              <pagination id="pagination-bar" #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterActivePageSelected($event)" [currentPage]="CURR_PAGE">
               </pagination>
             </div>
+          </div>
           </div>
         </div>
 
@@ -240,32 +250,40 @@
             </div>
             <div class="legend-class">
               <div class="mr-25">
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Failed
               </div>
               <div class="mr-25">
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Paused
               </div>
               <div>
+                <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
+              </span>
                 Complete
               </div>
             </div>
+            <div class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="P_PAGES > 1">
-              <pagination #ndgFPg [pageCount]="P_PAGES" [visiblePages]="pausedSelectedPageSize"
+              <pagination id="pagination-bar" #ndgFPg [pageCount]="P_PAGES" [visiblePages]="pausedSelectedPageSize"
                 (afterPageSelected)="afterPageSelected($event)" [currentPage]="P_CURR_PAGE">
               </pagination>
             </div>
+          </div>
           </div>
 
         </div>
