@@ -75,23 +75,6 @@ export class NavSidebarComponent implements OnInit {
 
     console.log('***************** -> ',this.navItems);
     
-    //remove
-    this.navItems.push(
-      {
-        img: "assets/img/certificate-menu.png",
-        menu_name: "Certificate Management",
-        mode: 15, //
-        children: [
-          {
-            authorities: ["generate certificate", "Download certificate"],
-            link: "/screens/certificate-management/generate-certificate",
-            mode: 19, //
-            tooltip: "generate certificate",
-          }
-        ]
-      }
-    ) 
-    
   }
 
   checkLocalStorage(item) {
