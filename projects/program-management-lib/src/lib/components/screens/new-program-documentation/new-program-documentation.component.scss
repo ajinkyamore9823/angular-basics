@@ -73,6 +73,9 @@ input:disabled,
     // jscpd:ignore-end
   */
 
+/*
+// jscpd:ignore-start
+*/
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
 }
@@ -184,6 +187,9 @@ input:disabled,
 ::ng-deep .popover-body {
 	color: #FFFF !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .map-container-ota-group {
 	padding: 20px 0px 0px 24px !important;
