@@ -1,1 +1,1 @@
-rm -r ./dist/* ;npm run build-libs && npm run $1
+rm -r ./dist/* ;npm run build-libs && npm run build
