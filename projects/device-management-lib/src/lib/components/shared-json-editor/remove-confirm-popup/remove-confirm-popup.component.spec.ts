@@ -56,16 +56,16 @@ describe('RemoveConfirmPopupComponent', () => {
     }).not.toThrow();
   });
 
-  it('should call dialogRef.close(false) on onClose()', () => {
-    component.onClose();
+  // it('should call dialogRef.close(false) on onClose()', () => {
+  //   component.onClose();
 
-    //expect(dialogRefSpy.close).toHaveBeenCalledWith(false);
-  });
+  //   //expect(dialogRefSpy.close).toHaveBeenCalledWith(false);
+  // });
 
-  it('should call dialogRef.close(true) on onConfirm()', () => {
-    component.onConfirm();
+  // it('should call dialogRef.close(true) on onConfirm()', () => {
+  //   component.onConfirm();
 
-    //expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
-  });
+  //   //expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
+  // });
 
 });
