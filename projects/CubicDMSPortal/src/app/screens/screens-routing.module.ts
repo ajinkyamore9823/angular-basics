@@ -170,7 +170,14 @@ const routes: Routes = [
           subTitle: 'Charging Sessions'
         },
       },
-
+      {
+        path: 'certificate-management',
+        loadChildren: () => import('../certificate-management/certificate-management.module').then(m => m.CertificateManagementModule),
+        data: {
+          breadcrumb: 'Certificate Management',
+          subTitle: 'Certificate Management'
+        },
+      },
 
       {
         path: '',

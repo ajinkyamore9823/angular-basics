@@ -1,0 +1,83 @@
+@import '../certificate.scss';
+ 
+.row-div {
+    display: flex;
+    gap: 20px;
+}
+
+.wd-533 {
+    width: -moz-available;
+    width: -webkit-fill-available;
+}
+
+.validity-class {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.validity-class .icon {
+    position: absolute;
+    cursor: pointer;
+}
+
+.validity-class .icon:first-child {
+    left: 0;
+    margin-left: 12px;
+}
+
+.validity-class .icon:last-child {
+    right: 0;
+    margin-right: 12px;
+}
+
+//hide arrow..for Chrome, Safari, Edge, Opera 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  text-align: center;
+}
+//for firefox
+input[type=number] {
+    -moz-appearance: textfield;
+    text-align: center;
+}
+
+.m-29 {
+    margin-top: 29px;
+    text-align: center;
+}
+
+.flex-css {
+    flex: 1 1 calc(33.33% - 20px);
+}
+
+.kamp-primary-button {
+    width: fit-content;
+    margin-bottom: 16px;
+}
+
+.mat-option {
+    padding: 0 40px;
+}
+
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    padding: 0px 40px 0px 10px;
+}
+
+::ng-deep .root-dropdown {
+    font-size: 16px;
+
+    .mat-select-arrow {
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+    }
+}
+
+.filter-dropdown-form-field {
+    &.mat-form-field-invalid {
+        border-color: #546271 !important;
+    }
+}

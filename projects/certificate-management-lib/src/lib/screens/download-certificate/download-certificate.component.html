@@ -1,0 +1,33 @@
+
+<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Download Certificate'">
+<div class="kamp-tabs custom-tabs">
+  <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" [activeSlide]="activeSlide">
+  </tabs>
+</div>
+<div class="outer-section">
+  <form [formGroup]="downloadCertificateForm" class="upload-form">
+              <div class="kamp-input-box m-24">
+                <label class="kamp-input-label">Certificate Type <span class="astriks-color">*</span></label>
+                    <app-dropdown #elCertType id="protocolId" class="protocol-dropdown"
+                    [options]="certificateOption" [key]=""
+                    (afterSelected)="afterSelectingCertificate($event)"
+                    [value]="selectedCertType">
+                  </app-dropdown>
+             
+              </div>
+
+              <div class="kamp-input-box m-24">
+                <label class="kamp-input-label">Certificate Name <span class="astriks-color">*</span></label>
+                    <app-dropdown #elCertName id="protocolId" class="protocol-dropdown"
+                    [options]="certificateNameOption" [key]="" [label]="certName"
+                    (afterSelected)="afterSelectingCertificateName($event)"
+                    [value]="selectedCerName">
+                  </app-dropdown>
+          </div>
+
+          <button class="kamp-primary-button" [disabled]="isDisabled" (click)="download()">
+            Download
+          </button>
+  </form>
+</div>
+</base-layout>

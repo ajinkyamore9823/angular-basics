@@ -1,0 +1,30 @@
+.upload-form {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kamp-input-box {
+    .kamp-input {
+        width: 100%;
+    }
+}
+ 
+.m-24 {
+    margin-bottom: 24px;
+}
+
+::ng-deep .menu-container{
+    height: 47px !important;
+    background: var(--application-background-color-layer) !important;
+    cursor: pointer;
+  }
+
+.kamp-primary-button {
+    width: fit-content;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
