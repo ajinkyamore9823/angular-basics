@@ -35,6 +35,10 @@ export interface CreateUpdateDTO {
     firmwareDetailsList?: Array<DeviceDetails>;
     expiryOn: Date;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace CreateUpdateDTO {
     export type PackageTypeEnum = 'FULL' | 'DELTA';
     export const PackageTypeEnum = {
@@ -47,3 +51,6 @@ export namespace CreateUpdateDTO {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

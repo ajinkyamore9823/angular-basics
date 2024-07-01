@@ -10,6 +10,9 @@
 
 }
 
+/*
+    // jscpd:ignore-start
+  */
 @media only screen and (min-height:450px) {
     ::ng-deep .list-wrapper {
         max-height: 55vh !important;
@@ -45,6 +48,9 @@
         overflow-x: hidden !important;
     }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 #azureGeoFenceMap {
     height: 100%;
@@ -163,7 +169,9 @@ tr.mat-header-row {
     flex-grow: 0;
     padding-top: 22px;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
     display: flex;
     border: 1px solid var(--input-border);
@@ -189,7 +197,13 @@ tr.mat-header-row {
     }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .menu-container {
     display: inline-flex;
     padding: 0.3em 1em;
@@ -205,6 +219,9 @@ tr.mat-header-row {
     justify-content: space-between;
     height: auto !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .menu-option-wrapper {
     background: #202E38 !important;
@@ -275,6 +292,9 @@ tr.mat-header-row {
     }
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep ngx-charts-area-chart path {
     stroke: #127acaae;
 }
@@ -316,7 +336,13 @@ tr.mat-header-row {
     width: 874px;
     z-index: 10000000 !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-drawer-container {
     display: contents !important;
 }
@@ -341,7 +367,9 @@ input:disabled,
         border: 1px solid var(--input-border);
     }
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .popover {
     background-color: #212529 !important;

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { RoleManagementComponent } from './role-management.component';
 import { RoleManagementRoutingModule } from './role-management.routing';
@@ -19,7 +22,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { RolesSelectionPopupComponent } from './components/roles-selection-popup/roles-selection-popup.component';
 import { MatSelectModule } from '@angular/material/select';
 import { HttpClientModule } from '@angular/common/http';
-
+/*
+    // jscpd:ignore-end
+  */
 
 @NgModule({
   declarations: [

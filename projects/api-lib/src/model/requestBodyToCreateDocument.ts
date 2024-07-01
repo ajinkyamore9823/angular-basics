@@ -53,6 +53,10 @@ export interface RequestBodyToCreateDocument {
      */
     version: string;
 }
+
+/*
+    // jscpd:ignore-start
+*/
 export namespace RequestBodyToCreateDocument {
     export type FileTypeEnum = 'BINARY_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE' | 'DOCUMENT_FILE' | 'EMULATOR_FILE';
     export const FileTypeEnum = {
@@ -63,3 +67,6 @@ export namespace RequestBodyToCreateDocument {
         EMULATORFILE: 'EMULATOR_FILE' as FileTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

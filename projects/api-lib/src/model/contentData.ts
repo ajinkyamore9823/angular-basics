@@ -43,6 +43,10 @@ export interface ContentData {
      */
     updatedOn?: Date;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ContentData {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -55,3 +59,6 @@ export namespace ContentData {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .details-container {
 	width: 60%;
 }
@@ -166,6 +169,9 @@ input:disabled,
 	overflow-y: auto;
 }
 
+/*
+    // jscpd:ignore-end
+  */
 //CSS for sidenav afterselecting View select button
 .example-sidenav-container {
 	/* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This

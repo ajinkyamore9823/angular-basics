@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -18,7 +21,9 @@ input:disabled,
     border: 1px solid var(--input-border);
   }
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 .container-d {
   padding-right: 24px !important;

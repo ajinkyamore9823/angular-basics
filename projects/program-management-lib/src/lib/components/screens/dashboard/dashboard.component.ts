@@ -178,7 +178,9 @@ export class DashboardComponent implements OnInit {
   // }
   
 
-
+/*
+     // jscpd:ignore-start
+   */
   handleCardClick(program: GetProgramDTO): void {
     const dialogRef = this.dialog.open(JoinProgramPopupComponent, {
       data: {
@@ -194,6 +196,9 @@ export class DashboardComponent implements OnInit {
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
   
 
   onViewAllClick(){

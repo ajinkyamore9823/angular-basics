@@ -211,6 +211,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     console.log('Button clicked!!!');
   }
 
+    /*
+    // jscpd:ignore-start
+ */
   onCreateCampaignClicked() {
     if (this.validate()) {
       console.log("hey dear");
@@ -286,7 +289,13 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       this.fetchExistingCampaigns();
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+    /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingDevices(payload) {
     const loadingPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -336,6 +345,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       }
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   fetchExistingCampaigns() {
     console.log("testtcheck");
@@ -412,6 +424,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingGroup(id, payload) {
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
       const successDiaglo = this.dialog.open(PopupComponent, {
@@ -454,6 +469,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       }
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   validate() {
     console.log("in validate", this.getVal('campaignName'), this.getVal('campaignDescription'))

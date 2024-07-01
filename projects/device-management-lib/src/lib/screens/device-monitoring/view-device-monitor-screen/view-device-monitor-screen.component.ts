@@ -275,29 +275,31 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
     
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(customer => {
-      this.activeSlide = 'Status';
-      this.showFilter = false;
-      this.showMap = false;
-      let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
-      
-      this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
-        let devices = resp.content;
-        this.deviceList = resp.content;
-        devices = this.sortAlphabetically(devices,'title')
-        this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
-        
-        if(this.deviceMonitoringListData.length){
-          this.intercom.setPersist('selectedDevice',this.deviceMonitoringListData[0][0]);
-          this.selectedDevice = this.deviceMonitoringListData[0][0];
-          this.selectSidebarItem(this.selectedDevice);  
-        }
-        
-        this.listOptions = {
-          ...this.listOptions,
-          list: resp.content
-        };
+      if (customer?.customerId) {
+        this.activeSlide = 'Status';
+        this.showFilter = false;
+        this.showMap = false;
+        let sc: FilterCriteriaReqDTO = { filterCriteria: "{\"customer_id\":" + customer.customerId + "}" };
 
-      });
+        this.deviceController.getDeviceDetailsBySearchUsingPOST(sc, 0, 2000).subscribe(resp => {
+          let devices = resp.content;
+          this.deviceList = resp.content;
+          devices = this.sortAlphabetically(devices, 'title')
+          this.deviceMonitoringListData = PaginationComponent.processPages(devices, this.PAGES, this.PER_PAGE);
+
+          if (this.deviceMonitoringListData.length) {
+            this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0][0]);
+            this.selectedDevice = this.deviceMonitoringListData[0][0];
+            this.selectSidebarItem(this.selectedDevice);
+          }
+
+          this.listOptions = {
+            ...this.listOptions,
+            list: resp.content
+          };
+
+        });
+      }
     });
 
     this.activeSlide = this.tabs[0];
@@ -342,69 +344,20 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
             //this.fetchInfo(this.selectedDevice);
           }
         });
-      } else {
-        // this.deviceController.getDeviceListUsingGET(0, 5000).subscribe((resp: any) => {
-        //   console.log('get all devices response', resp);
-        //   this.devices = resp;
-        //   this.deviceMonitoringListData = PaginationComponent.processPages(resp, this.PAGES, this.PER_PAGE);
-        //   this.listOptions = {
-        //     ...this.listOptions,
-        //     list: resp
-        //   };
-
-        //   if (this.deviceMonitoringListData !== undefined && this.deviceMonitoringListData.length>0) {
-        //                   console.log("fail in loading",this.selectedDevice)
-
-        //     this.selectSidebarItem(this.deviceMonitoringListData[0]);
-        //     this.intercom.setPersist('selectedDevice', this.deviceMonitoringListData[0]);
-        //     this.selectedDevice = this.deviceMonitoringListData[0];
-        //     //this.fetchInfo(this.selectedDevice);
-        //   }
-        // });
       }
     });
-    if (this.selectedDevice.deviceId) {
-      console.log("success in loading", this.selectedDevice, Object.keys(this.selectedDevice))
-
-      // this.fetchInfo(this.selectedDevice);
-    }
+    
     //Starting timer for 30 secs
     this.timer = timer(1, 30000);
     this.subscription = this.timer.subscribe(() => {
-      if (this.selectedDevice != undefined && this.selectedDevice.deviceId) {
+      if (this.selectedDevice != undefined && this.selectedDevice?.deviceId) {
         //this.map.sources.clear();
         this.deviceController.getDeviceByIdUsingGET(this.selectedDevice.deviceId)
           .subscribe((resp) => {
             this.intercom.setPersist('selectedDevice', resp)
             this.selectedDeviceDetails = resp;
-            // let  locs = [
-            // {
-            //   latitude:-1.17583,
-            //   longitude:131.66860
-            // },
-            // {
-            //   latitude:37.02966,
-            //   longitude:65.86078
-
-            // }
-            // ,{
-            //   latitude:21.61310,
-            //   longitude:39.21475
-            // }
-            // ]
-            // let index = Math.floor(Math.random() * (3 - 1 + 1) + 1)
-            // this.selectedDeviceDetails.latitude = locs[index-1].latitude;
-            // this.selectedDeviceDetails.longitude = locs[index-1].longitude;
-            //this.fetchInfo(this.selectedDevice);
             this.showMap1 = true;
             this.loadMap();
-            // setTimeout(()=>{
-            //   this.showMap1 = true;
-            //   setTimeout(() => {
-            //     this.loadMap();
-            //   }, 20);
-            // },10)
-
           });
       }
     });
@@ -426,7 +379,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       left: 0,
       behavior: 'smooth'
     });
-    if (device.deviceId) {
+    if (device?.deviceId) {
       this.deviceController.getDeviceByIdUsingGET(device.deviceId)
         .subscribe((resp) => {
           this.intercom.setPersist('selectedDevice', resp)
@@ -452,9 +405,14 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         });
         
     } else {
+      if(!device){
+        return;
+      }
       this.selectedDevice = device[0];
-      this.intercom.setPersist('selectedDevice', this.selectedDevice);
-      this.fetchInfo(this.selectedDevice);
+      if(this.selectedDevice?.deviceId){
+        this.intercom.setPersist('selectedDevice', this.selectedDevice);
+        this.fetchInfo(this.selectedDevice);
+      }
     }
   }
 
@@ -1048,36 +1006,28 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.map.events.add('load', () => {
-      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
-      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
-      this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
-      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+      this.map.events.add('load', () => {
+        this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
+        this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
+        this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
+        this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+      });
 
-      setTimeout(() => {
-        let vaControls = this.map.controls.getControls();
-        this.map.controls.remove(vaControls);
-        setTimeout(() => {
-          this.map.controls.add(new Atlas.control.ZoomControl(), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-          this.map.controls.add(new FullscreenControl({
-            style: 'auto'
-          }), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-        }, 50)
-      }, 50);
-      // Construct a zoom control and add it to the map.
-      // this.map.controls.add(new Atlas.control.ZoomControl(), {
-      //   position: Atlas.ControlPosition.BottomLeft
-      // });
+    this.map.events.add('ready', () => {
 
-      // this.map.controls.add(new FullscreenControl({
-      //   style: 'auto'
-      // }), {
-      //   position: Atlas.ControlPosition.BottomLeft
-      // });
+      let vaControls = this.map.controls.getControls();
+      this.map.controls.remove(vaControls);
+
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }),
+        { position: Atlas.ControlPosition.BottomLeft }
+      );
+
       this.rows = [{
         ...this.selectedDeviceDetails
       }];

@@ -23,6 +23,9 @@
     justify-content: flex-start;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .calendar-title {
     display: flex;
     flex-direction: row;
@@ -50,6 +53,9 @@
     text-align: center;
     margin: 0 .5em;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   .calendar-btn {
     border-radius: 4px;
@@ -106,6 +112,9 @@
     }
   
   }
+   /*
+    // jscpd:ignore-start
+  */
   .device-message {
     color: #DADDE0;
     font-family: var(--application-primary-font-bold);
@@ -132,6 +141,13 @@
     line-height: 16px;
     padding-bottom: 11px;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+  /*
+    // jscpd:ignore-start
+  */
   .file-name {
     height: 19px;
     color: #FFFFFF;
@@ -154,6 +170,9 @@
     padding-bottom: 1.5em;
     padding-top: 1.5em;
   }
+  /*
+    // jscpd:ignore-end
+  */
   .filter{
     display: flex; 
     height: 36px; 

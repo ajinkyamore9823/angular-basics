@@ -108,51 +108,25 @@ describe('NewUserScreenComponent', () => {
     expect(component.isBusy).toEqual(false);
   });
 
-  it('should return false if any required field is empty', () => {
-    component.newUserForm = new FormGroup({
-      firstName: new FormControl('John'),
-      lastName: new FormControl(''),
-      email: new FormControl('john@example.com'),
-      selectedCustomers: new FormControl(['Customer 1']),
-      userRoles: new FormControl(['Role 1'])
-    });
-    const result = component.validate();
-    expect(result).toBe(false);
-  });
-
-  it('should return true if all required fields are filled', () => {
-    component.newUserForm = new FormGroup({
-      firstName: new FormControl('John'),
-      lastName: new FormControl('Doe'),
-      email: new FormControl('john@example.com'),
-      selectedCustomers: new FormControl(['Customer 1']),
-      userRoles: new FormControl(['Role 1'])
+  it('should return true if form is valid', () => {
+    // Set form values to valid
+    component.newUserForm.setValue({
+      customerName:"cus 1",
+      email:"role-1"
     });
     const result = component.validate();
     expect(result).toBe(true);
   });
 
-  it('should show error toaster if validation fails', () => {
-    component.newUserForm = new FormGroup({
-      firstName: new FormControl('John'),
-      lastName: new FormControl(''),
-      email: new FormControl('john@example.com'),
-      selectedCustomers: new FormControl(['Customer 1']),
-      userRoles: new FormControl(['Role 1'])
-    });
-    component.saveUser();
-    expect(component.validate).toBeTruthy();
-  });
+  it('should return false and mark form as touched if form is invalid', () => {
+    // Set form values to invalid
+    component.newUserForm.setValue({
+      customerName: '',
+      email: '',
 
-  it('should show error toaster if form validation fails', () => {
-    component.newUserForm = new FormGroup({
-      firstName: new FormControl('John'),
-      lastName: new FormControl('Doe'),
-      email: new FormControl('invalid-email'),
-      selectedCustomers: new FormControl(['Customer 1']),
-      userRoles: new FormControl(['Role 1'])
     });
-    expect(component.validate).toBeTruthy();
+    const result = component.validate();
+    expect(result).toBe(false);
   });
 
   it('should create a new user and show success toaster', () => {

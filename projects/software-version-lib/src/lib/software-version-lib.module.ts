@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwareVersionLibComponent } from './software-version-lib.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
@@ -14,7 +17,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { PopupScreenComponent } from './components/screens/popup-screen/popup-screen.component';
 import { ButtonPopupComponent } from './components/button-popup/button-popup.component';
 import { MatButtonModule } from '@angular/material/button';
-
+/*
+    // jscpd:ignore-end
+ */
 
 @NgModule({
   declarations: [

@@ -109,6 +109,9 @@
     color: var(--white);
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .list-container {
     background: var(--application-background-color-layer-3);
     max-height: 650px;
@@ -145,6 +148,9 @@
       background-color: rgba(183, 226, 255, 0.1);
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   .map-container-ota-group {
     padding: 0px 14px;

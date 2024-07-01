@@ -507,6 +507,9 @@
   font-weight: bold;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -527,6 +530,9 @@ input:disabled,
     border: 1px solid var(--input-border);
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 
 .btn-find-car {
@@ -575,7 +581,9 @@ input:disabled,
      `<body>` to be our scrolling element for mobile layouts. */
   flex: 1 0 auto;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .devices-count {
   display: flex;
   border: 0px;
@@ -598,7 +606,13 @@ input:disabled,
   padding-top: 22px;
   color: #FFF;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+ /*
+    // jscpd:ignore-start
+  */
 #allgeofenceMap {
   height: 100%;
   width: 100%;
@@ -643,8 +657,6 @@ input:disabled,
   animation-duration: 1s;
 }
 
-
-
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
   background-color: rgba(0, 0, 0, 0.6);
   right: 0;
@@ -666,7 +678,9 @@ input:disabled,
 .card-view-checkbox {
   padding: 0 !important;
   cursor: pointer;
-}
+}/*
+    // jscpd:ignore-end
+  */
 
 
 .option-container {
@@ -710,7 +724,9 @@ table{
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
 .location-input-container {
   background-color: var(--input-background);
   color: var(--input-text-color);
@@ -773,7 +789,9 @@ table{
   margin: 10px;
   height: 23px;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 
 

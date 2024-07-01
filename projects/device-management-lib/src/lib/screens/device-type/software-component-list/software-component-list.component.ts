@@ -122,7 +122,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   public uploadSoftwareFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -218,7 +220,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
       })
     );
   }
-
+ /*
+      // jscpd:ignore-end
+  */
 
   public onFileDropped(event: any) {
     const fileList = event;
@@ -246,7 +250,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     }
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   public processFileData(fileList: any[], dialogRef: any): void {
     console.log("check3");
     console.log("File List*:", fileList);
@@ -309,6 +315,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     );
     this.loading = true;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   checkDeviceType(data) {

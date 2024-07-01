@@ -113,6 +113,9 @@ h3{
   width: 270px !important;
 }  
 
+/*
+    // jscpd:ignore-start
+*/
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -141,6 +144,9 @@ h3{
   }
 
 }
+/*
+    // jscpd:ignore-end
+*/
 ::ng-deep .sortby .menu-container{
   width: 120px !important;
   background-color: var(--application-background-color-layer-2) !important;

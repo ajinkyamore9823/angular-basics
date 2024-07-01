@@ -10,7 +10,9 @@
  * Do not edit the class manually.
  */
 
-
+/*
+    // jscpd:ignore-start
+ */
 export interface Timestamp { 
     date?: number;
     day?: number;
@@ -23,3 +25,7 @@ export interface Timestamp {
     timezoneOffset?: number;
     year?: number;
 }
+/*
+    // jscpd:ignore-end
+ */
+

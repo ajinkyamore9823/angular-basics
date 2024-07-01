@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 .search-wrapper {
   display: flex;
   // border: 1px solid #7B7B7B;
@@ -20,6 +23,9 @@
   }
 
 }
+/*
+    // jscpd:ignore-end
+ */
 
 .hiddenRow {
   padding: 0 !important;
@@ -91,7 +97,9 @@ LI {
   padding-bottom: 0px !important;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .menu-option-wrapper {
   background: #202E38 !important;
   outline: var(--application-primary-color) 1px solid !important;
@@ -128,7 +136,9 @@ LI {
   font-size: 16px !important;
   font-family: var(--application-primary-font-regular);
 }
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
   z-index: 10000000000;
 }

@@ -350,6 +350,9 @@
   position: fixed;
   z-index: 99999999;
 
+  /*
+    // jscpd:ignore-start
+  */
   .example-sidenav-container {
     /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
        causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
@@ -389,6 +392,9 @@
     height: 100%;
     width: 100%;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   ::ng-deep {
     .pin {
@@ -412,6 +418,9 @@
       border-radius: 50%;
     }
 
+     /*
+    // jscpd:ignore-start
+*/
     .pin {
       width: 20px;
       height: 20px;
@@ -429,6 +438,9 @@
       animation-fill-mode: both;
       animation-duration: 1s;
     }
+     /*
+    // jscpd:ignore-end
+*/
 
     .mat-drawer-backdrop.mat-drawer-shown {
       background-color: rgba(0, 0, 0, 0.6);

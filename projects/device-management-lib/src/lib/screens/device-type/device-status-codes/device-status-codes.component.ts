@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+*/
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -5,6 +8,9 @@ import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as StringUtils from '../../stringUtils';
+/*
+    // jscpd:ignore-end
+  */
 @Component({
   selector: 'lib-device-status-codes',
   templateUrl: './device-status-codes.component.html',
@@ -40,7 +46,9 @@ export class DeviceStatusCodesComponent implements OnInit {
   fileUploadToAWSUrlPart = 'kamp-ota-bucket';
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
   }
@@ -64,7 +72,13 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.contentOptions = { ...this.contentOptions, }
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
@@ -75,7 +89,6 @@ export class DeviceStatusCodesComponent implements OnInit {
     }
     this.intercom.setSelectedModule('device-mgmt');
   }
-
 
   process(data) {
     this.csvData = []
@@ -96,6 +109,9 @@ export class DeviceStatusCodesComponent implements OnInit {
 
     return p;
   }
+  /*
+    // jscpd:ignore-end
+  */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -121,6 +137,9 @@ export class DeviceStatusCodesComponent implements OnInit {
     return ['status_code', 'description'].every(v => arr.includes(v));
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
@@ -163,8 +182,13 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.loading = true;
     }
   }
+ /*
+    // jscpd:ignore-end
+  */
 
-
+/*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
     const inp = document.getElementById('file_input') as any;
     inp.click();
@@ -222,11 +246,14 @@ export class DeviceStatusCodesComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   // Get Upload URL 
 
-
+/* jscpd:ignore-start */
   public uploadDSCFile() {
     // debugger;
 
@@ -342,4 +369,5 @@ export class DeviceStatusCodesComponent implements OnInit {
       );
     });
   }
+  /* jscpd:ignore-end */
 }

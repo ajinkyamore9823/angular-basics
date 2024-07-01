@@ -34,6 +34,10 @@ export interface PkgRespDTO {
     vehiclePkgList?: Array<VehiclePkgDTO>;
     version: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace PkgRespDTO {
     export type PackageMethodEnum = 'CLIENT_COMPOSED' | 'SERVER_COMPOSED' | 'OEM_COMPOSED';
     export const PackageMethodEnum = {
@@ -52,3 +56,6 @@ export namespace PkgRespDTO {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

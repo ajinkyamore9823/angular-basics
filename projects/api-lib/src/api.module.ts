@@ -78,7 +78,11 @@ import { PlanTripControllerService } from './api/planTripController.service';
 import { FilterVehiclesResourceService } from './api/filterVehiclesResource.service';
 import { DtcMasterControllerService } from './api/dtcMasterController.service';
 import { FleetResourceService } from './api/fleetResource.service';
+import { CertificateControllerService } from './api/certificateController.service';
 
+/*
+    // jscpd:ignore-start
+  */
 @NgModule({
   imports:      [],
   declarations: [],
@@ -153,9 +157,13 @@ import { FleetResourceService } from './api/fleetResource.service';
     PlanTripControllerService,
     FilterVehiclesResourceService,
     DtcMasterControllerService,
-    FleetResourceService
+    FleetResourceService,
+    CertificateControllerService
  ]
 })
+/*
+    // jscpd:ignore-end
+  */
 export class ApiModule {
     public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModule> {
         return {

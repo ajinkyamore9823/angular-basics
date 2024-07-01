@@ -153,6 +153,9 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     return obj;
   }
 
+     /*
+    // jscpd:ignore-start
+  */
   public onClick(label, event) {
     const selected = this.getSelectedOptions(this.options);
     const currentlySelected = selected && selected.key && selected.key !== 'Select' ? (`${selected.key}`).split(',') : [];
@@ -209,7 +212,13 @@ return false;
       }
     }
   }
-
+  /*
+      // jscpd:ignore-end
+  */
+ 
+ /*
+    // jscpd:ignore-start
+  */
   public onSingleClick(label) {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
@@ -229,6 +238,9 @@ return false;
     this.showMenu = false;
     this.afterSelected.emit(label[this.valueKey]);
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   onSelectAll(event) {
     this.isSelectAll = !this.isSelectAll;

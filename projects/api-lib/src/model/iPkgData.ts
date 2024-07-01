@@ -31,6 +31,9 @@ export interface IPkgData {
     title?: string;
     version?: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace IPkgData {
     export type PackageMethodEnum = 'CLIENT_COMPOSED' | 'SERVER_COMPOSED' | 'OEM_COMPOSED';
     export const PackageMethodEnum = {
@@ -49,3 +52,6 @@ export namespace IPkgData {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

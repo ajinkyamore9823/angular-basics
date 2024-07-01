@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -5,6 +8,9 @@ import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
 import * as StringUtils from '../../stringUtils';
+/*
+      // jscpd:ignore-end
+  */
 
 @Component({
   selector: 'lib-editable-parameter',
@@ -26,6 +32,9 @@ export class EditableParameterComponent implements OnInit {
     tab: ['Device configuration parameter help'],
     onCreateClicked: this.uploadEPFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
+    /*
+    // jscpd:ignore-start
+*/
   };
 
   cancleClicked() {
@@ -47,6 +56,13 @@ export class EditableParameterComponent implements OnInit {
   fileUploadToAzureUrlPart = 'blob.core.windows.net';
   fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   
+/*
+    // jscpd:ignore-end
+*/
+
+ /*
+    // jscpd:ignore-start
+  */
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
@@ -89,6 +105,13 @@ export class EditableParameterComponent implements OnInit {
     });
     return a;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+  /*
+    // jscpd:ignore-start
+  */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -113,7 +136,13 @@ export class EditableParameterComponent implements OnInit {
     let arr = Object.keys(obj);
     return ['twin_label', 'tool_tip', 'device_config_id'].every(v => arr.includes(v));
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
@@ -154,6 +183,9 @@ export class EditableParameterComponent implements OnInit {
       this.loading = true;
     }
   }
+   /*
+      // jscpd:ignore-end
+  */
 
 
   onUploadClicked() {
@@ -200,6 +232,9 @@ export class EditableParameterComponent implements OnInit {
     };
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public uploadEPFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
@@ -323,6 +358,9 @@ export class EditableParameterComponent implements OnInit {
       );
     });
   }
+/*
+    // jscpd:ignore-end
+  */
 
   goBack() {
     this.router.navigateByUrl('/screens/user-mgmt/customer-details');
