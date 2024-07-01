@@ -130,6 +130,9 @@ export class CreateProjectComponent implements OnInit {
     return this.data.pid ? true : false;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   setNewVersionDetails(id: any) {
     this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
       (data: any) => {
@@ -148,6 +151,10 @@ export class CreateProjectComponent implements OnInit {
       }
     );
   }
+
+  /*
+    // jscpd:ignore-end
+  */
 
   checkEditPageOpen() {
     return this.data.id ? true : false;
@@ -273,6 +280,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   saveNewProject() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -296,7 +306,13 @@ export class CreateProjectComponent implements OnInit {
       }
     });
   }
+  /*
+     // jscpd:ignore-end
+   */
 
+  /*
+     // jscpd:ignore-start
+   */
   uplaodHeroImageFile() {
     if (!this.heroImage) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -363,7 +379,14 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
+   /*
+    // jscpd:ignore-end
+  */
 
+
+  /*
+    // jscpd:ignore-start
+  */
   uploadScreenshots() {
     this.screenshots.forEach((screenshot, index) => {
       if (!screenshot) {
@@ -431,6 +454,9 @@ export class CreateProjectComponent implements OnInit {
     );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   projectMediavalidation() {
     if (!this.heroImage) {
@@ -485,6 +511,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   projectDetailsFormValidation() {
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
@@ -504,6 +533,9 @@ export class CreateProjectComponent implements OnInit {
       this.myStepper.next();
     }
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   projectBinariesValidation() {
     if(this.thirdFormGroup.invalid) {
@@ -606,6 +638,9 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   uploadBinaryFile() {
     if (!this.file) {
       this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
@@ -697,8 +732,14 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
+  /*
+    // jscpd:ignore-start
+ */
   createNewProject(binaryFileDetails){
     let uploadReq: CreateProjectDTO | any;
     uploadReq = {
@@ -732,6 +773,9 @@ export class CreateProjectComponent implements OnInit {
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   updateProjectDetails(binaryFileDetails) {

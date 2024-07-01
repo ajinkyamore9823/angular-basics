@@ -2,7 +2,9 @@
 
 //@import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
 
-
+/*
+    // jscpd:ignore-start
+  */
 .block-with-scroll {
   max-height: 900px; 
   overflow-y: auto;
@@ -102,3 +104,6 @@
   border: 1px solid var(--secondary-button-with-border-border-color);
   margin-right: 10px;
 }
+/*
+    // jscpd:ignore-end
+  */

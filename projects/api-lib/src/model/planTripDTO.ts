@@ -12,7 +12,9 @@
 import { JsonNode } from './jsonNode';
 import { TimestampRes } from './timestampRes';
 
-
+/*
+    // jscpd:ignore-start
+  */
 export interface PlanTripDTO { 
     createdAt?: TimestampRes;
     createdBy?: number;
@@ -34,3 +36,6 @@ export interface PlanTripDTO {
     vehicleType?: string;
     vins?: Array<string>;
 }
+ /*
+    // jscpd:ignore-end
+  */

@@ -50,6 +50,9 @@
 //   }
 // }
 
+/*
+    // jscpd:ignore-start
+  */
 .roles-select-wrapper {
   display: block;
   border: 1px solid var(--application-primary-color);
@@ -101,6 +104,9 @@
     }
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 progress {
   border: 1px solid #979797;

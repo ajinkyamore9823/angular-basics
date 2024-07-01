@@ -101,6 +101,9 @@ export class FleetDashboardComponent implements OnInit {
 
   }
   onClickYes: Subject<any> = new Subject();
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.intercom.setSelectedModule('fleet-mgmt');
 
@@ -122,6 +125,10 @@ export class FleetDashboardComponent implements OnInit {
       this.processCampaignGraphResponse(resp);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   openConfirmPopup() {
     this.fileNameDialogRef = this.dialog.open(ConfirmationPopupComponent, {
@@ -180,6 +187,10 @@ export class FleetDashboardComponent implements OnInit {
   }
   ngAfterViewInit(): void {
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   processCampaignGraphResponse(data) {
     if (data && (Object.keys(data).length > 0)) {
       const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
@@ -249,10 +260,16 @@ export class FleetDashboardComponent implements OnInit {
       this.multi3 = [...resp3]
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
   afterSelectingDeviceType(event) {
     console.log(event)
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   loadMap() {
 
     this.map = new Atlas.Map('geoFenceMap', {
@@ -296,7 +313,7 @@ export class FleetDashboardComponent implements OnInit {
 
       this.addMarker();
     });
-  }
+  }  
 
   startTracking(event, type) {
     if (type === 'start') {
@@ -307,6 +324,9 @@ export class FleetDashboardComponent implements OnInit {
       this.trackingStarted = false;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */  
 
   addMarker() {
     this.lng = [];

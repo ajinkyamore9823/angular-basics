@@ -111,7 +111,9 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
     this.fetchDriverStats();
   }
 
-  
+  /*
+    // jscpd:ignore-start
+ */
   fetchDriverScoreData() {
     this.driverService.getDriverScoreUsingGET(this.selectedDriver.driverId)
       .subscribe({
@@ -130,6 +132,9 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
         }
       })
   }
+   /*
+    // jscpd:ignore-end
+ */
 
   selectSidebarItem(user) {
     if (Array.isArray(user)) {

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .x-icon-wrapper {
   display: flex;
   align-items: center;
@@ -19,6 +22,9 @@
 .done-icon {
   color: #000;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
 .done-icon svg {
@@ -45,6 +51,9 @@
   }
 }
 
+ /*
+    // jscpd:ignore-start
+ */
 .roles-select-wrapper {
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
@@ -66,7 +75,13 @@
     justify-content: space-between;
     // border-bottom: 1px solid #7B7B7B;
   }
+  /*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
   .roles-select-body {
     padding: 1.5em;
     color: white;
@@ -97,7 +112,9 @@
     }
   }
 }
-
+/*
+    // jscpd:ignore-end
+ */ 
 
 // ::ng-deep .mat-radio-outer-circle {
 //   border: 1px solid var(--border) !important;

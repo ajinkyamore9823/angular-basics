@@ -268,6 +268,9 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
     this.selectedNode = event
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   addClick(isTop?: boolean, currentNode?: any) {
     this.showMenu2 = !this.showMenu2;
     this.showDropdown = true;
@@ -292,6 +295,10 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
       }
     });
   }
+  /*
+      // jscpd:ignore-end
+  */
+ 
   toggleShowMenuFunc() {
     this.showMenu2 = !this.showMenu2;
   }

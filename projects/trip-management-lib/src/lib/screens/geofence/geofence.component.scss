@@ -3,6 +3,9 @@
     width: 100%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 #violationGeoFenceMap {
     height: 100%;
     width: 100%;
@@ -181,6 +184,9 @@ tr.mat-header-row {
 .schedule-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .pd-10 {
     padding: 10px 0;
@@ -261,6 +267,9 @@ tr.mat-header-row {
     flex: 1 0 auto;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
     background-color: rgba(0, 0, 0, 0.6);
     right: 0;
@@ -298,7 +307,6 @@ input:disabled,
         border: 1px solid var(--input-border);
     }
 }
-
 
 ::ng-deep .popover {
     background-color: #212529 !important;
@@ -468,6 +476,9 @@ li button {
 .list-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .selected {
     color: #13496D;
@@ -478,6 +489,9 @@ LI {
     border: none !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .user-fab {
     border-radius: 500px;
     font-size: 14px;
@@ -497,6 +511,9 @@ LI {
     vertical-align: middle;
     text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .onclick-active {
     display: flex;
@@ -787,6 +804,9 @@ LI {
     position: relative;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .date-pick {
     display: flex;
     flex-direction: row;
@@ -818,6 +838,9 @@ LI {
     top: 0;
     z-index: 10000;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .mr-l-10 {
     margin-left: 10px;

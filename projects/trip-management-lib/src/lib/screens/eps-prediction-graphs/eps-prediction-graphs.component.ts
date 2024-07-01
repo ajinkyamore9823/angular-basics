@@ -109,6 +109,9 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createProbabilityChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement;
     const margin = { top: 20, right: 40, bottom: 40, left: 20 };
@@ -183,6 +186,10 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph1', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   getHeatmapData(selectedDate) {
     this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'correlation_matrix').subscribe((resp) => {

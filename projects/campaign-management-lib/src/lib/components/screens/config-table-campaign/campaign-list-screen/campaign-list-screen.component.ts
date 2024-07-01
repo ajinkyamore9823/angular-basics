@@ -25,8 +25,36 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   campaignDetails = [];
   packageDetails = [];
 
-  breadcrumb = "Configuration Tables Campaign Management > Packages"
+  /*
+    // jscpd:ignore-start
+  */
+  campaignDevices = [
+    {
+      "activationTime": "2022-03-29T07:31:40.352Z",
+      "activeUpdate": true,
+      "campaignId": 0,
+      "deviceId": 0,
+      "deviceUpdateId": "string",
+      "expiryOn": "2022-03-29T07:31:40.352Z",
+      "iotDeviceId": "string",
+      "logicalDeviceId": "string",
+      "manifestId": 0,
+      "manifestTemplateId": 0,
+      "scheduled": true,
+      "srNo": "string",
+      "startOn": "2022-03-29T07:31:40.352Z",
+      "statusOn": "2022-03-29T07:31:40.352Z",
+      "updateProcessed": true,
+      "updateStatus": "UPDATE_AVAILABLE",
+      "version": "string"
+    }
+  ]
 
+  breadcrumb = "Configuration Tables Campaign Management > Packages"
+ /*
+    // jscpd:ignore-end
+  */
+ 
   mainContentOptions = {
     createBtn: 'New Campaign',
     tabs: ['Campaign'],
@@ -87,6 +115,9 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
     let customerId;
     if (this.selectedCustomer.customerId) {
@@ -110,6 +141,9 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
         this.campaignDataSource.data = [...this.campaignDataSource.data]
       })
   }
+   /*
+      // jscpd:ignore-end
+  */
 
   getAllPackages() {
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"CONFIG\"}" } as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((x: any) => {

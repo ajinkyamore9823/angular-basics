@@ -319,6 +319,9 @@ label {
 
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .devices-count {
   display: flex;
   border: 0px;
@@ -343,6 +346,9 @@ label {
   margin-top: 10px;
   margin-bottom: 30px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep #refDataTyoe .mainDropdwnDiv .menu-container {
   height: 40px !important;

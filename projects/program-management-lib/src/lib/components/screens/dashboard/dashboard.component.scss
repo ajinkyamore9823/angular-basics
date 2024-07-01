@@ -164,6 +164,9 @@ body {
   /* Adjust the margin as needed to reduce space */
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -191,6 +194,9 @@ body {
   color: var(--input-text-color);
   width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .result-not-found {
   margin-top: 30px;

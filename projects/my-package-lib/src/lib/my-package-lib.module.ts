@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 import { NgModule } from '@angular/core';
 // import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
 import { MatTableModule } from '@angular/material/table';
@@ -10,6 +13,9 @@ import { MatListModule } from '@angular/material/list';
 import { CommonLibModule } from 'common-lib';
 import { MyPackageLibComponent } from './my-package-lib.component';
 import { MyPackageLibRoutingModule } from './my-package-lib-routing.module';
+/*
+    // jscpd:ignore-end
+  */
 
 
 

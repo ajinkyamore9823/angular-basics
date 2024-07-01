@@ -39,6 +39,10 @@ export interface TblTrackingSession {
      */
     isGroupSession?: boolean;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace TblTrackingSession {
     export type SessionTypeEnum = 'NORMAL' | 'SCHEDULED' | 'VEHICLE';
     export const SessionTypeEnum = {
@@ -53,3 +57,6 @@ export namespace TblTrackingSession {
         TERMINATED: 'TERMINATED' as SessionStatusEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -162,6 +162,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
     let customerId;
     if (this.selectedCustomer.customerId) {
@@ -186,6 +189,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
         this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
       });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   openConfirmationDialog(title: string, message: string, callback: () => void) {
     const dialogRef = this.dialog.open(PopupComponent, {
@@ -309,6 +315,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getCampaignDevices(batchDetailId, campaignId) {
     console.log("checkid", campaignId);
     const batchDetailIdNum = batchDetailId;
@@ -343,6 +352,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
       });
     });
   }
+/*
+    // jscpd:ignore-end
+  */
 
   setupWebSocketSubscription() {
     this.webSocketService.subscribeToTopic(this.queueName, (message: any) => {

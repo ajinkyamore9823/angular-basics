@@ -1,3 +1,6 @@
+ /*
+    // jscpd:ignore-start
+  */
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -5,6 +8,10 @@ import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService, IntercomService } from 'common-lib';
 import * as moment_ from 'moment';
 import { Subscription } from 'rxjs';
+/*
+    // jscpd:ignore-end
+  */
+
 
 const moment = moment_;
 

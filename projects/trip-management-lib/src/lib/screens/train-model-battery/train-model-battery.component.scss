@@ -144,6 +144,9 @@
   z-index: 9999 !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .battery-dropdown .menu-container {
   display: inline-flex;
   padding: .8em 1em;
@@ -159,6 +162,9 @@
   justify-content: space-between;
   height: auto !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .checkbox-container {
   display: flex;

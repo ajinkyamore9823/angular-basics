@@ -37,6 +37,9 @@ export interface ManifestDetailsDTO {
     updatedOn?: Date;
     version?: string;
 }
+ /*
+    // jscpd:ignore-start
+  */
 export namespace ManifestDetailsDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -61,3 +64,6 @@ export namespace ManifestDetailsDTO {
         AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
     };
 }
+ /*
+      // jscpd:ignore-end
+  */

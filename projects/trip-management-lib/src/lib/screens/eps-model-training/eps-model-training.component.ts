@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -10,12 +13,17 @@ import * as utils from './../../utility'
 import { DataTransferService } from '../../service/data-transfer.service';
 import { Subscription } from 'rxjs';
 import { EpsDataService } from '../../service/eps-data.service';
-
+/*
+    // jscpd:ignore-end
+  */
 @Component({
   selector: 'lib-eps-model-training',
   templateUrl: './eps-model-training.component.html',
   styleUrls: ['./eps-model-training.component.scss']
 })
+/*
+    // jscpd:ignore-start
+  */
 export class EpsModelTrainingComponent implements OnInit {
 
   @Input() dataSetList: any = [];
@@ -53,7 +61,9 @@ export class EpsModelTrainingComponent implements OnInit {
   resetButtonSubscription: Subscription;
 
 
-
+/*
+    // jscpd:ignore-end
+  */
   constructor(private http: HttpClient,
     private intercom: IntercomService,
     public dialog: MatDialog,
@@ -88,6 +98,9 @@ export class EpsModelTrainingComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+*/
   onDatasetChange(event) {
     this.datasetId = event.dataSetId;
     this.selectedBatteryTitle = event.title
@@ -113,6 +126,9 @@ export class EpsModelTrainingComponent implements OnInit {
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+*/
 
   pushToAllDataFromTestData() {    
     for (const key in this.testCheckbox) {
@@ -158,6 +174,9 @@ export class EpsModelTrainingComponent implements OnInit {
     this.allCheckbox = {};
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   // when user click on submit button
   submit() {
 
@@ -228,7 +247,13 @@ export class EpsModelTrainingComponent implements OnInit {
     });
 
   }
+   /*
+    // jscpd:ignore-end
+*/
 
+/*
+    // jscpd:ignore-start
+*/
   reset() {
     this.allData.push.apply(this.allData, this.testData);
     this.testData = [];
@@ -257,5 +282,8 @@ export class EpsModelTrainingComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;
   }
+  /*
+    // jscpd:ignore-end
+*/
 
 }

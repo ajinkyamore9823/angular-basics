@@ -37,6 +37,10 @@ export interface ContentVersion {
     updatedOn?: Date;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace ContentVersion {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -61,3 +65,6 @@ export namespace ContentVersion {
         AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

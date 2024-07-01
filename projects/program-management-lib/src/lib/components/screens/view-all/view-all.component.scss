@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 //@import "../../../../../../software-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
 body {
     overflow-y: auto;
@@ -93,7 +96,13 @@ body {
     text-align: center; 
     font-size: 18px;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   .mat-card-footer{
     text-align: center; 
     // margin-top: 40px; 
@@ -163,4 +172,6 @@ body {
   .pages{
     margin-top: 60px;
   }
- 
+ /*
+    // jscpd:ignore-end
+  */

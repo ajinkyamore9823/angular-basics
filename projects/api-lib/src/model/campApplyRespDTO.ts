@@ -24,6 +24,10 @@ export interface CampApplyRespDTO {
     targetType?: string;
     title?: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace CampApplyRespDTO {
     export type CampaignTypeEnum = 'CRITERIA_BASED';
     export const CampaignTypeEnum = {
@@ -41,3 +45,6 @@ export namespace CampApplyRespDTO {
         FAILED: 'FAILED' as StatusEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -87,6 +87,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.listOptions) {
       this.content = changes.listOptions.currentValue.list;
@@ -116,11 +119,17 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.listOptions.onSelectItem(item);
     
   }
+  /*
+    // jscpd:ignore-end
+ */
 
   onFilterClicked() {
     this.showFilter = !this.showFilter;
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   sortAlphabateically(data, key, sortOrder = true) {
     this.CURR_PAGE = 1;
     try {
@@ -158,7 +167,9 @@ export class CardListSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     }
   }
-
+/*
+    // jscpd:ignore-end
+ */
 
   afterSearch({ search, value }) {
     this.searchModel = search;

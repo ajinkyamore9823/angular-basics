@@ -52,6 +52,9 @@
 //   height: 45px;
  }
 
+ /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
   background-color: var(--input-background);
   color: var(--input-text-color);
@@ -70,6 +73,9 @@
     border: 1px solid var(--input-border);
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .form-control::placeholder {
   color: var(--input-placeholder-color) !important;

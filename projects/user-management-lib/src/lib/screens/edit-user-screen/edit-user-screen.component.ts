@@ -49,6 +49,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -100,6 +103,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
     
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();

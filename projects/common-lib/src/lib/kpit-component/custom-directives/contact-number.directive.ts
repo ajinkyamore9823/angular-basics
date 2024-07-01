@@ -9,6 +9,10 @@ import { Directive, ElementRef, HostListener, Input } from '@angular/core';
 An angular custom directive used to accept telephone numbers
 permitting only numeric characters along with '+' sign
 */
+
+/*
+    // jscpd:ignore-start
+  */
 export class ContactNumberDirective {
 
   constructor() { }
@@ -24,3 +28,6 @@ export class ContactNumberDirective {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */

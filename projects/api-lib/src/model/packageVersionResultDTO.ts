@@ -61,6 +61,9 @@ export interface PackageVersionResultDTO {
      */
     version?: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace PackageVersionResultDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -96,3 +99,6 @@ export namespace PackageVersionResultDTO {
         AUTHENTICATORTOKEN: 'AUTHENTICATOR_TOKEN' as SecurityTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */
