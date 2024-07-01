@@ -4,9 +4,8 @@ stages:
   - TEST
   - KATAPULT
   - POSTBUILD
-  - deploy
-  - deploy-aws-dev
   - deploy-az-dev
+  - deploy-aws-dev
 
 #Including Katapult Jobs
 #include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
@@ -58,21 +57,27 @@ test:karma:
     - shell_fmp_04
 
 
-deploy-frontend:
-  stage: deploy
+deploy-az-dev:
+  stage: deploy-az-dev
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm install 14.15.0
+    - nvm use 14.15.0
+    - npm install
   dependencies:
     - build
   script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - bash build.sh build:az-dev
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   tags:
     - shell_fmp_04
   when: manual
   only:
-    - dev
-    - rsm-kamp-demo-merge
-    - kamp-demo-rsm
     - development
+    - development-test
 
 deploy-aws-dev:
   image: amazon/aws-cli
@@ -99,30 +104,7 @@ deploy-aws-dev:
   when: manual
   only:
     - development
-    - feat/aws-ci-cd
     - development-test
   tags:
     - shell_fmp_04
 
-deploy-az-dev:
-  stage: deploy-az-dev
-  before_script:
-    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm install 14.15.0
-    - nvm use 14.15.0
-    - npm install
-  script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
-    - bash build.sh build:az-dev
-    - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $DP_AZ_DEV_SA_WEB_STRING
-    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $DP_AZ_DEV_SA_WEB_STRING
-  tags:
-    - shell_fmp_04
-  when: manual
-  only:
-    - dev
-    - rsm-kamp-demo-merge
-    - kamp-demo-rsm
-    - development
-    - development-test
