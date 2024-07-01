@@ -1,6 +1,18 @@
 .active-campaigns,
 .paused-campaigns {
   background-color: var(--application-background-color-layer-3);
+
+  .campaign-container{
+    height: 66px;
+  }
+
+  .page-back-btn{
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+  }
 }
 
 :host ::ng-deep {
@@ -35,8 +47,9 @@
 
       .ngx-datatable .datatable-body {
         max-height: 400px !important;
-        // overflow: hidden !important;
-        
+      }
+      .all-campaigns-table .ngx-datatable .datatable-body{
+        max-height: 565px !important;
       }
 
       .progress-bar-header {
@@ -212,11 +225,11 @@
   align-items: center;
 }
 
-.view-all {
+.view-all-btn {
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   line-height: 24px;
-  color: #2695DF;
+  color: var(--primary-button-background);
   margin-right: 30px;
   cursor: pointer;
 }
@@ -259,6 +272,10 @@
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
 }
 
+.all-campaigns-table{
+  margin-top: 0 !important;
+  max-height: 725px;
+}
 
 .paused-campaigns {
   margin-top: 30px;

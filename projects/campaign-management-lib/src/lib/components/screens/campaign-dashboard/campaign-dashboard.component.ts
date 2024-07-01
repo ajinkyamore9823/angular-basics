@@ -44,8 +44,9 @@ export class CampaignDashboardComponent implements OnInit {
   approveConfirmationDialogRef: MatDialogRef<any>;
   rejectConfirmationDialogRef: MatDialogRef<any>;
   selectedAlert: any;
-
-
+  viewAllbtn=true;
+  showActiveCampaign=true;
+  showPausedCampaign=true;
   activeCampaigns = [];
   pausedCampaigns = [];
 
@@ -99,8 +100,40 @@ export class CampaignDashboardComponent implements OnInit {
     this.getAlertData();
   }
 
+  viewAllTable(campaign)
+  {
+    this.viewAllbtn=false;
+    if(campaign=='paused')
+    {
+      this.showActiveCampaign=false;
+      this.showPausedCampaign=true;
+      this.pausedSelectedPageSize=this.pausedCampaigns.length
+      this.getPausedTableData();
+    }
+    else{
+      this.showActiveCampaign=true;
+      this.showPausedCampaign=false;
+      this.selectedPageSize=this.activeCampaigns.length;
+      this.getActiveTableData();
+    }
+  }
+  
+  showBothTables(){
+    this.viewAllbtn=true;
+    this.showActiveCampaign=true;
+    this.showPausedCampaign=true;
+    this.pausedSelectedPageSize=this.selectedPageSize=5;
+    this.getTableData();
+  }
+
   getTableData() {
     this.activePaginatedRows = [];
+    this.getActiveTableData();
+    this.getPausedTableData();
+  }
+
+  getActiveTableData()
+  {
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
       this.activeCampaigns = [...res];
       if (this.activeCampaigns) {
@@ -109,6 +142,9 @@ export class CampaignDashboardComponent implements OnInit {
         this.CURR_PAGE = 1;
       }
     });
+  }
+  getPausedTableData()
+  {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
       this.pausedCampaigns = [...res];
       if (this.pausedCampaigns) {
