@@ -1,0 +1,38 @@
+<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="breadcrumb">
+    
+    <div class="kamp-tabs custom-tabs">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+        </tabs>
+    </div>
+
+    <div class="outer-section">
+    <span class="i-btn">
+        <mat-icon [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-class" container="body" placement="bottom-right">
+            info_outlined</mat-icon>
+    </span>
+        <div *ngIf="activeSlide === tabRoot">
+            <lib-root-certificate></lib-root-certificate>
+        </div>
+
+        <div *ngIf="activeSlide === tabIntermediate">
+            <lib-intermediate-certificate></lib-intermediate-certificate>
+        </div>
+
+        <div *ngIf="activeSlide === tabDefault">
+            <lib-default-certificate></lib-default-certificate>
+        </div>
+
+    </div>  
+
+</base-layout>
+
+<ng-template #tooltipTemplate>
+    <div>
+        1. The Value Must Not Be Empty.<br>
+        2. The Value Must Be Between 3 to 64 Characters Long.<br>
+        3. Certificate Name Can Only Contain Alphanumeric Characters And Dashes.<br><br>
+        <i> Note: The Value You Provide May Be Copied Globally To Run The Service. The Value Provided Should Not Include
+        Personally Identifiable Or Sensitive Information.</i>
+    </div>
+</ng-template>

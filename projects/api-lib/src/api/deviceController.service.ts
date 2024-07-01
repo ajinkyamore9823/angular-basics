@@ -1,4 +1,4 @@
-/**
+    /**
  * device management API
  * device management API documentation
  *
