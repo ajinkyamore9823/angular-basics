@@ -2627,11 +2627,11 @@
   "Device type":"Device type",
   "CONFIGURATION LABEL":"Configuration label",
 
-  "HARDWARE MANIFEST FILENAME":"HARDWARE MANIFEST FILENAME1",
-  "Hardware Id":"Hardware Id1",
-  "Version":"Version1",
-  "Serial":"Serial1",
-  "Hardware Position":"Hardware Position1"
+  "HARDWARE MANIFEST FILENAME":"HARDWARE MANIFEST FILENAME",
+  "Hardware Id":"Hardware Id",
+  "Version":"Version",
+  "Serial":"Serial",
+  "Hardware Position":"Hardware Position"
 
 
 }
