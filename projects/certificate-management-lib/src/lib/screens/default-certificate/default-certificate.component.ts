@@ -22,6 +22,7 @@ export class DefaultCertificateComponent implements OnInit {
   selectedRootName: any;
   selectInterCnName: any;
   selectedCustomerSubscription: Subscription;
+  intermediateValue: any;
   constructor(
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
@@ -38,7 +39,6 @@ export class DefaultCertificateComponent implements OnInit {
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.getRootCertificate();
-      this.getInterMCertificate();
     });
   }
 
@@ -46,6 +46,9 @@ export class DefaultCertificateComponent implements OnInit {
     this.selectedRootName = ''
     this.selectedRootName = event;
 
+    this.intermediateValue=''
+    this.getInterMCertificate( this.selectedRootName);
+  
   }
   download() {
 
@@ -94,11 +97,13 @@ export class DefaultCertificateComponent implements OnInit {
     });
 
   }
-  getInterMCertificate() {
+  getInterMCertificate(selectedRootName){
+    this.intermediateCertificateOption=[];
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
-    let certificate = 'intermediate'
-    this.certificateService.fetchCertificateNamesUsingGET(certificate, selectedCustomer.customerId).subscribe((res) => {
-      res.certificateNames.forEach((cert) => {
+    let certificate='intermediate'
+    this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId,selectedRootName).subscribe((res)=>{
+      console.log('response of default=>',res);
+      res.certificateNames.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })
     });
