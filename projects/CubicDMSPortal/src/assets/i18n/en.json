@@ -393,7 +393,8 @@
         "COMMAND_SENT_SUCCESSFULL": "Command sent successfully",
         "COMMAND_SENT_MESSAGE": "Command sent to all the devices of device group",
         "COMMAND_FAILED": "Failed to send command",
-        "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group"
+        "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group",
+        "REDIRECT_TO_DEVICE_MONITORING":"Redirect to Device Monitoring"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "New Group",
@@ -577,6 +578,7 @@
         "COMMAND_PARAMETERS": "Command Parameters",
         "SEND": "Send",
         "CANCEL_BUTTON": "Cancel",
+        "EXECUTE_COMMAND":"Execute Command",
         "RESOLUTION_LIST": "Resolution List",
         "PLEASE_VISIT": "Please visit service center",
         "VALIDATION_ERROR": "Validation Error",

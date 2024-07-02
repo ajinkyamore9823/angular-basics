@@ -393,7 +393,8 @@
         "COMMAND_SENT_SUCCESSFULL": "Comando enviado exitosamente",
         "COMMAND_SENT_MESSAGE": "Comando enviado a todos los dispositivos del grupo",
         "COMMAND_FAILED": "Error al enviar comando",
-        "COMMAND_FAILED_MESSAGE": "Error al enviar comando a todos los dispositivos del grupo"
+        "COMMAND_FAILED_MESSAGE": "Error al enviar comando a todos los dispositivos del grupo",
+        "REDIRECT_TO_DEVICE_MONITORING": "Redirigir a Monitoreo de Dispositivos"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "Nuevo Grupo",
@@ -577,6 +578,7 @@
         "COMMAND_PARAMETERS": "Parámetros del Comando",
         "SEND": "Enviar",
         "CANCEL_BUTTON": "Cancelar",
+        "EXECUTE_COMMAND": "Ejecutar comando",
         "RESOLUTION_LIST": "Lista de Resolución",
         "PLEASE_VISIT": "Por favor visite el centro de servicio",
         "VALIDATION_ERROR": "Error de Validación",
