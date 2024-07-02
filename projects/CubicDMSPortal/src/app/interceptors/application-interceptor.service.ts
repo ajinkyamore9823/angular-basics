@@ -26,7 +26,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
     const fileUploadToAWSUrlPart = 'kamp-ota-bucket';
     const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
-    const fileUploadPart = 'amazone.com';
+    const fileUploadPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
 
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
