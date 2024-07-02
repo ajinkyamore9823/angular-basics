@@ -132,7 +132,9 @@
       "ROLE_DELETION": "Eliminación de roles",
       "DELETION_SUCCESS": "Función eliminada correctamente",
       "FAILED_TO_DELETE_ROLE": "No se pudo eliminar el rol: {{roleName}}",
-      "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}"
+      "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}",
+      "ROLE" : "Rol"
+
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -211,6 +213,9 @@
         "INVALID_FILE_MESSAGE": "Por favor, seleccione un archivo de texto/csv válido que contenga detalles válidos de códigos de estado del dispositivo.",
         "SEARCH_FILE": "Buscar Archivo",
         "FILE_NAME": "NOMBRE DEL ARCHIVO",
+        "DATE_&_TIME":"fecha y hora",
+        "UPLOADED_BY":"subido por",
+        "DOWNLOAD":"descargar",
         "TARGET_TYPE": "Tipo de Destino",
         "COMMAND": "Comando",
         "DESCRIPTION": "Descripción",
@@ -2649,5 +2654,30 @@
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
     "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
-  }
+  },
+
+  "COLLECTION NAME": "Nombre de la colección",
+  "DEVICE TYPE": "Tipo de dispositivo",
+  "VERSION NUMBER": "Número de versión",
+  "SOFTWARE MANIFEST FILE": "Archivo de manifiesto de software",
+
+  "Target Type": "Tipo de objetivo",
+  "Command": "Comando",
+  "Description": "Descripción",
+  "Parameter Count": "Cantidad de parámetros",
+
+  "COMPONENT ID": "ID del componente",
+  "DESCRIPTION": "Descripción",
+
+  "STATUS CODE": "Código de estado",
+  "TYPE": "Tipo",
+
+  "Device type": "Tipo de dispositivo",
+  "CONFIGURATION LABEL": "Etiqueta de configuración",
+
+  "HARDWARE MANIFEST FILENAME": "Nombre del archivo de manifiesto de hardware",
+  "Hardware Id": "ID de hardware",
+  "Version": "Versión",
+  "Serial": "Número de serie",
+  "Hardware Position": "Posición del hardware"
 }

@@ -132,7 +132,8 @@
       "ROLE_DELETION": "Role Deletion",
       "DELETION_SUCCESS": "Role successfully deleted",
       "FAILED_TO_DELETE_ROLE": "Failed to delete role: {{roleName}}",
-      "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}"
+      "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}",
+      "ROLE" : "Role"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -211,6 +212,9 @@
         "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details.",
         "SEARCH_FILE": "Search File",
         "FILE_NAME": "FILE NAME",
+        "DATE_&_TIME":"date & time",
+        "UPLOADED_BY":"uploaded by",
+        "DOWNLOAD":"download",
         "TARGET_TYPE": "Target Type",
         "COMMAND": "Command",
         "DESCRIPTION": "Description",
@@ -2602,5 +2606,32 @@
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
     "SELECT_ALL_VEHICLES": "Select all vehicles"
-  }
+  },
+
+  "COLLECTION NAME":"COLLECTION NAME",
+  "DEVICE TYPE":"DEVICE TYPE",
+  "VERSION NUMBER":"VERSION NUMBER",
+  "SOFTWARE MANIFEST FILE":"SOFTWARE MANIFEST FILE",
+
+  "Target Type":"Target Type",
+  "Command":"Command",
+  "Description":"Description",
+  "Parameter Count":"Parameter Count",
+
+  "COMPONENT ID":"COMPONENT ID",
+  "DESCRIPTION":"DESCRIPTION",
+
+  "STATUS CODE":"Status Code",
+  "TYPE":"type",
+
+  "Device type":"Device type",
+  "CONFIGURATION LABEL":"Configuration label",
+
+  "HARDWARE MANIFEST FILENAME":"HARDWARE MANIFEST FILENAME1",
+  "Hardware Id":"Hardware Id1",
+  "Version":"Version1",
+  "Serial":"Serial1",
+  "Hardware Position":"Hardware Position1"
+
+
 }
