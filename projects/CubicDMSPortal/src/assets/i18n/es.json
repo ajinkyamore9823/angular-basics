@@ -720,7 +720,9 @@
         "FILTER_THE_DEVICE_LIST_BASED_ON": "Filtrar la lista de dispositivos según la matriz de puertas",
         "FILTER_BASED_ON_ARRAY_POSITION_NAME": "Filtrar la lista de dispositivos según el nombre de la posición en la matriz",
         "OUT_OF": "de",
+        "VIEW_SELECTED": "Ver Seleccionado",
         "SORT_BY": "Ordenar por",
+        "DEVICES_FOUND": "dispositivos encontrados",
         "DATA_VIEW": "Vista de datos",
         "SELECTED_DEVICES": "dispositivos seleccionados",
         "PACKAGE_REPOSITORIES": "Repositorios de paquetes",
@@ -2681,5 +2683,29 @@
   "Hardware Id": "ID de hardware",
   "Version": "Versión",
   "Serial": "Número de serie",
-  "Hardware Position": "Posición del hardware"
+  "Hardware Position": "Posición del hardware",
+
+  "CAMPAIGN STATUS": "Estado de la campaña",
+  "SELECT": "Seleccionar",
+
+  "NAME": "NOMBRE",
+  "TARGET DEVICE TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
+  "CREATED BY": "CREADO POR",
+  "DATE": "FECHA",
+  "PRIORITY": "PRIORIDAD",
+  "ORCHESTRATION TYPE": "TIPO DE ORQUESTACIÓN",
+  "ACTION": "ACCIÓN",
+
+  "BATCH NUMBER": "NÚMERO DE LOTE",
+  "DEVICE COUNT": "CANTIDAD DE DISPOSITIVIVOS",
+  "BATCH STATUS": "ESTADO DEL LOTE",
+
+  "DEVICE ID": "ID DEL DISPOSITIVO",
+  "UPDATE STATUS": "ESTADO DE ACTUALIZACIÓN",
+  "TIMESTAMP": "ESTAMPILLA DE TIEMPO",
+  "FILE NAME": "NOMBRE DEL ARCHIVO",
+  "DOWNLOAD": "DESCARGAR"
+
+
+
 }

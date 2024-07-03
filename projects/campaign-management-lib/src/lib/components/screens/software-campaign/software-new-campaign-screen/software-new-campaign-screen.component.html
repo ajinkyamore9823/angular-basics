@@ -647,8 +647,8 @@
                             style="opacity: 1; width: auto; background: #0c7fcc">
                             <div style="font:300 16px / 20px ;font-family: 'Helvetica Neue';">
                               {{createCampaignData.devices.length}} &nbsp;
-                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span>
-                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
+                              <span *ngIf="createCampaignData.devices.length==1">{{'COMMON.DEVICE_SELECTED' | translate}}</span>
+                              <span *ngIf="createCampaignData.devices.length>1">{{'COMMON.DEVICES_SELECTED' | translate}}</span>
                             </div>
 
                             <mat-icon>expand_more</mat-icon>
@@ -662,13 +662,13 @@
                               ">
                               <button mat-menu-item *ngFor="let option of selectOptions"
                                 (click)="selectedViewOptions($event, option)">
-                                {{ option["key"] }}
+                                {{ option["key"] | translate }}
                               </button>
                             </div>
                             <ng-template #showSimpleOptions>
                               <button mat-menu-item *ngFor="let option of selectOptions"
                                 (click)="selectedViewOptions($event, option)">
-                                {{ option }}
+                                {{ option | translate }}
                               </button>
                             </ng-template>
                           </div>

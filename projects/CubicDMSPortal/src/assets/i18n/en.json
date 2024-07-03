@@ -2633,7 +2633,30 @@
   "Hardware Id":"Hardware Id",
   "Version":"Version",
   "Serial":"Serial",
-  "Hardware Position":"Hardware Position"
+  "Hardware Position":"Hardware Position",
+
+  "CAMPAIGN STATUS":"CAMPAIGN STATUS",
+  "SELECT": "Select",
+
+  "NAME": "NAME",
+  "TARGET DEVICE TYPE":"TARGET DEVICE TYPE",
+  "CREATED BY":"CREATED BY",
+  "DATE": "DATE",
+  "PRIORITY":"PRIORITY",
+  "ORCHESTRATION TYPE":"ORCHESTRATION TYPE",
+  "ACTION":"ACTION",
+
+  "BATCH NUMBER":"BATCH NUMBER",
+  "DEVICE COUNT":"DEVICE COUNT",
+  "BATCH STATUS":"BATCH STATUS",
+
+  "DEVICE ID":"DEVICE ID",
+  "UPDATE STATUS":"UPDATE STATUS",
+  "TIMESTAMP":"TIMESTAMP",
+  "FILE NAME":"FILE NAME",
+  "DOWNLOAD":"DOWNLOAD"
+
+
 
 
 }
