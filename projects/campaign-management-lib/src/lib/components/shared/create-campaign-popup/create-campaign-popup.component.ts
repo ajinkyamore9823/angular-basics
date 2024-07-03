@@ -165,7 +165,6 @@ export class CreateCampaignPopupComponent implements OnInit {
     const campaignId = this.campaignIds[index];
     this.campaignID = campaignId
     const batchDetailId = this.batchDetailIds[index];
-    console.log("campaignid", campaignId)
     const batchStatus = element['BATCH STATUS'];
     if (batchStatus === 'pending') {
       this.getPendingBatchData(batchDetailId, campaignId);
@@ -236,7 +235,6 @@ export class CreateCampaignPopupComponent implements OnInit {
     this.outerTableDataSource.data = [];
     this.batchDetailsService.getBatchDetailsByCampaignIdUsingGET(id, userEmail).subscribe(
       (batchDetails: any[]) => {
-        console.log('email Name:', userEmail);
         this.campaignIds = batchDetails.map((item) => (item.campaignId));
         this.batchDetailIds = batchDetails.map((item) => (item.batchId));
         this.activeStartButton = batchDetails.map((item) => (item.activeStartButton));

@@ -5,8 +5,9 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
+import { DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
+import * as StringUtils from '../../stringUtils';
 /*
     // jscpd:ignore-end
   */
@@ -41,7 +42,8 @@ export class DeviceStatusCodesComponent implements OnInit {
   description: string = "";
   referenceDataFileType: string = "device-status-code"
   invalidFile: boolean;
-
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
 
 
 /*
@@ -55,14 +57,10 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.onUploadClicked();
   }
 
-
-
-
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
@@ -92,59 +90,24 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
-  snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-  )
-
-  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', ' ')
-      .replace('_', ' ')
-  )
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace(' ', '-')
-  )
-
-
-  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-      .replace(' ', '')
-  )
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
-
-
   process(data) {
     this.csvData = []
-    const z = [];
+    const p = [];
     data.forEach(d => {
 
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
         if (element.toLowerCase() !== 'device_type') {
-          x[this.snakeToColumn(element)] = d[element]
-          y[this.snakeToCamel(element)] = d[element]
+          x[StringUtils.snakeToColumn(element)] = d[element]
+          y[StringUtils.snakeToCamel(element)] = d[element]
         }
       });
       this.csvData.push(y)
-      z.push(x);
+      p.push(x);
     });
-    console.log(z);
 
-    return z;
+    return p;
   }
   /*
     // jscpd:ignore-end
@@ -178,7 +141,6 @@ export class DeviceStatusCodesComponent implements OnInit {
     // jscpd:ignore-start
   */
   onFileDropped(event) {
-    console.log('on file drop', event);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
@@ -199,7 +161,6 @@ export class DeviceStatusCodesComponent implements OnInit {
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
         if (!this.checkProps(arg[0])) {
           this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
           this.dataSource = [];
@@ -211,7 +172,6 @@ export class DeviceStatusCodesComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
         }
         setTimeout(() => {
           this.loading = false;
@@ -238,7 +198,6 @@ export class DeviceStatusCodesComponent implements OnInit {
         return false;
       }
 
-      console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         this.file = null;
         const fileList = inp.files;
@@ -257,7 +216,6 @@ export class DeviceStatusCodesComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              console.log('Arg: ', arg);
               if (arg != undefined && arg.length > 0) {
                 if (!this.checkProps(arg[0])) {
                   this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
@@ -272,10 +230,8 @@ export class DeviceStatusCodesComponent implements OnInit {
                   this.invalidFile = false;
                   this.data = arg;
                   this.dataSource = this.process(arg);
-                  console.log(this.dataSource);
                 }
               }
-              console.log('s: ', this.dataSource);
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -316,13 +272,13 @@ export class DeviceStatusCodesComponent implements OnInit {
 
     };
 
-    this.deviceControllerService.createFilelUpldRequestUsingPOST(uploadReq as any).subscribe((x: any) => {
+    this.deviceControllerService.createFilelUpldRequestUsingPOST(uploadReq as any).subscribe((response: any) => {
 
       // Get file id , file url and uploadReq.fileType from above response 
       // Generating URL for next api ie file upload to azure storage 
-      const fileId = x.fileId;
+      const fileId = response.fileId;
       // this.referenceDataFileType =x.referenceDataFileType;
-      const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+      const url = response.fileStorageUrl + '?' + response.uploadSecurityData;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
@@ -334,24 +290,24 @@ export class DeviceStatusCodesComponent implements OnInit {
           showLoading: true,
         }
       });
-      let fileUrl = x.fileStorageUrl;
+      let fileUrl = response.fileStorageUrl;
       uploadingPopup.disableClose = true;
       // API Call to uplaod CSV File 
-      let dumpDataPaylod = {
-        customerId: this.activeCustomerId,
-        deviceType: this.selectedDevice.deviceType,
-        deviceStatusCode: this.csvData,
-        fileId: fileId,
-        fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType: this.referenceDataFileType
+      
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,
@@ -394,7 +350,6 @@ export class DeviceStatusCodesComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
-            console.log(data);
           })
         })
 
@@ -410,7 +365,6 @@ export class DeviceStatusCodesComponent implements OnInit {
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
     });

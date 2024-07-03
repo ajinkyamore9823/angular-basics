@@ -46,9 +46,7 @@ export class DeviceMonitoringMapComponent implements OnInit {
       }
     }
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
-    setTimeout(() => {
-      this.loadMap();
-    }, 500);
+    this.loadMap();
   }
   ngOnChanges(){
     if(this.devices !== undefined && this.devices.length > 0){
@@ -83,6 +81,10 @@ export class DeviceMonitoringMapComponent implements OnInit {
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+
+    });
+
+    this.map.events.add('ready', () => {
 
       // Construct a zoom control and add it to the map.
       this.map.controls.add(new Atlas.control.ZoomControl(), {

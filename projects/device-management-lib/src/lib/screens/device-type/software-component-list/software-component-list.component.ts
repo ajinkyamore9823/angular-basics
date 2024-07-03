@@ -38,6 +38,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
 
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
+  
   contentOptions = {
 
     createBtn: 'Upload',
@@ -153,13 +156,20 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
         });
         console.log("check", this.dataSource);
         uploadingPopup.disableClose = true;
-        this.httpClient.put(url, this.file, {
+        let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
           headers: {
             'x-ms-blob-type': 'BlockBlob',
             'x-ms-version': '2021-02-12',
             'Access-Control-Allow-Origin': '*'
           }
-        }).subscribe(
+        };
+      }
+        this.httpClient.put(url, this.file, options).subscribe(
           data => {
             let selectedCustomer = this.intercom.getPersist('selectedCustomer');          
             const payload = {
@@ -259,21 +269,21 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
         if (Array.isArray(arg) && arg.length > 0) {
           // Handle parsed array data (e.g., ZIP with multiple XML files or CSV)
-          this.dataSource.data = arg.map(x => {
-            this.swVersion = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['version-num'];
+          this.dataSource.data = arg.map(z => {
+            this.swVersion = z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['version-num'];
             let submanifest;
 
-            if (Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest)) {
-              submanifest = x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest;
-            } else if (typeof x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest === 'object') {
-              submanifest = [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest];
+            if (Array.isArray(z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest)) {
+              submanifest = z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest;
+            } else if (typeof z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest === 'object') {
+              submanifest = [z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.submanifest?.OpSoftwareSubmanifest];
             }
 
             return {
-              'DDVERSION': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['DDVersion'],
-              'DEVICE TYPE': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
-              'VERSION NUMBER': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateVersion'],
-              'FILE NAME': x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['File-name'],
+              'DDVERSION': z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['DDVersion'],
+              'DEVICE TYPE': z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['device-type'],
+              'VERSION NUMBER': z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['UpdateVersion'],
+              'FILE NAME': z?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor['File-name'],
               children: submanifest?.map((y: any) => {
                 return {
                   'COMPONENT FILE NAME': y['File-name'],

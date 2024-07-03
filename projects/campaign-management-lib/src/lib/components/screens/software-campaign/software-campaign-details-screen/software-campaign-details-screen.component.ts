@@ -139,6 +139,29 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.getSecondChildData(event.element.data.id);
   }
 
+  mapCampaignDetails(details) {
+    return details.map(x => {
+      return {
+        data: { id: x.campaignId },
+        'NAME': x?.title === undefined ? 'NA' : x.title,
+        'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
+        'TARGET DEVICE TYPE': x.targetType,
+        'CAMPAIGN STATUS': x.status,
+        'CREATED BY': x.createdBy,
+        'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        }),
+        'PRIORITY': x.priority,
+        'ORCHESTRATION TYPE': x.orchestrationType,
+        'ACTION': '',
+        children: [],
+        children2: []
+      };
+    });
+  }
+
   /*
     // jscpd:ignore-start
   */
@@ -157,66 +180,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
             return x;
           }
         });
-        this.campaignDataSource.data = this.campaignDetails.map(x => {
-          return {
-            data: { id: x.campaignId },
-            'NAME': x?.title === undefined ? 'NA' : x.title,
-            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
-            'TARGET DEVICE TYPE': x.targetType,
-            'CAMPAIGN STATUS': x.status,
-            'CREATED BY': x.createdBy,
-            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
-              year: "numeric",
-              month: "short",
-              day: "numeric"
-            }),
-            'PRIORITY': x.priority,
-            'ORCHESTRATION TYPE': x.orchestrationType,
-            'ACTION': '',
-            children: [],
-            children2: []
-          };
-        });
-        this.configTableDataSource.data = this.campaignDetails.map(x => {
-          return {
-            data: { id: x.campaignId },
-            'NAME': x?.title === undefined ? 'NA' : x.title,
-            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
-            'TARGET DEVICE TYPE': x.targetType,
-            'CAMPAIGN STATUS': x.status,
-            'CREATED BY': x.createdBy,
-            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
-              year: "numeric",
-              month: "short",
-              day: "numeric"
-            }),
-            'PRIORITY': x.priority,
-            'ORCHESTRATION TYPE': x.orchestrationType,
-            'ACTION': '',
-            children: [],
-            children2: []
-          };
-        });
-        this.configTableDataSource2.data = this.campaignDetails.map(x => {
-          return {
-            data: { id: x.campaignId },
-            'NAME': x?.title === undefined ? 'NA' : x.title,
-            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
-            'TARGET DEVICE TYPE': x.targetType,
-            'CAMPAIGN STATUS': x.status,
-            'CREATED BY': x.createdBy,
-            'DATE': new Date(x.createdOn).toLocaleTimeString('en-US', {
-              year: "numeric",
-              month: "short",
-              day: "numeric"
-            }),
-            'PRIORITY': x.priority,
-            'ORCHESTRATION TYPE': x.orchestrationType,
-            'ACTION': '',
-            children: [],
-            children2: []
-          };
-        });
+        this.campaignDataSource.data = this.mapCampaignDetails(this.campaignDetails);
+        this.configTableDataSource.data = this.mapCampaignDetails(this.campaignDetails);
+        this.configTableDataSource2.data = this.mapCampaignDetails(this.campaignDetails);
         this.campaignDataSource.data = [...this.campaignDataSource.data];
         this.getSecondChildData(this.id);
         this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)

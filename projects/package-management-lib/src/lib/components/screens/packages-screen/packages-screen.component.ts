@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent, UserAuthority } from 'common-lib';
+import { COMPONENT_STATE, ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -178,6 +178,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
       this.onRadioPackageclick();
@@ -241,27 +242,32 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-end
   */
 
+  mapPackageDetails(contents) {
+    return contents.map(x => {
+      return {
+        'Name': x.title,
+        'Description': x.description || x.targetType,
+        'Target Device': x.targetType,
+        'Status': x.packageApprovalStatus,
+        'Effective Date': x.activationTime,
+        'Upload Information': x.uploadInformation || x.version,
+        "Created By": x.createdBy,
+        "Action Taken By": x.actionTakenBy,
+        Id: x.packageVersionId,
+        data: x,
+        packageDataId: x.packageDataId
+      };
+    });
+  }
+
   /*
     // jscpd:ignore-start
   */
   getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null , 0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
-        return {
-          'Name': x.title,
-          'Description': x.description || x.targetType,
-          'Target Device': x.targetType,
-          'Status': x.packageApprovalStatus,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          "Created By": x.createdBy,
-          "Action Taken By": x.actionTakenBy,
-          Id: x.packageVersionId,
-          data: x,
-          packageDataId : x.packageDataId
-        };
-      });
+      this.content = this.content = this.mapPackageDetails(data.content);
+
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
@@ -313,15 +319,12 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   afterDateSelected(event: any) {
-    console.log(event);
-    console.log(this.selectedRow);
-    let payload = {
+    let reqJSON = {
       "activationTime": event,//event+"T18:12:05.415Z",
       "description": this.selectedRow.Description,
       "packageVersionId": this.selectedRow.Id
     }
-    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
-      console.log("Updated date for : " + payload.packageVersionId);
+    this.packageService.updatePackageVersionUsingPUT(reqJSON).subscribe(data => {
       this.intercom.showToaster('Packge Version Updated', `The package activation date updated successfully`, TOASTER_TYPES.SUCCESS);
       this.show = 0;
       this.getPackagesData();
@@ -420,21 +423,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
     this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId,null, null,0, 1000).subscribe((data: any) => {
-      this.content = data.content.map(x => {
-        return {
-          'Name': x.title,
-          'Description': x.description || x.targetType,
-          'Target Device': x.targetType,
-          'Status': x.packageApprovalStatus,
-          'Effective Date': x.activationTime,
-          'Upload Information': x.uploadInformation || x.version,
-          "Created By": x.createdBy,
-          "Action Taken By": x.actionTakenBy,
-          Id: x.packageVersionId,
-          data: x,
-          packageDataId : x.packageDataId
-        };
-      });
+      this.content = this.content = this.mapPackageDetails(data.content);
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
       this.dataSource = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);

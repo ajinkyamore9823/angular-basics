@@ -14,7 +14,7 @@
                     <label class="kamp-input-label">Select Intermediate Certificate <span class="astriks-color">*</span></label>
                         <app-dropdown #elInterDrop id="protocolId" class="protocol-dropdown"
                         [options]="intermediateCertificateOption" [key]=""
-                        (afterSelected)="afterSelectingIntrCert($event)"
+                        (afterSelected)="afterSelectingIntrCert($event)" [label]="intermediateValue"
                         [value]="selectedInterCertId">
                       </app-dropdown>
                   </div>

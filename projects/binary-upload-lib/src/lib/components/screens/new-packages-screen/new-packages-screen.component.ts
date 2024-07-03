@@ -91,7 +91,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-  
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   selectedDevice;
   public file: any;
   public loading = false;
@@ -281,14 +282,21 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         }
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl;
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
       uploadingPopup.disableClose = true;
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         const payload = {
           applyCampaign: false,
           fileUploadRequestUuid: x.uuid,
@@ -621,14 +629,21 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
           const formData: FormData = new FormData();
           formData.append('file', this.file);
+          let options = {};
     
-          this.httpClient.put(url, this.file, {
-            headers: {
-              'x-ms-blob-type': 'BlockBlob',
-              'x-ms-version': '2021-02-12',
-              'Access-Control-Allow-Origin': '*'
-            }
-          }).subscribe(
+          // Check if the URL contains the Azure or AWS part
+          if (url.includes(this.fileUploadToAzureUrlPart)) {
+            console.log("in side azure")
+            // Include specific headers for Azure
+            options = {
+              headers: {
+                'x-ms-blob-type': 'BlockBlob',
+                'x-ms-version': '2021-02-12',
+                'Access-Control-Allow-Origin': '*'
+              }
+            };
+          }
+          this.httpClient.put(url, this.file, options).subscribe(
             data => {
               console.log(data);
               uploadingPopup.close();

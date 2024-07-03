@@ -89,50 +89,51 @@ export class PopupScreenComponent implements OnInit {
     }
   }
 
-  /*
-    // jscpd:ignore-start
-  */
-  createCampaignUsingDevices(payload) {
-    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x: any) => {
-      console.log("campaign created using devices", x)
-
-      const successDiaglo = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
-          type: "SUCCESS"
-        }
+  successCampaign(response: any) {
+    const successDiaglo = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'New Campaign Created',
+        description: `New campaign has been created`,
+        type: "SUCCESS"
       }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-        if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
-        } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
+    }
+    );
+    setTimeout(() => {
+      localStorage.removeItem('selectedPackageVersionId');
+      successDiaglo.close();
+      if (this.createCampaignPayload.contentType === "CONFIG") {
+        this.router.navigateByUrl("screens/campaign-management/list")
+      } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
+        this.router.navigateByUrl("screens/campaign-management/software-list")
 
-        }
-      }, 600);
+      }
+    }, 600);
+  }
+
+  errorCampaign(err: any) {
+    let title = "Failed To Create Campaign";
+    let desc = "It was not possible to create campaign at moment please try again later.";
+    if (err.status === 403) {
+      title = "Access Denied"
+      desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+    }
+    // this.dialogRef.close();
+    const errDialog = this.dialog.open(PopupComponent, {
+      data: {
+        title: title,
+        description: desc,
+        type: "ERROR"
+      }
+    }
+    );
+  }
+
+  createCampaignUsingDevices(payload) {
+    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((response: any) => {
+      this.successCampaign(response);
     }, (err: any) => {
       if (err) {
-        console.log("err2", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
-        if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-        }
-        // this.dialogRef.close();
-        const errDialog = this.dialog.open(PopupComponent, {
-          data: {
-            title: title,
-            description: desc,
-            type: "ERROR"
-
-          }
-        }
-        );
+        this.errorCampaign(err);
       }
     })
   }
@@ -145,45 +146,11 @@ export class PopupScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   createCampaignUsingGroup(id, payload) {
-    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
-      console.log("campaign created using group", x)
-      const successDiaglo = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
-          type: "SUCCESS"
-        }
-      }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-        if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
-        } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
-
-        }
-      }, 600);
-
+    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((response: any) => {
+      this.successCampaign(response);
     }, (err: any) => {
       if (err) {
-        console.log("err1", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
-        if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-        }
-        // this.dialogRef.close();
-        const errDialog = this.dialog.open(PopupComponent, {
-          data: {
-            title: title,
-            description: desc,
-            type: "ERROR"
-          }
-        }
-        );
+        this.errorCampaign(err);
       }
     })
   }

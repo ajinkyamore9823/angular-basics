@@ -51,19 +51,18 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class UserResourceService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
-
+    protected basePath;
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'profileservice';
+
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
+
         }
-this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     }
 
     /**
