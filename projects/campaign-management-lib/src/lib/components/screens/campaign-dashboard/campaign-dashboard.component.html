@@ -6,9 +6,14 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">Active Campaign ({{activeCampaigns.length}})</div>
+          <div class="title">Active Campaign ({{filteredActiveCampaigns.length}})</div>
           <div class="right-section">
-            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All</div>
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
+            </div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <div>
               <button class="progress-filter-button" [matMenuTriggerFor]="filterMenu">
                 <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
@@ -94,10 +99,12 @@
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="PAGES>1">
               <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingActivePageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
+            </div>
             </div>
             <div class="legend-class">
               <div class="mr-25">
@@ -155,9 +162,13 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">Paused Campaign ({{pausedCampaigns.length}})</div>
+          <div class="title">Paused Campaign ({{filteredPausedCampaigns.length}})</div>
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
               <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
             </button>
@@ -249,10 +260,12 @@
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="P_PAGES>1">
               <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptionsPaused"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
               </app-dropdown>
+            </div>
             </div>
             <div class="legend-class">
               <div class="mr-25">

@@ -656,3 +656,33 @@
 .px-3.right-padding-4 {
   padding-right: 4px !important;
 }
+.search-wrapper {
+  display: flex;
+  border: 0.63px solid var(--input-border);
+  border-radius: 5px;
+  margin-right: 16px;
+  padding: 10px 12px;
+  align-items: center;
+  // width: 470px;
+  width: 250px !important;
+  height: 30px;
+  border-color: rgba(84, 98, 113, 1);
+ 
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+    border:rgba(84, 98, 113, 1);
+  }
+ 
+  .search-input {
+    background: var(--input-background);
+    outline: none;
+    border: none;
+    color: var(--input-text-color);
+    width: 100%;
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+  }
+ 
+}
