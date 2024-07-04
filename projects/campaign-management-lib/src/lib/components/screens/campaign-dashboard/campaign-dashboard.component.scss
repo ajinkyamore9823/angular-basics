@@ -36,6 +36,7 @@
       datatable-body-cell:not(:first-child) > .datatable-body-cell-label{
         padding-left: 3px !important;
       }
+      
 
       .ngx-datatable.bootstrap .datatable-header {
         border-bottom: 1px solid #6D6E7066 !important;
@@ -188,7 +189,27 @@
     }
   }
 }
-
+/* Apply to both active and paused campaign tables */
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row {
+  transition: background-color 0.2s ease-in-out;
+}
+ 
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row:hover,
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row:active,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row:hover,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row:active {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+ 
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active,
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active:hover,
+::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active:active,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active:hover,
+::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active:active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
 .color-dots{
   position: relative;
   top: -1px;
@@ -334,6 +355,20 @@
   opacity: 1 !important;
   justify-content: left;
 }
+// ::ng-deep .table-container-top{
+//   position: relative;
+// }
+// // ::ng-deep .my-custom-tooltip {
+//   // position:absolute;
+//   z-index: 1000;
+//   max-width: 300px;
+// }
+//  ::ng-deep .tooltip.bs-tooltip-top{
+//   transform: translate(0, -100%) !important;
+//  }
+//  ::ng-deep .tooltip.bs-tooltip-bottom{
+//   transform: translate(0, -100%) !important;
+//  }
 
  ::ng-deep .my-custom-tooltip .tooltip-inner::before {
   content: "";
@@ -350,6 +385,7 @@
   background-color: #04304C !important;
   border-right: 0;
   border-bottom: 0;
+  word-wrap: break-word;
 }
 
  ::ng-deep .paused-tooltip .tooltip-inner {
@@ -450,6 +486,8 @@
   justify-content: center !important;
   align-items: center !important;
   z-index: 1000;
+  background-color: rgba(3, 38, 62, 0.6) !important;
+  backdrop-filter: blur(1px) !important;
 }
 
 /*
@@ -553,7 +591,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
 }
 

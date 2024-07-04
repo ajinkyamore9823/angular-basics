@@ -101,6 +101,13 @@ export class CampaignDashboardComponent implements OnInit {
       }
     });
     this.getAlertData();
+    this.dialog.afterOpened.subscribe(() => {      
+      document.body.classList.add('popup-open');    
+    });     
+    this.dialog.afterAllClosed.subscribe(() => {       
+      document.body.classList.remove('popup-open');     
+    });
+ 
   }
 
   viewAllTable(campaign)
@@ -354,7 +361,7 @@ export class CampaignDashboardComponent implements OnInit {
       hasBackdrop: true
     });
 
-    // Automatically close the popup after 5 seconds
+    // // Automatically close the popup after 5 seconds
     setTimeout(() => {
       this.closeSuccessPopup();
     }, 5000);
@@ -363,6 +370,7 @@ export class CampaignDashboardComponent implements OnInit {
   closeSuccessPopup(): void {
     if (this.successPopupDialogRef) {
       this.successPopupDialogRef.close();
+      this.successPopupDialogRef = null;
     }
   }
   onPauseClick(row) {
