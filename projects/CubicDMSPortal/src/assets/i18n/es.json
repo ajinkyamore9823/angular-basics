@@ -1214,7 +1214,12 @@
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_VERSION": "Nueva versión",
-        "SEARCH": "Buscar"
+        "SEARCH": "Buscar",
+        "THANK_YOU": "Gracias por agregar el paquete para la creación de campañas. Esta función no está disponible en este momento. ¡Estará disponible muy pronto! Gracias !",
+        "PLEASE_WAIT": "Espere por favor",
+        "PACKAGE_DISABLED_PROGRESS": "¡Desactivación de la versión del paquete en progreso!",
+        "SUCCESS": "Éxito",
+        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!" 
       },
       "NEW_VERSION": {
         "CONFIRM_DELETION": "Confirmar eliminación de rol",

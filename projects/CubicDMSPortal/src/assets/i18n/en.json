@@ -1077,7 +1077,12 @@
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_VERSION": "New Version",
-        "SEARCH": "Search"
+        "SEARCH": "Search",
+        "THANK_YOU": "Thank you for adding the package for campaign creation.This feature is not available right now,This will be available super soon! Thanks you !",
+        "PLEASE_WAIT": "Please wait",
+        "PACKAGE_DISABLED_PROGRESS": "Package version disable in progress !",
+        "SUCCESS": "Success",
+        "PACKAGE_DISABLED_SUCCESS": "Package version disabled successfully !"
       },
       "NEW_VERSION": {
         "CONFIRM_DELETION": "Confirm Role Deletion",
