@@ -11,7 +11,7 @@
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
             </div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <div>
@@ -166,7 +166,7 @@
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
@@ -359,7 +359,7 @@
 
   </div>
   <!-- Resume Confirmation Popup -->
-  <ng-template #resumeConfirmationTemplate>
+  <!-- <ng-template #resumeConfirmationTemplate>
     <div class="popup-overlay">
       <div class="popup-container">
         <h2 class="popup-title">Resume Campaign</h2>
@@ -372,10 +372,10 @@
         </div>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Resume Success Popup -->
-  <ng-template #successPopupTemplate>
+  <!-- <ng-template #successPopupTemplate>
     <div class="popup-overlay">
       <div class="popup-container success-popup">
         <h2 class="popup-title">Campaign Resumed</h2>
@@ -389,10 +389,10 @@
         <p class="popup-text">{{rowData.campaignName}} has been successfully added in the Active Campaigns list.</p>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Pause Confirmation Popup -->
-  <ng-template #pauseConfirmationTemplate>
+  <!-- <ng-template #pauseConfirmationTemplate>
     <div class="popup-overlay">
       <div class="popup-container">
         <h2 class="popup-title">Pause Campaign</h2>
@@ -405,10 +405,10 @@
         </div>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Pause Success Popup -->
-  <ng-template #pausedsuccessPopupTemplate>
+  <!-- <ng-template #pausedsuccessPopupTemplate>
     <div class="popup-overlay">
       <div class="popup-container success-popup" (click)="$event.stopPropagation">
         <h2 class="popup-title">Campaign Paused</h2>
@@ -422,10 +422,10 @@
         <p class="popup-text">{{rowData.campaignName}} has been successfully added in the Paused Campaigns list.</p>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Reject Confirmation Popup -->
-  <ng-template #rejectConfirmationTemplate>
+  <!-- <ng-template #rejectConfirmationTemplate>
     <div class="popup-overlay">
       <div class="popup-container">
         <h2 class="popup-title">Reject Campaign</h2>
@@ -438,10 +438,10 @@
         </div>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Approve Confirmation Popup -->
-  <ng-template #approveConfirmationTemplate>
+  <!-- <ng-template #approveConfirmationTemplate>
     <div class="popup-overlay">
       <div class="popup-container">
         <h2 class="popup-title">Approval Request</h2>
@@ -454,9 +454,9 @@
         </div>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
   <!-- Approve Success Popup -->
-  <ng-template #approveSuccessPopupTemplate>
+  <!-- <ng-template #approveSuccessPopupTemplate>
     <div class="popup-overlay">
       <div class="popup-container success-popup">
         <h2 class="popup-title">Campaign Added</h2>
@@ -471,10 +471,10 @@
         </p>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
 
   <!-- Reject Success Popup -->
-  <ng-template #rejectSuccessPopupTemplate>
+  <!-- <ng-template #rejectSuccessPopupTemplate>
     <div class="popup-overlay">
       <div class="popup-container success-popup">
         <h2 class="popup-title">Campaign Rejected</h2>
@@ -489,10 +489,10 @@
           Notifications.</p>
       </div>
     </div>
-  </ng-template>
+  </ng-template> -->
   <!-- API Error Popup -->
   <!-- Error Dialog Template -->
-  <ng-template #errorDialog let-data>
+  <!-- <ng-template #errorDialog let-data>
     <div class="popup-container-error">
       <h2 mat-dialog-title class="popup-title-error">Error</h2>
       <div class="popup-divider"></div>
@@ -505,7 +505,7 @@
         </p>
       </mat-dialog-content>
     </div>
-  </ng-template>
+  </ng-template> -->
 
 
 </base-layout>
