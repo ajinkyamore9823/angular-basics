@@ -132,6 +132,8 @@ export class RootCertificateComponent implements OnInit {
     this.selectedCountryName = selectedCountry.countryName;
     this.selectedCountryCode = selectedCountry.iso2Code;
     this.getStatesOfSelectedCountry();
+    this.selectedCityName = null;
+    this.selectedStateName = null;
   }
 
   afterSelectingState(event) {

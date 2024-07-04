@@ -22,6 +22,8 @@ export class IntermediateCertificateComponent implements OnInit {
     private certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
+    console.log('hello');
+    // this.getRootCertificate();
     this.intermediateCertForm = new FormGroup({
       certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
       Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
@@ -64,6 +66,7 @@ export class IntermediateCertificateComponent implements OnInit {
   }
 
   getRootCertificate(){
+    console.log('  this.certificateOption')
     let certificate='root';
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId).subscribe((certDetails:any)=>{
