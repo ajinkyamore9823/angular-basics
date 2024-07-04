@@ -44,10 +44,14 @@ export class CampaignDashboardComponent implements OnInit {
   approveConfirmationDialogRef: MatDialogRef<any>;
   rejectConfirmationDialogRef: MatDialogRef<any>;
   selectedAlert: any;
-
-
+  viewAllbtn=true;
+  showActiveCampaign=true;
+  showPausedCampaign=true;
   activeCampaigns = [];
   pausedCampaigns = [];
+  searchTerm="";
+  filteredActiveCampaigns=this.activeCampaigns;
+  filteredPausedCampaigns=this.pausedCampaigns;
 
   rows: any[] = [];
   activePaginatedRows: any[] = [];
@@ -99,24 +103,85 @@ export class CampaignDashboardComponent implements OnInit {
     this.getAlertData();
   }
 
+  viewAllTable(campaign)
+  {
+    this.viewAllbtn=false;
+    if(campaign=='paused')
+    {
+      this.showActiveCampaign=false;
+      this.showPausedCampaign=true;
+      this.pausedSelectedPageSize=this.pausedCampaigns.length;
+      this.getPausedTableData();
+    }
+    else{
+      this.showActiveCampaign=true;
+      this.showPausedCampaign=false;
+      this.selectedPageSize=this.activeCampaigns.length;
+      this.getActiveTableData();
+    }
+  }
+  
+  showBothTables(){
+    this.viewAllbtn=true;
+    this.showActiveCampaign=true;
+    this.showPausedCampaign=true;
+    this.pausedSelectedPageSize=this.selectedPageSize=5;
+    this.getTableData();
+    this.searchTerm="";
+  }
+
   getTableData() {
     this.activePaginatedRows = [];
+    this.getActiveTableData();
+    this.getPausedTableData();
+  }
+
+  getActiveTableData()
+  {
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
       this.activeCampaigns = [...res];
+      this.filteredActiveCampaigns=this.activeCampaigns;
       if (this.activeCampaigns) {
         this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
         this.PAGES = this.activePaginatedRows.length;
         this.CURR_PAGE = 1;
       }
     });
+  }
+  getPausedTableData()
+  {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
       this.pausedCampaigns = [...res];
+      this.filteredPausedCampaigns=this.pausedCampaigns;
       if (this.pausedCampaigns) {
         this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
         this.P_PAGES = this.pausedPaginatedRows.length;
         this.P_CURR_PAGE = 1;
       }
     });
+  }
+
+  onSearchInput(campaign) {
+    if (campaign == 'active') {
+      if (this.searchTerm) {
+        this.filteredActiveCampaigns = this.activeCampaigns.filter(campaign =>
+          campaign.campaignName.toLowerCase().includes(this.searchTerm.toLowerCase())
+        );
+      } else {
+        this.filteredActiveCampaigns = [...this.activeCampaigns];
+      }
+      this.activePaginatedRows = PaginationComponent.processPages(this.filteredActiveCampaigns, this.PAGES, this.selectedPageSize);
+    }
+    else {
+      if (this.searchTerm) {
+        this.filteredPausedCampaigns = this.pausedCampaigns.filter(campaign =>
+          campaign.campaignName.toLowerCase().includes(this.searchTerm)
+        );
+      } else {
+        this.filteredPausedCampaigns = [...this.pausedCampaigns];
+      }
+      this.pausedPaginatedRows = PaginationComponent.processPages(this.filteredPausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize);
+    }
   }
 
   afterSelectingActivePageSize(event) {
