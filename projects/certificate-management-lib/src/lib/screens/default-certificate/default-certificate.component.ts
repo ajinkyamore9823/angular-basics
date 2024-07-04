@@ -103,7 +103,6 @@ export class DefaultCertificateComponent implements OnInit {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='intermediate'
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId,selectedRootName).subscribe((res)=>{
-      console.log('response of default=>',res);
       res.certificateNames.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })
