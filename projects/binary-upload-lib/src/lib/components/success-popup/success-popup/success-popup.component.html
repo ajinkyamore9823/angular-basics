@@ -13,11 +13,11 @@
     <div style="margin-top: 0px !important;text-align: center;margin-bottom: 9px;padding:10px;">
         <div *ngIf="!data.isError"
             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 20px;line-height: 23px;">
-            {{data.message}}
+            {{data.message|translate}}
         </div>
         <div *ngIf="data.isError"
             style="font-family: 'Work Sans';font-style: normal;font-weight: 400;font-size: 20px;line-height: 23px;">
-            {{data.message}}
+            {{data.message|translate}}
         </div>
     </div>
 </div>

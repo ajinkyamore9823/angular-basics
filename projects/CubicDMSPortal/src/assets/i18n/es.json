@@ -870,6 +870,21 @@
       "YOUR_PACKAGE_HERE": "su paquete aquí",
       "UPLOAD": "Cargar",
       "CANCEL": "Cancelar"
+    },
+    "PACKAGE_MANAGEMENT": {
+      "CREATE_PACKAGE": {
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Gestión del repositorio de paquetes",
+        "VERSIONS": "Versiones",
+        "PACKAGE_VERSIONS": "VERSIONES DEL PAQUETE",
+        "DISABLE": "DESACTIVAR"
+      },
+      "DASHBOARD": {
+        "DESCRIPTION": "DESCRIPCIÓN",
+        "CREATED_BY": "CREADO POR",
+        "ACTION": "ACCIÓN",
+        "NO_RECORDS_FOUND": "No se encontraron registros",
+        "ROW_PER_PAGE": "Fila por página"
+      }
     }
   },
   "PACKAGE_MANAGEMENT": {
@@ -954,10 +969,10 @@
         "NEW_FILE": "Nuevos archivos",
         "ROW_PER_PAGE": "Fila Por Página",
         "TOTAL": "Total",
-        "FILE_NAME": "Nombre del Archivo",
-        "FILE_SIZE": "Tamaño del Archivo",
-        "FILE_TYPE": "Tipo de Archivo",
-        "CREATED_BY": "Creado Por",
+        "FILE_NAME": "NOMBRE DEL ARCHIVO",
+        "FILE_SIZE": "TAMAÑO DEL ARCHIVO",
+        "FILE_TYPE": "TIPO DE ARCHIVO",
+        "CREATED_BY": "CREADO POR",
         "APPROVE": "APROBAR",
         "REJECT": "RECHAZAR",
         "NO_RECORDS_FOUND": "No se Encontraron Registros",
@@ -977,7 +992,27 @@
         "ERROR_APPROVE_PKG": "Se produjo un error al aprobar las versiones del paquete.",
         "WAIT_WHILE_PKG_REJECT": "Espere mientras el paquete se rechaza",
         "PKG_REJECTED_SUCCESS": "¡Paquete rechazado exitosamente!",
-        "ERROR_REJECT_PKG": "Se produjo un error al rechazar las versiones del paquete."
+        "ERROR_REJECT_PKG": "Se produjo un error al rechazar las versiones del paquete.",
+        "PLEASE_WAIT": "Espere por favor...",
+        "PLEASE_WAIT_DESC": "Espere mientras se carga el archivo",
+        "INVALID_FILE": "Formato de archivo inválido",
+        "UPLOAD_RPM": "Por favor cargue el archivo RPM.",
+        "NO_FILE_SELECTED": "Ningún archivo seleccionado",
+        "PLEASE_SELECT_FILE": "Por favor seleccione el archivo",
+        "SOFTWARE_PKG_UPLOADING": "Carga de paquetes de software...",
+        "PKG_UPLOAD_SUCCESS": "Paquete de software cargado correctamente...",
+        "FAILED_UPLOAD_FILE": "No se pudo cargar el archivo",
+        "FAILED_UPLOAD_FILE_DESC": "No fue posible cargar este archivo en este momento. Vuelve a intentarlo más tarde.",
+        "BIN_FILE_UPLOAD_SUCCESS": "Su archivo binario se ha subido correctamente",
+        "SOFT_PKG_UPDATED": "Paquete de software actualizado correctamente...",
+        "FAILED_UPDATE_PKG": "No se pudo actualizar el paquete",
+        "FAILED_UPDATE_PKG_DESC": "Se encontró un paquete de software existente pero no se pudo actualizar. Vuelva a intentarlo más tarde.",
+        "FILE_IS_EXTRACTING": "El archivo se está extrayendo, espere. No cancele la acción.",
+        "FILE_UPLOADING_WAIT": "El archivo se está cargando, espere...",
+        "FILE_UPLOAD_SUCCESS": "Documento cargado exitosamente",
+        "FILE_PRESENT": "El archivo ya está presente. Pruebe con otro archivo para cargar.",
+        "FAILED_CREATE_UPLOAD_REQ": "No se pudo crear la solicitud de carga de archivos",
+        "THERE_WAS_ERROR": "Se produjo un error al crear una solicitud de carga de archivos."
       },
       "CREATE_PACKAGE": {
         "PACKAGE_NAME": "Nombre del Paquete",

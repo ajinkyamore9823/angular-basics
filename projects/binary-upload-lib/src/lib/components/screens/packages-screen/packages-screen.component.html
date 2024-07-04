@@ -23,7 +23,7 @@
             </div>
 
           <div class="search-wrapper mt-3">
-            <input class="search-input" placeholder="Search" type="search"
+            <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                 [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -74,7 +74,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                       font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
+                    {{ displayedColumns[0] | translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -89,7 +89,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
+                    {{ displayedColumns[1] | translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -102,7 +102,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
+                    {{ displayedColumns[2] | translate}} &nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -115,7 +115,7 @@
                   <mat-header-cell *matHeaderCellDef
                     style="color: #FFFFFF;
                         font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;">
-                    {{ displayedColumns[3] | uppercase}}&nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[3])"
+                    {{ displayedColumns[3] | translate}}&nbsp; <img style="padding-bottom: 5px;" (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -152,8 +152,7 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND'|translate}}
           </h3>
 
 
