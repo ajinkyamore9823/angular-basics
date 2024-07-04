@@ -447,7 +447,7 @@
                             <div style="z-index: 100;">
                               <img style="height: 25px;width: 25px;cursor:pointer" (click)="redirectToMonitor(item)"
                                 src="../../../assets/img/icon/logout.svg" #tooltip="matTooltip"
-                                matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
+                                [matTooltip]="'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.REDIRECT_TO_DEVICE_MONITORING' | translate" matTooltipPosition="right"
                                 matTooltipHideDelay="200">
                             </div>
                           </div>

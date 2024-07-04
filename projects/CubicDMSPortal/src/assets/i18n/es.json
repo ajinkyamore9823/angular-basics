@@ -132,7 +132,9 @@
       "ROLE_DELETION": "Eliminación de roles",
       "DELETION_SUCCESS": "Función eliminada correctamente",
       "FAILED_TO_DELETE_ROLE": "No se pudo eliminar el rol: {{roleName}}",
-      "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}"
+      "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}",
+      "ROLE" : "Rol"
+
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -211,6 +213,9 @@
         "INVALID_FILE_MESSAGE": "Por favor, seleccione un archivo de texto/csv válido que contenga detalles válidos de códigos de estado del dispositivo.",
         "SEARCH_FILE": "Buscar Archivo",
         "FILE_NAME": "NOMBRE DEL ARCHIVO",
+        "DATE_&_TIME":"fecha y hora",
+        "UPLOADED_BY":"subido por",
+        "DOWNLOAD":"descargar",
         "TARGET_TYPE": "Tipo de Destino",
         "COMMAND": "Comando",
         "DESCRIPTION": "Descripción",
@@ -388,7 +393,8 @@
         "COMMAND_SENT_SUCCESSFULL": "Comando enviado exitosamente",
         "COMMAND_SENT_MESSAGE": "Comando enviado a todos los dispositivos del grupo",
         "COMMAND_FAILED": "Error al enviar comando",
-        "COMMAND_FAILED_MESSAGE": "Error al enviar comando a todos los dispositivos del grupo"
+        "COMMAND_FAILED_MESSAGE": "Error al enviar comando a todos los dispositivos del grupo",
+        "REDIRECT_TO_DEVICE_MONITORING": "Redirigir a Monitoreo de Dispositivos"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "Nuevo Grupo",
@@ -572,6 +578,7 @@
         "COMMAND_PARAMETERS": "Parámetros del Comando",
         "SEND": "Enviar",
         "CANCEL_BUTTON": "Cancelar",
+        "EXECUTE_COMMAND": "Ejecutar comando",
         "RESOLUTION_LIST": "Lista de Resolución",
         "PLEASE_VISIT": "Por favor visite el centro de servicio",
         "VALIDATION_ERROR": "Error de Validación",
@@ -713,7 +720,9 @@
         "FILTER_THE_DEVICE_LIST_BASED_ON": "Filtrar la lista de dispositivos según la matriz de puertas",
         "FILTER_BASED_ON_ARRAY_POSITION_NAME": "Filtrar la lista de dispositivos según el nombre de la posición en la matriz",
         "OUT_OF": "de",
+        "VIEW_SELECTED": "Ver Seleccionado",
         "SORT_BY": "Ordenar por",
+        "DEVICES_FOUND": "dispositivos encontrados",
         "DATA_VIEW": "Vista de datos",
         "SELECTED_DEVICES": "dispositivos seleccionados",
         "PACKAGE_REPOSITORIES": "Repositorios de paquetes",
@@ -949,18 +958,82 @@
       "PACKAGE_VERSIONS": "VERSIONES DEL PAQUETE",
       "PACKAGE_REPOSITORY_MANAGEMENT": "Gestión del Repositorio de Paquetes"
     },
-    "UPLOAD_PACKAGE": {
-      "UPLOAD_AN_ATTACHMENT": "Subir un Adjunto",
-      "SELECT_NEW_PACKAGES": "Seleccionar Nuevos Paquetes",
-      "DRAG_AND_DROP_OR": "Arrastrar y Soltar o ",
-      "BROWSE": "explorar",
-      "YOUR_PACKAGE_HERE": "su paquete aquí",
-      "UPLOAD": "Subir",
-      "CANCEL": "Cancelar",
-      "UPLOAD_BUNDLED_PACKAGE": "Subir Paquete de Conjunto",
-      "SOFTWARE_MANAGEMENT": "Gestión de Software"
+    "PACKAGE_MANAGEMENT": {
+      "DASHBOARD": {
+        "PACKAGE": "Paquete",
+        "ALL_PACKAGES": "Todos los Paquetes",
+        "MY_PACKAGES": "Mis Paquetes",
+        "+_CREATE_BUNDLE_PACAKGE": "+ Crear Paquete de Conjunto",
+        "+_UPLOAD_BUNDLE_PACAKGE": "+ Subir Paquete de Conjunto",
+        "DATA_VIEWS": "Vistas de Datos",
+        "TOTAL": "Total",
+        "PACKAGES": "Paquete",
+        "ACTION": "Acción",
+        "NAME": "Nombre",
+        "DESCRIPTION": "Descripción",
+        "TARGET_DEVICE": "Dispositivo Objetivo",
+        "STATUS": "Estado",
+        "EFFECTIVE_DATE": "Fecha Efectiva",
+        "UPLOAD_INFORMATION": "Información de Subida",
+        "CREATED_BY": "Creado por",
+        "ACTION_TAKEN_BY": "Acción Realizada Por",
+        "DOWNLOAD": "Descargar",
+        "SEARCH": "Buscar",
+        "ROW_PER_PAGE": "Fila Por Página",
+        "APPROVE": "APROBAR",
+        "REJECT": "RECHAZAR",
+        "NO_RECORDS_FOUND": "No se Encontraron Registros",
+        "SELECT_MAX_8_PROPERTIES": "Seleccionar Máximo 8 Propiedades"
+      },
+      "CREATE_PACKAGE": {
+        "PACKAGE_NAME": "Nombre del Paquete",
+        "PACKAGE_NAME_IS_REQUIRED": "Se Requiere el Nombre del Paquete",
+        "PACKAGE_DESCRIPTION": "Descripción del Paquete",
+        "PACKAGE_DESCRIPTION_IS_REQUIRED": "Se Requiere la Descripción del Paquete",
+        "TARGET_DEVICE_TYPES": "Tipos de Dispositivos Objetivo",
+        "DEVICE_TYPE_IS_REQUIRED": "Se Requiere el Tipo de Dispositivo",
+        "EFFECTIVE_DATE": "Fecha Efectiva",
+        "ADD_EFFECTIVE_DATE": "Agregar Fecha Efectiva",
+        "DATE_IS_REQUIRED": "Se Requiere la Fecha",
+        "PACKAGE_VERSION": "Versión del Paquete",
+        "PACKAGE_VERSION_IS_REQUIRED": "Se Requiere la Versión del Paquete",
+        "ADD_NEW_PACKAGE_VERSION": "Agregar Nueva Versión del Paquete",
+        "BINARY_FILE": "Archivo Binario",
+        "BINARY_FILE_REQUIRED": "Se Requiere el Archivo Binario",
+        "UPLOAD_NEW_BINARY_FILE": "Subir Nuevo Archivo Binario",
+        "DIGEST_DATA": "Datos de Digestión",
+        "DIGEST_DATA_IS_REQUIRED": "Se Requieren los Datos de Digestión",
+        "DIGEST_METHOD": "Método de Digestión",
+        "DIGEST_METHOD_IS_REQUIRED": "Se Requiere el Método de Digestión",
+        "ESTIMATED_TIME_IN_MINUTES": "Tiempo Estimado (en Minutos)",
+        "ESTIMATED_TIME_IS_REQUIERD": "Se Requiere el Tiempo Estimado",
+        "ENTER_PACKAGE_DESCRIPTION": "Ingrese la Descripción del Paquete",
+        "ENTER_PACKAGE_NAME": "Ingrese el Nombre del Paquete",
+        "ENTER_ESTIMATE_TIME": "Ingrese el Tiempo Estimado",
+        "CREATE": "Crear",
+        "CANCEL": "Cancelar",
+        "CREATE_BUNDLED_PACKAGE": "Crear Paquete de Conjunto",
+        "TOTAL": "Total",
+        "VERSIONS": "Versiones",
+        "DEVICE_COUNT": "Cantidad de Dispositivos",
+        "DISABLE": "DESACTIVAR",
+        "PACKAGE_VERSIONS": "VERSIONES DEL PAQUETE",
+        "PACKAGE_REPOSITORY_MANAGEMENT": "Gestión del Repositorio de Paquetes"
+      },
+      "UPLOAD_PACKAGE": {
+        "UPLOAD_AN_ATTACHMENT": "Subir un Adjunto",
+        "SELECT_NEW_PACKAGES": "Seleccionar Nuevos Paquetes",
+        "DRAG_AND_DROP_OR": "Arrastrar y Soltar o ",
+        "BROWSE": "explorar",
+        "YOUR_PACKAGE_HERE": "su paquete aquí",
+        "UPLOAD": "Subir",
+        "CANCEL": "Cancelar",
+        "UPLOAD_BUNDLED_PACKAGE": "Subir Paquete de Conjunto",
+        "SOFTWARE_MANAGEMENT": "Gestión de Software"
+      }
     }
   },
+
   "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {
@@ -2684,5 +2757,54 @@
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
     "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
-  }
+  },
+
+  "COLLECTION NAME": "Nombre de la colección",
+  "DEVICE TYPE": "Tipo de dispositivo",
+  "VERSION NUMBER": "Número de versión",
+  "SOFTWARE MANIFEST FILE": "Archivo de manifiesto de software",
+
+  "Target Type": "Tipo de objetivo",
+  "Command": "Comando",
+  "Description": "Descripción",
+  "Parameter Count": "Cantidad de parámetros",
+
+  "COMPONENT ID": "ID del componente",
+  "DESCRIPTION": "Descripción",
+
+  "STATUS CODE": "Código de estado",
+  "TYPE": "Tipo",
+
+  "Device type": "Tipo de dispositivo",
+  "CONFIGURATION LABEL": "Etiqueta de configuración",
+
+  "HARDWARE MANIFEST FILENAME": "Nombre del archivo de manifiesto de hardware",
+  "Hardware Id": "ID de hardware",
+  "Version": "Versión",
+  "Serial": "Número de serie",
+  "Hardware Position": "Posición del hardware",
+
+  "CAMPAIGN STATUS": "Estado de la campaña",
+  "SELECT": "Seleccionar",
+
+  "NAME": "NOMBRE",
+  "TARGET DEVICE TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
+  "CREATED BY": "CREADO POR",
+  "DATE": "FECHA",
+  "PRIORITY": "PRIORIDAD",
+  "ORCHESTRATION TYPE": "TIPO DE ORQUESTACIÓN",
+  "ACTION": "ACCIÓN",
+
+  "BATCH NUMBER": "NÚMERO DE LOTE",
+  "DEVICE COUNT": "CANTIDAD DE DISPOSITIVIVOS",
+  "BATCH STATUS": "ESTADO DEL LOTE",
+
+  "DEVICE ID": "ID DEL DISPOSITIVO",
+  "UPDATE STATUS": "ESTADO DE ACTUALIZACIÓN",
+  "TIMESTAMP": "ESTAMPILLA DE TIEMPO",
+  "FILE NAME": "NOMBRE DEL ARCHIVO",
+  "DOWNLOAD": "DESCARGAR"
+
+
+
 }

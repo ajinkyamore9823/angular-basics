@@ -3,9 +3,9 @@
         <img src="assets/img/delete.svg" alt="Cancel Icon" style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
     </div>
     <div class="container px-5 mb-4 py-2">
-        <h2 style="font-family: 'Helvetica Neue Bold';font-size: 16px;">{{data.title}}</h2>
+        <h2 style="font-family: 'Helvetica Neue Bold';font-size: 16px;">{{data.title | translate}}</h2>
         <div class="mt-2">
-            <div style="font-size: 14px;font-family: 'Helvetica Neue';">Command</div>
+            <div style="font-size: 14px;font-family: 'Helvetica Neue';">{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.COMMAND' | translate}}</div>
             <h3 style="font-family: 'Helvetica Neue Bold';font-size: 16px;">{{data?.executeCommandData?.commandName ? data?.executeCommandData?.commandName : data?.executeCommandData?.id}}</h3>
         </div>
         <!-- <div class="mt-2">
@@ -14,7 +14,7 @@
                 (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
         </div> -->
         <div class="mt-2" *ngIf="data?.executeCommandData?.commandParam?.length > 0">
-            <h2 class="mb-3" style="font-family: 'Helvetica Neue Bold';font-size: 16px">Command Parameters</h2>
+            <h2 class="mb-3" style="font-family: 'Helvetica Neue Bold';font-size: 16px">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_PARAMETERS' | translate }}</h2>
             <div class="mb-3" *ngFor="let param of data?.executeCommandData?.commandParam;">
               <div class="w-100" style="font-family: 'Helvetica Neue';">
                 {{param.paramName}}:
@@ -27,8 +27,8 @@
 
     <div style="text-align: right;">
         <div style="display: inline-block;">
-            <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-            <app-button style="margin-left: 10px;" (click)="onExecuteClicked()">Execute Command</app-button>
+            <app-button color="secondary" (click)="onCancleClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CANCEL_BUTTON' | translate }}</app-button>
+            <app-button style="margin-left: 10px;" (click)="onExecuteClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EXECUTE_COMMAND' | translate }}</app-button>
         </div>
     </div>
 

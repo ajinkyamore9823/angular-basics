@@ -32,7 +32,7 @@
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
           <mat-table #innerTables [dataSource]="element?.submanifest">
             <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-              <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
+              <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn | translate}} </mat-header-cell>
               <mat-cell *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
             </ng-container>
             <mat-header-row style="min-height: 30px !important;background-color: rgba(161,176,186,0.2);"
@@ -94,7 +94,7 @@
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
               <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                <mat-header-cell style="flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;font-size: 12px;font-family: 'Helvetica Neue Medium';" *matHeaderCellDef mat-sort-header> {{innerColumn}} </mat-header-cell>
+                <mat-header-cell style="flex: 1; border-right: 1px solid #3A4F5F; padding: 0 1.8em;font-size: 12px;font-family: 'Helvetica Neue Medium';" *matHeaderCellDef mat-sort-header> {{innerColumn | translate}} </mat-header-cell>
                 <mat-cell style="flex: 1; padding-left: 2.2em !important; font-size: 16px;font-family: 'Helvetica Neue';" *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
               </ng-container>
               <mat-header-row style="background-color: rgba(156,211,250,0.3); border: 1px solid #535558; border-radius: 12px; min-height: 36px;" *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>

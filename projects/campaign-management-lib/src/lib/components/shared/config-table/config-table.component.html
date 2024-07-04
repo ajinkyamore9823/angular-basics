@@ -6,7 +6,7 @@
       <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
         <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
           [ngClass]="column === 'NAME' ? 'first-header' : ''">
-          {{ column | uppercase  | translate}}
+          {{ column | translate | uppercase }}
         </div>
 
         <img style="padding-left: 10px;" (click)="sort(column)" src="assets/img/sort.svg" />
@@ -191,7 +191,7 @@
                       <ng-container *ngFor="let innerColumn of innerDisplayedColumns" matColumnDef="{{innerColumn}}">
                         <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;"
                           *matHeaderCellDef mat-sort-header>
-                          {{innerColumn}}
+                          {{innerColumn | translate}}
                         </mat-header-cell>
                         <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;"
                           *matCellDef="let element">

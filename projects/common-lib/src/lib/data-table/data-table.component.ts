@@ -44,7 +44,11 @@ export class DataTableLibComponent implements OnInit {
     "arrayName" : 'Array Name',
     "devcieType" : "Device Type",
     "facilityId": "Facility Id",
-    "customerId" : "Customer Id"
+    "customerId" : "Customer Id",
+    "file name" : "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FILE_NAME",
+    "date & time":"DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DATE_&_TIME",
+    "uploaded by":"DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.UPLOADED_BY",
+    "download":"DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DOWNLOAD"
   }
 
   constructor() {
