@@ -46,7 +46,7 @@ export class DefaultCertificateComponent implements OnInit {
     this.selectedRootName = ''
     this.selectedRootName = event;
 
-    this.intermediateValue=''
+    this.intermediateValue='Select'
     this.getInterMCertificate( this.selectedRootName);
   
   }
@@ -83,7 +83,8 @@ export class DefaultCertificateComponent implements OnInit {
   }
   afterSelectingIntrCert(event) {
     this.selectInterCnName = ''
-    this.selectInterCnName = event
+    this.selectInterCnName = event;
+    this.intermediateValue = event;
 
   }
   getRootCertificate() {
