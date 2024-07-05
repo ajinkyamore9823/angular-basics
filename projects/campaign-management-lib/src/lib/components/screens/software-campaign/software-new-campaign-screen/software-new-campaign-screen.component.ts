@@ -1556,6 +1556,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
         return device;
       })
       this.devices = devices;
+      this.selectedDevicesCount=this.devices.length;
       this.devicesForFilter = devices;
       this.devicesFound = devices.length;
       if (this.devices.length) {
@@ -1578,7 +1579,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
     })
   }
-
   onSelectItem(item) {
     this.selectedDeviceGroup = item;
     if (this.selectedDevice === 'Device Groups') {

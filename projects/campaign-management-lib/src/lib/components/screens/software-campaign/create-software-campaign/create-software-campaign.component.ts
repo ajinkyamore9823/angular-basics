@@ -70,6 +70,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   @Input() campaignData: any;
   @Input() selectedPackage: any;
   @Input() selectedDevicesCount: number;
+  @Input() selectedDeviceGroupId: any;
   @Output() createCampaignClicked: EventEmitter<void> = new EventEmitter<void>();
 
 
@@ -218,6 +219,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     if (this.validate()) {
       console.log("hey dear");
       console.log("this.data:", this.data);
+      console.log("selectedDeviceGroupId : ", this.selectedDeviceGroupId);
       const deviceIds = this.selectedDeviceIds?.map((x: any) => x.deviceId) || [];
       if (deviceIds?.length && this.data.packageVersionId) {
         if (this.selectedCustomer.customerId) {
@@ -248,7 +250,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             customerId: this.selectedCustomer.customerId,
             description: this.newCampaignForm.get('campaignDescription').value,
             deviceDTOList: deviceDTOList,
-            deviceGroupId: 0,
+            deviceGroupId: this.selectedDeviceGroupId,
             filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
             orchestrationStrategy: 'BATCH_ORCHESTRATION_STRATEGY',
             orchestrationType: this.orchestrationSelectedType,
@@ -271,7 +273,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             customerId: this.selectedCustomer.customerId,
             description: this.newCampaignForm.get('campaignDescription').value,
             deviceDTOList: deviceDTOList,
-            deviceGroupId: 0,
+            deviceGroupId: this.data.deviceGroupId,
             filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
             orchestrationStrategy: 'NO_SELECTION',
             orchestrationType: 'AUTOMATIC',
