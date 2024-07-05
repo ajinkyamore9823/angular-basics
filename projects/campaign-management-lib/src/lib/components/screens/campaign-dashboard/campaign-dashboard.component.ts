@@ -6,6 +6,11 @@ import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignR
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
+import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
+import { CampaignChangeSuccessPopupComponent } from '../../popups/campaign-change-success-popup/campaign-change-success-popup.component';
+import { CampaignChangeErrorPopupComponent } from '../../popups/campaign-change-error-popup/campaign-change-error-popup.component';
+import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
+import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-campaign-popup.component';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -15,17 +20,8 @@ import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
-  @ViewChild('ndgFPg') elPagination: any
-  @ViewChild('resumeConfirmationTemplate') resumeConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('ndgFPg') elPagination: any;
   resumeConfirmationDialogRef: MatDialogRef<any>;
-  @ViewChild('pauseConfirmationTemplate') pauseConfirmationTemplate: TemplateRef<any>;
-  @ViewChild('successPopupTemplate') successPopupTemplate: TemplateRef<any>;
-  @ViewChild('pausedsuccessPopupTemplate') pausedsuccessPopupTemplate: TemplateRef<any>;
-  @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
-  @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
-  @ViewChild('approveSuccessPopupTemplate') approveSuccessPopupTemplate: TemplateRef<any>;
-  @ViewChild('rejectSuccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
-  @ViewChild('errorDialog') errorDialogTemplate: TemplateRef<any>;
   errorDialogRef: MatDialogRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
@@ -182,7 +178,7 @@ export class CampaignDashboardComponent implements OnInit {
     else {
       if (this.searchTerm) {
         this.filteredPausedCampaigns = this.pausedCampaigns.filter(campaign =>
-          campaign.campaignName.toLowerCase().includes(this.searchTerm)
+          campaign.campaignName.toLowerCase().includes(this.searchTerm.toLowerCase())
         );
       } else {
         this.filteredPausedCampaigns = [...this.pausedCampaigns];
@@ -311,23 +307,34 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onResumeClick(row) {
-    this.rowData = row
-    this.resumeConfirmationDialogRef = this.dialog.open(this.resumeConfirmationTemplate, {
-      width: '500px',
-      disableClose: false,
-      hasBackdrop: true
+    this.rowData = row;
+    console.log();
+    this.resumeConfirmationDialogRef = this.dialog.open(CampaignChangeConfirmationPopupComponent, {
+      data:{
+        campaign:this.rowData.campaignName,
+        resuming:true
+      },
+      backdropClass: "blur-background"
     });
-  }
-
-  onCancelResume() {
-    this.resumeConfirmationDialogRef.close();
+    this.resumeConfirmationDialogRef.afterClosed().subscribe(result=>{
+      if(result)
+      {
+        this.onConfirmResume();
+      }
+    })
   }
 
   onConfirmResume() {
-    this.resumeConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        this.openSuccessPopup(this.rowData.campaignName, 'Resumed');
+        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+          data:{
+            campaignName:this.rowData.campaignName,
+            activeCampaign:true
+          },
+          backdropClass: "blur-background"
+        });
+        this.closePopup(this.successPopupDialogRef);
         this.getTableData();
       },
       error => {
@@ -337,60 +344,42 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openErrorDialog(action: string, isApiError: boolean): void {
-    this.errorDialogRef = this.dialog.open(this.errorDialogTemplate, {
-      width: '644px',
+    this.errorDialogRef = this.dialog.open(CampaignChangeErrorPopupComponent, {
       data: { action, isApiError },
+      backdropClass: "blur-background"
     });
-
-    this.errorDialogRef.afterClosed().subscribe(result => {
-    });
-  }
-  closeErrorDialog(): void {
-    if (this.errorDialogRef) {
-      this.errorDialogRef.close()
-    }
+    this.closePopup(this.errorDialogRef);
   }
   
-  openSuccessPopup(message: string, campaignName: string): void {
-    this.successMessage = message;
-    this.resumedCampaignName = campaignName;
-    this.successPopupDialogRef = this.dialog.open(this.successPopupTemplate, {
-      width: '500px',
-      disableClose: false,
-      backdropClass: 'success-popup-backdrop',
-      hasBackdrop: true
-    });
-
-    // // Automatically close the popup after 5 seconds
-    setTimeout(() => {
-      this.closeSuccessPopup();
-    }, 5000);
-  }
-
-  closeSuccessPopup(): void {
-    if (this.successPopupDialogRef) {
-      this.successPopupDialogRef.close();
-      this.successPopupDialogRef = null;
-    }
-  }
   onPauseClick(row) {
     this.rowData = row;
-    this.pauseConfirmationDialogRef = this.dialog.open(this.pauseConfirmationTemplate, {
-      width: '644px',
-      height: '248px',
-      disableClose: false
+    this.pauseConfirmationDialogRef = this.dialog.open(CampaignChangeConfirmationPopupComponent, {
+      data:{
+        campaign:this.rowData.campaignName,
+        resuming:false
+      },
+      backdropClass: "blur-background"
     });
-  }
-
-  onCancelPause() {
-    this.pauseConfirmationDialogRef.close();
+    this.pauseConfirmationDialogRef.afterClosed().subscribe(result=>{
+      if(result)
+      {
+        this.onConfirmPause();
+      }
+    });
   }
 
   onConfirmPause() {
-    this.pauseConfirmationDialogRef.close();
+    // this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        this.openPausedSuccessPopup(this.rowData.campaignName, 'Paused');
+        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+          data:{
+            campaignName:this.rowData.campaignName,
+            activeCampaign:false
+          },
+          backdropClass: "blur-background"
+        });
+        this.closePopup(this.successPopupDialogRef);
         this.getTableData();
       },
       error => {
@@ -398,26 +387,14 @@ export class CampaignDashboardComponent implements OnInit {
       }
     );
   }
-  openPausedSuccessPopup(message: string, campaignName: string): void {
-    this.successMessage = message;
-    this.pausedCampaignName = campaignName;
-    this.pausedsuccessPopupDialogRef = this.dialog.open(this.pausedsuccessPopupTemplate, {
-      width: '500px',
-      disableClose: false,
-      backdropClass: 'success-popup-backdrop'
-    });
 
-    // Automatically close the popup after 5 seconds
+  closePopup(popupRef){
     setTimeout(() => {
-      this.closePausedSuccessPopup();
-    }, 5000);
+      popupRef.close();
+    }, 3000);
   }
 
-  closePausedSuccessPopup(): void {
-    if (this.pausedsuccessPopupDialogRef) {
-      this.pausedsuccessPopupDialogRef.close();
-    }
-  }
+
   tooltip(row) {
     this.rowData = row;
   }
@@ -443,19 +420,35 @@ export class CampaignDashboardComponent implements OnInit {
 
   onApproveClick(alert: any) {
     this.selectedAlert = alert;
-    this.approveConfirmationDialogRef = this.dialog.open(this.approveConfirmationTemplate, {
-      width: '500px',
-      disableClose: false,
-      panelClass: 'centered-dialog'
+    this.approveConfirmationDialogRef = this.dialog.open(CampaignConfirmationPopupComponent, {
+      data:{
+        alert,
+        isApprovalRequest:true
+      },
+      backdropClass: "blur-background"
+    });
+    this.approveConfirmationDialogRef.afterClosed().subscribe(result=>{
+      if(result)
+      {
+        this.confirmApprove();
+      }
     });
   }
 
   onRejectClick(alert: any) {
     this.selectedAlert = alert;
-    this.rejectConfirmationDialogRef = this.dialog.open(this.rejectConfirmationTemplate, {
-      width: '500px',
-      disableClose: false,
-      panelClass: 'centered-dialog'
+    this.rejectConfirmationDialogRef = this.dialog.open(CampaignConfirmationPopupComponent, {
+      data:{
+        alert,
+        isApprovalRequest:false
+      },
+      backdropClass: "blur-background"
+    });
+    this.rejectConfirmationDialogRef.afterClosed().subscribe(result=>{
+      if(result)
+      {
+        this.confirmReject();
+      }
     });
   }
 
@@ -469,7 +462,7 @@ export class CampaignDashboardComponent implements OnInit {
         .subscribe(
           (response) => {
             this.approveConfirmationDialogRef.close();
-            this.openApproveSuccessPopup();
+            this.openApproveSuccessPopup(this.selectedAlert);
             setTimeout(() => {
               this.getTableData(); 
               this.getAlertData(); 
@@ -482,6 +475,7 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmReject() {
+    console.log("Inside confirmReject()");
     if (this.selectedAlert && this.selectedAlert.campaignId) {
       const campaignId = [this.selectedAlert.campaignId];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
@@ -491,7 +485,7 @@ export class CampaignDashboardComponent implements OnInit {
         .subscribe(
           (response) => {
             this.rejectConfirmationDialogRef.close();
-            this.openRejectSuccessPopup();
+            this.openRejectSuccessPopup(this.selectedAlert);
             setTimeout(() => {
               this.getAlertData();
               this.getTableData();
@@ -509,48 +503,26 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
 
-
-  cancelApprove() {
-    this.approveConfirmationDialogRef.close();
-  }
-
-  cancelReject() {
-    this.rejectConfirmationDialogRef.close();
-  }
-  openApproveSuccessPopup(): void {
-    this.approveSuccessPopupDialogRef = this.dialog.open(this.approveSuccessPopupTemplate, {
-      width: '500px',
-      backdropClass: 'success-popup-backdrop',
-      panelClass: 'success-popup-panel'
+  openApproveSuccessPopup(alert): void {
+    this.approveSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+      data:{
+        alert,
+        isApprovalPopup:true
+      },
+      backdropClass: "blur-background"
     });
-
-    setTimeout(() => {
-      this.closeApproveSuccessPopup();
-    }, 5000);
+    this.closePopup(this.approveSuccessPopupDialogRef);
   }
 
-  closeApproveSuccessPopup(): void {
-    if (this.approveSuccessPopupDialogRef) {
-      this.approveSuccessPopupDialogRef.close();
-    }
-  }
-
-  openRejectSuccessPopup(): void {
-    this.rejectSuccessPopupDialogRef = this.dialog.open(this.rejectSuccessPopupTemplate, {
-      width: '500px',
-      backdropClass: 'success-popup-backdrop',
-      panelClass: 'success-popup-panel'
+  openRejectSuccessPopup(alert): void {
+    this.rejectSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+      data:{
+        alert,
+        isApprovalPopup:false
+      },
+      backdropClass: "blur-background"
     });
-
-    setTimeout(() => {
-      this.closeRejectSuccessPopup();
-    }, 5000);
-  }
-
-  closeRejectSuccessPopup(): void {
-    if (this.rejectSuccessPopupDialogRef) {
-      this.rejectSuccessPopupDialogRef.close();
-    }
+    this.closePopup(this.rejectSuccessPopupDialogRef);
   }
 
 }
