@@ -1,0 +1,13 @@
+<div class="popup-container">
+    <h2 class="popup-title">Campaign {{data?.isApprovalPopup ? "Added":"Rejected"}}</h2>
+    <div class="success-icon-container">
+        <img src="assets/img/success-popup-icon.svg" alt="success icon">
+    </div>
+    <p *ngIf="data?.isApprovalPopup" class="popup-text">
+        {{data?.alert?.displayMessage}} has been successfully added in Active Campaigns list..
+    </p>
+    <p *ngIf="!data?.isApprovalPopup" class="popup-text">
+        {{data?.alert?.displayMessage}} has been successfully rejected from Alerts &
+        Notifications.
+    </p>
+</div>

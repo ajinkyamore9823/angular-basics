@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 import { SuccessPopupComponent } from '../success-popup/success-popup.component';
 
@@ -30,6 +31,7 @@ export class DefaultCertificateComponent implements OnInit {
     private intercom: IntercomService,
     private certificateService: CertificateControllerService,
     private dialog: MatDialog,
+    private spinnerService: NgxSpinnerService,
   ) { }
 
   ngOnInit(): void {
@@ -49,7 +51,7 @@ export class DefaultCertificateComponent implements OnInit {
     this.selectedRootName = ''
     this.selectedRootName = event;
 
-    this.intermediateValue=''
+    this.intermediateValue='Select'
     this.getInterMCertificate( this.selectedRootName);
   }
 
@@ -62,8 +64,10 @@ export class DefaultCertificateComponent implements OnInit {
       intermediateCnName: this.selectInterCnName,
       rootCnName: this.selectedRootName
     }
+    this.spinnerService.show();
     this.certificateService.defaultCertificateUsingPOST(payload).subscribe((res) => {
       if (res) {
+        this.spinnerService.hide();
         const dialogRef = this.dialog.open(SuccessPopupComponent, {
           data: {
             action: 'default'
@@ -75,6 +79,7 @@ export class DefaultCertificateComponent implements OnInit {
         this.elInterDrop.resetLabel();
       }
     }, (err) => {
+      this.spinnerService.hide();
       let title = "Certificate Name Already In Use"
       let desc = "Certificate with below Name or CA Prefix already in use."
       if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
@@ -88,7 +93,8 @@ export class DefaultCertificateComponent implements OnInit {
   }
   afterSelectingIntrCert(event) {
     this.selectInterCnName = ''
-    this.selectInterCnName = event
+    this.selectInterCnName = event;
+    this.intermediateValue = event;
 
   }
   getRootCertificate() {
@@ -107,7 +113,6 @@ export class DefaultCertificateComponent implements OnInit {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='intermediate'
     this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId,selectedRootName).subscribe((res)=>{
-      console.log('response of default=>',res);
       res.certificateNames.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })

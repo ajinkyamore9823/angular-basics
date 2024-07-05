@@ -52,7 +52,7 @@ export class DownloadCertificateComponent implements OnInit {
   afterSelectingCertificate(event) {
     this.isDisabled = true;
     this.selectedCerName = '';
-    this.certName = '';
+    this.certName = 'Select';
     this.selectedCertType = event;
     this.getCertificateName();
   }

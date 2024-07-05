@@ -5,6 +5,7 @@ import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { SuccessPopupComponent } from '../success-popup/success-popup.component';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -38,6 +39,8 @@ export class RootCertificateComponent implements OnInit {
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
     private dialog: MatDialog,
+    private spinnerService: NgxSpinnerService,
+
   ) { }
 
   ngOnInit(): void {
@@ -98,14 +101,22 @@ export class RootCertificateComponent implements OnInit {
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
+      this.filterStates.sort(function(a, b){
+        if(a.stateName < b.stateName) { return -1; }
+        if(a.stateName > b.stateName) { return 1; }
+        return 0;
+    })
     });
+    console.log('this.filterCities',this.filterStates)
   }
 
   getCitiesOfSelectedState() {
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       this.cities = resp;
       this.filterCities = resp;
+      
     });
+    
   }
 
   filterAllCountries(event) {
@@ -134,6 +145,8 @@ export class RootCertificateComponent implements OnInit {
     this.selectedCountryName = selectedCountry.countryName;
     this.selectedCountryCode = selectedCountry.iso2Code;
     this.getStatesOfSelectedCountry();
+    this.selectedCityName = null;
+    this.selectedStateName = null;
   }
 
   afterSelectingState(event) {
@@ -160,6 +173,7 @@ export class RootCertificateComponent implements OnInit {
         rootCaPrefix: formValues.prefixName,
         customerId: this.selectedCustomerId,
       };
+      this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
           const dialogRef = this.dialog.open(SuccessPopupComponent, {
@@ -169,8 +183,10 @@ export class RootCertificateComponent implements OnInit {
             backdropClass: "blur-background"
           });
           this.resetFormValues();
+          this.spinnerService.hide();
         }
       }, (err) => {
+        this.spinnerService.hide();
         let title = "Certificate Name Already In Use"
         let desc = "Certificate with below Name or CA Prefix already in use."
         if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {

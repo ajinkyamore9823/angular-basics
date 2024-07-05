@@ -11,7 +11,7 @@
     background-color: var(--application-background-color-layer-3);
     border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
-    margin: 0px 30px;
+    margin: 0px 25px;
     padding: 50px 0px;
 }
 .i-btn {
@@ -52,6 +52,7 @@
   ::ng-deep .tooltip.show{
     opacity: 1 !important;
   }
+  
   .pd-20 {
     padding-left: 15px;
   }
