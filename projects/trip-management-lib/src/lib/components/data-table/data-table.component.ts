@@ -99,13 +99,13 @@ export class DataTableComponent implements OnInit {
     } else if (this.reportView) {
       // Schedule Report table columns
       this.keyCol = {
-        'scheduleName': 'Name',
-        'frequency': 'Frequency',
-        "recepientEmail": 'Send To',
-        'startDate': 'Start Date',
-        'endDate': 'End Date',
-        'status': 'Status',
-        'actions': 'Actions'
+        'scheduleName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NAME',
+        'frequency': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.FREQUENCY',
+        "recepientEmail": 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEND_TO',
+        'startDate': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.START_DATE',
+        'endDate': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.END_DATE',
+        'status': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.STATUS',
+        'actions': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACTIONS'
       }
       this.cols = ['scheduleName', 'frequency', "recepientEmail", 'startDate', 'endDate', 'Status', 'actions'];
     } else if(this.violationReport) {

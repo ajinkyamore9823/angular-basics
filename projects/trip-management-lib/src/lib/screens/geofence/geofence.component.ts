@@ -106,6 +106,14 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   TRY_AGAIN = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.TRY_AGAIN';
   DO_U_WANT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DO_U_WANT';
   GEOFENCE_CONFIRMATION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.GEOFENCE_CONFIRMATION';
+  VIOLATIONS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS';
+  SCHEDULE_REPORTS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_REPORTS';
+  ADD_NEW_SCHEDULE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ADD_NEW_SCHEDULE';
+  NEW_GEOFENCE_BUTTON = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE_BUTTON';
+  MAPPED_VEHICLES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_VEHICLES';
+  MAPPED_DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_DEVICES';
+  MAP_MORE_VEHICLES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAP_MORE_VEHICLES';
+  MAP_MORE_DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAP_MORE_DEVICES';
 
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
@@ -133,16 +141,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   showCal2 = false;
   frequencyOptions = [
     {
-      type: 'Daily'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY'
     },
     {
-      type: 'Weekly'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.WEEKLY'
     },
     {
-      type: 'Monthly'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MONTHLY'
     },
     {
-      type: 'Custom'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CUSTOM'
     }
   ];
   selectedFrequencyOption: string;
@@ -160,19 +168,19 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   };
   daysOptions = [
     {
-      days: 'Last 5 days',
+      days: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_FIVE_DAYS',
       count: 5
     },
     {
-      days: 'Last 10 days',
+      days: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_TEN_DAYS',
       count: 10
     },
     {
-      days: 'Last 15 days',
+      days: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_FIFTEEN_DAYS',
       count: 15
     },
   ];
-  selectedDaysOption = 'Last 15 days'
+  selectedDaysOption = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_FIFTEEN_DAYS'
 
   filteredFileData = [
     { 'vehicleId': '1', 'geofenceName': '1', 'reportedOn': '1', 'alertType': '1' }
@@ -267,10 +275,10 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   ];
 
   activeSlide: string = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS';
-  activeScheduleSlide: string = 'Schedule Reports';
+  activeScheduleSlide: string = this.SCHEDULE_REPORTS;
 
   tabs: string[] = [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT];
-  scheduleTabs: string[] = ['Schedule Reports', 'Add New Schedule'];
+  scheduleTabs: string[] = [this.SCHEDULE_REPORTS, this.ADD_NEW_SCHEDULE];
   selectedGeofence: any = {};
 
   mainContentOptions = {
@@ -279,7 +287,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   scheduleContentOptions = {
-    tabs: ['Schedule Reports', 'Add New Schedule'],
+    tabs: [this.SCHEDULE_REPORTS, this.ADD_NEW_SCHEDULE],
   };
   geoFenceMap: Atlas.Map;
   violationMap: Atlas.Map;
@@ -318,9 +326,9 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   public gradient = false;
   public showLegend = true;
   public showXAxisLabel = true;
-  public xAxisLabel = "Days";
+  public xAxisLabel = "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAYS";
   public showYAxisLabel = true;
-  public yAxisLabel = "Voilations";
+  public yAxisLabel = "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS";
   public graphDataChart: any[];
   public colorScheme = {
     domain: ['rgb(18,122, 202, 0.4)']
@@ -342,39 +350,39 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   dataCols = ['operationalStatus', 'activeFaults'];
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
@@ -384,11 +392,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   searchVehicle: any;
   vehicleSortOptions = [
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'chassisNo'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'chassisNo'
     }
   ];
@@ -404,8 +412,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   violationReports: any[];
   currentActiveTabIndex: number = 0;
   activeTab: any;
-  vehicleTabs = ['Mapped Vehicles', 'Map More Vehicles']
-  DeviceTabs = ['Mapped Devices', 'Map More Devices']
+  vehicleTabs = [this.MAPPED_VEHICLES, this.MAP_MORE_VEHICLES]
+  DeviceTabs = [this.MAPPED_DEVICES, this.MAP_MORE_DEVICES]
   CURR_PAGE = 1;
   selectedVehicles: any = [];
   selectedAssetTypeOption: string;
@@ -707,7 +715,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       }
       this.getViolations(event.geofenceId);
       // Violation graph display
-      this.selectedDaysOption = 'Last 15 days';
+      this.selectedDaysOption = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_FIFTEEN_DAYS';
       if (this.elDays) {
         this.elDays.setValue(this.selectedDaysOption);
       }
@@ -745,6 +753,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   /**Method to display violation graph */
   getViolationsForGraph(geofenceId, daysCount) {
+    const violations = this.translateService.instant(this.VIOLATIONS);
+
     if (geofenceId) {
       this.violationGraphData = [];
       this.violationBarGraphData = [];
@@ -769,7 +779,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
             this.violationBarGraphData = series;
             this.violationGraphData = [
               {
-                name: 'Violations',
+                name: violations,
                 series
               }
             ];
@@ -807,7 +817,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   afterScheduleTabSelected(tab: string) {
     this.activeScheduleSlide = tab;
-    if (tab !== 'Add New Schedule') {
+    if (tab !== this.ADD_NEW_SCHEDULE) {
       this.hideCalender();
     }
   }
@@ -1093,7 +1103,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -1111,7 +1121,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   afterVehicleSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['chassisNo'].includes(event.value)) {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
