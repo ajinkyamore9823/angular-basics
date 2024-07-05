@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <div class="table-container-top">
+        <div class="table-container-top" #tableContainer>
           <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]" [columnMode]="ColumnMode.force"
             [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
             [messages]="{emptyMessage: 'No Active Campaign data available'}">
@@ -79,7 +79,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
-                    container="body" placement="bottom" (mouseenter)="tooltip(row)">
+                    container="table-container-top" [placement]="['bottom']" (mouseenter)="tooltip(row)">
                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
@@ -238,7 +238,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
-                    tooltipClass="my-custom-tooltip paused-tooltip" container="body" placement="bottom"
+                    tooltipClass="my-custom-tooltip paused-tooltip" container="table-container-top" placement="bottom"
                     (mouseenter)="tooltip(row)">
                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
