@@ -194,22 +194,6 @@
 ::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row {
   transition: background-color 0.2s ease-in-out;
 }
- 
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row:hover,
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row:active,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row:hover,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row:active {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-}
- 
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active,
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active:hover,
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row.active:active,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active:hover,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row.active:active {
-  background-color: rgba(255, 255, 255, 0.2) !important;
-}
 .color-dots{
   position: relative;
   top: -1px;
