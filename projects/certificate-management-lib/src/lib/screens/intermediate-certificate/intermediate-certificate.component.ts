@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -19,9 +20,11 @@ export class IntermediateCertificateComponent implements OnInit {
   constructor(
     public errorHandlingService: ErrorHandlingService, 
     private intercom: IntercomService,
+    private spinnerService: NgxSpinnerService,
     private certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
+    // this.getRootCertificate();
     this.intermediateCertForm = new FormGroup({
       certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
       Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
@@ -45,13 +48,16 @@ export class IntermediateCertificateComponent implements OnInit {
       rootCnName:this.selectedCertName,
 
     }
+    this.spinnerService.show();
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
         this.intercom.showToaster('Generated Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
         this.intermediateCertForm.reset();
         this.elRootDrop.resetLabel();
+        this.spinnerService.hide();
       }
       }, (err) => {
+        this.spinnerService.hide();
         let title = "Certificate Name Already In Use"
         let desc = "Certificate with below Name or CA Prefix already in use."
         if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {

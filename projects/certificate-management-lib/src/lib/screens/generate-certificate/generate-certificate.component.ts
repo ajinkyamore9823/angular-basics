@@ -38,5 +38,7 @@ export class GenerateCertificateComponent implements OnInit {
   afterTabSelected(event) {
     this.router.navigate([`/screens/certificate-management/generate-certificate/${event}`]);
   }
-
+  ngOnDestroy() {
+    this.routeSubscribe.unsubscribe();
+     }
 }
