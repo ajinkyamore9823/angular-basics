@@ -3,6 +3,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../success-popup/success-popup.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -19,7 +21,9 @@ export class IntermediateCertificateComponent implements OnInit {
   constructor(
     public errorHandlingService: ErrorHandlingService, 
     private intercom: IntercomService,
-    private certificateService:CertificateControllerService) { }
+    private certificateService:CertificateControllerService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     this.intermediateCertForm = new FormGroup({
@@ -47,7 +51,12 @@ export class IntermediateCertificateComponent implements OnInit {
     }
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
-        this.intercom.showToaster('Generated Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            action: 'intermediate'
+          },
+          backdropClass: "blur-background"
+        });
         this.intermediateCertForm.reset();
         this.elRootDrop.resetLabel();
       }

@@ -1,0 +1,20 @@
+<div mat-dialog-content class="resolution-popup-class">
+    <div>
+        <div class="popup-heading">
+            <div>
+                <img src="assets/img/new-trip-success.png" alt="">
+            </div>
+            <div class="trip-heading mt-30">
+                Success
+            </div>
+            <div class="trip-text">
+                {{data.name}}
+                {{ data?.action === 'root' ? 'Root Certificate generated' :
+                data?.action === 'intermediate' ? 'Intermediate Certificate generated' :
+                data?.action === 'default' ? 'Default Certificate generated' :
+                data?.action === 'download' ? 'Certificate Downloaded':
+                '' }}
+            </div>
+        </div>
+    </div>
+</div>

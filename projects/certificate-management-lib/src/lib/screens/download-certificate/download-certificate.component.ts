@@ -1,8 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../success-popup/success-popup.component';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -28,7 +30,9 @@ export class DownloadCertificateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   constructor(
     private intercom: IntercomService,
-    private certificateService: CertificateControllerService) { }
+    private certificateService: CertificateControllerService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     this.downloadCertificateForm = new FormGroup({})
@@ -66,7 +70,13 @@ export class DownloadCertificateComponent implements OnInit {
         downloadLink.href = URL.createObjectURL(res);
         downloadLink.download = `${this.selectedCerName}.pem`; // Specify a filename for the downloaded file
         downloadLink.click();
-        this.intercom.showToaster('Success', `Certificate downloaded successfully`, TOASTER_TYPES.SUCCESS);
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            name: this.selectedCerName,
+            action: 'download'
+          },
+          backdropClass: "blur-background"
+        });
         this.elCertType.resetLabel();
         this.elCertName.resetLabel();
       }

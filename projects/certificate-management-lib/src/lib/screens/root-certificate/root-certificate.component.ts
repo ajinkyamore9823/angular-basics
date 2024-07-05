@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SuccessPopupComponent } from '../success-popup/success-popup.component';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -35,7 +37,7 @@ export class RootCertificateComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
-
+    private dialog: MatDialog,
   ) { }
 
   ngOnInit(): void {
@@ -160,7 +162,12 @@ export class RootCertificateComponent implements OnInit {
       };
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
+          const dialogRef = this.dialog.open(SuccessPopupComponent, {
+            data: {
+              action: 'root'
+            },
+            backdropClass: "blur-background"
+          });
           this.resetFormValues();
         }
       }, (err) => {
