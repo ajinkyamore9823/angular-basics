@@ -20,17 +20,8 @@ import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-c
 export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
-  @ViewChild('ndgFPg') elPagination: any
-  // @ViewChild('resumeConfirmationTemplate') resumeConfirmationTemplate: TemplateRef<any>;
+  @ViewChild('ndgFPg') elPagination: any;
   resumeConfirmationDialogRef: MatDialogRef<any>;
-  // @ViewChild('pauseConfirmationTemplate') pauseConfirmationTemplate: TemplateRef<any>;
-  // @ViewChild('successPopupTemplate') successPopupTemplate: TemplateRef<any>;
-  // @ViewChild('pausedsuccessPopupTemplate') pausedsuccessPopupTemplate: TemplateRef<any>;
-  // @ViewChild('approveConfirmationTemplate') approveConfirmationTemplate: TemplateRef<any>;
-  // @ViewChild('rejectConfirmationTemplate') rejectConfirmationTemplate: TemplateRef<any>;
-  // @ViewChild('approveSuccessPopupTemplate') approveSuccessPopupTemplate: TemplateRef<any>;
-  // @ViewChild('rejectSuccessPopupTemplate') rejectSuccessPopupTemplate: TemplateRef<any>;
-  // @ViewChild('errorDialog') errorDialogTemplate: TemplateRef<any>;
   errorDialogRef: MatDialogRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
@@ -315,7 +306,8 @@ export class CampaignDashboardComponent implements OnInit {
       data:{
         campaign:this.rowData.campaignName,
         resuming:true
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.resumeConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
@@ -332,7 +324,8 @@ export class CampaignDashboardComponent implements OnInit {
           data:{
             campaignName:this.rowData.campaignName,
             activeCampaign:true
-          }
+          },
+          backdropClass: "blur-background"
         });
         this.closePopup(this.successPopupDialogRef);
         this.getTableData();
@@ -346,6 +339,7 @@ export class CampaignDashboardComponent implements OnInit {
   openErrorDialog(action: string, isApiError: boolean): void {
     this.errorDialogRef = this.dialog.open(CampaignChangeErrorPopupComponent, {
       data: { action, isApiError },
+      backdropClass: "blur-background"
     });
     this.closePopup(this.errorDialogRef);
   }
@@ -356,7 +350,8 @@ export class CampaignDashboardComponent implements OnInit {
       data:{
         campaign:this.rowData.campaignName,
         resuming:false
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.pauseConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
@@ -367,14 +362,15 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onConfirmPause() {
-    this.pauseConfirmationDialogRef.close();
+    // this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
         this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
           data:{
             campaignName:this.rowData.campaignName,
             activeCampaign:false
-          }
+          },
+          backdropClass: "blur-background"
         });
         this.closePopup(this.successPopupDialogRef);
         this.getTableData();
@@ -421,7 +417,8 @@ export class CampaignDashboardComponent implements OnInit {
       data:{
         alert,
         isApprovalRequest:true
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.approveConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
@@ -437,7 +434,8 @@ export class CampaignDashboardComponent implements OnInit {
       data:{
         alert,
         isApprovalRequest:false
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.rejectConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
@@ -498,20 +496,13 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
 
-
-  cancelApprove() {
-    this.approveConfirmationDialogRef.close();
-  }
-
-  cancelReject() {
-    this.rejectConfirmationDialogRef.close();
-  }
   openApproveSuccessPopup(alert): void {
     this.approveSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
       data:{
         alert,
         isApprovalPopup:true
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.closePopup(this.approveSuccessPopupDialogRef);
   }
@@ -521,7 +512,8 @@ export class CampaignDashboardComponent implements OnInit {
       data:{
         alert,
         isApprovalPopup:false
-      }
+      },
+      backdropClass: "blur-background"
     });
     this.closePopup(this.rejectSuccessPopupDialogRef);
   }
