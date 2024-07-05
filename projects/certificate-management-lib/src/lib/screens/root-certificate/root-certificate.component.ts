@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -35,6 +36,7 @@ export class RootCertificateComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
+    private spinnerService: NgxSpinnerService,
 
   ) { }
 
@@ -168,12 +170,15 @@ export class RootCertificateComponent implements OnInit {
         rootCaPrefix: formValues.prefixName,
         customerId: this.selectedCustomerId,
       };
+      this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
           this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
           this.resetFormValues();
+          this.spinnerService.hide();
         }
       }, (err) => {
+        this.spinnerService.hide();
         let title = "Certificate Name Already In Use"
         let desc = "Certificate with below Name or CA Prefix already in use."
         if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
