@@ -270,6 +270,7 @@ describe('UserDetailsScreenComponent', () => {
     it('should return profile letters when name contains one part', () => {
       const result = component.getCustomerProfileLetters('John');
       expect(result).toBe('JJ');
+      
     });
   });
  });
