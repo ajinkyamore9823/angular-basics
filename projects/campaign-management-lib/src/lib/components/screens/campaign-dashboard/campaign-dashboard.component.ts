@@ -180,9 +180,7 @@ export class CampaignDashboardComponent implements OnInit {
       }
     });
   }
-  updatePagination(){
-
-  }
+  
 
   getPausedTableData(pageSize: number = this.pausedSelectedPageSize) {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
@@ -356,7 +354,6 @@ export class CampaignDashboardComponent implements OnInit {
 
   onResumeClick(row) {
     this.rowData = row;
-    console.log();
     this.resumeConfirmationDialogRef = this.dialog.open(CampaignChangeConfirmationPopupComponent, {
       data:{
         campaign:this.rowData.campaignName,
@@ -523,7 +520,6 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmReject() {
-    console.log("Inside confirmReject()");
     if (this.selectedAlert && this.selectedAlert.campaignId) {
       const campaignId = [this.selectedAlert.campaignId];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
