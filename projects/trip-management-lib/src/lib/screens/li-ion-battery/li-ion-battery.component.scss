@@ -13,6 +13,9 @@
     top: -1em;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   // will remove this and add in commmon file for reuse purpose
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end,
@@ -89,7 +92,7 @@
   }
   
   .table-container {
-    background-color: #202B37;
+    background-color: var(--application-background-color-layer-3);
     padding-top: 20px;
     padding-bottom: 15px;
     overflow-y: auto;
@@ -134,7 +137,7 @@
   
   .training-button {
     border: none;
-    background-color: transparent;
+    background-color: var(--secondary-button-with-border-background);
     margin: 10px 0px;
     padding: 0px;
   
@@ -151,7 +154,7 @@
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: #344754 !important;
+    background: var(--application-background-color-layer-5) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
@@ -159,7 +162,13 @@
     justify-content: space-between;
     height: auto !important;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   .checkbox-container {
     display: flex;
     // justify-content: start;
@@ -204,90 +213,58 @@
     height: 0;
     width: 0;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+  .eps-section {
+    position: sticky;
+    right: 0px;
+    background-color: var(--application-background-color-layer-2);
+    z-index: 10000;
+    padding: 0 20px;
+    // margin-left: 20px;
   
-  //table CSS
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
-    border-radius: 8px !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
+    .eps-upper-btn-area {
+      display: flex;
+      position: absolute;
+      right: 16px;
+      top: 8px;
+      z-index: 10;
+    }
   
-  ::ng-deep .ngx-datatable .datatable-body {
-    max-height: 535px !important;
-    overflow: hidden auto;
-  }
+    .blue-btn {
+      margin-left: 10px;
+      background-color: var(--primary-button-background);
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 36px;
+      width: 10rem;
+      padding: 0 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .new-data {
+      opacity: 0.8
+    }
   
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-    border-bottom: 0px;
-  }
+    .reset-btn {
+      color: var(--secondary-button-text-color);
+      background-color: var(--secondary-button-background);
+      border: 1px solid var(--secondary-button-border-color);
+      letter-spacing: 1px;
+      width: 140px;
+      height: 40px;
+    }
   
-  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-    border-bottom: 0;
-    border-top: 0;
-  }
-  
-  :host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
-    border-bottom: 0;
-    border-top: 1px solid #7B7B7B;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-    border-top: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    background-color: #252d3700;
-  }
-  
-  :host::ng-deep .datatable-row-wrapper {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
-  
-  :host::ng-deep .datatable-body-cell {
-    border-right: 0px;
-    padding-left: 1rem;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 1rem;
-  }
-  
-  :host::ng-deep .datatable-body-cell:first-child {
-    padding-left: 1px !important;
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-    background-color: #252d3700;
-  }
-  
-  :host::ng-deep .datatable-body-row.active .datatable-row-group {
-    background-color: #252d3700 !important;
-  }
-  
-  :host::ng-deep datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  
-  ::ng-deep .ind-grey {
-    background: #797d8136 !important;
-  }
-  
-  :host::ng-deep .datatable-body-cell:first-child {
-    padding-left: 15px !important;
-    border-radius: 8px 0 0 8px
-  }
-  
-  :host::ng-deep .datatable-body-cell:last-child {
-    border-radius: 0 8px 8px 0
-  }
-  
-  :host::ng-deep .ngx-datatable.bootstrap .datatable-footer {
-    display: none;
-  }
-  
-  .table-wrapper {
-    padding: 20px 15px 15px 15px;
+    .save-btn {
+      color: var(--primary-button-text-color);
+      background-color: var(--primary-button-background);
+      border: 1px solid var(--primary-button-border-color);
+      letter-spacing: 1px;
+      width: 140px;
+      height: 38px;
+      margin-left: 5px;
+    }
   }

@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_BUNDLED_PACKAGE' | translate}}">
-    <div class="container-fluid py-4 px-5">
+    <div class="container-fluid px-5 new-package-screen">
         <creation-content-area [contentOptions]="contentOptions">
             <div *ngIf="!fileData">
                 <div class="p-4 px-5">
@@ -7,63 +7,67 @@
                         <div class="mx-2">
                             <img src="assets/img/header.svg" />
                         </div>
-                        <div style="color: #FFFFFF;font-family: 'Helvetica Neue';font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                        <div class="upload-att-text-div">
                             {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_AN_ATTACHMENT'| translate}}
                         </div>
                     </div>
 
-                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
-                        style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area-div">
                         <div class="mb-4">
                             <img src="assets/img/upload-doc.svg">
                         </div>
-                        <div style="color: #BBBDC0;">
-                            <h3 class="mb-1" style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SELECT_NEW_PACKAGES'| translate}}</h3>
-                            <p style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.DRAG_AND_DROP_OR'| translate}}<a (click)="onUploadClicked()"
-                                    style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.BROWSE'| translate}}</a>
+                        <div class="drag-text-bg">
+                            <h3 class="mb-1 font-f-Helvetica">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SELECT_NEW_PACKAGES'| translate}}</h3>
+                            <p class="font-f-Helvetica">
+                                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.DRAG_AND_DROP_OR'| translate}}
+                                <a (click)="onUploadClicked()" class="browse-text">
+                                    {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.BROWSE'| translate}}
+                                </a>
                                 {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.YOUR_PACKAGE_HERE'| translate}}
-                                </p>
+                            </p>
                         </div>
                     </div>
 
-        </div>
+                </div>
 
-      </div>
-      <input type="file" name="file" id="file_input" hidden accept=".zip">
+            </div>
+            <input type="file" name="file" id="file_input" hidden accept=".zip">
 
-      <div *ngIf="fileData">
-        <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
+            <div *ngIf="fileData">
+                <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
         </app-nested-collapsible-table> -->
 
                 <div class="row">
                     <div class="col-md-9 py-5 px-4">
-                        <lib-shared-table #shlib [fileData]="fileName" [versionNumber]="uploadInfo.version " (contentOptionValue)="checkContentValueAfter($event)"
-                            [innerDisplayedColumns]="innerDisplayedColumns" [displayedColumns]="displayedColumns" 
+                        <lib-shared-table #shlib [fileData]="fileName" [versionNumber]="uploadInfo.version "
+                            (contentOptionValue)="checkContentValueAfter($event)"
+                            [innerDisplayedColumns]="innerDisplayedColumns" [displayedColumns]="displayedColumns"
                             [formData]="uploadInfo" [dataSource]="dataSource">
                         </lib-shared-table>
                     </div>
-                    <div class="col-md-3 py-3 px-3" style="display: flex;flex-direction: column;">
+                    <div class="col-md-3 py-3 px-3 new-package-flex-div">
                         <div class="row-vc mb-3">
                             <div class="mx-2">
                                 <img src="assets/img/header.svg" />
                             </div>
-                            <div title="{{fileName}}"
-                                style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                            <div title="{{fileName}}" class="new-package-screen-div-2">
                                 {{ fileName | truncate:[20]}}
                             </div>
                         </div>
 
-                        <div libDnd (fileDropped)="onFileDropped($event)" class="mt-3 mx-2 text-center drag-area"
-                            style="padding: 10%; height: 100%; background: rgba(0,84,143,0.16); border: dotted #57627B 2px; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div libDnd (fileDropped)="onFileDropped($event)"
+                            class="mt-3 mx-2 text-center drag-area file-drop-div">
                             <div>
                                 <img src="assets/img/upload-doc.svg">
                             </div>
-                            <div style="color: #BBBDC0;">
-                                <h3 style="font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SELECT_NEW_PACKAGES'| translate}}</h3>
-                                <p style="font-family: 'Helvetica Neue';">
-                                    {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.DRAG_AND_DROP_OR'| translate}} <a (click)="onUploadClicked()"
-                                        style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.BROWSE'| translate}}</a>
-                                        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.YOUR_PACKAGE_HERE'| translate}}
+                            <div class="drag-text-bg">
+                                <h3 class="font-f-Helvetica">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SELECT_NEW_PACKAGES'| translate}}</h3>
+                                <p class="font-f-Helvetica">
+                                    {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.DRAG_AND_DROP_OR'| translate}}
+                                    <a (click)="onUploadClicked()" class="browse-text">
+                                        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.BROWSE'| translate}}
+                                    </a>
+                                    {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.YOUR_PACKAGE_HERE'| translate}}
                                 </p>
                             </div>
                         </div>
@@ -73,8 +77,8 @@
 
 
 
-      </div>
+            </div>
 
-    </creation-content-area>
-  </div>
+        </creation-content-area>
+    </div>
 </base-layout>

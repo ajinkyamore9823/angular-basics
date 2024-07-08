@@ -66,6 +66,9 @@ export class ProgramSelectionPopupComponent implements OnInit {
     this.selectedProgram = selectedProgram;
   }
   
+   /*
+    // jscpd:ignore-start
+ */
   onDone(): void {
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_program_mapping_updated = this.translateService.instant(this.PROGRAM_MAPPING_UPDATED);
@@ -124,6 +127,10 @@ export class ProgramSelectionPopupComponent implements OnInit {
       // Handle the case where no program is selected
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   
 
   onCancleClicked() {

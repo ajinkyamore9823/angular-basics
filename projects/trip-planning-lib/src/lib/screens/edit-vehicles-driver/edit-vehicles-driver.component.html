@@ -1,8 +1,8 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'" [breadcrumb]="breadcrumb">
     <section class="assign-trip">
-        <div class="tab-outer-area">
-            <div class="tab-inner-area">
-                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}} </button>
+        <div class="kamp-tab-outer-area">
+            <div class="kamp-tab-inner-area">
+                <button class="kamp-secondary-button mr-15" (click)="goToEditTripPlanning()">  {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}} </button>
                 <button class="kamp-primary-button" [disabled]="!isVehicleSelected" (click)="onSaveClick()"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SAVE'|translate}} </button>
             </div>
             <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -34,7 +34,7 @@
                        
                       </span>
                         <mat-form-field class="filter-dropdown-form-field">
-                          <mat-select panelClass="dropdown-with-search filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
+                          <mat-select panelClass="dropdown-with-search driver-dropdown-for-route filter-dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
     
                             <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
                               <div class="filter-dropdown-options">
@@ -65,10 +65,10 @@
                             </mat-panel-title>
                             <span>
                               <img *ngIf="!panel.expanded" class="filter-expansion-icon"
-                                  src="assets/img/icon/Add-icon.png" alt="">
+                                  src="assets/img/Add.svg" alt="">
                             </span>
                             <span>
-                              <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                              <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/Remove.svg"
                                 alt="">
                             </span>
                           </mat-expansion-panel-header>
@@ -77,7 +77,7 @@
                             <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
                               <div class="checkbox-line" *ngIf="check.isActive">
                                 <div class="checkbox-div">
-                                  <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                                  <mat-checkbox class="trip-planning-checkbox"
                                     [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
                                     (change)="toggleSelection($event,check,item,ind)">
                                     {{check.paramDisplayName}}
@@ -183,7 +183,7 @@
                             </span>
                         </div>
 
-                        <div style="margin-left: auto;" *ngIf="selectedToggle === 'available'">
+                        <div class="assign-btn-div" *ngIf="selectedToggle === 'available'">
                             <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()">
                                 {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ASSIGN'|translate}}
                             </button>
@@ -192,21 +192,26 @@
                     </div>
 
 
-                    <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+                    <div class="table-wrapper" #wrapper *ngIf="isListView">
 
                         <ngx-datatable class="bootstrap" [rows]="selectedToggle === 'needAction' ? selectedTableData : rows" [limit]="selectedToggle === 'needAction' ? selectedTableData.length : selectedPageSize"
                             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                             columnWidth="30px" [rowClass]="getRowClass">
 
-                            <ngx-datatable-column prop="model" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
-                                [sortable]="false">
+                            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                                 <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                                    <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
-                                        [checked]="selectedVins.includes(row.vin)">
-                                        {{row.make}} {{value}}
-                                    </mat-checkbox>
-
+                                  <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
+                                    [checked]="selectedVins.includes(row.vin)">
+                                  </mat-checkbox>
+          
                                 </ng-template>
+                              </ngx-datatable-column>
+
+                            <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false" [sortable]="false">
+                              <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                                {{row.make}} {{value}}
+                              </ng-template>
+                            
                             </ngx-datatable-column>
 
                             <ngx-datatable-column prop="registrationNumber" [name]="REG_NUMBER | translate"
@@ -224,7 +229,7 @@
                                     <mat-form-field class="driver-dropdown-form-field">
                                         <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
                                             (selectionChange)="onDriverSelect($event,row)"
-                                            panelClass="dropdown-with-search" #singleSelect [value]="getValue(row)"
+                                            panelClass="dropdown-with-search driver-dropdown-for-route" #singleSelect [value]="getValue(row)"
                                             (closed)="onCloseDriver()">
 
                                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
@@ -334,11 +339,10 @@
 
                     </div>
 
-                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter" style="border-top: 1px solid #636465;">
+                    <div *ngIf="selectedToggle === 'available'" class="row-sb p-3 mt-3 vcenter table-border">
                         <div class="page-size-container">
                             <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROW_PER_PAGE'|translate}}</span>
-                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                                style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                            <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="paging-dropdown"
                                 [options]="pageSizeOptions" [key]="'value'"
                                 (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
                             </app-dropdown>

@@ -1,61 +1,54 @@
 <div>
+  <div class="kamp-mat-table">
     <mat-table [dataSource]="dataSource">
   
       <ng-container matColumnDef="reportedOn">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[0])">
-          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate}} &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}}"> <span> {{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}} </span></div> </mat-cell>
+        <mat-header-cell *matHeaderCellDef 
+        (click)="sort(displayedColumns[0])">
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate}} &nbsp; <img class="image" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2"  title="{{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}}"> <span> {{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}} </span></div> </mat-cell>
       </ng-container> 
   
       <ng-container matColumnDef="description">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px ;  cursor: pointer !important;" (click)="sort(displayedColumns[1])">
-          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FAULT_DESCRIPTION' | translate}}  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
-        <mat-cell *matCellDef="let element"
-        style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-        <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.description}}"> <span>{{element.description}}</span></div></mat-cell>  
+         (click)="sort(displayedColumns[1])">
+         {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FAULT_DESCRIPTION' | translate}}  &nbsp;  <img class="image" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
+        <mat-cell *matCellDef="let element">
+        <div  title="{{element.description}}"> <span>{{element.description}}</span></div></mat-cell>  
       </ng-container>
   
       <ng-container matColumnDef="reasonCode">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;  cursor: pointer !important;" (click)="sort(displayedColumns[2])">
-          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate}}  &nbsp;  <img style="cursor: pointer;" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.reasonCode}}"> <span>{{element.reasonCode}}</span></div></mat-cell>
+         (click)="sort(displayedColumns[2])">
+         {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate}}  &nbsp;  <img class="image" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2" title="{{element.reasonCode}}"> <span>{{element.reasonCode}}</span></div></mat-cell>
       </ng-container>
   
       <ng-container matColumnDef="hardwareId">
         <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;" (click)="sort(displayedColumns[3])">
-          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate}}  &nbsp; <img style="cursor: pointer;" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>
+        (click)="sort(displayedColumns[3])">
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate}}  &nbsp; <img class="image" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="actionCol">
-        <mat-header-cell *matHeaderCellDef
-          style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 12px; letter-spacing: 0.42px; line-height: 15px; cursor: pointer !important;">
+        <mat-header-cell *matHeaderCellDef>
           {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ACTION' | translate}} &nbsp; </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-          style="color: #DADDE0; font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0px; line-height: 19px">
-          <div style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
-            <span><button class="table-primary-btn" (click)="onViewClick(element)"> {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_RESOLUTION' | translate}}</button></span></div>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2">
+            <span><button class="table-primary-btn" (click)="onViewClick(element)"> View Resolution</button></span></div>
         </mat-cell>
       </ng-container>
   
 
-      <mat-header-row *matHeaderRowDef="displayedColumns"
-        style="background: #004373; margin: 1em; border-bottom: none;  font-size: 18px; border-radius: 8px; letter-spacing: 0.42px; line-height: 15px; letter-spacing: 0.42px; line-height: 15px;min-height: 36px;">
-      </mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;" style="padding: 0 1em;"></mat-row>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
-  
-    <h3 class="p-1 px-5" *ngIf="dataSource?.data?.length === 0" style="align-content: center;font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate}}</h3>
+  </div>
+    <h3 class="p-1 px-5" *ngIf="dataSource?.data?.length === 0" class="nd-h3" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate}}</h3>
   
   </div>
   

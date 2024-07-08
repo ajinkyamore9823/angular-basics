@@ -1,7 +1,7 @@
 //@import "../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
 @import "../../../../../../common-lib/src/lib/popup/popup.component.scss";
 
-.popup-description{
+.popup-description {
   text-align: center !important;
   padding-top: 20px !important;
 }
@@ -9,9 +9,80 @@
 progress {
   color: #15CB35 !important;
 }
+
 progress::-webkit-progress-value {
   background: #15CB35 !important;
 }
+
 progress::-moz-progress-bar {
   background: #15CB35 !important;
+}
+
+.color-cs-1 {
+  color: white;
+}
+
+.main-class {
+  display: flex;
+}
+
+.img-c {
+  height: 25px;
+  width: 25px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.menu-containers {
+  overflow: hidden;
+  align-items: center;
+  padding-bottom: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fbf9f4;
+  text-align: center;
+}
+
+.title-cl {
+  font-family: var(--application-primary-font-regular);
+  color: #fbf9f4;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.progress-title {
+  color: #2695DF;
+  font-size: 9px;
+  font-family: var(--application-primary-font-regular);
+}
+
+.input-cs {
+  cursor: none;
+}
+
+.select-cs {
+  background-color: transparent;
+  color: white;
+}
+
+.popup-percent-cs {
+  font-size: 30px;
+  font-family: var(--application-primary-font-regular);
+  padding-top: 20px;
+  text-align: center;
+}
+
+.txt {
+  text-align: right;
+}
+
+.menu-container-cs {
+  display: inline-block;
+}
+
+.app-btn {
+  margin-left: 10px;
 }

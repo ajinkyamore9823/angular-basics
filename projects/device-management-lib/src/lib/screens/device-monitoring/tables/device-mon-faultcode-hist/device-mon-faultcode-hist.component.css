@@ -1,0 +1,8 @@
+.nd-h3{
+  align-content: center;
+  font-family: var(--application-primary-font-regular);
+  margin-top: 16px;
+}
+.kamp-mat-table{
+  padding-bottom: 0;
+}

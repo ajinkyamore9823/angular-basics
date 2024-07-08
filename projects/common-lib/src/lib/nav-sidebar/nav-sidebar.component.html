@@ -1,27 +1,6 @@
-<!-- <div class="nav-sidebar" #nav>
 
-  <div *ngFor="let group of navItems" class="nav-sidebar-icon-wrapper" [class.active]="mode == group.mode" [routerLink]="group.children ? [] : [group.link]">
-    <div #menu
-      style="position: absolute;width: max-content; left: 82px; background-color: #16191C;border: 0.5px solid #FFAD09;border-radius: 8px;z-index: 1000000;text-align: left;"
-      [ngStyle]="{'visibility': group.children && group.showMenu ? 'visible' : 'hidden', 'z-index': group.children && group.showMenu ? 1000000 : 0, 'top': group.children.length == 1 ? '8px' : '0px'}"
-      (mouseleave)="hideMenu(group.mode)">
-     
-      <a *ngFor="let childItem of group.children" [routerLink]="childItem.link" style="color: #f8f9fa;text-decoration: none;" (click)="checkLocalStorage(childItem)">
-        <div class="f-18-F p-2 px-4" style="border-bottom: 0.5px solid #7B7B7B;">{{ childItem.tooltip }}</div>
-      </a>
-    </div>
-
-    <div id="{{group.mode}}" (mouseenter)="showMenu(group.mode)">
-      <div class="active-snack-bar" *ngIf="isActiveGroup(group)"></div>
-
-      <div class="nav-sidebar-icon" style="padding: 16px" [class.active]="mode == group.mode">
-      <img [src]="group.img" [attr.alt]="group.tooltip" />
-      </div>
-    </div>
-  </div>
-</div> -->
 <div class="main-nav-wrapper">
-  <mat-drawer #drawer mode="side" disableClose="true" opened="true">
+  <mat-drawer #drawer mode="side" disableClose="true" opened="true" (mouseleave)="closeSideBar();sideNavBar.closeAll();" >
     <div *ngIf="!openSidebarBool" class="sidebar-open-close-btn-area" (click)="openSideBar()">
       <span class="material-icons">density_medium</span>
     </div>
@@ -38,7 +17,7 @@
         
         <div [ngClass]="{'change-main-menu-bg': accordionItem.expanded}">
 
-          <div class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group)}"
+          <div (mouseenter)="openSideBar()" class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group), 'accordion-custom-header': accordionItem.expanded}"
             (click)="group.children.length === 1  ? checkLocalStorage(group.children[0]) : ''"
             (click)="group.children.length > 1 && !openSidebarBool ? openSideBar() : '' "
             (click)="group.children.length > 1 && openSidebarBool ? accordionItem.toggle() : '' " [routerLink]="group.children.length === 1 ? group.children[0].link : null " >

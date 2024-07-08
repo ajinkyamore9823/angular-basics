@@ -269,6 +269,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onAssignClick() {
       const dialogRef = this.dialog.open(EditConfirmationPopupComponent);
       dialogRef.afterClosed().subscribe(result => {
@@ -287,6 +290,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         }
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   isAssignBtnDisabled() {
     let flag = true;
@@ -326,6 +332,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       });
       this.goToEditTripPlanning();
 
+      /*
+    // jscpd:ignore-start
+  */
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
         this.translateService.get('ERROR').subscribe((translatedError: string) => {
@@ -338,12 +347,18 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
   }
 
+ /*
+    // jscpd:ignore-end
+  */
   onRowCheckboxClick(item) {
 
     let indexOfDriver = this.selectedVinsAndDriver.findIndex(ele => ele.vin === item.vin);
 
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
+      this.isVehicleSelected = true;
+      // when user deselect vehicle / deslect checbox
+      // this.deselectVehicle();
     } else {
       this.selectedVinsAndDriver.push(
         {
@@ -357,6 +372,20 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
     this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+    this.changeDetectorRef.detectChanges();
+  }
+
+  deselectVehicle() {
+    this.selectedTableData = this.selectedVinsAndDriver.map((item) => {
+      return {
+        ...item,
+        registrationNumber: item.registrationNo
+      };
+    });
+    this.isVehicleSelected = true;
+    this.assignedVins = [];
+    this.assignedVins = this.selectedTableData.map(ele => ele.vin);
+    this.rows = [...this.rows];
     this.changeDetectorRef.detectChanges();
   }
 

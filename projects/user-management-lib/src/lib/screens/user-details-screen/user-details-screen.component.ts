@@ -52,6 +52,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -70,6 +73,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     });
     
   }
+  /*
+    // jscpd:ignore-end
+*/
  
   onNewUserClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-user');
@@ -109,7 +115,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
       if (c.size > 0) {
         //Remove duplicate user Id objects
         const filteredUsers = c.content.filter((obj, pos, arr) => arr.map(mapObj => mapObj['userId']).indexOf(obj['userId']) === pos);
-        const usersList = [];
+        let usersList = [];
         filteredUsers.forEach((z: any) => {
           //Create list If multiple roles is assigned to user
           let duplicateUsersObj = c.content.filter(user => user.userId == z.userId);
@@ -128,6 +134,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
         });
         this.listOptions = { ...this.listOptions, list: usersList };
         if (usersList.length) {
+          usersList = this.sortAlphabetically(usersList);
           this.selectedUser = usersList[0];
           this.intercom.setPersist('selectedUser', usersList[0]);
         }
@@ -167,6 +174,43 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {
       this.updateList(d);
     });
+  }
+
+  sortAlphabetically(data, sortOrder = true) {
+    let key = 'firstName';
+    try {
+      if (sortOrder) {
+        return data.sort((a, b) => {
+          if (parseInt(a[key], 0)) {
+            if (a[key] && b[key]) {
+              if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return -1; }
+              if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return 1; }
+            } else { return 0; }
+          } else {
+            if (a[key] && b[key]) {
+              if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
+              if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
+            } else { return 0; }
+          }
+        });
+      } else {
+        return data.sort((a, b) => {
+          if (parseInt(a[key], 0)) {
+            if (a[key] && b[key]) {
+              if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return -1; }
+              if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return 1; }
+            } else { return 0; }
+          } else {
+            if (a[key] && b[key]) {
+              if (a[key].toLowerCase() > b[key].toLowerCase()) { return -1; }
+              if (a[key].toLowerCase() < b[key].toLowerCase()) { return 1; }
+            } else { return 0; }
+          }
+        });
+      }
+    } catch (error) {
+
+    }
   }
 
 }

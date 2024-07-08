@@ -1,0 +1,57 @@
+.outer-popup-div {
+    position: relative;
+    padding: 1em 2em;
+    width: 931px;
+    height: 201px;
+    gap: 19px;
+    border-radius: 10px;
+    background: var(--Card-202E38, #202E38);
+    border: 1px solid var(--application-primary-color);
+    box-shadow: 0 0 30px 0 #c1d82F33;
+
+    .inner-popup-div {
+        color: var(--Theme-Text-color---FFFFFF, #FFF);
+        font-family: var(--application-primary-font-bold);
+        font-size: 22px;
+        font-style: normal;
+        line-height: 40px;
+        .popup-row{
+            position: absolute;
+             width: 90%;
+             left: 25px;
+             color: rgba(109, 110, 112, 0.40);
+             border: 1px solid rgba(109, 110, 112, 0.4);
+             margin-top: 18px;
+             margin-bottom: 18px;
+        }
+        .popup-message{
+            color: var(--Theme-Text-color---FFFFFF, #FFF);
+             font-family: var(--application-primary-font-regular);
+             font-size: 16px;
+             font-style: normal;
+             line-height: 24px;
+             margin-top: 30px;
+             margin-bottom: 17px;
+        }
+    }
+    .outer-btn-box{
+        text-align: right;
+        margin-top: 20px;
+
+        .inner-btn-box{
+            display: inline-block;
+            .okay-btn{
+                color: var(--primary-button-text-color);
+                font-family: var(--application-primary-font-medium) !important;
+                font-size: 14px;
+                letter-spacing: 0;
+                line-height: 19px;
+                border-radius: 4px;
+                min-width: 140px !important;
+                background-color: var(--primary-button-background);
+                padding: 10px 30px;
+                text-transform: uppercase;
+            }
+        }
+    }
+}

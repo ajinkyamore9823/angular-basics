@@ -1,51 +1,49 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="breadcrumb |translate">
 
-  <div style="margin-left: 20px;margin-right: 20px; ">
+  <div class="outermost-container">
     <!-- <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
       (afterTabSelected)="afterTabSelected($event)"></tabs> -->
 
 
-    <div style="position: sticky;top: 0px;right:0px; background-color: #1f2327;z-index: 10000;">
+    <div class="buttons-container">
 
 
-      <!-- <div *ngIf="isMapView" style="position: absolute;right: 0px;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <!-- <div *ngIf="isMapView">
         <button class="kamp-secondary-button" (click)="closeMapView()">
           Back
         </button>
       </div> -->
-
-      <div *ngIf="selectedStep !== 0"
-        style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-secondary-button" (click)="onBackClick()">
+      <div class="buttons-box">
+      <div *ngIf="selectedStep !== 0" class="back-btn">
+        <button class="kamp-secondary-button-with-border" (click)="onBackClick()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.BACK'|translate}}
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0"
-        style="position: absolute;right: 120px;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-secondary-button" (click)="onCancelClick()">
+      <div *ngIf="selectedStep === 0" class="cancel-btn">
+        <button class="cancel-button" (click)="onCancelClick()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CANCEL'|translate}}
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 0"
-        style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-        <button class="kamp-primary-button" (click)="onFindCarBtnClick()">
+      <div *ngIf="selectedStep === 0" class="next-btn">
+        <button class="kamp-primary-button" [disabled]="!vehicleForm.valid" (click)="onFindCarBtnClick()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NEXT'|translate}}
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 1" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 1" class="next-btn">
         <button class="kamp-primary-button" [disabled]="!assignedVehicles.length" (click)="showSummaryScreen()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NEXT'|translate}}
         </button>
       </div>
 
-      <div *ngIf="selectedStep === 2" style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+      <div *ngIf="selectedStep === 2" class="submit-btn">
         <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onSubmitClick()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SUBMIT'|translate}}
         </button>
       </div>
+    </div>
 
       <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
         (afterTabSelected)="afterTabSelected($event)"></tabs>
@@ -55,114 +53,73 @@
 
     <div class="border-div trip-planning-stepper">
 
-      <mat-horizontal-stepper [linear]="true" #stepper labelPosition="bottom" class="kamp-stepper-section">
+      <mat-horizontal-stepper [linear]="false" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
           <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_DETAILS'|translate}}</ng-template>
           <div>
             <form [formGroup]="vehicleForm">
-              <div class="form-wrapper">
+              <div class="form-wrapper form-section">
                 <div class="button-div">
-                  <div class="col-3">
-                    <label for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
-                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="form-control" type="text"
-                      autocomplete="off">
-                    &nbsp;<small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                  <div class="kamp-input-box">
+                    <label class="kamp-input-label" for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
+                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="form-control shadow-none kamp-input" type="text"
+                      autocomplete="off"
+                      [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
+                    <small class="input-error-msg"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg | translate}}
                     </small>
-                  </div>
+                  </div>  
 
-                  <div class="col-3" style="align-self: flex-start; position: relative;">
-                    <div class="flex-row">
-                      <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
+                  <div class="date-div">
+                    <div class="kamp-input-box">
+                      <label class="kamp-input-label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
-                      <div class="input-group " (click)="showFromCalendar()" style="
-                                                display: flex;
-                                                flex-direction: row;
-                                                align-items: center;
-                                                justify-content: space-between;
-                                                border: 1px solid #6d6e70;
-                                                padding: 0.5em 1em;
-                                                border-radius: 8px;
-                                                height: 45px;
-                                              ">
+                      <div class="shadow-none kamp-input date-input" (click)="showFromCalendar()">
                         <div>
 
-                          <span *ngIf="fromDate" style="
-                                                    color: #fff;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="fromDate" class="date-span">
                             {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
 
-                          <span *ngIf="!fromDate" style="
-                                                    color: #6d6e70;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="!fromDate" class="date-placeholder">
                             {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_TRIP_DATE_TIME'|translate}}
                           </span>
 
                         </div>
-                        <img src="assets/img/calender.svg" alt="" />
+                        <div><img src="assets/img/calender.svg" alt="" /></div>
                       </div>
 
-                      <calender #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
+                      <calender class="calender-box" #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
                         [isCompValid]="isCompValid"
-                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}" style="
-                                                display: block;
-                                                position: absolute;
-                                                left: 10px;
-                                                top: 80px;
-                                                z-index: 10000;
-                                              ">
+                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}">
                       </calender>
                     </div>
                   </div>
 
-                  <div class="col-3" style="align-self: flex-start;position: relative;">
-                    <div class="flex-row">
-                      <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
+                  <div class="date-div">
+                    <div class="kamp-input-box">
+                      <label class="kamp-input-label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
-                      <div class="input-group " (click)="showFromCalendarForReturn()" style="
-                                                display: flex;
-                                                flex-direction: row;
-                                                align-items: center;
-                                                justify-content: space-between;
-                                                border: 1px solid #6d6e70;
-                                                padding: 0.5em 1em;
-                                                border-radius: 8px;
-                                                height: 45px;
-                                              ">
+                      <div class="shadow-none kamp-input date-input" (click)="showFromCalendarForReturn()">
                         <div>
 
-                          <span *ngIf="tripEndDate" style="
-                                                    color: #fff;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
+                          <span *ngIf="tripEndDate" class="date-span">
                             {{ tripEndDate | date : "MMM d, y, h:mm:ss a" }}
                           </span>
 
-                          <span *ngIf="!tripEndDate" style="
-                                                    color: #6d6e70;
-                                                    font-size: 14px;
-                                                    line-height: 19px;">
-                           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_TRIP_END_DATE_TIME'|translate}}
+                          <span *ngIf="!tripEndDate" class="date-placeholder">
+                            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_TRIP_END_DATE_TIME'|translate}}
                           </span>
 
                         </div>
                         <img src="assets/img/calender.svg" alt="" />
                       </div>
 
-                      <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
+                      <calender class="calender-box" #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                         (afterDateSelected)="afterDateSelectedForEnd($event)" [isCompValid]="isCompValidReturn"
-                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}" style="
-                                                display: block;
-                                                position: absolute;
-                                                left: 0;
-                                                top: 80px;
-                                                z-index: 10000;
-                                              ">
+                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}">
                       </calender>
                     </div>
                   </div>
@@ -181,7 +138,7 @@
                         </span>
                     </div>
 
-                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg | translate}}
@@ -225,7 +182,7 @@
                           <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
                         </span>
                     </div>
-                    <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                    <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
                       {{
                       errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg | translate
@@ -243,17 +200,17 @@
                 <div class="trip-inp-div-no-center">
                   <div class="col-3 add-stop-button-div">
 
-                    <button class="kamp-secondary-button h-45 pd-0" 
+                    <button class="kamp-secondary-button-with-border h-45 pd-0" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
-                      <img class="" src="/assets/img/icon/Add-icon.png" alt="">
+                      <img class="" src="/assets/img/Add.svg" alt="">
                       {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_STOP'|translate}}
                     </button>
 
-                    <button class="kamp-secondary-button h-45"
+                    <button class="kamp-secondary-button-with-border h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
-                      <img class="" src="/assets/img/icon/Vector.png" alt="">
+                      <img class="" src="/assets/img/Vector.svg" alt="">
                       {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.MAP_VIEW'|translate}}
                     </button> 
                     
@@ -297,7 +254,7 @@
                    
                   </span>
                     <mat-form-field class="filter-dropdown-form-field">
-                      <mat-select panelClass="dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
+                      <mat-select panelClass="dropdown-with-search driver-dropdown-for-route" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
 
                         <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
                           <div class="filter-dropdown-options">
@@ -328,10 +285,10 @@
                         </mat-panel-title>
                         <span>
                           <img *ngIf="!panel.expanded" class="filter-expansion-icon"
-                              src="assets/img/icon/Add-icon.png" alt="">
+                              src="assets/img/Add.svg" alt="">
                         </span>
                         <span>
-                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/icon/Minus.png"
+                          <img *ngIf="panel.expanded" class="filter-expansion-icon" src="assets/img/Remove.svg"
                             alt="">
                         </span>
                       </mat-expansion-panel-header>
@@ -340,7 +297,7 @@
                         <div class="filter-car-type-item" *ngFor="let check of item.filterParameters">
                           <div class="checkbox-line" *ngIf="check.isActive">
                             <div class="checkbox-div">
-                              <mat-checkbox style="width: 100%;" class="trip-planning-checkbox"
+                              <mat-checkbox class="trip-planning-checkbox"
                                 [checked]="this.selectedFilters[ind][item.filterName].includes(check.paramName)"
                                 (change)="toggleSelection($event,check,item,ind)">
                                 {{check.paramDisplayName}}
@@ -357,7 +314,7 @@
                 </div>
 
                 <div class="filter-btn-div">
-                  <button (click)="onRestClick()" class="kamp-secondary-button">
+                  <button (click)="onRestClick()" class="kamp-secondary-button-with-border">
                     {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.RESET'|translate}}
                   </button>
                   <button (click)="onApplyFilterClick()" class="kamp-primary-button">
@@ -400,7 +357,7 @@
                     </span>
                   </div>
 
-                  <div style="margin-left: auto;">
+                  <div class="assign-btn">
                     <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()" >
                       {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ASSIGN'|translate}}
                     </button>
@@ -409,24 +366,28 @@
                 </div>
 
 
-                <div class="table-wrapper" #wrapper style="margin-top: 1.5rem;" *ngIf="isListView">
+                <div class="table-wrapper" #wrapper *ngIf="isListView">
 
                   <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column prop="model" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
-                      [sortable]="false">
+                    <ngx-datatable-column [width]="50" [name]="MAKE_MODEL | translate" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                        <mat-checkbox class="trip-planning-checkbox" (change)="onRowCheckboxClick(row)"
+                        <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
-                          {{row.make}} {{value}}
                         </mat-checkbox>
 
                       </ng-template>
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="registrationNumber" [name]="REGISTRATION_NO | translate" [draggable]="false"
+                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false" [sortable]="false">
+                      <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        {{row.make}} {{value}}
+                      </ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="registrationNumber" [name]="REGISTRATION_NO | translate"  [draggable]="false"
                       [resizeable]="false" [sortable]="false">
                     </ngx-datatable-column>
 
@@ -440,7 +401,7 @@
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-form-field class="driver-dropdown-form-field">
                           <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
-                            (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search"
+                            (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search driver-dropdown-for-route"
                             #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()">
 
                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
@@ -547,11 +508,10 @@
 
                 </div>
 
-                <div class="row-sb p-3 mt-3 vcenter mb-30" style="border-top: 1px solid #636465;">
+                <div class="row-sb p-3 mt-3 vcenter mb-30 table-border">
                   <div class="page-size-container">
                     <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROW_PER_PAGE'|translate}}</span>
-                    <app-dropdown #dgnRowPerPage id="dgnRowPerPage"
-                      style="font-size: 16px; margin-right: 5px; min-width: auto !important;"
+                    <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="paging-dropdown"
                       [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
                       [value]="selectedPageSize">
                     </app-dropdown>
@@ -576,13 +536,13 @@
                 <div>
                   <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME'|translate}}</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
                   <div class="date-time-row">
-                    <div style="flex: 1;">
+                    <div class="start-date-div">
                       <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_ROUTE'|translate}}</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" />  <b> {{ fromDate | date : "medium" }} </b> </span><br>
+                      <span>  <b> {{ fromDate | date : "medium" }} </b> </span><br>
                     </div>
-                    <div style="flex: 1;">
+                    <div class="end-date-div">
                       <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.END_ROUTE'|translate}}</span><br>
-                      <span><img src="assets/img/calender.svg" alt="" /> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
+                      <span> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
                     </div>
                   </div>
                   <div class="location-row">
@@ -603,8 +563,8 @@
                     </div>
                   </div>
 
-                  <!-- <div style="display: flex;flex-wrap: wrap;">
-                    <div *ngFor="let stop of stopsArr; let ind = index" style="flex-basis: 50%;">
+                  <!-- <div>
+                    <div *ngFor="let stop of stopsArr; let ind = index">
                       <span class="label">Stop {{ind+1}}</span><br>
                       <b>{{ stop.name }}</b><br>
                     </div>
@@ -617,7 +577,7 @@
                 </div>
               </div>
 
-              <div style="flex: 1.5; padding: 0 20px;">
+              <div class="vehicle-info-div">
                 <div class="vehicles-header">
                   <img src="assets/img/Car.png" class="car-icon" alt="" />
                   {{assignedVehicles.length}} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CARS'|translate}}</div>
@@ -644,16 +604,16 @@
 
         <!-- Icon overrides. -->
         <ng-template matStepperIcon="edit">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="active">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="done">
-          <i class="fa fa-check-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-check-circle-o stepper-icon"></i>
         </ng-template>
         <ng-template matStepperIcon="number">
-          <i class="fa fa-dot-circle-o" style="font-size: 22px"></i>
+          <i class="fa fa-dot-circle-o stepper-icon"></i>
         </ng-template>
       </mat-horizontal-stepper>
 
@@ -671,20 +631,19 @@
 <!-- <div class="col-md-12">
   <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
     <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 1322px;">
+      class="row">
       <mat-nav-list>
         <div id="test2">
-          <div class="devices-count" style="display: flex;justify-content: space-between;">
-            <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
+          <div class="devices-count">
+            <h2 class="toolbar-filler">
               Trip Location Details</h2>
             <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
-              [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
+              [hidden]="!snav4.opened">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
             </button>
           </div>
-          <div id="geofenceMap" class="py-2 mt-4"
-            style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
-            <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
+          <div id="geofenceMap" class="py-2 mt-4">
+            <div>
               <div id="allgeofenceMap"></div>
             </div>
 

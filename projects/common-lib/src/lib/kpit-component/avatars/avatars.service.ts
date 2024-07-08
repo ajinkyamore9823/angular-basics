@@ -46,7 +46,7 @@ export class AvatarsService {
       }
 
     } else {
-      return '<img style="border-radius:50%; width: 100%;" src="' + image + '">';
+      return '<img class="avatar-service-img" src="' + image + '">';
     }
   }
 

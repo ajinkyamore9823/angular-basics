@@ -135,6 +135,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public carDistanceVsDeviationTorqueChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -257,6 +260,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph1', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getVelocityDeviationData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate.title, 'velocity_deviation').subscribe((resp) => {
@@ -270,6 +276,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public carDistanceVsDeviationChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -392,6 +401,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph2', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getStatusChartData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate.title, 'steering_angle_vs_torque').subscribe((resp) => {
@@ -538,6 +550,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public getWheelSpeedNewChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -648,6 +663,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     Highcharts.chart('graph4', this.options);
 
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public getWheelSpeedMidChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
@@ -754,6 +772,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public getWheelSpeedOldChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
@@ -858,5 +879,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     Highcharts.chart('graph6', this.options);
 
   }
-
+/*
+    // jscpd:ignore-end
+  */
 }

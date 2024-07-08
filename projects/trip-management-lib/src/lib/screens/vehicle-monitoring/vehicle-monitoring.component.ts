@@ -707,7 +707,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       //     text: '',
       //     position: [-81.449168, 35.1665817],
       //     popup: new Atlas.Popup({
-      //       content: '<div style="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
+      //       content: '<div st="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
       //       pixelOffset: [0, -30]
       //     })
       //   });

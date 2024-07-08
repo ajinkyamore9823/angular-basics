@@ -41,6 +41,7 @@ export class ElectricPowerSteeringComponent implements OnInit {
     private translateService: TranslateService
   ) { }
 
+
   ngOnInit(): void {
     this.breadcrumb = '$(Data Science) > $(Electric Power Steering) > $(Data Management)';
     this.getVehicleList()

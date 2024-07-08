@@ -1,20 +1,21 @@
 <base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS' | translate}}">
   <div class="container-fluid py-4 px-5">
-    <div style="position: relative;">
+    <div class="pz-1">
 
-      <div style="position: sticky;top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
-        <div style="position: absolute;right: 0;z-index: 10000; margin: 0 10px;top: 0.5em;">
-          <app-button style="margin-left: 10px;" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
+      <div class="pz-2" [ngStyle]="">
+        <div class="row-upload" >
+          <app-button class="btn-class" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
         </div>
 
-        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS"]' style="display: block;margin: 0 10px;"></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS"]' class="tabs-class" ></tabs>
       </div>
 
+
       <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;overflow: auto;">
+        <div class="rows-content">
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0'>
           </app-nested-collapsible-table>
-          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" style="align-content: center;">
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 no-record">
             {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
           </h3>
         </div>

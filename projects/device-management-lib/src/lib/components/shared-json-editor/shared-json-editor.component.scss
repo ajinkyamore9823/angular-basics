@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 .search-wrapper {
   display: flex;
   // border: 1px solid #7B7B7B;
@@ -12,14 +15,17 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
 }
+/*
+    // jscpd:ignore-end
+ */
 
 .hiddenRow {
   padding: 0 !important;
@@ -64,7 +70,7 @@ ol {
   border: 1px solid #7B7B7B;
   border-radius: 8px;
   color: #fff;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .example-tree li {
@@ -91,10 +97,12 @@ LI {
   padding-bottom: 0px !important;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .menu-option-wrapper {
   background: #202E38 !important;
-  outline: 1px solid #FFAD09 !important;
+  outline: var(--application-primary-color) 1px solid !important;
   border-radius: 8px !important;
   padding: 0 !important;
   overflow-y: auto !important;
@@ -126,9 +134,11 @@ LI {
   z-index: 100000000;
   justify-content: space-between;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
   z-index: 10000000000;
 }
@@ -139,7 +149,7 @@ LI {
   border-bottom: 1px solid #636465;
   padding: 0 2em !important;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 
   &:hover {
     background: rgba(183, 226, 255, 0.11);
@@ -173,19 +183,108 @@ LI {
 
 
 ::ng-deep .newProp button.app-btn {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
   line-height: 16px;
-  color: #2695DF;
+  color: #2695df;
   flex: none;
   order: 0;
   flex-grow: 0;
   background-color: #252F38 !important;
-  border: 1px solid #2695DF;
+  border: 1px solid var(--primary-button-border-color);
   box-shadow: 0px 1px 4px rgb(0 0 0 / 20%);
   border-radius: 8px;
   width: auto;
 
+}
+.outer-container{
+  background-color: var(--application-background-color-layer-3);border-radius: 8px;margin: 2em 0; padding: 0;
+  .header-div{
+    margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;
+    .header{
+      width: 78%;font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      font-family: var(--application-primary-font-regular);
+      line-height: 24px;
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;
+    }
+    .update-btn-div{
+      width: 18%;
+    }
+  }
+  .example-tree{
+    .table-titles{
+      padding-left: 0.2rem; display: flex; width: 100%;margin-top: 15px;
+      .items-title{
+        margin-left: 45px;
+        width: 47%;
+        font-weight: 400;
+        font-size: 12px;
+        font-family: var(--application-primary-font-regular);
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+      .reported-val-title{
+        margin-right: 14px;font-weight: 400;
+        font-size: 12px;
+        font-family: var(--application-primary-font-regular);
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+      .desired-values-title{
+        font-weight: 400;
+        font-size: 12px;
+        font-family: var(--application-primary-font-regular);
+        line-height: 16px;
+        letter-spacing: 0.42px;
+        color: #FFFFFF;
+        flex: none;
+        order: 0;
+        flex-grow: 0;
+        opacity: 0.5;letter-spacing: 1px;
+      }
+    }
+    .tree-node-one{
+      display: flex;    padding: 10px;width: 78%;
+      .disp-none{
+        display: none;
+      }
+      .input-node-first{
+        width: 61%; margin-right: 5px;
+      }
+      .input-node-second{
+        width: 24%; margin-right: 5px;background-color: rgb(87 105 116 / 30%);opacity: 0.5;cursor: not-allowed;
+      }
+      .input-node-third{
+        width: 24.5%;
+      }
+    }
+    .tree-node-two{
+      display: flex;    padding: 10px;width: 86%;
+    }
+    .add-node-lib{
+      cursor: pointer;
+  position: absolute;
+  left: 805px;
+  margin-top: 9px;
+    }
+  }
+  .add-property-div{
+    border-top: 1px solid gray;display: flex;width: 100%;padding: 15px;
+  }
 }

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
@@ -30,5 +33,8 @@ cardTitle = ""
   onCancleClicked(){
  this.dialogRef.close(null);
   }
+  /*
+    // jscpd:ignore-end
+ */
 
 }

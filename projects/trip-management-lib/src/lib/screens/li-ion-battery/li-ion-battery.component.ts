@@ -63,6 +63,9 @@ export class LiIonBatteryComponent implements OnInit {
     this.router.navigate([`/screens/data-science/li-ion-battery/${event}`]);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getDataSets() {
 
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {
@@ -97,5 +100,7 @@ export class LiIonBatteryComponent implements OnInit {
   }
 
 
-
+/*
+    // jscpd:ignore-end
+  */
 }

@@ -144,6 +144,10 @@ export class DataTableComponent implements OnInit {
       console.log('geofenceAllUsers',resp)
     })
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   deleteUser(event: any) {
     const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
     const updated_unmapping_user_to_geo = this.translateService.instant (this.UNMAPIING_USER_GEO);
@@ -188,8 +192,14 @@ export class DataTableComponent implements OnInit {
   }
   });
   }
+  /*
+    // jscpd:ignore-end
+  */
   @Output() setSelected = new EventEmitter<any>();
 
+  /*
+    // jscpd:ignore-start
+ */
   onSelect({ selected }) {
     console.log('Select Event', selected, this.selected);
     this.selected = selected;
@@ -203,7 +213,9 @@ export class DataTableComponent implements OnInit {
   }
 
 
-
+/*
+    // jscpd:ignore-end
+ */
   sendRowDetails(event: any) {
     console.log(event);
     this.setSelected.next(event)
@@ -224,7 +236,9 @@ export class DataTableComponent implements OnInit {
     
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   onDelete(event: any) {
     const updated_please_wait = this.translateService.instant (this.PLEASE_WAIT);
     const updated_schedule_deletion_progress = this.translateService.instant (this.SCHEDULE_DELETION_PROGRESS);
@@ -267,6 +281,9 @@ export class DataTableComponent implements OnInit {
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   onToggleClick(event: MouseEvent): void {

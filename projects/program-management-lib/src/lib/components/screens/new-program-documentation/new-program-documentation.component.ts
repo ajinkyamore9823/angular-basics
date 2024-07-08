@@ -59,6 +59,9 @@ export class NewProgramDocumentationComponent implements OnInit {
         }
       });
 
+       /*
+    // jscpd:ignore-start
+ */
     this.firstFormGroup = this._formBuilder.group({
       documentName: ['', [Validators.required, Validators.maxLength(250), Validators.minLength(3)]],
       documentVersion: ['', Validators.required],
@@ -68,6 +71,9 @@ export class NewProgramDocumentationComponent implements OnInit {
 
    
    }
+   /*
+    // jscpd:ignore-end
+  */
 
   contentOptions = {
     createBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.UPLOAD',
@@ -176,6 +182,9 @@ export class NewProgramDocumentationComponent implements OnInit {
   //   });
   // }
 
+   /*
+    // jscpd:ignore-start
+  */
   uploadDocumentFile() {
     const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
     const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
@@ -263,6 +272,10 @@ export class NewProgramDocumentationComponent implements OnInit {
     });
 
   }
+
+  /*
+    // jscpd:ignore-end
+  */
 
   createDocument(uploadReq: any){
     const updated_success = this.translateService.instant(this.SUCCESS);

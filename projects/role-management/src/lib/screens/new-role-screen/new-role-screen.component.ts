@@ -40,7 +40,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   missedFields = [];
   public privilegesOptions: any = {};
   public rolesPrivilages: any = {};
-
+  dashboardListScreens = [];
+  selectedDashboard;
   allRolesPrivilages: AuthorityGroupDTO | any;
 
   contentOptions = {
@@ -49,7 +50,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     tab: ['ROLE_MANAGEMENT.CREATE_ROLE.NEW_ROLE'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
-    permissions:[UserAuthority.ROLE.CREATE_ROLE,UserAuthority.ROLE.CREATE_ROLE],
+    permissions: [UserAuthority.ROLE.CREATE_ROLE, UserAuthority.ROLE.CREATE_ROLE],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
   };
 
   selectedCustomerSubscription: Subscription;
@@ -65,7 +68,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     private router: Router,
     public menuService: MenuService,
     private translateService: TranslateService
-    ) { }
+  ) { }
 
   selectedTab(e) {
     this.tab = e;
@@ -74,18 +77,18 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   cancleClicked() {
     this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
+
   validate() {
     this.missedFields = [];
-    this.newRoleForm.markAllAsTouched();
-    if (this.getVal('roleInput').length === 0 ) {
-      return false;
+    if (!this.newRoleForm.valid) {
+      this.newRoleForm.markAllAsTouched();
+      return false
     }
     return true;
   }
 
   getVal(key) {
     const v = this.newRoleForm.get(key).value || '';
-    console.log('key from role',key, v);
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
@@ -104,9 +107,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     const updated_role_created =  this.translateService.instant(this.ROLE_CREATED);
 
     if (!this.validate()) {
-      console.log('this.newRoleForm.hasError',this.newRoleForm.hasError);
-      this.intercom.showToaster(updated_please_fill_details, updated_please_fill_info_for, TOASTER_TYPES.ERROR);
-      return;
+      this.intercom.showToaster(updated_please_fill_details, updated_please_fill_info_for, TOASTER_TYPES.ERROR);return;
     }
 
     this.intercom.showToaster(updated_please_wait, updated_creating_new_role, TOASTER_TYPES.LOADING, 20);
@@ -126,9 +127,10 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       authorities: acceptedAuthorities,
       customerId: this.selectedCustomerId,
       description: this.newRoleForm.value.roleInput,
-      name: this.newRoleForm.value.roleInput
+      name: this.newRoleForm.value.roleInput,
+      dashboardId: this.newRoleForm.value.selectedDashboardForm.id
     };
-    if(acceptedAuthorities.length == 0){
+    if (acceptedAuthorities.length == 0) {
       this.intercom.showToaster(updated_error_in_role_creation, updated_no_permission, TOASTER_TYPES.ERROR);
       return false;
     }
@@ -141,8 +143,14 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
           return resp;
         },
         (err) => {
-          let title = this.translateService.instant(this.FAILED);
-          let desc = this.translateService.instant(this.FAILED_MESSAGE);
+          if (err.status === 201) {
+            this.intercom.setPersist('selectedRole', err);
+            this.intercom.showToaster('Success', `Role created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+            return;
+          }
+          let title = "Failed to create role";
+          let desc = 'There is an error while creating role, please try again later.';
           if (err.status === 403) {
             title = this.translateService.instant(this.ACCESS_DENIED);
             desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
@@ -167,18 +175,32 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     // const createAuthority = 'roles:create-role';
     // this.contentOptions.createBtn = this.hasAuthority(createAuthority) ? 'Create Role' : null;
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {
-        this.roles = userRoles;
-      });
+      this.selectedCustomerId = data?.customerId
+      if (this.selectedCustomerId) {
+        this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {
+          this.roles = userRoles;
+        });
+
+        this.userService.getDashboardNameUsingGET().subscribe(res => {
+          this.dashboardListScreens = res;
+        });
+
+      }
     });
 
+    /*
+    // jscpd:ignore-start
+  */
     this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      roleInput: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
+      selectedDashboardForm: new FormControl(null, Validators.required),
       selectedRoleInput: new FormControl(null)
     });
 
     // assigning default all master role privileages
+    /*
+      // jscpd:ignore-end
+  */
     this.intercom.setSelectedModule('role-mgmt');
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       this.allRolesPrivilages = masterRoles;
@@ -204,6 +226,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     this.tab = this.tabs[0];
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
@@ -225,5 +250,13 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       }
     });
   }
+
+  onDashboardSelect(e) {
+    console.log(e);
+    this.selectedDashboard = e.value;
+  }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

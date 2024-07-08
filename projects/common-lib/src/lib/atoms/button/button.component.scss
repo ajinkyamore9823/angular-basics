@@ -1,0 +1,23 @@
+/*
+  // jscpd:ignore-start
+*/
+::ng-deep .app-btn {
+  color: var(--primary-button-text-color);
+  font-family: var(--application-primary-font-medium) !important;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 19px;
+  border-radius: 4px;
+  min-width: 140px !important;
+  background-color: var(--primary-button-background);
+  padding: 10px 30px;
+  text-transform: uppercase;
+  min-width: 100px;
+}
+/*
+    // jscpd:ignore-end
+*/
+
+.sec {
+  background-color: var(--secondary-button-background);
+}

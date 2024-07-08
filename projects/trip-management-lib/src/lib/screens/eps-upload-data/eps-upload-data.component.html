@@ -15,7 +15,7 @@
   <div class="header-row-last">
     <form class="upload-form" [formGroup]="uploadForm">
 
-      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.TITLE' | translate}} <span style="color: red;">*</span></label>
+      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.TITLE' | translate}} <span class="astriks-color">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
         <mat-icon [inline]="true"
@@ -28,7 +28,7 @@
         </mat-error>
       </mat-form-field>
 
-      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_ID' | translate}}<span style="color: red;">*</span></label>
+      <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_ID' | translate}} <span class="astriks-color">*</span></label>
       <mat-form-field appearance="outline">
         <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId"
           [readonly]="editMode" autocomplete="off" [errorStateMatcher]="matcher">
@@ -41,7 +41,7 @@
           </mat-error>
       </mat-form-field>
 
-      <div *ngIf="!editMode" style="margin-bottom: 20px;">
+      <div *ngIf="!editMode" class="upload-box">
         <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SELECT_PACKAGE' | translate}}</label>
         <lib-upload-file [fileType]="docType" (filesAdded)="filesChanged($event)"></lib-upload-file>
       </div>

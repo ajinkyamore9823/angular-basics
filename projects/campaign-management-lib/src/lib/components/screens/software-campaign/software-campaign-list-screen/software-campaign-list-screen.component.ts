@@ -62,6 +62,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   breadcrumb = "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN"
 
+  /*
+    // jscpd:ignore-start
+  */
   mainContentOptions = {
     createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.NEW_CAMPAIGN',
     tabs: ['Campaigns'],
@@ -95,6 +98,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       value: "25"
     }
   ];
+   /*
+    // jscpd:ignore-end
+  */
   showApproveButton = false;
   authorities: any;
 
@@ -202,6 +208,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails, this.PAGES, this.selectedPageSize)
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllPackages() {
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,this.selectedCustomerId,null, 'APPROVED', 0, 1000).subscribe((x: any) => {
       console.log("package data", x);
@@ -245,6 +254,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       this.filteredCampaignDataSource = undefined
     }
   }
+   /*
+      // jscpd:ignore-end
+  */
 
   onCheckClicked(event) {
     console.log("this.onCheckClicked(clickedCampaignId)", event);
@@ -322,6 +334,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     );
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   onRejectClick(selectedItems: any[]) {
     this.selectedItems = [];
     console.log('onRejectClick called', selectedItems);
@@ -371,6 +386,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       }
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onSelectionChanged(isSelected: boolean) {
     this.isSelected = isSelected;

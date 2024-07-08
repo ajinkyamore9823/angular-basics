@@ -3,31 +3,25 @@
   breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.NEW_PROGRAM' | translate}} >  {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.BASIC_INFORMATION' | translate}}"
 >
   <div
-    class="container-fluid program-create-section py-4 px-5"
-    style="padding-right: 24px !important; height: 80vh; overflow-y: scroll"
+    class="container-fluid program-create-section py-4 px-5 cf"
   >
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
         [linear]="true"
         #stepper
         labelPosition="bottom"
-        style="max-width: 100%; flex: 1; margin-top: 20px; margin-bottom: 0px"
+        class="mat-stepper"
         (selectionChange)="selectionChange($event)"
       >
         <mat-step [stepControl]="firstFormGroup">
           <form
             [formGroup]="firstFormGroup"
-            style="
-              padding: 40px 0px;
-              width: 100%;
-              display: flex;
-              justify-content: center;
-            "
+            class="first-group"
           >
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="program_name">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_NAME' | translate}}<span style="color: red;">*</span>: </label>
+                  <label for="program_name">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_NAME' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
                     placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ENTER_PROGRAM_NAME' | translate}}"
                     id="program_name"
@@ -46,7 +40,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="email">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CONTACT_PERSON_MAIL' | translate}}<span style="color: red;">*</span>: </label>
+                  <label for="email">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CONTACT_PERSON_MAIL' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
                     placeholder="help@mycompany.com"
                     id="email"
@@ -60,7 +54,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION' | translate}}<span style="color: red;">*</span>: </label>
+                  <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION' | translate}} <span class="astriks-color">*</span>: </label>
                   <textarea
                     placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ADD_DESCRIPTION' | translate}}"
                     id="description"
@@ -79,7 +73,7 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="locals">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_DUCUMENTATION_URL' | translate}}<span style="color: red;">*</span>: </label>
+                  <label for="locals">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_DUCUMENTATION_URL' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
                     placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SELECT_LOCALS' | translate}}"
                     id="locals"

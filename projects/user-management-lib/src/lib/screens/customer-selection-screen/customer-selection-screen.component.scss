@@ -17,7 +17,7 @@
 //     background: transparent;
 //     outline: none;
 //     border: none;
-//     color: var(--text);
+//     color: var(--input-text-color);
 //     width: 100%;
 //   }
   
@@ -50,7 +50,7 @@
 }
 
 .mat-button{
-  background-color: #2695DF !important;
+  background-color: var(--primary-button-background) !important;
 }
 
 .customer-card{
@@ -60,7 +60,7 @@
 }
 
 .sort-button{
-  background-color: transparent !important;
+  background-color: var(--secondary-button-with-border-background) !important;
     border: solid 1px #afafb0;
     padding: 2px;
 }
@@ -78,5 +78,91 @@ font-size: small;
 }
 
 button > span{
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
+}
+
+.h-1 {
+  height: 100%;
+}
+
+.p-4 {
+  padding-left: 4%;
+}
+
+.wd-7 {
+  width: 7.333333% !important
+}
+
+.btn-class {
+  min-width: 40px !important;padding:0px;
+}
+
+.ht-20 {
+  height: 20px;
+}
+
+.pl-17 {
+  padding-left: 17px;
+}
+
+.align {
+  text-align:center
+}
+
+.cust-count {
+  text-align:end;
+  padding-right: 3rem;
+}
+
+.font-11 {
+  font-size: 11px;
+}
+
+.font-30 {
+  font-size: 30px; 
+  font-weight: 500;
+}
+
+.sort-class {
+  position: relative;
+  left: 3%;
+  padding-top: 4px;
+}
+
+.wd-92 {
+  width: 92%;
+  right: 42px !important;
+  position: absolute;
+}
+
+.ml-18 {
+  margin-left: 18px !important;
+}
+
+.wd-29 {
+  width: 29% !important;
+}
+
+.f-18 {
+  font-size: 18px;
+  color:#DADDE0;
+}
+
+.wd-107 {
+  width: 107.5%;
+  position: relative;
+  left: -15px;
+}
+
+.pb-3 {
+  padding-bottom:3px;
+}
+
+.custom-btn {
+  width: 50%;
+  border-radius: 5px;
+}
+
+.font-name {
+  font-family: var(--application-primary-font-medium);
 }

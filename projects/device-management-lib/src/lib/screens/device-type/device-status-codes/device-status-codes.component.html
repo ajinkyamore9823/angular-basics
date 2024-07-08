@@ -1,37 +1,34 @@
 <base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.DEVICE_STATUS_CODES'|translate}}">
-  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+  <div class="container-fluid px-5 row-conatainer">
     <creation-content-area [contentOptions]="contentOptions">
-      <form class="needs-validation" style="background-color: rgba(41,61,74,0.46);">
+      <form class="needs-validation nd-form">
 
-        <div class="ribbon-wrapper"
-          style="border-radius: 8px 8px 0 0;background-color: rgba(41,61,74,0.46);border-bottom: 1px solid #7b7b7b;">
-          <div style="display: flex;">
-            <span class="p-2"
-              style="color: #FFFFFF;font-family: 'Helvetica Neue Bold';font-size: 16px;letter-spacing: 0;line-height: 25px;">
+        <div class="ribbon-wrapper nd-ribbon-wrapper">
+          <div class="nd-div">
+            <span class="p-2 device-type-name">
               {{device?.deviceTypeName}}
             </span>
           </div>
         </div>
 
-        <div class="p-4" style="margin: 0;" *ngIf="file == null;else showTable">
-          <div class="row-vc mb-3" style="margin: 0 4em;">
+        <div class="p-4 pz-1" *ngIf="file == null;else showTable">
+          <div class="row-vc mb-3 row-container1">
             <div class="mx-2">
               <img src="assets/img/header.svg" />
             </div>
-            <div style="color: #FFFFFF; font-size: 16px; font-family: 'Helvetica Neue'; letter-spacing: 0.1px; line-height: 19px;">
+            <div class="row-div">
               {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
-          <div style="margin: 10px 4em;">
-            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
-              style="background: rgba(0,84,143,0.16); padding: 10%; border-radius: 8px; border: dotted #57627B 2px;">
+          <div class="pz-2">
+            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area text-center1">
               <div class="mb-4">
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
                 <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD_COMPONENTS' | translate }}</h3>
-                <p class="dragDropcontent">
-                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</a>
+                <p class="dragDropcontent ">
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" class="nd-p">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</a>
                   {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.PACKAGE_HERE' | translate }}
                 </p>
               </div>
@@ -41,36 +38,34 @@
         </div>
 
         <input type="file" name="file" id="file_input" hidden accept=".csv">
-        <ng-template style="margin: 0 1em;" #showTable>
-          <div class="row-sb" libDnd (fileDropped)="onFileDropped($event)"
-            style="background: rgba(0,84,143,0.16); padding: 2em 1em; border-radius: 8px; border: dotted #57627B 2px; margin: 2em;">
+        <ng-template class="pz-3"  #showTable>
+          <div class="row-sb row-sz" libDnd (fileDropped)="onFileDropped($event)">
             <div class="row-vc">
 
               <div class="mx-2">
                 <img src="assets/img/header.svg" />
               </div>
-              <div
-                style="color: #FFFFFF;font-family: 'Helvetica Neue Medium';font-size: 16px;letter-spacing: 0;line-height: 21px;">
+              <div class="nd-file-name"
+              >
                 {{ file.name }}
               </div>
             </div>
             <div class="row-vc">
               <div class="mx-2">
-                <img style="height: 70px; width: 55px;" height="70px" width="55px" src="assets/img/upload-doc.svg">
+                <img class="nd-img"  height="70px" width="55px" src="assets/img/upload-doc.svg">
               </div>
-              <div style="margin-right: 2em;">
-                <div class="mb-2" style="color: #BBBDC0;font-size: 16px; font-family: 'Helvetica Neue Medium';letter-spacing: 0.1px;line-height: 19px;">
+              <div class="div-class">
+                <div class="mb-2 mn-1">
                   {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.SELET_DEVICE_STATUS_CODES' | translate }}
                 </div>
-                <span
-                  style="color: #BBBDC0;font-size: 12px; font-family: 'Helvetica Neue';letter-spacing: 0.07px;line-height: 14px;text-align: center;">
-                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</span>
+                <span class="sp-1">
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" class="sp-2">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</span>
                   {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>
           </div>
-          <div style="margin: 2em;" *ngIf="!invalidFile">
+          <div class="nd-div1" *ngIf="!invalidFile">
             <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
             </app-nested-collapsible-table>
           </div>

@@ -32,57 +32,27 @@
   border-left: solid 5px #DF1E16;
 }
 
-::ng-deep .mat-checkbox-frame {
-  border-color: var(--border) !important;
-}
 
-::ng-deep .device-card-class mat-checkbox>label {
-  width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block !important;
-}
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color: var(--yellow) !important;
-}
 
-::ng-deep mat-checkbox.mat-checkbox-checked {
-  .mat-checkbox-background {
-    background-color: var(--yellow) !important;
+::ng-deep .device-card-class {
+
+  mat-checkbox>label {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block !important;
   }
-}
 
+  .mat-checkbox-inner-container {
+    margin-right: auto !important;
+    float: right;
+    margin-top: 2px !important;
+  }
 
-::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-  background-color:
-
-    #FFAD09 !important;
-}
-
-::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color:
-
-    #FFAD09 !important;
-}
-
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-  background-color: #FFAD09 !important;
-}
-
-::ng-deep .mat-checkbox-inner-container {
-  margin-right: auto !important;
-  float: right;
-  margin-top: 2px !important;
-}
-
-// ::ng-deep .mat-checkbox-inner-container{
-// margin: 0 auto;
-// }
-
-::ng-deep .mat-checkbox-label {
-  float: left;
-  margin-left: 10px;
+  .mat-checkbox-label {
+    float: left;
+    margin-left: 10px;
+  }
 }
 
 .badge {
@@ -112,7 +82,7 @@
 }
 
 ::ng-deep .popover {
-  border: 1px solid #FFD600;
+  border: 1px solid var(--application-primary-color);
 }
 
 ::ng-deep .popover-body div {

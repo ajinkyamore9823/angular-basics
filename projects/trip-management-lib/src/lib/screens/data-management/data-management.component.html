@@ -1,15 +1,4 @@
-
-    <div style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;">
-        <!-- <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button (click)="navigateToAdd()" type="button" class="btn btn-primary"
-                style="margin-left: 10px;background-color: #127aca;font-size: 14px;letter-spacing: 0;line-height: 36px;width: 10rem;padding: 0 16px;border-radius: 4px;cursor: pointer;">
-                <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DATA
-            </button>
-        </div> -->
-    </div>
-
-    <div style=" background-color: #202C33;font-size: 16px;font-family: 'Helvetica Neue';margin: 20px;
-                border-radius: 8px; padding: 15px; height: auto;">
+    <div class="custom-container">
         <div class="row row-class" >
             <div class="col"><b>{{'DATA_SCIENCE.LI_ION_BATTERY.TOTAL' | translate}} {{rows1.length}} {{'DATA_SCIENCE.LI_ION_BATTERY.SAMPLES' | translate}}</b></div>
 
@@ -39,7 +28,7 @@
                                 <mat-icon>edit</mat-icon>
                             </button>
                             <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
-                                <mat-icon style="color: rgb(191, 92, 92);">delete</mat-icon>
+                                <mat-icon class="delete-button">delete</mat-icon>
                             </button>
                         </span>
                     </ng-template>

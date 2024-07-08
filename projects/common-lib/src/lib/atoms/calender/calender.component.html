@@ -2,7 +2,7 @@
   <div class="calendar-inner-wrapper">
     <div class="calender-title">
       <div class="d">
-        <div style="margin: 0 .5em;">
+        <div class="m-05">
           {{ month() }}
         </div>
         <div>
@@ -11,9 +11,8 @@
       </div>
       <div>
         <button class="calender-btn" (click)="onPrev()">
-           </button> <button class="calender-btn" (click)="onNext()">
-            >
-        </button>
+          < </button>
+            <button class="calender-btn" (click)="onNext()"> > </button>
       </div>
     </div>
     <div class="calender-row">
@@ -25,7 +24,7 @@
       <div class="calender-row" *ngFor="let row of rows; let i = index;">
         <ng-container *ngFor="let cell of row;let j = index;">
           <div class="calender-cell" (click)="onDaySelect(cell)" *ngIf="!cell.prev"
-            [class.active]="cell.diff(selectedDay) == 0  || cell.diff(currentDay) == 0 " >
+            [class.active]="cell.diff(selectedDay) == 0  || cell.diff(currentDay) == 0 ">
             {{ cell.date() }}
           </div>
           <ng-container *ngIf="cell.prev">
@@ -43,16 +42,15 @@
   </div>
   <div class="ngx-timepicker-field-example setMrgn">
     <ngx-timepicker-field [controlOnly]="true" [(ngModel)]="selectedTime"></ngx-timepicker-field>
-</div> 
+  </div>
   <div class="calendar-bottom-wrapper" *ngIf="!viewOnly">
     <p>
       {{ description | translate}}
     </p>
-    <div style="display: flex;flex-direction: row;align-items: center;justify-content: flex-end;">
+    <div class="bottom-btn-div">
       <app-button color='secondary' (click)="onCancleClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CANCEL' | translate}}</app-button>
       <div class="p-2"></div>
       <app-button (click)="afterDateSaved()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SAVE' | translate}}</app-button>
     </div>
   </div>
 </div>
-

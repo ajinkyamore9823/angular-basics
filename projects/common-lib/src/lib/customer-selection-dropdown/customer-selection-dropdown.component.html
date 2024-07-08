@@ -1,17 +1,16 @@
-<div *ngIf="componentState !== 'HIDE'" style="display: flex;width: 250px;" #menu>
-  <div (click)='toggle()' style="display: flex;width: 100%;border: 1px solid rgba(151,151,151,0.4);">
+<div *ngIf="componentState !== 'HIDE'" class="csd-menu-class" #menu>
+  <div (click)='toggle()' class="toggle-div">
 
-    <div
-      style="flex: 12;background-color: rgba(109,110,112,0.4);display: flex;justify-content: space-between;padding: 8px 5px;cursor: pointer;">
-      <div style="display: flex;flex-direction: row;align-items: center;padding: 10px 20px;">
+    <div class="csd-div-1">
+      <div class="csd-div-2">
         <div class="user-fab">
           {{ getCustomerProfileLetters(selectedContent?.name) }}
         </div>
-        <div [title]="selectedContent?.name" style="font-family: 'Helvetica Neue Medium';font-size: 16px; width: 100%;">
+        <div [title]="selectedContent?.name" class="name-value">
           {{ selectedContent?.name | truncate:[16] }}
         </div>
       </div>
-      <div style="display: flex;align-items: center;justify-content: center;">
+      <div class="center-flex-div">
         <mat-icon *ngIf="false; else showMore">expand_less</mat-icon>
         <ng-template #showMore>
           <mat-icon>expand_more</mat-icon>
@@ -23,23 +22,16 @@
 
 
   <!-- Dropw Down Menu -->
-  <div *ngIf="dropdownToggle"
-    style="position: absolute;z-index: 1000000;width: 250px;top: 60px;background-color: #202B37; border: 1px solid #FFA400; border-radius: 8px;">
+  <div *ngIf="dropdownToggle" class="main-drop-down-div">
 
-    <div style="display: flex;flex-direction: row;align-items: center;border-radius: 8px 0 0 8px;
-        padding: 10px 20px;background-color: rgba(58,76,91,0.64);">
+    <div class="main-drop-down-div-1">
       <div class="user-fab">
         {{ getCustomerProfileLetters(selectedContent?.name) }}
       </div>
-      <div style="width: 100%;">
-        <div style="font-family: 'Helvetica Neue Medium';font-size: 16px;">
+      <div class="w-full">
+        <div class="drop-name">
           {{ selectedContent?.name }}
         </div>
-        <!-- 
-        <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-          <div style="font-size: 12px;">Users: {{ selectedContent?.userCount }}</div>
-          <div style="font-size: 12px;">Device: {{ selectedContent?.deviceCount }}</div>
-        </div> -->
       </div>
     </div>
 
@@ -52,18 +44,17 @@
     </div>
 
     <!--  -->
-    <div style="max-height: 60vh;overflow: auto;" class="mt-3">
-      <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers"
-        style="display: flex;flex-direction: row;align-items: center; padding: 10px 20px; border-top: 1px solid #6D6E70;"
+    <div class="mt-3 csd-filter-box">
+      <div (click)="changeCustomer(item)" *ngFor="let item of filteredContents || allCustomers" class="customer-box"
         (click)='selectCustomer(item)'>
         <div class="user-fab">{{ getCustomerProfileLetters(item.name) }}</div>
-        <div style="width: 100%;">
-          <div style="font-family: 'Helvetica Neue Medium';font-size: 16px;">
+        <div class="w-full">
+          <div class="cust-name-div">
             {{ item.name }}
           </div>
-          <div style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
-            <div style="font-size: 14px;font-family: 'Helvetica Neue '">Users: {{ item.userCount }}</div>
-            <div style="font-size: 14px;font-family: 'Helvetica Neue '">Device: {{ item.deviceCount }}</div>
+          <div class="user-device-count-div">
+            <div class="ff-Helvetica-14">Users: {{ item.userCount }}</div>
+            <div class="ff-Helvetica-14">Device: {{ item.deviceCount }}</div>
           </div>
         </div>
       </div>

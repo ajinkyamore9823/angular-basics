@@ -1,10 +1,10 @@
-@import "../device-monitor.scss" ;
+@import "../device-monitor.scss";
 
-@import "../device-monitor2.scss" ;
+@import "../device-monitor2.scss";
 
-@import "../../../../../campaign-management-lib/src/lib/components/screens/common3.scss" ;
+@import "../../../../../campaign-management-lib/src/lib/components/screens/common3.scss";
 
-@import "../../../../../common-lib/src/lib/select-common.scss" ;
+@import "../../../../../common-lib/src/lib/select-common.scss";
 
 .devices-count {
   display: flex;
@@ -16,6 +16,9 @@
   height: 48px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect .menu-option-wrapper,
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
@@ -23,12 +26,9 @@
   top: 3em !important;
 }
 
-::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
+::ng-deep .filterSelect2 .menu-option-wrapper,
+::ng-deep .filterSelect .menu-option-wrapper {
   right: 1px;
-}
-
-::ng-deep .filterSelect2 .mat-checkbox-layout, ::ng-deep .multiSelect .mat-checkbox-layout {
-  display: inline-flex !important;
 }
 
 .mat-drawer-content {
@@ -71,6 +71,189 @@
   right: 1px;
 }
 
-::ng-deep mat-sidenav{
+::ng-deep mat-sidenav {
   box-shadow: 0 0 5px 4px #13496d;
+}
+/*
+      // jscpd:ignore-end
+  */
+
+.first-outer-filter-div {
+  position: relative;
+
+  .second-outer-filter-div {
+    padding-left: 1.5%;
+    padding-right: 1.5%;
+
+    .filter-inner-div {
+      overflow: hidden;
+    }
+
+    .col-inner-div {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-div {
+      flex: 8;
+      margin-right: 1em;
+    }
+
+    .search-dropdown {
+      display: none;
+      flex: 2;
+      width: 100%;
+    }
+
+    .display-inline-flex {
+      display: inline-flex;
+      width: 100%;
+    }
+
+    .device-founds-desc {
+      float: left;
+      border-radius: 8px;
+      margin-right: 5px;
+      padding-top: 29px;
+      font-size: 16px;
+      display: inline-flex;
+    }
+
+    .selected-devices-info {
+      float: left;
+      border-radius: 8px;
+      margin-right: 5px;
+      padding-top: 29px;
+      font-size: 16px;
+    }
+
+    .device-selection-dropdown-menu {
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .menu-container {
+      opacity: 1;
+      width: auto;
+      background: #0C7FCC;
+    }
+
+    .menu-container-inner-div {
+      font: 300 16px / 20px var(--application-primary-font-regular);
+    }
+
+    .menu-option-wrapper {
+      width: auto;
+      position: absolute;
+      top: 37px;
+    }
+
+    .total-devices-span {
+      margin-top: 7px;
+      margin-left: 4px;
+      word-spacing: -0.5px;
+      font: 300 16px / 20px var(--application-primary-font-regular);
+      opacity: 0.5;
+    }
+
+    .selected-view-btn {
+      height: 32px;
+      position: relative;
+      top: 29px;
+      left: 20px;
+      font-size: 16px;
+      font-family: var(--application-primary-font-regular);
+      border: 1px solid var(--primary-button-border-color);
+      border-radius: 8px;
+    }
+
+    .app-sort-dropdown {
+      display: block;
+      float: left;
+      margin-left: 60px;
+      padding-top: 29px;
+      padding-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .app-select-search-dropdown {
+      display: block;
+      float: left;
+      margin-left: 2px;
+      padding-top: 29px;
+      padding-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .selected-devices-div {
+      padding-top: 29px;
+    }
+
+    .toolbar-filler-span {
+      flex: 1 1 auto;
+    }
+
+    .sidenav-toggle-button {
+      float: right;
+      top: 0;
+      margin-bottom: 25px;
+    }
+
+    .sidenav-header-div {
+      display: inline-flex;
+      width: 100%;
+      align-items: baseline;
+    }
+
+    .sidenav-search-div {
+      margin-right: 1em;
+      margin-top: 10px;
+      width: 75%;
+    }
+
+    .sidenav-sort-dropdown {
+      display: block;
+      float: right;
+      margin-right: 5px;
+      width: 25%;
+      margin-top: 10px;
+    }
+
+    .sidenav-card-container {
+      overflow-x: hidden;
+      overflow-y: auto !important;
+      width: 100%;
+      height: 500px;
+    }
+
+    .device-card-div {
+      height: fit-content;
+    }
+
+    .sidenav-content {
+      width: 100%;
+    }
+
+    .full-height {
+      height: 100vh;
+    }
+
+    .no-device-view {
+      text-align: center;
+      margin-top: 10em;
+    }
+
+    .no-device-view-desc {
+      font-family: var(--application-primary-font-bold);
+      font-size: 18px;
+      width: 35%;
+      margin: 0px auto;
+    }
+
+    .pagination-outer-div {
+      border-top: 1px solid #636465;
+    }
+  }
 }

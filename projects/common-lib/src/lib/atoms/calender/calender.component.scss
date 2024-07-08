@@ -1,5 +1,5 @@
 .calendar-wrapper {
-  border: 1px solid #FFA400;
+  border: var(--application-primary-color) 1px solid;
   border-radius: 8px;
   background-color: #1C2E39;
   width: 350px;
@@ -11,6 +11,17 @@
     width: 350px;
   }
 
+  .m-05 {
+    margin: 0 .5em;
+  }
+
+  .bottom-btn-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
   .calendar-bottom-wrapper {
     padding: 1em;
     border-top: 1px solid #FFF;
@@ -18,38 +29,47 @@
   }
 
 }
-::ng-deep .ngx-timepicker-control{
+
+::ng-deep .ngx-timepicker-control {
   color: var(--white);
   width: 68px !important;
   height: 35px !important;
 }
-::ng-deep .ngx-timepicker-control__arrows{
-  right: 6px !important;  
+
+::ng-deep .ngx-timepicker-control__arrows {
+  right: 6px !important;
 }
-::ng-deep .ngx-timepicker-control__arrow{
+
+::ng-deep .ngx-timepicker-control__arrow {
   color: #7b7b7b !important;
   font-size: 13px !important;
 }
-::ng-deep .period-selector__button--active{
+
+::ng-deep .period-selector__button--active {
   color: #7b7b7b !important;
 }
-::ng-deep .period-control__arrow{
+
+::ng-deep .period-control__arrow {
   color: #7b7b7b !important;
 }
-.setMrgn{
+
+.setMrgn {
   margin-left: 27%;
   margin-bottom: 3%;
 }
+
 .calender-row {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
 }
+
 ::ng-deep .ngx-timepicker-control__input {
- background-color: #344754 !important;
- border: 1px solid #7b7b7b !important;
+  background-color: #344754 !important;
+  border: 1px solid #7b7b7b !important;
 }
+
 // ::ng-deep .period-selector{
 //   background-color: #344754 !important;
 // }
@@ -60,14 +80,15 @@
 //   color: #BBBDC0 !important;
 //   background: #344754 !important;  
 // }
-::ng-deep .period-control__button{
+::ng-deep .period-control__button {
   color: var(--white) !important;
 }
+
 .calender-title {
   display: flex;
   flex-direction: row;
   align-items: center;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   justify-content: space-between;
   margin: 0 0 .5em 0;
 }
@@ -103,9 +124,10 @@
   cursor: pointer;
 }
 
-::ng-deep .calender-cell.active{
+::ng-deep .calender-cell.active {
   color: var(--white) !important;
 }
+
 .calender-week-cell {
   display: flex;
   align-items: center;
@@ -114,7 +136,7 @@
   width: 100%;
   color: #009AFF;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   letter-spacing: 0;
   line-height: 19.01px;
   text-align: center;
@@ -130,12 +152,12 @@
   color: #BBBDC0;
   cursor: pointer;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 
   &.disabled {
     color: #6D6E70;
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     letter-spacing: 0;
     line-height: 17px;
     text-align: center;
@@ -144,7 +166,7 @@
 
   &.active {
     border-radius: 4px;
-    background-color: #2695DF;
+    background-color: var(--primary-button-background);
   }
 
   &:hover {

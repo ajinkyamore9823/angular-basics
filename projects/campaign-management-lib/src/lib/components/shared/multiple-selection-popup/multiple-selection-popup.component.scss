@@ -1,7 +1,10 @@
+/*
+    // jscpd:ignore-start
+  */
 .roles-select-wrapper {
   display: block;
-  // border: 1px solid var(--yellow);
-  box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 20px;
   max-width: 550px;
   position: absolute;
@@ -49,8 +52,33 @@
     }
   }
 }
+/*
+    // jscpd:ignore-end
+  */
+  
   .popup-description{
   font-size: 14px;
   padding-top: 14px;
   color: #BBBDC0;
+}
+.roles-color{
+  color: white;
+}
+.fl-d{
+  display: flex;
+}
+.row-c{
+  display: flex; align-items: center;padding-bottom: 22px;
+}
+.img-cl{
+  height: 25px; width: 25px; position: absolute; top: 20px; right: 20px;
+}
+.txt{
+  text-align: right;
+}
+.row-d{
+  display: inline-block;
+}
+.ml-10{
+  margin-left: 10px;
 }

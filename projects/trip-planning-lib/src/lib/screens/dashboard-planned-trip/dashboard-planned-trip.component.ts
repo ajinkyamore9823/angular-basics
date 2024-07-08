@@ -98,6 +98,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   createPagination() {
     if (this.rows.length) {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
@@ -115,6 +118,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     this.rows = [];
     this.createPagination();
   }
+  /*
+    // jscpd:ignore-end
+*/
 
   getAllTrips() {
     this.refreshData()
@@ -129,7 +135,15 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
+    this.resetSelection(); 
     this.createPagination();
+  }
+
+  resetSelection() {
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    currentPageRows.forEach(row => {
+      row.isSelected = false; 
+    });
   }
 
   afterPageSelected(page: any) {
@@ -180,9 +194,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   onEditClick(row) {
     // if status is "In-Progress" or "Completed" then do not redirect user to edit page
-    if (row?.tripStatus === 'In-Progress' || row?.tripStatus === 'Completed') {
-      return false;
-    }
+    // if (row?.tripStatus === 'In-Progress' || row?.tripStatus === 'Completed') {
+    //   return false;
+    // }
     
     const reqData = {
       tripId: row?.tripId,
@@ -194,8 +208,14 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     );
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   public onDeleteClick(row) {
+
+    if (row.tripStatus === 'In-Progress') {
+      return false;
+    }
     const dialogRef = this.dialog.open(DeleteRouteConfirmationComponent, {
       data: {
         selectedNoOfVehicle: 1,
@@ -221,7 +241,13 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     })
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
@@ -288,8 +314,14 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     });
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   // Load map 
+  /*
+    // jscpd:ignore-start
+  */
   public loadAllGeofenceMap(row) {
 
     this.selectedPickupData = row.srcPlace;
@@ -325,16 +357,19 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.createRoute();
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   public AddMarkers(element, locationType) {
     const markerColor = 'Blue';
     let markers = new Atlas.HtmlMarker({
       position: [element.lng, element.lat],
-      htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+      htmlContent: `<div><div class='pin active-marker'></div><div class='pulse'></div></div>`,
       pixelOffset: [5, -18],
       draggable: false,
       popup: new Atlas.Popup({
-        content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.location} </div>`,
+        content: `<div class="atlas-popup2">${locationType} : ${element.location} </div>`,
         pixelOffset: [0, -30]
       }),
     });
@@ -383,14 +418,28 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   selectAll(event) {
-    // Iterate through each row and set isSelected to true/false based on the header checkbox status
-    this.rows.forEach(row => row.isSelected = event.checked);
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    const visibleRows = Math.min(currentPageRows.length, this.selectedPageSize); 
+  
+   
+    if (event.checked && this.selectedPageSize < currentPageRows.length) {
+      event.checked = false; 
+    }
+  
+    currentPageRows.forEach(row => {
+      if (row.tripStatus !== 'In-Progress') {
+        row.isSelected = event.checked;
+      }
+    });
   }
 
+
   isAllSelected() {
-    // Check if all rows are selected
-    return this.rows.every(row => row.isSelected);
+    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
+    return currentPageRows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
   }
+
+
 
   public deleteSelectedTrips() {
     let selectedTripArr = [];

@@ -1,10 +1,10 @@
-<div style="color: white;" class="roles-select-wrapper">
+<div class="roles-select-wrapper color-w">
   <div class="roles-select-header">
     <div>
       <img src="assets/img/role-icon.svg" alt="">
-      <label style="margin-left: 8px;font-weight: bolder;">{{ 'CUSTOMER_MANAGEMENT.ROLES_SELECTION_POPUP.ROLES' | translate}}</label>
+      <label class="label-text">{{ 'CUSTOMER_MANAGEMENT.ROLES_SELECTION_POPUP.ROLES' | translate}}</label>
     </div>
-    <div style="display: flex;">
+    <div class="position">
       <div class="x-icon-wrapper" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </div>
@@ -15,14 +15,14 @@
     </div>
   </div>
    <div class="select-body">
-    <div style="display: contents;">
-      <div style="flex: 1;overflow-x: hidden;">
+    <div class="select-inner-div">
+      <div class="checkbox-outer">
         <!-- Selection Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
         (click)="onSelectionRight(item,false);" >
          {{item.name }}</mat-checkbox>
       </div>
-      <div style="overflow-x: hidden;">
+      <div class="item-css">
         <!-- Selected Part -->
         <mat-checkbox [(ngModel)]="item.selected"  (click)="onSelectionLeft(item, false)" *ngFor="let item of selectedRoles" title="{{item.name}}"
           >{{ item.name }}</mat-checkbox>

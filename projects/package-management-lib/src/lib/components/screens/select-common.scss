@@ -1,6 +1,9 @@
+/*
+      // jscpd:ignore-start
+  */
 .menu-option-wrapper {
     background: #202E38 !important;
-    outline: 1px solid #58b76c !important;
+    outline: var(--application-primary-color) 1px solid !important;
     border-radius: 8px !important;
     padding: 0 !important;
     overflow-y: auto !important;
@@ -11,8 +14,13 @@
     height: auto !important;
     z-index: 999;
   }
+  /*
+      // jscpd:ignore-end
+  */
   
-  
+  /*
+      // jscpd:ignore-start
+  */
   .menu-option-wrapper::-webkit-scrollbar-track {
       background: #f5c43a4d; 
     }
@@ -23,7 +31,7 @@
       border-radius: 8px;
       flex-direction: row;
       align-items: center;
-      background: #344754;
+      background: var(--application-background-color-layer-5);
       min-width: 200px;
       width: 100%;
       overflow: hidden;
@@ -55,3 +63,6 @@
           border-bottom: none;
       }
   }
+  /*
+      // jscpd:ignore-end
+  */

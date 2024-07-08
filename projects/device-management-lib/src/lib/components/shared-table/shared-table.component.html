@@ -1,21 +1,21 @@
-<mat-table #table id="parentTable" [dataSource]="dataSource" style="max-height: 500px;" multiTemplateDataRows>
+<div class="kamp-mat-table">
+<mat-table #table [dataSource]="dataSource" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef
-        style="color: #FFFFFF;font-family: 'Helvetica Neue Medium';font-size: 12px;letter-spacing: 0.42px;line-height: 15px;">
+      <mat-header-cell *matHeaderCellDef>
         {{ column }} </mat-header-cell>
-      <mat-cell *matCellDef="let element" style="font-size: 16px; color: #DADDE0; font-family: 'Roboto';">
+      <mat-cell *matCellDef="let element">
         {{element[column]}} </mat-cell>
     </div>
     <ng-template #showE>
       <mat-header-cell *matHeaderCellDef></mat-header-cell>
       <mat-cell *matCellDef="let element">
         <div *ngIf="expandedElement != element" class="expand_btn page-item">
-          <mat-icon style="color: #6A7987;">expand_more</mat-icon>
+          <mat-icon class="mat_icon">expand_more</mat-icon>
         </div>
         <div *ngIf="expandedElement == element" class="expand_btn page-item">
-          <mat-icon style="color: #6A7987;">expand_less</mat-icon>
+          <mat-icon class="mat_icon">expand_less</mat-icon>
         </div>
       </mat-cell>
     </ng-template>
@@ -23,43 +23,42 @@
 
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element" [style.display]="element == expandedElement ? 'flex' : 'none'"
-      [attr.colspan]="displayedColumns.length" style="flex: 0 0 100%;width: 100%;padding: 0;">
-      <div style="width: 100%; background: rgba(0,169,255,0.06); margin: 1em 0em; border-radius: 8px;"
-        class="example-element-detail" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+      [attr.colspan]="displayedColumns.length">
+      <div class="example-element-detail" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
         <div class="inner-table" *ngIf="element == expandedElement">
 
           <!-- 2nd row -->
-          <div style="display: flex;padding: 3%;justify-content: left; ">
+          <div scrollable-tab-div>
             <app-scrollabel-tabs [showBtn]="false" [scrollable]='false' [tabs]="tabs"
               (emitSelectedTab)="selectedTab($event)">
             </app-scrollabel-tabs>
           </div>
 
           <!-- 3rd row -->
-          <div *ngIf="activeTab == 'Update'" class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div *ngIf="activeTab == 'Update'" class="privilages-options update-tab-container">
             <div class="p-3"></div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of expandedElement[activeTab]">
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div class="step-name">
                 {{one.stepName }}
-                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                <div class="step-description">
                   {{ one.description }}
                 </div>
               </div>
             </div>
           </div>
 
-          <div *ngIf="activeTab == 'Software Details'" class="privilages-options" style="max-height: 50vh;overflow-y: auto;overflow-x: hidden;">
+          <div *ngIf="activeTab == 'Software Details'" class="privilages-options software-tab-container">
             <div class="p-3"></div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of expandedElement[activeTab] || []">
               <div class="px-4">
                 <img [src]='"assets/img/check-grey-icon.svg"'>
               </div>
-              <div style="font-family: 'Roboto Bold'; font-size: 16px; font-weight: 500;margin-bottom: 0.5%;">
+              <div class="step-name">
                 {{one.stepName }}
-                <div style="font-family: Roboto; font-size: 14px;margin-top: 1%;">
+                <div class="step-description">
                   {{ one.description }}
                 </div>
               </div>
@@ -71,19 +70,15 @@
     </mat-cell>
   </ng-container>
 
-  <mat-header-row style="background: #004373;
-    margin: 1em;
-    border-bottom: none;
-    font-size: 18px;
-    border-radius: 5px;" *matHeaderRowDef="displayedColumns"></mat-header-row>
-  <mat-row *matRowDef="let element; columns: displayedColumns;let i = index" style="margin: 10px;" [class.example-element-row]="4"
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let element; columns: displayedColumns;let i = index" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === element" (click)="toggleRow(element, i)">
   </mat-row>
-  <mat-row *matRowDef="let row; columns: ['expandedDetail']" style="margin: 1em;" class="example-detail-row"
+  <mat-row *matRowDef="let row; columns: ['expandedDetail']"
     [ngStyle]="{'display': expandedElement === row ? 'block' : 'none'}"></mat-row>
 
 </mat-table>
-
+</div>
 <div class="p-1 px-5" *ngIf="dataSource.length == 0">
   <h3>No Data Available</h3>
 </div>

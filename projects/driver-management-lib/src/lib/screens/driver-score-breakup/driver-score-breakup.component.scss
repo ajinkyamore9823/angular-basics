@@ -11,7 +11,7 @@
 
 .card {
   display: grid;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 5px;
   min-width: 300px;
   color: #fff;
@@ -23,13 +23,12 @@
   align-content: center;
   height: 50px;
   padding-left: 30px;
-  font-family: Roboto;
+  font-family: var(--application-primary-font-medium);
   font-style: normal;
-  font-weight: 500;
   font-size: 15px;
   line-height: 22px;
   align-self: center;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-3);
   text-align: center;
 }
 
@@ -62,7 +61,7 @@
 }
 
 div,p,label,h3,button,span{
-  font-family: 'Work Sans' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 label {
   font-style: normal;
@@ -82,3 +81,8 @@ label {
   min-width:30rem;
 }
 
+.driver-score-container {
+  display: flex;
+  justify-content: center;
+  background-color: var(--application-background-color-layer-3);
+}

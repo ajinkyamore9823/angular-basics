@@ -42,6 +42,10 @@ import { HttpClient } from '@angular/common/http';
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
+import { CampaignDashboardComponent } from './components/screens/campaign-dashboard/campaign-dashboard.component';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -61,7 +65,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     SoftwareNewCampaignScreenComponent,
     MultipleSelectionPopupComponent,
     CreateSoftwareCampaignComponent,
-    BatchCampaignDetailsScreenComponent
+    BatchCampaignDetailsScreenComponent,
+    CampaignDashboardComponent,
   ],
   imports: [
     TranslateModule.forRoot({
@@ -88,10 +93,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatButtonModule,
     MatMenuModule,
     MatStepperModule,
-    MatTooltipModule
+    MatTooltipModule,
+    NgxDatatableModule,
+    NgbModule,
+    NgbTooltipModule,
+    MatDialogModule
+
   ],
   exports: [
-    CampaignManagementLibComponent
+    CampaignManagementLibComponent,
+    CampaignDashboardComponent
   ],
      schemas: [CUSTOM_ELEMENTS_SCHEMA],
      providers: [MatSelect, WebSocketServiceService,

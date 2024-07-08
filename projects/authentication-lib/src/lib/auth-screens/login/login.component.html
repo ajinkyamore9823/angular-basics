@@ -1,35 +1,29 @@
-<div style="min-width: 30vw; margin: auto;" fxLayoutAlign.gt-xs="center center">
+<div class="login-comp-container" fxLayoutAlign.gt-xs="center center">
   <div class="login">
 
     <div class="cubic-logo">
       <div>
-        <img class="mr-2" style="height: 95px; width:329px;" src="assets/img/icon/KPIT-logo-green.svg"  alt="bitmap-logo">
-        <div style="margin-top: 20px;margin-bottom: 40px;">
+        <img class="mr-2 kpit-green-logo" src="assets/img/icon/KPIT-logo-green.svg" alt="bitmap-logo">
+        <div class="app-name-div">
           <div class="logo-label">Data Platform</div>
         </div>
       </div>
     </div>
 
-    <div class="center" 
-    style="display: flex;
-    flex-direction: column;"
->
-      <!-- <div class="login-header">SIGN IN</div> -->
+    <div class="center right-side-container">
 
-      <!-- <div id="login-header-subtitle">Enter your credentials to proceed</div>
-      <div style="height: 25px;"></div> -->
-      <form [formGroup]="loginForm" style="min-height: 310px;" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
+      <form [formGroup]="loginForm" class="login-form" (ngSubmit)="login()" [class.old-theme]="theme === 'old'">
 
-        <div style="display: flex;">
+        <div class="d-flex">
           <div class="form-group w-100 mb-3">
             <label for="user_input" class="mb-1">Username</label>
-            <div style="position: relative;">
-              <input type="text" id="username" placeholder="Enter Username" formControlName="username" autocomplete="off"
-                name="username" class="form-control" style="padding-left: 40px;" (input)="eraseErrorMsg()">
-              <img style="position: absolute; top: 8px; left: 8px;color: #FFFF;" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
+            <div class="p-relative">
+              <input type="text" id="username" placeholder="Enter Username" formControlName="username"
+                autocomplete="off" name="username" class="form-control padding-l-40" (input)="eraseErrorMsg()">
+              <img class="inp-img-cls" src="assets/authentication-assets/img/user-icon.svg" alt="" srcset="">
             </div>
             <div class="form-text text-danger">
-              <small style="font-size: 12px;">&nbsp;
+              <small class="fs-12">&nbsp;
                 {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('username')).getErrorMsg }}
               </small>
             </div>
@@ -37,35 +31,34 @@
         </div>
 
 
-        <div style="display: flex;">
+        <div class="d-flex">
           <div class="form-group w-100 mb-3">
             <label for="password_input" class="mb-1">Password</label>
-            <div class="input-group mb-2" style="position: relative;">
-                <input id="password_input" (input)="eraseErrorMsg()" style="border-right: none;padding-left: 40px;" class="form-control"
-                  type="password" placeholder="Enter Password" formControlName="password"
-                  [type]="hide ? 'password' : 'text'">
-                  <img style="position: absolute; top: 8px; left: 8px;color: #FFFF;" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
+            <div class="input-group mb-2 p-relative">
+              <input id="password_input" (input)="eraseErrorMsg()" class="form-control pas-inp" type="password"
+                placeholder="Enter Password" formControlName="password" [type]="hide ? 'password' : 'text'">
+              <img class="inp-img-cls" src="assets/authentication-assets/img/Password Icon.svg" alt="" srcset="">
 
-                <div class="input-group-append">
-                  <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
-                    [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
-                    <img style="height: 10px; width: 21px;" src="assets/authentication-assets/img/Password check Icon.svg"
-                      alt="" srcset="">
-                  </button>
-                </div>
+              <div class="input-group-append">
+                <button class="mr-2" type="button" mat-icon-button matSuffix (click)="hide = !hide"
+                  [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                  <img class="pas-check" src="assets/authentication-assets/img/Password check Icon.svg" alt=""
+                    srcset="">
+                </button>
+              </div>
             </div>
-            <div style="display: flex; align-items: center; justify-content: space-between;" class="text-danger">
-              <small style="font-size: 12px;">&nbsp;
+            <div class="err-text-div text-danger">
+              <small class="fs-12">&nbsp;
                 {{ errorHandlingService.getErrorMsgsForFields(loginForm.get('password')).getErrorMsg }}
               </small>
             </div>
             <div>
-              <a id="forgot" style="flex: 1;" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot
+              <a id="forgot" class="f-1" (click)="forgotPassword()" [ngClass]="{'disabled': isLoading}">Forgot
                 Password?</a>
             </div>
           </div>
         </div>
-        <div style="display: flex;">&nbsp;
+        <div class="d-flex">&nbsp;
           <div class="login-error-msg">
             <alert *ngIf="message" [alertMsg]="message" [type]="msgType"></alert>
           </div>
@@ -96,7 +89,7 @@
 
       </form>
 
-    
+
     </div>
   </div>
 </div>

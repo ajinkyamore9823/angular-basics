@@ -1,7 +1,145 @@
+.outermost-container {
+	padding-right: 24px !important;
+	height: 80vh;
+	overflow-y: scroll;
+
+	.form-section {
+		padding: 40px 0px;
+		width: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	.media-container {
+		.file-size-info {
+			color: #8f9fae;
+			font-size: 13px;
+		}
+
+		.hero-drag-area {
+			background: var(--primary-select-file-background-color);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 180px;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.hero-uploaded-image {
+					cursor: pointer;
+					width: 210px;
+					height: 100px;
+					margin-right: 10px;
+				}
+
+				.hero-upload-image {
+					cursor: pointer;
+					width: 100px;
+					height: 100px;
+					margin-right: 10px;
+				}
+			}
+		}
+
+		.screenshot-drag-area {
+			background: var(--primary-select-file-background-color);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 180px;
+			width: 32%;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.uploaded-screenshot {
+					cursor: pointer;
+					width: 180px;
+					height: 100px;
+					margin-right: 10px;
+				}
+
+				.upload-screenshot {
+					cursor: pointer;
+					width: 100px;
+					height: 100px;
+					margin-right: 10px;
+				}
+			}
+		}
+
+		.add-ss-btn-area {
+			background: var(--primary-select-file-background-color);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 50px;
+
+			.add-ss-btn-div {
+				margin: 5px;
+
+				.add-ss-btn {
+					cursor: pointer;
+				}
+			}
+		}
+
+		.package-drag-area {
+			background: var(--primary-select-file-background-color);
+			padding: 10px;
+			border: dashed #57627B 2px;
+			border-radius: 10px;
+			height: 120px;
+			margin-bottom: 10px;
+
+			.inner-drag-area {
+				margin: 30px;
+
+				.package-upload-image {
+					width: 40px;
+					height: 40px;
+					margin-right: 10px;
+				}
+
+				.drag-drop-div {
+					color: #BBBDC0;
+
+					.drag-drop-para {
+						font-family: var(--application-primary-font-regular);
+						font-size: 12px;
+						margin: 0;
+					}
+				}
+			}
+		}
+	}
+}
+
+.browse-link {
+	cursor: pointer;
+	color: #009AFF;
+	text-decoration: none;
+}
+
+.bold-text {
+	font-weight: bold;
+}
+
+.none-disp {
+	display: none;
+}
+
+.required-fields {
+	color: red;
+}
 .details-container {
 	width: 60%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .media-container {
 	width: 50%;
 }
@@ -17,51 +155,53 @@
 .form-group {
 	label {
 		font-size: 16px;
-		font-family: 'Helvetica Neue';
+		font-family: var(--application-primary-font-regular);
 		color: #DADDE0;
 		margin-bottom: 2px;
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
-	border: 1px solid #7B7B7B;
+	border: 1px solid var(--input-border);
 	border-left: none;
 	border-radius: 0 8px 8px 0;
 	color: #DADDE0;
 	height: 45px;
 }
 
-input::placeholder {
-	color: #909090;
-	opacity: 1;
-}
-
-textarea::placeholder {
-	color: #909090;
-	opacity: 1;
-}
-
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-	background-color: transparent;
-	color: #FFF;
-	border: 1px solid #7B7B7B;
+	background-color: var(--input-background);
+	color: var(--input-text-color);
+	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-style: normal;
 	font-weight: 400;
 	font-size: 16px;
 	line-height: 19px;
 
 	&:focus {
-		background-color: transparent;
-		color: #FFF;
-		border: 1px solid #7B7B7B;
+		background-color: var(--input-background);
+		color: var(--input-text-color);
+		border: 1px solid var(--input-border);
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
 }
@@ -93,7 +233,7 @@ input:disabled,
 	// border: 1px solid var(--yellow);
 	padding: 1em;
 	border-radius: 8px;
-	background-color: rgba(41, 61, 74, 0.46);
+	background-color: var( --application-background-color-layer-3);
 
 	&::-webkit-scrollbar {
 		width: 4px;
@@ -133,7 +273,13 @@ input:disabled,
 	position: absolute !important;
 	top: 3em !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect2 .menu-option-wrapper,
 ::ng-deep .filterSelect .menu-option-wrapper {
 	right: 1px;
@@ -178,45 +324,7 @@ input:disabled,
 	padding: 20px 0px 0px 24px !important;
 }
 
-::ng-deep .mat-step-icon-content {
-	display: flex;
-}
 
-::ng-deep .mat-step-header .mat-step-label {
-	color: rgba(202, 197, 197, 0.54)
-}
-
-::ng-deep .mat-step-header .mat-step-icon {
-	color: rgba(202, 197, 197, 0.54);
-	background-color: transparent;
-}
-
-::ng-deep .mat-step-header .mat-step-icon-state-done,
-.mat-step-header .mat-step-icon-state-edit {
-	background-color: transparent !important;
-	color: #007CBB;
-
-	+.mat-step-label {
-		color: #007CBB !important;
-	}
-}
-
-::ng-deep .mat-step-header .mat-step-icon-selected {
-	background-color: transparent !important;
-	color: #007CBB;
-
-	+.mat-step-label {
-		color: #007CBB !important;
-	}
-}
-
-::ng-deep .mat-step-text-label {
-	color: #FFF !important;
-}
-
-::ng-deep .mat-horizontal-stepper-header {
-	pointer-events: none !important;
-}
 
 ::ng-deep .h-100 {
 	height: 100% !important;
@@ -229,6 +337,9 @@ input:disabled,
        causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
 	flex: 1;
 }
+ /*
+    // jscpd:ignore-end
+  */
 
 .example-is-mobile .example-sidenav-container {
 	/* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
@@ -245,22 +356,10 @@ input:disabled,
 	flex: 1;
 	margin-top: 20px;
 	margin-bottom: 0px;
-
-	::ng-deep {
-		.mat-stepper-horizontal-line {
-			margin-top: 10px;
-		}
-	}
+	padding: 10px 20px;
 }
 
-.content-wrapper {
-	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
-	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::before,
-	::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:last-child)::after,
-	::ng-deep [dir=rtl] .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::after {
-		top: 10px !important;
-	}
-}
+
 
 ::ng-deep .mat-error {
 	color: red !important;

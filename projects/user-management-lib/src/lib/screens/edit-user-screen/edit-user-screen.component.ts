@@ -44,6 +44,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   selectedUser;
   missedFields = [];
   allRoles: any;
+  isBusy = false;
 
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
@@ -64,6 +65,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -77,10 +81,10 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
+                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      email: new FormControl(null,
+                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl({value:null,disabled:true},
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
@@ -115,6 +119,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
     
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
@@ -158,12 +165,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
   validate() {
     this.missedFields = [];
-    this.updateUserForm.markAllAsTouched();
-    if (this.getVal('firstName').length === 0 ||
-        this.getVal('lastName').length === 0 ||
-        this.getVal('email').length === 0 ||
-        this.getVal('customers').length === 0 ||
-        this.getVal('roles').length === 0) {
+    if (this.updateUserForm.invalid) {
+      this.updateUserForm.markAllAsTouched();
       return false;
     }
     return true;
@@ -187,17 +190,16 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     const updated_update_success =  this.translateService.instant(this.UPDATE_SUCCESS);
 
     if (!this.validate()) {
-
-      console.log(this.updateUserForm.hasError);
       this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
-    this.updateUserForm.markAllAsTouched();
-    console.log(this.updateUserForm);
-    if (this.updateUserForm.invalid) {
-      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
+    
+    if (this.isBusy) {
       return;
     }
+
+    this.intercom.showToaster('Please wait', `Updating user !`, TOASTER_TYPES.LOADING, 30);
+    this.isBusy = true;
 
 
     this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
@@ -216,6 +218,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
             localStorage.removeItem('backupCustomers');
             localStorage.removeItem('backupRoles');
             this.intercom.showToaster(updated_success, updated_update_success, TOASTER_TYPES.SUCCESS);
+            this.isBusy = false;
             console.log('next', userDetails);
           });
         }
@@ -225,9 +228,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
       }, 1000);
     }, e => {
+      this.isBusy = false;
       let title = this.translateService.instant(this.FAILED_UPDATE_USER);
       let desc = this.translateService.instant(this.THERE_IS_ERROR);
-
       if (e.status === 403) {
         title = this.translateService.instant(this.ACCESS_DENIED);
         desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);

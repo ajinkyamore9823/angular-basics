@@ -20,11 +20,11 @@ justify-content: flex-end;
 
 .btnClr {
   color: #BBBDC0;
-  font-family: "Helvetica Neue Medium" !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid #2695DF;
+  border: 2px solid var(--primary-button-border-color);
   border-radius: 3px;
   width: 60%;
   background-color: #252F38;

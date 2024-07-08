@@ -1,10 +1,10 @@
 <base-layout [pageTitle]="'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.VEHICLE_INSIGHTS_BATTERY' | translate" [breadcrumb]="'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.BREADCRUMB'|translate">
 
-    <div style="margin-left: 8px;margin-right: 8px ; overflow-y: auto; max-height: 80vh;">
+    <div class="vehicle-graph">
         <div class="background-card">
-            <div style="width: 369px; height: 68px;">
-                <div class="inner-content" style="margin-left: 1px;"> {{'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.VEHICLE_ID'|translate}}</div>
-                <app-dropdown #selectedvin style="display: block; width: 100%; font-size: 16px"
+            <div class="drop-wd-ht">
+                <div class="inner-content ml-1"> {{'DATA_SCIENCE.FLEET_INSIGHT_BATTERY.VEHICLE_ID'|translate}}</div>
+                <app-dropdown #selectedvin class="inner-div"
                 [options]="queryApiResponse" [key]="'vin'" [value]="vehicleId" (afterSelected)="onVehicleChange($event)">
             </app-dropdown>
             </div>

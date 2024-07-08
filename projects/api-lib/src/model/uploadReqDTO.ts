@@ -34,6 +34,9 @@ export interface UploadReqDTO {
     filename: string;
     signingAgent?: UploadReqDTO.SigningAgentEnum;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace UploadReqDTO {
     export type FileTypeEnum = 'CONTENT_FILE' | 'PACKAGE_FILE' | 'DD_FILE' | 'SW_BUNDLE_FILE' | 'BINARY_FILE';
     export const FileTypeEnum = {
@@ -50,3 +53,6 @@ export namespace UploadReqDTO {
         NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

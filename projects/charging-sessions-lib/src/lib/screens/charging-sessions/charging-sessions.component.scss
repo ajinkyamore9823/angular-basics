@@ -1,7 +1,7 @@
 .cardsContainer {
     height: 100%;
     // background-image: url("assets/img/charging_ecosystem_bg.png");
-    background-color: var(--brand-regular);
+    background-color: var(--application-background-color-layer-2);
     background-size: cover;
     background-position: center;
     color: white;
@@ -36,6 +36,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin: 1rem 0;
+    .session-reporting{
+      font-size: 1.5rem;
+    }
   }
   
   .dashboard_cardsection2 {
@@ -62,6 +65,8 @@
     padding: 1rem;
     display: flex;
     justify-content: center;
+    position: relative; 
+    left: 2rem
   }
   
   .dashboard_graphimage {
@@ -100,8 +105,8 @@
     border-left: none;
     border-bottom: none;
     border-right: none;
-    background-color: transparent;
-    color: white;
+    background-color: var(--secondary-button-with-border-background);
+    color: var(--secondary-button-with-border-text-color);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -117,7 +122,7 @@
     font-size: 16px;
   }
   .buttons > input {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: white;
     height: 1.2rem;
     border-top: none;
@@ -144,7 +149,7 @@
     background-color: #4cc713;
     color: white;
   
-    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-family: var(--application-primary-font-regular);
     text-decoration: none;
     font-size: 0.9em;
     text-align: center;
@@ -168,7 +173,7 @@
     width: 10rem;
     height: 2.5rem;
     font-size: 15px;
-    background-color: var(--primary);
+    background-color: var(--primary-button-background);
     gap: 5%;
   }
   
@@ -176,7 +181,7 @@
   .download-icon {
     padding: 10px;
     color: white;
-    border: 1px solid var(--primary);
+    border: 1px solid var(--primary-button-border-color);
     border-radius: 4px;
     cursor: pointer;
     //   margin-right: 26px;
@@ -338,6 +343,14 @@
     border-radius: 10px;
     columns: white;
     // box-shadow:  0 32px 8px rgba(0,151,255,.32);
+    .cancel-icon-image {
+        height: 25px;
+        width: 25px;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        cursor: pointer;
+      }
   }
   
   mat-icon {
@@ -361,6 +374,16 @@
 
   .popup-table {
     width: 95% !important;
+    .popup-table-header-row{
+      background-color:#1B394D !important;
+      .popup-table-header{
+        color: white !important;
+      }
+    }
+    .file-name-span, .file-size-span{
+      margin-top: 2px; 
+      color: white;
+    }
   }
   
   .selected {
@@ -374,8 +397,8 @@
     z-index: 15;
     bottom: 26px;
     right: 20px;
-    background-color: var(--primary);
-    color: #fff;
+    background-color: var(--primary-button-background);
+    color: var(--primary-button-text-color);
   }
   
   .table-class {
@@ -385,6 +408,12 @@
   
     max-height: 300px;
     overflow-y: scroll;
+    .row-evcID{
+      padding: 0 1rem
+    }
+    .row-start-time{
+      padding: 0 0.5rem
+    }
   }
   
   tbody {

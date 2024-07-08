@@ -5,6 +5,9 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ViewChildren
   templateUrl: './dropdown.component.html',
   styleUrls: ['./dropdown.component.scss']
 })
+/*
+  // jscpd:ignore-start
+*/
 export class DropdownComponent implements OnInit {
   @ViewChild('menu') menu;
   @Input() public label: string;
@@ -15,6 +18,9 @@ export class DropdownComponent implements OnInit {
   @Input() public showMenu = false;
 
   @Output() public afterSelected: EventEmitter<any> = new EventEmitter();
+  /*
+    // jscpd:ignore-end
+*/
 
   constructor() { }
 

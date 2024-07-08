@@ -16,8 +16,28 @@
     border-left: solid 0.25px #606060;
     line-height: 40px;
     padding: 10px;
+    .button-span{
+      text-align: center;
+      .flat-btn{
+        background-color: transparent;
+      }
+    }
 }
 
 .child-title{
   padding-left: 40px !important;
+}
+.inner-row{
+  align-items: center;
+  .row-input{
+    background-color: var(--input-background);
+              color: white;
+  }
+}
+.json-row{
+  padding-left: 0px;
+}
+.child-row-input{
+  background-color: var(--input-background);
+        color: white;
 }

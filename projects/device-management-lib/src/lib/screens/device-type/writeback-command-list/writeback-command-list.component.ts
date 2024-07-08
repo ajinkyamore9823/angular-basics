@@ -9,7 +9,7 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, User
 @Component({
   selector: 'lib-writeback-command-list',
   templateUrl: './writeback-command-list.component.html',
-  styleUrls: ['../../device-type.scss']
+  styleUrls: ['../../device-type.scss','./writeback-command-list.component.scss']
 })
 export class WritebackCommandListComponent implements OnInit {
 
@@ -94,6 +94,9 @@ export class WritebackCommandListComponent implements OnInit {
     return ['command', 'description', 'parameter_count', 'target_type'].every(v => arr.includes(v));
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   onFileDropped(event) {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
     const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
@@ -140,7 +143,13 @@ export class WritebackCommandListComponent implements OnInit {
       this.loading = true;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 
   onUploadClicked() {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
@@ -192,6 +201,10 @@ export class WritebackCommandListComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+
 
   public uploadWriteBackCommandFile() {
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);

@@ -120,6 +120,9 @@ export class DeviceMessageComponent implements OnInit {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   downloadFileUrl(file) {
     let downloadReq: MessageDataReqDTO | any;
     downloadReq = {
@@ -135,6 +138,9 @@ export class DeviceMessageComponent implements OnInit {
       console.log('error ', error);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));

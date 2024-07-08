@@ -609,13 +609,19 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           mapCenter1 = this.getMultiPolygonCenter(mapCenter1)
         }
         const markerColor = dataa.status === 'ACTIVE' ? 'Blue' : dataa.status === 'INACTIVE' ? 'Yellow' : 'default_color';
+        let markerClass = '';
+        if (markerColor === 'Blue') {
+          markerClass = 'active-marker';
+        } else if (markerColor === 'Yellow') {
+          markerClass = 'inactive-marker';
+        }
         let markerss = new Atlas.HtmlMarker({
           position:[this.mapCenterLng, this.mapCenterLat],
-          htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+          htmlContent: `<div><div class='pin ${markerClass}'></div><div class='pulse'></div></div>`,
           pixelOffset: [5, -18],
           draggable: false,
           popup: new Atlas.Popup({
-            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${dataa.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</br/>Status: ${dataa.status}</div>`,
+            content: `<div class="atlas-popup">Geofence Name: ${dataa.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</br/>Status: ${dataa.status}</div>`,
             pixelOffset: [0, -30]
           }),
         });
@@ -912,7 +918,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           color: 'DarkBlue',
           draggable: true,
           popup: new Atlas.Popup({
-            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</div>`,
+            content: `<div class="atlas-popup">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</div>`,
             pixelOffset: [0, -30]
           })
         });
@@ -1836,18 +1842,18 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           color: 'DarkBlue',
           draggable: true,
           popup: new Atlas.Popup({
-            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${mapCenter[0]}<br />Longitude: ${mapCenter[1]}</div>`,
+            content: `<div class="atlas-popup">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${mapCenter[0]}<br />Longitude: ${mapCenter[1]}</div>`,
             pixelOffset: [0, -30]
           })
         });
       }
       else{
         markers = new Atlas.HtmlMarker({
-          // htmlContent: `<div><div class='pin' style="background:red"></div><div class='pulse'></div></div>`,
+          // htmlContent: `<div><div class='pin' st="background:red"></div><div class='pulse'></div></div>`,
           color: this.setValidationColor(this.violations[i]?.violationType),
           position: [this.violations[i]?.longitude, this.violations[i]?.latitude],
           popup: new Atlas.Popup({
-            content: `<div style="padding:10px;background:black;color:white;border-radius:5px">VIN: ${this.violations[i]?.assetId}<br/>Datetime: ${this.violations[i]?.violatedAt}<br />Type: ${this.violations[i]?.violationType}</div>`,
+            content: `<div class="atlas-popup">VIN: ${this.violations[i]?.assetId}<br/>Datetime: ${this.violations[i]?.violatedAt}<br />Type: ${this.violations[i]?.violationType}</div>`,
             pixelOffset: [0, -30]
           })
         })

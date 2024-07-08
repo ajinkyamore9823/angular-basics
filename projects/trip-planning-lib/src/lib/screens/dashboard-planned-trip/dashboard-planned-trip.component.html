@@ -1,14 +1,32 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.BREADCRUMB'">
 
   <div class="tab-outer-div mr-20">
-    <div class="tab-inner-div">
+    <!-- <div class="tab-inner-div">
       <button class="primary-button" (click)="onCreateTripClick()">
         {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.CREATE_ROUTE'|translate}}
       </button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
       [activeSlide]="activeSlide">
-    </tabs>
+    </tabs> -->
+
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" 
+               [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <button class="primary-button" (click)="onCreateTripClick()">
+            CREATE ROUTE
+          </button>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <div class="page-container">
@@ -124,7 +142,7 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
-                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected"></mat-checkbox>
+                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected" [disabled]="row.tripStatus === 'In-Progress'" ></mat-checkbox>
               </ng-template>
               <ng-template ngx-datatable-header-template>
                 <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
@@ -179,7 +197,11 @@
                 <span class="action-btn-row">
                   <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
                     src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
-                  <img (click)="onDeleteClick(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png"
+                    <img 
+                    (click)="row.tripStatus !== 'In-Progress' && onDeleteClick(row)" 
+                    class="span-cursor" 
+                    [ngClass]="{'disabled-delete-icon': row.tripStatus === 'In-Progress'}" 
+                    src="/assets/img/icon/trip-planning-delete.png" 
                     alt="Delete">
                   <!-- <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
                     (click)="loadAllGeofenceMap(row); snav4.toggle()"> -->
@@ -305,20 +327,19 @@
 <div class="col-md-12 map-section">
   <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
     <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 1322px;">
+      class="row mat-snav">
       <mat-nav-list>
         <div id="test2">
-          <div class="devices-count" style="display: flex;justify-content: space-between;">
-            <h2 class="toolbar-filler" style="flex: 1 1 auto; font-family: 'Helvetica Neue';">
+          <div class="devices-count map-header-div">
+            <h2 class="toolbar-filler map-header">
               {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIP_LOCATION_DETAILS'|translate}}</h2>
-            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button"
-              [hidden]="!snav4.opened" style="float: right; top: 0;margin-bottom: 6px; ">
+            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button map-close-btn"
+              [hidden]="!snav4.opened">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
             </button>
           </div>
-          <div id="geofenceMap" class="py-2 mt-4"
-            style="background: #202C33; border-radius: 8px; padding: 12px; height: 690px;">
-            <div style="margin-top: 12px; padding: 10px 12px 12px; width: 100%; float: left; height: 600px;">
+          <div id="geofenceMap" class="py-2 mt-4 map-view-container">
+            <div class="geofence-map">
               <div id="allgeofenceMap"></div>
             </div>
 

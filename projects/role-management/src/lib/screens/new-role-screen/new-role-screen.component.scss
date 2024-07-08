@@ -1,6 +1,6 @@
-@import "../role.scss" ;
+@import "../role.scss";
 
-@import "../edit-role.scss" ;
+@import "../edit-role.scss";
 
 // .form-flat {
 //   display: flex;
@@ -18,7 +18,7 @@
 //   font-size: 14px;
 //   line-height: 16px;
 //   color:#DADDE0; 
-//   font-family: 'Helvetica Neue ';
+//   font-family: var(--application-primary-font-regular);
 // }
 // .eye-grey {
 //   color: #4C555C;
@@ -45,7 +45,7 @@
 //   border-radius: 8px 8px 8px 8px;
 //   height:45px;
 //   font-size: 16px;
-//   font-family: 'Helvetica Neue';
+//   font-family: var(--application-primary-font-regular);
 
 //   &:focus {
 //     background-color: transparent;
@@ -78,13 +78,66 @@
   }
 }
 
-::ng-deep #rolemgmtTab .tab{
+::ng-deep #rolemgmtTab .tab {
   width: 270px !important;
-}  
-::ng-deep #rolemgmtTab .tabs-container{
-  height: 50px !important;
-}  
+}
 
-::ng-deep #rolemgmtTab .tabs-container{
-  margin-left: 37px;
+::ng-deep #rolemgmtTab .tabs-container {
+  height: 50px !important;
+}
+
+::ng-deep #rolemgmtTab .tabs-container {
+  margin-left: 9px;
+}
+
+::ng-deep .role-based-dashboard-dropdown{
+  .mat-select-arrow{
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
+.duplicate-block {
+  max-width: 60%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 1em 1em 2em 0.8em;
+}
+
+.new-screen {
+  width: 100%;
+  flex: 1;
+  margin: 0 auto;
+  padding: 2em 1em 1em 1em;
+  height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.new-inner-div {
+  width: 60%;
+  margin: 0 auto;
+  padding: 0 2em;
+}
+
+.dashboard-drop-down-class {
+  // display: flex;
+  // flex-direction: column;
+}
+
+.form-padding {
+  padding: 0 10px;
+}
+
+.new-role-text-2 {
+  color: #dadde0;
+  font-size: 14px !important;
+  padding-bottom: 1px;
+}
+
+.form-flat-start{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
 }

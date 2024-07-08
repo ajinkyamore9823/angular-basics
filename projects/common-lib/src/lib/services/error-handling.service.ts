@@ -74,6 +74,7 @@ export class ErrorHandlingService {
     const alphaNumericUnderscore = '/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/';
     const alphabetsSpaceOnly = '/^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/';
     const alphabetsSpaceHypenOnly = '/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/';
+    const noSpaceAtStart = '/^\\S(.*\\S)?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const returnValue = {
       hasError: false,
@@ -153,9 +154,11 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphaPattern) {
         returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';
       } else if (pattern.requiredPattern === alphaPattern2) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';
-      } else if (pattern.requiredPattern === alphabetsSpaceHypenOnly) {
+        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';;
+      }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
         returnValue.getErrorMsg = 'COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED';
+      }else if(pattern.requiredPattern === noSpaceAtStart){
+        returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
       }
     } else {
       returnValue.getErrorMsg = '';

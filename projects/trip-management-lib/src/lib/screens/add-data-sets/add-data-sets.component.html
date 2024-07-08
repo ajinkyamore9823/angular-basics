@@ -1,25 +1,20 @@
 <base-layout [pageTitle]="pageTitle"
     [breadcrumb]="breadCrumb">
-    <div
-        style="position: sticky;right: 0px;background-color: #1f2327;z-index: 10000;margin-left: 20px;max-height: 80vh;overflow-y: auto;">
-        <div style="display: flex;position: absolute;right: 16px;top: 8px;z-index: 10;">
-            <button
-                style="color: #ffffff;background-color: #464545;border: 1px solid #111111;letter-spacing: 1px;width: 140px;height: 40px;"
-                (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}}</button>
-            <button style="color: #ffffff; background-color: #42A5F5;border: 1px solid #42A5F5;letter-spacing: 1px ;width: 140px; height: 38px; 
-                    margin-left: 5px;" (click)="submitCall()">{{'DATA_SCIENCE.LI_ION_BATTERY.SAVE' | translate}}</button>
+    <div class="sticky-container">
+        <div class="buttons-container">
+            <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}} </button>
+            <button class="upload-button" (click)="submitCall()">{{'DATA_SCIENCE.LI_ION_BATTERY.SAVE' | translate}}</button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)">
         </tabs>
     </div>
 
-    <div style="margin-top: 24px;margin-left: 24px; margin-right: 24px; font-size: 16px;">
         <div class="header-row-last">
             <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
 
 
-                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.TITLE' | translate}}<span style="color: red;">*</span></label>
+                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.TITLE' | translate}} <span class="astriks-color">*</span></label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" formControlName="dataSetTitle" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_THE_TITLE' | translate}}"
                         autocomplete="off" name="dataSetTitle" [errorStateMatcher]="matcher">
@@ -28,13 +23,13 @@
                     matSuffix color="warn">error_outline</mat-icon>
                      <mat-error
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
-                    color="warn" style="margin-top: 3px;">
-                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg | translate}}
+                    color="warn" class="position">
+                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg | translate }}
                 </mat-error>
                 </mat-form-field>
 
 
-                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE_ID' | translate}}<span style="color: red;">*</span></label>
+                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE_ID' | translate}} <span class="astriks-color">*</span></label>
                 <mat-form-field appearance="outline">
                     <input matInput type="text" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_VEHICLE_ID' | translate}}" formControlName="vin"
                         autocomplete="off" name="vin" [readonly]="editMode" [errorStateMatcher]="matcher">
@@ -42,7 +37,7 @@
            *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError" matSuffix
            color="warn">error_outline</mat-icon> 
                     <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
-           color="warn" style="margin-top: 3px;">
+           color="warn" class="position">
            {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg | translate}}
        </mat-error>              
                 </mat-form-field>
@@ -56,5 +51,4 @@
 
             </form>
         </div>
-    </div>
 </base-layout>

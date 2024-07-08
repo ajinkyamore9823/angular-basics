@@ -1,7 +1,7 @@
 <listing-content-area [isCardSideBar]="false" [listOptions]="listOptions" pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}"
   breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.USER_DETAILS' | translate}}">
   <tabs-content-area [mainContentOptions]="mainContentOptions">
-    <div class="py-3">
+    <div>
       <div *ngIf="activeSlide == 'User Details'">
         <div class="tab-container">
 
@@ -9,15 +9,15 @@
           <div class="flex-row">
 
             <!-- 1st cell -->
-            <div class="cell-lg" style="display: flex;align-items: center;">
-              <div class="d-flex vcenter" style="position:relative;margin-left: 2em;width:550px ;height: 137px;">
-                <div class="user-fab fab-lg" style="flex-shrink: 0;">{{ getProfileLetters(selectedUser?.firstName,
+            <div class="cell-lg first-cell">
+              <div class="d-flex vcenter first-cell-inner">
+                <div class="user-fab fab-lg name-label">{{ getProfileLetters(selectedUser?.firstName,
                   selectedUser?.lastName) }}
                 </div>
-                <div style="width: 100%; overflow: hidden;">
-                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.USER_NAME' | translate}} :</label>
+                <div class="label-wd">
+                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.USER_NAME' | translate}}</label>
 
-                  <label style="font-size: 12px;color: #DADDE0;">{{selectedUser?.login}}</label>
+                  <label class="user-label">{{selectedUser?.login}}</label>
                   <h1  title="{{selectedUser?.firstName}} {{selectedUser?.lastName}}" class="mb-0 bindWord">{{selectedUser?.firstName}}
                     {{selectedUser?.lastName}}</h1>
 
@@ -34,8 +34,8 @@
                   </div>
 
                   <div>
-                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.USER_NAME' | translate}} :</label>
-                    <h4 style="font-family: 'Helvetica Neue';font-size: 16px;line-height: 19px;">{{ selectedUser?.customers?.join(', ') }}</h4>
+                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.USER_NAME' | translate}}:</label>
+                    <h4 class="customer-css">{{ selectedUser?.customers?.join(', ') }}</h4>
                   </div>
 
                 </div>
@@ -48,7 +48,7 @@
                   </div>
                   <div>
                     <label>{{ 'USER_MANAGEMENT.DASHBOARD.ROLE' | translate}}:</label>
-                    <h4 style="font-family: 'Helvetica Neue';font-size: 16px;line-height: 19px;">{{selectedUser?.roles?.join(', ')}}</h4>
+                    <h4 class="customer-css">{{selectedUser?.roles?.join(', ')}}</h4>
                   </div>
                 </div>
 
@@ -93,26 +93,26 @@
           <!-- 3rd row -->
           <div class="flex-row">
 
-            <div class="cell-wrapper" style="border-bottom: none !important;">
+            <div class="cell-wrapper border-none">
               <div class="flex-row">
                 <div class="cell-icon">
                   <img src="../../../assets/img/setting-icon.svg" alt="">
                 </div>
                 <div>
                   <label>{{ 'USER_MANAGEMENT.DASHBOARD.ACCOUNT_STATUS' | translate}}:</label>
-                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
+                  <h4 class="customer-css">{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
                 </div>
               </div>
             </div>
 
-            <div class="cell-wrapper" style="border-bottom: none !important;">
+            <div class="cell-wrapper border-none">
               <div class="flex-row">
                 <div class=" cell-icon">
                   <img src="../../../assets/img/date-of-creation-icon.svg" alt="">
                 </div>
                 <div class="div">
                   <label>{{ 'USER_MANAGEMENT.DASHBOARD.DATE_OF_CREATION' | translate}}:</label>
-                  <h4 style="font-family: 'Helvetica Neue'; font-size: 16px;line-height: 19px;">{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
+                  <h4 class="customer-css">{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
                 </div>
               </div>
 
@@ -126,7 +126,7 @@
         <lib-organization></lib-organization>
       </div> -->
       <div *ngIf="activeSlide == 'Customer Account'">
-        <lib-customer-account style="overflow: none;"></lib-customer-account>
+        <lib-customer-account class="no-overflow"></lib-customer-account>
       </div>
     </div>
   </tabs-content-area>

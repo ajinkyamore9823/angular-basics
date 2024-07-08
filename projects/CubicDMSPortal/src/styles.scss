@@ -16,6 +16,7 @@
 // @import '~@swimlane/ngx-datatable/themes/material.scss';
 @import '~@swimlane/ngx-datatable/assets/icons.css';
 @import '~ngx-org-chart/_theming.scss';
+@import './assets/kamp-theme-folder/kamp-theme-variable.scss';
 
 
 html,
@@ -25,14 +26,14 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--application-primary-font-regular);
 }
 
 .mat-flat-button.mat-primary,
 .mat-raised-button.mat-primary,
 .mat-fab.mat-primary,
 .mat-mini-fab.mat-primary {
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
 }
 
 .row-sb {
@@ -86,11 +87,6 @@ body {
   border: 1px dashed #979797 !important;
 }
 
-.ngx-datatable.bootstrap .datatable-body .empty-row {
-  font-size: 18px;
-  padding: 30px 0 15px 10px !important;
-}
-
 
 // global tab screens
 
@@ -99,7 +95,7 @@ body {
 }
 
 .mat-tab-label-active>.mat-tab-label-content {
-  color: var(--yellow) !important;
+  color: var(--application-primary-color) !important;
 }
 
 .mat-tab-header {
@@ -108,7 +104,7 @@ body {
 
 .mat-tab-group.mat-primary .mat-ink-bar,
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
-  background-color: var(--yellow);
+  background-color: var(--application-primary-color);
 }
 
 .mat-ink-bar {
@@ -117,7 +113,7 @@ body {
 }
 
 .mat-tab-label .mat-tab-label-content {
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 16px !important;
 }
 
@@ -135,7 +131,7 @@ body {
   grid-auto-flow: row;
   margin-top: 10px;
   display: flex;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   border-radius: 8px;
   margin: 1em 0;
   flex-direction: column;
@@ -190,14 +186,14 @@ body {
 .f-16-F {
   font-size: 16px !important;
   line-height: 21px !important;
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 
 .f-18-F {
   font-size: 18px !important;
   line-height: 25px !important;
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
 }
 
 
@@ -206,7 +202,7 @@ body {
 .f-18-FB {
   font-size: 18px !important;
   line-height: 25px !important;
-  font-family: 'Helvetica Neue Bold' !important;
+  font-family: var(--application-primary-font-bold) !important;
 }
 
 
@@ -216,18 +212,13 @@ body {
   align-items: center;
 }
 
-.mat-checkbox-label {
-  font-size: 16px !important;
-  font-family: 'Helvetica Neue' !important;
-}
-
 .mat-drawer-inner-container {
   overflow-y: scroll !important;
 }
 
 .menu-container {
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .mat-button-toggle-button {
@@ -248,15 +239,15 @@ body {
 .tab-outer-div {
   position: sticky;
   right: 0px;
-  background-color: #1f2327;
+  background-color: var(--application-background-color-layer-2);
   z-index: 10000;
   margin-left: 20px;
 
   .tab-inner-div {
     display: flex;
-    position: absolute;
-    right: 16px;
-    top: 8px;
+    // position: absolute;
+    // right: 16px;
+    // top: 8px;
     z-index: 10;
   }
 }
@@ -270,7 +261,7 @@ body {
 
     .page-size-title {
       font-size: 14px;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
       color: #DADDE0;
       margin-right: 10px;
 
@@ -286,7 +277,7 @@ body {
 
 .ngb-popover-class {
   .popover {
-    border: 1px solid #FFD600;
+    border: 1px solid var(--application-primary-color);
   }
 
   .popover-body div {
@@ -305,4 +296,8 @@ body {
     width: 150px;
     height: auto;
   }
+}
+
+.astriks-color {
+  color: red;
 }

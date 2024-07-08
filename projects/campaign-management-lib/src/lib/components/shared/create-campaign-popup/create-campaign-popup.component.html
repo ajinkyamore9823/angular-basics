@@ -1,6 +1,5 @@
-<div
-  style="border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 1em 1em;color: #FFF; position: relative;overflow-y: auto; max-height: 700px;">
-  <h2 mat-dialog-title style="color: #f7a700;">{{ data.title }}</h2>
+<div class="main-container-row">
+  <h2 mat-dialog-title  class="title-color">{{ data.title }}</h2>
   <div mat-dialog-content>
     <h3>{{ data.description }}</h3>
     &nbsp;
@@ -17,18 +16,18 @@
     <h3>{{ data.descriptionA }}</h3>
   </div>
   <div mat-dialog-actions>
-    <div style="text-align: right;">
-      <div style="display: inline-block;">
+    <div class="txt-r">
+      <div class="div-row">
         <app-button color="secondary" (click)="onCancel()">Cancel</app-button>
-        <app-button style="margin-left: 10px;" (click)="onConfirm()">Confirm</app-button>
+        <app-button class="ml-10"  (click)="onConfirm()">Confirm</app-button>
       </div>
     </div>
   </div>
   <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
     <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
-      class="row" style="width: 900px;">
-      <button mat-icon-button (click)="snav.toggle();" class="mat-icon-button sidenav-toggle-button"
-        [hidden]="!snav.opened" style="float: right; top: 0;margin-bottom: 6px;">
+      class="row w-90" >
+      <button mat-icon-button (click)="snav.toggle();" class="mat-icon-button sidenav-toggle-button btn"
+        [hidden]="!snav.opened">
         <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
       </button>
       <mat-divider></mat-divider>
@@ -37,7 +36,7 @@
           <table mat-table [dataSource]="outerTableDataSource" multiTemplateDataRows class="mat-elevation-z8">
             <ng-container *ngFor="let column of innerDisplayedColumns" [matColumnDef]="column">
               <th mat-header-cell *matHeaderCellDef>{{ column }}</th>
-              <td style="flex: 1; font-family: 'Helvetica Neue'; font-size: 16px;" mat-cell
+              <td class="td-c"  mat-cell
                 *matCellDef="let innerElement">
                 <div class="name">
                   <div *ngIf="column == 'NAME'">
@@ -54,23 +53,24 @@
                 <div class="example-element-detail"
                   [@detailExpand]="innerElement == expandedElement2 ? 'expanded' : 'collapsed'">
                   <div class="example-element-description">
-                    <mat-table #innerTables [dataSource]="innerTableDataSource" class="inner-mat-table">
+                    <div class="kamp-mat-table">
+                    <mat-table #innerTables [dataSource]="innerTableDataSource">
                       <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
-                        <mat-header-cell style="flex: 1;font-family: 'Helvetica Neue Medium'; font-size: 12px;" *matHeaderCellDef>{{ column }}</mat-header-cell>
-                        <mat-cell style="flex: 1;font-family: 'Helvetica Neue';font-size: 16px;" *matCellDef="let innerRow">{{ innerRow[column] }}</mat-cell>
+                        <mat-header-cell  *matHeaderCellDef>{{ column }}</mat-header-cell>
+                        <mat-cell *matCellDef="let innerRow">{{ innerRow[column] }}</mat-cell>
                       </ng-container>
-                      <mat-header-row style=" background-color:#6D6E70; border: 1px solid #535558; border-radius: 12px;" *matHeaderRowDef="displayedColumns"></mat-header-row>
+                      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                       <mat-row *matRowDef="let innerRow; columns: displayedColumns;"></mat-row>
                     </mat-table>
-                    <h3 *ngIf="loadingData" class="p-1 px-5" style="align-content: center;">
+                    </div>
+                    <h3 *ngIf="loadingData" class="p-1 px-5 al-c">
                       Please wait, currently fetching software campaign devices details from the server.
                     </h3>
                   </div>
                 </div>
               </td>
             </ng-container>
-            <tr mat-header-row
-              style="background-color: rgba(156, 211, 250, 0.3); border: 1px solid #535558; border-radius: 12px;"
+            <tr mat-header-row class="tr-f"
               *matHeaderRowDef="innerDisplayedColumns">
             </tr>
             <tr mat-row *matRowDef="let element; columns: innerDisplayedColumns;" class="example-element-row"
@@ -79,7 +79,7 @@
             </tr>
             <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
           </table>
-          <h3 *ngIf="loadingDataa" class="p-1 px-5" style="align-content: center;">
+          <h3 *ngIf="loadingDataa" class="p-1 px-5 h3-f">
             Please wait, currently fetching software campaign batches details from the server.
           </h3>
          

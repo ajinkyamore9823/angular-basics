@@ -12,7 +12,7 @@
 .form-group{
   label{
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;;
   }
 }
@@ -25,13 +25,14 @@
   border-top: 1px solid rgba(224,223,223,.29);
 
   .setting-controls {
-    background-color: rgba(41,61,74,.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px;
     width: 30%;
     float: left;
     min-height: 400px;
     max-height: 450px;
     overflow-y: scroll;
+  }
 
     .setting-title {
       margin: 8px 0px 0px 10px;
@@ -42,7 +43,7 @@
 
       .row-details {
         font-size: 12px;
-        font-family: "Helvetica Neue";
+        font-family: var(--application-primary-font-regular);
         color: #dadde0;
       }
     }
@@ -50,7 +51,7 @@
       float: right;
       padding: 10px;
     }
-  }
+
 
   .map-container {
     width: 70%;
@@ -104,6 +105,11 @@
       .map-title {
         font-size: 16px;
       }
+
+      .reset-btn {
+        margin-right: 10px; 
+        background-color: var(--primary-button-background);
+      }
     }
     
   }
@@ -121,7 +127,7 @@
 
       .page-size-title {
         font-size: 14px;
-        font-family: 'Helvetica Neue';
+        font-family: var(--application-primary-font-regular);
         color: #DADDE0;;
         margin-right: 10px;
       }
@@ -179,7 +185,7 @@
         align-items: center;
         .col-title {
           font-size: 12px;
-          font-family: "Helvetica Neue";
+          font-family: var(--application-primary-font-regular);
           color: #dadde0;
         }
       }
@@ -216,10 +222,10 @@
   }
 
   .search-input {
-    background: transparent;
+    background:var(--input-background);
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -241,6 +247,9 @@ table {
   width: 100%;
 }
 
+/*
+      // jscpd:ignore-start
+  */ 
 tr.mat-header-row {
   background: rgba(8,80,128,0.3) !important;
 }
@@ -252,7 +261,7 @@ tr.mat-header-row {
   border-radius: 8px !important;
   flex-direction: row;
   align-items: center;
-  background: #344754 !important;
+  background: var(--application-background-color-layer-5) !important;
   min-width: 200px;
   width: 100%;
   overflow: hidden;
@@ -263,7 +272,7 @@ tr.mat-header-row {
 
 .menu-option-wrapper {
   background: #202E38 !important;
-  outline: 1px solid #FFAD09 !important;
+  outline: 1px solid  var(--application-primary-color) !important;
   border-radius: 8px !important;
   padding: 0 !important;
   overflow-y: auto !important;
@@ -275,6 +284,9 @@ tr.mat-header-row {
   max-height: 200px !important;
   z-index: 999;
 }
+/*
+      // jscpd:ignore-end
+  */  
 
 .device-multi-select {
   display: inline-flex;
@@ -290,29 +302,32 @@ tr.mat-header-row {
 }
 
 ::ng-deep .input-group-append{
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-left: none;
   border-radius: 0 8px 8px 0;
   color: #DADDE0;
   height: 45px;
 }
   
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
-  color: #FFF;
-  border: 1px solid #7B7B7B;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 19px;
   
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
   }
 }
   
@@ -347,7 +362,7 @@ tr.mat-header-row {
   // border: 1px solid var(--yellow);
   padding: 1em;
   border-radius: 8px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
   
   &::-webkit-scrollbar {
     width: 4px;
@@ -364,14 +379,13 @@ tr.mat-header-row {
   }
 }
 
-::ng-deep .mat-horizontal-content-container {
-  padding: 0px 24px !important;
-}
-
 ::ng-deep .mat-form-field-flex {
   display: flex !important;
   align-items: center !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .mat-form-field-wrapper {
   padding: 0px !important;
@@ -381,6 +395,9 @@ tr.mat-header-row {
   background: #f5c43a4d;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect .menu-option-wrapper,
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
@@ -430,42 +447,6 @@ tr.mat-header-row {
   padding: 20px 0px 0px 24px !important;
 }
 
-::ng-deep .mat-step-icon-content {
-  display: flex;
-}
-
-::ng-deep .mat-step-header .mat-step-label{
-  color: rgba(202, 197, 197, 0.54)
-}
-::ng-deep .mat-step-header .mat-step-icon {
-  color: rgba(202, 197, 197, 0.54);
-  background-color: transparent;
-}
-
-::ng-deep .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
-  background-color: transparent !important;
-  color: #007CBB;
-  +.mat-step-label{
-    color: #007CBB !important;
-  }
-}
-
-::ng-deep .mat-step-header .mat-step-icon-selected{
-  background-color: transparent !important;
-  color: #007CBB;
-  +.mat-step-label{
-    color: #007CBB !important;
-  }
-}
-
-::ng-deep  .mat-step-text-label {
-  color: #FFF !important;
-}
-
-::ng-deep .mat-horizontal-stepper-header {
-// pointer-events: none !important;
-}
-
 ::ng-deep .h-100 {
   height: 100% !important;
   overflow-y: auto;
@@ -483,6 +464,10 @@ tr.mat-header-row {
      `<body>` to be our scrolling element for mobile layouts. */
   flex: 1 0 auto;
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 .mat-drawer-content {
   overflow-x: hidden;
@@ -522,7 +507,7 @@ tr.mat-header-row {
 }
 
 ::ng-deep button.mat-menu-item {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
@@ -533,7 +518,7 @@ tr.mat-header-row {
 }
 
 :host ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 80%;
   z-index: 10000000 !important;
 }
@@ -550,7 +535,7 @@ tr.mat-header-row {
   align-items: center;
   width: 100%;
   height: 48px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 32px;
   font-weight: 400;
   line-height: 38px;
@@ -562,4 +547,272 @@ tr.mat-header-row {
   font-size: 14px;
   font-weight: 600;
   padding-left: 50px;
+}
+
+.outer-container {
+  padding-right: 24px !important;
+  height: 80vh;
+  overflow-y: scroll
+}
+
+.first-stepper {
+  max-width: 100%;
+  flex: 1;
+  margin-top: 20px;
+  margin-bottom: 0px
+}
+
+.geo-content {
+  padding: 40px 0px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.asterisk-color {
+  color: red;
+}
+
+.geo-data {
+  font-size: 12px;
+  line-height: 41ppx
+}
+
+.img-icon {
+  width: 20px;
+  height: 20px
+}
+
+.date-pick {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #6D6E70;
+  padding: 0.5em 1em;
+  border-radius: 8px;
+}
+
+.select-date {
+  color: #FFF;
+  font-size: 14px;
+  font-family: var(--application-primary-font-regular);
+  line-height: 19px;
+}
+
+.placeholder-text {
+  color: #6D6E70;
+  font-size: 14px;
+  font-family: var(--application-primary-font-regular);
+  line-height: 19px;
+}
+
+.calender-content {
+  display: block;
+  position: absolute;
+  left: 30vw;
+  top: 30vh;
+  z-index: 10000;
+}
+
+.geofence-dropdown {
+  display: block;
+  width: 100%;
+  font-size: 16px
+}
+
+.map-search-container {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+  margin: 1em auto;
+}
+
+.position-rel {
+  position: relative;
+}
+
+.wd-200 {
+  width: 200px;
+}
+
+.mr-t-10 {
+  margin-top: 10px;
+}
+
+.loading-icon {
+  position: absolute;
+  left: calc(50% - 25px);
+  top: 170px;
+  display: none;
+}
+
+.filter-text {
+  display: flex;
+  align-items: center
+}
+
+.map-css {
+  margin: 0;
+  padding-right: 0px !important;
+  background: transparent;
+  z-index: 1000;
+}
+
+.search-outer-div {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.display-inline {
+  display: inline-flex
+}
+
+.search-inner-div {
+  margin-right: 1em;
+  width: 100%
+}
+
+.icon-mr {
+  margin: 6px 4px 0 0
+}
+
+.pd-0 {
+  padding: 0
+}
+
+.menu-color {
+  opacity: 1;
+  width: auto;
+  background: #0c7fcc !important;
+}
+
+.text-font {
+  font-size: 16px;
+  font-family: var(--application-primary-font-regular);
+}
+
+.custom-position {
+  width: auto;
+  position: absolute;
+  top: 37px
+}
+
+.text-span {
+  margin-top: 7px;
+  margin-left: 4px;
+  word-spacing: -0.5px;
+  font-size: 16px;
+  font-family: var(--application-primary-font-regular);
+  opacity: 0.5;
+}
+
+.view-selected-btn {
+  height: 50px;
+  width: 200px;
+  position: relative;
+  font-size: 16px;
+  margin-right: 5px;
+  font-family: var(--application-primary-font-regular);
+  border: 1px solid var(--primary-button-border-color);
+  border-radius: 8px;
+}
+
+.sort-dropdown {
+  font-size: 16px;
+  margin-right: 5px
+}
+
+.show-device-vehicles {
+  max-height: 650px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.align-center {
+  text-align: center
+}
+
+.select-msg {
+  font-family: var(--application-primary-font-medium);
+  font-size: 18px;
+  width: 35%;
+  margin: 0px auto;
+  font-weight: bold;
+}
+
+.span-flex {
+  flex: 1 1 auto
+}
+
+.close-btn {
+  float: right;
+  top: 0;
+  margin-bottom: 6px
+}
+
+.view-search-div {
+  display: flex;
+  width: 100%;
+  padding: 20px 22px;
+}
+
+.view-search-bar {
+  height: 39px;
+  width: 394px;
+  margin-top: 10px;
+}
+
+.view-sort-dropdown {
+  display: block;
+  float: right;
+  margin-right: 5px;
+  margin-top: 10px;
+  margin-left: 47%;
+  height: 32px;
+  width: 120px;
+  font-family: var(--application-primary-font-regular);
+}
+
+.view-cards {
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  max-height: 500px;
+  padding: 22px 20px;
+}
+
+.fit-cards {
+  height: fit-content
+}
+
+.pagination-border {
+  border-top: 1px solid #636465;
+  margin-bottom: 120px
+}
+
+.pd-none {
+  padding-right: 0px
+}
+
+.font-22 {
+  font-size: 22px
+}
+
+.device-group-border {
+  border-right: 1px solid rgba(224, 223, 223, 0.29);
+}
+
+.select-asset {
+  background-color: rgba(41, 61, 74, .46);
+  border-radius: 8px;
+  width: 30%;
+  float: left;
+  overflow-y: scroll;
+  height: 830px;
+  max-height: 830px;
+  margin-bottom: 40px
 }

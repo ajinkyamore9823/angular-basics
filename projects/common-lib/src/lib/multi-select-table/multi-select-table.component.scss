@@ -1,7 +1,62 @@
-@import "../data-table/data-table.component.scss" ;
+@import "../data-table/data-table.component.scss";
 
 .tooltip {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
+}
+
+.sl-1 {
+  display: block;
+  width: 35%;
+  float: right;
+  padding-bottom: 10px;
+}
+
+.div-cont-1 {
+  float: left;
+  width: 100%
+}
+
+.data-table {
+  width: 100%;
+}
+
+.div-cont-2 {
+  padding-top: 3px
+}
+
+.div-cont-3 {
+  padding-left: 8px;
+}
+
+.data-table-1 {
+  font-family: var(--application-primary-font-regular);
+}
+
+.icon-class {
+  color: #6A7987;
+}
+
+.label-1 {
+  font-weight: 100;
+  font-size: 10px;
+  font-family: var(--application-primary-font-regular);
+}
+
+.sp-1 {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-family: var(--application-primary-font-regular);
+}
+
+.mat-div-1 {
+  padding-top: 7px;
+}
+
+.agency-name {
+  font-weight: 100;
+  font-size: 10px;
+  font-family: var(--application-primary-font-regular);
 }

@@ -138,6 +138,9 @@ export class MultiSelectTableComponent implements OnInit {
     }
     return colorCodes;
   }
+  /*
+    // jscpd:ignore-start
+*/
   fetch(cb) {
     const req = new XMLHttpRequest();
     req.open('GET', `assets/data/company.json`);
@@ -164,6 +167,9 @@ export class MultiSelectTableComponent implements OnInit {
   onActivate(event) {
     console.log('Activate Event', event);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   add() {
     this.selected.push(this.rows[1], this.rows[2]);

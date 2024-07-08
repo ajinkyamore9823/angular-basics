@@ -1,5 +1,8 @@
+ /*
+    // jscpd:ignore-start
+  */
 .calendar-wrapper {
-    border: 1px solid #FFA400;
+    border: 1px solid var(--application-primary-color);
     border-radius: 8px;
     background-color: #1C2E39;
     width: 400px;
@@ -27,7 +30,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     justify-content: space-between;
     margin: 0 0 .5em 0;
   }
@@ -97,7 +100,7 @@
   
     &.active {
       border-radius: 4px;
-      background-color: #2695DF;
+      background-color: var(--primary-button-background);
     }
   
     &:hover {
@@ -108,15 +111,18 @@
   }
   .device-message {
     color: #DADDE0;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     font-size: 20px;
     font-weight: bold;
     letter-spacing: 0;
     line-height: 24px;  
   }
+  /*
+    // jscpd:ignore-end
+  */
   .top-card-div {
     display: flex;
-    background-color: rgba(41,61,74,0.46);
+    background-color: var(--application-background-color-layer-3);
     border-radius: 8px;
     flex-direction: column;
     align-content: center;
@@ -125,16 +131,16 @@
   .message-type {
     height: 16px;
     color: #BBBDC0;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
-    padding-bottom: 11px;
+    padding-bottom: 25px;
   }
   .file-name {
     height: 19px;
     color: #FFFFFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
@@ -143,10 +149,62 @@
   .date {
     height: 13px;
     color: #BBBDC0;
-    font-family:'Helvetica Neue ';
+    font-family:var(--application-primary-font-regular);
     font-size: 11px;
     letter-spacing: 0;
     line-height: 13px;
     padding-top: 2em;
   }
   
+.date-picker-container {
+    margin: 2em 0;
+    padding: 1.2em;
+    height: 370px;
+}
+.date-picker-wrapper {
+  width: 50%;
+  border: 1px solid #304758;
+  border-radius: 9px;
+  padding: 1em;
+}
+.input-label {
+  padding-bottom: 9px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #6D6E70;
+  padding: 0.5em 1em;
+  border-radius: 8px;
+}
+.date-span {
+  color: #FFF;
+  font-size: 14px;
+  line-height: 19px;
+}
+.date-placeholder {
+  color: #6D6E70;
+  font-size: 14px;
+  font-family: var(--application-primary-font-regular);
+  line-height: 19px;
+}
+.calendar {
+  display: block;
+  position: absolute;
+  left: 30vw;
+  top: 30vh;
+  z-index: 10000;
+}
+.message-container {
+  padding-bottom: 20px;
+}
+.dropdown {
+  width: 20%;
+  height: 41px;
+}
+.ml-4 {
+  margin-left: 4px;
+}

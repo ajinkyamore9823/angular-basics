@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    // background: rgba(41, 61, 74, 0.457425);
+    // background: var(--application-background-color-layer-3);
     width: 883px;
     height: 282px;
     border: #202e38;
@@ -21,4 +21,27 @@
 
 .padding-30{
   padding-left: 30px;
+}
+
+.fault-content {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--application-background-color-layer-3);
+  display: block;
+}
+
+.rows-content {
+  font-family: var(--application-primary-font-regular);
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 0 25px 0 0;
+  cursor: pointer;
+}
+
+mat-row,
+mat-header-row{
+  margin-left:10px;
 }

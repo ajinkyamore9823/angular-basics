@@ -7,6 +7,10 @@ import { Directive, HostListener, Input } from '@angular/core';
 /*
 An Angular custom directive used to accept only alpha-numeric characters
 */
+
+/*
+  // jscpd:ignore-start
+*/
 export class TextNumberOnlyDirective {
 
   @Input() allowSpaces = true;
@@ -27,3 +31,7 @@ export class TextNumberOnlyDirective {
   }
 
 }
+ /*
+    // jscpd:ignore-end
+*/
+

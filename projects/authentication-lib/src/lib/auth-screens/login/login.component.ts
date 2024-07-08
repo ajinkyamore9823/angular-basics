@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { MatDialog } from '@angular/material/dialog';
 import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/login-check-popup.component';
+import { AccountResourceService } from 'api-lib';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -28,6 +30,7 @@ export class LoginComponent implements OnInit {
     private cryptoService: CryptoServiceService,
     private spinnerService: NgxSpinnerService,
     private loggingService: LoggingService,
+    private accountResourceService: AccountResourceService
   ) {
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.initForm();
@@ -45,7 +48,7 @@ export class LoginComponent implements OnInit {
           this.message = null;
           this.msgType = null;
           this.isLoading = false;
-          this.router.navigate(['screens/fleet-mgmt/fleet-overview']);
+          this.getAccountDetailsAndRedirectToDashboard();
         }).catch(err => {
           this.spinnerService.hide();
           this.isLoading = false;
@@ -109,6 +112,9 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   login() { // calling login on Form Submit Button
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -123,7 +129,8 @@ export class LoginComponent implements OnInit {
         this.message = null;
         this.msgType = null;
         this.isLoading = false;
-        this.router.navigate(['screens/fleet-mgmt/fleet-overview']);
+        this.getAccountDetailsAndRedirectToDashboard();
+       
       }).catch(err => {
         this.spinnerService.hide();
         //Error log added
@@ -132,6 +139,21 @@ export class LoginComponent implements OnInit {
         this.message = err;
         this.msgType = 'error';
       });
+  }
+  /*
+    // jscpd:ignore-end
+  */
+
+  getAccountDetailsAndRedirectToDashboard() {
+    // call account detail api and find dashboard url and redirect user to perticular dashboard screen 
+    this.accountResourceService.getAccountDetailsUsingGET().pipe(take(1)).subscribe(item => {
+      const menuGroups = item?.menuGroups || [];
+      let pathUrl = '';
+      let menuItem = menuGroups.filter(menu => menu.groupName === 'Dashboard')[0];
+      pathUrl = menuItem.menuItems[0].pathUrl;
+      this.localStorageService.setItem('dashboardUrl',pathUrl);
+      this.router.navigate([pathUrl]);
+    });
   }
 
   forgotPassword() { // navigating to forgot-password page

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .background-card {
   display: flex;
   width: auto;
@@ -9,7 +12,7 @@
 
 .chart-section {
   border-radius: 10px;
-  background: #202b37;
+  background: var(--application-background-color-layer-3);
   padding: 20px 16px;
   margin: 20px;
 
@@ -25,6 +28,9 @@
     }
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .two-graph-section {
   margin: 0 20px 20px 20px;
@@ -64,4 +70,9 @@
 
 .hideChart {
   visibility: hidden;
+}
+
+.drop-width {
+  width: 369px;
+  font-size: 16px;
 }

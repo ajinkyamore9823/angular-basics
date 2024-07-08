@@ -2,8 +2,8 @@
 [ngClass]="{'main_container': isOccupyingFullPage, 'main_container1': !isOccupyingFullPage}" [ngStyle] = "{ 'backgroundColor': backgroundColor}">
   <div fxFlex="5%"></div>
   <div fxFlex="90%" fxLayoutGap="40px" fxLayoutAlign="center center" fxLayout="row" fxLayout.lt-md="column"> 
-    <div style="padding-left: 15px;" fxLayoutAlign="end center">
-      <div *ngIf="errorType === 'unable-to-connect'" style="max-width: 100%;">
+    <div class="pl-15" fxLayoutAlign="end center">
+      <div *ngIf="errorType === 'unable-to-connect'" class="max-wd">
         <svg width="628px" height="478px" viewBox="0 0 628 478" version="1.1" xmlns="http://www.w3.org/2000/svg"
           xmlns:xlink="http://www.w3.org/1999/xlink">
           <title>9A6BAF04-B3C0-4302-AE35-C03097B0A259</title>
@@ -18,15 +18,15 @@
         </svg>
       </div>
   
-      <img *ngIf="errorType !== 'unable-to-connect'" [src]="errorIconUrl" alt="error-icon" style="max-width: 100%;">
+      <img *ngIf="errorType !== 'unable-to-connect'" [src]="errorIconUrl" alt="error-icon" class="max-wd">
     </div>
   
-    <div fxLayout="column" fxLayoutAlign.lt-md="start center" style="max-width: 40%">
+    <div fxLayout="column" fxLayoutAlign.lt-md="start center" class="max-40">
       <div id="error-title">{{errorTitle}}</div>
       <div id="error-description">{{errorDescription}}</div>
       <div id="error-description-1" [innerHTML]="errorDescription1"></div>
   
-      <div fxLayout="row" fxLayout.lt-sm="column" fxLayoutGap="20px" style="margin-top: 3rem;">
+      <div fxLayout="row" fxLayout.lt-sm="column" fxLayoutGap="20px" class="mt-3">
         <button mat-flat-button class="button-white" (click)="goBack()" *ngIf="!backButtonHide">BACK</button>&emsp;
         <button mat-flat-button class="button-red" (click)="goForward()" *ngIf="forwardNavigationUrl">ADD</button>
       </div>

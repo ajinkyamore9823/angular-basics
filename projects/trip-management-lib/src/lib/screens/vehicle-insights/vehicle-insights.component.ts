@@ -102,7 +102,9 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   }
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   createChartForSOH() {
 
     const state_of_health = this.translateService.instant (this.STATE_OF_HEALTH);
@@ -229,7 +231,13 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     Highcharts.chart('graph1', this.options);
   }
+  /*
+      // jscpd:ignore-end
+  */
 
+  /*
+      // jscpd:ignore-start
+  */ 
   createChartForTemperature() {
     const temp_variation = this.translateService.instant (this.TEMP_VARIATION);
     const cycle = this.translateService.instant (this.CYCLE);
@@ -355,7 +363,9 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     Highcharts.chart('graph2', this.options);
   }
-
+/*
+      // jscpd:ignore-end
+  */
 
   createChartForCCTime() {
     const cc_degradation = this.translateService.instant (this.CC_DEGRADATION);

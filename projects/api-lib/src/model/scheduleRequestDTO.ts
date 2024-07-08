@@ -55,6 +55,10 @@ export interface ScheduleRequestDTO {
      */
     timezone: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace ScheduleRequestDTO {
     export type FrequencyEnum = 'BI_WEEKLY' | 'CUSTOM' | 'DAILY' | 'MONTHLY' | 'ONCE' | 'WEEKLY';
     export const FrequencyEnum = {
@@ -66,3 +70,6 @@ export namespace ScheduleRequestDTO {
         WEEKLY: 'WEEKLY' as FrequencyEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

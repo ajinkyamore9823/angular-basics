@@ -4,7 +4,7 @@
                 <h1 *ngIf="data.update" class="h2">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.UPDATE_PROGRAM' | translate}}</h1>
                 <div *ngIf="loading; else programList">
                     <mat-spinner></mat-spinner>
-                    <p style="font-size: 18px;font-weight: 500;">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PLEASE_WAIT_WHILE_LOADING_PROGRAM' | translate}}</p>
+                    <p class="please-wait">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PLEASE_WAIT_WHILE_LOADING_PROGRAM' | translate}}</p>
                   </div>
                   
                   <ng-template #programList>

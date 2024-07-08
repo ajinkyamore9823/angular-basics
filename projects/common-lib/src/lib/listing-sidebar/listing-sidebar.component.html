@@ -1,267 +1,240 @@
+<div class="listing-sidebar-wrapper">
 
-<div class="listing-sidebar-wrapper" >
   <div *ngIf="!forDeviceMonitoring">
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
-      (afterSearch)="afterSearch($event)" style="display: inline-block;padding: 5%;padding-bottom: 30px;width: 100%;font-family: 'Helvetica Neue';font-size: 16px;">
+      (afterSearch)="afterSearch($event)" class="search-class-1">
     </searchbar>
   </div>
+
   <div *ngIf="forDeviceMonitoring">
-    
-    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
-      (afterSearch)="afterSearch($event)"
-      style="padding:0.6em !important;display: inline-block;padding: 5%;padding-bottom: 30px;width: 65%;font-family: 'Helvetica Neue';font-size: 16px;">
-    </searchbar>
-    <button [ngClass]="showFilter ? 'active-filter-btn' : ''"
-      style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;" (click)="onFilterClicked()"
-      class="sort-button mx-1" mat-button>
-      <img *ngIf="!showFilter" style="height: 20px;" src="assets/img/sort-icon.png">
-      <img style="height: 38px;" *ngIf="showFilter" src="assets/img/filter-icon.svg">
 
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)" class="search-class-2">
+    </searchbar>
+
+    <button [ngClass]="showFilter ? 'active-filter-btn' : ''" (click)="onFilterClicked()"
+      class="sort-button mx-1 filter-btn-class" mat-button>
+      <img *ngIf="!showFilter" height="20" src="assets/img/sort-icon.png">
+      <img height="38" *ngIf="showFilter" src="assets/img/filter-icon.svg">
     </button>
-    <button [ngClass]="showMap ? 'active-map-btn' : '' ?'btn-disabled':'btn-#7B7B7B'" [disabled]="isdisabled==!showFilter"
-      style="min-width: 40px !important;padding:0px;border: 1px solid #7B7B7B;" (click)="onMapClicked()"
-      class="sort-button mx-1" mat-button>
-      <img *ngIf="!showMap" style="height: 20px;" src="assets/img/map_inactive.svg">
-      <img *ngIf="showMap" style="height: 20px;" src="assets/img/globe.svg"></button>
+
+    <button [ngClass]="showMap ? 'active-map-btn' : '' ?'btn-disabled':'btn-#7B7B7B'"
+      [disabled]="isdisabled==!showFilter" (click)="onMapClicked()" class="sort-button mx-1 map-btn" mat-button>
+      <img *ngIf="!showMap" height="20" src="assets/img/map_inactive.svg">
+      <img *ngIf="showMap" height="20" src="assets/img/globe.svg"></button>
   </div>
 
-  <div class="filter" style="background-color: #24354A;height: 810px;" *ngIf="showFilter">
-    <div style="background-color: #24354A;max-height: 92%;overflow-y: scroll;">
- 
-      <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+  <div class="filter" *ngIf="showFilter">
+    <div class="filter-div-1">
+
+      <div class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.VIEW_DEVICES' | translate}}</div>
-        <app-dropdown style="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
+        <app-dropdown class="filter-app-dropdown-class" [options]="deviceOptions" [key]="'device'"
           (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
         </app-dropdown>
       </div>
 
-      <div  *ngIf="selectedDevice === 'COMMON.DEVICE'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE'" class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.DEVICE_TYPE' | translate}}</div>
-        <app-dropdown #lsDeviceType style="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
+        <app-dropdown #lsDeviceType class="filter-app-dropdown-class" [options]="deviceTypes" [key]="'deviceType'"
           (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
         </app-dropdown>
       </div>
 
       <div *ngIf="selectedDevice === 'COMMON.DEVICE'">
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.CONNECTION_STATUS' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.CONNECTION_STATUS_FILTER' | translate}}
           </p>
-          <app-dropdown #lsConnectionState style="display: block; width: 100%;" [options]="conectionStatuses"
+          <app-dropdown #lsConnectionState class="filter-app-dropdown-class" [options]="conectionStatuses"
             [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
           </app-dropdown>
-          <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
-            <div>
-              <input [(ngModel)]="selectedConnectionStatus"
-                (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
-                (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')" [value]="one"
-                type="radio" name="flexRadioDefault" [id]="one" class="radio__input">
-              <label [for]="one" class="radio__label">{{one}}</label>
-            </div>
-            <br>
-          </div> -->
-          <!-- <mat-radio-group
-  aria-labelledby="example-radio-group-label"
-  class="example-radio-group"
-  [(ngModel)]="selectedConnectionStatus">
-  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
-    <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
-  </mat-radio-button>
-  </mat-radio-group> -->
+
 
         </div>
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.FAULT_CODE' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
-          <app-dropdown #lsFaultSelection style="display: block; width: 100%;" [options]="faultSelectionArr" [key]="'type'"
-            (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
+          <app-dropdown #lsFaultSelection class="filter-app-dropdown-class" [options]="faultSelectionArr" [key]="'type'"
+            (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
           </app-dropdown>
         </div>
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3"
-          *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
+          <div class="filter-div-label-name">
             {{faultSelectionType}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
 
           <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'"
-            [dropdownName]="'Fault code'" style="display: block; width: 100%;" [options]="faultsList"
-            [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
-            (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
-            [isSearch]="true" [isCheckbox]="true" class="multiSelect"></app-select-search>
+            [dropdownName]="'Fault code'" class="filter-app-dropdown-class" [options]="faultsList" [key]="'description'"
+            [isSelectAll]="false" [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)"
+            [value]="selectedFaultsStatus" [isSearch]="true" [isCheckbox]="true"
+            class="multiSelect"></app-select-search>
         </div>
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.OPERATIONAL_STATUS' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.OPEARTIONAL_STATUS_FILTER' | translate}}
           </p>
-          <app-dropdown #lsOperationalState style="display: block; width: 100%;" [options]="operationalStatuses"
+          <app-dropdown #lsOperationalState class="filter-app-dropdown-class" [options]="operationalStatuses"
             [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
             [value]="selectedOperationalStatus">
           </app-dropdown>
         </div>
 
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.AGENCY_NAME' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.AGENCY_NAME_FILTER' | translate}}
           </p>
-          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'" style="display: block; width: 100%;"
-            [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
-            (afterSelected)="afterSelectingAgency($event)" [value]="selectedAgency"
-            [valueKey]="'agencyName'" [isSearch]="true" [isCheckbox]="true">
+          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'"
+            class="filter-app-dropdown-class" [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
+            (afterSelected)="afterSelectingAgency($event)" [value]="selectedAgency" [valueKey]="'agencyName'"
+            [isSearch]="true" [isCheckbox]="true">
           </app-select-search>
         </div>
-        <div style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.OPERATIOR_NAME' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.OPERATOR_NAME_FILTER' | translate}}
           </p>
-          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'" style="display: block; width: 100%;"
-            [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
-            (afterSelected)="afterSelectingOperator($event)" [value]="selectedOperator"
-            [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
+          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'"
+            class="filter-app-dropdown-class" [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
+            (afterSelected)="afterSelectingOperator($event)" [value]="selectedOperator" [valueKey]="'operatorName'"
+            [isSearch]="true" [isCheckbox]="true">
           </app-select-search>
         </div>
-        <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.FACILITY_NAME' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.FACILITY_NAME_FILTER' | translate}}
           </p>
-          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'" style="display: block; width: 100%;"
-            [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
-            (afterSelected)="afterSelectingFacility($event)" [value]="selectedFacility"
-            [valueKey]="'facilityName'" [isSearch]="true" [isCheckbox]="true">
+          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'"
+            class="filter-app-dropdown-class" [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
+            (afterSelected)="afterSelectingFacility($event)" [value]="selectedFacility" [valueKey]="'facilityName'"
+            [isSearch]="true" [isCheckbox]="true">
           </app-select-search>
         </div>
 
-        <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.BUS_ID' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.BUS_ID_FILTER' | translate}}
           </p>
-          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'" style="display: block; width: 100%;"
-            [key]="'busId'" [isSelectAll]="false" [options]="busIds"
-            (afterSelected)="afterSelectingBusId($event)" [value]="selectedBusId"
-            [valueKey]="'busId'" [isSearch]="true" [isCheckbox]="true">
+          <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'"
+            class="filter-app-dropdown-class" [key]="'busId'" [isSelectAll]="false" [options]="busIds"
+            (afterSelected)="afterSelectingBusId($event)" [value]="selectedBusId" [valueKey]="'busId'" [isSearch]="true"
+            [isCheckbox]="true">
           </app-select-search>
         </div>
 
-        <div *ngIf="showBusFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-          <div
-            style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+        <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
+          <div class="filter-div-label-name">
             {{'COMMON.DEVICE_POSITION' | translate}}</div>
-          <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+          <p class="filter-div-para-class">
             {{'COMMON.DEVICE_POSITION_FILTER' | translate}}
           </p>
-          <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Device Position'" style="display: block; width: 100%;"
-            [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
-            (afterSelected)="afterSelectingPositions($event)" [value]="selectedBusId"
-            [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+          <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Device Position'"
+            class="filter-app-dropdown-class" [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
+            (afterSelected)="afterSelectingPositions($event)" [value]="selectedBusId" [valueKey]="'key'"
+            [isSearch]="true" [isCheckbox]="true">
           </app-select-search>
         </div>
       </div>
 
-      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-          {{'COMMON.STATION' | translate}}</div>
-        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+      <div *ngIf="showTvmGateFilters()" class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
+          {{'COMMON.STATION' | translate}}
+        </div>
+        <p class="filter-div-para-class">
           {{'COMMON.STATION_FILTER' | translate}}
         </p>
-        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
-          [key]="'stationName'" [isSelectAll]="false" [options]="stations"
-          (afterSelected)="afterSelectingStation($event)" [value]="selectedStation"
-          [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
+        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'"
+          class="filter-app-dropdown-class" [key]="'stationName'" [isSelectAll]="false" [options]="stations"
+          (afterSelected)="afterSelectingStation($event)" [value]="selectedStation" [valueKey]="'stationName'"
+          [isSearch]="true" [isCheckbox]="true">
         </app-select-search>
       </div>
 
-      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+      <div *ngIf="showTvmGateFilters()" class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.SUB_STATION' | translate}}</div>
-        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+        <p class="filter-div-para-class">
           {{'COMMON.SUB_STATION_FILTER' | translate}}
         </p>
-        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'" style="display: block; width: 100%;"
-          [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
-          (afterSelected)="afterSelectingSubStation($event)" [value]="selectedSubStation"
-          [valueKey]="'subStationName'" [isSearch]="true" [isCheckbox]="true">
+        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'"
+          class="filter-app-dropdown-class" [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
+          (afterSelected)="afterSelectingSubStation($event)" [value]="selectedSubStation" [valueKey]="'subStationName'"
+          [isSearch]="true" [isCheckbox]="true">
         </app-select-search>
       </div>
 
-      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'"
+        class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.STATION_DEVICE_POSITION' | translate}}</div>
-        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+        <p class="filter-div-para-class">
           {{'COMMON.STATION_DEVICE_POSITION_FILTER' | translate}}
         </p>
-        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station Device Position'" style="display: block; width: 100%;"
-          [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
+        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
+          [dropdownName]="'Station Device Position'" class="filter-app-dropdown-class" [key]="'key'"
+          [isSelectAll]="false" [options]="stationDevicePositions"
           (afterSelected)="afterSelectingStDevicePositions($event)" [value]="selectedStationDevicePosition"
           [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
         </app-select-search>
       </div>
 
-      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
+        class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.GATE_ARRAY' | translate}}</div>
-        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+        <p class="filter-div-para-class">
           {{'COMMON.GATE_ARRAY_FILTER' | translate}}
         </p>
-        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'" style="display: block; width: 100%;"
-          [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
-          (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray"
-          [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
+        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'"
+          class="filter-app-dropdown-class" [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
+          (afterSelected)="afterSelectingGateArray($event)" [value]="selectedGateArray" [valueKey]="'arrayName'"
+          [isSearch]="true" [isCheckbox]="true">
         </app-select-search>
       </div>
 
-      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-        <div
-          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
+        class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
           {{'COMMON.ARRAY_POSITION_NAME' | translate}}</div>
-        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+        <p class="filter-div-para-class">
           {{'COMMON.ARRAY_POSITION_NAME_FILTER' | translate}}
         </p>
-        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'" style="display: block; width: 100%;"
-          [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
-          (afterSelected)="afterSelectingArrayPosition($event)" [value]="selectedArrayPosition"
-          [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
+        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'"
+          class="filter-app-dropdown-class" [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
+          (afterSelected)="afterSelectingArrayPosition($event)" [value]="selectedArrayPosition" [valueKey]="'key'"
+          [isSearch]="true" [isCheckbox]="true">
         </app-select-search>
       </div>
-   
-      <div *ngIf="selectedDevice === 'COMMON.DEVICE_GROUPS'" style="background-color: #24354A;">
+
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE_GROUPS'" class="bg-color">
         <div>
           <!-- <div>hiiiiiiii</div> -->
           <lib-config-listing-sidebar [listOptions]="sideListOptions">
           </lib-config-listing-sidebar>
           <!-- <app-dropdown></app-dropdown> -->
         </div>
-      </div>   
+      </div>
     </div>
-    <div style="float: right;" class="p-3" *ngIf="selectedDevice !== 'COMMON.DEVICE_GROUPS'">
+    <div class="p-3 right-float" *ngIf="selectedDevice !== 'COMMON.DEVICE_GROUPS'">
       <app-button (click)="resetFilter();emitGetAllDevice()">{{'COMMON.RESET_BUTTON' | translate}}</app-button>
     </div>
   </div>
@@ -269,79 +242,69 @@
     <div class="sort-wrapper">
       <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
         <div>{{ key | translate }} </div>
-        <div *ngIf="sortIndex == i"
-          style="display: flex; align-items: center; justify-content: center; margin-left: 5px;">
-          <mat-icon *ngIf="!sortOrder" style="font-size: 14px;height: auto;width: auto;">south</mat-icon>
-          <mat-icon *ngIf="sortOrder" style="font-size: 14px;height: auto;width: auto;">north</mat-icon>
+        <div *ngIf="sortIndex == i" class="listoption-sort-class">
+          <mat-icon class="sort-order-icon" *ngIf="!sortOrder">south</mat-icon>
+          <mat-icon class="sort-order-icon" *ngIf="sortOrder">north</mat-icon>
         </div>
       </div>
     </div>
 
     <div class="list-wrapper">
       <div *ngIf="!forDeviceMonitoring">
-        <div class="list-item" style="cursor: pointer; height: 50px;" (click)="selectSidebarItem(item)"
+        <div class="list-item list-wrap-div-1" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
           [ngClass]="selectedItem[listOptions.sortKeys[0]] === item[listOptions.sortKeys[0]] ? 'onclick-active' : 'item-item'">
-          <span style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;">
+          <span class="list-wrap-span-1">
             <ng-container *ngIf="item.imageUrl">
               <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
               <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
             </ng-container>
-            <span style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
-              [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+            <span class="list-wrap-span-2" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
               title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] }}</span>
           </span>
-          <span *ngIf="item[listOptions.sortKeys[1]]"
-            style="font-size: 14px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis; margin-right: 10px;"
+          <span *ngIf="item[listOptions.sortKeys[1]]" class="list-wrap-span-3"
             title="{{ item[listOptions.sortKeys[1]] }}">{{ item[listOptions.sortKeys[1]] }}</span>
-          <span *ngIf="item.showPending" style="display: flex; align-items: center; justify-content: center; height: 14px;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;">{{'COMMON.PENDING' | translate}}</span>
-          <span class="hide" *ngIf="listOptions.showDelete" style="display: flex; align-items: center; justify-content: center; height: 50%;width: 44px; position: absolute;bottom: 0;right: 0; color: #FFFFFF;border-radius: 8px 0 8px 0;
-      background-color: #E76C6C;font-family: 'Helvetica Neue';font-size: 8px;letter-spacing: 0;line-height: 9px;"
+          <span *ngIf="item.showPending" class="list-wrap-span-4">{{'COMMON.PENDING' | translate}}</span>
+          <span class="hide list-wrap-span-5" *ngIf="listOptions.showDelete"
             (click)="deleteSidebarItem(item)">{{'COMMON.DELETE' | translate}}</span>
         </div>
       </div>
-      <div *ngIf="forDeviceMonitoring">     
-        <div style="cursor: pointer;" (click)="selectSidebarItem(item)"
-          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">        
-          <!-- <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;"
-            [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="selectedItem === item ? 'active-monitor-card' : item.connectionState === 'Disconnected'? 'disconnected-monitor-card':'monitor-card'"> -->
-            <mat-card style="padding: 0px;border-radius: 8px;margin-bottom: 5%;"
-            [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="[getConnectionColor(item)]">
-            <div class="card-header"
-              style="padding: 10px; font-family: 'Helvetica Neue'; font-size: 14px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+      <div *ngIf="forDeviceMonitoring">
+        <div class="cur-pointer" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+          <mat-card class="mat-card-for-DM" [ngStyle]="{'border-left':getStyle(item)}"
+            [ngClass]="[getConnectionColor(item)]">
+            <div class="card-header mat-card-header-for-DM">
               <span title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item[listOptions.sortKeys[0]] || "NA" }}</span>
             </div>
-            <mat-divider style="border-color: #7b7b7b !important;"></mat-divider>
-            <div
-              style="padding-left: 10px;display: flex;align-items: center;text-align: start;border-bottom-left-radius: 8px;">
-              <div style="flex: 1;">
-                <div style="font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
+            <mat-divider class="mat-card-divider-for-DM"></mat-divider>
+            <div class="mat-card-div-1-for-DM">
+              <div class="flex-1">
+                <div class="mat-card-div-2-for-DM" class="mat-card-div-2-for-DM">
                   {{'COMMON.OPERATIONAL_STATUS_LABEL' | translate}} </div>
-                <div style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px;">
+                <div class="mat-card-div-3-for-DM">
                   {{item.operationalStatus || "NA"}}</div>
               </div>
-              <div style="flex: 1;margin-left: 10px;">
-                <div style=" font-family: 'Helvetica Neue Light'; font-size: 10px; letter-spacing: 0; line-height: 24px;font-weight: 500;">
+              <div class="mat-card-div-4-for-DM">
+                <div class="mat-card-div-2-for-DM">
                   {{'COMMON.FAULT_CODE_LABEL' | translate}}
                 </div>
                 <div>
-                  <div
-                    style=" font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 24px; float: left;">
+                  <div class="mat-card-div-3-for-DM left-float">
                     {{item.faultStatus}}</div>
                 </div>
               </div>
             </div>
           </mat-card>
-        <!-- </div> -->
-        </div>       
+          <!-- </div> -->
         </div>
+      </div>
 
-      <div *ngIf="content?.length === 0" style="font-family: 'Helvetica Neue';">
+      <div *ngIf="content?.length === 0">
         {{'COMMON.NO_DEVICE_FOUND' | translate}} <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
-    <div class="px-4 py-2" style="background: #293746;" *ngIf="listOptions.paginationEnabled && PAGES>1">
+    <div class="px-4 py-2 pagination-div-bg" *ngIf="listOptions.paginationEnabled && PAGES>1">
       <pagination [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)">
       </pagination>
     </div>

@@ -1,12 +1,10 @@
-<div
-    style="position: relative;;border: solid 1px#009AFF;border-radius: 20px; background-color: #202E38; box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);padding: 2em 2em;color: #FFF; position: relative;">
+<div class="popup-outer-container">
     <!-- <div (click)="onCancleClicked();">
-        <img src="assets/img/delete.svg" alt="Cancel Icon"
-            style="height: 25px;width: 25px;position: absolute;top: 20px;right: 20px;">
+        <img src="assets/img/delete.svg" alt="Cancel Icon"">
     </div> -->
     <form>
         <div class="container mb-4">
-            <h2 style=" font-family: 'Helvetica Neue Bold';font-size: 18px;">{{cardTitle | translate}}</h2>
+            <h2 class="secondary-header">{{cardTitle | translate}}</h2>
             <div class="mt-2 mb-2">
                 <div class="label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_TITLE' | translate}}</div>
                 <div class="label-text">{{data.deviceGroupName}}</div>
@@ -24,8 +22,8 @@
             <mat-divider class="divider"></mat-divider>
 
             <div class="mt-4">
-                <div style="font-size: 16px; font-family: 'Helvetica Neue Medium';">{{data.create ? ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.WANT_TO_CREATE_GROUP' | translate)
-                     : ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.ARE_YOU_SURE' | translate)}}&nbsp;
+                <div class="confirm-msg-div">{{data.create ? ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.WANT_TO_CREATE_GROUP' | translate)
+                    : ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.ARE_YOU_SURE' | translate)}}&nbsp;
                 </div>
 
             </div>
@@ -33,10 +31,10 @@
         </div>
 
 
-        <div style="text-align: right;">
-            <div style="display: inline-block;">
+        <div class="confirm-btns-outer-div">
+            <div class="confirm-btns-div">
                 <app-button color="secondary" (click)="onCancleClicked()">{{'COMMON.CANCEL' | translate}}</app-button>
-                <app-button style="margin-left: 10px;" (click)="onBtnClicked()">{{btnText | translate}}</app-button>
+                <app-button class="confirm-btn" (click)="onBtnClicked()">{{btnText | translate}}</app-button>
             </div>
         </div>
     </form>

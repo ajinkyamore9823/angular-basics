@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}}" breadcrumb="{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}} > {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.UPLOAD_BINARY_PACKAGES' | translate}}">
-    <div class="container-fluid py-4 px-5">
+    <div class="container-fluid px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <div *ngIf="!fileData">
                 <div class="p-4 px-5">
@@ -7,21 +7,21 @@
                         <div class="mx-2">
                             <img src="assets/img/header.svg" />
                         </div>
-                        <div style="color: #FFFFFF;font-family: 'Helvetica Neue';font-size: 16px; letter-spacing: 0.1px; line-height: 19px;">
+                        <div class="upload-text">
                             {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.UPLOAD_AN_ATTACHMENT' | translate}}
                         </div>
                     </div>
 
-                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area"
-                        style="background: rgba(0,84,143,0.16); padding: 10%; border: dotted #57627B 2px;">
+                    <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area file-drop-div">
                         <div class="mb-4">
                             <img src="assets/img/upload-doc.svg">
                         </div>
-                        <div style="color: #BBBDC0;">
-                            <h3 class="mb-1" style="font-family: 'Helvetica Neue';">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.SELECT_NEW_BINARY_FILE' | translate}}</h3>
-                            <p style="font-family: 'Helvetica Neue';">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.DRAG_AND_DROP_OR' | translate}} <a (click)="onUploadClicked()"
-                                    style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BROWSE' | translate}}</a> {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.YOUR_PACKAGE' | translate}}
-                                {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.HERE' | translate}}</p>
+                        <div class="inner-drop-div">
+                            <h3 class="mb-1 Helvetica-font">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.SELECT_NEW_BINARY_FILE' | translate}}</h3>
+                            <p class="Helvetica-font">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.DRAG_AND_DROP_OR' | translate}} 
+                                <a (click)="onUploadClicked()" class="browse-link">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BROWSE' | translate}}</a> 
+                                {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.YOUR_PACKAGE' | translate}} {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.HERE' | translate}}
+                            </p>
                         </div>
                     </div>
 
@@ -46,33 +46,27 @@
                             <div class="mx-1">
                                 <img src="assets/img/header.svg" />
                             </div>
-                            <div title="{{fileName}}" 
-                                style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 16px; letter-spacing: 0.1px; line-height: 19px;padding-left: 10px;">
+                            <div class="file-name" title="{{fileName}}">
                                 {{ fileName | truncate:[60]}}
                             </div>
                         </div>
 
-                        <div libDnd (fileDropped)="onFileDropped($event)" class="mt-3 mx-2 text-center drag-area"
-                            style="padding: 10%; height: 100%; background: rgba(0,84,143,0.16); border: dotted #57627B 2px;  align-items: center; justify-content: center;">
+                        <div libDnd (fileDropped)="onFileDropped($event)" class="mt-3 mx-2 text-center drag-area dropped-file-container">
                             <div>
                                 <img src="assets/img/upload-doc.svg">
                             </div>
-                            <div style="color: #BBBDC0;">
-                                <h3 style="font-family: 'Helvetica Neue';" title="{{fileName}}">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.FILE_ATTACHED' | translate}} :  {{ fileName | truncate:[30]}}</h3>
-                                <h3 style="font-family: 'Helvetica Neue';">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.FILE' | translate}} : {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BINARY' | translate}} | {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.SIZE' | translate}} : {{ fileSize }} {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.MB' | translate}}</h3>
-                                <p style="font-family: 'Helvetica Neue';">
-                                    {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.DRAG_AND_DROP_OR' | translate}} <a (click)="onUploadClicked()"
-                                        style="cursor: pointer;color: #009AFF; font-family: 'Helvetica Neue';">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BROWSE' | translate}}</a>
-                                    {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.YOUR' | translate}}
-                                    {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.PACKAGE_HERE' | translate}}
+                            <div class="inner-drop-div">
+                                <h3 class="Helvetica-font" title="{{fileName}}">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.FILE_ATTACHED' | translate}} :  {{ fileName | truncate:[30]}}</h3>
+                                <h3 class="Helvetica-font">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.FILE' | translate}} : {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BINARY' | translate}} | {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.SIZE' | translate}} : {{ fileSize }} {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.MB' | translate}}</h3>
+                                <p class="Helvetica-font">
+                                    {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.DRAG_AND_DROP_OR' | translate}} 
+                                    <a (click)="onUploadClicked()" class="browse-link">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BROWSE' | translate}}</a>
+                                    {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.YOUR' | translate}} {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.PACKAGE_HERE' | translate}}
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
-
-
-
 
       </div>
 

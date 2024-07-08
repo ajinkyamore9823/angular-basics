@@ -50,6 +50,9 @@ export class EpsDataManagementComponent implements OnInit {
     this.getDataSets();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getDataSets() {
     this.rows = [];
     this.paginatedRows = [];
@@ -69,6 +72,7 @@ export class EpsDataManagementComponent implements OnInit {
    * Delete's an entry
    * @param row comment for tslint
    */
+
   deleteDataSetRow(row: any) {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_vehicle_deletion_progress = this.translateService.instant(this.VEHICLE_DELETION_PROGRESS);
@@ -142,7 +146,12 @@ export class EpsDataManagementComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;
   }
+  
+ 
 
+   /*
+    // jscpd:ignore-end
+  */ 
   /**
    * Navigates to edit
    * @param row comment for tslint

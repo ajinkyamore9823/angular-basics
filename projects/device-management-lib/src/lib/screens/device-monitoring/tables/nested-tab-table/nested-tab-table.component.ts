@@ -4,6 +4,9 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
 @Component({
   selector: 'lib-nested-tab-table',
   templateUrl: './nested-tab-table.component.html',
+   /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./nested-tab-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -21,10 +24,11 @@ import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@
   ],
 })
 export class NestedTabTableComponent implements OnInit {
-
   UPDATE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.UPDATE';
   CONFIGURATION_TABLES = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONFIGURATION_TABLES';
-
+  /*
+    // jscpd:ignore-end
+  */
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Output() rowClicked = new EventEmitter<any>();

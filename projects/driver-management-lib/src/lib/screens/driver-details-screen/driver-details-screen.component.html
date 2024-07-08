@@ -6,15 +6,10 @@
   
 >
   <div
-    style="
-      position: sticky;
-      right: 0px;
-      background-color: #1f2327;
-      z-index: 10000;
-    "
+    class="tabs-position"
   >
     <!-- <div
-      style="
+      st="
         display: flex;
         position: absolute;
         right: 16px;
@@ -25,16 +20,16 @@
       <button
         type="button"
         class="btn btn-secondary"
-        style="
+        st="
           margin-left: 10px;
           font-size: 14px;
           letter-spacing: 0;
           line-height: 36px;
           padding: 0 16px;
-          background: transparent;
+          background: var(--secondary-button-with-border-background);
           width: 10rem;
           border-radius: 4px;
-          border: 1px solid white;
+          border: 1px solid var(--secondary-button-with-border-border-color);
           cursor: auto;
         "
       >
@@ -43,7 +38,7 @@
       <button
         type="button"
         class="btn btn-primary"
-        style="
+        st="
           margin-left: 10px;
           background-color: #127aca;
           font-size: 14px;
@@ -55,7 +50,7 @@
           cursor: auto;
         "
       >
-        <i class="fa fa-plus" style="opacity: 0.8"></i>&nbsp;&nbsp; NEW DRIVER
+        <i class="fa fa-plus" st="opacity: 0.8"></i>&nbsp;&nbsp; NEW DRIVER
       </button>
     </div> -->
 
@@ -71,14 +66,7 @@
     <div class="py-3">
       <tabs
         [tabs]="mainContentOptions.tabs"
-        style="
-          display: block;
-          margin: 0 10px;
-          position: absolute;
-          z-index: 99999;
-          width: -webkit-fill-available;
-          top: 0;
-        "
+        class="tabs-class"
       ></tabs>
       <ng-container *ngIf="activeSlide === 'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY'">
         <div class="time-slot-container">
@@ -147,10 +135,10 @@
           <!-- 1st row -->
           <div class="flex-row">
             <div class="cell-dir-col">
-              <div class="cell-wrapper" style="border-right: 1px solid #4e5458">
-                <div class="flex-row align-items-center" style="height: 100%">
+              <div class="cell-wrapper border-1">
+                <div class="flex-row align-items-center ht-100">
                   <div class="cell-icon">
-                    <div class="user-fab fab-lg" style="flex-shrink: 0">
+                    <div class="user-fab fab-lg flex-css">
                       {{ driverList?.length > 0 ? getProfileLetters(selectedDriver?.firstName,selectedDriver?.lastName) : ''}}
                     </div>
                   </div>
@@ -160,7 +148,7 @@
                   >
                     <label class="data-label">{{'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_NAME' | translate}}:</label>
 
-                    <label style="font-size: 12px; color: #dadde0">{{
+                    <label class="font-w">{{
                       driverList?.length > 0 ? selectedDriver?.login : ''
                     }}</label>
                     <h3
@@ -219,7 +207,7 @@
 
           <!-- 2nd row -->
           <div class="flex-row">
-            <div class="cell-wrapper" style="border-right: 1px solid #4e5458">
+            <div class="cell-wrapper border-1">
               <div class="flex-row align-items-center">
                 <div class="cell-icon">
                   <img
@@ -262,11 +250,7 @@
           <!-- 3rd row -->
           <div class="flex-row">
             <div
-              class="cell-wrapper"
-              style="
-                border-bottom: none !important;
-                border-right: 1px solid #4e5458;
-              "
+              class="cell-wrapper border-bt border-1"
             >
               <div class="flex-row align-items-center">
                 <div class="cell-icon">
@@ -287,7 +271,7 @@
               </div>
             </div>
 
-            <div class="cell-wrapper" style="border-bottom: none !important">
+            <div class="cell-wrapper border-bt">
               <div class="flex-row align-items-center">
                 <div class="cell-icon">
                   <img

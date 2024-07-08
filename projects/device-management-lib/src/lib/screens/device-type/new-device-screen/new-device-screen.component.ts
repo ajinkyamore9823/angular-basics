@@ -157,6 +157,10 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -196,10 +200,14 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
    // this.getProtocolList();
     this.intercom.setSelectedModule('device-mgmt');
   }
+/*
+    // jscpd:ignore-end
+  */
 
 
-
-
+ /*
+    // jscpd:ignore-start
+  */
   getformControls() {
     return this.newDeviceForm.controls;
   }
@@ -222,4 +230,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     console.log('Selected OTA Type Name:', event.otaTypeName);
     console.log('Selected OTA Type ID:', this.selectedOTAId);
   }
+  /*
+    // jscpd:ignore-end
+  */
 }

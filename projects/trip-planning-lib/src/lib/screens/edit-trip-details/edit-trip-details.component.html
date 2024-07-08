@@ -2,8 +2,8 @@
   [breadcrumb]="breadcrumb |translate">
   <section class="assign-trip">
 
-    <div class="tab-outer-area">
-      <div class="tab-inner-area">
+    <div class="kamp-tab-outer-area">
+      <div class="kamp-tab-inner-area">
         <!-- <button *ngIf="isMapView" class="kamp-secondary-button" (click)="closeMapView()">
           Back
         </button> -->
@@ -20,31 +20,27 @@
         <form [formGroup]="vehicleForm">
           <div class="form-wrapper">
             <div class="button-div">
-              <div class="col-3">
-                <label for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
-                <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="form-control" type="text"
-                  autocomplete="off">&nbsp;
-                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError"
-                  style="font-size: 12px; line-height: 41ppx;" 
-                         class="form-text text-danger">
+              <div class="kamp-input-box">
+                <label class="kamp-input-label" for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
+                <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="trip-name-input form-control shadow-none kamp-input" type="text"
+                  autocomplete="off"
+                  [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
+                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError" class="input-error-msg">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
                 </small>
               </div>
 
-              <div class="col-3" style="align-self: flex-start;position: relative;">
-                <div class="flex-row">
-                  <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
+              <div class="date-div">
+                <div class="kamp-input-box">
+                  <label class="kamp-input-label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
-                  <div class="input-group " 
-                       (click)="showFromCalendar()" 
-                       style="display: flex;flex-direction: row;align-items: center;
-                              justify-content: space-between;border: 1px solid #6d6e70;
-                              padding: 0.5em 1em;border-radius: 8px;height: 45px;">
+                  <div class="shadow-none kamp-input date-input" 
+                       (click)="showFromCalendar()">
                     <div>
-                      <span *ngIf="fromDate" style="color: #fff;font-size: 14px;line-height: 19px;">
+                      <span *ngIf="fromDate" class="date-span">
                         {{ fromDate | date : "MMM d, y, h:mm:ss a" }}
                       </span>
-                      <span *ngIf="!fromDate" style="color: #6d6e70;font-size: 14px;line-height: 19px;">
+                      <span *ngIf="!fromDate" class="date-placeholder">
                         {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_TRIP_DATE_TIME'|translate}}
                       </span>
 
@@ -52,29 +48,26 @@
                     <img src="assets/img/calender.svg" alt="" />
                   </div>
 
-                  <calender #fromDateTime [(show)]="showCal" [inputDateFromComponent]="fromDate" 
+                  <calender class="calender-box" #fromDateTime [(show)]="showCal" [inputDateFromComponent]="fromDate" 
                             (afterDateSelected)="afterDateSelected($event)"
                     [isCompValid]="isCompValid" 
-                            description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}"
-                    style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
+                            description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}">
                   </calender>
                 </div>
               </div>
 
-              <div class="col-3" style="align-self: flex-start;position: relative;">
-                <div class="flex-row">
-                  <label class="row-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
+              <div class="date-div">
+                <div class="kamp-input-box">
+                  <label class="kamp-input-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
-                  <div class="input-group " 
-                       (click)="showFromCalendarForReturn()" 
-                       style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                              border: 1px solid #6d6e70;padding: 0.5em 1em;border-radius: 8px;height: 45px;">
+                  <div class="shadow-none kamp-input date-input" 
+                       (click)="showFromCalendarForReturn()">
                     <div>
-                      <span *ngIf="tripEndDate" style="color: #fff;font-size: 14px;line-height: 19px;">
+                      <span *ngIf="tripEndDate" class="date-span">
                         {{ tripEndDate | date : "MMM d, y, h:mm:ss a" }}
                       </span>
 
-                      <span *ngIf="!tripEndDate" style="color: #6d6e70;font-size: 14px;line-height: 19px;">
+                      <span *ngIf="!tripEndDate" class="date-placeholder">
                         {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_TRIP_END_DATE_TIME'|translate}}
                       </span>
 
@@ -82,11 +75,10 @@
                     <img src="assets/img/calender.svg" alt="" />
                   </div>
 
-                  <calender #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
+                  <calender class="calender-box" #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                     (afterDateSelected)="afterDateSelectedForEnd($event)" 
                             [isCompValid]="isCompValidReturn"
-                    description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}"
-                    style="display: block;position: absolute;left: 10px;top: 80px;z-index: 10000;">
+                    description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE'|translate}}">
                   </calender>
                 </div>
               </div>
@@ -104,8 +96,7 @@
                       <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
                     </span>
                 </div>
-                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError"
-                  style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
+                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError" class="form-text text-danger invalid-input">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg}}
                 </small>
                 <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
@@ -147,8 +138,7 @@
                       <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
                     </span>
                 </div>
-                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError"
-                  style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger">
+                <small *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError" class="form-text text-danger invalid-input">
                   {{errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg}}
                 </small>
                 <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
@@ -160,13 +150,13 @@
             </div>
             <div class="trip-inp-div-no-center">
               <div class="col-3 add-stop-button-div">
-                <button class="kamp-secondary-button h-45 pd-0" 
+                <button class="kamp-secondary-button-with-border h-45 pd-0" 
                 [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                 (click)="onAddStopsBtnClick()">
                   <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                   {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_STOP'|translate}}
                 </button>
-                <button class="kamp-secondary-button h-45 pd-0" (click)="openMapView()">
+                <button class="kamp-secondary-button-with-border h-45 pd-0" (click)="openMapView()">
                   <img class="" src="/assets/img/icon/Vector.png" alt="">
                   {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAP_VIEW'|translate}}
                 </button>
@@ -198,7 +188,7 @@
                     class="location-input-container" />
                 </div>
 
-                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                <small class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
                   {{
                   errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
@@ -237,7 +227,7 @@
                   <input type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
                     class="location-input-container" />
                 </div>
-                <small style="font-size: 12px; line-height: 41ppx;" class="form-text text-danger"
+                <small class="form-text text-danger"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
                   {{
                   errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg

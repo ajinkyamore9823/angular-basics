@@ -1,57 +1,53 @@
 <ng-container>
   <div>
-    <div fxLayout="row" fxLayoutAlign="space-between none" style="margin: 2em 0; padding: 1.2em; height: 370px;">
-      <div style="width: 50%; border: 1px solid #304758; border-radius: 9px; padding: 1em">
+    <div class="date-picker-container" fxLayout="row" fxLayoutAlign="space-between none">
+      <div class="date-picker-wrapper">
         
         <div class="w-100">
-          <label for="first_name" style="padding-bottom: 9px;">
+          <label for="first_name" class="input-label">
             From Date:
           </label>
-          <div class="input-group mb-2" (click)="showCalender()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+          <div class="input-group mb-2" (click)="showCalender()">
             <div>
-              <span *ngIf="fromDate" style="color: #FFF;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">{{
+              <span *ngIf="fromDate" class="date-span">{{
                 fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span *ngIf="!fromDate" style="color: #6D6E70;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">Add Effective
+              <span *ngIf="!fromDate" class="date-placeholder">Add Effective
                 Date</span>
             </div>
             <img src="assets/img/calender.svg" alt="">
           </div>
           
 
-          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
-            description="Are you sure, do you want to add the package effective date ?"
-            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+          <calender class="calender" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid"
+            description="Are you sure, do you want to add the package effective date ?">
           </calender>
         </div>
         <div class="w-100">
-          <label for="first_name" style="padding-bottom: 9px;">
+          <label for="first_name" class="input-label">
             To Date:
           </label>
-          <div class="input-group mb-2" (click)="showCalender2()" style="display: flex;flex-direction: row;align-items: center;justify-content: space-between;
-                   border: 1px solid #6D6E70; padding: 0.5em 1em;border-radius: 8px;">
+          <div class="input-group mb-2" (click)="showCalender2()">
             <div>
-              <span *ngIf="toDate" style="color: #FFF;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">{{
+              <span *ngIf="toDate" class="date-span">{{
                 toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span *ngIf="!toDate" style="color: #6D6E70;font-size: 14px;font-family: 'Helvetica Neue ';line-height: 19px;">Add Effective
+              <span *ngIf="!toDate" class="date-placeholder">Add Effective
                 Date</span>
             </div>
             <img src="assets/img/calender.svg" alt="">
           </div>
           
 
-          <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
-            description="Are you sure, do you want to add the package effective date ?"
-            style="display: block; position: absolute; left: 30vw; top: 30vh;z-index: 10000;">
+          <calender class="calender" #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
+            description="Are you sure, do you want to add the package effective date ?">
           </calender>
         </div>
-        <div style="padding-bottom: 20px;">
-          <div class="message-type" style="padding-bottom: 25px;">Report Type:</div>
-          <app-dropdown  style="width: 20%; height: 41px;" [options]="messageTypeOptions" [key]="'messageType'"
+        <div class="message-container">
+          <div class="message-type">Report Type:</div>
+          <app-dropdown  class="dropdown" [options]="messageTypeOptions" [key]="'messageType'"
             [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
         <div>
-          <app-button style="margin-left: 4px;" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
+          <app-button class="ml-4" (click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
         </div>
       </div>
     </div>

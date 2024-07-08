@@ -1,150 +1,144 @@
 <base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE' | translate}} ">
-  <div class="container-fluid py-4 px-5" style="width: 93vw;padding-top: 0px !important;">
-    <div class="content" style="position: relative;">
+  <div class="container-fluid py-4 package-screen-comp">
+    <div class="content relative-div">
 
-      <div style="top: 0vh;background-color: #1f2327;z-index: 10000;" [ngStyle]="{'top': breadHeight}">
-        
-        <tabs [tabs]='["SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE"]' style="display: block;margin: 0 10px;"></tabs>
-        <div style="position: absolute; right: 0; z-index: 10000; top: 0.5em;">
+      <!-- <div class="kamp-tab-outer-area" [ngStyle]="{'top': breadHeight}"> -->
+      <div class="kamp-tab-outer-area">
+
+        <div class="kamp-tab-inner-area">
           <div class="main-container">
             <div class="radio-group">
-                <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ALL_PACKAGES' | translate}}</mat-radio-button>
-                <mat-radio-button *ngIf="showPackageButton" (click) = "onMypkgclicked()"style="margin-left: 20px;">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.MY_PACKAGES' | translate}}</mat-radio-button>
+              <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">
+                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ALL_PACKAGES' | translate}}</mat-radio-button>
+              <mat-radio-button *ngIf="showPackageButton" (click)="onMypkgclicked()" class="ml-20">
+                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.MY_PACKAGES' | translate}}  
+              </mat-radio-button>
             </div>
-          
-            <div class="button-container" style=" display: flex;justify-content: flex-end; align-items: center; ">
-              <div style="margin-right: 30px; min-width: 200px; max-height: 600px;">
-                <app-select-search [dropdownName]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS'"
-                                  [options]="packageOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
-                                  (afterSelected)="afterSelectingDropdown($event)" [value]="selectedtableColumns" [isSearch]="true" [isCheckbox]="true"
-                                  class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
-                              [searchPlaceholder]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SELECT_MAX_8_PROPERTIES'">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS' | translate}}>
+
+            <div class="button-container package-search-btn-div">
+              <div class="package-search-btn-div-1">
+                <app-select-search [dropdownName]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS'" [options]="packageOptions" [key]="'key'"
+                  [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
+                  (afterSelected)="afterSelectingDropdown($event)" [value]="selectedtableColumns" [isSearch]="true"
+                  [isCheckbox]="true" class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
+                  [searchPlaceholder]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SELECT_MAX_8_PROPERTIES'">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS' | translate}}>
                 </app-select-search>
               </div>
               <ng-container *hasPermission="createPermission">
-                <app-button *ngIf="showCreateButton" style="margin-right: 10px;" (click)="onCreateBundleClicked()">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_CREATE_BUNDLE_PACAKGE' | translate}}</app-button>
+                <app-button *ngIf="showCreateButton" class="rm-10" (click)="onCreateBundleClicked()"> {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_CREATE_BUNDLE_PACAKGE' | translate}}</app-button>
               </ng-container>
               <ng-container *hasPermission="uploadPermission">
-                <app-button *ngIf="showUploadButton" style="margin-right: 10px;" (click)="onUploadFileClicked()">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_UPLOAD_BUNDLE_PACAKGE' | translate}}</app-button>
+                <app-button *ngIf="showUploadButton" class="rm-10" (click)="onUploadFileClicked()">
+                  {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_UPLOAD_BUNDLE_PACAKGE' | translate}}
+                </app-button>
               </ng-container>
             </div>
           </div>
-          
-          
+
+
         </div>
+        <tabs [tabs]='["Package "]' class="package-tab"></tabs>
       </div>
 
       <div class="py-3">
-        <div style="background-color: rgba(41,61,74,0.46);border-radius: 8px; margin: 1em;">
+        <div class="package-table-div">
 
           <div class="row-sb p-3  vcenter">
-            
+
             <div class="total-packages">
             {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGES' | translate}}
             </div>
-         
-          <div class="search-wrapper mt-3">
-            <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search"
-                [(ngModel)]="searchQuery"
+
+            <div class="search-wrapper mt-3">
+              <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
-            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
           </div>
-          </div>
-        
+
           <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
-           
 
-            <mat-sidenav-content style="width: 100%;">
 
+            <mat-sidenav-content class="full-width">
+            
+              <div class="kamp-mat-table">
 
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="'Action'">
-                  <mat-header-cell *matHeaderCellDef style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;max-width: 70px;">
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION' | translate | uppercase }}&nbsp; 
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION' | translate | uppercase }}&nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important; max-width: 70px;" class="mat-column-firstColumn">
-                    <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)" *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
-                    <div style="font-family: 'Helvetica Neue'; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0px 0 0;" title="{{element['Action']}}">
+                  <mat-cell *matCellDef="let element">
+                    <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)"
+                      *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
+                    <div class="mat-table-data-div" title="{{element['Action']}}">
                       {{ element['Action'] }}
                     </div>
                   </mat-cell>
                 </ng-container>
-                
+
 
                 <ng-container [matColumnDef]="'Name'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                      font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px;margin-left: 30px;">
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp; <img (click)="sort('Name')"
-                      src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp;
+                    <img (click)="sort('Name')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div
-                      style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0; cursor: pointer;"
-                      (click)="onExternalLinkClicked(element)" title="{{element['Name']}}"> {{
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-cell-element" (click)="onExternalLinkClicked(element)"
+                      title="{{element['Name']}}"> {{
                       element['Name'] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Description'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
-                      title="{{element['Description']}}"> {{ element['Description'] }}</div>
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-cell-element" title="{{element['Description']}}"> {{ element['Description']
+                      }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Target Device'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{  'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 0px 0 0;"
-                      title="{{element['Target Device']}}"> {{ element['Target Device'] }}</div>
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-cell-element" title="{{element['Target Device']}}"> {{ element['Target Device'] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Status'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')"
-                      src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 2em !important;">
+                  <mat-cell *matCellDef="let element">
                     <div *ngIf="element['Status']" [style]="getCircleStyles(element['Status'])"></div>
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 25px 0 0;"
-                      title="{{element['Status']}}"> {{ element['Status'] }}</div>
+                    <div class="package-status-div" title="{{element['Status']}}"> {{ element['Status'] }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Effective Date'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate | uppercase }}&nbsp;
                     <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 1em !important; white-space: nowrap;">
-                    <div style="display: flex; align-items: center;" title="{{element['Effective Date'] | date : 'MMM d, y, h:mm:ss a'}}">
-                      <span style="flex: 1; padding-right: 0px; font-family: 'Helvetica Neue';">
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-flex-div" title="{{element['Effective Date'] | date : 'MMM d, y, h:mm:ss a'}}">
+                      <span class="package-span-flex">
                         {{ element['Effective Date'] | date : 'MMM d, y, h:mm:ss a' }}
                       </span>
-                
-                      <img *ngIf="selectedRow == element" style="cursor: pointer; padding: 0; height: 20.53px; width: 23.23px;"
-                        (click)="showCalender(element)" src="assets/img/calender.svg" alt="Calendar">
-                
-                      <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)" [isCompValid]="isCompValid"
+
+                      <img *ngIf="selectedRow == element" class="package-cal-img" (click)="showCalender(element)"
+                        src="assets/img/calender.svg" alt="Calendar">
+
+                      <calender [show]="this.show == element.Id" (afterCancleClicked)="closeCalc($event)"
+                        [isCompValid]="isCompValid" class="package-cal-comp"
                         description="Are you sure, do you want to change the package effective date?"
-                        style="display: block; position: absolute; bottom: 0px; z-index: 5;  font-family: 'Helvetica Neue';"
                         (afterDateSelected)="afterDateSelected($event)">
                       </calender>
                     </div>
@@ -153,100 +147,89 @@
 
 
                 <ng-container [matColumnDef]="'Upload Information'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
-                      title="{{element['Upload Information']}}">
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-upload-info" title="{{element['Upload Information']}}">
                       {{ element['Upload Information'] }}
                     </div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="' '">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ ' ' | uppercase}} &nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 0.5em !important;opacity: 0.5;">
-                    <mat-icon style="display:none;cursor: pointer;" (click)="getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
-                    <mat-icon style="cursor: pointer;" (click)="downloadPackage(element);">download</mat-icon>
-                </mat-cell>   
+                  <mat-cell *matCellDef="let element" class="package-download-mat-cell">
+                    <mat-icon class="package-download-mat-icon"
+                      (click)="getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
+                    <mat-icon class="cursor-class" (click)="downloadPackage(element);">download</mat-icon>
+                  </mat-cell>
                 </ng-container>
 
 
                 <ng-container [matColumnDef]="'Created By'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Created By')"
-                      src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase }}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
-                      title="{{element[displayedColumns[5]]}}">
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-created-by" title="{{element[displayedColumns[5]]}}">
                       {{ element['Created By'] }}
                     </div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Action Taken By'">
-                  <mat-header-cell *matHeaderCellDef
-                    style="color: #FFFFFF; 
-                        font-family: 'Helvetica Neue Medium'; padding: 0 1em; font-size: 12px; letter-spacing: 0.42px; line-height: 15px">
+                  <mat-header-cell *matHeaderCellDef>
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" style="padding-left: 3em !important;">
-                    <div style="font-family: 'Helvetica Neue';font-size: 16px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;margin: 0 70px 0 0;"
-                      title="{{element[displayedColumns[5]]}}">
+                  <mat-cell *matCellDef="let element">
+                    <div class="package-mat-action-taken-by" title="{{element[displayedColumns[5]]}}">
                       {{ element['Action Taken By'] }}
                     </div>
                   </mat-cell>
                 </ng-container>
 
-            
 
-                <mat-header-row *matHeaderRowDef="displayedColumns"
-                  style="background: rgba(8,80,128,0.3); margin: 1em; border-bottom: none; font-size: 18px;border-radius: 12px; min-height: 36px ;">
+
+                <mat-header-row *matHeaderRowDef="displayedColumns">
                 </mat-header-row>
-                <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
-                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)" style="padding: 0 1em;">
+                <mat-row *matRowDef="let row; columns: displayedColumns;"
+                  (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
 
               </mat-table>
 
-
+            </div>
             </mat-sidenav-content>
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5" style="align-content: center;font-family: 'Helvetica Neue';font-size: 16px;">
-        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 package-no-record">
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}
           </h3>
-        
-          
+
 
           <div class="row-sb p-3 mt-3 vcenter">
             <!-- <div class="container"> -->
-             
-            
-              <div class="page-size-container">
-                <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
-                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage" style="font-size: 16px; margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
-                (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+
+
+            <div class="page-size-container">
+              <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
+              <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="package-page-per-row" [options]="pageSizeOptions"
+                [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
-              </div>
+            </div>
             <!-- </div> -->
-              <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0" >
-                <button *ngIf="showMenuButtons" mat-raised-button style="background-color: #00B918; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onApproveClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.APPROVE' | translate}}</button>
-                <button mat-raised-button style="background-color: #DF1E16; color: white; margin-right: 10px; border-radius: 5px; border: none; border-radius: 4px;  height: 35px; width: 100px;" (click)="onRejectClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.REJECT' | translate}}</button>
-              </div>
+            <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0">
+              <button *ngIf="showMenuButtons" mat-raised-button class="package-approve-btn"
+                (click)="onApproveClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.APPROVE' | translate}}</button>
+              <button mat-raised-button class="package-reject-btn"
+                (click)="onRejectClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.REJECT' | translate}}</button>
+            </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
               </pagination>

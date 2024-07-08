@@ -23,7 +23,7 @@
 }
 
 .notification-bar {
-  background-color: #344754;
+  background-color: var(--application-background-color-layer-5);
   padding: 10px 20px;
   color: #FFF;
   font-size: 14px;
@@ -31,7 +31,7 @@
 }
 
 .main-content-wrapper {
-  background-color: var(--brand-regular);
+  background-color: var(--application-background-color-layer-2);
   height: 100%;
   width: 90%;
   color: var(--white);
@@ -40,7 +40,7 @@
 .breadcrumbs {
   margin-top: 5px;
   color: #BBBDC0;
-  font-family: "Helvetica Neue Medium";
+  font-family: var(--application-primary-font-medium);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -49,4 +49,20 @@
 .h-100{
   height: calc(100vh - 140px) !important;
   overflow: auto;
+}
+
+.app-header-class{
+  display: block;position: sticky;top: 0;z-index: 10000000;
+}
+
+.app-sidebar-div{
+  display: block;position: sticky;z-index: 100000;top: 0px;
+}
+
+.flex-10-main{
+  flex: 10;
+}
+
+.comp-page-breadcrumb-div{
+  display: block;position: sticky;z-index: 10000;top: 0;
 }

@@ -1,60 +1,57 @@
-@import "../selection-popup.scss" ;
-
-//@import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
-
-@import "../selection-popup2.scss" ;
-
-
 .block1{
-    border: solid 1px#009AFF;
-    border-radius: 20px; 
-    background-color: #202E38; 
-    box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
-    padding: 1em 4em;
-    color: #FFF; 
-    position: relative;
-    overflow-y: auto;
-    width: 400px;
-    height: 270px;
+   border: var(--application-primary-color) 1px solid;
+   border-radius: 15px; 
+   background-color: #202E38; 
+   box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+   padding: 1em 3em;
+   color: #FFF; 
+   position: relative;
+   width: 480px;
+   height: 214px;
   }
 
   .join-program-text{
-    font-size: 16px;
-    font-weight: 500;
-    margin-top: 40px;
-    margin-left: 30px;
+    font-size: 20px;
+    font-weight: 400; 
+    margin-top: 20px;
   }
 
   .buttons{
-    text-align: center;
-    margin-right: 170px;
-    margin-top: 40px;
+    margin-top: 30px;
+    margin-left: 100px;
   }
   
   .display{
     display: inline-block;
+    margin-left: 70px;
   }
   
   .Add{
-    background-color:#6A9929; 
-    color: white; 
+    background-color:var(--primary-button-background); 
+    color: var(--primary-button-text-color); 
     border-radius: 5px; 
     height: 40px; 
-    width: 67px; 
+    width: 78px; 
     font-size: 14px;
     font-weight: 500;
+    margin-left: 10px;
   }
   
   .cancel{
-    margin-left: 10px;
-    background-color: #6D6E70; 
-    color: white; 
+    background-color: var(--secondary-button-with-border-background); 
+    color: var(--secondary-button-with-border-text-color); 
     border-radius: 5px; 
+    border: 1px solid; 
     height: 40px; 
-    width: 95px; 
-    border: none;
+    width: 113px;
   }
-  
 
-  
-  
+  .confirmation{
+    font-size: 30px;
+    font-weight: 400;
+    margin-top: 25px;
+  }
+
+  hr{
+    margin-top: 10px;
+  }

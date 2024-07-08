@@ -1,11 +1,3 @@
-::ng-deep mat-row {
-  border-color: #7b7b7b !important;
-}
-
-::ng-deep mat-row:last-child {
-  border: none !important;
-}
-
 @media screen and (max-width: 1366px) {
   ::ng-deep .tabs-container {
     height: 65px !important;
@@ -16,25 +8,28 @@
     height: 62px !important;
   }
 }
-
-::ng-deep .mat-row,
-mat-footer-row {
-  min-height: 47px !important;
-}
-
-::ng-deep .mat-row {
-  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
+.kamp-mat-table{
+  padding-bottom: 0;
 }
 
 .table-primary-btn{
   color: #bbbdc0;
-  font-family: "Helvetica Neue Medium" !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid #2695df;
+  border: 2px solid var(--primary-button-border-color);
   border-radius: 3px;
   background-color: #252f38;
   height: 30px;
   padding: 0 20px;
+}
+.image{
+  cursor: pointer;
+}
+
+.nd-h3{
+  align-content: center;
+  font-family: var(--application-primary-font-regular);
+  margin-top: 16px;
 }

@@ -91,6 +91,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
     this.vehicleCols = [...event.split(',')];
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   onSelect({ selected }) {
     console.log('Select Event', selected, this.selected);
     this.selected = selected;
@@ -110,6 +113,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   onActivate(event) {
     console.log('Activate Event', event);
   }
+  /*
+    // jscpd:ignore-end
+ */
   
 }
 

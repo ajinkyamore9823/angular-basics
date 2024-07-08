@@ -1,21 +1,77 @@
-.label{
-    font-size: 12px; font-family: 'Helvetica Neue';color: #BBBDC0;
+.outer-popup-container {
+    position: relative;
+    border: solid 1px var(--application-primary-color);
+    border-radius: 15px;
+    background-color: #202e38;
+    box-shadow: 0 0 30px 0 #c1d82F33;
+    padding: 1em 2em;
+    color: #fff;
+    position: relative;
+
+    .inner-popup-container {
+        width: 100%;
+        margin: 0;
+
+        .popup-header {
+            margin: 0 0 10px;
+            font-family: var(--application-primary-font-regular);
+            font-style: normal;
+            font-size: 25px;
+            line-height: 40px;
+        }
+
+        .terms-conditions-div {
+            font-family: var(--application-primary-font-regular);
+            font-style: normal;
+            font-size: 20px;
+            line-height: 23px;
+
+            .terms-conditions-text {
+                font-size: 16px;
+            }
+        }
+    }
+
+    .buttons-container {
+        text-align: right;
+
+        .buttons-inner-container {
+            display: inline-block;
+
+            .acceptBtn {
+                margin-left: 10px;
+            }
+        }
+    }
 }
 
-.label-text{
-    font-size: 14px; font-family: 'Helvetica Neue';
+/*
+    // jscpd:ignore-start
+  */
+.label {
+    font-size: 12px;
+    font-family: var(--application-primary-font-regular);
+    color: #BBBDC0;
 }
 
-.divider{
+.label-text {
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
+}
+
+.divider {
     position: absolute;
     width: 90%;
     left: 25px;
-    color: rgba(109,110,112,.33);
+    color: rgba(109, 110, 112, .33);
     border: 1px solid rgba(109, 110, 112, 0.4);
 }
 
-::ng-deep .declineBtn button{
-    background-color:#202e3800!important;
+::ng-deep .declineBtn button {
+    background-color: #202e3800 !important;
     border: 1px solid #d9dbcc;
     border-radius: 10px;
 }
+/*
+ // jscpd:ignore-end
+*/

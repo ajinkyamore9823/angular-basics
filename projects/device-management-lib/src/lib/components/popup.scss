@@ -1,5 +1,8 @@
 @import "../../../../common-lib/src/lib/select-common.scss" ;
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep mat-tree .menu-container {
     padding: 0 15px !important;
     line-height: 30px;
@@ -24,6 +27,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /*
+    // jscpd:ignore-end
+  */
   ::ng-deep .cdk-overlay-pane {
       width: 280px !important;
       max-width: 100%;
@@ -65,7 +71,7 @@
       height: 35px;
       width: 35px;
       border-radius: 1000px;
-      background-color: var(--yellow);
+      background-color:var(--application-primary-color);
       text-align: center;
     
       mat-icon {

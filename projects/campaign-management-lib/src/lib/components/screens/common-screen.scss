@@ -21,17 +21,15 @@
   font-size: 16px;
 }
 
-::ng-deep mat-checkbox>label {
+::ng-deep .device-card-class {
+  mat-checkbox>label {
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    display: block !important;    
+    display: block !important;
+  }
 }
 
-::ng-deep .mat-checkbox-inner-container{
-  margin: 0 auto;
-}
-
-::ng-deep #setWdht .creation-content-wrapper{
-  width: 1238px !important;
-}
+// ::ng-deep #setWdht .creation-content-wrapper{
+//   width: 1238px !important;
+// }

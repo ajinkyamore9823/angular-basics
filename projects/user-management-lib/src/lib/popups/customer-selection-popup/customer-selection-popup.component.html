@@ -1,10 +1,10 @@
-<div style="color: white;" class="customer-select-wrapper">
+<div class="customer-select-wrapper color-w">
   <div class="customer-select-header">
     <div>
       <img src="assets/img/user-icon.svg" alt="">
-      <label style="margin-left: 8px;font-weight: bolder;font-family: 'Helvetica Neue Medium'">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_POPUP.CUSTOMERS' | translate}}</label>
+      <label class="label-text">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_POPUP.CUSTOMERS' | translate}}</label>
     </div>
-    <div style="display: flex;">
+    <div class="position">
       <div class="x-icon-wrapper" (click)="onClose()">
         <mat-icon>close</mat-icon>
       </div>
@@ -15,17 +15,17 @@
     </div>
   </div>
   <div class="select-body">
-    <div style="display: contents;">
-      <div style="flex: 1;overflow-x: hidden;">
+    <div class="select-inner-div">
+      <div class="checkbox-outer">
         <!-- Selection Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectionList" title="{{item.name}}"
-          (click)="onSelectionRight(item, true)" style="font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;">
+          (click)="onSelectionRight(item, true)">
           {{item.name }}</mat-checkbox>
       </div>
-      <div style="overflow-x: hidden;">
+      <div class="item-css">
         <!-- Selected Part -->
         <mat-checkbox [(ngModel)]="item.selected" *ngFor="let item of selectedCustomers" title="{{item.name}}"
-          (click)="onSelectionLeft(item, false)" style="font-family: 'Helvetica Neue';font-size: 16px;font-weight: 400;">{{ item.name }}</mat-checkbox>
+          (click)="onSelectionLeft(item, false)">{{ item.name }}</mat-checkbox>
       </div>
     </div>
   </div>

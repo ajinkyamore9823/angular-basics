@@ -1,5 +1,16 @@
+@import './../train-model-battery/train-model-battery.component.scss';
+
 .status-class{
     display: flex;
     align-items: center;
     column-gap: 5px;
+}
+
+.pd-20 {
+    // padding-left: 15px; padding-right: 15px;padding-top: 20px;
+    padding: 20px 15px 0 15px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
 }

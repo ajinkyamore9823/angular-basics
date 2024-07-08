@@ -18,48 +18,41 @@
 
 
   <div class="second-container">
-    <div style="width: 123px;
-        height: 100%;
-        color: #b0c4de;
-        margin-top: 15px;">
-      <span style="margin-left: 15px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span style="margin-left: 41px;">1</span>
+    <div class="container-vc" >
+      <span  class="ml-15">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span  class="ml-41">1</span>
     </div>
-    <div style="width: 497px; height: 100%; margin-top: 21px">
-      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LA_FLEET'|translate}}
-        </span>
+    <div class="row-sd">
+      <span class="col-wh" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LA_FLEET'|translate}}</span>
     </div>
-    <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MONDAY'|translate}} <br />
+    <div  class="third-container">
+      <span class="col-wh" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MONDAY'|translate}} <br />
         {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_DELIVEF'|translate}}</span>
     </div>
-    <div style="width: 65px; height: 100%; margin-top: 15px">
+    <div class="fourth-container">
       <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
     </div>
   </div>
   <div class="second-container">
-    <div style="width: 123px;
-      height: 54px;
-      color: #b0c4de;
-      margin-top: 15px;">
-      <span style="margin-left: 15px;">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span style="margin-left: 41px;">2</span>
+    <div class="row-vb" >
+      <span class="ml-15" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span  class="ml-41">2</span>
 
     </div>
-    <div style="width: 497px; height: 38px; margin-top: 21px">
-      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.JOES'|translate}}
+    <div class="row-sa">
+      <span  class="col-wh">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.JOES'|translate}}
       </span>
     </div>
-    <div style="width: 165px; height: 54px; margin-top: 15px">
-      <span style="color: white">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FRIDAY'|translate}} <br />{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_AVAILABLE'|translate}} </span>
+    <div class="third-container">
+      <span class="col-wh">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FRIDAY'|translate}} <br />{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_AVAILABLE'|translate}} </span>
     </div>
-    <div style="width: 65px; height: 54px; margin-top: 15px">
+    <div  class="fourth-container">
       <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
     </div>
   </div>
 
-  <div style="text-align: right; margin-top: 20px">
-    <div style="display: inline-block">
+  <div class="row-l">
+    <div class="row-b">
       <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
-      <app-button style="margin-left: 10px" (click)="onBtnClicked()">{{'COMMON.SUBMIT'|translate}}</app-button>
+      <app-button class="ml-10" (click)="onBtnClicked()">{{'COMMON.SUBMIT'|translate}}</app-button>
     </div>
   </div>
 </div>

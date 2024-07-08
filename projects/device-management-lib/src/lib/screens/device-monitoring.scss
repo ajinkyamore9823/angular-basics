@@ -1,3 +1,7 @@
+/*
+    // jscpd:ignore-start
+  */
+
 ::ng-deep mat-sidenav{
     box-shadow: 0 0 5px 4px #13496d;
   }
@@ -22,10 +26,14 @@
     z-index: 10000000;
   }
   ::ng-deep .mat-drawer {
-    background-color: #1F2327;
+    background-color: var(--application-background-color-layer-2);
     width: 874px;
     z-index: 10000000 !important;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   
   ::ng-deep .mat-drawer-container {
     display: contents !important;

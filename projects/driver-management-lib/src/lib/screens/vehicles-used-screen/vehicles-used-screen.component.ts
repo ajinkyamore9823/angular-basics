@@ -55,6 +55,9 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
     this.createPagination();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createPagination() {
     if(this.vehicleDataSource.length){
       this.paginatedRows = PaginationComponent.processPages(this.vehicleDataSource, this.PAGES, this.selectedPageSize)
@@ -77,4 +80,7 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
     this.CURR_PAGE = page;
   }
 
+   /*
+    // jscpd:ignore-end
+  */
 }

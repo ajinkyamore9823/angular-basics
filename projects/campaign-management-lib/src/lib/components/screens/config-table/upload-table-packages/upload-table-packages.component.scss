@@ -1,3 +1,68 @@
-::ng-deep mat-table{
+::ng-deep mat-table {
     overflow: auto;
+}
+
+.row-upload {
+    color: #FFFFFF;
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+    letter-spacing: 0.1px;
+    line-height: 19px;
+}
+
+.text-center-1 {
+    background: var(--primary-select-file-background-color);
+    padding: 10%;
+    border: dotted #57627B 2px;
+}
+
+.color-cs {
+    color: #BBBDC0;
+}
+
+.mn-1 {
+    font-family: var(--application-primary-font-regular);
+}
+
+.p-cs {
+    font-family: var(--application-primary-font-regular);
+}
+
+.a-1 {
+    cursor: pointer;
+    color: #009AFF;
+    font-family: var(--application-primary-font-regular);
+}
+
+.ps-1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.row-fn {
+    color: #FFFFFF;
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+    letter-spacing: 0.1px;
+    line-height: 19px;
+}
+
+.tx-1 {
+    padding: 10%;
+    height: 100%;
+    background: var(--primary-select-file-background-color);
+    border: dotted #57627B 2px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.h3-l {
+    font-family: var(--application-primary-font-regular);
+}
+
+.ps-2 {
+    font-family: var(--application-primary-font-regular);
 }

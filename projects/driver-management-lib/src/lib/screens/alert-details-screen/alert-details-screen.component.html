@@ -1,10 +1,10 @@
 <div class="upper-container row">
-  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8"
-    style="padding-top: 10px">
+  <div class="kamp-mat-table">
+  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]">
     <ng-container *ngFor="let col of alertsDisplayedColumns" [matColumnDef]="col">
-      <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' ' ? 'switch-option-header' : ''">
+      <mat-header-cell *matHeaderCellDef [ngClass]="col === ' ' ? 'switch-option-header' : ''">
         <div>{{ col | uppercase | translate}}</div>
-
+        <div class="toggle-btns-div">
         <img *ngIf="col === ' '" [ngClass]="!isListView ? 'inactive-btn' : ''" class="toggle-btn toggle-btn-list"
           width="48px" src="{{
             isListView
@@ -17,8 +17,9 @@
               ? 'assets/img/map-deselected.png'
               : 'assets/img/map-selected.png'
           }}" (click)="isListView ? toggleView() : ''" />
+          </div>
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" style="padding-left: 1em !important">
+      <mat-cell *matCellDef="let element">
 
         <div *ngIf="col !== ' ' && col !== 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
           {{ element[col] || "-" }}
@@ -31,12 +32,12 @@
 
       </mat-cell>
     </ng-container>
-    <mat-header-row *matHeaderRowDef="alertsDisplayedColumns" class="table-row">
+    <mat-header-row *matHeaderRowDef="alertsDisplayedColumns">
     </mat-header-row>
-    <mat-row class="row-details" *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)">
+    <mat-row *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)">
     </mat-row>
   </mat-table>
-
+</div>
   <div class="row-sb p-3 vcenter page-container-top border-none" *ngIf="isListView">
     <div class="page-size-container padding-30">
       <span class="page-size-title">{{'DRIVER_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>

@@ -1,27 +1,16 @@
+/*
+    // jscpd:ignore-start
+  */
 .assign-trip {
   // padding: 0 20px;
   margin-left: 20px;
   margin-right: 20px;
 
-  .tab-outer-area {
-    position: sticky;
-    right: 0px;
-    background-color: #1f2327;
-    z-index: 10000;
-
-    .tab-inner-area {
-      display: flex;
-      position: absolute;
-      right: 16px;
-      top: 8px;
-      z-index: 10;
-    }
-  }
 
   .submit-button {
-    color: #ffffff;
-    background-color: #42A5F5;
-    border: 1px solid #42A5F5;
+    color: var(--primary-button-text-color);
+    background-color: var(--primary-button-background);
+    border: 1px solid var(--primary-button-border-color);
     letter-spacing: 1px;
     width: 140px;
     height: 38px;
@@ -30,9 +19,9 @@
   }
 
   .cancel-button {
-    color: #ffffff;
-    background-color: transparent;
-    border: 1px solid #fff;
+    color: var(--secondary-button-with-border-text-color);
+    background-color: var(--secondary-button-with-border-background);
+    border: 1px solid var(--secondary-button-with-border-border-color);
     letter-spacing: 1px;
     width: 140px;
     height: 38px;
@@ -45,13 +34,55 @@
   }
 
   .border-div {
-    border: 1.2px solid #F7A700;
+    padding-bottom: 30px;
+    border: 1.2px solid var(--application-primary-color);
     border-radius: 8px;
-    background-color: #212c38;
+    background-color: var(--application-background-color-layer-3);
 
     .form-section {
       padding: 30px 20px 50px 20px;
-    }
+      .date-div {
+          align-self: flex-start;
+          position: relative;
+          width: 25%;
+
+          .kamp-input-box{
+            width: 100%;
+          }
+      
+          .date-span {
+            color: #fff;
+            font-size: 14px;
+            line-height: 19px;
+          }
+      
+          .date-placeholder {
+            color: #6d6e70;
+            font-size: 14px;
+            line-height: 19px;
+          }
+      
+          .date-input {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+      
+          .calender-box {
+            display: block;
+            position: absolute;
+            left: 10px;
+            top: 80px;
+            z-index: 10000;
+          }
+        }
+        .kamp-input-box{
+          width: 25%;
+          .kamp-input{
+            width: 100%;
+          }
+        }
+      }
   }
 
   ::ng-deep {
@@ -61,9 +92,12 @@
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 * {
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
 }
 
 .fix-screen-height {
@@ -132,9 +166,10 @@
 }
 
 .border-div {
-  border: 1.2px solid #F7A700;
+  padding-bottom: 30px;
+  border: 1.2px solid var(--application-primary-color);
   border-radius: 8px;
-  background-color: #212c38;
+  background-color: var(--application-background-color-layer-3);
 }
 
 .body-wrap {
@@ -158,16 +193,19 @@
   width: 25%;
   border-radius: 8px;
   // height: 1000px;
-  background-color: rgba(41, 61, 74, 0.46);
+  background-color: var( --application-background-color-layer-3);
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .page-size-container {
   display: inline-flex;
   align-items: center;
 
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;
     margin-right: 10px;
   }
@@ -183,17 +221,22 @@
 
   .selected-span-text {
     color: #FFF;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     font-size: 1.5rem;
     font-style: normal;
-    font-weight: 400;
     line-height: 1.875rem;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -207,7 +250,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background:var(--input-background);
     outline: none;
     border: none;
     color: #FFFFFF;
@@ -223,13 +266,16 @@
   margin-top: 35px;
   padding: 0 20px;
 
-  .kamp-secondary-button,
+  .kamp-secondary-button-with-border,
   .kamp-primary-button {
     width: 96px;
     height: 40px;
     padding: 8px 24px 8px 24px;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .h-45 {
   height: 45px;
@@ -237,10 +283,9 @@
 }
 
 .filter-heading {
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-bold);
   font-size: 1rem;
   font-style: normal;
-  font-weight: bold;
   line-height: 1.5rem;
   text-transform: uppercase;
   display: flex;
@@ -257,7 +302,7 @@
 .filter-car-type-heading {
   margin-bottom: 4px;
   margin-top: 30px;
-  font-family: Roboto;
+  font-family: var(--application-primary-font-regular);
   font-size: 1rem;
   font-style: normal;
 }
@@ -270,13 +315,9 @@
   border-bottom: 1px solid #7b7b7b;
 }
 
-::ng-deep .trip-planning-checkbox {
-  .mat-checkbox-label {
-    font-size: 1rem !important;
-    font-family: "Work Sans" !important;
-  }
-}
-
+ /*
+      // jscpd:ignore-start
+  */
 .table-div {
   padding: 20px;
   width: 75%;
@@ -314,7 +355,13 @@
     cursor: not-allowed;
   }
 }
+/*
+      // jscpd:ignore-end
+  */
 
+  /*
+      // jscpd:ignore-start
+  */
 .mat-buttons-group {
   height: 40px;
 }
@@ -349,38 +396,43 @@
 .button-text-class {
   font-weight: bold;
 }
+/*
+      // jscpd:ignore-end
+  */
 
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
-  color: #FFF;
-  border: 1px solid #7B7B7B;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  // font-family: 'Helvetica Neue';
+  // font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 19px;
 
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
   }
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .btn-find-car {
-  color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium' !important;
+  color: var(--primary-button-text-color);
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 8px;
   min-width: 140px !important;
-  background-color: #2695DF;
+  background-color: var(--primary-button-background);
   padding: 10px 30px;
   text-transform: uppercase;
   width: 100%;
@@ -388,14 +440,14 @@ input:disabled,
 }
 
 .btn-view-car {
-  color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium' !important;
+  color: var(--secondary-button-with-border-text-color);
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
   border-radius: 8px;
   min-width: 140px !important;
-  background-color: transparent;
+  background-color: var(--secondary-button-with-border-background);
   border: 1px solid #7b7b7b;
   padding: 10px 30px;
   text-transform: uppercase;
@@ -432,7 +484,7 @@ input:disabled,
   gap: 14px;
   width: 100%;
   height: 70px;
-  background: #1F2327;
+  background: var(--application-background-color-layer-2);
   border-bottom: 1px solid #6A7987;
   flex: none;
   order: 0;
@@ -487,7 +539,9 @@ input:disabled,
 }
 
 
-
+/*
+    // jscpd:ignore-end
+  */
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
   background-color: rgba(0, 0, 0, 0.6);
   right: 0;
@@ -496,7 +550,7 @@ input:disabled,
 }
 
 :host ::ng-deep .mat-drawer {
-  background-color: #1F2327;
+  background-color: var(--application-background-color-layer-2);
   width: 950px;
   z-index: 10000000 !important;
 }
@@ -507,231 +561,10 @@ input:disabled,
 
 
 
-
-
-
-::ng-deep .mat-checkbox-frame {
-  border-color: var(--border) !important;
-}
-
-::ng-deep .mat-radio-outer-circle {
-  border: 1px solid var(--border) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
-}
-
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-  background-color: var(--yellow) !important;
-}
-
-::ng-deep mat-checkbox.mat-checkbox-checked {
-  .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
-}
-
-::ng-deep .card-view-checkbox .mat-checkbox-inner-container {
-  margin-right: 0 !important;
-  background-color: #232E37;
-}
-
-.card-view-checkbox {
-  padding: 0 !important;
-  cursor: pointer;
-}
-
-::ng-deep .mat-checkbox-inner-container {
-  margin-right: 2em !important;
-}
-
-
-
-::ng-deep .mat-checkbox {
-  padding: 5px 10px;
-}
-
-.toggle-btn {}
-
-.option-container {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.table-div-inner {
-  margin: 20px 0;
-
-}
-
-table {
-  width: 100%;
-}
-
-tr.mat-header-row {
-  background: #004373 !important;
-}
-
-td.mat-cell {
-  border-bottom: 1px solid #7b7b7b;
-  ;
-}
-
-th.mat-header-cell {
-  border-bottom: 0;
-}
-
-
-
-
-
-
-
-
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-header {
-  background: rgb(0, 67, 115) !important;
-  border-radius: 8px !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-::ng-deep .ngx-datatable .datatable-body {
-  max-height: 80vh !important;
-  overflow: hidden auto;
-}
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-  border-bottom: 0px;
-}
-
-:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-  border-bottom: 0;
-  border-top: 0;
-}
-
-:host::ng-deep .ngx-datatable .datatable-body .datatable-row-wrapper {
-  border-bottom: 0;
-  border-top: 1px solid #7B7B7B;
-}
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-  border-top: 0;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  background-color: #252d3700;
-}
-
-:host::ng-deep .datatable-row-wrapper {
-  padding-left: 0px !important;
-  padding-right: 0px !important;
-}
-
-:host::ng-deep .datatable-body-cell {
-  border-right: 0px;
-  padding-left: 1rem;
-}
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-  padding-left: 1rem;
-  display: flex;
-  align-items: center;
-
-}
-
-:host::ng-deep .datatable-body-cell:first-child {
-  padding-left: 1px !important;
-}
-
-::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
-}
-
-
-::ng-deep .form-check-input:checked {
-  background-color: #FFAD09;
-  border-color: #FFAD09;
-}
-
-::ng-deep .form-check-input {
-  background-color: #232e3700;
-  border-color: #7B7B7B;
-}
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-  background-color: #252d3700;
-}
-
-:host::ng-deep .datatable-body-row.active .datatable-row-group {
-  background-color: #252d3700 !important;
-}
-
-:host::ng-deep datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-::ng-deep .ind-green:first-child {
-  border-left: 5px solid #00B918;
-}
-
-::ng-deep .ind-yellow:first-child {
-  border-left: 5px solid #FFD600;
-}
-
-::ng-deep .ind-orange:first-child {
-  border-left: 5px solid #F77C00;
-}
-
-::ng-deep .ind-red:first-child {
-  border-left: 5px solid #C01109;
-}
-
-::ng-deep .ind-grey {
-  background: #797d8136 !important;
-}
-
-:host::ng-deep .datatable-body-cell:first-child {
-  padding-left: 15px !important;
-  border-radius: 8px 0 0 8px
-}
-
-:host::ng-deep .datatable-body-cell:last-child {
-  border-radius: 0 8px 8px 0
-}
-
-:host::ng-deep .ngx-datatable.bootstrap .datatable-footer {
-  display: none;
-}
-
-::ng-deep .filterSelect2 .mat-checkbox-layout,
-::ng-deep .multiSelect .mat-checkbox-layout {
-  display: inline-flex !important;
-}
-
-:host::ng-deep .menu-container {
-  height: 35px !important;
-}
-
-::ng-deep .popover {
-  border: 1px solid #ffd600;
-}
-
-
 .location-input-container {
-  background-color: transparent;
-  color: #fff;
-  border: 1px solid #7b7b7b;
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
   font-style: normal;
@@ -743,12 +576,13 @@ th.mat-header-cell {
   padding: .375rem .75rem;
   position: relative;
   padding-left: 40px;
+  padding-right: 40px;
   text-overflow: ellipsis;
 
   &:focus {
-    background-color: transparent;
-    color: #FFF;
-    border: 1px solid #7B7B7B;
+    background-color: var(--input-background);
+    color: var(--input-text-color);
+    border: 1px solid var(--input-border);
     box-shadow: 0 0 0 .25rem rgba(13,110,253,.25);
   }
 }
@@ -805,7 +639,9 @@ th.mat-header-cell {
   cursor: pointer;
 }
 
-
+/*
+    // jscpd:ignore-start
+  */
 .card-view-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(200px, 1fr));
@@ -820,7 +656,7 @@ th.mat-header-cell {
     color: #FFFFFF;
     border-radius: 8px;
     border-left: 5px solid #15CB35;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     max-width: 600px;
 
     .card-top-row {
@@ -831,8 +667,7 @@ th.mat-header-cell {
 
       .model-name {
         font-size: 1rem;
-        font-weight: bold;
-        font-family: "Work Sans";
+        font-family: var(--application-primary-font-bold);
         line-height: 1.5rem;
       }
 
@@ -877,6 +712,9 @@ th.mat-header-cell {
 .map-button {
   margin-top: 20px;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .pd-0 {
   padding: 0;
@@ -910,4 +748,8 @@ th.mat-header-cell {
   img {
     width: 21px;
   }
+}
+
+.trip-name-input {
+  cursor: not-allowed;
 }

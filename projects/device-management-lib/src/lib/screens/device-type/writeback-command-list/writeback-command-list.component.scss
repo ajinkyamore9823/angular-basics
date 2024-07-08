@@ -1,0 +1,108 @@
+.outer-container-div {
+    padding-right: 24px !important;
+
+    .upload-form {
+        background-color: var( --application-background-color-layer-3);
+
+        .upload-header-div {
+            border-radius: 8px 8px 0 0;
+            background-color: var( --application-background-color-layer-3);
+            border-bottom: 1px solid #7b7b7b;
+
+            .flex-disp {
+                display: flex;
+            }
+
+            .device-type-name {
+                color: #FFFFFF;
+                font-family: var(--application-primary-font-bold);
+                font-size: 16px;
+                letter-spacing: 0;
+                line-height: 25px;
+            }
+        }
+
+        .upload-container {
+            margin: 0;
+
+            .upload-attach-informer {
+                margin: 0 4em;
+
+                .upload-text {
+                    color: #FFFFFF;
+                    font-size: 16px;
+                    font-family: var(--application-primary-font-regular);
+                    letter-spacing: 0.1px;
+                    line-height: 19px;
+                }
+            }
+
+            .file-drop-div {
+                margin: 10px 4em;
+
+                .inner-drop-div {
+                    background: var(--primary-select-file-background-color);
+                    padding: 10%;
+                    border-radius: 8px;
+                    border: dotted #57627B 2px;
+                }
+            }
+        }
+
+        .table-template {
+            margin: 0 1em;
+        }
+
+        .inner-header-div {
+            background: var(--primary-select-file-background-color);
+            padding: 2em 1em;
+            border-radius: 8px;
+            border: dotted #57627B 2px;
+            margin: 2em;
+
+            .file-name {
+                color: #FFFFFF;
+                font-family: var(--application-primary-font-medium);
+                font-size: 16px;
+                letter-spacing: 0;
+                line-height: 21px;
+            }
+
+            .upload-icon {
+                height: 70px;
+                width: 55px;
+            }
+
+            .select-writeback-div {
+                margin-right: 2em;
+
+                .select-header-text {
+                    color: #BBBDC0;
+                    font-size: 16px;
+                    font-family: var(--application-primary-font-medium);
+                    letter-spacing: 0.1px;
+                    line-height: 19px;
+                }
+
+                .drag-drop-span {
+                    color: #BBBDC0;
+                    font-size: 12px;
+                    font-family: var(--application-primary-font-regular);
+                    letter-spacing: 0.07px;
+                    line-height: 14px;
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    .collapsible-table-div {
+        margin: 2em;
+    }
+    .browse-link {
+        cursor: pointer;
+        color: #009AFF;
+        font-family: var(--application-primary-font-regular);
+        text-decoration: none;
+    }
+}

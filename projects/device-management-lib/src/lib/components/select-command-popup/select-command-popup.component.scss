@@ -1,34 +1,92 @@
 ::ng-deep .cdk-overlay-container {
   background-color: rgba(3, 38, 62, 0.6);
 }
+
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  background-color: var(--input-background);
   color: #FFF;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
 
   &:focus {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
   }
 }
 
-::ng-deep .mat-menu-panel{
+::ng-deep .mat-menu-panel {
   width: 21rem !important;
   max-width: 400px !important;
 }
 
-::ng-deep .mat-dialog-container{
+::ng-deep .mat-dialog-container {
   overflow: hidden !important;
   padding: 100px;
 }
 
-::ng-deep .menu-option-wrapper{
+::ng-deep .menu-option-wrapper {
   max-height: 100px !important;
 }
-.form-control{
+
+.form-control {
   background: #202E38;
   color: #FFFF;
+}
+
+.popup-outer-container {
+  border-radius: 20px;
+  background-color: #202E38;
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
+  padding: 2em 4em;
+  color: #FFF;
+  position: relative;
+
+  .cancel-icon {
+    height: 25px;
+    width: 25px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+
+  .popup-inner-container {
+    margin: 1em;
+
+    .inner-div-header {
+      font-family: var(--application-primary-font-medium);
+      font-size: 16px;
+    }
+
+    .select-command-header {
+      font-size: 14px;
+      font-family: var(--application-primary-font-regular);
+      color: #DADDE0
+    }
+
+    .select-command {
+      display: block;
+      width: 100%;
+      font-size: 14px !important;
+    }
+
+    .command-parameter-header,
+    .command-parameter-input {
+      font-family: var(--application-primary-font-regular);
+    }
+  }
+
+  .buttons-outer-div {
+    text-align: right;
+
+    .buttons-inner-div {
+      display: inline-block;
+
+      .confirm-btn {
+        margin-left: 10px;
+      }
+    }
+  }
 }

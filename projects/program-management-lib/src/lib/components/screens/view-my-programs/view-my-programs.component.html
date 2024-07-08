@@ -15,7 +15,7 @@
 
                 <div class="search-wrapper mt-3">
                   <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="searchQuery"
-                    (ngModelChange)="applySearch()">
+                     (ngModelChange)="applySearch()">
                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                 </div>
               </div>
@@ -32,7 +32,7 @@
                   </mat-card>
 
                   <!-- <mat-card *ngIf="showBackCard" (click)="handleBackCardClick()">
-                    <mat-card-footer style="margin-top: 30px;">
+                    <mat-card-footer st="margin-top: 30px;">
                       Back
                     </mat-card-footer>
                   </mat-card> -->
@@ -44,7 +44,7 @@
                   <div class="result-not-found">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.RESULT_NOT_FOUND'| translate}}</div>
                 </div>
 
-                <div class="px-3" style="margin-top: 60px;" *ngIf="PAGES > 1">
+                <div class="px-3 pages" *ngIf="PAGES > 1">
                   <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="onPageChange($event)">
                   </pagination>
                 </div>

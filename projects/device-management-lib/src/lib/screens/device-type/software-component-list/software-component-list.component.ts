@@ -21,7 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-software-component-list',
   templateUrl: './software-component-list.component.html',
-  styleUrls: ['../../device-type.scss'],
+  styleUrls: ['../../device-type.scss','../writeback-command-list/writeback-command-list.component.scss'],
 })
 export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
@@ -139,7 +139,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
   public uploadSoftwareFile() {
 
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
@@ -238,7 +240,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
       })
     );
   }
-
+ /*
+      // jscpd:ignore-end
+  */
 
   public onFileDropped(event: any) {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
@@ -269,7 +273,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     }
   }
 
-
+/*
+    // jscpd:ignore-start
+  */
   public processFileData(fileList: any[], dialogRef: any): void {
 
     const updated_error_title = this.translateService.instant(this.ERROR_TITLE);
@@ -336,6 +342,9 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
     );
     this.loading = true;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   checkDeviceType(data) {

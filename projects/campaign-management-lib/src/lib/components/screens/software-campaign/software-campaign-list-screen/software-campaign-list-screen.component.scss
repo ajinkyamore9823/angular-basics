@@ -7,7 +7,7 @@
 
 .search-wrapper {
   display: flex;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -26,7 +26,7 @@
     background: transparent;
     outline: none;
     border: none;
-    color: var(--text);
+    color: var(--input-text-color);
     width: 100%;
   }
 
@@ -68,7 +68,7 @@
   align-items: center;
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;;
     margin-right: 10px;
   }
@@ -76,7 +76,7 @@
 .page-size-title {
   margin-right: 5px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 // ::ng-deep #parentTable>mat-row>mat-cell:last-child,
 // #parentTable>mat-header-row>mat-header-cell:last-child,
@@ -123,10 +123,65 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   border-radius: 8px;
   margin-right: 5px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-weight: bolder;
 }
 .total-packages {
   margin-right: 10px; /* Add some spacing between total-packages and search input */
 }
+
+// new css for themification
+.container-fluid-wrapper {
+  padding-top: 0px !important;
+}
+
+.tab-wrapper {
+  position: relative;
+}
+
+.tab-wrapper-inner {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px; 
+  margin: 1em;
+  margin-top: 0px;
+}
+
+.no-records-found {
+  align-content: center;
+}
+
+.pagination-wrapper {
+  border-top: 1px solid #636465;
+}
+
+.rows-per-page-dropdown {
+  font-size: 16px; 
+  margin-right: 5px; 
+  min-width: auto !important;
+}
+
+.approve-btn-green-color {
+  background-color: #00B918; 
+  color: white; 
+  margin-right: 10px; 
+  border-radius: 5px; 
+  border: none; 
+  border-radius: 4px; 
+  height: 35px; 
+  width: 100px;
+}
+
+.reject-btn-red-color {
+  background-color: #DF1E16; 
+  color: white; 
+  margin-right: 10px; 
+  border-radius: 5px; 
+  border: none; 
+  border-radius: 4px; 
+  height: 35px; 
+  width: 100px;
+}
+
+
+
 

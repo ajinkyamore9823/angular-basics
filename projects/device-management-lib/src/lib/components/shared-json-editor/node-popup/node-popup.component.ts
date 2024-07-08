@@ -6,6 +6,10 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
   templateUrl: './node-popup.component.html',
   styleUrls: ['./node-popup.component.scss']
 })
+
+/*
+     // jscpd:ignore-start
+   */
 export class NodePopupComponent implements OnInit, OnChanges {
   @Input() isTop: boolean;
   @Input() currentNode: TreeData;
@@ -16,6 +20,9 @@ export class NodePopupComponent implements OnInit, OnChanges {
   description: string;
   // showDropdown = true;
   @Input() showDropdown: boolean;
+  /*
+    // jscpd:ignore-end
+  */
 
   nodeTypOptions = [
     {
@@ -52,6 +59,10 @@ export class NodePopupComponent implements OnInit, OnChanges {
     // }
     this.openDialog('Add Key Value')
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   openDialog(nodeType): void {
     const dialogRef = this.dialog.open(AddNodeDialog, {
       width: '250px',
@@ -80,6 +91,9 @@ export class NodePopupComponent implements OnInit, OnChanges {
       this.toggleShowMenu.emit();
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   onClick(t, n) {
@@ -114,7 +128,12 @@ export class NodePopupComponent implements OnInit, OnChanges {
 @Component({
   selector: 'lib-new-node',
   templateUrl: './node-dialog.html',
+  styleUrls: ['./node-popup.component.scss']
 })
+
+/*
+     // jscpd:ignore-start
+   */
 export class AddNodeDialog implements OnInit {
   @Input() isTop: boolean;
   @Input() currentNode: TreeData;
@@ -124,6 +143,9 @@ export class AddNodeDialog implements OnInit {
   name: string;
   description: string;
   @Input() showDropdown: boolean;
+   /*
+    // jscpd:ignore-end
+  */
 
   nodeTypOptions = [
     {

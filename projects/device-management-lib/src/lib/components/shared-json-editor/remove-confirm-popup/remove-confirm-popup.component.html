@@ -1,9 +1,9 @@
-<div style="color: white;" class="roles-select-wrapper">
+<div class="roles-select-wrapper popup-outer-container">
     <div class="roles-select-header">
       <div>
-        <label style="margin-left: 8px;font-weight: bolder;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE_PROPERTY' | translate }}</label>
+        <label class="popup-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE_PROPERTY' | translate }}</label>
       </div>
-      <!-- <div style="display: flex;">
+      <!-- <div>
         <div class="x-icon-wrapper" (click)="onClose()">
           <mat-icon>close</mat-icon>
         </div>
@@ -13,23 +13,18 @@
         </div>
       </div> -->
     </div>
-    <div style="color: white;" class="roles-select-body">
+    <div class="roles-select-body">
       <!-- <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
-        <mat-radio-button *ngFor="let r of roles" style="padding: 1em 0.5em;" [value]="r">{{r.name}}</mat-radio-button>
+        <mat-radio-button *ngFor="let r of roles" [value]="r">{{r.name}}</mat-radio-button>
       </mat-radio-group> -->
-      <div style="    font-family: 'Roboto';
-      font-style: normal;
-      font-weight: 500;
-      font-size: 16px;
-      line-height: 19px;
-      color: #FFFFFF;">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_MESSAGE' | translate }}</div>
+      <div class="confirmation-text">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_MESSAGE' | translate }}</div>
     </div>
       <div class="roles-select-footer">
         <button mat-flat-button (click)="onClose()"  color="secondary">
           {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.NO' | translate }}
         </button>
         <span class="p-2"></span>
-        <button  mat-flat-button (click)="onConfirm()" style="background-color: #2695DF;">
+        <button class="confirm-btn"  mat-flat-button (click)="onConfirm()">
           {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE' | translate }}
         </button>
       </div>

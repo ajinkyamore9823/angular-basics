@@ -4,5 +4,42 @@
 
 
 ::ng-deep #rolemgmtTab .tabs-container{
-    margin-left: 37px;
+    margin-left: 9px;
+  }
+
+  .edit-screen {
+    overflow-y: auto;height: 50vh;
+  }
+
+  .pd-duplicate {
+    padding: 1em 1em 2em 1em;
+  }
+  
+  .dashboard-drop-down-class {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-padding {
+    padding: 0 10px;
+  }
+  
+  .new-role-text-2 {
+    color: #dadde0;
+    font-size: 14px !important;
+    padding-bottom: 1px;
+  }
+  
+  .form-flat-start{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+  }
+
+  ::ng-deep .role-based-dashboard-dropdown{
+    .mat-select-arrow{
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+    }
   }

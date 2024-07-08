@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+ */
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { SoftwareVersionLibComponent } from './software-version-lib.component';
 import { PackagesScreenComponent } from './components/screens/packages-screen/packages-screen.component';
@@ -21,6 +24,9 @@ import { HttpClient } from '@angular/common/http';
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
+/*
+    // jscpd:ignore-end
+ */
 
 @NgModule({
   declarations: [

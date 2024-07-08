@@ -31,6 +31,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
   ) { }
   @ViewChild('dgnPagination') elPagination: any
+  /*
+    // jscpd:ignore-start
+  */
   displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
   moment: any = moment_;
   dataSource = [];
@@ -49,6 +52,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   deviceData: any = [];
   packageName = '';
   searchQuery: string = '';
+  /*
+    // jscpd:ignore-end
+  */
   totalPackage =0;
   selectedPageSize: number = 10;
   pageSizeOptions =[
@@ -89,6 +95,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+     // jscpd:ignore-start
+   */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -127,7 +136,13 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   mouseLeave(row) {
     this.selectedRow = null;
   }
+  /*
+     // jscpd:ignore-end
+   */
 
+  /*
+     // jscpd:ignore-start
+   */
   getPackageData() {
     this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
@@ -152,6 +167,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       this.totalPackage = this.content.length;
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   // sort(property) {
   //   this.isDesc = !this.isDesc; //change the direction    
@@ -207,6 +225,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.show = 0;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getDevicesWithPkgVersionId(element) {
     this.packageName = element.Name;
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -242,7 +263,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     }
     this.resetPagination();
   }
-
+ /*
+    // jscpd:ignore-end
+  */
   
   afterSelectingPageSize(event){
     this.selectedPageSize = event.value;

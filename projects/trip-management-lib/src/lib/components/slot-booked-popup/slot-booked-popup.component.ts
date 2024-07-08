@@ -35,62 +35,25 @@ export class SlotBookedPopupComponent implements OnInit {
 
 @Component({
   selector: "lib-slot-booked-popup1",
-  template: `<div
-    style="position: relative;padding: 1em 2em;width: 931px;height: 201px;gap: 19px;border-radius: 10px;border: 1px solid var(--Theme-Secondary---FFAD09, #C1D82F);
-  background: var(--Card-202E38, #202E38);
-  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32)"
+  template: `<div class="outer-popup-div"
   >
-    <div
-      style="color: var(--Theme-Text-color---FFFFFF, #FFF);
-             font-family: Work Sans;
-             font-size: 22px;
-             font-style: normal;
-             font-weight: 600;
-             line-height: 40px;"
-    >
+    <div class="inner-popup-div">
       Vehicle {{ data.chasis_no.chasis_no }}
-      <hr
-        style="position: absolute;
-             width: 90%;
-             left: 25px;
-             color: rgba(109, 110, 112, 0.40);
-             border: 1px solid rgba(109, 110, 112, 0.4);
-             margin-top: 18px;
-             margin-bottom: 18px;"
+      <hr class="popup-row"
       />
-      <div
-        style="color: var(--Theme-Text-color---FFFFFF, #FFF);
-             font-family: Work Sans;
-             font-size: 16px;
-             font-style: normal;
-             font-weight: 400;
-             line-height: 24px;
-             margin-top: 30px;
-             margin-bottom: 17px;"
-      >
+      <div class="popup-message">
         Vehicle repaired and returned to service
       </div>
     </div>
-    <div style="text-align: right;margin-top: 20px;">
-      <div style="display: inline-block;">
-        <button
-          style="color: #FFFFFF;
-                font-family: 'Helvetica Neue Medium' !important;
-                font-size: 14px;
-                letter-spacing: 0;
-                line-height: 19px;
-                border-radius: 4px;
-                min-width: 140px !important;
-                background-color: #2695DF;
-                padding: 10px 30px;
-                text-transform: uppercase;"
-          (click)="onOkayClicked()"
-        >
+    <div class="outer-btn-box">
+      <div class="inner-btn-box">
+        <button class="okay-btn" (click)="onOkayClicked()">
           Okay
         </button>
       </div>
     </div>
   </div>`,
+  styleUrls: ["./slot-booked-popup1.scss"]
 })
 export class SlotBookedPopupComponent1 {
   constructor(

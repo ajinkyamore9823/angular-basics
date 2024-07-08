@@ -8,7 +8,7 @@
   .form-group{
     label{
         font-size: 14px;
-        font-family: 'Helvetica Neue';
+        font-family: var(--application-primary-font-regular);
         color: #DADDE0;;
     }
   }
@@ -41,8 +41,28 @@
   }
   
 ::ng-deep .input-group-append{
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-left: none;
     border-radius: 0 8px 8px 0;
     height: 45px;
  }
+
+ .pd-r {
+  padding-right: 24px !important;
+}
+
+.form-css {
+  max-width: 60%;flex: 1;margin: 20px auto;
+}
+
+.font-12 {
+  font-size: 12px;
+}
+
+.border-none {
+  border-right: none;
+}
+
+.user-img {
+  margin-top: 0.5em;
+}

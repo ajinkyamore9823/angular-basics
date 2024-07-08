@@ -1,3 +1,4 @@
+
 :host {
   width: 100%;
   max-width: 67px;
@@ -6,7 +7,7 @@
 .nav-sidebar {
   width: 67px;
   // max-width: 67px;
-  background-color: var(--brand-dark);
+  background-color: var(--application-sidenav-background-color);
   height: 100%;
   // width: 100%;
   color: var(--white);
@@ -24,8 +25,7 @@
     cursor: pointer;
 
     .active-snack-bar {
-      background-color: #C1D82F;
-      ;
+      background-color: var(--application-primary-color);
       height: 100%;
       width: 8px;
       position: absolute;
@@ -61,11 +61,11 @@
 }
 
 ::ng-deep .mat-tooltip {
-  border: 1px solid var(--yellow);
+  border: var(--application-primary-color) 1px solid;
   border-radius: 4px;
-  background-color: #16191C;
+  background-color: var(--application-sidenav-background-color);
   font-size: 18px;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   max-width: 500px !important;
 }
 
@@ -99,7 +99,7 @@ a:hover {
   }
 
   .sidebar-close-btn {
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     font-size: 15px;
     font-size: 17px;
     display: inline-block;
@@ -130,11 +130,11 @@ a:hover {
   }
 
   .change-main-menu-bg {
-    background-color: #2A2B2D;
+    background-color: var(--application-sidenav-active-menu-background);
   }
 
   .active-menu {
-    // border-left: 8px solid #C1D82F;
+    // border-left: 8px solid var(--application-primary-color);
   }
 
   .sub-menu-area {
@@ -142,13 +142,12 @@ a:hover {
 
     a {
       text-decoration: none;
-      color: #fff;
+      color: var(--application-sidenav-submenu-text-color);
       display: block;
       padding-left: 55px;
       padding-right: 10px;
-      font-family: "Work Sans";
+      font-family: var(--application-primary-font-regular);
       font-size: 15px;
-      font-weight: 400;
 
       div {
         padding: 10px 10px;
@@ -160,7 +159,7 @@ a:hover {
     a:hover div {
       padding: 10px 10px;
       margin-bottom: 10px;
-      background-color: rgba(97, 151, 187, 0.5);
+      background-color: var(--application-content-section-header-background);
       border-radius: 5px;
     }
   }
@@ -182,23 +181,30 @@ a:hover {
   }
 
   .active-menu-bg {
-    background: #2A2B2D;
+    background: var(--application-sidenav-active-menu-background);
+  }
+
+  .accordion-custom-header {
+    background: var(--application-sidenav-open-collapseable-menu-background);
   }
 
   .example-accordion-item-header:hover {
-    background: #2A2B2D;
+    background: var(--application-sidenav-active-menu-background);
+  }
+
+  .example-accordion-item-header.accordion-custom-header:hover {
+    background: var(--application-sidenav-open-collapseable-menu-background);
   }
 
   .example-accordion-item-header {
     padding: 20px 21px;
     height: 60px;
     position: relative;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
-    font-weight: 500;
 
     .active-menu {
-      background-color: #C1D82F;
+      background-color: var(--application-primary-color);
       height: 100%;
       width: 8px;
       position: absolute;
@@ -244,8 +250,8 @@ a:hover {
   }
 
   ::ng-deep .mat-drawer-inner-container {
-    background-color: var(--brand-dark);
-    color: #fff;
+    background-color: var(--application-sidenav-background-color);
+    color: var(--application-sidenav-submenu-text-color);
     min-width: 67px;
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -301,8 +307,8 @@ a:hover {
 
   .sub-menu-style {
     width: 300px;
-    background-color: #16191C;
-    border: 0.3px solid #FFAD09;
+    background-color: var(--application-sidenav-background-color);
+    border: 0.3px solid var(--application-primary-color);
     z-index: 1000000;
     text-align: left;
   }

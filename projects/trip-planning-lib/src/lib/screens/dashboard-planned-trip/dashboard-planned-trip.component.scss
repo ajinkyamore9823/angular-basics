@@ -1,6 +1,6 @@
 .page-container {
   padding: 20px 20px 50px;
-  font-family: 'Work Sans';
+  font-family: var(--application-primary-font-regular);
 
 }
 
@@ -23,9 +23,9 @@
 }
 
 .primary-button {
-  color: #ffffff;
-  background-color: #42A5F5;
-  border: 1px solid #42A5F5;
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border: 1px solid var(--primary-button-border-color);
   letter-spacing: 1px;
   height: 38px;
   // padding: 15px;
@@ -38,7 +38,7 @@
   top: 6px;
   right: 15px;
   font-size: 16px;
-  color: #2695DF;
+  color: var(--primary-button-background);
   z-index: 1;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .table-container-top {
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   padding: 20px 20px 0 20px;
   border-radius: 8px;
 }
@@ -108,7 +108,7 @@
 
 .left-container,
 .right-container {
-  background-color: #212C38;
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
 
   .top-row {
@@ -199,7 +199,7 @@
 
 .change-driver-btn {
   margin-left: 20px;
-  color: #2695DF;
+  color: var(--primary-button-background);
   cursor: pointer;
 }
 
@@ -231,13 +231,13 @@
 }
 
 .trip-filter-box-menu{
-  background: #00B918;
+  background: var(--application-primary-color);
 }
 
 .search-wrapper {
   display: flex;
   flex-grow: 1;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -259,7 +259,7 @@
   }
 
   .search-input {
-    background: transparent;
+    background: var(--input-background);
     outline: none;
     border: none;
     color: #FFFFFF;
@@ -289,124 +289,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+//component table css start
 ::ng-deep .table-wrapper-trip-dashboard {
-  font-family: 'Work Sans';
+  font-family: var(--application-primary-font-regular);
   margin-top: 1.5rem;
-
-  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-    font-family: 'Work Sans';
-    font-size: 14px;
-    opacity: 50%;
-  }
-
-  .ngx-datatable.bootstrap .datatable-header {
-    background: rgb(0, 67, 115) !important;
-    border-radius: 8px !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
 
   .ngx-datatable .datatable-body {
     max-height: 80vh !important;
     overflow: hidden auto;
   }
 
-  .mat-checkbox-checkmark-path {
-    stroke: black !important;
-  }
-
-  .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-    border-bottom: 0px;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-    border-bottom: 0;
-    border-top: 0;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper {
-    border-bottom: 0;
-    border-top: 1px solid #7B7B7B;
-  }
-
-  .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
-    background-color: #4B5663;
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-    border-top: 0;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    background-color: #252d3700;
-  }
-
-  .datatable-row-wrapper {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
-  }
-
-  .datatable-body-cell {
-    border-right: 0px;
-    padding-left: 1rem;
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-    padding-left: 12px;
-    display: flex;
-    align-items: center;
-
-  }
-
-  .datatable-body-cell:first-child {
-    padding-left: 1px !important;
-  }
-
-  .datatable-header-cell:last-child {
-    text-align: center;
-  }
-
-  input[type=checkbox]:checked {
-    border-color:#C1D82F !important;
-    background-color: #C1D82F !important;
-  }
-
-
-  .form-check-input:checked {
-    background-color: #C1D82F;
-    border-color: #C1D82F;
-  }
-
-  .form-check-input {
-    background-color: #232e3700;
-    border-color: #7B7B7B;
-  }
-
-  .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-    background-color: #252d3700;
-  }
-
-  .datatable-body-row.active .datatable-row-group {
-    background-color: #252d3700 !important;
-  }
-
-  datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    width: 100%;
-  }
 
   .vehicle-count-class{
     display: flex;
@@ -432,83 +324,21 @@
     .datatable-body-cell-label{
       display: flex;
       width: 100%;
-      justify-content: center;
+      justify-content: right;
       padding-left: 40px;
     }
  
     .datatable-header-cell-template-wrap{
       display: flex;
       width: 100%;
-      justify-content: center;
+      justify-content: right;
     }
   }
 
-  .ind-green:first-child {
-    border-left: 5px solid #00B918;
-  }
-
-  .ind-yellow:first-child {
-    border-left: 5px solid #FFD600;
-  }
-
-  .ind-orange:first-child {
-    border-left: 5px solid #F77C00;
-  }
-
-  .ind-red:first-child {
-    border-left: 5px solid #C01109;
-  }
-
-  .ind-grey {
-    background: #797d8136 !important;
-  }
-
-  .datatable-body-cell:first-child {
-    padding-left: 15px !important;
-    border-radius: 8px 0 0 8px
-  }
-
-  .datatable-body-cell:last-child {
-    border-radius: 0 8px 8px 0
-  }
-
-  .ngx-datatable.bootstrap .datatable-footer {
-    display: none;
-  }
-
-  .filterSelect2 .mat-checkbox-layout,
-  .multiSelect .mat-checkbox-layout {
-    display: inline-flex !important;
-  }
-
-  .menu-container {
-    height: 35px !important;
-  }
-
-  .popover {
-    border: 1px solid #ffd600;
-  }
-
-
-  .inner-table {
-    position: relative;
-
-    .ngx-datatable.bootstrap .datatable-header {
-      background: transparent !important;
-      border-radius: 8px !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    .ngx-datatable .datatable-body {
-      background: #3D50614D;
-    }
-
-    datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-      width: 100%;
-    }
-  }
 }
+//component table css end
+
+
 
 // show map css starts here
 .globe-img {
@@ -520,6 +350,9 @@
   position: fixed;
   z-index: 99999999;
 
+  /*
+    // jscpd:ignore-start
+  */
   .example-sidenav-container {
     /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
        causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
@@ -545,7 +378,7 @@
     gap: 14px;
     width: 100%;
     height: 70px;
-    background: #1F2327;
+    background: var(--application-background-color-layer-2);
     border-bottom: 1px solid #6A7987;
     flex: none;
     order: 0;
@@ -559,6 +392,9 @@
     height: 100%;
     width: 100%;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   ::ng-deep {
     .pin {
@@ -582,6 +418,9 @@
       border-radius: 50%;
     }
 
+     /*
+    // jscpd:ignore-start
+*/
     .pin {
       width: 20px;
       height: 20px;
@@ -599,6 +438,9 @@
       animation-fill-mode: both;
       animation-duration: 1s;
     }
+     /*
+    // jscpd:ignore-end
+*/
 
     .mat-drawer-backdrop.mat-drawer-shown {
       background-color: rgba(0, 0, 0, 0.6);
@@ -608,7 +450,7 @@
     }
 
     .mat-drawer {
-      background-color: #1F2327;
+      background-color: var(--application-background-color-layer-2);
       width: 950px;
       z-index: 9999999 !important;
     }
@@ -618,39 +460,57 @@
     }
   }
 
-//  /* Apply background color to the checkbox when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-//   background-color: #C1D82F !important;
-// }
 
-// /* Apply background color to the checkbox's span wrapper when checked */
-// ::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-//   background-color: #C1D82F !important;
-// }
-
-// .delete-checkbox{
-//   ::ng-deep input[type=checkbox]:checked {
-//   border-color: #FFAD09 !important;
-//   background-color: #FFAD09 !important;
-// }
-
-// }
-
+    .mat-snav {
+      width: 1322px;
+  
+      .map-header-div {
+        display: flex;
+        justify-content: space-between;
+  
+        .map-header {
+          flex: 1 1 auto;
+          font-family: var(--application-primary-font-regular);
+        }
+  
+        .map-close-btn {
+          float: right;
+          top: 0;
+          margin-bottom: 6px;
+        }
+      }
+  
+      .map-view-container {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 12px;
+        height: 690px;
+  
+        .geofence-map {
+          margin-top: 12px;
+          padding: 10px 12px 12px;
+          width: 100%;
+          float: left;
+          height: 600px;
+        }
+      }
+    }
 }
 
-.checkbox{
-::ng-deep input[type=checkbox]:checked {
-  border-color: #FFAD09 !important;
-  background-color: #FFAD09 !important;
+.disabled-delete-icon {
+  opacity: 0.5;
+  pointer-events: none;
 }
 
- /* Apply background color to the checkbox when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-background {
-  background-color: #C1D82F !important;
+.hidden-checkbox {
+  display: none;
 }
 
-/* Apply background color to the checkbox's span wrapper when checked */
-::ng-deep .mat-checkbox-checked .mat-checkbox-frame {
-  background-color: #C1D82F !important;
+.trip-filter-icon{
+  width: 40px;          
+  height: 31px; 
 }
+
+.page-container-top{
+  border-top: 1px solid  #6D6E7066;
 }

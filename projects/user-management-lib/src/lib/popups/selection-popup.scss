@@ -15,10 +15,6 @@
         overflow: auto;
         height: 100%;
 
-        mat-checkbox {
-          width: 100%;
-        }
-
         &::-webkit-scrollbar {
           width: 8px;
         }
@@ -55,3 +51,31 @@
       padding: 0.5em;
     }
   }
+
+.color-w {
+  color: white;
+}
+
+.label-text {
+  margin-left: 8px;
+  font-family: var(--application-primary-font-bold);
+}
+
+.position {
+  display: flex;
+}
+
+.select-inner-div {
+  display: contents !important;
+}
+
+.checkbox-outer {
+  flex: 1 !important; 
+  overflow-x: hidden !important;
+  display: flex !important; 
+}
+
+.item-css {
+  overflow-x: hidden !important;
+  display: flex !important;
+}

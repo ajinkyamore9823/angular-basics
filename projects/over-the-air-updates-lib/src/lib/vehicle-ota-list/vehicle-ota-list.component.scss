@@ -117,7 +117,6 @@
 }
 .card-text {
     color: #546271;
-    // font-family: Roboto;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
@@ -132,7 +131,6 @@
     background-color: #3F51B5;
 
     color: #FFFFFF;
-    // font-family: Roboto;
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
@@ -286,10 +284,9 @@
     height: 35px;
     width: 130px;
     border-radius: 2px;
-    background-color: #3F51B5;
+    background-color: var(--primary-button-background);
 
-    color: #FFFFFF;
-    // font-family: Roboto;
+    color: var(--primary-button-text-color);
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0;
@@ -299,20 +296,20 @@
   }
 
 #button-white {
-    border: 1.5px solid #3F51B5;
+    border: 1.5px solid var(--primary-button-border-color);
     border-radius: 2px;
-    background-color: #FFFFFF;
+    background-color: var(--primary-button-background);
 
-    color: #3F51B5;
+    color: var(--primary-button-text-color);
 
 }
 #button-white:disabled {
 
-    border: 1.5px solid rgba(63, 81, 181, 0.3);
+    border: 1.5px solid var(--primary-disabled-border-color);
 
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: var(--primary-disabled-button-background);
 
-    color: rgba(63, 81, 181, 0.3);
+    color: var(--primary-disabled-text-color);
 
 }
 
@@ -331,8 +328,7 @@
 /// Vertical progress bar css
 
 .history-tl-container{
-    font-family: "Roboto",sans-serif;
-  // width:50%;
+  font-family:var(--application-primary-font-regular);
   margin:auto;
   display:block;
   position:relative;
@@ -374,7 +370,6 @@
 ul.tl li .item-title{
     height: 16px;
     color: #546271;
-//    font-family: Roboto;
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
@@ -391,4 +386,55 @@ ul.tl li .timestamp{
     left: -50%;
     text-align: right;
     font-size: 12px;
+}
+.mr-10 {
+    margin-right: 10px;
+}
+.list-view {
+    margin-left: 20px; margin-right: 10px;
+}
+.list-img{
+    width: 20px; cursor: not-allowed;
+}
+.m-10 {
+    margin: 0px 10px;
+}
+.tile-img{
+    width: 20px; cursor: pointer;
+}
+.car-img  {
+    width: 100%;
+}
+.current {
+    width: 52%; display: flex; flex-direction: column;
+}
+.available {
+    width: 48%; display: flex; flex-direction: column;
+}
+.line-ht {
+    line-height:10px;
+}
+.close-popup {
+    color: #DE350B; font-size: 12px; cursor: pointer;
+}
+.wd-50 {
+    width: 50%
+}
+.location-outer {
+    width: 50%; font-weight: 500;; text-align: end;
+}
+.span-loc {
+    font-size: 22px; cursor: pointer; color: #1A237E;
+}
+.flex-1 {
+    flex: 1
+}
+.software-details{
+    padding: 12px; background-color: #ffffff; width: 100%; min-height: 257px;
+}
+.span-class{
+    color: #546271;  font-size: 14px;font-weight: 500;
+}
+.btn-outer {
+    width: 50%; display: flex; justify-content: center; align-items: center;
 }

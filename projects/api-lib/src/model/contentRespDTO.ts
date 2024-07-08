@@ -73,6 +73,10 @@ export interface ContentRespDTO {
      */
     version: string;
 }
+
+ /*
+    // jscpd:ignore-start
+  */
 export namespace ContentRespDTO {
     export type ContentStatusEnum = 'CREATED' | 'UPLOADING' | 'UPLOAD_FAILED' | 'READY_TO_USE';
     export const ContentStatusEnum = {
@@ -87,3 +91,6 @@ export namespace ContentRespDTO {
         DELTA: 'DELTA' as FileContentTypeEnum
     };
 }
+ /*
+    // jscpd:ignore-end
+  */

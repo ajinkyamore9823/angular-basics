@@ -1,41 +1,73 @@
 <base-layout pageTitle="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT' |translate}}" breadcrumb="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT > NEW_ROLE' |translate}}">
-  <div class="container-fluid py-4 px-5" style="padding-right: 24px !important;">
+  <div class="container-fluid px-5 pr-24">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
-        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;">
-          <div class="p-2"></div>
-          <div class="w-100">
-            <label for="role_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';" >{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_NAME' | translate}}<span style="color: red;">*</span></label>
+        <div class="form-group form-flat error-block">
+          <div class="col-md-6 form-padding">
+            <label for="role_name" class="new-role-text role-name-label">{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_NAME' | translate}} <span
+                class="astriks-color">*</span></label>
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
               formControlName="roleInput" placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.ENTER_NEW_ROLE' | translate }}" id="role_name" class="form-control"
               type="text" autocomplete="off">
-            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="newRoleError">
+            <small class="form-text text-danger font-12" *ngIf="newRoleError">
               {{ 'ROLE_MANAGEMENT.EDIT_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
             </small>
-            <small style="font-size: 12px;" class="form-text text-danger" *ngIf="roleExistsError">
+            <small class="form-text text-danger font-12" *ngIf="roleExistsError">
               {{ 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_NAME_EXISTS' | translate }}
             </small>
-            &nbsp;<small style="font-size: 12px;" class="form-text text-danger"
+            &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
               {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg | translate}}
             </small>
           </div>
+
+          <div class="col-md-6 form-padding dashboard-drop-down-class">
+            <label for="selectedDashboardForm" class="new-role-text-2 font-14">
+              Select Dashboard <span class="astriks-color">*</span>
+            </label>
+            <mat-form-field class="filter-dropdown-form-field role-based-dashboard-dropdown" [floatLabel]="'never'"
+              [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
+              <mat-label class="material-select-placeholder">Select Dashboard</mat-label>
+              <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm"
+                id="selectedDashboardForm" (selectionChange)="onDashboardSelect($event)"
+                panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
+
+                <mat-option *ngFor="let menu of dashboardListScreens" [value]="menu" class="role-options-class">
+                  <div class="filter-dropdown-options">
+                    <div class="option-name-class">
+                      <span *ngIf="menu === selectedDashboard">
+                        <img src="assets/img/trip_selected_driver.png" alt="">
+                      </span>
+                      {{menu.menuName}}
+                    </div>
+                  </div>
+                </mat-option>
+              </mat-select>
+              <img *ngIf="!singleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+              <img *ngIf="singleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+            </mat-form-field>
+            <small class="form-text text-danger font-12"
+              *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
+              {{
+              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
+            </small>
+            &nbsp;
+          </div>
+
         </div>
         <div class="ribbon-wrapper my-4">
-          <div style="max-width: 60%;flex: 1;margin: auto;color: #DADDE0; font-family: 'Helvetica Neue Bold'; font-size: 16px;">
+          <div class="assign-pri">
             {{'ROLE_MANAGEMENT.CREATE_ROLE.ASSIGN_PRIVILAGES' | translate}}
           </div>
         </div>
-        <div class="form-group form-flat" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 1em 1em 2em 1em;">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" style="margin-top: 1em;visibility: hidden;">
-          <div class="p-2"></div>
+        <div class="form-group form-flat duplicate-block">
           <div class="w-100">
-            <label for="first_name" class="new-role-text" style="font-size: 14px;font-family: 'Helvetica Neue';">{{'ROLE_MANAGEMENT.CREATE_ROLE.DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES' | translate}}
+            <label for="first_name" class="new-role-text role-name-label">{{'ROLE_MANAGEMENT.CREATE_ROLE.DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES' | translate}}
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
-              <input formControlName="selectedRoleInput" id="password_input" style="border-right: none;" class="form-control" type="text" placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.EXISTING_ROLES' | translate }}" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
+              <input formControlName="selectedRoleInput" id="password_input" class="form-control br-none" type="text"
+                placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.EXISTING_ROLES' | translate }}" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -52,21 +84,19 @@
     <div class="p-2"></div>
 
     <div class="my-2 alt-content">
-      <div style="border-bottom: 1px solid #7B7B7B;">
-        <div class="" id="rolemgmtTab" style="max-width: 60%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;">
+      <div class="br-b">
+        <div class="error-block role-padding-b-2" id="rolemgmtTab">
           <app-scrollabel-tabs [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"></app-scrollabel-tabs>
         </div>
       </div>
       <div>
-        <div class="privilages-options"
-          style="width: 100%;flex: 1;margin: 0 auto;padding: 2em 1em 1em 1em;height: 50vh;overflow-y: auto;overflow-x: hidden;">
-          <div style="width: 60%; margin: 0 auto; padding: 0 2em;">
-            <div *ngFor="let item of privilegesOptions[tab]" style="margin-bottom: 1em;">
+        <div class="privilages-options new-screen">
+          <div class="new-inner-div">
+            <div class="mb-1" *ngFor="let item of privilegesOptions[tab]">
               <mat-checkbox [(ngModel)]="item.enabled">
                 <div>
-                  <div style="font-family: 'Helvetica Neue Bold'; font-size: 16px;">{{ item.authorityName | titlecase }}</div>
-                  <div style="font-size: 14px;line-height: 16px;white-space: pre-wrap;font-weight: 400;font-family: 'Helvetica Neue';">
-                    {{ item.description }}</div>
+                  <div class="font-16">{{ item.authorityName | titlecase }}</div>
+                  <div class="desc-css">{{ item.description }}</div>
                 </div>
               </mat-checkbox>
             </div>

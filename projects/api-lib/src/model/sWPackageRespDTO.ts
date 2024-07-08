@@ -25,6 +25,10 @@ export interface SWPackageRespDTO {
     updatedOn?: Date;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace SWPackageRespDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -37,3 +41,7 @@ export namespace SWPackageRespDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */
+

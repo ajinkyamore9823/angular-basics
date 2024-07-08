@@ -4,7 +4,7 @@ label,
 h3,
 button,
 span {
-  font-family: "Work Sans" !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 .tabs-container {
@@ -12,7 +12,7 @@ span {
 }
 
 .active-feature {
-  background-color: #c1d82f !important;
+  background-color: var(--application-primary-color) !important;
 
   max-width: 25%;
   display: flex;
@@ -37,7 +37,7 @@ span {
 }
 
 .feature-slot {
-  background-color: #232f37;
+  background-color: var(--application-background-color-layer-3);
   cursor: pointer;
   max-width: 25%;
   display: flex;
@@ -61,4 +61,7 @@ span {
 .img-resize {
   width: 45px !important;
   height: 45px !important;
+}
+.custom {
+  cursor:default;
 }

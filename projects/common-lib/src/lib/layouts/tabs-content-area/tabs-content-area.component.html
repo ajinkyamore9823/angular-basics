@@ -1,25 +1,20 @@
 <div class="setPostnWdt">
 
-   <div style="position: sticky;top: 0px;background-color: #1f2327;z-index: 10000;" [ngStyle]="">
-    <div *ngIf="!mainContentOptions.refreshBtn; else showRefresh;" class="commonStyle"  >
-      <!-- style="position: absolute;top: 8px;right: 0;z-index: 10000;"> -->
+  <div class="sticky-tab-tca">
+    <div *ngIf="!mainContentOptions.refreshBtn; else showRefresh;" class="commonStyle">
       <ng-container *hasPermission="getCreatePermissionAuthority()">
-        <app-button *ngIf="mainContentOptions.createBtn" class="mrgnRyt" style="margin-top: 10px; margin-bottom: 10px;"
-        [ngStyle]="{'margin-right': mainContentOptions.cancleBtn ? '10px' : '0px' }"
-        (click)="onCreateClicked()">
-        {{ mainContentOptions.createBtn | translate}} </app-button>
+        <app-button *ngIf="mainContentOptions.createBtn" [minimumWidth]="mainContentOptions?.createBtnMinWidth" class="mrgnRyt app-btn-cls"
+          [ngStyle]="{'margin-right': mainContentOptions.cancleBtn ? '10px' : '0px' }" (click)="onCreateClicked()">
+          {{ mainContentOptions.createBtn | translate }}</app-button>
       </ng-container>
       <ng-container *hasPermission="getCancelPermissionAuthority()">
-      <app-button *ngIf="mainContentOptions.cancleBtn" class="forOverRideStyle" (click)="onEditClicked()" style="margin-top: 10px; margin-bottom: 10px;">{{ mainContentOptions.cancleBtn | translate }}
-      </app-button>
+        <app-button *ngIf="mainContentOptions.cancleBtn" [minimumWidth]="mainContentOptions?.cancelBtnMinWidth" class="forOverRideStyle app-btn-cls"
+          (click)="onEditClicked()">{{ mainContentOptions.cancleBtn | translate }}
+        </app-button>
       </ng-container>
     </div>
 
     <ng-template #showRefresh>
-      <!-- <div style="position: absolute;right: 0;z-index: 10000; top: 1em;">
-        <img style="height: 24px;width: 24px;margin: 0 1em;cursor: pointer;" (click)="mainContentOptions.onRefreshBtn()"
-          src="assets/img/reset-icon.svg" alt="Reset Icon" />
-      </div> -->
     </ng-template>
 
   </div>

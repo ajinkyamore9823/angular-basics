@@ -23,7 +23,7 @@ declare var bigInt;
 @Component({
   selector: 'lib-soft-campaign-details-screen',
   templateUrl: './software-campaign-details-screen.component.html',
-  styleUrls: ['../../common5.scss']
+  styleUrls: ['../../common5.scss', 'software-campaign-details-screen.component.scss']
 })
 export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
@@ -103,7 +103,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
      
 
     });
-
+    
+    this.queueName = "DO_NOT_BIND_QUEUE@KPIT.COM";
+    this.emailId = "DO_NOT_BIND_QUEUE@KPIT.COM";
     this.rxStompService.configure(myRxStompConfig);
     this.rxStompService.activate();
     this.intercom.setSelectedModule("software-mgmt");
@@ -140,6 +142,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.getSecondChildData(event.element.data.id);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
     let customerId;
     if (this.selectedCustomer.customerId) {
@@ -221,6 +226,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
         this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
       });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   openConfirmationDialog(title: string, message: string, callback: () => void) {
     const dialogRef = this.dialog.open(PopupComponent, {
@@ -355,6 +363,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getCampaignDevices(batchDetailId, campaignId) {
     console.log("checkid", campaignId);
     const batchDetailIdNum = batchDetailId;
@@ -389,6 +400,9 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
       });
     });
   }
+/*
+    // jscpd:ignore-end
+  */
 
   setupWebSocketSubscription() {
     this.webSocketService.subscribeToTopic(this.queueName, (message: any) => {

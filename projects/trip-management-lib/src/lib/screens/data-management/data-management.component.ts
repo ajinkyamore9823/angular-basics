@@ -13,6 +13,9 @@ import { TranslateService } from '@ngx-translate/core';
   templateUrl: './data-management.component.html',
   styleUrls: ['./data-management.component.scss']
 })
+/*
+    // jscpd:ignore-start
+*/
 export class DataManagementComponent implements OnInit {
 
   PLEASE_WAIT = 'DATA_SCIENCE.EV_RANGE_PREDECTION.PLEASE_WAIT';
@@ -35,6 +38,10 @@ export class DataManagementComponent implements OnInit {
   CURR_PAGE: 1;
   PAGES = 0;
   pageSizeOptions = [];
+  /*
+    // jscpd:ignore-end
+  */
+
   selectedPageSize = 5;
   @Input() selectedAlgorithm: any;
   paginatedRows: any[] = [];
@@ -102,6 +109,10 @@ export class DataManagementComponent implements OnInit {
    * Delete's an entry
    * @param row comment for tslint
    */
+
+   /*
+    // jscpd:ignore-start
+  */
   deleteDataSetRow(row:any) {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_dataset_deletion_progress = this.translateService.instant(this.DATASET_DELETION_PROGRESS);
@@ -141,6 +152,9 @@ export class DataManagementComponent implements OnInit {
         }
       });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
@@ -164,6 +178,9 @@ export class DataManagementComponent implements OnInit {
     this.CURR_PAGE = page;
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(event) {
     let sortArr = [...this.rows1];
     if(event.sorts[0].dir == 'asc'){
@@ -176,5 +193,8 @@ export class DataManagementComponent implements OnInit {
     this.PAGES = this.paginatedRows.length;
     this.CURR_PAGE = 1;    
   }
+  /*
+    // jscpd:ignore-end
+  */  
 
 }

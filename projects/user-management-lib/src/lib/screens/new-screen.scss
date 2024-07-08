@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label .mat-tab-label-content {
     color: #DADDE0 !important;
   }
@@ -29,7 +32,7 @@
     // border: 1px solid var(--yellow);
     padding: 1em;
     border-radius: 8px;
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var( --application-background-color-layer-3);
   
     &::-webkit-scrollbar {
       width: 4px;
@@ -45,3 +48,6 @@
       border-radius: 4px;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */

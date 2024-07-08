@@ -9,7 +9,7 @@ import { IntercomService, TOASTER_TYPES } from 'common-lib';
 @Component({
   selector: 'lib-join-program-popup',
   templateUrl: './join-program-popup.component.html',
-  styleUrls: ['./join-program-popup.component.css']
+  styleUrls: ['./join-program-popup.component.scss']
 })
 export class JoinProgramPopupComponent implements OnInit {
 

@@ -27,7 +27,6 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { DashboardPlannedTripComponent } from './screens/dashboard-planned-trip/dashboard-planned-trip.component';
-import { TripAssignDriverComponent } from './screens/trip-assign-driver/trip-assign-driver.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-trip-planning.component';
@@ -40,6 +39,9 @@ import { DeleteRouteConfirmationComponent } from './components/delete-route-conf
 import { TripDeleteSuccessComponent } from './components/trip-delete-success/trip-delete-success.component';
 import { AssignVehiclesConfirmationComponent } from './components/assign-vehicles-confirmation/assign-vehicles-confirmation.component';
 import { MatMenuModule } from '@angular/material/menu';
+import { ChangeDriverConfirmationComponent } from './components/change-driver-confirmation/change-driver-confirmation.component';
+import { ChangeDriverSuccessComponent } from './components/change-driver-success/change-driver-success.component';
+import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
@@ -53,7 +55,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     TripPlanningLibComponent,
     TripPlanningComponent, 
     DashboardPlannedTripComponent, 
-    TripAssignDriverComponent, 
     TripSuccessPopupComponent,
     EditTripPlanningComponent,
     EditTripDetailsComponent,
@@ -61,7 +62,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     EditConfirmationPopupComponent,
     DeleteRouteConfirmationComponent,
     TripDeleteSuccessComponent,
-    AssignVehiclesConfirmationComponent
+    AssignVehiclesConfirmationComponent,
+    ChangeDriverConfirmationComponent,
+    ChangeDriverSuccessComponent,
+    ComponentsForReferenceComponent
   ],
   imports: [
     TranslateModule.forRoot({

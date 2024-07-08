@@ -700,9 +700,11 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
     if (indexOfDriver !== -1) {
       this.selectedVinsAndDriver.splice(indexOfDriver, 1);
+      // when user deselect vehicle / deslect checbox
+      // this.deselectVehicle();
     } else {
-      this.selectedVinsAndDriver.push({ 
-        vin: item.vin, 
+      this.selectedVinsAndDriver.push({
+        vin: item.vin,
         driverId: item.driverId,
         vehicleName: item.make + " " + item.model,
         registrationNumber: item.registrationNumber,
@@ -870,18 +872,19 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
   AddMarkers(element, locationType) {
     let markerColor = 'Blue';
-
+    let markerClass='active-marker';
     if (locationType === 'Stop') {
-        markerColor = 'Red'; 
+        markerColor = 'Red';
+        markerClass='red-marker'; 
     }
 
     let marker = new Atlas.HtmlMarker({
         position: [element.position.lon, element.position.lat],
-        htmlContent: `<div><div class='pin' style="background:${markerColor}"></div><div class='pulse'></div></div>`,
+        htmlContent: `<div><div class='pin ${markerClass}'></div><div class='pulse'></div></div>`,
         pixelOffset: [5, -18],
         draggable: false,
         popup: new Atlas.Popup({
-            content: `<div style="font-family:Work Sans;padding:10px;background:black;color:white;border-radius:5px;font-size: 16px;">${locationType} : ${element.name} </div>`,
+            content: `<div class="atlas-popup">${locationType} : ${element.name} </div>`,
             pixelOffset: [0, -30]
         }),
     });
@@ -1132,6 +1135,15 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
         }
       });
     
+  }
+
+  deselectVehicle() {
+    this.assignedVehicles = [];
+    this.assignedVins = [];
+    this.assignedVehicles = [...this.selectedVinsAndDriver];
+    this.assignedVins = this.assignedVehicles.map(ele => ele.vin);
+    this.rows = [...this.rows];
+    this.changeDetectorRef.detectChanges();
   }
 
   isAssignBtnDisabled() {

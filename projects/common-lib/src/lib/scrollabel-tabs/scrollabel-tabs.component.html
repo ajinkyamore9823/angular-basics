@@ -1,17 +1,20 @@
 <section class="tabs-container" [class.simple]="!showBtn">
-  <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">&lsaquo;</span>
+  <span *ngIf="showBtn" class="change-btn prev" (click)="scrollTab(-1)" [class.hide]="atStart">
+    <span class="arr-m-b-4">&lsaquo;</span>
+  </span>
 
   <ul class="tabs" [ngStyle]="{'transform': abc | translate }">
-    <li class="tab" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
-      style="font-family: 'Helvetica Neue Medium' !important;"  (click)="changeTab();changeSftCampBtn();changeSaveTab()">
-      <div style="font-size: 16px;
-      padding: 0.5em 2em;font-family: 'Helvetica Neue Medium' !important;color: #BBBDC0">
-        {{ tab | translate }}
+    <li class="tab li-font" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
+     (click)="changeTab();changeSftCampBtn();changeSaveTab()">
+      <div class="tab-class" >
+        {{ tab | translate}}
       </div>
     </li>
   </ul>
 
-  <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">&rsaquo;</span>
+  <span *ngIf="showBtn" class="change-btn next" [class.hide]="atEnd" (click)="scrollTab(1)">
+    <span class="arr-m-b-4">&rsaquo;</span>
+  </span>
 </section>
 
 <!-- <div class="stepper-container" [class.simple]="!showBtn">

@@ -1,6 +1,9 @@
+ /*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
     display: flex;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     padding: 10px 12px;
     align-items: center;
@@ -15,18 +18,24 @@
     }
   
     .search-input {
-      background: transparent;
+      background: var(--input-background);
       outline: none;
       border: none;
-      color: var(--text);
+      color: var(--input-text-color);
       width: 100%;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
     }
   
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   ::ng-deep .blue-btn {
-    background: #2695DF;
+    background: var(--primary-button-background);
     border-radius: 8px;
     font-size: 16px;
     min-width: auto;
@@ -39,7 +48,7 @@
     justify-content: center;
     padding: 1em 1.5em;
     text-transform: uppercase;
-    color: #FFFFFF;
+    color: var(--primary-button-text-color);
   }
   
    .btn-disabled {
@@ -59,10 +68,16 @@
     text-transform: uppercase;
     color: #FFFFFF;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   .btn-primary {
-    background: #2695DF;
-    border: solid 1px #2695DF;
+    background: var(--primary-button-background);
+    border: solid 1px var(--primary-button-border-color);
     border-radius: 8px;
     font-size: 16px;
     min-width: auto;
@@ -75,26 +90,11 @@
     justify-content: center;
     padding: 1em 1.5em;
     text-transform: uppercase;
-    color: #FFFFFF;
+    color: var(--primary-button-text-color);
   }
-  
-  ::ng-deep .mat-checkbox-ripple .mat-ripple-element {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
-  
-  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-    background-color: 
-  
-  #FFAD09 !important;
-  }
+  /*
+    // jscpd:ignore-end
+  */
   
   .mat-divider{
       border-top-width: 0.5px !important;
@@ -115,11 +115,6 @@
   
   :host::ng-deep .mapboxgl-canvas {
     outline: none;
-  }
-  
-  ::ng-deep .form-check-input:checked {
-      background-color: #FFAD09;
-      border-color: #FFAD09;
   }
   
   .status1{

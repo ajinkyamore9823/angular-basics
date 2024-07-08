@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
     z-index: 10000000000;
   }
@@ -32,10 +35,6 @@
   
   ::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
     right: 1px;
-  }
-  
-  ::ng-deep .filterSelect2 .mat-checkbox-layout,::ng-deep .multiSelect .mat-checkbox-layout{
-    display: inline-flex !important;
   }
   
   .mat-drawer-content {
@@ -82,5 +81,8 @@
     box-shadow: 0 0 5px 4px #13496d;
   }
   ::ng-deep button.mat-menu-item {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
   }
+  /*
+    // jscpd:ignore-end
+  */

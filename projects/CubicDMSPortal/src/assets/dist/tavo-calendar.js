@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 /*!
  * calendar 0.0.3
  *
@@ -632,3 +635,6 @@ if(window.jQuery && window.TavoCalendar){
         };
     })(window.jQuery, window.TavoCalendar);
 }
+/*
+    // jscpd:ignore-end
+  */

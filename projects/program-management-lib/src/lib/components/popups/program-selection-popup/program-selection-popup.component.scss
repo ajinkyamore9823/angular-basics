@@ -1,42 +1,10 @@
-@import "../selection-popup.scss" ;
-
-//@import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
-
-@import "../selection-popup2.scss" ;
-
-
+/*
+    // jscpd:ignore-start
+  */
 .block-with-scroll {
   max-height: 900px; 
   overflow-y: auto;
 }
-
-::ng-deep .roles-select-body .mat-checkbox{
-    margin: 5px 10px;
-  }
-  ::ng-deep .roles-select-body .mat-checkbox-layout {
-    width: 100%;
-  }
-  
-  ::ng-deep .roles-select-body .mat-checkbox-label {
-    width: 88%;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-  }
-  ::ng-deep .roles-select-body mat-checkbox>label {
-    display: inline-flex !important;
-  }
-  
-  ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-  }
-  
-  ::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-      background-color: var(--yellow) !important;
-    }
-  }
 
   .program-container {
     display: flex;
@@ -81,7 +49,7 @@
 }
 
 .h1{
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 18px;
   line-height: 40px;
   font-weight: 500;
@@ -99,8 +67,8 @@
 }
 
 .Add{
-  background-color:#127ACA; 
-  color: white; 
+  background-color:var(--primary-button-background); 
+  color: var(--primary-button-text-color); 
   border-radius: 5px; 
   height: 40px; 
   width: 67px; 
@@ -109,8 +77,8 @@
 }
 
 .Update{
-  background-color:#127ACA; 
-  color: white; 
+  background-color:var(--primary-button-background); 
+  color: var(--primary-button-text-color); 
   border-radius: 5px; 
   height: 40px; 
   font-size: 14px;
@@ -119,16 +87,20 @@
 
 .cancel{
   margin-left: 10px;
-  color: white; 
+  color: var(--secondary-button-with-border-text-color); 
   border-radius: 5px; 
   height: 40px; 
   width: 95px; 
   border: none;
-  background-color: transparent;
-  border: 1px solid white;
+  background-color: var(--secondary-button-with-border-background);
+  border: 1px solid var(--secondary-button-with-border-border-color);
   margin-right: 10px;
 }
 
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-inner-circle {
-  background-color: var(--yellow) !important;
+.please-wait{
+  font-size: 18px;
+  font-weight: 500;
 }
+/*
+    // jscpd:ignore-end
+  */

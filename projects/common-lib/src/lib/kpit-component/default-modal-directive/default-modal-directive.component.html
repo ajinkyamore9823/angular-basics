@@ -4,17 +4,14 @@
       <img class="close-icon" src="assets/img/modal/cross.svg" alt="close" (click)="onButtonClick('Cancel Pressed')">
     </div>
     <div class="col-md-6 common-modal-icon mt-4">
-      <img *ngIf="icon==='success'" src="assets/img/modal/deactivate_account.svg" alt="success"
-        style="max-width: 100%;">
-      <img *ngIf="icon==='warning'" src="assets/img/modal/deactivate_account.svg" alt="warning"
-        style="max-width: 100%;">
-      <img *ngIf="icon==='error'" src="assets/img/modal/deactivate_account.svg" alt="error" style="max-width: 100%;">
-      <img *ngIf="icon==='info'" src="assets/img/modal/deactivate_account.svg" alt="info" style="max-width: 100%;">
-      <img *ngIf="icon==='activate'" src="assets/img/modal/activate_account.svg" alt="activate" style="max-width: 100%;">
-      <img *ngIf="icon==='deactivate'" src="assets/img/modal/deactivate_account.svg" alt="deactivate"
-        style="max-width: 100%;">
-      <img *ngIf="icon==='delete'" src="assets/img/modal/delete_account.svg" alt="delete" style="max-width: 100%;">
-      <img *ngIf="icon==='changeRole'" src="assets/img/modal/change_role.svg" alt="changeRole" style="max-width: 100%;">
+      <img class="img-1" *ngIf="icon==='success'" src="assets/img/modal/deactivate_account.svg" alt="success">
+      <img class="img-1" *ngIf="icon==='warning'" src="assets/img/modal/deactivate_account.svg" alt="warning">
+      <img class="img-1" *ngIf="icon==='error'" src="assets/img/modal/deactivate_account.svg" alt="error">
+      <img class="img-1" *ngIf="icon==='info'" src="assets/img/modal/deactivate_account.svg" alt="info" >
+      <img class="img-1" *ngIf="icon==='activate'" src="assets/img/modal/activate_account.svg" alt="activate">
+      <img  class="img-1" *ngIf="icon==='deactivate'" src="assets/img/modal/deactivate_account.svg" alt="deactivate">
+      <img class="img-1" *ngIf="icon==='delete'" src="assets/img/modal/delete_account.svg" alt="delete">
+      <img *ngIf="icon==='changeRole'" src="assets/img/modal/change_role.svg" alt="changeRole" >
     </div>
     <div class="col-md-6 common-modal-content justify-content-center align-self-center">
       <div class="common-modal-header">

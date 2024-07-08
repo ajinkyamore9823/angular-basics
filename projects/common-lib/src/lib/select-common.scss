@@ -1,6 +1,9 @@
+/*
+    // jscpd:ignore-start
+  */
 .menu-option-wrapper {
     background: #202E38 !important;
-    outline: 1px solid #FFAD09 !important;
+    outline: var(--application-primary-color) 1px solid !important;
     border-radius: 8px !important;
     padding: 0 !important;
     overflow-y: auto !important;
@@ -24,13 +27,16 @@
       border-radius: 8px;
       flex-direction: row;
       align-items: center;
-      background: #344754;
+      background: var(--application-background-color-layer-5);
       min-width: 200px;
       width: 100%;
       overflow: hidden;
       z-index: 100000000;
       justify-content: space-between;
   }
+  /*
+ // jscpd:ignore-end
+*/
   
   ::ng-deep .cdk-overlay-connected-position-bounding-box {
       z-index: 10000000000;

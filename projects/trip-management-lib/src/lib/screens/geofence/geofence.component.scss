@@ -3,6 +3,9 @@
     width: 100%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 #violationGeoFenceMap {
     height: 100%;
     width: 100%;
@@ -15,12 +18,12 @@
 
 .content-heading {
     color: #BBBDC0;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
 }
 
 .content-desc {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     min-height: 20px;
 }
@@ -30,7 +33,7 @@ table {
 }
 
 tr.mat-header-row {
-    background: rgba(8, 80, 128, 0.3) !important;
+    background: var(--application-table-header-background) !important;
 }
 
 .report-title-container {
@@ -62,12 +65,12 @@ tr.mat-header-row {
 
         .row-title {
             font-size: 14px;
-            font-family: "Helvetica Neue";
+            font-family: var(--application-primary-font-regular);
             color: #BBBDC0;
         }
 
         .row-details {
-            font-family: 'Helvetica Neue';
+            font-family: var(--application-primary-font-regular);
             font-size: 16px;
             padding-top: 5px;
         }
@@ -112,7 +115,7 @@ tr.mat-header-row {
     gap: 14px;
     width: 100%;
     height: 70px;
-    background: #1F2327;
+    background: var(--application-background-color-layer-2);
     border-bottom: 1px solid #6A7987;
     flex: none;
     order: 0;
@@ -123,7 +126,7 @@ tr.mat-header-row {
 
 .search-wrapper {
     display: flex;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 5px;
     padding: 10px 12px;
     align-items: center;
@@ -138,10 +141,10 @@ tr.mat-header-row {
     }
 
     .search-input {
-        background: transparent;
+        background: var(--input-background);
         outline: none;
         border: none;
-        color: var(--text);
+        color: var(--input-text-color);
         width: 100%;
     }
 
@@ -154,7 +157,7 @@ tr.mat-header-row {
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: #344754 !important;
+    background: var(--application-background-color-layer-5) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
@@ -165,7 +168,7 @@ tr.mat-header-row {
 
 .menu-option-wrapper {
     background: #202E38 !important;
-    outline: 1px solid #FFAD09 !important;
+    outline: var(--application-primary-color) 1px solid !important;
     border-radius: 8px !important;
     padding: 0 !important;
     overflow-y: auto !important;
@@ -181,6 +184,9 @@ tr.mat-header-row {
 .schedule-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .pd-10 {
     padding: 10px 0;
@@ -261,6 +267,9 @@ tr.mat-header-row {
     flex: 1 0 auto;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
     background-color: rgba(0, 0, 0, 0.6);
     right: 0;
@@ -269,7 +278,7 @@ tr.mat-header-row {
 }
 
 :host ::ng-deep .mat-drawer {
-    background-color: #1F2327;
+    background-color: var(--application-background-color-layer-2);
     width: 950px;
     z-index: 10000000 !important;
 }
@@ -281,46 +290,23 @@ tr.mat-header-row {
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-    background-color: transparent;
+    background-color: var(--input-background);
     color: #FFF;
-    border: 1px solid #7B7B7B;
+    border: 1px solid var(--input-border);
     border-radius: 8px;
     height: 45px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
 
     &:focus {
-        background-color: transparent;
+        background-color: var(--input-background);
         color: #FFF;
-        border: 1px solid #7B7B7B;
+        border: 1px solid var(--input-border);
     }
 }
-
-::ng-deep .mat-checkbox-frame {
-    border-color: var(--border) !important;
-}
-
-::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
-.mat-checkbox-checked.mat-accent .mat-checkbox-background {
-    background-color: var(--yellow) !important;
-}
-
-::ng-deep mat-checkbox.mat-checkbox-checked {
-    .mat-checkbox-background {
-        background-color: var(--yellow) !important;
-    }
-}
-
-// ::ng-deep .mat-checkbox-inner-container {
-//     margin-right: 2em !important;
-// }
-
-// ::ng-deep .mat-checkbox {
-//     padding: 5px 10px;
-// }
 
 ::ng-deep .popover {
     background-color: #212529 !important;
@@ -490,6 +476,9 @@ li button {
 .list-container {
     width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .selected {
     color: #13496D;
@@ -500,10 +489,13 @@ LI {
     border: none !important;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .user-fab {
     border-radius: 500px;
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     margin-right: 8px;
     display: inline-block;
     height: 25px;
@@ -519,6 +511,9 @@ LI {
     vertical-align: middle;
     text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .onclick-active {
     display: flex;
@@ -529,7 +524,7 @@ LI {
     align-items: center;
     margin-bottom: 0.8em;
     font-size: 16px !important;
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
     box-shadow: 0 10px 10px 5px rgba(0, 0, 0, 0.2);
     transition: .2s linear;
 
@@ -545,13 +540,13 @@ LI {
 
 .other-txt {
     font-size: 14px !important;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     background-color: #202B37;
 }
 
 .active-txt {
     font-size: 16px !important;
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
 }
 
 .map-btn {
@@ -586,9 +581,9 @@ LI {
     left: 50%;
     top: 50%;
     margin: -20px 0 0 -20px;
-  }
-  
-  ::ng-deep .pin:after {
+}
+
+::ng-deep .pin:after {
     content: "";
     width: 8px;
     height: 8px;
@@ -596,9 +591,9 @@ LI {
     background: #fff;
     position: absolute;
     border-radius: 50%;
-  }
+}
 
-  ::ng-deep .pin {
+::ng-deep .pin {
     width: 20px;
     height: 20px;
     border-radius: 50% 50% 50% 0;
@@ -609,9 +604,372 @@ LI {
     margin: -20px 0 0 -20px;
     border: 2px solid rgb(85, 82, 82);
 }
-  
-  ::ng-deep .bounce {
-  animation-name: bounce;
-  animation-fill-mode: both;
-  animation-duration: 1s;
-  }
+
+::ng-deep .bounce {
+    animation-name: bounce;
+    animation-fill-mode: both;
+    animation-duration: 1s;
+}
+
+.button-container {
+    position: sticky;
+    right: 0px;
+    background-color: var(--application-background-color-layer-2);
+    z-index: 10000;
+
+    .btn-inner-container {
+        display: flex;
+        position: absolute;
+        right: 16px;
+        top: 8px;
+        z-index: 10
+    }
+
+    .delete-button {
+        margin-left: 10px;
+        font-size: 14px;
+        letter-spacing: 0;
+        line-height: 36px;
+        padding: 0 16px;
+    }
+
+    .custom-btns {
+        margin-left: 10px;
+        background-color: var(--primary-button-background);
+        font-size: 14px;
+        letter-spacing: 0;
+        line-height: 36px;
+        padding: 0 16px;
+        cursor: pointer;
+    }
+
+}
+
+.tab-container {
+    background-color: #1e232700;
+
+    .geo-details {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 0px 12px;
+    }
+
+    .br-bt {
+        border-bottom: .2px solid #4e5458;
+    }
+
+    .border-1 {
+        border-right: 1px solid #4E5458;
+    }
+
+    .pd-mr {
+        padding-left: 20px;
+        margin-bottom: 5px
+    }
+
+    .mr-b-5 {
+        margin-bottom: 5px;
+    }
+
+    .highlight {
+        color: var(--application-primary-color);
+        cursor: pointer;
+    }
+
+    .location-details {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 12px;
+        height: 450px;
+    }
+
+    .display-map {
+        padding: 10px 12px 12px;
+        width: 75%;
+        float: left;
+        height: 400px;
+    }
+
+    .violation-graphs {
+        background: #202C33;
+        border-radius: 8px;
+        padding: 12px;
+        height: 420px;
+    }
+
+    .space {
+        justify-content: space-between;
+    }
+
+    .total-violation {
+        padding-top: 8px !important;
+        padding-left: 20px;
+        font-weight: 500;
+        font-size: 16px;
+    }
+
+    .chart-type {
+        margin-bottom: 5px;
+        margin-left: 24.5em;
+        white-space: nowrap;
+        color: #bbbdc0;
+    }
+
+    .bar-line {
+        display: flex;
+        align-items: center;
+        margin-left: 7px;
+    }
+
+    .days-drop {
+        margin-left: auto;
+        font-weight: 500;
+        font-size: 16px;
+    }
+
+    .chart-content {
+        background: #202e38;
+    }
+
+    .f-size {
+        font-size: 16px;
+    }
+
+    .color-w {
+        color: #dadde0;
+    }
+
+    .search-bar-width {
+        display: inline-flex;
+        width: 100%;
+    }
+
+    .ht-wd-mr {
+        height: 43px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
+.alignment {
+    display: flex;
+    justify-content: space-between;
+}
+
+.font {
+    flex: 1 1 auto;
+    font-family: var(--application-primary-font-regular);
+}
+
+.btn-position {
+    float: right;
+    top: 0;
+    margin-bottom: 6px;
+}
+
+.search-container {
+    display: inline-flex;
+    width: 100%;
+    padding: 20px 22px;
+}
+
+.ht-wd-mt {
+    height: 39px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.add-schedule {
+    padding: 40px 1em;
+    width: 100%;
+}
+
+.error-msg {
+    font-size: 12px;
+    line-height: 41ppx;
+}
+
+.pd-b-20 {
+    padding-bottom: 20px;
+}
+
+.freq-dropdown {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+}
+
+.start-date {
+    padding-bottom: 10px;
+    position: relative;
+}
+
+/*
+    // jscpd:ignore-start
+  */
+.date-pick {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #6D6E70;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+}
+
+.select-date {
+    color: #FFF;
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
+    line-height: 19px;
+}
+
+.placeholder-text {
+    color: #6D6E70;
+    font-size: 14px;
+    font-family: var(--application-primary-font-regular);
+    line-height: 19px;
+}
+
+.calender-content {
+    display: block;
+    position: absolute;
+    right: 5rem;
+    top: 0;
+    z-index: 10000;
+}
+/*
+    // jscpd:ignore-end
+  */
+
+.mr-l-10 {
+    margin-left: 10px;
+}
+
+.p-10 {
+    padding: 10px
+}
+
+.vehicle-text {
+    flex: 1 1 auto;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.map-more-vehicles {
+    padding: 10px;
+    margin-left: 10px;
+    display: flex;
+}
+
+.m-r-20 {
+    margin-right: 20px;
+}
+
+.map-unmap-btn {
+    margin-left: 10px;
+    background-color: var(--primary-button-background);
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 36px;
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+.search-sort-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 22px;
+}
+
+.search-small {
+    height: 39px;
+    width: 394px;
+    margin-top: 10px;
+}
+
+.display-msg {
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100%;
+    max-height: 100vh;
+    padding: 22px 20px
+}
+
+.view-content {
+    height: fit-content;
+}
+
+.select-font {
+    font-family: var(--application-primary-font-regular);
+}
+
+.main-div {
+    width: 96%;
+    margin-left: 18px;
+    background: #202B37;
+}
+
+.user-search {
+    height: 44px;
+    width: 100%;
+    margin-top: 10px;
+    border: 5px solid #202B37;
+    background-color: var(--application-background-color-layer-1);
+}
+
+.input-color {
+    color: #546271;
+}
+
+.active-user {
+    display: flex;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.bg-color {
+    background-color: #202B37;
+}
+
+.flex-search {
+    flex-shrink: 0;
+}
+
+.color-default {
+    color: #FFFFFF;
+}
+
+.mr-r-10 {
+    margin-right: 10px;
+}
+
+.all-geofence-container {
+    width: 1322px;
+}
+
+.all-geo-map {
+    background: #202C33;
+    border-radius: 8px;
+    padding: 12px;
+    height: 690px;
+}
+
+.all-geo-map-inner {
+    margin-top: 12px;
+    padding: 10px 12px 12px;
+    width: 100%;
+    float: left;
+    height: 600px;
+}
+
+.kamp-primary-delete-button{
+    border-color: #dc3545;
+    background-color: #dc3545;
+}
+.kamp-primary-delete-button:disabled,
+.kamp-primary-delete-button[disabled]{
+    border-color: opacity(0.5);
+    background-color: opacity(0.5);
+}

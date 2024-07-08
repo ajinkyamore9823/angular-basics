@@ -1,37 +1,36 @@
 <div fxLayout="row" fxLayoutAlign="center center" class="upload-container">
         <div class="upload-col" appDrag (files)="filesDropped($event)" fxLayout="column" fxLayoutAlign="center center"
               >
-                <div style="height: 100%">
+                <div class="h-100">
                         <img src="assets/img/upload-doc.svg" alt="succesful-icon">
                 </div>
                 <input #upload id='upload' class="uploading" accept="{{'.'+fileType}}" type="file"
                         (change)="onFileChange($event,'upload')" multiple />
                 <div *ngIf="!files.length && !uploadingInProgress && !isInvalidFormat" fxLayout="column"
                         fxLayoutAlign="space-between center" class="upload-text">                    
-                        <p style="font-size: 12px; font-weight: 400;">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DRAG_YOUR'|translate}} {{fileType.toUpperCase()}} {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.FILE_OR'|translate}} <a (click)="onLinkClick()"
-                                        style="cursor: pointer;color: #009AFF;">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE'|translate}}</a> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.HERE'|translate}}</p>
+                        <p  class="p-txt">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DRAG_YOUR'|translate}} {{fileType.toUpperCase()}} {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.FILE_OR'|translate}} <a (click)="onLinkClick()"
+                                      class="a-txt">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE'|translate}}</a> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.HERE'|translate}}</p>
                 </div>
 
                 <div *ngIf="uploadingInProgress" fxLayout="column" fxLayoutAlign="center center" class="upload-text">
                         <span class="upload-text">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOADING'|translate}} </span>
                 </div>
                 <div *ngIf="!uploadingInProgress && isInvalidFormat" fxLayout="column"
-                        fxLayoutAlign="space-between center" class="upload-text" style="height: 70px;">
+                        fxLayoutAlign="space-between center" class="upload-text h-7" >
                         <span id="errorMsg">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.INVALID_FILE_FORMAT'|translate}}</span>
                         <span> <img src="assets/img/icon/Refresh.svg" alt="Refresh" (click)="refresh()"
-                                        style="cursor: pointer"> </span>
+                                        class="img-cur"> </span>
                 </div>
                 <div *ngIf="files.length && !uploadingInProgress && !isInvalidFormat" fxLayout="column"
                         fxLayoutAlign="space-between start" class="upload-text" fxLayoutGap='5px'>
                         <mat-chip-list aria-label="Fish selection">
-                                <mat-chip style="font-size: 12px;" *ngFor="let file of files">{{file.name}}</mat-chip>
+                                <mat-chip   class="f-12" *ngFor="let file of files">{{file.name}}</mat-chip>
                         </mat-chip-list>
                         <div fxLayout.xs="column">
                                 <button class="button-dimensions button-text" mat-raised-button (click)="discard()"
                                         type="button" id="cancel-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DISCARD'|translate}}</button>
-                                <button class=" button-dimensions button-text" mat-raised-button type="button"
-                                        style="margin-left: 7px" (click)="onLinkClick()" color="primary">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE_MORE'|translate}}
-                                        </button>
+                                <button class=" button-dimensions button-text ml-7" mat-raised-button type="button"
+                                         (click)="onLinkClick()" color="primary" >{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE_MORE'|translate}}</button>
                         </div>
 
                 </div>

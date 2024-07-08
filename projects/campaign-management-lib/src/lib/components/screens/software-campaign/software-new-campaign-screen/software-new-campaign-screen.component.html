@@ -1,54 +1,26 @@
 <base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SOFTWARE_CAMPAIGN_MANAGEMENT'| translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SOFTWARE_CAMPAIGN_MANAGEMENT > NEW_CAMPAIGN' | translate}}">
-  <div class="container-fluid py-4 px-4">
+  <div class="container-fluid px-4">
     <creation-content-area [contentOptions]="contentOptions" id="setWdt">
       <div class="row-vc pt-4 px-4">
-        <div *ngIf="activeTab === PACKAGE_REPOSITORIES">
-          <div style="
-              position: absolute;
-              justify-content: left;
-              background-color: #344754;
-              padding-left: 10px;
-              padding-right: 10px;
-              border-radius: 8px;
-              border: solid 1px #636465;
-            " class="mt-3" *ngIf="packageDataCount > 0">
+        <div *ngIf="activeTab === 'Package Repositories'">
+          <div class="select-package-message-outer mt-3" *ngIf="packageDataCount > 0">
             <!-- <mat-checkbox [checked]="packageSelectedCheck"></mat-checkbox> -->
-            <span style="
-                color: #ffffff;
-                font-family: 'Helvetica Neue';
-                font-size: 14px;
-                letter-spacing: 0;
-                line-height: 30px;
-              ">{{ packageDataCount }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_IS_SELECTED_OUT_OF' | translate}}
+            <span class="select-package-message">{{ packageDataCount }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_IS_SELECTED_OUT_OF' | translate}}
               {{ packageDetails.length }}</span>
           </div>
 
           <br /><br /><br />
-          <div style="justify-content: left; position: absolute">
-            <span style="
-                color: #bbbdc0;
-                font-family: 'Helvetica Neue';
-                font-size: 12px;
-                letter-spacing: 0;
-                line-height: 30px;
-              ">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_THE_PACKAGE_AND_DEVICES_TO_CREATE_A_CAMPAIGN' | translate}}</span>
+          <div class="select-package-message-outer-1">
+            <span class="select-package-message">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_THE_PACKAGE_AND_DEVICES_TO_CREATE_A_CAMPAIGN' | translate}}</span>
           </div>
         </div>
 
-        <div *ngIf="activeTab === DEVICES">
-          <!-- <div style="position: absolute;justify-content: left;    background-color: #344754;
-                        padding-left: 10px;
-                        padding-right: 10px;
-                        border-radius: 8px;
-                        border: solid 1px #636465;" class="mt-1s" *ngIf="createCampaignData.devices.length"> -->
-          <!-- <mat-checkbox [checked]="true" style="justify-content: left;    background-color: #344754;
-                                                            padding-left: 10px;
-                                                            padding-right: 10px;
-                                                            border-radius: 8px;
-                                                            border: solid 1px #636465;">
+        <div *ngIf="activeTab === 'Devices'">
+          <!-- <div  class="mt-1s" *ngIf="createCampaignData.devices.length"> -->
+          <!-- <mat-checkbox [checked]="true" >
                         </mat-checkbox> -->
           <!-- <span (change)="checkPageValidation()"
-                            style="color: #FFFFFF; font-family: 'Roboto'; font-size: 14px; letter-spacing: 0; line-height: 30px;">{{createCampaignData.devices.length}}
+                            >{{createCampaignData.devices.length}}
                             Devices are selected out of {{devicesForFilter? devicesForFilter.length : 0}}</span> -->
           <!-- </div> -->
         </div>
@@ -62,14 +34,13 @@
         </div>
         
         
-        <app-scrollabel-tabs #child #forCampBtnValue style="margin: 0px auto" [showBtn]="false" [scrollable]="false"
+        <app-scrollabel-tabs #child #forCampBtnValue class="scrollable-tab-center" [showBtn]="false" [scrollable]="false"
           [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"
            (tabsftCampValue)="checkTabAfterValue($event)">
         </app-scrollabel-tabs>
       </div>
       
-      <div *ngIf="activeTab === CAMPAIGN"
-        style="width: calc(100% - 40px); overflow: auto; margin: 20px; padding-bottom: 2.5rem!important;">
+      <div *ngIf="activeTab === CAMPAIGN" class="campaign-tab">
         <div class="container-fluid py-4 px-5">
           <!-- Content for the Campaign tab component -->
           <lib-create-software-campaign [data]="createCampaignData.packageData" 
@@ -82,10 +53,10 @@
 
       <div *ngIf="activeTab === PACKAGE_REPOSITORIES">
         <div class="">
-          <div style="position: relative">
+          <div class="package-tab-wrapper">
             <div class="py-3">
-              <div style="border-radius: 8px; margin: 1em; overflow: auto">
-                <h3 *ngIf="isLoading" class="p-1 px-5" style="align-content: center">
+              <div class="package-tab-wrapper-inner">
+                <h3 *ngIf="isLoading" class="p-1 px-5 loading-text">
                   {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                 </h3>
                 <lib-config-table (packageSelectedEvent)="packageSelectedEvent($event)"
@@ -93,13 +64,13 @@
                   [showSelection]="true">
                 </lib-config-table>
                 
-                <h3 *ngIf=" !isLoading && packageDataSource.data.length === 0" class="p-1 px-5" style="align-content: center">
+                <h3 *ngIf=" !isLoading && packageDataSource.data.length === 0" class="p-1 px-5 align-content-center">
                   {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
                 </h3>
-                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465">
+                <div class="row-sb p-3 vcenter pagination-wrapper">
                   <div>
                     <div class="page-item act-btn">
-                      <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                      <!-- <mat-icon>chevron_left</mat-icon> -->
                     </div>
                   </div>
                   <div class="px-3" *ngIf="PAGES > 1">
@@ -116,63 +87,43 @@
 
       <div *ngIf="activeTab === DEVICES">
         <div class="">
-          <div style="position: relative">
+          <div class="device-tab-wrapper">
             <div class="py-3">
 
-              <div class="row" style="padding-left: 1.5%; padding-right: 1.5%">
-                <div style="background-color: #24354a; height: 810px;margin-top: 0.5em" class="px-0 col-md-4">
+              <div class="row device-tab-wrapper-inner">
+                <div class="px-0 col-md-4 device-tab-left-colmn">
 
-                  <div style="
-                        border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                      " class="p-3">
-                    <div style="
-                          color: #ffffff;
-                          font-family: 'Helvetica Neue';
-                          font-size: 12px;
-                          letter-spacing: 0;
-                          line-height: 30px;
-                        ">
+                  <div class="p-3 dropdown-section-border">
+                    <div class="dropdown-section-label">
                       {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VIEW_DEVICES' | translate}}
                     </div>
-                    <app-dropdown style="display: block; width: 100%" [options]="deviceOptions" [key]="'device'"
+                    <app-dropdown class="app-dropdown-style" [options]="deviceOptions" [key]="'device'"
                       (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
                     </app-dropdown>
                   </div>
-                  <div style="
-                    background-color: #24354a;
-                    max-height: 77%;
-                    overflow-y: scroll;
-                  ">
-                   <div *ngIf="selectedDevice === DEVICES" style="
-                        border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                      " class="p-3">
-                      <div style="
-                          color: #ffffff;
-                          font-family: 'Helvetica Neue';
-                          font-size: 12px;
-                          letter-spacing: 0;
-                          line-height: 30px;
-                        ">
+                  <div class="device-tab-left-colmn-2">
+                    <div *ngIf="selectedDevice === 'Devices'" class="p-3 dropdown-section-border">
+                      <div class="dropdown-section-label">
                         {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_TYPE' | translate}}
                       </div>
-                      <app-select-search [dropdownName]="'devices'" #swcDeviceType style="display: block; width: 100%"
-                       [options]="deviceTypes"
-                        [key]="'deviceType'" (afterSelected)="afterSelectingDeviceType($event)"
-                        [value]="selectedDeviceType"
-                         [isCheckbox]="false"
-                         [valueKey]="'deviceTypeId'"
-                        [isSearch]="true"
-                        
-                        [isSelectAll]="false">
+                      <app-select-search [dropdownName]="'devices'" #swcDeviceType class="app-dropdown-style"
+                           [options]="deviceTypes"
+                           [key]="'deviceType'" 
+                           (afterSelected)="afterSelectingDeviceType($event)"
+                           [value]="selectedDeviceType"
+                           [isCheckbox]="false"
+                           [valueKey]="'deviceTypeId'"
+                           [isSearch]="true"
+                           [isSelectAll]="false">
                       </app-select-search>
-                      <!-- <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Station'" style="display: block; width: 100%;"
+                      <!-- <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Station'"
                       [key]="'stationName'" [isSelectAll]="false" [options]="stations"
                       (afterSelected)="afterSelectingStation($event)" [value]="selectedStation"
                       [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
                     </app-select-search> -->
                       <!-- <app-select-search  [dropdownName]="'Select Properties'" id="packageDrowpdown"
 
-                      #swcDeviceType style="display: block; width: 100%" [options]="deviceTypes" [isSearch]="true"
+                      #swcDeviceType [options]="deviceTypes" [isSearch]="true"
 
                        [isCheckbox]="false" [key]="'key'" [isSelectAll]="false" [valueKey]="'value'" [label]="'key'"
 
@@ -182,28 +133,15 @@
 
                      </app-select-search> -->
                     </div>
-                    <div *ngIf="selectedDevice === DEVICES">
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                    <div *ngIf="selectedDevice === 'Devices'">
+                      <div class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONNECTION_STATUS' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_CONNECTION_STATUS' | translate}}
                         </p>
-                        <app-dropdown #swcConnectionState style="display: block; width: 100%"
+                        <app-dropdown #swcConnectionState class="app-dropdown-style"
                           [options]="conectionStatuses" [key]="'status'"
                           (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
                         </app-dropdown>
@@ -222,7 +160,7 @@
   aria-labelledby="example-radio-group-label"
   class="example-radio-group"
   [(ngModel)]="selectedConnectionStatus">
-  <mat-radio-button class="example-radio-button" *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
+  <mat-radio-button *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
     <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
   </mat-radio-button>
   </mat-radio-group> -->
@@ -241,266 +179,154 @@
                         <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
                                                     aria-label="Select an option">
                                                     <mat-radio-button *ngFor="let one of ['Connected', 'Offline']"
-                                                        style="padding: 1em 0.5em;" [value]="one">
+                                                         [value]="one">
                                                         {{one}}
                                                     </mat-radio-button>
 
                                                 </mat-radio-group> -->
                       </div>
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FAULT_CODE' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
-                        <app-dropdown #swcFaultSelection style="display: block; width: 100%"
+                        <app-dropdown #swcFaultSelection  class="app-dropdown-style"
                           [options]="faultSelectionArr" [key]="'type'" (afterSelected)="afterFaultSelection($event)"
                           [value]="faultSelectionType">
                         </app-dropdown>
                       </div>
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3" *ngIf="faultSelectionType === 'Select Fault Code'">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div class="p-3 dropdown-section-border" *ngIf="faultSelectionType === 'Select Fault Code'">
+                        <div class="dropdown-section-label">
                           {{ faultSelectionType }}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
 
                         <app-select-search [dropdownName]="'fault status'"
                           *ngIf="faultSelectionType === 'Select Fault Code'" [dropdownName]="'Fault code'"
-                          style="display: block; width: 100%" [options]="faultsList" [key]="'description'"
+                          class="app-dropdown-style multiSelect" [options]="faultsList" [key]="'description'"
                           [isSelectAll]="false" [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)"
-                          [value]="selectedFaultsStatus" [isSearch]="true" [isCheckbox]="true" class="multiSelect">
+                          [value]="selectedFaultsStatus" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATIONAL_STATUS' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATIONAL_STATUS' | translate}}
                         </p>
-                        <app-dropdown #swcOperationalState style="display: block; width: 100%"
+                        <app-dropdown #swcOperationalState class="app-dropdown-style"
                           [options]="operationalStatuses" [key]="'status'" (afterSelected)="
                             afterSelectingOperationalStatus($event)
                           " [value]="selectedOperationalStatus">
                         </app-dropdown>
                       </div>
 
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.AGENCY_NAME' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_AGENCIES' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Agency Name'" style="display: block; width: 100%" [key]="'agencyName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Agency Name'" [key]="'agencyName'"
                           [isSelectAll]="false" [options]="agencies" (afterSelected)="afterSelectingAgency($event)"
                           [value]="selectedAgency" [valueKey]="'agencyName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATOR_NAME' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATORS' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Operator Name'" style="display: block; width: 100%" [key]="'operatorName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Operator Name'" [key]="'operatorName'"
                           [isSelectAll]="false" [options]="operators" (afterSelected)="afterSelectingOperator($event)"
                           [value]="selectedOperator" [valueKey]="'operatorName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
-                      <div *ngIf="showBusFilters()" style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FACILITY_NAME' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FACILITIES' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Facility Name'" style="display: block; width: 100%" [key]="'facilityName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Facility Name'" [key]="'facilityName'"
                           [isSelectAll]="false" [options]="facilities" (afterSelected)="afterSelectingFacility($event)"
                           [value]="selectedFacility" [valueKey]="'facilityName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="showBusFilters()" style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BUS_ID' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_BUS_IDS' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Bus ID'" style="display: block; width: 100%" [key]="'busId'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Bus ID'" [key]="'busId'"
                           [isSelectAll]="false" [options]="busIds" (afterSelected)="afterSelectingBusId($event)"
                           [value]="selectedBusId" [valueKey]="'busId'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="showBusFilters()" style="
-                          border-bottom: solid 0.5px rgba(224, 223, 223, 0.29);
-                        " class="p-3">
-                        <div style="
-                            color: #ffffff;
-                            font-family: 'Helvetica Neue';
-                            font-size: 12px;
-                            letter-spacing: 0;
-                            line-height: 30px;
-                          ">
+                      <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_POSITION' | translate}}
                         </div>
-                        <p style="
-                            color: #7b7b7b;
-                            font-family: 'Helvetica Neue';
-                            font-size: 11px;
-                            letter-spacing: 0;
-                          ">
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_DEVICE_POSITIONS' | translate}}
                         </p>
-                        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Device Position'"
-                          style="display: block; width: 100%" [key]="'key'" [isSelectAll]="false"
+                        <app-select-search [disabled]="false" class="app-dropdown-style multiSelect" 
+                          [dropdownName]="'Device Position'"
+                          [key]="'key'" [isSelectAll]="false"
                           [options]="devicePositions" (afterSelected)="afterSelectingPositions($event)"
                           [value]="selectedBusId" [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);"
-                        class="p-3">
-                        <div
-                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION' | translate}}</div>
-                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                      <div *ngIf="showTvmGateFilters()" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION' | translate}}</div>
+                        <p  class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATIONS' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Station'" style="display: block; width: 100%;" [key]="'stationName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Station'" [key]="'stationName'"
                           [isSelectAll]="false" [options]="stations" (afterSelected)="afterSelectingStation($event)"
                           [value]="selectedStation" [valueKey]="'stationName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="showTvmGateFilters()" style="border-bottom: solid 0.5px rgba(224,223,223,0.29);"
-                        class="p-3">
-                        <div
-                          style="color: #FFFFFF;font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SUB_STATION' | translate}}</div>
-                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                      <div *ngIf="showTvmGateFilters()" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SUB_STATION' | translate}}</div>
+                        <p class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_SUB_STATIONS' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Sub Station'" style="display: block; width: 100%;" [key]="'subStationName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Sub Station'" [key]="'subStationName'"
                           [isSelectAll]="false" [options]="subStation"
                           (afterSelected)="afterSelectingSubStation($event)" [value]="selectedSubStation"
                           [valueKey]="'subStationName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'"
-                        style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-                        <div
-                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION_DEVICE_POSITION' | translate}}</div>
-                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                      <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION_DEVICE_POSITION' | translate}}</div>
+                        <p  class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATION_DEVICE_POSITIONS' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Station Device Position'" style="display: block; width: 100%;" [key]="'key'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Station Device Position'" [key]="'key'"
                           [isSelectAll]="false" [options]="stationDevicePositions"
                           (afterSelected)="afterSelectingStDevicePositions($event)"
                           [value]="selectedStationDevicePosition" [valueKey]="'key'" [isSearch]="true"
@@ -509,118 +335,88 @@
                       </div>
 
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
-                        style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-                        <div
-                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.GATE_ARRAY' | translate}}</div>
-                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                           class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.GATE_ARRAY' | translate}}</div>
+                        <p  class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON' | translate}}
                         </p>
-                        <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
-                          [dropdownName]="'Gate Array'" style="display: block; width: 100%;" [key]="'arrayName'"
+                        <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
+                          [dropdownName]="'Gate Array'" [key]="'arrayName'"
                           [isSelectAll]="false" [options]="gateArray" (afterSelected)="afterSelectingGateArray($event)"
                           [value]="selectedGateArray" [valueKey]="'arrayName'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
-                        style="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
-                        <div
-                          style="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
-                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ARRAY_POSITION_NAME' | translate}}</div>
-                        <p style="color: #7B7B7B; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0">
+                         class="p-3 dropdown-section-border">
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ARRAY_POSITION_NAME' | translate}}</div>
+                        <p  class="dropdown-section-second-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_BASED_ON_ARRAY_POSITION_NAME' | translate}}
                         </p>
-                        <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'"
-                          style="display: block; width: 100%;" [key]="'key'" [isSelectAll]="false"
+                        <app-select-search [disabled]="false" class="app-dropdown-style multiSelect" 
+                          [dropdownName]="'Array Position'"
+                          [key]="'key'" [isSelectAll]="false"
                           [options]="arrayPositions" (afterSelected)="afterSelectingArrayPosition($event)"
                           [value]="selectedArrayPosition" [valueKey]="'key'" [isSearch]="true" [isCheckbox]="true">
                         </app-select-search>
                       </div>
 
-                      <!-- <div style="background-color: #24354A;float: right;" class="p-3">
+                      <!-- <div class="p-3">
                                                 <app-button (click)="resetFilter()">RESET</app-button>
                                             </div> -->
                     </div>
                   </div>
-                  <div style="float: right" *ngIf="selectedDevice !== 'Device Groups'" class="p-3">
+                  <div *ngIf="selectedDevice !== 'Device Groups'" class="p-3 reset-btn">
                     <app-button (click)="resetFilter()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.RESET' | translate}}</app-button>
                   </div>
                   <div *ngIf="selectedDevice === 'Device Groups' && listOptions.list.length > 0"
-                    style="background-color: #24354a">
+                    class="device-tab-bg">
                     <div>
                       <lib-config-listing-sidebar [listOptions]="listOptions">
                       </lib-config-listing-sidebar>
                     </div>
                   </div>
                 </div>
-                <div class="col-md-8" style="overflow: hidden; height: 800px">
-                  <div class="py-2" style="
-                      display: flex;
-                      flex-direction: row;
-                      align-items: center;
-                      justify-content: space-between;
-                    ">
+                <div class="col-md-8 device-tab-right-colmn">
+                  <div class="py-2 device-tab-right-colmn-inner">
                     <!-- Search Bar -->
-                    <div class="search-wrapper" style="margin-right: 1em">
+                    <div class="search-wrapper">
                       <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
                         (ngModelChange)="updateSearchModel($event)" />
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                     </div>
-                    <div style="display: inline-flex;">
-                      <div style="padding: 0" class="" mat-button (click)="changeView('grid')" [ngStyle]="">
+                    <div class="img-wrapper">
+                      <div class="padding-0" mat-button (click)="changeView('grid')" [ngStyle]="">
                         <img *ngIf="showView != 'grid'" src="assets/img/grid-deselected.png" alt="Globe Icon" />
                         <img *ngIf="showView == 'grid'" src="assets/img/grid-selected.png" alt="Globe Icon" />
                       </div>
-                      <div style="padding: 0" class="" mat-button (click)="changeView('list')" [ngStyle]="">
+                      <div class="padding-0" mat-button (click)="changeView('list')" [ngStyle]="">
                         <img *ngIf="showView != 'list'" src="assets/img/list-deselected.png" alt="Globe Icon" />
                         <img *ngIf="showView == 'list'" src="assets/img/list-selected.png" alt="Globe Icon" />
                       </div>
-                      <div style="padding-right: 12px" class="" mat-button (click)="changeView('map'); onMapClicked()"
+                      <div class="map-img-wrapper" mat-button (click)="changeView('map'); onMapClicked()"
                         [ngStyle]="">
                         <img *ngIf="showView != 'map'" src="assets/img/map-deselected.png" alt="Globe Icon" />
                         <img *ngIf="showView == 'map'" src="assets/img/map-selected.png" alt="Globe Icon" />
                       </div>
                     </div>
-                    <!-- <button style="box-shadow: none;" [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
+                    <!-- <button [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button> -->
                   </div>
                   <div class="example-container" [class.example-is-mobile]="true">
-                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12" style="display: inline-flex">
-                      <div style="
-                          float: left;
-                          border-radius: 8px;
-                          margin-right: 5px;
-                          padding-top: 29px;
-                          font-size: 16px;
-                          font-family: 'Helvetica Neue';
-                          display: inline-flex;
-                        " class="col-md-6 mr-3">
+                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12 img-wrapper">
+                      <div class="col-md-6 mr-3 no-device-found">
                         {{ devicesFound }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}
                       </div>
                       <!-- <div class="col-md-6">
-                        <app-dropdown style="
-                            display: block;
-                            float: right;
-                            margin-right: 5px;
-                            padding-top: 29px;
-                            padding-bottom: 24px;
-                            font-size: 16px;
-                          " [options]="sortOptions" [key]="'key'" (afterSelected)="
+                        <app-dropdown [options]="sortOptions" [key]="'key'" (afterSelected)="
                             afterSelectingSortParams($event, 'deviceGroup')
                           " [value]="'Sort by'" class="filterSelect">Sort by
                         </app-dropdown>
                       </div> -->
                     </div>
-                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12" style="display: inline-flex">
-                      <div style="
-                          float: left;
-                          border-radius: 8px;
-                          margin-right: 5px;
-                          padding-top: 29px;
-                          font-size: 16px;
-                          font-family: 'Helvetica Neue';
-                        " class="col-md-4 mr-3" [ngStyle]="{
+                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12 img-wrapper">
+                      <div class="col-md-4 mr-3 no-device-found" [ngStyle]="{
                           display:
                             devicesForFilter.length > 0
                               ? createCampaignData.devices.length === 0
@@ -631,21 +427,15 @@
                         {{ devicesFound }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}
                       </div>
 
-                      <div style="
-                          float: left;
-                          border-radius: 8px;
-                          margin-right: 5px;
-                          padding-top: 29px;
-                        " class="col-md-4 mr-3" [ngStyle]="{
+                      <div class="col-md-4 mr-3 no-device-found" [ngStyle]="{
                           display:
                             createCampaignData.devices.length > 0
                               ? 'inline-flex'
                               : 'none'
                         }">
-                        <div #menu style="position: relative; white-space: nowrap">
-                          <div class="menu-container" (click)="showMenu = !showMenu"
-                            style="opacity: 1; width: auto; background: #0c7fcc">
-                            <div style="font:300 16px / 20px ;font-family: 'Helvetica Neue';">
+                        <div #menu class="selected-devices">
+                          <div class="menu-container menu-container1" (click)="showMenu = !showMenu">
+                            <div class="menu-container1-inner">
                               {{createCampaignData.devices.length}} &nbsp;
                               <span *ngIf="createCampaignData.devices.length==1">Device Selected</span>
                               <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
@@ -654,8 +444,7 @@
                             <mat-icon>expand_more</mat-icon>
                           </div>
 
-                          <div class="menu-option-wrapper" *ngIf="showMenu"
-                            style="width: auto; position: absolute; top: 37px">
+                          <div class="menu-option-wrapper menu-option-wrapper1" *ngIf="showMenu">
                             <div *ngIf="
                                 selectOptions[0] && selectOptions[0]['key'];
                                 else showSimpleOptions
@@ -672,25 +461,12 @@
                               </button>
                             </ng-template>
                           </div>
-                          <span style="
-                              margin-top: 7px;
-                              margin-left: 4px;
-                              word-spacing: -0.5px;
-                              font-size:  16px ; font-family: 'Helvetica Neue';opacity: 0.5;
-                            ">
+                          <span class="out-of-style">
                             {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OUT_OF' | translate}} {{ devicesForFilter.length }}
                           </span>
                         </div>
                       </div>
-                      <button class="col-md-2" style="
-                          height: 32px;
-                          position: relative;
-                          top: 29px;
-                          left: 50px;
-                          font-family: 'Helvetica Neue';
-                          font-size: 16px;border: 1px solid #2695DF;
-                        border-radius: 8px;
-                        " mat-stroked-button color="primary" [ngStyle]="{
+                      <button class="col-md-2 view-selected-btn" mat-stroked-button color="primary" [ngStyle]="{
                           visibility:
                             createCampaignData.devices.length > 0
                               ? 'visible'
@@ -703,27 +479,20 @@
                       </button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length > 0">
 
-                        <div style="display: block;
-                                            float: right;
-                                            margin-right: 5px;
-                                            padding-top: 29px;
-                                            padding-bottom: 24px;
-                                            font-size: 16px;font-family: 'Helvetica Neue'; " *ngIf="showView == 'map'">
-                          <button style="box-shadow: none;height: 10px !important;"
+                        <div class="filter-btn-wrapper" *ngIf="showView == 'map'">
+                          <button class="filter-btn"
                             [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'" [disabled]="showView != 'map'"
                             mat-button (click)="onGoClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER' | translate}}</button>
                         </div>
                         <app-dropdown
-                          style="display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';"
                           [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
-                          [value]="'Sort by'" class="filterSelect col-md-4" *ngIf="showView != 'map'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
+                          [value]="'Sort by'" class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'"
                           [dropdownName]="'Data View'"
-                          style="display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';"
                           [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true"
-                          [isCheckbox]="true" class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          [isCheckbox]="true" class="filterSelect2 col-md-6  filter-select-dropdown6" [maxSelection]="2" [showSelectAll]="false"
                           [searchPlaceholder]="'Select max 2 properties'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATA_VIEW' | translate}}</app-select-search>
                       </div>
                     </div>
@@ -735,56 +504,44 @@
                             <div id="test1">
                               <div class="devices-count">
                                 {{ createCampaignData.devices.length }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECTED_DEVICES' | translate}}
-                                <span class="toolbar-filler" style="flex: 1 1 auto"></span>
+                                <span class="toolbar-filler toolbar-filler1"></span>
                                 <button mat-icon-button (click)="snav.toggle()"
-                                  class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened" style="
-                                    float: right;
-                                    top: 0;
-                                    margin-bottom: 6px;
-                                  ">
+                                  class="mat-icon-button sidenav-toggle-button close-btn" [hidden]="!snav.opened">
                                   <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                                 </button>
                               </div>
                               <mat-divider></mat-divider>
-                              <div style="display: inline-flex; width: 100%;padding: 20px 22px;">
-                                <div class="search-wrapper" style="height: 39px;width: 394px;margin-top: 10px;">
+                              <div class="search-wrapper-outer">
+                                <div class="search-wrapper search-wrapper-inner">
                                   <input class="search-input" placeholder="Search" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="
                                       updateSelectedSearchModel($event)
                                     " />
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                                 </div>
-                                <app-dropdown style="
-                                    display: block;
-                                    float: right;
-                                    font-family: 'Helvetica Neue';
-                                    margin-right: 5px;
-                                    margin-left: 47%;height: 32px;width: 120px;
-                                    margin-top: 10px;" [options]="sortOptions" [key]="'key'" (afterSelected)="
-                                    afterSortTypeSelected($event)
-                                  " [value]="'Sort by'" class="">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
+                                <app-dropdown class="sort-by-app-dropdown"
+                                     [options]="sortOptions" 
+                                     [key]="'key'" 
+                                     (afterSelected)="afterSortTypeSelected($event)" 
+                                     [value]="'Sort by'">
+                                     {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>
-                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row" id="test2" style="
-                                overflow-x: hidden;
-                                overflow-y: auto;
-                                width: 100%;
-                                height: 500px;padding: 22px 20px;
-                              ">
-                              <div *ngFor="let one of selectedDevicesView" style="height: fit-content"
-                                class="col-md-3 mt-2 mb-2">
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row row-1" id="test2">
+                              <div *ngFor="let one of selectedDevicesView"
+                                class="col-md-3 mt-2 mb-2 row-1-inner">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)" [allowSelection]="
                                     selectedDevice !== 'Device Groups'
                                    " [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
                             </div>
-                            <!-- <div class="footer" #footer id="test3" style="">
+                            <!-- <div class="footer" #footer id="test3">
                                                     <mat-divider></mat-divider>
-                                                    <div style="margin-top: 10px;">
-                                                        <div style="position: absolute;right: 20px;z-index: 1000;">
+                                                    <div>
+                                                        <div >
                                                         <app-button color="secondary" (click)="snav.toggle()">CANCEL</app-button>
-                                                        <app-button style="margin-left: 10px;" (click)="snav.toggle()">SAVE</app-button>
+                                                        <app-button (click)="snav.toggle()">SAVE</app-button>
                                         
                                                         </div>
                                                     </div>
@@ -792,28 +549,21 @@
                           </mat-nav-list>
                         </mat-sidenav>
 
-                        <mat-sidenav-content style="width: 100%">
+                        <mat-sidenav-content class="mat-sidenav-content-wrapper">
                           <div *ngIf="showView == 'grid'" class="row">
                             <div *ngFor="
                                 let one of filteredDevices ||
-                                  devices[CURR_PAGE - 1]
-                              " style="" class="col-md-4 mt-2 mb-2">
+                                  devices[CURR_PAGE - 1]" class="col-md-4 mt-2 mb-2">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"
                                 [allowSelection]="selectedDevice !== 'Device Groups'"
                                 [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
-                              <div style="height: 100vh">
-                                <div style="text-align: center; margin-top: 10em">
+                              <div class="msg-area">
+                                <div class="msg-area-inner">
                                   <img src="assets/img/no_devices.svg" />
                                   <br />
-                                  <div style="
-                                     font-family: 'Helvetica Neue Medium';
-                                      font-size: 18px;
-                                      width: 35%;
-                                      margin: 0px auto;
-                                      font-weight: bold;
-                                    ">
+                                  <div class="msg-area-body">
                                     {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_VIEW_DEVICES_&_DEVICE_TYPE_FILTERS_TO_VIEW_THE_DEVICE_LIST' | translate}}.
                                   </div>
                                 </div>
@@ -831,22 +581,17 @@
                   </div>
 
                   <div *ngIf="showView == 'map'">
-                    <div style="
-                        height: 725px;
-                        width: 90%;
-                        border-radius: 8px;
-                        margin: 0 auto;
-                      ">
+                    <div class="map-view-area">
                       <div class="map-container-ota-group" (resized)="onResized($event)">
                         <div id="geoFenceMap"></div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="row-sb p-3 vcenter" style="border-top: 1px solid #636465">
+                <div class="row-sb p-3 vcenter pagination-wrapper">
                   <div>
                     <div class="page-item act-btn">
-                      <!-- <mat-icon style="color: #7B7B7B;">chevron_left</mat-icon> -->
+                      <!-- <mat-icon>chevron_left</mat-icon> -->
                     </div>
                   </div>
                   <div class="px-3" *ngIf="PAGES > 1">

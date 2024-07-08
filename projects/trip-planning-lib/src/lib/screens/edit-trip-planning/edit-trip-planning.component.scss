@@ -2,28 +2,25 @@
   padding: 0 20px;
   margin-bottom: 50px;
 
-  .primary-button {
-    color: #ffffff;
-    background-color: #42A5F5;
-    border: 1px solid #42A5F5;
-    letter-spacing: 1px;
-    height: 38px;
-    width: 140px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-
   .tab-outer-div {
     margin-right: 0px !important;
     margin-left: 0px !important;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+
+    .tab-inner-div{
+      display: flex;
+      align-items: center;
+    }
   }
 
   .btn-back {
-    color: #FFFFFF;
+    color: var(--secondary-button-with-border-text-color);
     letter-spacing: 0;
     line-height: 19px;
     border-radius: 8px;
-    background-color: transparent;
+    background-color: var(--secondary-button-with-border-background);
     border: 1px solid #7b7b7b;
     padding: 10px 30px;
     text-transform: uppercase;
@@ -36,7 +33,7 @@
   }
 
   .trip-details {
-    background-color: #212C38;
+    background-color: var(--application-background-color-layer-3);
     border-radius: 10px;
     margin-top: 15px;
     padding: 25px 0;
@@ -44,9 +41,8 @@
     .trip-title {
       padding-left: 25px;
       padding-bottom: 20px;
-      font-family: 'Work Sans';
+      font-family: var(--application-primary-font-bold);
       font-size: 20px;
-      font-weight: 700;
       color: #fff;
       text-transform: uppercase;
       position: relative;
@@ -64,14 +60,14 @@
       border: 0.5px solid #8080805c;
 
       span {
-        font-family: 'Work Sans';
+        font-family: var(--application-primary-font-regular);
         font-size: 14px;
         color: #fff;
         opacity: 0.5;
       }
 
       p {
-        font-family: 'Work Sans';
+        font-family: var(--application-primary-font-regular);
         font-size: 17px;
         color: #fff;
       }
@@ -100,100 +96,32 @@
     margin-top: 20px;
   }
 
-  .primary-button:disabled,
-  .primary-button[disabled] {
-    border: 1px solid #999999;
-    background-color: #cccccc;
-    color: #666666;
-  }
-
 
   // table styling starts
-
   ::ng-deep {
 
-    .table-wrapper-trip-dashboard{
+    .table-wrapper-trip-dashboard {
       margin-top: 0;
     }
 
     .ngx-datatable.bootstrap .datatable-header {
-      background: #1F2327 !important;
+      background: var(--application-background-color-layer-2) !important;
+      color: var(--application-table-header-text-color);
       border-radius: 0px !important;
       padding-left: 15px !important;
       padding-right: 15px !important;
     }
 
+
     .ngx-datatable .datatable-body {
       max-height: 80vh !important;
-      overflow: hidden auto;
-      padding: 0 15px;
-    }
-
-    .ngx-datatable.bootstrap .datatable-header .datatable-header-cell {
-      border-bottom: 0px;
-    }
-
-    .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
-      border-bottom: 0;
-      border-top: 0;
-    }
-
-    .ngx-datatable .datatable-body .datatable-row-wrapper {
-      border-bottom: 0;
-      border-top: 1px solid #8080805c;
-    }
-
-    .ngx-datatable.bootstrap .datatable-body .datatable-body-row {
-      border-top: 0;
-      padding-top: 5px;
-      padding-bottom: 5px;
-      background-color: #252d3700;
-    }
-
-    .datatable-row-wrapper {
-      padding-left: 0px !important;
-      padding-right: 0px !important;
-    }
-
-    .datatable-body-cell {
-      border-right: 0px;
-      padding-left: 1rem;
-    }
-
-    .ngx-datatable.bootstrap .datatable-body .datatable-body-row .datatable-body-cell {
-      padding-left: 1rem;
-      display: flex;
-      align-items: center;
-
-    }
-
-    .datatable-body-cell:first-child {
-      padding-left: 1px !important;
-    }
-
-    input[type=checkbox]:checked {
-      border-color: #FFAD09 !important;
-      background-color: #FFAD09 !important;
-    }
-
-    .ngx-datatable.bootstrap .datatable-body .datatable-body-row.active {
-      background-color: #252d3700;
-    }
-
-    .datatable-body-row.active .datatable-row-group {
-      background-color: #252d3700 !important;
-    }
-
-    datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ngx-datatable.bootstrap .datatable-footer {
-      display: none;
+      padding: 0 30px;
     }
   }
+  // table styling end
+
+
+
 
   .edit-btn {
     position: absolute;
@@ -206,9 +134,31 @@
   }
 
   .divider {
-    padding: 15px;
-    background: #1f2327;
-    margin-top: 35px;
+    background: var(--application-background-color-layer-2);
   }
 
+}
+
+::ng-deep .driver-dropdown-form-field.mat-form-field-disabled {
+  color: #C0C0C0;
+}
+
+.tabs-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  /* Adjust as needed for spacing */
+}
+
+.filter-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.trip-filter-icon {
+  width: 41px;
+  height: 41px;
 }

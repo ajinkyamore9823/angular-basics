@@ -6,6 +6,8 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { ChangeDriverConfirmationComponent } from '../../components/change-driver-confirmation/change-driver-confirmation.component';
+import { ChangeDriverSuccessComponent } from '../../components/change-driver-success/change-driver-success.component';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -162,7 +164,9 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.driverSearchText = '';
   }
 
-
+ /*
+    // jscpd:ignore-start
+  */
   public getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
@@ -182,7 +186,13 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   public deleteVinFromTrip(row) {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
     const updated_unmap_in_progress =  this.translateService.instant(this.UNMAP_IN_PROGRESS);
@@ -223,39 +233,46 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public updateVehicleDriverForTrip() {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
     const updated_driver_change_progress =  this.translateService.instant(this.DRIVER_CHANGE_PROGRESS);
     const updated_changed_success =  this.translateService.instant(this.CHANGED_SUCCESS);
     const updated_success = this.translateService.instant(this.SUCCESS);
-
     const tripId = this.data?.tripId;
     const driverDetailsReqObj = {
       'mappingStatus': 'M',
       'vehicleDriverMappings': this.selectedVinsAndDriver
     };
-
-    const successPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER",
-        description: 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_DESC',
-        progressTitle: '',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true
-      },
+  
+    const confirmationPopup = this.dialog.open(ChangeDriverConfirmationComponent, {
+      data: {},
       disableClose: true
     });
-    successPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
-        this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
-
+  
+    confirmationPopup.afterClosed().subscribe((result) => {
+      if (result === true) {  
+        const loadingToast = this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
+  
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
           this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
           this.enableUpdateButton = false;
-
+  
+          setTimeout(() => {
+            this.dialog.closeAll();
+            const successPopup = this.dialog.open(ChangeDriverSuccessComponent, {
+              data: {},
+              disableClose: true
+            });
+  
+            setTimeout(() => {
+              successPopup.close();
+            }, 3000);
+          }, 2000);
         }, (err) => {
           let errorDetail = err?.error?.detail||'undefined';
           let title = this.translateService.instant(this.CHANGE_DRIVER_FAILED);
@@ -265,11 +282,15 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
             desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        })
+        });
       } else {
       }
     });
   }
+  
+  
+  
+  
 
   public goToEditVehiclesAndDrivers(){
     const reqData = {

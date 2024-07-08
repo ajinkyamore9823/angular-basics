@@ -1,36 +1,39 @@
 .campaign-item {
   margin-bottom: 8px;
 }
-:ng-deep .mat-menu-panel{
+:ng-deep .mat-menu-panel {
   width: 21rem !important;
   max-width: 400px !important;
 }
 
-::ng-deep .mat-dialog-container{
+::ng-deep .mat-dialog-container {
   width: 100% !important;
   margin: 0px auto;
 }
 
-.popup-input{
-  background-color: transparent !important;
-    border: solid 0.5px #7B7B7B !important;
-    padding: 8px !important;
-    color: #ffffff !important;
-    font-family: 'Helvetica Neue';
-    font-size: 14px;
+.popup-input {
+  background-color: var(--input-border) !important;
+  border: solid 0.5px var(--input-border) !important;
+  padding: 8px !important;
+  color: #ffffff !important;
+  font-family: var(--application-primary-font-regular);
+  font-size: 14px;
 }
 
 ::ng-deep .cdk-overlay-container {
-    z-index: 99999999 !important;
+  z-index: 99999999 !important;
 }
+
 .campaign-item {
   cursor: pointer;
-  transition: color 0.3s ease; /* Smooth transition on color change */
+  transition: color 0.3s ease;
+  /* Smooth transition on color change */
 
 }
 
 .campaign-item:hover {
-  color: #00F; /* Change color on hover to blue (#00F) */
+  color: #00F;
+  /* Change color on hover to blue (#00F) */
 }
 
 
@@ -46,13 +49,14 @@
 }
 
 /* Blue color for the slider background when on */
-.switch input:checked + .slider.round {
+.switch input:checked+.slider.round {
   background-color: blue;
 }
 
 /* You can customize the appearance of the slider thumb */
 .slider.round:before {
-  background-color: white; /* Color of the thumb */
+  background-color: white;
+  /* Color of the thumb */
 }
 
 .help-container {
@@ -63,26 +67,27 @@
 .help-box {
   position: relative;
   display: none;
-  width: 100%; 
-padding: 10px;
-color: #FFFFFF;
-;
-border-radius: 4px;
-font-size: 14px;
-line-height: 1.5;
+  width: 100%;
+  padding: 10px;
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
 
 }
 
 .help-box.show {
   display: block;
-  
+
 }
 
 .close-button {
   cursor: pointer;
- position: absolute;;
+  position: absolute;
+  ;
   font-size: 20px;
-  color: white; /* Choose an appropriate color */
+  color: white;
+  /* Choose an appropriate color */
   top: 0;
   right: 0;
   padding: 10px;
@@ -95,19 +100,25 @@ line-height: 1.5;
   border: none;
   cursor: pointer;
 }
-::ng-deep .input-group-append{
 
-     color: #DADDE0;
+/*
+    // jscpd:ignore-start
+  */
+::ng-deep .input-group-append {
 
-   }
-  
-::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
-  background-color: transparent;
+  color: #DADDE0;
+
+}
+
+::ng-deep .form-control,
+input:disabled,
+.ng-touched .ng-dirty .ng-valid {
+  background-color: var(--input-background);
   color: #FFF;
-  border: 1px solid #7B7B7B;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -115,8 +126,11 @@ line-height: 1.5;
 
 
 }
-.dropDown{
-box-sizing: border-box !important;
+ /*
+    // jscpd:ignore-end
+  */
+.dropDown {
+  box-sizing: border-box !important;
 }
 
 
@@ -132,7 +146,7 @@ mat-sidenav table.mat-table {
 
 /* Style for table header */
 mat-sidenav .mat-header-row {
-  background-color: #202E38;
+  background-color: #202E38 !important;
 }
 
 /* Style for table header cells */
@@ -146,7 +160,8 @@ mat-sidenav .mat-header-cell {
 /* Style for table rows */
 mat-sidenav .mat-row {
   //background-color: #6D6E70; /* Light gray background color */
-  border-bottom: 1px solid #ddd; /* Border between rows */
+  border-bottom: 1px solid #ddd;
+  /* Border between rows */
 }
 
 /* Style for table cells */
@@ -154,7 +169,7 @@ mat-sidenav .mat-cell {
   padding: 10px;
 }
 
-@import "../../../../../../common-lib/src/lib/nested-screen.scss" ;
+@import "../../../../../../common-lib/src/lib/nested-screen.scss";
 
 // .example-container {
 //   display: flex;
@@ -168,44 +183,16 @@ mat-sidenav .mat-cell {
 }
 
 .mat-header-cell-wrapper {
-  //color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium'!important;
+  //color: var(--application-table-header-text-color);
+  font-family: var(--application-primary-font-medium) !important;
   //font-size: 12px;
   //letter-spacing: 0.42px;
   //line-height: 15px;
   // border-right: 1px solid rgba(0, 154, 255, 0.15);
   //justify-content: flex-start;
- // margin: 0 10px;
+  // margin: 0 10px;
   padding: 0;
 }
-
-// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
-// #parentTable>mat-header-row>mat-header-cell:last-child,
-// #parentTable>mat-footer-row>mat-footer-cell:last-child {
-//   display: flex;
-//   flex: 1 !important;
-//   border: none !important;
-// }
-
-// .mat-header-cell-wrapper:last-child {
-//   border: none !important;
-// }
-
-// .element-row {
-//   position: relative;
-// }
-
-// .element-row:not(.expanded) {
-//   cursor: pointer;
-// }
-
-// .element-row:not(.expanded):hover {
-//   background: transparent;
-// }
-
-// .element-row.expanded {
-//   border-bottom-color: transparent;
-// }
 
 ::ng-deep #parentTable mat-header-row {
   //background-color: rgba(121, 135, 148, 1);
@@ -214,12 +201,6 @@ mat-sidenav .mat-cell {
   //top: 0;
   z-index: 100;
 }
-
-// ::ng-deep #parentTable mat-row,
-// #parentTable mat-header-row,
-// #parentTable mat-footer-row {
-//   border-bottom: 1px solid #636465;
-// }
 
 // .expand_btn {
 //   background-color: rgba(101, 125, 142, 1);
@@ -234,41 +215,10 @@ mat-sidenav .mat-cell {
 //   vertical-align: middle;
 // }
 
-// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
-// #parentTable>mat-header-row>mat-header-cell:last-child,
-// #parentTable>mat-footer-row>mat-footer-cell:last-child {
-//   display: flex;
-//   //flex: 0 0 10%;
-//   border: none !important;
-// }
-
-// .inner-row {
-//   flex: 1;
-// }
-
-// ::ng-deep .inner-row>mat-cell {
-//   flex: 1 !important;
-// }
-
-
 .mat-row {
-  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+  border-bottom: 1px solid rgba(109, 110, 112, 0.4) !important;
   margin: 0 1em;
 }
-
-// mat-cell:not(:last-child),
-// mat-header-cell:not(:last-child),
-// mat-footer-cell:not(:last-child) {
-//   flex: 5;
-// }
-
-// mat-cell:last-child,
-// mat-header-cell:last-child,
-// mat-footer-cell:last-child {
-//   flex: 1;
-//   border: none !important;
-//   overflow: visible;
-// }
 
 // .page-item {
 //   height: 32px;
@@ -285,31 +235,28 @@ mat-sidenav .mat-cell {
 //   border: 1.5px solid #6A7987;
 // }
 
-.not-selected-row{
-padding-left: 46px !important;}
+.not-selected-row {
+  padding-left: 46px !important;
+}
 
 
-.row-details {
 
-  &:hover {
-    background: rgba(183,226,255,0.1);
+#parentTable>mat-row>mat-cell:first-child>div {
+  position: relative;
+}
+.radio-btn{
+  position: relative;
+  padding-right: 10px !important;
+}
+
+.notForCampaign {
+  mat-row>mat-cell:first-child>div {
+    position: relative;
+    left: 1em !important;
   }
 }
 
-#parentTable > mat-row > mat-cell:first-child > div{
-position: relative;left: 2em;
-}
 
-.notForCampaign{
-mat-row > mat-cell:first-child > div{
-position: relative;left: 1em !important;
-}
-}
-
-.first-header{
-
-padding: 5px 10px 5px 10px !important;
-}
 
 .example-radio-group {
   display: flex;
@@ -322,24 +269,16 @@ padding: 5px 10px 5px 10px !important;
   margin: 5px;
 }
 
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
-}
+// ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+//   border: var(--application-primary-color) 1px solid !important;
+// }
 
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
-}
-
-::ng-deep .mat-header-cell{
-  font-family: 'Helvetica Neue Medium'!important;
-  
-}
-::ng-deep .mat-row,mat-footer-row{
-  min-height: 47px !important;
-}
+// ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+// .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+// .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+// .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+//   background-color: var(--application-primary-color) !important;
+// }
 
 
 $border-color: #fff;
@@ -348,9 +287,7 @@ body {
   background-color: #1d1f20;
 }
 
-.circle {
-  
-}
+.circle {}
 
 a.icon-play {
   position: absolute;
@@ -360,7 +297,7 @@ a.icon-play {
   border-radius: 100px;
   top: 50px;
   left: 50px;
-  
+
   &:before {
     content: "";
     width: 34px;
@@ -371,7 +308,7 @@ a.icon-play {
     top: 23px;
     left: 37px;
   }
-  
+
   &:after {
     content: "";
     position: absolute;
@@ -384,25 +321,32 @@ a.icon-play {
     border-right: 2px solid $border-color;
     border-radius: 5px;
   }
-  
+
   &:hover {
     background-color: rgba(0, 0, 0, 0.5);
   }
 }
 
 .status-container {
-  display: flex; /* Make the container a flex container */
-  align-items: center; /* Align items vertically in the center */
-  gap: 8px; /* Adjust the gap between icon and status text */
-  width: max-content; /* Set the container width to content width */
-  height: 24px; /* Set the container height to match the icon height */
+  display: flex;
+  /* Make the container a flex container */
+  align-items: center;
+  /* Align items vertically in the center */
+  gap: 8px;
+  /* Adjust the gap between icon and status text */
+  width: max-content;
+  /* Set the container width to content width */
+  height: 24px;
+  /* Set the container height to match the icon height */
   border-radius: 20px;
 }
 
 .status-icon {
   /* Add any specific styles for the icons here */
-  width: 24px; /* Adjust icon width as needed */
-  height: 24px; /* Adjust icon height as needed */
+  width: 24px;
+  /* Adjust icon width as needed */
+  height: 24px;
+  /* Adjust icon height as needed */
 }
 
 .finished {
@@ -422,8 +366,10 @@ a.icon-play {
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0 25px 0 0;
-  flex-grow: 1; /* Allow the status text to grow and take available space */
+  flex-grow: 1;
+  /* Allow the status text to grow and take available space */
 }
+
 .circle-element {
   width: 12px;
   height: 12px;
@@ -455,7 +401,8 @@ tr.example-detail-row {
 .resume-button:hover::after {
   content: attr(data-tooltip);
   position: absolute;
-  bottom: -30px; /* Adjust the distance between button and text as needed */
+  bottom: -30px;
+  /* Adjust the distance between button and text as needed */
   left: 50%;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.8);
@@ -513,23 +460,103 @@ tr.example-detail-row {
 .example-element-description-attribution {
   opacity: 0.5;
 }
-.inner-table{
+
+.inner-table {
   width: 100%;
 }
-.example-element-description{
+
+.example-element-description {
   width: 100%;
 }
-.example-element-detail{
+
+.example-element-detail {
   width: 100%;
   pointer-events: none;
 }
+
 .example-element-detail .plus-sign {
   pointer-events: auto;
 }
 
-.name{
-display: flex;
-    float: left;
-    align-items: center;
-    justify-content: center;
+.name {
+  display: flex;
+  float: left;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-container-row {
+  border-radius: 20px;
+  background-color: #202E38;
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
+  padding: 1em 1em;
+  color: #FFF;
+  position: relative;
+  overflow-y: auto;
+  max-height: 700px;
+}
+
+.title-color {
+  color: var(--application-primary-color);
+}
+
+.txt-r {
+  text-align: right;
+}
+
+.div-row {
+  display: inline-block;
+}
+
+.ml-10 {
+  margin-left: 10px;
+}
+
+.w-90 {
+  width: 90%;
+}
+
+.btn {
+  float: right;
+  top: 0;
+  margin-bottom: 6px;
+}
+
+.td-c {
+  flex: 1;
+  font-family: var(--application-primary-font-regular);
+  font-size: 16px;
+}
+
+.mt-cl-class {
+  flex: 1;
+  font-family: var(--application-primary-font-medium);
+  font-size: 12px;
+}
+
+.mt-cell-class {
+  flex: 1;
+  font-family: var(--application-primary-font-regular);
+  font-size: 16px;
+}
+
+.header-row-cl {
+  background-color: #6D6E70;
+  border: 1px solid #535558;
+  border-radius: 12px;
+}
+
+.al-c {
+  align-content: center;
+}
+
+.tr-f {
+  background-color: rgba(156, 211, 250, 0.3);
+  border: 1px solid #535558;
+  border-radius: 12px;
+}
+
+.h3-f {
+  align-content: center;
 }
