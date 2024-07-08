@@ -180,6 +180,9 @@ export class CampaignDashboardComponent implements OnInit {
       }
     });
   }
+  updatePagination(){
+
+  }
 
   getPausedTableData(pageSize: number = this.pausedSelectedPageSize) {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
@@ -247,7 +250,7 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.activeCampaigns) {
       this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
       this.CURR_PAGE = 1;
-      // this.PAGES = this.activePaginatedRows.length;
+      this.PAGES = this.activePaginatedRows.length;
       if (this.elPagination) {
         this.elPagination.resetPage();
       }
@@ -255,7 +258,7 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.pausedCampaigns) {
       this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
       this.P_CURR_PAGE = 1;
-      // this.P_PAGES = this.pausedPaginatedRows.length;
+      this.P_PAGES = this.pausedPaginatedRows.length;
       if (this.elPagination) {
         this.elPagination.resetPage();
       }
@@ -343,11 +346,11 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_CURR_PAGE = 1;
   }
 
-  afterActivePageSelected(page) {
+  afterActivePageSelected(page : any) {
     this.CURR_PAGE = page;
   }
 
-  afterPageSelected(page) {
+  afterPageSelected(page : any) {
     this.P_CURR_PAGE = page;
   }
 
