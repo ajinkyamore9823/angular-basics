@@ -19,9 +19,9 @@ export class IntermediateCertificateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   constructor(
     public errorHandlingService: ErrorHandlingService, 
-    private intercom: IntercomService,
-    private spinnerService: NgxSpinnerService,
-    private certificateService:CertificateControllerService) { }
+    public intercom: IntercomService,
+    public spinnerService: NgxSpinnerService,
+    public certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
     // this.getRootCertificate();
