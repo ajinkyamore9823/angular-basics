@@ -2,7 +2,7 @@
 <div class="outer-container">
     <form [formGroup]="defaultCertForm" (ngSubmit)="saveCertificate()" class="upload-form">
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Select Root Certificate <span class="astriks-color">*</span></label>
+                  <label class="kamp-input-label">Select Root Certificate </label>
                       <app-dropdown #elRootDrop id="protocolId" class="protocol-dropdown"
                       [options]="rootCertificateOption" [key]=""
                       (afterSelected)="afterSelectingRootCert($event)"
@@ -11,7 +11,7 @@
                
                 </div>
                   <div class="kamp-input-box m-24">
-                    <label class="kamp-input-label">Select Intermediate Certificate <span class="astriks-color">*</span></label>
+                    <label class="kamp-input-label">Select Intermediate Certificate </label>
                         <app-dropdown #elInterDrop id="protocolId" class="protocol-dropdown"
                         [options]="intermediateCertificateOption" [key]=""
                         (afterSelected)="afterSelectingIntrCert($event)" [label]="intermediateValue"
@@ -20,7 +20,7 @@
                   </div>
 
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Default Certificate Name <span class="astriks-color">*</span></label>
+                  <label class="kamp-input-label">Default Certificate Name </label>
                   <input placeholder="Enter Default Certificate Name" class="form-control shadow-none kamp-input" formControlName="defaultCertificateName"
                   type="text" autocomplete="off"
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
@@ -30,7 +30,7 @@
                   </small>
             </div>
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Default CA Prefix <span class="astriks-color">*</span></label>
+                  <label class="kamp-input-label">Default CA Prefix </label>
                   <input placeholder="Enter Default CA Prefix" class="form-control shadow-none kamp-input" formControlName="defaultCA"
                   type="text" autocomplete="off"
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">

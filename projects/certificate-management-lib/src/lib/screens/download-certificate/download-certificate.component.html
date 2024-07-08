@@ -7,7 +7,7 @@
 <div class="outer-section">
   <form [formGroup]="downloadCertificateForm" class="upload-form">
               <div class="kamp-input-box m-24">
-                <label class="kamp-input-label">Certificate Type <span class="astriks-color">*</span></label>
+                <label class="kamp-input-label">Certificate Type </label>
                     <app-dropdown #elCertType id="protocolId" class="protocol-dropdown"
                     [options]="certificateOption" [key]=""
                     (afterSelected)="afterSelectingCertificate($event)"
@@ -17,7 +17,7 @@
               </div>
 
               <div class="kamp-input-box m-24">
-                <label class="kamp-input-label">Certificate Name <span class="astriks-color">*</span></label>
+                <label class="kamp-input-label">Certificate Name </label>
                     <app-dropdown #elCertName id="protocolId" class="protocol-dropdown"
                     [options]="certificateNameOption" [key]="" [label]="certName"
                     (afterSelected)="afterSelectingCertificateName($event)"
