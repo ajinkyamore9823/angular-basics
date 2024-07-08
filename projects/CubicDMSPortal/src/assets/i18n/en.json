@@ -2377,6 +2377,7 @@
       "DATA_SCIENCE": "Data Science",
       "DATA_MANAGEMENT": "Data Management",
       "UPLOAD_DATA": "Upload Data",
+      "EDIT_DATA":"Edit Data",
       "EXPLORATORY_DATA_ANALYSIS": "Exploratory Data Analysis",
       "MODEL_TRAINING": "Model Training",
       "PREDICTIONS": "Predictions",
@@ -2451,7 +2452,6 @@
         "DATA_SCIENCE": "Data Science"
       },
       "EV_RANGE_PREDECTION_TITLE": "EV Range Prediction",
-      "BREADCRUMB": "Data Science > EV Range Prediction > Data Management",
       "DATA_MANAGEMENT": "Data Management",
       "RANGE_PREDECTION": "Range Prediction",
       "PLEASE_WAIT": "Please wait",
@@ -2486,12 +2486,14 @@
       "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !"
     },
     "FLEET_INSIGHT_BATTERY": {
-      "DATA_SCIENCE": "Data Science",
       "LOW": "Low",
       "HEALTHY": "Healthy",
+      "SOH":"SOH",
+      "CRITICAL":"CRITICAL",
       "VEHICLE_ID": "Vehicle ID",
       "BATTERY_HEALTH": "Battery Health",
-      "FLEET_INSIGHTS - BATTERY": "Fleet Insights - Battery"
+      "FLEET_INSIGHT_BATTERY_TITLE": "Fleet Insights - Battery",
+      "BREADCRUMB":"Data Science > Fleet Insights - Battery"
     }
   },
   "COMMON": {
@@ -2756,9 +2758,24 @@
   "UPDATE STATUS":"UPDATE STATUS",
   "TIMESTAMP":"TIMESTAMP",
   "FILE NAME":"FILE NAME",
-  "DOWNLOAD":"DOWNLOAD"
+  "DOWNLOAD":"DOWNLOAD",
 
+  "Data Science > EV Range Prediction > Data Management": "Data Science > EV Range Prediction > Data Management",
+  "Data Science > EV Range Prediction > Range Prediction": "Data Science > EV Range Prediction > Range Prediction",
+  
+  "Data Science > Li-ion Battery > Data Management": "Data Science > Li-ion Battery > Data Management",
+  "Data Science > Li-ion Battery > Model Training": "Data Science > Li-ion Battery > Model Training",
+  "Data Science > Li-ion Battery > Predictions": "Data Science > Li-ion Battery > Predictions",
+  "Data Science > Li-ion Battery > Status": "Data Science > Li-ion Battery > Status",
 
+  "Data Science > Electric Power Steering > Data Management":"Data Science > Electric Power Steering > Data Management",
+  "Data Science > Electric Power Steering > Exploratory Data Analysis":"Data Science > Electric Power Steering > Exploratory Data Analysis",
+  "Data Science > Electric Power Steering > Model Training":"Data Science > Electric Power Steering > Model Training",
+  "Data Science > Electric Power Steering > Predictions":"Data Science > Electric Power Steering > Predictions",
+  "Data Science > Electric Power Steering > Status":"Data Science > Electric Power Steering > Status",
+
+  "Data Science > Electric Power Steering > Data Management > Upload Data":"Data Science > Electric Power Steering > Data Management > Upload Data",
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data"
 
 
 }

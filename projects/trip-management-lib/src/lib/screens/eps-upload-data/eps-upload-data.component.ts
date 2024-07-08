@@ -36,6 +36,9 @@ export class EpsUploadDataComponent implements OnInit {
     tabs: ['DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOAD_DATA']
   };
 
+  breadcrumb = 'Data Science > Electric Power Steering > Data Management > Upload Data';
+
+
   totalFiles: any = 0;
   extensions: any = [];
   title: string;
@@ -78,8 +81,9 @@ export class EpsUploadDataComponent implements OnInit {
         this.uploadForm.controls['vehicleId'].setValue(this.epsData.vehicle_id);
         this.uploadForm.controls['title'].setValue(this.epsData.title);
         this.mainContentOptions = {
-          tabs: ['Edit Data']
+          tabs: ['DATA_SCIENCE.ELECTRIC_POWER_STEERING.EDIT_DATA']
         };
+        this.breadcrumb = 'Data Science > Electric Power Steering > Data Management > Edit Data';
       }
     });
   }
@@ -114,7 +118,7 @@ export class EpsUploadDataComponent implements OnInit {
         this.intercom.showToaster(updated_vehicle_exist, updated_enter_valid_id, TOASTER_TYPES.ERROR);
       } else{
           this.intercom.showToaster(updated_success, updated_file_upload_success, TOASTER_TYPES.SUCCESS);
-          this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
+          this.router.navigateByUrl(`/screens/data-science/electric-power-steering`);
       }
         },
         error => {
@@ -127,7 +131,7 @@ export class EpsUploadDataComponent implements OnInit {
   }
 
   onCancelClick() {
-    this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
+    this.router.navigateByUrl(`/screens/data-science/electric-power-steering`);
   }
 
   filesChanged(event) {
@@ -165,7 +169,7 @@ export class EpsUploadDataComponent implements OnInit {
         this.intercom.showToaster(updated_please_wait, updated_updating_title, TOASTER_TYPES.LOADING, 20);
         this.epsDataService.updateTitle(this.oldTitle, this.title).subscribe((response: any) => {
             this.intercom.showToaster(updated_success, updated_title_update_success, TOASTER_TYPES.SUCCESS);
-            this.router.navigateByUrl(`/screens/data-science/electric-power-steering/Data Management`);
+            this.router.navigateByUrl(`/screens/data-science/electric-power-steering`);
           },
             error => {
               this.intercom.showToaster(updated_updation_failed, updated_updation_failed_error, TOASTER_TYPES.ERROR);

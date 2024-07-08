@@ -11,16 +11,13 @@ export class EvBatteryComponent implements OnInit {
 
   DATA_MANAGEMENT = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATA_MANAGEMENT';
   RANGE_PREDECTION = 'DATA_SCIENCE.EV_RANGE_PREDECTION.RANGE_PREDECTION';
-
   mainContentOptions = {
     tabs: [this.DATA_MANAGEMENT, this.RANGE_PREDECTION]
   };
   activeSlide = this.DATA_MANAGEMENT;
-
-  breadcrumb = 'DATA_SCIENCE.EV_RANGE_PREDECTION.BREADCRUMB';
+  breadcrumb = 'Data Science > EV Range Prediction > Data Management';
   pageTitle = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EV_RANGE_PREDECTION_TITLE'
   routeSubscribe: Subscription;
-
   selectedAlgorithm = 'EV_RANGE_PREDICTION';
 
   constructor(private route: ActivatedRoute,
@@ -31,10 +28,21 @@ export class EvBatteryComponent implements OnInit {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Data Science > EV Range Prediction > ' + this.activeSlide;
-        // this.pageTitle = this.activeSlide;
+        this.setBreadCrumb(selectedTab);
       }
-    })
+    });
+  }
+
+  setBreadCrumb(selectedTab) {
+    switch (selectedTab) {
+      case this.DATA_MANAGEMENT:
+        this.breadcrumb = 'Data Science > EV Range Prediction > Data Management';
+        return;
+
+      case this.RANGE_PREDECTION:
+        this.breadcrumb = 'Data Science > EV Range Prediction > Range Prediction';
+        return;
+    }
   }
 
   navigateToAdd() {

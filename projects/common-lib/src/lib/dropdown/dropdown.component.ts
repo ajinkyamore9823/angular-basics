@@ -76,8 +76,8 @@ export class DropdownComponent implements OnInit {
   }
 
   convertDateForLabel(data){
-    if(this.label === 'Select'){
-      return 'Select'
+    if(this.label === 'COMMON.SELECT'){
+      return 'COMMON.SELECT'
     }else{
       return new Date(data)
     }

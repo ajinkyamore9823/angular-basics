@@ -12,9 +12,8 @@
     <div class="roles-content" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
       <span class="span-content" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
-      title="{{ title| translate }}">{{
-        title | translate
-        }}</span>
+      [title]="title">
+      {{ title | translate }}</span>
     </div>
     <div *ngIf="showLoading">
       <small class="small-content">{{ progressTitle }}</small>

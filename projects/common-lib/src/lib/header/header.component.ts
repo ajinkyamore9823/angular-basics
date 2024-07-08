@@ -41,13 +41,15 @@ export class HeaderComponent implements OnInit {
 */
   ngOnInit(): void {
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
-      this.loggedInUser  = JSON.parse(this.localStorageService.getItem('userData'));
+      this.loggedInUser = JSON.parse(this.localStorageService.getItem('userData'));
       this.getCustomerProfileLetters(this.loggedInUser.firstName + ' ' + this.loggedInUser.lastName);
     }
     let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
-    if(userSelectedLanguage){
+    if (userSelectedLanguage) {
       this.selectedLanguage = userSelectedLanguage;
       this.translate.use(this.selectedLanguage.code);
+    } else {
+      this.translate.use('en');
     }
 
   }
