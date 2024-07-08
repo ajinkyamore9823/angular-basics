@@ -50,7 +50,6 @@ export class LiIonBatteryComponent implements OnInit {
   }
 
   setBreadCrumb(selectedTab){
-    if (selectedTab) {
       switch (selectedTab) {
         case this.tabDataManagement:
           this.breadcrumb = 'Data Science > Li-ion Battery > Data Management';
@@ -68,7 +67,6 @@ export class LiIonBatteryComponent implements OnInit {
           this.breadcrumb = 'Data Science > Li-ion Battery > Status';
           return;
       }
-    }
   }
 
   navigateToAdd() {

@@ -2377,6 +2377,7 @@
       "DATA_SCIENCE": "Data Science",
       "DATA_MANAGEMENT": "Data Management",
       "UPLOAD_DATA": "Upload Data",
+      "EDIT_DATA":"Edit Data",
       "EXPLORATORY_DATA_ANALYSIS": "Exploratory Data Analysis",
       "MODEL_TRAINING": "Model Training",
       "PREDICTIONS": "Predictions",
@@ -2765,7 +2766,16 @@
   "Data Science > Li-ion Battery > Data Management": "Data Science > Li-ion Battery > Data Management",
   "Data Science > Li-ion Battery > Model Training": "Data Science > Li-ion Battery > Model Training",
   "Data Science > Li-ion Battery > Predictions": "Data Science > Li-ion Battery > Predictions",
-  "Data Science > Li-ion Battery > Status": "Data Science > Li-ion Battery > Status"
+  "Data Science > Li-ion Battery > Status": "Data Science > Li-ion Battery > Status",
+
+  "Data Science > Electric Power Steering > Data Management":"Data Science > Electric Power Steering > Data Management",
+  "Data Science > Electric Power Steering > Exploratory Data Analysis":"Data Science > Electric Power Steering > Exploratory Data Analysis",
+  "Data Science > Electric Power Steering > Model Training":"Data Science > Electric Power Steering > Model Training",
+  "Data Science > Electric Power Steering > Predictions":"Data Science > Electric Power Steering > Predictions",
+  "Data Science > Electric Power Steering > Status":"Data Science > Electric Power Steering > Status",
+
+  "Data Science > Electric Power Steering > Data Management > Upload Data":"Data Science > Electric Power Steering > Data Management > Upload Data",
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data"
 
 
 }

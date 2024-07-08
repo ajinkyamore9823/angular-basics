@@ -5,57 +5,52 @@
       <div class="tab-and-back-btn">
         <div class="kamp-tabs">
           <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-           (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
+            (afterTabSelected)="afterTabSelected($event)" [activeSlide]="activeSlide">
           </tabs>
         </div>
 
         <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
-          <button *ngIf="(activeSlide | translate) === (tabDataManagement | translate)" type="button" class="btn btn-primary blue-btn"
-            (click)="navigateToAdd()">
-            <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.NEW_DATA' | translate}}
+          <button *ngIf="(activeSlide | translate) === (tabDataManagement | translate)" type="button"
+            class="kamp-primary-button center-align-btn" (click)="navigateToAdd()">
+            <i class="fa fa-plus new-data"></i> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.NEW_DATA' |
+            translate}}
           </button>
 
-          <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="reset()" class="reset-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.RESET' | translate}}</button>
-          <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="submit()" class="save-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUBMIT' | translate}}</button>
+          <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="reset()"
+            class="reset-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.RESET' | translate}}</button>
+          <button *ngIf="(activeSlide | translate) === (tabModelTraining | translate)" (click)="submit()"
+            class="save-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUBMIT' | translate}}</button>
         </div>
 
       </div>
     </div>
   </div>
 
-  <div *ngIf="(activeSlide | translate)=== (tabDataManagement | translate)">
+  <div *ngIf="activeSlide=== tabDataManagement">
     <lib-eps-data-management> </lib-eps-data-management>
   </div>
 
-  <div *ngIf="(activeSlide | translate) === (tabExploratoryAnalysis | translate)">
-    <eps-exploratory-analysis [dataSetList]="vehicleList" 
-                              [datasetId]="datasetId"
-                              [selectedBatteryTitle]="selectedBatteryTitle"  
-                              (datasetChange)="datasetChange($event)">
+  <div *ngIf="activeSlide === tabExploratoryAnalysis">
+    <eps-exploratory-analysis [dataSetList]="vehicleList" [datasetId]="datasetId"
+      [selectedBatteryTitle]="selectedBatteryTitle" (datasetChange)="datasetChange($event)">
     </eps-exploratory-analysis>
   </div>
 
-  <div *ngIf="(activeSlide | translate) === (tabModelTraining | translate) ">
-    <lib-eps-model-training [dataSetList]="vehicleList" 
-                            [datasetId]="datasetId"
-                            [selectedBatteryTitle]="selectedBatteryTitle" 
-                            (datasetChange)="datasetChange($event)">
+  <div *ngIf="activeSlide === tabModelTraining">
+    <lib-eps-model-training [dataSetList]="vehicleList" [datasetId]="datasetId"
+      [selectedBatteryTitle]="selectedBatteryTitle" (datasetChange)="datasetChange($event)">
     </lib-eps-model-training>
   </div>
 
-  <div *ngIf="(activeSlide | translate) === (tabPrediction | translate)">
-    <lib-eps-prediction-graphs [dataSetList]="vehicleList" 
-                               [datasetId]="datasetId"
-                               [selectedBatteryTitle]="selectedBatteryTitle" 
-                               (datasetChange)="datasetChange($event)">
+  <div *ngIf="activeSlide === tabPrediction">
+    <lib-eps-prediction-graphs [dataSetList]="vehicleList" [datasetId]="datasetId"
+      [selectedBatteryTitle]="selectedBatteryTitle" (datasetChange)="datasetChange($event)">
     </lib-eps-prediction-graphs>
   </div>
 
-  <div *ngIf="(activeSlide | translate) === (tabStatus | translate)">
-    <lib-eps-status [dataSetList]="vehicleList" 
-                    [datasetId]="datasetId"
-                    [selectedBatteryTitle]="selectedBatteryTitle"
-                    (datasetChange)="datasetChange($event)">
+  <div *ngIf="activeSlide === tabStatus">
+    <lib-eps-status [dataSetList]="vehicleList" [datasetId]="datasetId" [selectedBatteryTitle]="selectedBatteryTitle"
+      (datasetChange)="datasetChange($event)">
     </lib-eps-status>
   </div>
 

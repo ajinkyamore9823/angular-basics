@@ -2510,6 +2510,7 @@
       "DATA_SCIENCE": "Ciencia de Datos",
       "DATA_MANAGEMENT": "Gestión de Datos",
       "UPLOAD_DATA": "Subir Datos",
+      "EDIT_DATA":"Editar Datos",
       "EXPLORATORY_DATA_ANALYSIS": "Análisis Exploratorio de Datos",
       "MODEL_TRAINING": "Entrenamiento del Modelo",
       "PREDICTIONS": "Predicciones",
@@ -2900,7 +2901,16 @@
   "Data Science > Li-ion Battery > Data Management": "Ciencia de Datos > Batería Li-ion > Gestión de Datos",
   "Data Science > Li-ion Battery > Model Training": "Ciencia de Datos > Batería Li-ion > Entrenamiento del Modelo",
   "Data Science > Li-ion Battery > Predictions": "Ciencia de Datos > Batería Li-ion > Predicciones",
-  "Data Science > Li-ion Battery > Status": "Ciencia de Datos > Batería Li-ion > Estado"
+  "Data Science > Li-ion Battery > Status": "Ciencia de Datos > Batería Li-ion > Estado",
+
+  "Data Science > Electric Power Steering > Data Management": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos",
+  "Data Science > Electric Power Steering > Exploratory Data Analysis": "Ciencia de Datos > Dirección Eléctrica Asistida > Análisis Exploratorio de Datos",
+  "Data Science > Electric Power Steering > Model Training": "Ciencia de Datos > Dirección Eléctrica Asistida > Entrenamiento del Modelo",
+  "Data Science > Electric Power Steering > Predictions": "Ciencia de Datos > Dirección Eléctrica Asistida > Predicciones",
+  "Data Science > Electric Power Steering > Status": "Ciencia de Datos > Dirección Eléctrica Asistida > Estado",
+
+  "Data Science > Electric Power Steering > Data Management > Upload Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Subir Datos",
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Editar Datos"
 
 
 

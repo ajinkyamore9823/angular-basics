@@ -114,9 +114,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
   onCancelClick() {
     if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
       //navigate to data management tab of ev range
-      this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+      this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
     } else {
-      this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+      this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
     }
   }
   submitCall() {
@@ -178,9 +178,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     })
   }
@@ -251,9 +251,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
 
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     }
 
@@ -265,9 +265,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     if (this.fileUploadCount === this.totalFiles) {
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     }
     this.uploadInProgress = false;
