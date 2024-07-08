@@ -190,7 +190,7 @@ export class RootCertificateComponent implements OnInit {
         this.spinnerService.hide();
         const dialogRef = this.dialog.open(ErrorPopupComponent, {
           data: {
-            title: "Failed to generate Certificate",
+            title: "Failed to generate certificate",
             desc : err.error.detail
           },
           backdropClass: "blur-background"
