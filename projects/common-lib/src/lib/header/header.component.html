@@ -13,15 +13,21 @@
     <div style="padding: 10px 0;">
       <div [matMenuTriggerFor]="languageMenu" class="row-sb vcenter p-2" style="cursor: pointer; border-left: 1px solid rgba(151,151,151,0.4); border-right: 1px solid rgba(151,151,151,0.4);">
         <div class="d-flex align-items-center">
-          <img [src]="selectedLanguage.flagUrl" alt="{{ selectedLanguage.name }}" style="height: 24px; width: 36px; margin-right: 8px;">
+          <img [src]="selectedLanguage.flagUrl" alt="{{ selectedLanguage.name }}" style="height: 30px; width: 30px; margin-right: 8px;border-radius: 500px;">
           <span>{{ selectedLanguage.name }}</span>
         </div>
         <mat-icon class="mx-1" style="color: #6D6E70;">expand_more</mat-icon>
       </div>
-      <mat-menu #languageMenu="matMenu" style="max-height: 400px; overflow: auto;">
-        <button mat-menu-item *ngFor="let language of languages" (click)="changeLanguage(language)">
+      <mat-menu class="language-filter-box-menu" #languageMenu="matMenu" >
+        <button mat-menu-item *ngFor="let language of languages" (click)="changeLanguage(language)" class="filter-menu-item" [class.selected-row]="selectedLanguage.name == language.name">
+          <!-- <span [class]="selectedLanguage ? 'select-icon-span' : ''">
+            <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="selectedLanguage ">
+          </span> -->
+          <span class="panel-checkbox">
+            <img class="disp-none" [class.selection-check]="selectedLanguage.name == language.name" src="assets/img/trip_selected_driver.png" alt="">
+          </span>
           <div class="d-flex align-items-center">
-            <img [src]="language.flagUrl" alt="{{ language.name }}" style="height: 24px; width: 36px; margin-right: 8px;">
+            <img [src]="language.flagUrl" alt="{{ language.name }}" style="height: 30px; width: 30px; margin-right: 8px;border-radius: 500px;">
             <span>{{ language.name }}</span>
           </div>
         </button>
