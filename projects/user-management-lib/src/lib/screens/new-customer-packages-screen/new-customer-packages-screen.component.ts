@@ -1,10 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { FileUploadRequestResourceService, DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
+import {  DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
@@ -25,11 +24,17 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
 
   activeCustomerId: number;
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private fileParser: FileParserService, private fileUploadResource: FileUploadRequestResourceService, private deviceControllerService: DeviceControllerService, private httpClient: HttpClient,
-    private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private router: Router, private translateService: TranslateService) {
+  constructor(private intercom: IntercomService,
+    private dialog: MatDialog, 
+    private fileParser: FileParserService,
+    private deviceControllerService: DeviceControllerService, 
+    private httpClient: HttpClient,
+    private referenceDataFilesControllerService: ReferenceDataFilesControllerService,
+    private router: Router,
+    private translateService: TranslateService) {
     this.type = localStorage.getItem('upload title')
-    this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'))
-    this.contentOptions = { ...this.contentOptions, tab: ['New ' + this.type + ' List'] }
+    this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'));
+    
   }
 
   csvData: any;
@@ -59,7 +64,14 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   };
   ngOnInit(): void {
     console.log('datasource', this.dataSource);
+      let newStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW');
+      let screenStr = this.translateService.instant(this.type);
+      let listStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST');
+      let tabName = newStr + ' ' + screenStr + ' ' + listStr;
+      this.contentOptions = { ...this.contentOptions, tab: [tabName] }
   }
+
+
   process(data) {
     this.csvData = []
     const z = [];

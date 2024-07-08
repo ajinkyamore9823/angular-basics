@@ -658,7 +658,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
   ]
 
-  activeSlide: string = 'Agency';
+  activeSlide: string = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
   selectedCustomerView: any;
   showNewCustomer = false;
   authorities: any;
@@ -894,14 +894,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForAgency];
         this.refDataSet = this.agencyData;
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
         break;
       case 'Operator':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForOperator];
         this.refDataSet = this.operatorData;
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR');
         break;
       case 'Facility':
         //this.cardKeys = [...this.RefDataVieCols[key]];
@@ -909,7 +909,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY');
         break;
       case 'Station':
         //this.cardKeys = [...this.RefDataVieCols[key]];
@@ -917,7 +917,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION');
         break;
       case 'Sub Station':
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -925,7 +925,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.subStationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION');
         break;
       case 'Vehicle':
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -933,7 +933,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.vehicleData;
         //this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE');
         break;
       case 'Vehicle Device Position':
         this.cardKeys = [...this.RefDataVieCols[key]];
@@ -941,7 +941,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.positionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION');
         break;
       case 'Gate Array':
         //this.cardKeys = [...this.RefDataVieCols[key]];
@@ -949,7 +949,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
         break;
       case 'Station Device Position':
         //this.cardKeys = [...this.RefDataVieCols[key]];
@@ -957,7 +957,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.refDataSet = this.stationPositionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', key);
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
         break;
     }
   }
@@ -1794,15 +1794,15 @@ export class CustomerDetailsScreenComponent implements OnInit {
       return label
     }else if(label != undefined){
       switch (this.activeSlide) {
-        case 'Agency': return 'Agencies'
-        case 'Operator': return 'Operators'        
-        case 'Facility': return 'Facilities'
-        case 'Station': return 'Stations'
-        case 'Sub Station': return 'Sub Stations'
-        case 'Vehicle': return 'Vehicles'
-        case 'Vehicle Device Position': return 'Vehicle Device Positions'
-        case 'Gate Array': return 'Gate Arrays'
-        case 'Station Device Position': return 'Station Device Positions'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR'        
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY'
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION'
       }
     }
   }
