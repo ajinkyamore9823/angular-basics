@@ -70,7 +70,7 @@ export class DefaultCertificateComponent implements OnInit {
         this.spinnerService.hide();
         const dialogRef = this.dialog.open(SuccessPopupComponent, {
           data: {
-            action: 'default'
+            action: 'leaf'
           },
           backdropClass: "blur-background"
         });

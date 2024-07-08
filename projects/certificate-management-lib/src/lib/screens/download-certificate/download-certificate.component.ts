@@ -17,7 +17,7 @@ export class DownloadCertificateComponent implements OnInit {
     tabs: ['Get Certificate']
   };
   activeSlide = 'Get Certificate';
-  certificateOption = ['Root', 'Intermediate', 'Default'];
+  certificateOption = ['Root', 'Intermediate', 'Leaf'];
   selectedCertType: any;
   selectedCerName: any;
   isDisabled = true

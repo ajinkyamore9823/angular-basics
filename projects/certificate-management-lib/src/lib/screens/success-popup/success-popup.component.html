@@ -11,7 +11,7 @@
                 {{data.name}}
                 {{ data?.action === 'root' ? 'Root Certificate generated' :
                 data?.action === 'intermediate' ? 'Intermediate Certificate generated' :
-                data?.action === 'default' ? 'Default Certificate generated' :
+                data?.action === 'leaf' ? 'Leaf Certificate generated' :
                 data?.action === 'download' ? 'Certificate Downloaded':
                 '' }}
             </div>
