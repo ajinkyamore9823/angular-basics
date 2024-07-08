@@ -2,9 +2,10 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { Subscription } from 'rxjs';
-import { SuccessPopupComponent } from '../success-popup/success-popup.component';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -81,7 +82,13 @@ export class DownloadCertificateComponent implements OnInit {
         this.elCertName.resetLabel();
       }
     }, (err: any) => {
-      this.intercom.showToaster('Failed to download file', 'It was not possible to download this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+      const dialogRef = this.dialog.open(ErrorPopupComponent, {
+        data: {
+          title: "Failed to download file",
+          desc : "It was not possible to download this file at the moment. Please try again later."
+        },
+        backdropClass: "blur-background"
+      });
     })
   }
 

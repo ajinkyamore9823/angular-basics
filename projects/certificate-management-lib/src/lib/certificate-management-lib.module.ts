@@ -14,7 +14,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatIconModule } from '@angular/material/icon';
-import { SuccessPopupComponent } from './screens/success-popup/success-popup.component';
+import { SuccessPopupComponent } from './popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from './popups/error-popup/error-popup.component';
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { SuccessPopupComponent } from './screens/success-popup/success-popup.com
     DefaultCertificateComponent,
     DownloadCertificateComponent,
     SuccessPopupComponent,
+    ErrorPopupComponent,
   ],
   imports: [
     CertificateManagementLibRoutingModule,

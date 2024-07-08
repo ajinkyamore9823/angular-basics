@@ -2,10 +2,11 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
-import { SuccessPopupComponent } from '../success-popup/success-popup.component';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 
 @Component({
   selector: 'lib-default-certificate',
@@ -80,12 +81,22 @@ export class DefaultCertificateComponent implements OnInit {
       }
     }, (err) => {
       this.spinnerService.hide();
-      let title = "Certificate Name Already In Use"
-      let desc = "Certificate with below Name or CA Prefix already in use."
       if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: err.error.title,
+            desc : "Certificate with below Name or CA Prefix already in use."
+          },
+          backdropClass: "blur-background"
+        });
       } else {
-        this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate certificate",
+            desc : "It was not possible at the moment. Please try again later."
+          },
+          backdropClass: "blur-background"
+        });
       }
     }
     )

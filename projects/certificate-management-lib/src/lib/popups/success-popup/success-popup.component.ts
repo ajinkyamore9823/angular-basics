@@ -17,4 +17,8 @@ export class SuccessPopupComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  onClose() {
+    this.dialogRef.close({});
+  }
+
 }
