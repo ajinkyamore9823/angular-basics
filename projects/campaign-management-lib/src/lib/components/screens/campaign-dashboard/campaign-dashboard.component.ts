@@ -247,7 +247,7 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.activeCampaigns) {
       this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
       this.CURR_PAGE = 1;
-      this.PAGES = this.activePaginatedRows.length;
+      // this.PAGES = this.activePaginatedRows.length;
       if (this.elPagination) {
         this.elPagination.resetPage();
       }
@@ -255,7 +255,7 @@ export class CampaignDashboardComponent implements OnInit {
     if (this.pausedCampaigns) {
       this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
       this.P_CURR_PAGE = 1;
-      this.P_PAGES = this.pausedPaginatedRows.length;
+      // this.P_PAGES = this.pausedPaginatedRows.length;
       if (this.elPagination) {
         this.elPagination.resetPage();
       }
