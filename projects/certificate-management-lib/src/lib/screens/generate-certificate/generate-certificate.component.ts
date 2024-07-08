@@ -20,8 +20,8 @@ export class GenerateCertificateComponent implements OnInit {
   routeSubscribe: Subscription;
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
+    public route: ActivatedRoute,
+    public router: Router,
   ) { }
 
   ngOnInit(): void {

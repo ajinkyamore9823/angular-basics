@@ -41,7 +41,9 @@ export class DownloadCertificateComponent implements OnInit {
     this.certificateService.fetchCertificateNamesUsingGET(this.selectedCertType, selectedCustomer.customerId).subscribe((res) => {
       res.certificateNames.forEach((cert) => {
         this.certificateNameOption.push(cert)
-      })
+      },(err)=>{
+        this.certificateNameOption=[];
+      });
     });
   }
 

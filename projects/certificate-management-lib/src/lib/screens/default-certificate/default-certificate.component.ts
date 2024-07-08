@@ -26,9 +26,9 @@ export class DefaultCertificateComponent implements OnInit {
   intermediateValue: any;
   constructor(
     public errorHandlingService: ErrorHandlingService,
-    private intercom: IntercomService,
-    private certificateService: CertificateControllerService,
-    private spinnerService: NgxSpinnerService,
+    public intercom: IntercomService,
+    public certificateService: CertificateControllerService,
+    public spinnerService: NgxSpinnerService,
   ) { }
 
   ngOnInit(): void {
