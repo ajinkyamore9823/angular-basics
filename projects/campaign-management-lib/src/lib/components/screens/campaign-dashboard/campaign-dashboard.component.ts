@@ -308,7 +308,6 @@ export class CampaignDashboardComponent implements OnInit {
 
   onResumeClick(row) {
     this.rowData = row;
-    console.log();
     this.resumeConfirmationDialogRef = this.dialog.open(CampaignChangeConfirmationPopupComponent, {
       data:{
         campaign:this.rowData.campaignName,
@@ -320,6 +319,7 @@ export class CampaignDashboardComponent implements OnInit {
       if(result)
       {
         this.onConfirmResume();
+        this.searchTerm="";
       }
     })
   }
@@ -364,6 +364,7 @@ export class CampaignDashboardComponent implements OnInit {
       if(result)
       {
         this.onConfirmPause();
+        this.searchTerm="";
       }
     });
   }
@@ -461,6 +462,7 @@ export class CampaignDashboardComponent implements OnInit {
       this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
         .subscribe(
           (response) => {
+            console.log("campaignApprovalReqDTO.campaignIds - "+campaignApprovalReqDTO.campaignIds);
             this.approveConfirmationDialogRef.close();
             this.openApproveSuccessPopup(this.selectedAlert);
             setTimeout(() => {
