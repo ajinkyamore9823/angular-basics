@@ -188,25 +188,14 @@ export class RootCertificateComponent implements OnInit {
         }
       }, (err) => {
         this.spinnerService.hide();
-        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-          const dialogRef = this.dialog.open(ErrorPopupComponent, {
-            data: {
-              title: err.error.title,
-              desc : "Certificate with below Name or CA Prefix already in use."
-            },
-            backdropClass: "blur-background"
-          });
-        } else {
-          const dialogRef = this.dialog.open(ErrorPopupComponent, {
-            data: {
-              title: "Failed to generate Certificate",
-              desc : "It was not possible at the moment. Please try again later."
-            },
-            backdropClass: "blur-background"
-          });
-        }
-      }
-      );
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate Certificate",
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
+      });
     }
   }
 

@@ -68,23 +68,13 @@ export class IntermediateCertificateComponent implements OnInit {
       }
       }, (err) => {
         this.spinnerService.hide();
-        if (err.status === 400 ) {
-          const dialogRef = this.dialog.open(ErrorPopupComponent, {
-            data: {
-              title: "Certificate Name Already In Use",
-              desc : "Certificate with below Name or CA Prefix already in use."
-            },
-            backdropClass: "blur-background"
-          });
-        } else {
-          const dialogRef = this.dialog.open(ErrorPopupComponent, {
-            data: {
-              title: "Failed to generate certificate",
-              desc : "It was not possible at the moment. Please try again later."
-            },
-            backdropClass: "blur-background"
-          });
-        }
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate certificate",
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
       }
   )
   }

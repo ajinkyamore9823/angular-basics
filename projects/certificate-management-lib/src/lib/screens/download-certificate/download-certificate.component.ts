@@ -85,7 +85,7 @@ export class DownloadCertificateComponent implements OnInit {
       const dialogRef = this.dialog.open(ErrorPopupComponent, {
         data: {
           title: "Failed to download file",
-          desc : "It was not possible to download this file at the moment. Please try again later."
+          desc : err.error.detail
         },
         backdropClass: "blur-background"
       });
