@@ -26,8 +26,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
     const fileUploadToAWSUrlPart = 'kamp-ota-bucket';
     const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
-    const fileUploadPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
-
+    const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
+    const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -47,7 +47,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(fileUploadPart) && !req.url.includes(deviceEventDataAzureUrlPart) && !req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(fileUploadToAWSUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
+      if (!req.url.includes(fileUploadToEVRangePredictionPart) && !req.url.includes(fileUploadToLiIonBatteryPart) && !req.url.includes(deviceEventDataAzureUrlPart) && !req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(fileUploadToAWSUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
         
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(
