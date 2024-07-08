@@ -3,7 +3,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { DataTransferService } from '../../service/data-transfer.service';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-li-ion-battery',
@@ -27,7 +26,7 @@ export class LiIonBatteryComponent implements OnInit {
   mainContentOptions = {
     tabs: [this.tabDataManagement, this.tabModelTraining, this.tabModelList, this.tabStatus]
   };
-  activeSlide = 'Data Management';
+  activeSlide = this.tabDataManagement;
   breadcrumb = 'Data Science > Li-ion Battery > Data Management';
   pageTitle = 'DATA_SCIENCE.LI_ION_BATTERY.LI_ION_BATTERY';
   routeSubscribe: Subscription;
@@ -35,24 +34,41 @@ export class LiIonBatteryComponent implements OnInit {
   constructor(private route: ActivatedRoute,
     private dataTransferService: DataTransferService,
     private router: Router,
-    private translateservice: TranslateService,
     private batteryRangeControllerService: BatteryRangeControllerService) { }
 
 
   ngOnInit(): void {
-    this.breadcrumb = '$(Data Science) > $(Li-ion Battery) > $(Data Management)';
     this.getDataSets();
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
-        const tempUpdatedActiveSlide =  this.translateservice.instant(selectedTab);
-        this.activeSlide = tempUpdatedActiveSlide;
-        console.log("this.activeSlide",this.activeSlide);
-        this.breadcrumb = 'Data Science > Li-ion Battery > ' + this.activeSlide;
-        // this.pageTitle = this.activeSlide;
+        this.activeSlide = selectedTab;
+        this.setBreadCrumb(selectedTab);
       }
-    })
+    });
 
+  }
+
+  setBreadCrumb(selectedTab){
+    if (selectedTab) {
+      switch (selectedTab) {
+        case this.tabDataManagement:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Data Management';
+          return;
+
+        case this.tabModelTraining:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Model Training';
+          return;
+
+        case this.tabModelList:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Predictions';
+          return;
+
+        case this.tabStatus:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Status';
+          return;
+      }
+    }
   }
 
   navigateToAdd() {

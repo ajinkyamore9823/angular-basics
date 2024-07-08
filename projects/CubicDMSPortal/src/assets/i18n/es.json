@@ -2895,7 +2895,13 @@
   "DOWNLOAD": "DESCARGAR",
 
   "Data Science > EV Range Prediction > Data Management": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Gestión de Datos",
-  "Data Science > EV Range Prediction > Range Prediction": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Predicción de Rango"
+  "Data Science > EV Range Prediction > Range Prediction": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Predicción de Rango",
+  
+  "Data Science > Li-ion Battery > Data Management": "Ciencia de Datos > Batería Li-ion > Gestión de Datos",
+  "Data Science > Li-ion Battery > Model Training": "Ciencia de Datos > Batería Li-ion > Entrenamiento del Modelo",
+  "Data Science > Li-ion Battery > Predictions": "Ciencia de Datos > Batería Li-ion > Predicciones",
+  "Data Science > Li-ion Battery > Status": "Ciencia de Datos > Batería Li-ion > Estado"
+
 
 
 

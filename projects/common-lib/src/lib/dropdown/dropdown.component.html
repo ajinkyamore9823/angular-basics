@@ -1,7 +1,7 @@
 <div #menu class="mainDropdwnDiv">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div *ngIf="key !== 'dateCreated' || label === 'Select'" class="dropdownLabel">{{ label | translate }}</div>
-    <div *ngIf="key === 'dateCreated' && label !== 'Select'" class="dropdownLabel"> {{convertDateForLabel(label) | date: "medium" | translate}}</div>
+    <div *ngIf="key !== 'dateCreated' || label === 'COMMON.SELECT'" class="dropdownLabel">{{ label | translate }}</div>
+    <div *ngIf="key === 'dateCreated' && label !== 'COMMON.SELECT'" class="dropdownLabel"> {{convertDateForLabel(label) | date: "medium" | translate}}</div>
     <mat-icon class="expand-more-icon">expand_more</mat-icon>
   </div>
  

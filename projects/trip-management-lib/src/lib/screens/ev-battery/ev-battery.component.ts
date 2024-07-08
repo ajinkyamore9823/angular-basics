@@ -26,21 +26,23 @@ export class EvBatteryComponent implements OnInit {
   ngOnInit(): void {
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
-
       if (selectedTab) {
-        switch (selectedTab) {
-          case this.DATA_MANAGEMENT:
-            this.activeSlide = selectedTab;
-            this.breadcrumb = 'Data Science > EV Range Prediction > Data Management';
-            return;
-
-          case this.RANGE_PREDECTION:
-            this.activeSlide = selectedTab;
-            this.breadcrumb = 'Data Science > EV Range Prediction > Range Prediction';
-            return;
-        }
+        this.activeSlide = selectedTab;
+        this.setBreadCrumb(selectedTab);
       }
     });
+  }
+
+  setBreadCrumb(selectedTab) {
+    switch (selectedTab) {
+      case this.DATA_MANAGEMENT:
+        this.breadcrumb = 'Data Science > EV Range Prediction > Data Management';
+        return;
+
+      case this.RANGE_PREDECTION:
+        this.breadcrumb = 'Data Science > EV Range Prediction > Range Prediction';
+        return;
+    }
   }
 
   navigateToAdd() {

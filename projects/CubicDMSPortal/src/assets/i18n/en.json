@@ -2759,10 +2759,13 @@
   "FILE NAME":"FILE NAME",
   "DOWNLOAD":"DOWNLOAD",
 
-  "Data Science > EV Range Prediction > Data Management" :"Data Science > EV Range Prediction > Data Management",
-  "Data Science > EV Range Prediction > Range Prediction":"Data Science > EV Range Prediction > Range Prediction"
-
-
+  "Data Science > EV Range Prediction > Data Management": "Data Science > EV Range Prediction > Data Management",
+  "Data Science > EV Range Prediction > Range Prediction": "Data Science > EV Range Prediction > Range Prediction",
+  
+  "Data Science > Li-ion Battery > Data Management": "Data Science > Li-ion Battery > Data Management",
+  "Data Science > Li-ion Battery > Model Training": "Data Science > Li-ion Battery > Model Training",
+  "Data Science > Li-ion Battery > Predictions": "Data Science > Li-ion Battery > Predictions",
+  "Data Science > Li-ion Battery > Status": "Data Science > Li-ion Battery > Status"
 
 
 }
