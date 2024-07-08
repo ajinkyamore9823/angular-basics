@@ -2485,12 +2485,14 @@
       "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !"
     },
     "FLEET_INSIGHT_BATTERY": {
-      "DATA_SCIENCE": "Data Science",
       "LOW": "Low",
       "HEALTHY": "Healthy",
+      "SOH":"SOH",
+      "CRITICAL":"CRITICAL",
       "VEHICLE_ID": "Vehicle ID",
       "BATTERY_HEALTH": "Battery Health",
-      "FLEET_INSIGHTS - BATTERY": "Fleet Insights - Battery"
+      "FLEET_INSIGHT_BATTERY_TITLE": "Fleet Insights - Battery",
+      "BREADCRUMB":"Data Science > Fleet Insights - Battery"
     }
   },
   "COMMON": {

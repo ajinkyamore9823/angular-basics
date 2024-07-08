@@ -2618,12 +2618,15 @@
       "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!"
     },
     "FLEET_INSIGHT_BATTERY": {
-      "DATA_SCIENCE": "Ciencia de Datos",
       "LOW": "Bajo",
       "HEALTHY": "Saludable",
+      "SOH":"SOH",
+      "CRITICAL": "CRÍTICO",
       "VEHICLE_ID": "ID del Vehículo",
       "BATTERY_HEALTH": "Salud de la Batería",
-      "FLEET_INSIGHTS - BATTERY": "Análisis de Flota - Batería"
+      "FLEET_INSIGHT_BATTERY_TITLE": "Análisis de Flota - Batería",
+      "BREADCRUMB":"Ciencia de Datos > Análisis de Flota - Batería"
+
     }
   },
 
