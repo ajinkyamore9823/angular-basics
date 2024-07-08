@@ -2451,7 +2451,6 @@
         "DATA_SCIENCE": "Data Science"
       },
       "EV_RANGE_PREDECTION_TITLE": "EV Range Prediction",
-      "BREADCRUMB": "Data Science > EV Range Prediction > Data Management",
       "DATA_MANAGEMENT": "Data Management",
       "RANGE_PREDECTION": "Range Prediction",
       "PLEASE_WAIT": "Please wait",
@@ -2756,7 +2755,10 @@
   "UPDATE STATUS":"UPDATE STATUS",
   "TIMESTAMP":"TIMESTAMP",
   "FILE NAME":"FILE NAME",
-  "DOWNLOAD":"DOWNLOAD"
+  "DOWNLOAD":"DOWNLOAD",
+
+  "Data Science > EV Range Prediction > Data Management" :"Data Science > EV Range Prediction > Data Management",
+  "Data Science > EV Range Prediction > Range Prediction":"Data Science > EV Range Prediction > Range Prediction"
 
 
 
