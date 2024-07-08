@@ -32,7 +32,7 @@
             </div>
 
             <div class="search-wrapper">
-              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
+              <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
@@ -81,7 +81,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ displayedColumns[0] | uppercase}} &nbsp;
+                    {{ displayedColumns[0] | translate}} &nbsp;
                     <img class="pb-5px" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -92,7 +92,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[1])"
+                    {{ displayedColumns[1] | translate}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -103,7 +103,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[2])"
+                    {{ displayedColumns[2] | translate}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -114,7 +114,7 @@
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ displayedColumns[3] | uppercase}}&nbsp; <img class="pb-5px" (click)="sort(displayedColumns[3])"
+                    {{ displayedColumns[3] | translate}}&nbsp; <img class="pb-5px" (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -151,7 +151,7 @@
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 no-record">No records found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 no-record">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND'|translate}}
           </h3>
 
 

@@ -94,6 +94,11 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   DEVICE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE';
   DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES';
   DEVICE_GROUPS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_GROUPS';
+  CIRCLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CIRCLE';
+  RECTANGLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RECTANGLE';
+  POLYGON = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.POLYGON';
+  CONFIRM_RESET = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET';
+  CONFIRM_RESET_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET_DESC';
 
   @ViewChild('stepper') private myStepper: MatStepper;
   @ViewChild('dgnShape') elShape: any;
@@ -1391,12 +1396,13 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   resetMapSetting() {
+    const updated_confirm_reset = this.translateService.instant(this.CONFIRM_RESET);
+    const updated_confirm_reset_desc = this.translateService.instant(this.CONFIRM_RESET_DESC);
+
     if(this.fromDate || this.toDate || this.secondFormGroup.valid || this.selectedViolationTypeOption
       || this.selectedAlertTypeOption ) {
-        const title = 'Confirm Geofence Reset';
-        const desc = 'Are you sure want to reset geofence details ?';
         const type = 'GEOFENCE_DETAILS';
-        this.openConfirmationPopup(type, title, desc);
+        this.openConfirmationPopup(type, updated_confirm_reset, updated_confirm_reset_desc);
     }
   }
 

@@ -111,7 +111,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DASH_BREADCRUMB' + this.tripDetails.tripName;
+        this.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };

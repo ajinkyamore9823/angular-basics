@@ -132,7 +132,8 @@
       "ROLE_DELETION": "Role Deletion",
       "DELETION_SUCCESS": "Role successfully deleted",
       "FAILED_TO_DELETE_ROLE": "Failed to delete role: {{roleName}}",
-      "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}"
+      "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}",
+      "ROLE" : "Role"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -211,6 +212,9 @@
         "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details.",
         "SEARCH_FILE": "Search File",
         "FILE_NAME": "FILE NAME",
+        "DATE_&_TIME":"date & time",
+        "UPLOADED_BY":"uploaded by",
+        "DOWNLOAD":"download",
         "TARGET_TYPE": "Target Type",
         "COMMAND": "Command",
         "DESCRIPTION": "Description",
@@ -389,7 +393,8 @@
         "COMMAND_SENT_SUCCESSFULL": "Command sent successfully",
         "COMMAND_SENT_MESSAGE": "Command sent to all the devices of device group",
         "COMMAND_FAILED": "Failed to send command",
-        "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group"
+        "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group",
+        "REDIRECT_TO_DEVICE_MONITORING":"Redirect to Device Monitoring"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "New Group",
@@ -573,6 +578,7 @@
         "COMMAND_PARAMETERS": "Command Parameters",
         "SEND": "Send",
         "CANCEL_BUTTON": "Cancel",
+        "EXECUTE_COMMAND":"Execute Command",
         "RESOLUTION_LIST": "Resolution List",
         "PLEASE_VISIT": "Please visit service center",
         "VALIDATION_ERROR": "Validation Error",
@@ -1021,7 +1027,31 @@
         "FILE_NAME": "File Name",
         "FILE_SIZE": "File Size",
         "FILE_TYPE": "File Type",
-        "CREATED_BY": "Created By"
+        "CREATED_BY": "Created By",
+        "THANK_YOU": "Thank you for adding the package for campaign creation.This feature is not available right now,This will be available super soon! Thanks you !",
+        "DATA_NOT_FOUND": "Data Not Found",
+        "NO_DATA": "Currently there is no data in package to download! Please try again later.",
+        "PLEASE_WAIT": "Please wait...",
+        "PLEASE_WAIT_DESC": "Please wait while file is uploading",
+        "INVALID_FILE": "Invalid File Format",
+        "UPLOAD_RPM": "Please upload RPM file.",
+        "PROCESSING": "Processing….",
+        "NO_FILE_SELECTED": "No file selected",
+        "PLEASE_SELECT_FILE": "Please select file",
+        "SOFTWARE_PKG_UPLOADING": "Software Package Uploading...",
+        "PKG_UPLOAD_SUCCESS": "Software Package Uploaded Successfully...",
+        "FAILED_UPLOAD_FILE": "Failed to upload file",
+        "FAILED_UPLOAD_FILE_DESC": "It was not possible to upload this file at moment please try again later.",
+        "BIN_FILE_UPLOAD_SUCCESS": "Your binary file has been uploaded successfully",
+        "SOFT_PKG_UPDATED": "Software Package Updated Successfully...",
+        "FAILED_UPDATE_PKG": "Failed to update package",
+        "FAILED_UPDATE_PKG_DESC": "Found exisitng software package but failed to update it please retry later.",
+        "FILE_IS_EXTRACTING": "The file is extracting please wait Do not cancel the action.",
+        "FILE_UPLOADING_WAIT": "The file is Uploading please wait…",
+        "FILE_UPLOAD_SUCCESS": "File Uploaded successfully",
+        "FILE_PRESENT": "File is already present. Try some another file to upload.",
+        "FAILED_CREATE_UPLOAD_REQ": "Failed to create file upload request",
+        "THERE_WAS_ERROR": "There was an error creating a file upload request."
       },
       "NEW_FILE": {
         "PACKAGE_REPOSITORY_MANAGEMENT": "Package Repository Management",
@@ -1047,7 +1077,12 @@
     "PACKAGE_VERSION_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_VERSION": "New Version",
-        "SEARCH": "Search"
+        "SEARCH": "Search",
+        "THANK_YOU": "Thank you for adding the package for campaign creation.This feature is not available right now,This will be available super soon! Thanks you !",
+        "PLEASE_WAIT": "Please wait",
+        "PACKAGE_DISABLED_PROGRESS": "Package version disable in progress !",
+        "SUCCESS": "Success",
+        "PACKAGE_DISABLED_SUCCESS": "Package version disabled successfully !"
       },
       "NEW_VERSION": {
         "CONFIRM_DELETION": "Confirm Role Deletion",
@@ -1136,7 +1171,38 @@
       "GATE_ARRAY": "Gate Array",
       "STATION_DEVICE_POSITION": "Station Device Position",
       "WELCOME": "Welcome!",
-      "WELCOME_TEXT": "Welcome to the DMS Portal. Your account has been verified and the authentication process has been completed. A world of Device Management experience awaits. So, let’s begin!"
+      "WELCOME_TEXT": "Welcome to the DMS Portal. Your account has been verified and the authentication process has been completed. A world of Device Management experience awaits. So, let's begin!",
+      "AGENCY_ID": "Agency Id",
+      "AGENCY_NAME": "Agency Name",
+      "GEOGRAPHICAL_AREA": "Geographical Area",
+      "CUSTOMER_ID": "Customer Id",
+      "OPERATOR_ID": "Operator Id",
+      "OPERATOR_NAME": "Operator Name",
+      "OPERATOR_TYPE": "Operator Type",
+      "STATION_ID": "Station Id",
+      "STATION_NAME": "Station Name",
+      "LONGITUDE": "Longitude",
+      "LATITUDE": "Latitude",
+      "FACILITY_ID": "Facility Id",
+      "FACILITY_NAME": "Facility Name",
+      "VEHICLE_ID": "Vehicle Id",
+      "LOGICAL_DEVICE_ID": "Logical Device Id",
+      "DEVICE_TYPE": "Device Type",
+      "POSITION": "Position",
+      "ARRAY_ID": "Array Id",
+      "SUB-STATION_ID": "Sub-Station Id",
+      "ARRAY_NAME": "Array Name",
+      "SUB-STATION_NAME": "Sub-Station Name",
+      "HOST_DEVICE": "Host Device",
+      "POSITION_NAME": "Position Name",
+      "HOST_DEVICE_ID": "Host Device ID",
+      "ARRAY_POSITION": "Array Position",
+      "FILE_ID": "File Id",
+      "FILE_NAME": "File Name",
+      "UPLOADED_BY": "Uploaded By",
+      "UPLOADED_ON": "Uploaded On",
+      "SERIAL_NO":"Serial No"
+
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Customer Name",
@@ -1173,6 +1239,7 @@
       "YOUR_PACKAGE_HERE": "your package here",
       "BROWSE": "browse",
       "LIST": "List",
+      "NEW": "New",
       "INVALID_FILE": "Invalid File",
       "SELECT_VALID_TEXT": "Please select a valid text/csv file that contains valid",
       "DETAILS": "details.",
@@ -1664,7 +1731,43 @@
         "CONFIRM_GEO_USER_MAPPING": "Confirm Geofence User Mapping",
         "CONFIRM_GEO_USER_MAPPING_DESC": "Do you want to proceed with Geofence User UnMapping:",
         "CONFIRM_SCHEDULE_DELETION": "Confirm Schedule Deletion",
-        "CONFIRM_SCHEDULE_DELETION_DESC": "Do you want to proceed with deletion of Schedule:"
+        "CONFIRM_SCHEDULE_DELETION_DESC": "Do you want to proceed with deletion of Schedule:",
+        "LAST_FIVE_DAYS": "Last 5 days",
+        "LAST_TEN_DAYS": "Last 10 days",
+        "LAST_FIFTEEN_DAYS": "Last 15 days",
+        "DAYS": "Days",
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "BAR": "BAR",
+        "LINE": "LINE",
+        "SEARCH_FILE": "Search File",
+        "DEVICES_FOUND": "Devices Found",
+        "VEHICLES_FOUND": "Vehicles Found",
+        "MAPPED_DEVICES": "Mapped Devices",
+        "MAPPED_VEHICLES": "Mapped Vehicles",
+        "VEHICLE_SELECTED": "Vehicle Selected",
+        "VEHICLES_SELECTED": "Vehicles Selected",
+        "DEVICES_SELECTED": "Devices Selected",
+        "MAP": "MAP",
+        "UNMAP": "UNMAP",
+        "SEARCH_DEVICE": "Search Device",
+        "SEARCH_USER_EMAIL": "Search user name or email",
+        "ARE_YOU_SURE": "Are you sure for selecting the Start date & time to Add New Schedule?",
+        "ARE_YOU_SURE_END": "Are you sure for selecting the End date & time to Add New Schedule?",
+        "WANT_SETUP": "Do you want to setup SMS as well?",
+        "SORT_BY": "Sort by",
+        "DAILY": "Daily",
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly",
+        "CUSTOM": "Custom",
+        "SCHEDULE_REPORTS": "Schedule Reports",
+        "ADD_NEW_SCHEDULE": "Add New Schedule",
+        "NEW_GEOFENCE_BUTTON": "New Geofence",
+        "MAP_MORE_VEHICLES": "Map More Vehicles",
+        "MAP_MORE_DEVICES": "Map More Devices",
+        "NAME": "Name",
+        "SEND_TO": "Send To",
+        "ACTIONS": "Actions"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -1832,7 +1935,12 @@
         "CONFIRM_ASSET_RESET": "Confirm Asset Mapping Reset",
         "CONFIRM_ASSET_RESET_DESC": "Are you sure want to reset asset mapping details ?",
         "DEVICES": "Devices",
-        "DEVICE_GROUPS": "Device Groups"
+        "DEVICE_GROUPS": "Device Groups",
+        "CIRCLE": "Circle",
+        "RECTANGLE": "Rectangle",
+        "POLYGON": "Polygon",
+        "CONFIRM_RESET": "Confirm Geofence Reset",
+        "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "Geofence updation is in progress !",
@@ -2602,5 +2710,55 @@
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
     "SELECT_ALL_VEHICLES": "Select all vehicles"
-  }
+  },
+
+  "COLLECTION NAME":"COLLECTION NAME",
+  "DEVICE TYPE":"DEVICE TYPE",
+  "VERSION NUMBER":"VERSION NUMBER",
+  "SOFTWARE MANIFEST FILE":"SOFTWARE MANIFEST FILE",
+
+  "Target Type":"Target Type",
+  "Command":"Command",
+  "Description":"Description",
+  "Parameter Count":"Parameter Count",
+
+  "COMPONENT ID":"COMPONENT ID",
+  "DESCRIPTION":"DESCRIPTION",
+
+  "STATUS CODE":"Status Code",
+  "TYPE":"type",
+
+  "Device type":"Device type",
+  "CONFIGURATION LABEL":"Configuration label",
+
+  "HARDWARE MANIFEST FILENAME":"HARDWARE MANIFEST FILENAME",
+  "Hardware Id":"Hardware Id",
+  "Version":"Version",
+  "Serial":"Serial",
+  "Hardware Position":"Hardware Position",
+
+  "CAMPAIGN STATUS":"CAMPAIGN STATUS",
+  "SELECT": "Select",
+
+  "NAME": "NAME",
+  "TARGET DEVICE TYPE":"TARGET DEVICE TYPE",
+  "CREATED BY":"CREATED BY",
+  "DATE": "DATE",
+  "PRIORITY":"PRIORITY",
+  "ORCHESTRATION TYPE":"ORCHESTRATION TYPE",
+  "ACTION":"ACTION",
+
+  "BATCH NUMBER":"BATCH NUMBER",
+  "DEVICE COUNT":"DEVICE COUNT",
+  "BATCH STATUS":"BATCH STATUS",
+
+  "DEVICE ID":"DEVICE ID",
+  "UPDATE STATUS":"UPDATE STATUS",
+  "TIMESTAMP":"TIMESTAMP",
+  "FILE NAME":"FILE NAME",
+  "DOWNLOAD":"DOWNLOAD"
+
+
+
+
 }

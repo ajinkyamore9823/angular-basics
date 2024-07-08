@@ -588,7 +588,9 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   addMarker() {
     this.lng = [];
     this.lat = [];
-    const popupTemplate = '<div class="customInfobox pad-10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    let stringDeviceId = this.translateService.instant('COMMON.DEVICE_ID_TITLE');
+    let statusString = this.translateService.instant("DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS")
+    const popupTemplate = `<div class="customInfobox pad-10px"><div class="name">${stringDeviceId}: {id}</div> ${statusString}: {description}</div>`;
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,

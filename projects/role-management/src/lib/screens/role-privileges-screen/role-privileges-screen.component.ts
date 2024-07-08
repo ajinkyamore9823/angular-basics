@@ -40,7 +40,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   
   listOptions = {
     sortKeys: ["name"],
-    sortLabels: ["Role"],
+    sortLabels: ["ROLE_MANAGEMENT.DASHBOARD.ROLE"],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: false,

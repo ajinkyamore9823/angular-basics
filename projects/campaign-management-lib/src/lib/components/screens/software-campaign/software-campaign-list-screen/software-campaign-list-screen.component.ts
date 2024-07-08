@@ -166,11 +166,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
       } as any, 0, 2000).subscribe((x: any) => {
 
-        console.log("get all campaign data", x);
-        console.log("get all campaign data---", x.content);
         x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
-        console.log("get all campaign data---", x);
-        console.log("Campaign Id", x.content[0].campaignId);
         this.clickedCampaignId = x.content[0].campaignId;
 
         this.campaignDataSource.data = x.content.map(x => {

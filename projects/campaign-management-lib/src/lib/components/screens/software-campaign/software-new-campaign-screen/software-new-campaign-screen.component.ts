@@ -470,7 +470,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   constructor(private intercom: IntercomService,
     private route: ActivatedRoute, private router: Router, private dialog: MatDialog
-    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService, private translateService:TranslateService
+    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService, private translateService: TranslateService
   ) {
     this.cols = ['operationalStatus', 'activeFaults']
   }
@@ -578,7 +578,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     const updated_package_error = this.translateService.instant(this.PACKAGE_ERROR);
     const updated_package_error_desc = this.translateService.instant(this.PACKAGE_ERROR_DESC);
 
-    console.log('createCampaign method called');
     if (this.activeTab === this.PACKAGE_REPOSITORIES) {
       if (this.packageDataCount === null || this.packageDataCount === 0) {
         this.intercom.showToaster(updated_package_error, updated_package_error_desc, TOASTER_TYPES.ERROR);
@@ -588,8 +587,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
       this.selectedPackage = this.createCampaignData.packageData;
       this.selectedDevicesCount = this.createCampaignData.devices.length;
-      console.log('selectedDevicesCount in Parent:', this.selectedDevicesCount);
-      console.log('selectedPackageData in parent', this.selectedPackage);
       this.activeTab = this.DEVICES;
       this.selectedTab(this.DEVICES);
 
@@ -780,7 +777,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.elFaultSelection.resetLabel();
     this.searchDevices();
     this.checkPageValidation();
-    console.log("this.filterCriteria.deviceTypeId",this.filterCriteria.deviceTypeId)
 
   }
   updateSearchModel($event: string) {
@@ -941,10 +937,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
-        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId,1, 100).subscribe((x: any) => {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;
-          console.log('deviceTypes', this.deviceTypes);
-
         });
       }
     });
@@ -961,7 +955,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     }
     let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
-      console.log('device groups>>>>>>>>>>>>>>>>>>>>>>', x);
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;
     })
@@ -1554,21 +1547,21 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   onSelectDevice(device) {
     console.log("testing", this.createCampaignData.devices);
-  
+
     if (this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
       this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
     } else {
       this.createCampaignData.devices.push(device);
     }
-  
+
     this.selectedDevicesCount = this.createCampaignData.devices.length;
     console.log("count", this.selectedDevicesCount);
     console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
-  
+
     this.selectedDevicesForFilter = this.createCampaignData.devices;
     this.checkPageValidation();
   }
-  
+
 
   onSelectDeviceView(device) {
     console.log("device", device)
@@ -1648,6 +1641,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+
+    });
+
+    this.map.events.add('ready', () => {
       let mapControls = this.map.controls.getControls();
       this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
@@ -1699,41 +1696,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.onClear();
     // Remove custom map layers if exists
     this.removeMapLayers();
-    // this.isLoading = true;
-    console.log(this.filterCriteria);
-    // this.vehicleListSubscription = this.vehicleCampaignResourceService.
-    //   viewApplicableVehiclesUsingPOST({ filter_criteria: JSON.stringify(this.filterCriteria) },
-    //     this.page.page, this.page.size, null, 'response')
-    //   .subscribe((response) => {
-    //     const responseData = response.body;
-    //     if (responseData && (responseData.length > 0)) {
-    //       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-    //       if (response.headers.get('X-Total-Count')) {
-    //         this.page.totalElements = +response.headers.get('X-Total-Count');
-    //       } else {
-    //         this.page.totalElements = 50; // fallback count
-    //       }
-    //       this.rows = responseData;
-    //       this.addMarker();
-    //     } else {
-    //       this.rows = [];
-    //     }
-    //     this.isLoading = false;
-    //   }, (error) => {
-    //     this.rows = [];
-    //     //this.errorHandlingService.errorHandling(error.status, '', 'No vehicles found');
-    //     this.isLoading = false;
-    //   });
-
     const responseData = [...this.devicesForFilter];
     const response = {};
     if (responseData && (responseData.length > 0)) {
-      // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-      // if (response != null && response.headers.get('X-Total-Count')) {
-      //   this.page.totalElements = +response.headers.get('X-Total-Count');
-      // } else {
-      //this.page.totalElements = 50; // fallback count
-      // }
       this.rows = responseData;
       this.addMarker();
     } else {
@@ -1768,7 +1733,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   addMarker() {
     this.lng = [];
     this.lat = [];
-    const popupTemplate = '<div class="customInfobox marker-popup-template"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    let stringDeviceId = this.translateService.instant('COMMON.DEVICE_ID_TITLE');
+    let statusString = this.translateService.instant("DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS")
+    const popupTemplate = `<div class="customInfobox marker-popup-template"><div class="name">${stringDeviceId}: {id}</div> ${statusString}: {description}</div>`;
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,

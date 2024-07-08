@@ -18,13 +18,6 @@ import { DatePipe } from '@angular/common';
 })
 export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
-  FILE_NAME = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.FILE_NAME';
-  TARGET_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.TARGET_TYPE';
-  COMMAND = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.COMMAND';
-  DESCRIPTION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DESCRIPTION';
-  PARAMETER_COUNT = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.PARAMETER_COUNT';
-
-
   filteredContents: any;
   activeSlide: string;
   isLatestView: boolean = false;
@@ -94,7 +87,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   SWColumns = ['Component File Name', 'Version'];
   DSCColumns = ['Status Code', 'Description', 'type'];
   EPColumns = ['Device type', 'Configuration label', 'Description'];
-  ViewPreviousColumns = [this.FILE_NAME, 'date & time', 'uploaded by', 'download']
+  ViewPreviousColumns = ['file name', 'date & time', 'uploaded by', 'download']
   selectColsForFile = [{
     name: "File Id",
     value: "File Id",
