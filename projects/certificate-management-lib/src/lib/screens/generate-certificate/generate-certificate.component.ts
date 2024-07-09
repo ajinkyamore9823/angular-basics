@@ -11,7 +11,7 @@ export class GenerateCertificateComponent implements OnInit {
   
   tabRoot = 'Root Certificate';
   tabIntermediate = 'Intermediate Certificate';
-  tabDefault = 'Default Certificate';
+  tabDefault = 'Leaf Certificate';
   mainContentOptions = {
     tabs: [this.tabRoot, this.tabIntermediate, this.tabDefault]
   };

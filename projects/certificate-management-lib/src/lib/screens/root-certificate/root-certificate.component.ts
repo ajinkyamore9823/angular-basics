@@ -3,7 +3,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -36,6 +39,7 @@ export class RootCertificateComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
+    private dialog: MatDialog,
     private spinnerService: NgxSpinnerService,
 
   ) { }
@@ -173,21 +177,25 @@ export class RootCertificateComponent implements OnInit {
       this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
+          const dialogRef = this.dialog.open(SuccessPopupComponent, {
+            data: {
+              action: 'root'
+            },
+            backdropClass: "blur-background"
+          });
           this.resetFormValues();
           this.spinnerService.hide();
         }
       }, (err) => {
         this.spinnerService.hide();
-        let title = "Certificate Name Already In Use"
-        let desc = "Certificate with below Name or CA Prefix already in use."
-        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else {
-          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-        }
-      }
-      );
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate certificate",
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
+      });
     }
   }
 
