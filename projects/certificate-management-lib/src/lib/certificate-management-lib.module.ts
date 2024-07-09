@@ -16,6 +16,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatIconModule } from '@angular/material/icon';
 import { SuccessPopupComponent } from './popups/success-popup/success-popup.component';
 import { ErrorPopupComponent } from './popups/error-popup/error-popup.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 @NgModule({
@@ -40,6 +41,7 @@ import { ErrorPopupComponent } from './popups/error-popup/error-popup.component'
     MatInputModule,
     NgbModule,
     MatIconModule,
+    MatDialogModule,
   ],
   exports: [
     CertificateManagementLibComponent
