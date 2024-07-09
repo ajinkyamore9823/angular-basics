@@ -70,7 +70,7 @@
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a State</mat-label>
                     <mat-select (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search" formControlName="stateName"
-                      #singleSelect [value]="selectedStateName" (closed)="onClose()" >
+                      #singleSelectState [value]="selectedStateName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
                           [(ngModel)]="stateSearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllStates($event.target.value)"
@@ -87,8 +87,8 @@
                         </div>   
                       </mat-option>
                     </mat-select>
-                    <img *ngIf="!singleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-                    <img *ngIf="singleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                    <img *ngIf="!singleSelectState.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                    <img *ngIf="singleSelectState.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
                   </mat-form-field>
             </div>
             <div class="kamp-input-box col-4 flex-css">
@@ -96,7 +96,7 @@
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a Locality</mat-label>
                     <mat-select (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search" formControlName="cityName"
-                      #singleSelect [value]="selectedCityName" (closed)="onClose()" >
+                      #singleSelectLocality [value]="selectedCityName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
                           [(ngModel)]="citySearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllCities($event.target.value)"
@@ -113,8 +113,8 @@
                         </div> 
                       </mat-option>
                     </mat-select>
-                    <img *ngIf="!singleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-                    <img *ngIf="singleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                    <img *ngIf="!singleSelectLocality.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                    <img *ngIf="singleSelectLocality.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
                   </mat-form-field>
             </div>
         </div>
