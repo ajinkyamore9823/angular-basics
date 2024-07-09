@@ -1,9 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { MatDialog } from '@angular/material/dialog';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 
 @Component({
   selector: 'lib-intermediate-certificate',
@@ -19,9 +22,11 @@ export class IntermediateCertificateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   constructor(
     public errorHandlingService: ErrorHandlingService, 
-    public intercom: IntercomService,
-    public spinnerService: NgxSpinnerService,
-    public certificateService:CertificateControllerService) { }
+    private intercom: IntercomService,
+    private spinnerService: NgxSpinnerService,
+    private certificateService:CertificateControllerService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     // this.getRootCertificate();
@@ -51,20 +56,25 @@ export class IntermediateCertificateComponent implements OnInit {
     this.spinnerService.show();
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
-        this.intercom.showToaster('Generated Successfully',`Intermediate certificate generated successfully`,TOASTER_TYPES.SUCCESS);
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            action: 'intermediate'
+          },
+          backdropClass: "blur-background"
+        });
         this.intermediateCertForm.reset();
         this.elRootDrop.resetLabel();
         this.spinnerService.hide();
       }
       }, (err) => {
         this.spinnerService.hide();
-        let title = "Certificate Name Already In Use"
-        let desc = "Certificate with below Name or CA Prefix already in use."
-        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else {
-          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-        }
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate certificate",
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
       }
   )
   }

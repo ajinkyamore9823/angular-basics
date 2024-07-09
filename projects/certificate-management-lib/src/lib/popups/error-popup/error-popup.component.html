@@ -1,0 +1,21 @@
+<div mat-dialog-content class="resolution-popup-class">
+    <div>
+        <div class="popup-container">
+            <div class="close-btn" (click)="onClose()">
+              <img src="assets/img/delete.svg" alt="Cancel Icon" class="img-class"
+                />
+            </div>
+          </div>
+        <div class="popup-heading">
+            <div>
+                <img src="assets/img/Cross.png" alt="">
+            </div>
+            <div class="trip-heading mt-30">
+                {{data?.title}}
+            </div>
+            <div class="trip-text">
+                {{data?.desc}}
+            </div>
+        </div>
+    </div>
+</div>

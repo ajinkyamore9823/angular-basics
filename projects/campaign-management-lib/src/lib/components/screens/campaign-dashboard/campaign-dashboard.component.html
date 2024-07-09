@@ -99,7 +99,7 @@
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
-              <div class="page-size-container" *ngIf="PAGES>1">
+              <div class="page-size-container" *ngIf="filteredActiveCampaigns.length > 5" >
               <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingActivePageSize($event)" [value]="selectedPageSize">
@@ -260,7 +260,7 @@
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
-              <div class="page-size-container" *ngIf="P_PAGES>1">
+              <div class="page-size-container" *ngIf="filteredPausedCampaigns.length > 5">
               <span class="page-size-title">Rows per page</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptionsPaused"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
