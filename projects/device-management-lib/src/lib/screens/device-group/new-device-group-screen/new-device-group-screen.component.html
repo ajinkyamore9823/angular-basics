@@ -15,7 +15,7 @@
               <div class="p-2"></div>
               <div class="w-100">
                 <label for="email">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME' | translate}} <span class="color-cs">*</span></label>
-                <input placeholder="'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_PLACEHOLDER' | translate}}" formControlName="deviceTypeName" id="deviceTypeName"
+                <input placeholder="{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_PLACEHOLDER' | translate}}" formControlName="deviceTypeName" id="deviceTypeName"
                   class="form-control" type="text" autocomplete="off"  >
                 &nbsp;<small  class="form-text text-danger  sm-1"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newDeviceForm.get('deviceTypeName')).hasError">
