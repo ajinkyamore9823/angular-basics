@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MultiSelectTableComponent } from './multi-select-table.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('MultiSelectTableComponent', () => {
   let component: MultiSelectTableComponent;
@@ -8,6 +9,7 @@ describe('MultiSelectTableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports:[TranslateModule.forRoot()],
       declarations: [ MultiSelectTableComponent ]
     })
     .compileComponents();

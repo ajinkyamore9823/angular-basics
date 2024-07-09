@@ -3,6 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { PopupComponent } from './popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PopupComponent', () => {
   let component: PopupComponent;
@@ -12,7 +13,7 @@ describe('PopupComponent', () => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: arg => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule],
+      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [PopupComponent],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },{ provide: MatDialogRef, useFactory: matDialogRefStub }]
