@@ -7,6 +7,7 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib
 import { CertificateControllerService } from 'api-lib';
 import { of, throwError } from 'rxjs';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 describe('RootCertificateComponent', () => {
   let component: RootCertificateComponent;
@@ -14,6 +15,7 @@ describe('RootCertificateComponent', () => {
   let certificateService: jasmine.SpyObj<CertificateControllerService>;
   let intercomService: jasmine.SpyObj<IntercomService>;
   let spinnerService: jasmine.SpyObj<NgxSpinnerService>;
+  let dialogRef: MatDialogRef<any>;
   beforeEach(async () => {
     const errorHandlingServiceStub = () => ({
       getErrorMsgsForFields: (string) => ({}),
@@ -23,6 +25,7 @@ describe('RootCertificateComponent', () => {
       providers: [
         FormBuilder,MatSnackBar,
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        { provide: MatDialog, useValue: dialogRef },
         {
           provide: CertificateControllerService,
           useValue: {

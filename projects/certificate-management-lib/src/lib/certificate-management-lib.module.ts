@@ -41,7 +41,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatInputModule,
     NgbModule,
     MatIconModule,
-    MatDialogModule
+    MatDialogModule,
   ],
   exports: [
     CertificateManagementLibComponent

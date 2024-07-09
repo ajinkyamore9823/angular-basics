@@ -8,11 +8,12 @@ import { CertificateControllerService } from 'api-lib';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 describe('DefaultCertificateComponent', () => {
   let component: DefaultCertificateComponent;
   let fixture: ComponentFixture<DefaultCertificateComponent>;
-
+  let dialogRef: MatDialogRef<any>;
   beforeEach(async () => {
     const errorHandlingServiceStub = () => ({
       getErrorMsgsForFields: (string) => ({}),
@@ -23,6 +24,7 @@ describe('DefaultCertificateComponent', () => {
         MatSnackBar,SnackBarService,OverlayModule,
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        { provide: MatDialog, useValue: dialogRef },
         {
           provide: CertificateControllerService,
           useValue: {

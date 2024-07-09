@@ -7,11 +7,12 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib
 import { of } from 'rxjs';
 import { CertificateControllerService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 
 describe('IntermediateCertificateComponent', () => {
   let component: IntermediateCertificateComponent;
   let fixture: ComponentFixture<IntermediateCertificateComponent>;
-
+  let dialogRef: MatDialogRef<any>;
   beforeEach(async () => {
     const routerStub = () => ({
       navigate: array => ({}),
@@ -23,6 +24,9 @@ describe('IntermediateCertificateComponent', () => {
       providers: [
         { provide: Router, useFactory: routerStub },
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
+        {
+          provide: MatDialog, useValue: dialogRef 
+        },
         {
           provide: CertificateControllerService,
           useValue: {
