@@ -2688,7 +2688,8 @@
     "COULD_NOT_BE": "no pudo ser",
     "SORT_BY_DATE": "Ordenar por fecha",
     "D": "d",
-    "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles"
+    "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
+    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
 },
   "COMMON": {
     "SELECTED": "Seleccionado",

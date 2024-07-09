@@ -174,7 +174,7 @@
         <div class="table-container-top">
           <ngx-datatable class="bootstrap" [rows]="pausedPaginatedRows[P_CURR_PAGE - 1]"
             [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="44"
-            [messages]="{emptyMessage: 'No Paused Campaign data available'}">
+            [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_PAUSED_CAMPAIGN' | translate)}">
 
             <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_NAME'|translate}}"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
