@@ -43,6 +43,7 @@ export class CampaignDashboardComponent implements OnInit {
   viewAllbtn=true;
   showActiveCampaign=true;
   showPausedCampaign=true;
+  currentView: 'dashboard' | 'active' | 'paused' = 'dashboard';
   activeCampaigns = [];
   pausedCampaigns = [];
   searchTerm="";
@@ -87,13 +88,14 @@ export class CampaignDashboardComponent implements OnInit {
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
     private router: Router,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
-        this.getTableData();
+        this.initializeViewAndData();
       }
     });
     this.getAlertData();
@@ -103,35 +105,62 @@ export class CampaignDashboardComponent implements OnInit {
     this.dialog.afterAllClosed.subscribe(() => {       
       document.body.classList.remove('popup-open');     
     });
- 
   }
 
-  viewAllTable(campaign)
-  {
-    this.viewAllbtn=false;
-    if(campaign=='paused')
-    {
-      this.showActiveCampaign=false;
-      this.showPausedCampaign=true;
-      this.pausedSelectedPageSize=this.pausedCampaigns.length;
-      this.getPausedTableData();
+  initializeViewAndData() {
+    this.route.queryParams.subscribe(params => {
+      const view = params['view'];
+      const pageSize = params['pageSize'] ? parseInt(params['pageSize'], 10) : null;
+
+      if (view === 'active') {
+        this.viewAllTable('active', true, pageSize);
+      } else if (view === 'paused') {
+        this.viewAllTable('paused', true, pageSize);
+      } else {
+        this.showBothTables(true);
+      }
+    });
+  }
+
+  viewAllTable(campaign: 'active' | 'paused', isInitialLoad: boolean = false, pageSize?: number) {
+    this.viewAllbtn = false;
+    this.showActiveCampaign = campaign === 'active';
+    this.showPausedCampaign = campaign === 'paused';
+    
+    if (campaign === 'paused') {
+      this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
+      this.getPausedTableData(this.pausedSelectedPageSize);
+    } else {
+      this.selectedPageSize = pageSize || this.activeCampaigns.length || this.selectedPageSize;
+      this.getActiveTableData(this.selectedPageSize);
     }
-    else{
-      this.showActiveCampaign=true;
-      this.showPausedCampaign=false;
-      this.selectedPageSize=this.activeCampaigns.length;
-      this.getActiveTableData();
+    
+    if (!isInitialLoad) {
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { view: campaign, pageSize: campaign === 'active' ? this.selectedPageSize : this.pausedSelectedPageSize },
+        queryParamsHandling: 'merge'
+      });
     }
   }
   
-  showBothTables(){
-    this.viewAllbtn=true;
-    this.showActiveCampaign=true;
-    this.showPausedCampaign=true;
-    this.pausedSelectedPageSize=this.selectedPageSize=5;
+  showBothTables(isInitialLoad: boolean = false) {
+    this.viewAllbtn = true;
+    this.showActiveCampaign = true;
+    this.showPausedCampaign = true;
+    this.pausedSelectedPageSize = this.selectedPageSize = 5;
     this.getTableData();
-    this.searchTerm="";
+    this.searchTerm = "";
+    
+    if (!isInitialLoad) {
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { view: null, pageSize: null },
+        queryParamsHandling: 'merge'
+      });
+    }
   }
+
 
   getTableData() {
     this.activePaginatedRows = [];
@@ -139,11 +168,10 @@ export class CampaignDashboardComponent implements OnInit {
     this.getPausedTableData();
   }
 
-  getActiveTableData()
-  {
+  getActiveTableData(pageSize: number = this.selectedPageSize) {
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
       this.activeCampaigns = [...res];
-      this.filteredActiveCampaigns=this.activeCampaigns;
+      this.filteredActiveCampaigns = this.activeCampaigns;
       if (this.activeCampaigns) {
         this.selectedPageSize = this.viewAllbtn ? this.selectedPageSize:this.activeCampaigns.length;
         this.activePaginatedRows =  PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize);
@@ -152,8 +180,9 @@ export class CampaignDashboardComponent implements OnInit {
       }
     });
   }
-  getPausedTableData()
-  {
+  
+
+  getPausedTableData(pageSize: number = this.pausedSelectedPageSize) {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
       this.pausedCampaigns = [...res];
       this.filteredPausedCampaigns=this.pausedCampaigns;
@@ -192,11 +221,26 @@ export class CampaignDashboardComponent implements OnInit {
   afterSelectingActivePageSize(event) {
     this.selectedPageSize = event.value;
     this.resetPagination();
+    this.updateUrlParams();
   }
 
   afterSelectingPageSize(event) {
     this.pausedSelectedPageSize = event.value;
     this.resetPagination();
+    this.updateUrlParams();
+  }
+
+  updateUrlParams() {
+    const currentView = this.showActiveCampaign && !this.showPausedCampaign ? 'active' : 
+                        (this.showPausedCampaign && !this.showActiveCampaign ? 'paused' : null);
+    const pageSize = currentView === 'active' ? this.selectedPageSize : 
+                     (currentView === 'paused' ? this.pausedSelectedPageSize : null);
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { view: currentView, pageSize: pageSize },
+      queryParamsHandling: 'merge'
+    });
   }
 
 
@@ -300,11 +344,11 @@ export class CampaignDashboardComponent implements OnInit {
     this.P_CURR_PAGE = 1;
   }
 
-  afterActivePageSelected(page) {
+  afterActivePageSelected(page : any) {
     this.CURR_PAGE = page;
   }
 
-  afterPageSelected(page) {
+  afterPageSelected(page : any) {
     this.P_CURR_PAGE = page;
   }
 
@@ -479,7 +523,6 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmReject() {
-    console.log("Inside confirmReject()");
     if (this.selectedAlert && this.selectedAlert.campaignId) {
       const campaignId = [this.selectedAlert.campaignId];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {

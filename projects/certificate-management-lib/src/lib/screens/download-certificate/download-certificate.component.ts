@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -15,7 +18,7 @@ export class DownloadCertificateComponent implements OnInit {
     tabs: ['Get Certificate']
   };
   activeSlide = 'Get Certificate';
-  certificateOption = ['Root', 'Intermediate', 'Default'];
+  certificateOption = ['Root', 'Intermediate', 'Leaf'];
   selectedCertType: any;
   selectedCerName: any;
   isDisabled = true
@@ -28,7 +31,9 @@ export class DownloadCertificateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   constructor(
     private intercom: IntercomService,
-    private certificateService: CertificateControllerService) { }
+    private certificateService: CertificateControllerService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     this.downloadCertificateForm = new FormGroup({})
@@ -41,7 +46,9 @@ export class DownloadCertificateComponent implements OnInit {
     this.certificateService.fetchCertificateNamesUsingGET(this.selectedCertType, selectedCustomer.customerId).subscribe((res) => {
       res.certificateNames.forEach((cert) => {
         this.certificateNameOption.push(cert)
-      })
+      },(err)=>{
+        this.certificateNameOption=[];
+      });
     });
   }
 
@@ -66,12 +73,24 @@ export class DownloadCertificateComponent implements OnInit {
         downloadLink.href = URL.createObjectURL(res);
         downloadLink.download = `${this.selectedCerName}.pem`; // Specify a filename for the downloaded file
         downloadLink.click();
-        this.intercom.showToaster('Success', `Certificate downloaded successfully`, TOASTER_TYPES.SUCCESS);
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            name: this.selectedCerName,
+            action: 'download'
+          },
+          backdropClass: "blur-background"
+        });
         this.elCertType.resetLabel();
         this.elCertName.resetLabel();
       }
     }, (err: any) => {
-      this.intercom.showToaster('Failed to download file', 'It was not possible to download this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+      const dialogRef = this.dialog.open(ErrorPopupComponent, {
+        data: {
+          title: "Failed to download certificate",
+          desc : err.error.detail
+        },
+        backdropClass: "blur-background"
+      });
     })
   }
 
