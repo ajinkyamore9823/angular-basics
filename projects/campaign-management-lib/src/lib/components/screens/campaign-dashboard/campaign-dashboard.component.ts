@@ -145,7 +145,8 @@ export class CampaignDashboardComponent implements OnInit {
       this.activeCampaigns = [...res];
       this.filteredActiveCampaigns=this.activeCampaigns;
       if (this.activeCampaigns) {
-        this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
+        this.selectedPageSize = this.viewAllbtn ? this.selectedPageSize:this.activeCampaigns.length;
+        this.activePaginatedRows =  PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize);
         this.PAGES = this.activePaginatedRows.length;
         this.CURR_PAGE = 1;
       }
@@ -157,7 +158,8 @@ export class CampaignDashboardComponent implements OnInit {
       this.pausedCampaigns = [...res];
       this.filteredPausedCampaigns=this.pausedCampaigns;
       if (this.pausedCampaigns) {
-        this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
+        this.pausedSelectedPageSize = this.viewAllbtn ? this.pausedSelectedPageSize:this.pausedCampaigns.length;
+        this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize);
         this.P_PAGES = this.pausedPaginatedRows.length;
         this.P_CURR_PAGE = 1;
       }
