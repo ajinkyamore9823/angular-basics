@@ -13,6 +13,14 @@ import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
   styleUrls: ['./campaign-dashboard.component.scss'],
 })
 export class CampaignDashboardComponent implements OnInit {
+
+  SORT_BY_DATE = 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE';
+  PENDING = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+  FAILED = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';
+  IN_PROGRESS = 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS';
+  COMPLETE = 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE';
+  PAUSED = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';
+
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any
@@ -30,8 +38,8 @@ export class CampaignDashboardComponent implements OnInit {
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
-  pausedsortFilterArray = ['Sort by Date', 'Failed', 'Paused', 'Complete'];
+  sortFilterArray = [this.SORT_BY_DATE, this.PENDING, this.FAILED, this.IN_PROGRESS, this.COMPLETE];
+  pausedsortFilterArray = [this.SORT_BY_DATE, this.FAILED, this.PAUSED, this.COMPLETE];
   activeSortBy = '';
   pausedSortBy = '';
   rowData;
@@ -155,15 +163,15 @@ export class CampaignDashboardComponent implements OnInit {
     this.activeSortBy = e;
     let key = '';
 
-    if (this.activeSortBy === 'Sort by Date') {
+    if (this.activeSortBy === this.SORT_BY_DATE) {
       key = 'startOn';
-    } else if (this.activeSortBy === 'Pending') {
+    } else if (this.activeSortBy ===  this.PENDING) {
       key = 'status.pending';
-    } else if (this.activeSortBy === 'Failed') {
+    } else if (this.activeSortBy === this.FAILED) {
       key = 'status.failed';
-    } else if (this.activeSortBy === 'In-Progress') {
+    } else if (this.activeSortBy === this.IN_PROGRESS) {
       key = 'status.inProgress';
-    } else if (this.activeSortBy === 'Complete') {
+    } else if (this.activeSortBy === this.COMPLETE) {
       key = 'status.complete';
     }
 
@@ -197,13 +205,13 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedSortBy = e;
     let key = '';
 
-    if (this.pausedSortBy === 'Sort by Date') {
+    if (this.pausedSortBy === this.SORT_BY_DATE) {
       key = 'startOn';
-    } else if (this.pausedSortBy === 'Failed') {
+    } else if (this.pausedSortBy === this.FAILED) {
       key = 'status.failed';
-    } else if (this.pausedSortBy === 'Paused') {
+    } else if (this.pausedSortBy === this.PAUSED) {
       key = 'status.paused';
-    } else if (this.pausedSortBy === 'Complete') {
+    } else if (this.pausedSortBy === this.COMPLETE) {
       key = 'status.complete';
     }
 
@@ -317,7 +325,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        this.openPausedSuccessPopup(this.rowData.campaignName, 'Paused');
+        this.openPausedSuccessPopup(this.rowData.campaignName, this.PAUSED);
         this.getTableData();
       },
       error => {
