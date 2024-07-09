@@ -497,3 +497,35 @@
   }
  
 }
+.container-reset{
+  width: Fill (163px)px;
+  height: Hug (54px)px;
+  padding: 12px 20px 12px 20px;
+  gap: 12px;
+}
+.reset-button-container {
+  display: flex;
+  padding:3px, 20px, 3px, 20px;
+  justify-content: center;
+  align-items: center;
+  height: Hug(30px) !important;
+  width: Hug(84px) !important;
+  gap: 10px;
+}
+.kamp-primary-button {
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border-radius: 20px;
+  height: Hug(30px) !important;
+  display: flex;
+  width: Hug(84px) !important;
+  padding:3px, 20px, 3px, 20px !important;
+  text-transform: initial;
+  cursor: pointer;
+  align-items: center !important;
+  font-family: "Work Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+}

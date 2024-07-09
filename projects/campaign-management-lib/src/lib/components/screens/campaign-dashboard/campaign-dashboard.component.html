@@ -30,6 +30,11 @@
                     </span>
                   </div>
                 </div>
+                <div class="container-reset">
+                  <div class="reset-button-container">
+                    <button class="kamp-primary-button" (click)="resetFilter('active'); $event.stopPropagation();">Reset</button>
+                  </div>
+                </div>
               </mat-menu>
             </div>
           </div>
@@ -182,6 +187,11 @@
                   <span class="text-span">
                     {{item}}
                   </span>
+                </div>
+              </div>
+              <div class="container-reset">
+                <div class="reset-button-container">
+                  <button class="kamp-primary-button" (click)="resetFilter('paused'); $event.stopPropagation();">Reset</button>
                 </div>
               </div>
             </mat-menu>
