@@ -3,7 +3,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -36,6 +39,7 @@ export class RootCertificateComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
+    private dialog: MatDialog,
     private spinnerService: NgxSpinnerService,
 
   ) { }
@@ -95,6 +99,9 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getStatesOfSelectedCountry() {
+    this.selectedStateCode = '';
+    this.selectedStateName = '';
+    this.dataUploadForm.get('stateName').reset();
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
@@ -104,10 +111,10 @@ export class RootCertificateComponent implements OnInit {
         return 0;
     })
     });
-    console.log('this.filterCities',this.filterStates)
   }
 
   getCitiesOfSelectedState() {
+    this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       this.cities = resp;
       this.filterCities = resp;
@@ -141,9 +148,13 @@ export class RootCertificateComponent implements OnInit {
     const selectedCountry = this.countries.find(ct => ct.countryName === event.value);
     this.selectedCountryName = selectedCountry.countryName;
     this.selectedCountryCode = selectedCountry.iso2Code;
+    this.states = [];
+    this.filterStates = [];
     this.getStatesOfSelectedCountry();
     this.selectedCityName = null;
     this.selectedStateName = null;
+    this.cities = [];
+    this.filterCities = [];
   }
 
   afterSelectingState(event) {
@@ -173,21 +184,25 @@ export class RootCertificateComponent implements OnInit {
       this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
+          const dialogRef = this.dialog.open(SuccessPopupComponent, {
+            data: {
+              action: 'root'
+            },
+            backdropClass: "blur-background"
+          });
           this.resetFormValues();
           this.spinnerService.hide();
         }
       }, (err) => {
         this.spinnerService.hide();
-        let title = "Certificate Name Already In Use"
-        let desc = "Certificate with below Name or CA Prefix already in use."
-        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else {
-          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-        }
-      }
-      );
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: "Failed to generate certificate",
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
+      });
     }
   }
 

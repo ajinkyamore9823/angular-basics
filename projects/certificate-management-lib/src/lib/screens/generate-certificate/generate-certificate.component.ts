@@ -11,7 +11,7 @@ export class GenerateCertificateComponent implements OnInit {
   
   tabRoot = 'Root Certificate';
   tabIntermediate = 'Intermediate Certificate';
-  tabDefault = 'Default Certificate';
+  tabDefault = 'Leaf Certificate';
   mainContentOptions = {
     tabs: [this.tabRoot, this.tabIntermediate, this.tabDefault]
   };
@@ -20,8 +20,8 @@ export class GenerateCertificateComponent implements OnInit {
   routeSubscribe: Subscription;
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
+    public route: ActivatedRoute,
+    public router: Router,
   ) { }
 
   ngOnInit(): void {

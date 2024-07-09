@@ -1,10 +1,13 @@
 .custom-tabs {
     padding: 20px 30px 0 30px;
     margin-left: 15px;
+
+    ::ng-deep .snakebar-wrapper {
+        border-bottom: none !important;
+    }
 }
 
 .outer-section {
-    overflow-y: auto;
     background-color: var(--application-background-color-layer-3);
     border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
@@ -18,13 +21,38 @@
 }
 
 ::ng-deep .my-custom-class .tooltip-inner {
-    background-color: var(--application-background-color-layer-3);
-    border: 1px solid #C1D82F ;
+    background-color: var(--application-background-color-layer-3) !important;
+    border: 1px solid var(--application-primary-color) ;
     font-size: 16px;
     min-width: 250px;
-    max-width: 600px;
-    padding: 10px;
+    max-width: 580px;
+    padding: 0px 7px 18px 14px;
     position:relative;
+    left: 7%;
+    bottom: -15px;
     text-align: left;
     box-shadow: 0px 0px 20px rgba(0, 151, 255, 0.5);
+  }
+
+  ::ng-deep .my-custom-class .tooltip-inner::before {
+    content: "";
+    position: relative;
+    top: -8px;
+    left: 91%;
+    border: 1px solid var(--application-primary-color);
+    display: block;
+    width: 15px;
+    height: 15px;
+    transform: rotate(45deg);
+    background-color: var(--application-background-color-layer-3) !important;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  ::ng-deep .tooltip.show{
+    opacity: 1 !important;
+  }
+  
+  .pd-20 {
+    padding-left: 15px;
   }

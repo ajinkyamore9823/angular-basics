@@ -81,3 +81,8 @@ input[type=number] {
         border-color: #546271 !important;
     }
 }
+
+.search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
