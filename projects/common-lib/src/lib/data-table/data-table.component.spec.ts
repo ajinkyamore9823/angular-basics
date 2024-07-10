@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DataTableLibComponent } from './data-table.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DataTableLibComponent', () => {
   let component: DataTableLibComponent;
@@ -8,7 +9,8 @@ describe('DataTableLibComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DataTableLibComponent ]
+      declarations: [ DataTableLibComponent ],
+      imports:[TranslateModule.forRoot()]
     })
     .compileComponents();
   });

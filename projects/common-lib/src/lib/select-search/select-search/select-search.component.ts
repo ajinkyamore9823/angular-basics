@@ -98,8 +98,6 @@ export class SelectSearchComponent implements OnInit, OnChanges {
         })
         this.selectedOptionArr = newlySelectedArr
 
-        console.log('*************',this.translate.instant('COMMON.SELECT'));
-
         this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'COMMON.SELECT';
       }
       
