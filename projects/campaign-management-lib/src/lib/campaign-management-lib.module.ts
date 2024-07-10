@@ -40,10 +40,7 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { CampaignChangeConfirmationPopupComponent } from './components/popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
-import { CampaignChangeSuccessPopupComponent } from './components/popups/campaign-change-success-popup/campaign-change-success-popup.component';
-import { CampaignChangeErrorPopupComponent } from './components/popups/campaign-change-error-popup/campaign-change-error-popup.component';
 import { CampaignConfirmationPopupComponent } from './components/popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
-import { NewCampaignPopupComponent } from './components/popups/new-campaign-popup/new-campaign-popup.component';
 
 @NgModule({
   declarations: [
@@ -66,10 +63,7 @@ import { NewCampaignPopupComponent } from './components/popups/new-campaign-popu
     BatchCampaignDetailsScreenComponent,
     CampaignDashboardComponent,
     CampaignChangeConfirmationPopupComponent,
-    CampaignChangeSuccessPopupComponent,
-    CampaignChangeErrorPopupComponent,
     CampaignConfirmationPopupComponent,
-    NewCampaignPopupComponent,
   ],
   imports: [
     CommonModule,

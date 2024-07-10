@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NewCampaignPopupComponent } from './new-campaign-popup.component';
+import { ErrorPopupComponent } from './error-popup.component';
 
-describe('NewCampaignPopupComponent', () => {
-  let component: NewCampaignPopupComponent;
-  let fixture: ComponentFixture<NewCampaignPopupComponent>;
+describe('ErrorPopupComponent', () => {
+  let component: ErrorPopupComponent;
+  let fixture: ComponentFixture<ErrorPopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NewCampaignPopupComponent ]
+      declarations: [ ErrorPopupComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(NewCampaignPopupComponent);
+    fixture = TestBed.createComponent(ErrorPopupComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

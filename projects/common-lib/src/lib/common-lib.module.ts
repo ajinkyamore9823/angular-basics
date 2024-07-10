@@ -96,6 +96,8 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
 import { DirectivesModule } from './directives/directives.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
+import { SuccessPopup } from './popups/success-popup/success-popup.component';
+import { ErrorPopup } from './popups/error-popup/error-popup.component';
 
 
 @NgModule({
@@ -173,7 +175,9 @@ import { CdkAccordionModule } from '@angular/cdk/accordion';
     DataTableLibComponent,
     MultiSelectTableVehicleComponent,
     CardListSidebarComponent,
-    HasPermissionDirective
+    HasPermissionDirective,
+    SuccessPopup,
+    ErrorPopup
   ],
   imports: [
     ModalModule.forRoot(),
@@ -267,7 +271,9 @@ import { CdkAccordionModule } from '@angular/cdk/accordion';
     DataTableLibComponent,
     MultiSelectTableComponent,
     MultiSelectTableVehicleComponent,
-    HasPermissionDirective
+    HasPermissionDirective,
+    SuccessPopup,
+    ErrorPopup
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -277,7 +283,7 @@ import { CdkAccordionModule } from '@angular/cdk/accordion';
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup
   ],
   providers: [
     BsModalRef,
