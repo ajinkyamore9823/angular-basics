@@ -99,6 +99,9 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getStatesOfSelectedCountry() {
+    this.selectedStateCode = '';
+    this.selectedStateName = '';
+    this.dataUploadForm.get('stateName').reset();
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
@@ -108,10 +111,10 @@ export class RootCertificateComponent implements OnInit {
         return 0;
     })
     });
-    console.log('this.filterCities',this.filterStates)
   }
 
   getCitiesOfSelectedState() {
+    this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       this.cities = resp;
       this.filterCities = resp;
@@ -145,9 +148,13 @@ export class RootCertificateComponent implements OnInit {
     const selectedCountry = this.countries.find(ct => ct.countryName === event.value);
     this.selectedCountryName = selectedCountry.countryName;
     this.selectedCountryCode = selectedCountry.iso2Code;
+    this.states = [];
+    this.filterStates = [];
     this.getStatesOfSelectedCountry();
     this.selectedCityName = null;
     this.selectedStateName = null;
+    this.cities = [];
+    this.filterCities = [];
   }
 
   afterSelectingState(event) {
