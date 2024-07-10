@@ -56,7 +56,7 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   */
  
   mainContentOptions = {
-    createBtn: 'New Campaign',
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN',
     tabs: ['Campaign'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),

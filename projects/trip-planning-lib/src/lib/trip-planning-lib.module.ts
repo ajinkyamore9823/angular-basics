@@ -42,7 +42,13 @@ import { MatMenuModule } from '@angular/material/menu';
 import { ChangeDriverConfirmationComponent } from './components/change-driver-confirmation/change-driver-confirmation.component';
 import { ChangeDriverSuccessComponent } from './components/change-driver-success/change-driver-success.component';
 import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -62,6 +68,13 @@ import { ComponentsForReferenceComponent } from './components/components-for-ref
     ComponentsForReferenceComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     TripPlanningLibRoutingModule,
     MatCardModule,
     MatDividerModule,

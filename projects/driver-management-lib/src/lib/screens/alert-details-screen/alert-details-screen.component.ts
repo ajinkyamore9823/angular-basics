@@ -36,7 +36,7 @@ export class AlertDetailsScreenComponent implements OnInit, OnChanges {
   mapCenterLng: any;
   markerLocations = [];
   alertDataSource = []
-  alertsDisplayedColumns: string[] = ['ALERT', 'VEHICLE REGISTRATION', 'DATE TIME', 'INFORMATION', ' '];
+  alertsDisplayedColumns: string[] = ['DRIVER_MANAGEMENT.DASHBOARD.ALERTS', 'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION', 'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME', 'DRIVER_MANAGEMENT.DASHBOARD.INFORMATION', ' '];
 
 
   constructor(
@@ -60,10 +60,10 @@ export class AlertDetailsScreenComponent implements OnInit, OnChanges {
   createTableArr(res) {
     this.alertDataSource = res.alertDetails.map(ele => {
       return {
-        ALERT: ele.alert,
-        'VEHICLE REGISTRATION': ele.registrationNumber,
-        'DATE TIME': ele.dateTime,
-        INFORMATION: ele.information
+        'DRIVER_MANAGEMENT.DASHBOARD.ALERTS': ele.alert,
+        'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION': ele.registrationNumber,
+        'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME': ele.dateTime,
+        'DRIVER_MANAGEMENT.DASHBOARD.INFORMATION': ele.information
       }
     })
     this.createPagination();

@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, HostListener, Input, OnChanges, On
 import * as Highcharts from 'highcharts';
 import Heatmap from 'highcharts/modules/heatmap';
 import { EpsDataService } from '../../service/eps-data.service';
+import { TranslateService } from '@ngx-translate/core';
 Heatmap(Highcharts);
 
 @Component({
@@ -10,6 +11,16 @@ Heatmap(Highcharts);
   styleUrls: ['./eps-prediction-graphs.component.scss']
 })
 export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
+
+  PERCENTAGE_MODEL_PREDICTION = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PERCENTAGE_MODEL_PREDICTION';
+  PERCENTAGE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PERCENTAGE';
+  SHARE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SHARE';
+  SIGNAL_CORRELATION_PLOT = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SIGNAL_CORRELATION_PLOT';
+  SERIES_DATA = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SERIES_DATA';
+  COMPARISON_MODEL_SCORES = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.COMPARISON_MODEL_SCORES';
+  MODEL = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.MODEL';
+  SCORES = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SCORES';
+  VALIDATION_METRICS = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VALIDATION_METRICS';
 
   public options: any;
   seriesData: any = [];
@@ -31,7 +42,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
   @ViewChild('trainedModel') trainedModel: any;
   selectedDate;
 
-  constructor(private epsDataService: EpsDataService) { }
+  constructor(private epsDataService: EpsDataService, private translateService: TranslateService) { }
 
   ngOnInit(): void {
   }
@@ -118,6 +129,10 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
 
+    const percentage_model_prediction = this.translateService.instant (this.PERCENTAGE_MODEL_PREDICTION);
+    const percentage = this.translateService.instant (this.PERCENTAGE);
+    const share = this.translateService.instant (this.SHARE);
+
     this.options = {
       chart: {
         type: 'pie',
@@ -135,7 +150,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
       },
       title: {
         align: 'left',
-        text: 'Percentage (%) of Model Prediction for Each Group',
+        text: percentage_model_prediction,
         style: {
           color: 'white',
           fontSize: '20px',
@@ -144,7 +159,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
       tooltip: {
         formatter: function () {
-          return this.point.name.toUpperCase() + '<br/> Percentage: ' + Highcharts.numberFormat(this.point.percentage, 3) + '%';
+          return this.point.name.toUpperCase() + '<br/> ' + percentage + ': ' + Highcharts.numberFormat(this.point.percentage, 3) + '%';
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -179,7 +194,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'Share',
+        name:share,
         data: this.dataForChart
       }]
     };
@@ -216,6 +231,10 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     const margin = { top: 20, right: 40, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 600 - margin.top - margin.bottom;
+
+    const signal_correlation_plot = this.translateService.instant (this.SIGNAL_CORRELATION_PLOT);
+    const series_data = this.translateService.instant (this.SERIES_DATA);
+
     this.options = {
       chart: {
         type: 'heatmap',
@@ -230,7 +249,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Signal Correlation Plot',
+        text: signal_correlation_plot,
         align: 'left',
         margin: 50,
         style: {
@@ -319,7 +338,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'Series Data',
+        name: series_data,
         data: this.seriesData,
       }],
     }
@@ -344,6 +363,12 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
 
+    const comparison_model_scores = this.translateService.instant (this.COMPARISON_MODEL_SCORES);
+    const model = this.translateService.instant (this.MODEL);
+    const scores = this.translateService.instant (this.SCORES);
+    const validation_metrics = this.translateService.instant (this.VALIDATION_METRICS);
+
+
     this.options = {
       chart: {
         type: 'column',
@@ -356,7 +381,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Comparison of Model Scores',
+        text: comparison_model_scores,
         align: 'left',
         margin: 50,
         style: {
@@ -367,7 +392,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
       xAxis: {
         categories: this.models,
         title: {
-          text: 'Model',
+          text: model,
           margin: 15,
           style: {
             color: 'white',
@@ -409,7 +434,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Model : ' + this.x + ' <br/> Scores : ' + Highcharts.numberFormat(this.y, 3);
+          return model + ': ' + this.x + ' <br/> ' + scores + ': ' + Highcharts.numberFormat(this.y, 3);
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -436,7 +461,7 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
 
       series: [
         {
-          name: 'Validation Metrics',
+          name: validation_metrics,
           data: this.silhouetteScores,
           // color: '#0096FF'
         },

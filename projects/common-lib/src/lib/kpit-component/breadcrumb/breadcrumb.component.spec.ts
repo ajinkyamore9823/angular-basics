@@ -3,6 +3,7 @@ import { BreadcrumbComponent } from './breadcrumb.component';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('BreadcrumbComponent', () => {
   let component: BreadcrumbComponent;
@@ -16,7 +17,7 @@ describe('BreadcrumbComponent', () => {
   it('should create', () => {
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -44,7 +45,7 @@ describe('BreadcrumbComponent', () => {
   it('should create with outlet other than primary', () => {
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -77,7 +78,7 @@ describe('BreadcrumbComponent', () => {
     spyOn(localStorage, 'getItem').and.returnValue('FLEET_MANAGER');
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -107,7 +108,7 @@ describe('BreadcrumbComponent', () => {
     spyOn(localStorage, 'getItem').and.returnValue('DRIVER');
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -136,7 +137,7 @@ describe('BreadcrumbComponent', () => {
     spyOn(localStorage, 'getItem').and.returnValue('ACCOUNT_MANAGER');
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -165,7 +166,7 @@ describe('BreadcrumbComponent', () => {
     spyOn(localStorage, 'getItem').and.returnValue('SYSTEM_ADMIN');
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -194,7 +195,7 @@ describe('BreadcrumbComponent', () => {
     spyOn(localStorage, 'getItem').and.returnValue('DATA_SCIENTIST');
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {
@@ -222,7 +223,7 @@ describe('BreadcrumbComponent', () => {
   it('should create with no userRole', () => {
     TestBed.configureTestingModule({
       declarations: [ BreadcrumbComponent ],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule,TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: mockRouter },
         {

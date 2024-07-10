@@ -1,17 +1,17 @@
-<base-layout pageTitle="Software Campaign Management" breadcrumb="Software Campaign Management > New Campaign">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SOFTWARE_CAMPAIGN_MANAGEMENT'| translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SOFTWARE_CAMPAIGN_MANAGEMENT > NEW_CAMPAIGN' | translate}}">
   <div class="container-fluid px-4">
     <creation-content-area [contentOptions]="contentOptions" id="setWdt">
       <div class="row-vc pt-4 px-4">
         <div *ngIf="activeTab === 'Package Repositories'">
           <div class="select-package-message-outer mt-3" *ngIf="packageDataCount > 0">
             <!-- <mat-checkbox [checked]="packageSelectedCheck"></mat-checkbox> -->
-            <span class="select-package-message">{{ packageDataCount }} Package is selected out of
+            <span class="select-package-message">{{ packageDataCount }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_IS_SELECTED_OUT_OF' | translate}}
               {{ packageDetails.length }}</span>
           </div>
 
           <br /><br /><br />
           <div class="select-package-message-outer-1">
-            <span class="select-package-message">Please select the package and devices to create a campaign</span>
+            <span class="select-package-message">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_THE_PACKAGE_AND_DEVICES_TO_CREATE_A_CAMPAIGN' | translate}}</span>
           </div>
         </div>
 
@@ -27,7 +27,7 @@
 
        
         
-        <div *ngIf="activeTab === 'Campaign'">
+        <div *ngIf="activeTab === CAMPAIGN">
           <!-- <lib-create-software-campaign [packageData]="data?.packageData"
            [deviceCount]="deviceCount" [campaignData]="campaignData">
           </lib-create-software-campaign> -->
@@ -40,7 +40,7 @@
         </app-scrollabel-tabs>
       </div>
       
-      <div *ngIf="activeTab === 'Campaign'" class="campaign-tab">
+      <div *ngIf="activeTab === CAMPAIGN" class="campaign-tab">
         <div class="container-fluid py-4 px-5">
           <!-- Content for the Campaign tab component -->
           <lib-create-software-campaign [data]="createCampaignData.packageData" 
@@ -53,13 +53,13 @@
         </div>
       </div>
 
-      <div *ngIf="activeTab === 'Package Repositories'">
+      <div *ngIf="activeTab === PACKAGE_REPOSITORIES">
         <div class="">
           <div class="package-tab-wrapper">
             <div class="py-3">
               <div class="package-tab-wrapper-inner">
                 <h3 *ngIf="isLoading" class="p-1 px-5 loading-text">
-                  Please wait, currently fetching software packages from the server.
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                 </h3>
                 <lib-config-table (packageSelectedEvent)="packageSelectedEvent($event)"
                   [dataSource]="packageDataSource.data[CURR_PAGE - 1]" [forNewCampaign]="true" [forSoftware]="false"
@@ -67,7 +67,7 @@
                 </lib-config-table>
                 
                 <h3 *ngIf=" !isLoading && packageDataSource.data.length === 0" class="p-1 px-5 align-content-center">
-                  No records found
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
                 </h3>
                 <div class="row-sb p-3 vcenter pagination-wrapper">
                   <div>
@@ -87,7 +87,7 @@
         </div>
       </div>
 
-      <div *ngIf="activeTab === 'Devices'">
+      <div *ngIf="activeTab === DEVICES">
         <div class="">
           <div class="device-tab-wrapper">
             <div class="py-3">
@@ -97,7 +97,7 @@
 
                   <div class="p-3 dropdown-section-border">
                     <div class="dropdown-section-label">
-                      View Devices
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VIEW_DEVICES' | translate}}
                     </div>
                     <app-dropdown class="app-dropdown-style" [options]="deviceOptions" [key]="'device'"
                       (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
@@ -106,7 +106,7 @@
                   <div class="device-tab-left-colmn-2">
                     <div *ngIf="selectedDevice === 'Devices'" class="p-3 dropdown-section-border">
                       <div class="dropdown-section-label">
-                        Device Type
+                        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_TYPE' | translate}}
                       </div>
                       <app-select-search [dropdownName]="'devices'" #swcDeviceType class="app-dropdown-style"
                            [options]="deviceTypes"
@@ -138,10 +138,10 @@
                     <div *ngIf="selectedDevice === 'Devices'">
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Connection Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONNECTION_STATUS' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Connection Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_CONNECTION_STATUS' | translate}}
                         </p>
                         <app-dropdown #swcConnectionState class="app-dropdown-style"
                           [options]="conectionStatuses" [key]="'status'"
@@ -189,10 +189,10 @@
                       </div>
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Fault Code
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FAULT_CODE' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Fault Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
                         <app-dropdown #swcFaultSelection  class="app-dropdown-style"
                           [options]="faultSelectionArr" [key]="'type'" (afterSelected)="afterFaultSelection($event)"
@@ -204,7 +204,7 @@
                           {{ faultSelectionType }}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Fault Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FAULT_STATUS' | translate}}
                         </p>
 
                         <app-select-search [dropdownName]="'fault status'"
@@ -216,10 +216,10 @@
                       </div>
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Operational Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATIONAL_STATUS' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Operational Status
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATIONAL_STATUS' | translate}}
                         </p>
                         <app-dropdown #swcOperationalState class="app-dropdown-style"
                           [options]="operationalStatuses" [key]="'status'" (afterSelected)="
@@ -230,10 +230,10 @@
 
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Agency Name
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.AGENCY_NAME' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Agencies
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_AGENCIES' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Agency Name'" [key]="'agencyName'"
@@ -243,10 +243,10 @@
                       </div>
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Operator Name
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OPERATOR_NAME' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Operators
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_OPERATORS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Operator Name'" [key]="'operatorName'"
@@ -256,10 +256,10 @@
                       </div>
                       <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Facility Name
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FACILITY_NAME' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Facilities
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_FACILITIES' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Facility Name'" [key]="'facilityName'"
@@ -270,10 +270,10 @@
 
                       <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Bus ID
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BUS_ID' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Bus IDs
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_BUS_IDS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Bus ID'" [key]="'busId'"
@@ -284,10 +284,10 @@
 
                       <div *ngIf="showBusFilters()" class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
-                          Device Position
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_POSITION' | translate}}
                         </div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Device Positions
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_DEVICE_POSITIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="app-dropdown-style multiSelect" 
                           [dropdownName]="'Device Position'"
@@ -298,9 +298,9 @@
                       </div>
 
                       <div *ngIf="showTvmGateFilters()" class="p-3 dropdown-section-border">
-                        <div class="dropdown-section-label">Station</div>
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION' | translate}}</div>
                         <p  class="dropdown-section-second-label">
-                          Filter the Device List based on the Stations
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Station'" [key]="'stationName'"
@@ -310,9 +310,9 @@
                       </div>
 
                       <div *ngIf="showTvmGateFilters()" class="p-3 dropdown-section-border">
-                        <div class="dropdown-section-label">Sub Station</div>
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SUB_STATION' | translate}}</div>
                         <p class="dropdown-section-second-label">
-                          Filter the Device List based on the Sub Stations
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_SUB_STATIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Sub Station'" [key]="'subStationName'"
@@ -323,9 +323,9 @@
                       </div>
 
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'" class="p-3 dropdown-section-border">
-                        <div class="dropdown-section-label">Station Device Position</div>
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.STATION_DEVICE_POSITION' | translate}}</div>
                         <p  class="dropdown-section-second-label">
-                          Filter the Device List based on the Station Device Positions
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON_THE_STATION_DEVICE_POSITIONS' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Station Device Position'" [key]="'key'"
@@ -338,9 +338,9 @@
 
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
                            class="p-3 dropdown-section-border">
-                        <div class="dropdown-section-label">Gate Array</div>
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.GATE_ARRAY' | translate}}</div>
                         <p  class="dropdown-section-second-label">
-                          Filter the Device List based on the Gate Array
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_THE_DEVICE_LIST_BASED_ON' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="app-dropdown-style multiSelect"
                           [dropdownName]="'Gate Array'" [key]="'arrayName'"
@@ -351,9 +351,9 @@
 
                       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
                          class="p-3 dropdown-section-border">
-                        <div class="dropdown-section-label">Array Position Name</div>
+                        <div class="dropdown-section-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ARRAY_POSITION_NAME' | translate}}</div>
                         <p  class="dropdown-section-second-label">
-                          Filter the Device List based on the Array Position Name
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER_BASED_ON_ARRAY_POSITION_NAME' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="app-dropdown-style multiSelect" 
                           [dropdownName]="'Array Position'"
@@ -369,7 +369,7 @@
                     </div>
                   </div>
                   <div *ngIf="selectedDevice !== 'Device Groups'" class="p-3 reset-btn">
-                    <app-button (click)="resetFilter()">RESET</app-button>
+                    <app-button (click)="resetFilter()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.RESET' | translate}}</app-button>
                   </div>
                   <div *ngIf="selectedDevice === 'Device Groups' && listOptions.list.length > 0"
                     class="device-tab-bg">
@@ -408,7 +408,7 @@
                   <div class="example-container" [class.example-is-mobile]="true">
                     <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12 img-wrapper">
                       <div class="col-md-6 mr-3 no-device-found">
-                        {{ devicesFound }} devices found
+                        {{ devicesFound }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}
                       </div>
                       <!-- <div class="col-md-6">
                         <app-dropdown [options]="sortOptions" [key]="'key'" (afterSelected)="
@@ -426,7 +426,7 @@
                                 : 'none'
                               : 'none'
                         }">
-                        {{ devicesFound }} devices found
+                        {{ devicesFound }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}
                       </div>
 
                       <div class="col-md-4 mr-3 no-device-found" [ngStyle]="{
@@ -439,8 +439,8 @@
                           <div class="menu-container menu-container1" (click)="showMenu = !showMenu">
                             <div class="menu-container1-inner">
                               {{createCampaignData.devices.length}} &nbsp;
-                              <span *ngIf="createCampaignData.devices.length==1">Device Selected</span>
-                              <span *ngIf="createCampaignData.devices.length>1">Devices Selected</span>
+                              <span *ngIf="createCampaignData.devices.length==1">{{'COMMON.DEVICE_SELECTED' | translate}}</span>
+                              <span *ngIf="createCampaignData.devices.length>1">{{'COMMON.DEVICES_SELECTED' | translate}}</span>
                             </div>
 
                             <mat-icon>expand_more</mat-icon>
@@ -453,18 +453,18 @@
                               ">
                               <button mat-menu-item *ngFor="let option of selectOptions"
                                 (click)="selectedViewOptions($event, option)">
-                                {{ option["key"] }}
+                                {{ option["key"] | translate }}
                               </button>
                             </div>
                             <ng-template #showSimpleOptions>
                               <button mat-menu-item *ngFor="let option of selectOptions"
                                 (click)="selectedViewOptions($event, option)">
-                                {{ option }}
+                                {{ option | translate }}
                               </button>
                             </ng-template>
                           </div>
                           <span class="out-of-style">
-                            out of {{ devicesForFilter.length }}
+                            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.OUT_OF' | translate}} {{ devicesForFilter.length }}
                           </span>
                         </div>
                       </div>
@@ -477,25 +477,25 @@
                           snav.toggle();
                           selectedDevicesView = createCampaignData.devices
                         " *ngIf="showView !== 'map'">
-                        View Selected
+                        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VIEW_SELECTED' | translate}}
                       </button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length > 0">
 
                         <div class="filter-btn-wrapper" *ngIf="showView == 'map'">
                           <button class="filter-btn"
                             [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'" [disabled]="showView != 'map'"
-                            mat-button (click)="onGoClicked()">Filter</button>
+                            mat-button (click)="onGoClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILTER' | translate}}</button>
                         </div>
                         <app-dropdown
                           [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
-                          [value]="'Sort by'" class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">Sort by
+                          [value]="'Sort by'" class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'"
                           [dropdownName]="'Data View'"
                           [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true"
                           [isCheckbox]="true" class="filterSelect2 col-md-6  filter-select-dropdown6" [maxSelection]="2" [showSelectAll]="false"
-                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                          [searchPlaceholder]="'Select max 2 properties'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATA_VIEW' | translate}}</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -505,8 +505,7 @@
                           <mat-nav-list>
                             <div id="test1">
                               <div class="devices-count">
-                                {{ createCampaignData.devices.length }} selected
-                                devices
+                                {{ createCampaignData.devices.length }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECTED_DEVICES' | translate}}
                                 <span class="toolbar-filler toolbar-filler1"></span>
                                 <button mat-icon-button (click)="snav.toggle()"
                                   class="mat-icon-button sidenav-toggle-button close-btn" [hidden]="!snav.opened">
@@ -527,7 +526,7 @@
                                      [key]="'key'" 
                                      (afterSelected)="afterSortTypeSelected($event)" 
                                      [value]="'Sort by'">
-                                     Sort by
+                                     {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>
@@ -567,8 +566,7 @@
                                   <img src="assets/img/no_devices.svg" />
                                   <br />
                                   <div class="msg-area-body">
-                                    Please select View Devices & Device Type
-                                    filters to view the device list.
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_VIEW_DEVICES_&_DEVICE_TYPE_FILTERS_TO_VIEW_THE_DEVICE_LIST' | translate}}.
                                   </div>
                                 </div>
                               </div>

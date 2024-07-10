@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Writeback Command List">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.WRITEBACK_COMMAND_LIST'|translate}}">
   <div class="container-fluid px-5 outer-container-div">
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -18,7 +18,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div class="upload-text">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div class="file-drop-div">
@@ -27,10 +27,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent" >Upload the Components</h3>
+                <h3 class="mb-1 uploadContent" >{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent">
-                  Drag and drop or <a (click)="onUploadClicked()" class="browse-link">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" class="browse-link">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -56,12 +56,11 @@
               </div>
               <div class="select-writeback-div">
                 <div class="mb-2 select-header-text">
-                  SELECT WRITEBACK COMMANDS
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.SELET_WRITEBACKC_COMMANDS' | translate }}
                 </div>
                 <span class="drag-drop-span">
-                  Drag & drop or <span (click)="onUploadClicked()" class="browse-link">browse</span>
-                  your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" class="browse-link">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.BROWSE' | translate }}</span>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>

@@ -1,9 +1,9 @@
-<base-layout [pageTitle]="'Route Management'" [breadcrumb]="'Route Management > Route Dashboard'">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.BREADCRUMB'">
 
   <div class="tab-outer-div mr-20">
     <!-- <div class="tab-inner-div">
       <button class="primary-button" (click)="onCreateTripClick()">
-        CREATE ROUTE
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.CREATE_ROUTE'|translate}}
       </button>
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -56,32 +56,32 @@
             <img class="trip-filter-icon" src="assets/img/trip-filter-selected.png" alt="Filter">
           </button>
 
-          <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchSelectedModel"
+          <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="searchSelectedModel"
             (ngModelChange)="updateSearchModel($event)">
 
           <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
 
         </div>
         <button class="primary-button delete-button" (click)="deleteSelectedTrips()">
-          DELETE
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DELETE'|translate}}
         </button>
       </div>
       <div class="trip-heading">
-        Total {{rows1?.length || rows?.length}} trips
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TOTAL'|translate}} {{rows1?.length || rows?.length}} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIPS'|translate}}
       </div>
       <div class="table-container">
         <div class="table-wrapper-trip-dashboard" #wrapper>
 
           <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px"
-            [messages]="{emptyMessage: 'No planned trip data available'}">
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NO_PLANNED_TRIP'|translate)}">
 
             <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
                 <div class="inner-table">
 
                   <div class="view-all-btn">
-                    <span class="span-cursor">View All</span>
+                    <span class="span-cursor">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.VIEW_ALL'|translate}}</span>
                   </div>
 
                   <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
@@ -149,7 +149,7 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripName" name="Route Name" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripName" [name]="ROUTE_NAME | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
                 <div class="col-12 trip-name-style" (click)="onEditClick(row)">
@@ -158,11 +158,11 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount" name="Vehicles" [width]="10" [draggable]="false"
+            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount" [name]="VEHICLES | translate" [width]="10" [draggable]="false"
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStatus" name="Route Status" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStatus" [name]="ROUTE_STATUS | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 <div class="col-12 dot-status">
@@ -172,16 +172,16 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="srcPlace.location" name="Start Location" [draggable]="false"
+            <ngx-datatable-column prop="srcPlace.location" [name]="START_LOCATION | translate" [draggable]="false"
               [resizeable]="false" [sortable]="false">
 
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="destination.location" name="Destination" [draggable]="false"
+            <ngx-datatable-column prop="destination.location" [name]="DESTINATION | translate" [draggable]="false"
               [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="tripStartTime" name="Start Date & Time" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column prop="tripStartTime" [name]="START_DATE_TIME | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
@@ -191,7 +191,7 @@
 
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="action" name="ACTION" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="action" [name]="ACTION | translate"  [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <span class="action-btn-row">
@@ -216,7 +216,7 @@
 
         <div class="row-sb p-3 mt-3 vcenter page-container-top">
           <div class="page-size-container">
-            <span class="page-size-title">Row per page</span>
+            <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
             <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
               [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
             </app-dropdown>
@@ -332,7 +332,7 @@
         <div id="test2">
           <div class="devices-count map-header-div">
             <h2 class="toolbar-filler map-header">
-              Trip Location Details</h2>
+              {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIP_LOCATION_DETAILS'|translate}}</h2>
             <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button map-close-btn"
               [hidden]="!snav4.opened">
               <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
@@ -344,8 +344,8 @@
             </div>
 
             <div class="trip-distance">
-              Distance between "{{selectedPickupData?.location}}" and "{{selectedDropData?.location}}" : {{tripDistance
-              | number : '1.0-2'}} KM
+              {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DISTANCE_BETWEEN'|translate}} "{{selectedPickupData?.location}}" {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.AND'|translate}} "{{selectedDropData?.location}}" : {{tripDistance
+              | number : '1.0-2'}} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.KM'|translate}}
             </div>
 
           </div>
@@ -364,7 +364,7 @@
         <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
       </span>
       <span class="text-span">
-        {{item}}
+        {{item |translate}}
       </span>
     </div>
   </div>

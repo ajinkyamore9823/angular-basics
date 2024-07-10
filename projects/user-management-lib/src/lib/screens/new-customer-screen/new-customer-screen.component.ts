@@ -5,6 +5,7 @@ import { AssignCustomerDTO, CustomerDTO } from 'api-lib';
 import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService, UserAuthority, LocalStorageService } from 'common-lib';
 import { UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -14,13 +15,27 @@ import { Router } from '@angular/router';
 })
 export class NewCustomerScreenComponent implements OnInit {
 
+  PLEASE_FILL_DETAILS = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.PLEASE_FILL_DETAILS';
+  FILL_INFO_FOR = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.ENTER_VALID_DATA';
+  PLEASE_WAIT = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.PLEASE_WAIT';
+  CREATING_NEW_CUSTOMER = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CREATING_NEW_CUSTOMER';
+  SUCCESS = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.SUCCESS';
+  CUSTOMER_CREATED_SUCCESS = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CUSTOMER_CREATED_SUCCESS';
+  CUSTOMER_CREATION_FAILED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CUSTOMER_CREATION_FAILED';
+  CUSTOMER_CREATION_FAILED_DUE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CUSTOMER_CREATION_FAILED_DUE';
+  ACCESS_DENIED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NOT_HAVE_PERMISSION';
+
+
   showCustomers = false;
   newCustomerForm: FormGroup;
 
   contentOptions = {
-    createBtn: 'Create Customer',
-    cancleBtn: 'Cancel',
-    tab: ['New Customer'],
+    createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NEW_CUSTOMER',
+    cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CANCEL',
+    tab: ["CUSTOMER_MANAGEMENT.NEW_CUSTOMER.NEW_CUSTOMER"],
     onCreateClicked: this.saveCustomer.bind(this),
     onCancleClicked: this.goBack.bind(this),
     permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
@@ -34,7 +49,8 @@ export class NewCustomerScreenComponent implements OnInit {
     private dialog: MatDialog,
     public errorHandlingService: ErrorHandlingService, private router: Router,
     public menuService: MenuService,
-    private localStorageService: LocalStorageService
+    private localStorageService: LocalStorageService,
+    private translateService: TranslateService
 
     ) { }
 
@@ -83,17 +99,26 @@ export class NewCustomerScreenComponent implements OnInit {
 
 
   saveCustomer() {
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_fill_info_for =  this.translateService.instant(this.FILL_INFO_FOR);
+    const updated_form_validation_failed =  this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data =  this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_creating_new_customer =  this.translateService.instant(this.CREATING_NEW_CUSTOMER);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_customer_created_success =  this.translateService.instant(this.CUSTOMER_CREATED_SUCCESS);
+
     if (!this.validate()) {
       console.log(this.newCustomerForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.newCustomerForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
   
-    this.intercom.showToaster('Please wait', `Creating new Customer !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_creating_new_customer, TOASTER_TYPES.LOADING, 20);
     this.newCustomerForm.markAllAsTouched();
   
     let requestObj: CustomerDTO | any;
@@ -138,7 +163,7 @@ export class NewCustomerScreenComponent implements OnInit {
             console.log('Customer mapped to user successfully');
             // Handle success scenario here
             this.intercom.setPersist('selectionCustomer', newCustomer);
-            this.intercom.showToaster('Success', `Customer created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_customer_created_success, TOASTER_TYPES.SUCCESS);
             this.router.navigate(['screens/user-mgmt/customer-details']);
           },
           (err) => {
@@ -149,11 +174,12 @@ export class NewCustomerScreenComponent implements OnInit {
       });
   
     }, (err) => {
-      let title = 'Customer Creation Failed';
-      let desc = `Customer creation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+        let title = this.translateService.instant(this.CUSTOMER_CREATION_FAILED);
+        let desc = this.translateService.instant(this.CUSTOMER_CREATION_FAILED_DUE, { errorDetail });
       if (err.status === 403) {
-        title = "Access Denied";
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator";
+        title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       // console.log("err in creating customer",err)

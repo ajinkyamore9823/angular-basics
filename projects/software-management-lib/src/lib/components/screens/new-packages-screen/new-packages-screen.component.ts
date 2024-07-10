@@ -9,6 +9,7 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, Erro
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 import { Subscription } from "rxjs";
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-new-packages-screen',
   templateUrl: './new-packages-screen.component.html',
@@ -18,6 +19,21 @@ import { Subscription } from "rxjs";
     // jscpd:ignore-start
   */
 export class NewPackagesScreenComponent implements OnInit, OnDestroy {
+
+  PLEASE_WAIT = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PLEASE_WAIT';
+  PLEASE_WAIT_WHILE_FILE_UPLOAD = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PLEASE_WAIT_WHILE_FILE_UPLOAD';
+  NO_FILE_SELECTED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NO_FILE_SELECTED';
+  PLEASE_SELECT_FILE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PLEASE_SELECT_FILE';
+  NO_PACKAGE_NAME_PROVIDED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NO_PACKAGE_NAME_PROVIDED';
+  ENTER_PKG_NAME = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.ENTER_PKG_NAME';
+  NO_DESC_PROVIDED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NO_DESC_PROVIDED';
+  ENTER_SOFT_PKG_DESC = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.ENTER_SOFT_PKG_DESC';
+  INVALID_DESC_PROVIDED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.INVALID_DESC_PROVIDED';
+  ENTER_VALID_DESC = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.ENTER_VALID_DESC';
+  NO_DEVICE_TYPE_SELECTED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NO_DEVICE_TYPE_SELECTED';
+  PLEASE_SELECT_DEVICE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PLEASE_SELECT_DEVICE';
+  NO_ACT_DATE_SELECTED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NO_ACT_DATE_SELECTED';
+  PLEASE_SELECT_ACT_DATE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PLEASE_SELECT_ACT_DATE';
 
   @ViewChild('shlib') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
@@ -35,8 +51,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     private httpClient: HttpClient,
     private packageDataResourceService: PackageDataResourceService,
     public errorHandlingService: ErrorHandlingService,
-    public menuService: MenuService
-
+    public menuService: MenuService,
+    private translateService: TranslateService
   ) { }
 
   formData: any;
@@ -72,9 +88,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   */
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Upload Bundled Package'],
+    createBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD',
+    cancleBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_BUNDLED_PACKAGE' ],
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled,
@@ -155,9 +171,11 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   onUploadClicked() {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_please_wait_while_file_upload = this.translateService.instant(this.PLEASE_WAIT_WHILE_FILE_UPLOAD);
 
     if (this.isUploading) {
-      this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
+      this.intercom.showToaster(updated_please_wait, updated_please_wait_while_file_upload, TOASTER_TYPES.WARNING);
       return;
     }
     const inp = document.getElementById('file_input') as any;
@@ -175,7 +193,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing….',
+              description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
               progressTitle: '',
               showLoading: true,
             }
@@ -255,8 +273,11 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   public uploadSoftwareFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -277,7 +298,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'Software Package Uploading...',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -320,7 +341,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           const successPopup = this.dialog.open(PopupComponent, {
             data: {
               title: this.uploadInfo.title,
-              description: 'Software Package Uploaded Successfully...',
+              description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
               showLoading: false,
               showCompleted: true
             }
@@ -334,8 +355,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FAILED_UPLOAD_FILE',
+              description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NOT_POSSIBLE_TO_UPLOAD`,
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -351,8 +372,11 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   */
 
   searchPackage() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     this.packageService
@@ -427,6 +451,17 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   startUploadFlow() {
+    const updated_no_package_name_provided = this.translateService.instant(this.NO_PACKAGE_NAME_PROVIDED);
+    const updated_enter_pkg_name = this.translateService.instant(this.ENTER_PKG_NAME);
+    const updated_no_desc_provided = this.translateService.instant(this.NO_DESC_PROVIDED);
+    const updated_enter_pkg_desc = this.translateService.instant(this.ENTER_SOFT_PKG_DESC);
+    const updated_invalid_desc_provided = this.translateService.instant(this.INVALID_DESC_PROVIDED);
+    const updated_enter_valid_desc = this.translateService.instant(this.ENTER_VALID_DESC);
+    const updated_no_device_type_selected = this.translateService.instant(this.NO_DEVICE_TYPE_SELECTED);
+    const updated_please_select_device = this.translateService.instant(this.PLEASE_SELECT_DEVICE);
+    const updated_no_act_date_selected = this.translateService.instant(this.NO_ACT_DATE_SELECTED);
+    const updated_please_select_act_date = this.translateService.instant(this.PLEASE_SELECT_ACT_DATE);
+
     if(this.contentOptions.createBtn == 'Next'){
       this.contentOptions.createBtn = 'Upload'
       this.child.showC = false;
@@ -437,7 +472,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
-      this.intercom.showToaster('No Package Name provided', 'Please enter software package name', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_package_name_provided, updated_enter_pkg_name, TOASTER_TYPES.ERROR);
       return;
     } else {
       const pattern=/^(?=[a-zA-Z])([-._a-zA-Z0-9]+[a-zA-Z])?$/;
@@ -447,20 +482,20 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       // }
     }
     if (!this.uploadInfo.description) {
-      this.intercom.showToaster('No Package Description provided', 'Please enter software package description', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_desc_provided, updated_enter_pkg_desc, TOASTER_TYPES.ERROR);
       return;
     } else {
       if (this.uploadInfo.description.length < 3 || this.uploadInfo.description.length > 500) {
-        this.intercom.showToaster('Invalid Package Description provided', 'Please enter valid software package description minimum 3 and maximum 500 characters', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_invalid_desc_provided, updated_enter_valid_desc, TOASTER_TYPES.ERROR);
         return;
       }
     }
     if (!this.uploadInfo.deviceType) {
-      this.intercom.showToaster('No Device Type selected', 'Please select device type', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_device_type_selected, updated_please_select_device, TOASTER_TYPES.ERROR);
       return;
     }
     if (!this.uploadInfo.activationDate) {
-      this.intercom.showToaster('No Activation Date selected', 'Please select activation date', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_act_date_selected, updated_please_select_act_date, TOASTER_TYPES.ERROR);
       return;
     }
     console.log('form clear no error');
@@ -468,7 +503,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: this.uploadInfo.title,
-        description: 'Processing….',
+        description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
         progressTitle: '',
         showLoading: true,
       }
@@ -518,7 +553,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'Software Package Updated Successfully...',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPDATED_SUCESS',
           showLoading: false,
           showCompleted: true
         }
@@ -529,8 +564,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Failed to update package',
-          description: `Found exisitng software package but failed to update it please retry later.`,
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FAILED_UPDATE_PKG',
+          description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FOUND_EXISTING_PKG`,
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -554,8 +589,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
+          description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
         }

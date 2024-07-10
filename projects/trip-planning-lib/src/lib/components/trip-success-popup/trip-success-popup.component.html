@@ -5,13 +5,13 @@
                 <img src="assets/img/new-trip-success.png" alt="">
             </div>
             <div class="trip-heading mt-30">
-                Route {{data?.action === 'edit' ? 'Updated.' : 'Created.'}}
+                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE'|translate}} {{data?.action === 'edit' ? ('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.UPDATED'|translate) : ('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CREATED'|translate)}}
             </div>
             <div class="trip-heading">
-                Successfully
+                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SUCCESSFULLY'|translate}}
             </div>
             <div class="trip-text">
-                "{{data.name}}" has been {{data?.action === 'edit' ? 'updated.' : 'created.'}}
+                "{{data.name}}" {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.HAS_BEEN'|translate}} {{data?.action === 'edit' ? ('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.UPDATED_SMALL'|translate) : ('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CREATED_SMALL'|translate)}}
             </div>
         </div>
     </div>

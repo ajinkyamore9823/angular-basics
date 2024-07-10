@@ -17,6 +17,13 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { PopupScreenComponent } from './components/screens/popup-screen/popup-screen.component';
 import { ButtonPopupComponent } from './components/button-popup/button-popup.component';
 import { MatButtonModule } from '@angular/material/button';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 /*
     // jscpd:ignore-end
  */
@@ -29,6 +36,13 @@ import { MatButtonModule } from '@angular/material/button';
     ButtonPopupComponent,
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     SoftwareVersionRoutingModule,
     FormsModule,
     ReactiveFormsModule,

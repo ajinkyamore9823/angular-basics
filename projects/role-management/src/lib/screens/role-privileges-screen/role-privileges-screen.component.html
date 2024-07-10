@@ -1,9 +1,9 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Role Management" breadcrumb="Role Management > Role Privileges">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'ROLE_MANAGEMENT.DASHBOARD.ROLE_MANAGEMENT' |translate}}" breadcrumb="{{'ROLE_MANAGEMENT.DASHBOARD.ROLE_MANAGEMENT > ROLE_PRIVILAGES' |translate}}">
   <tabs-content-area [mainContentOptions]="mainContentOptions" id="btnMrgnStyle">
     <div>
       <div *ngIf="activeTab == mainContentOptions?.tabs[0] && rolesList?.length === 0">
         <div class="display-error-msg">
-          <span class="font-18">No roles found for the selected customer.</span>
+          <span class="font-18">{{'ROLE_MANAGEMENT.DASHBOARD.NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER' |translate}}</span>
         </div>
       </div>
 

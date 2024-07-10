@@ -96,6 +96,13 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
 import { DirectivesModule } from './directives/directives.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
+import { TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 
 @NgModule({
@@ -176,6 +183,13 @@ import { CdkAccordionModule } from '@angular/cdk/accordion';
     HasPermissionDirective
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     ModalModule.forRoot(),
     FormsModule,
     CommonModule,

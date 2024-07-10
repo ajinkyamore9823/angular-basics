@@ -1,7 +1,7 @@
 <base-layout [hideNav]='true' [pageTitle]="false" [breadcrumb]="false">
   <div class="flex-container h-1">
     <div class=" text-center pt-3 row">
-      <h2>Select a customer</h2>
+      <h2>{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_SCREEN.SELECT_A_CUSTOMER' | translate}}</h2>
     </div>
 
     <div class="pt-3">
@@ -19,7 +19,7 @@
            [matMenuTriggerFor]="beforeMenu" class="sort-button"
             mat-button><img class="ht-20" src="assets/img/sort-icon.png"></button>
           <mat-menu #beforeMenu="matMenu" xPosition="before">
-            <p class="pl-17">Number of Users</p>
+            <p class="pl-17">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_SCREEN.NUMBER_OF_USERS' | translate}}</p>
             <div>
               <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Ascending</mat-checkbox>
@@ -30,7 +30,7 @@
             </div>
 
             <br>
-            <p class="pl-17">Number of Devices</p>
+            <p class="pl-17">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_SCREEN.NUMBER_OF_DEVICES' | translate}}</p>
             <div>
               <button class="menu-btn align" mat-menu-item>
                 <mat-checkbox class="example-margin">Sort Ascending</mat-checkbox>
@@ -42,7 +42,7 @@
           </mat-menu>
         </div>
         <div class="col-md-2 cust-count">
-          <span class="font-11">Customer Count:</span>
+          <span class="font-11">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_SCREEN.CUSTOMER_COUNT' | translate}}:</span>
           <br>
           <h3 class="font-30">
             {{filteredContents ? filteredContents.length : customerList ? customerList.length : 0 }}</h3>
@@ -87,8 +87,11 @@
             </div>
             <hr class="wd-107">
             <mat-card-actions>
-              <button color="primary custom-btn" (click)="selectCustomer(one)" mat-button><span class="font-name">SELECT
-                  CUSTOMER</span></button>
+              <button color="primary custom-btn" (click)="selectCustomer(one)" mat-button>
+                <span class="font-name">
+                  {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_SELECTION_SCREEN.SELECT_CUSTOMER' | translate}}
+                </span>
+              </button>
             </mat-card-actions>
           </mat-card>
         </div>

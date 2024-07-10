@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 declare let FullscreenControl;
@@ -24,6 +25,15 @@ declare let FullscreenControl;
 export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   breadHeight: 0;
 
+  GROUP_DETAILS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_DETAILS';
+  GROUP_COMMANDS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_COMMANDS';
+  DEVICE_GROUP_NAME_LABEL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_NAME_LABEL';
+  DEVICE_COUNT = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_COUNT';
+  COMMAND_SENT_SUCCESSFULL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_SUCCESSFULL';
+  COMMAND_SENT_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_MESSAGE';
+  COMMAND_FAILED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED';
+  COMMAND_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED_MESSAGE'
+
   constructor(
     private dialog: MatDialog,
     private deviceTypeController: DeviceTypeControllerService,
@@ -34,7 +44,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     private deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router,
     private cmdResourceService: CommandResourceService,
-    public menuService: MenuService
+    public menuService: MenuService,
+    public translateService: TranslateService
 
   ) {
     Object.assign(this, {
@@ -45,18 +56,18 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
   }
   activeSlide: string;
-  tabs: string[] = ['Group Details', 'Group Commands'];
+  tabs: string[] = [this.GROUP_DETAILS, this.GROUP_COMMANDS];
 
   listOptions = {
     sortKeys: ['groupName', 'deviceCount'],
-    sortLabels: ['Device Group Name', 'Device Count'],
+    sortLabels: [this.DEVICE_GROUP_NAME_LABEL, this.DEVICE_COUNT],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
 
   mainContentOptions = {
-    tabs: ['Group Details', 'Group Commands'],
+    tabs: [this.GROUP_DETAILS, this.GROUP_COMMANDS],
     onCreateClicked: this.onCreateClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -260,8 +271,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       this.selectedDeviceGroup = null;
       const nodevicesPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "No Devices Groups Available",
-          description: "There are no devices groups associated with the selected customer.",
+          title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUPS_TITLE",
+          description: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUP_DESCRIPTION",
           type: "WARNING",
         },
       });
@@ -277,7 +288,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    if (tab === 'Group Details') {
+    if (tab === this.GROUP_DETAILS) {
       console.log('selected tab and loading map', tab);
       setTimeout(() => {
         this.loadMap();
@@ -577,7 +588,9 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   addMarker() {
     this.lng = [];
     this.lat = [];
-    const popupTemplate = '<div class="customInfobox pad-10px"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    let stringDeviceId = this.translateService.instant('COMMON.DEVICE_ID_TITLE');
+    let statusString = this.translateService.instant("DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS")
+    const popupTemplate = `<div class="customInfobox pad-10px"><div class="name">${stringDeviceId}: {id}</div> ${statusString}: {description}</div>`;
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -859,12 +872,21 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   }
 
   executeCommand(element: any) {
+    let updated_command_sent_successful;
+    let updated_command_sent_message;
+    let updated_command_failed;
+    let updated_command_failed_message;
+    updated_command_sent_successful = this.translateService.instant(this.COMMAND_SENT_SUCCESSFULL);
+    updated_command_sent_message = this.translateService.instant(this.COMMAND_SENT_MESSAGE);
+    updated_command_failed = this.translateService.instant(this.COMMAND_FAILED);
+    updated_command_failed_message = this.translateService.instant(this.COMMAND_FAILED_MESSAGE);
+
     this.deviceTypeController.getHardwareComponentsForDeviceTypeUsingGET(this.selectedDeviceGroup.deviceTypeId).subscribe(data => {
       if (this.dialog.openDialogs.length == 0) {
         const dialogRef = this.dialog.open(ExecuteCommandPopupComponent, {
           data: {
             options: data,
-            title: 'Send command to the selected Device Group',
+            title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEND_COMMAND',
             showLExecuteCommand: true,
             type: 'EXECUTE_COMMAND',
             executeCommandData: element
@@ -891,8 +913,8 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             };
             const dialogRef1 = this.dialog.open(PopupComponent, {
               data: {
-                title: "Command Execution",
-                description: 'Sending command to devices...',
+                title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.COMMAND_EXECUTION",
+                description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
                 progressTitle: '',
                 showLoading: true,
               }
@@ -900,11 +922,11 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             dialogRef1.disableClose = true;
             this.commandExceService.executeCommandOnDevicesUsingPOST(params as any, d.id).subscribe(data => {
               dialogRef1.close();
-              this.intercom.showToaster('Command sent successfully', `Command sent to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
+              this.intercom.showToaster(updated_command_sent_successful, `${updated_command_sent_message} ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.SUCCESS);
             },
               error => {
                 dialogRef1.close();
-                this.intercom.showToaster('Failed to send command', `Failed to send command to all the devices of device group ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
+                this.intercom.showToaster(updated_command_failed, `${updated_command_failed_message} ${this.selectedDeviceGroup.groupName} `, TOASTER_TYPES.ERROR);
               });
             // this.commandExceService.executeCommandUsingPOST(params).subscribe(a => {
             //   console.log(a);
