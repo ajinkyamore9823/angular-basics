@@ -3,9 +3,9 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
-import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
 import { RouterTestingModule } from '@angular/router/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
 
 describe('RolesSelectionPopupComponent', () => {
   let component: RolesSelectionPopupComponent;
