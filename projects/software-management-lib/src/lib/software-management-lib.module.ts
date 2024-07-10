@@ -15,7 +15,13 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatDividerModule} from '@angular/material/divider';
 import { BinaryScreenComponent } from './components/screens/binary-screen/binary-screen.component';
 import { BinaryPopupComponent } from './components/screens/binary-popup/binary-popup.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 @NgModule({
   declarations: [
     PackagesDetailsComponent,
@@ -27,6 +33,13 @@ import { BinaryPopupComponent } from './components/screens/binary-popup/binary-p
     BinaryPopupComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     SoftwareManagementRoutingModule,
     FormsModule,
     ReactiveFormsModule,

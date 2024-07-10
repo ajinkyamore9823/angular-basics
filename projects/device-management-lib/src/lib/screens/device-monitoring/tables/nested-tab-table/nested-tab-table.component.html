@@ -4,7 +4,7 @@
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
       <mat-header-cell *matHeaderCellDef>
-        {{ column | uppercase }}
+        {{ column | uppercase | translate }}
       </mat-header-cell>
       <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}">
         {{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}
@@ -40,7 +40,7 @@
           </div>
 
           <!-- 3rd row -->
-          <div *ngIf="activeTab == 'Update'" class="privilages-options row-container2">
+          <div *ngIf="activeTab == UPDATE" class="privilages-options row-container2">
             <div class="p-3"></div>
             
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement]?.children[activeTab] || []">
@@ -59,7 +59,7 @@
           <div *ngIf="activeTab == 'Software Details'" class="privilages-options software-details">
             <div class="p-3">
               <div class="row-container4"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
-                Pacakge details are available after manifest is downloaded by device.
+                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.PACKAGE_DETAILS_TEXT' | translate }}
               </div>
             </div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement].children[activeTab] || []">
@@ -90,5 +90,5 @@
 </mat-table>
 </div>
 
-<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" class="nd-h3" >No records found</h3>
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" class="nd-h3" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}</h3>
 </div>

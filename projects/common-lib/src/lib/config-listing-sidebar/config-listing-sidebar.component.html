@@ -2,7 +2,7 @@
   
     <div class="sort-wrapper">
       <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
-        <div>{{ key }} </div>
+        <div>{{ key | translate }} </div>
       </div>
     </div>
   
@@ -20,10 +20,10 @@
         </span>
         <span *ngIf="item[listOptions.sortKeys[1]]" class="fs-14"
           title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[1]] | truncate:[14] }}</span>
-        <span class="pending-span" *ngIf="item.showPending">Pending</span>
+        <span class="pending-span" *ngIf="item.showPending">{{'COMMON.PENDING'|translate}}</span>
       </div>
       <div *ngIf="content?.length === 0">
-        No Entries Found with Text <br /> <b>{{ searchModel }}</b>
+       {{'COMMON.NO_ENTRIES_FOUND'|translate}}<br /> <b>{{ searchModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2" *ngIf="listOptions.paginationEnabled && PAGES > 1">

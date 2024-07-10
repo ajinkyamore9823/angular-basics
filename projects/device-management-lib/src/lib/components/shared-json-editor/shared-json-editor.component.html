@@ -1,14 +1,14 @@
 <div>
   <div class="outer-container">
     <div class="row p-3 row-set vcenter header-div">
-      <div class="col-md-8 header">Device Properties</div>
+      <div class="col-md-8 header">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.DEVICE_PROPERTIES' | translate }}</div>
       <div class="col-md-4 update-btn-div">
         <!-- <app-button (click)="save()" color="secondary">
           CANCEL
         </app-button> -->
         <span class="p-2"></span>
         <app-button (click)="save()" [isDisabled]="disableUpdateBtn">
-          UPDATE
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.UPDATE' | translate }}
         </app-button>
       </div>
     </div>
@@ -16,9 +16,9 @@
     <div class="example-tree">
 
       <div class="actions table-titles">
-        <span class="col-md-6 items-title">ITEMS</span>
-        <span class="col-md-2 reported-val-title">REPORTED VALUES</span>
-        <span class="col-md-2 desired-values-title">DESIRED VALUES</span>
+        <span class="col-md-6 items-title">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ITEMS' | translate }}</span>
+        <span class="col-md-2 reported-val-title">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REPORTED_VALUES' | translate }}</span>
+        <span class="col-md-2 desired-values-title">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.DESIRED_VALUES' | translate }}</span>
       </div>
 
       <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
@@ -79,7 +79,7 @@
     <div class="add-property-div">
       <div>
         <app-button class="newProp" [currentNode]="" (click)="addClick(true)" (selectedItem)="onSelect($event)">
-          ADD NEW PROPERTY
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_NEW_PROPERTY' | translate }}
         </app-button>
       </div>
     </div>

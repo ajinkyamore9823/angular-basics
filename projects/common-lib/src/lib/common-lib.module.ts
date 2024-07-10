@@ -98,6 +98,13 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
 import { SuccessPopup } from './popups/success-popup/success-popup.component';
 import { ErrorPopup } from './popups/error-popup/error-popup.component';
+import { TranslateLoader } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 
 @NgModule({
@@ -180,6 +187,13 @@ import { ErrorPopup } from './popups/error-popup/error-popup.component';
     ErrorPopup
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     ModalModule.forRoot(),
     FormsModule,
     CommonModule,

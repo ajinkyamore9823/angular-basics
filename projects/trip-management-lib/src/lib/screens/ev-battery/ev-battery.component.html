@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="pageTitle | translate" [breadcrumb]="breadcrumb | translate">
 
     <div class="eps-section">
         <!-- <div class="eps-upper-btn-area">
@@ -18,8 +18,8 @@
               </div>
       
               <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
-                <button *ngIf="activeSlide === 'Data Management'" (click)="navigateToAdd()" type="button" class="btn btn-primary blue-btn">
-                    <i class="fa fa-plus new-data"></i>&nbsp;&nbsp; NEW DATA
+                <button *ngIf="activeSlide === DATA_MANAGEMENT" (click)="navigateToAdd()" type="button" class="kamp-primary-button center-align-btn">
+                    <i class="fa fa-plus new-data"></i> {{'DATA_SCIENCE.LI_ION_BATTERY.NEW_DATA'|translate}}
                 </button>
               </div>
       
@@ -27,11 +27,11 @@
           </div>
     </div>
 
-    <div *ngIf="activeSlide === 'Data Management'">
+    <div *ngIf="activeSlide === DATA_MANAGEMENT">
         <lib-data-management [selectedAlgorithm]="selectedAlgorithm"> </lib-data-management>
     </div>
 
-    <div *ngIf="activeSlide === 'Range Prediction'">
+    <div *ngIf="activeSlide === RANGE_PREDECTION">
         <lib-battery-range-predicition > </lib-battery-range-predicition>
     </div>
 

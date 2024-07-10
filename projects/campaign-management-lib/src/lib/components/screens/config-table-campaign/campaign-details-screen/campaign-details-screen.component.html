@@ -1,4 +1,4 @@
-<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_CAMPAIGN_MANAGEMENT" [breadcrumb]="breadcrumb">
   <div class="container-fluid py-4 px-4">
     <tabs-content-area [mainContentOptions]="mainContentOptions">
       <div *ngIf="activeSlide == 'Campaign Devices'">
@@ -11,9 +11,10 @@
 
                   <div class="row row1">
                     <div class="col-md-6">
-                      <div class="target-msg">Configuration Tables Package Component Details:</div>
+                      <div class="target-msg">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS' | translate}}:</div>
                       <div class="target-msg-1">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
                     </div>
+
                     <div class="col-md-6">
                       <!-- <div >Group Campaign</div>
                         <div>group name</div> -->
@@ -21,7 +22,7 @@
                   </div>
                 </lib-config-table>
                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5 no-records-found">
-                  No records found
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NO_RECORDS_FOUND' | translate}}
                 </h3>
                 <div class="row-sb p-3 vcenter  pagination-wrapper">
                   <div>
@@ -48,7 +49,7 @@
                 <lib-config-table [openedElement]='0' [dataSource]="configTableDataSource.data" [forSoftware]='false'>
                   <div class="row row1">
                     <div class="col-md-6">
-                      <div class="target-msg">Configuration Tables Package Component Details:</div>
+                      <div class="target-msg">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS' | translate}}:</div>
                       <div class="target-msg-1">{{packageDetails&&packageDetails.title? packageDetails.title: ''}}</div>
                     </div>
                     <div class="col-md-6">
@@ -56,8 +57,9 @@
                     </div>
                   </div>
                 </lib-config-table>
-                <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5 no-records-found"> Please wait, currently
-                  fetching configuration campaign details from server.</h3>
+                <h3 *ngIf="configTableDataSource.data.length === 0" class="p-1 px-5 no-records-found"> 
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER' | translate}}.  
+                </h3>
                 <div class="row-sb p-3 vcenter pagination-wrapper">
                   <div>
                     <div class="page-item act-btn" (click)="onPrevClick()">

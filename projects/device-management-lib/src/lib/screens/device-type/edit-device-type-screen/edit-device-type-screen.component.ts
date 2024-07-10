@@ -7,6 +7,7 @@ import * as Atlas from 'azure-maps-control';
 import * as _ from 'lodash';
 import { UpdateDeviceTypeRequestDTO } from 'api-lib/model/updateDeviceTypeRequestDTO';
 import { DeviceManagementLibService } from '../../../device-management-lib.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-edit-device-type-screen',
@@ -14,6 +15,26 @@ import { DeviceManagementLibService } from '../../../device-management-lib.servi
   styleUrls: ['../../device-common-screen.scss']
 })
 export class EditDeviceTypeScreenComponent implements OnInit {
+
+  FILL_MISSING_DETAILS = 'COMMON.FILL_MISSING_DETAILS';
+  FILL_INFO_FOR = 'COMMON.FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'COMMON.ENTER_VALID_DATA';
+  FAILED_TO_UPDATE_DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE_DEVICE_TYPE';
+  TYPE_ASSOCIATED_ONBOAREDED_DEVICE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.TYPE_ASSOCIATED_ONBOAREDED_DEVICE';
+  ERROR_TITLE = 'COMMON.ERROR_TITLE';
+  DEVICE_TYPE_ID_NOT_FOUND = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_ID_NOT_FOUND';
+  DEVICE_TYPE_NAME = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_NAME';
+  DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE';
+  ACRONYM = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.ACRONYM';
+  DEVICE_TYPE_UPDATED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_UPDATED';
+  DEVICE_TYPE_UPDATED_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_UPDATED_SUCCESS';
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.NOT_HAVE_PERMISSION';
+  FAILED_TO_UPDATE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE';
+  FAILED_TO_UPDATE_DESC = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.FAILED_TO_UPDATE_DESC';
+  UPDATE_FAILED_DUE_TO = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.UPDATE_FAILED_DUE_TO';
+
   deviceTypeValue: any;
   deviceTypeIdValue: any;
   deviceTypeNameValue: any;
@@ -25,13 +46,14 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService,
+    private translateService: TranslateService
   ) { }
 
   deviceTypeName: "";
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit Device Type'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.SAVE',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.EDIT_DEVICE_TYPE'],
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.DEVICE.UPDATE_DEVICE_TYPE,UserAuthority.DEVICE.UPDATE_DEVICE_TYPE],
@@ -71,6 +93,21 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   }
 
   saveDevice() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_fill_info_for = this.translateService.instant(this.FILL_INFO_FOR);
+    const updated_form_validation_failed = this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_failed_to_update_device_type = this.translateService.instant(this.FAILED_TO_UPDATE_DEVICE_TYPE);
+    const updated_type_associated_onboarded_device = this.translateService.instant(this.TYPE_ASSOCIATED_ONBOAREDED_DEVICE);
+    const updated_error_title = this.translateService.instant(this.ERROR_TITLE);
+    const updated_device_type_id_not_found = this.translateService.instant(this.DEVICE_TYPE_ID_NOT_FOUND);
+    const updated_device_type_name = this.translateService.instant(this.DEVICE_TYPE_NAME);
+    const updated_device_type = this.translateService.instant(this.DEVICE_TYPE);
+    const updated_acronym = this.translateService.instant(this.ACRONYM);
+    const updated_device_type_updated = this.translateService.instant(this.DEVICE_TYPE_UPDATED);
+    const updated_device_type_updated_success = this.translateService.instant(this.DEVICE_TYPE_UPDATED_SUCCESS);
+
+
     this.updateData.deviceType = this.getformControls().deviceType.value;
     this.updateData.deviceTypeName = this.getformControls().deviceTypeName.value;
     this.updateData.acronym = this.getformControls().acronym.value;
@@ -78,9 +115,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     if (!this.validate()) {
       console.log(this.editDeviceForm.hasError);
       console.log("missed fields>>>>>>>>>", this.missedFields);
-      let errorField1 = "Device Type Name"
-      let errorField2 = "Device Type"
-      let errorField3 = "Acronym"
+      let errorField1 = updated_device_type_name
+      let errorField2 = updated_device_type
+      let errorField3 = updated_acronym
       let errText = ""
       this.missedFields.forEach(el => {
         if (el === "deviceType") {
@@ -93,11 +130,11 @@ export class EditDeviceTypeScreenComponent implements OnInit {
           errText += " " + errorField3
         }
       });
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${errText} `, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.editDeviceForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -113,28 +150,27 @@ export class EditDeviceTypeScreenComponent implements OnInit {
       console.log("Pyshed: ", params);
 
       if (this.selectedDeviceType.deviceType == '47' && this.updateData.deviceType != '47') {
-        this.intercom.showToaster("Failed to update device type", "This device type is associated with onboarded device.", TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_failed_to_update_device_type, updated_type_associated_onboarded_device, TOASTER_TYPES.ERROR);
         return;
       }
 
       this.deviceTypeController.updateDeviceTypeUsingPUT(this.selectedDeviceTypeId, params).subscribe((resp) => {
         this.intercom.publish('selectedDevice', resp);
-        let title = "Device Type Updated";
-        let desc = `Device Type updated successfully`;
-        this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster(updated_device_type_updated, updated_device_type_updated_success, TOASTER_TYPES.SUCCESS);
         this.onCancel();
       }, (err) => {
+        let errorDetail = err?.error?.message||'undefined';
         let title = err?.error?.status;
-        let desc = `Update device failed due to "${err?.error?.message}"`;
+        let desc = this.translateService.instant(this.UPDATE_FAILED_DUE_TO, { errorDetail });
         if (err.status === 404) {
-          this.intercom.showToaster('Error', 'Device Type Id Not Found', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_error_title, updated_device_type_id_not_found, TOASTER_TYPES.ERROR);
         }
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         } if (err.status === 417) {
-          title = "Failed to update device type";
-          desc = "The device type is currently being used for onboarded devices."
+          title = this.translateService.instant(this.FAILED_TO_UPDATE);
+          desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
         }
         this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       });

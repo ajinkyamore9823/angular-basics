@@ -4,6 +4,7 @@ import * as Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import HighchartsSolidGauge from 'highcharts/modules/solid-gauge';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 
 HighchartsMore(Highcharts);
 HighchartsSolidGauge(Highcharts);
@@ -15,11 +16,17 @@ HighchartsSolidGauge(Highcharts);
 })
 export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
+  DRIVER_SCORE_FAILED = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED';
+  DRIVER_SCORE_FAILED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED_DESC';
+  ACCESS_DENIED_TITLE = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_TITLE';
+  ACCESS_DENIED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_DESC';
+
   @Input() driverId: number;
 
   constructor(
     private driverService: DriverScoreControllerService,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private translateService: TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -170,11 +177,11 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
           this.createDriverScoreChart(scoresForChart);
         },
         error: error => {
-          let title = 'Driver score fetch Failed';
-          let desc = `Driver score fetch failed due to "${error?.error?.detail}"`;
+          let title = this.translateService.instant(this.DRIVER_SCORE_FAILED);
+          let desc = this.translateService.instant( this.DRIVER_SCORE_FAILED_DESC,{ errorDetail: error?.error?.detail });
           if (error.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED_TITLE);
+            desc = this.translateService.instant(this.ACCESS_DENIED_DESC);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         }

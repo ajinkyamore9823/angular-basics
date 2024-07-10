@@ -8,6 +8,7 @@ import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from
 import { ErrorHandlingService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-create-software-campaign',
@@ -15,6 +16,14 @@ import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
   styleUrls: ['./create-software-campaign.component.scss']
 })
 export class CreateSoftwareCampaignComponent implements OnInit {
+
+  VALIDATION_ERROR = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VALIDATION_ERROR';
+  FILL_ALL_FIELDS = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILL_ALL_FIELDS';
+  FAILED_CREATE_CAMPAIGN = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FAILED_CREATE_CAMPAIGN';
+  NOT_POSSIBLE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NOT_POSSIBLE';
+  ACCESS_DENIED = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NOT_HAVE_PERMISSION';
+
   campaignsList: any;
   createCampaignPayload: any = {
     activationTime: "",
@@ -78,7 +87,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     private dialog: MatDialog, private route: ActivatedRoute, private campaignResourceService: CampaignRequestResourceService,
     private intercom: IntercomService, public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,
     public commonPopup: MatDialogRef<PopupComponent>,
-    private cdr: ChangeDetectorRef, private campaignDataResourceService: CampaignDataResourceService) {
+    private cdr: ChangeDetectorRef, private campaignDataResourceService: CampaignDataResourceService,
+    private translateService:TranslateService) {
 
   }
 
@@ -281,8 +291,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   createCampaignUsingDevices(payload) {
     const loadingPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Creating Campaign',
-        description: 'Please wait...',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATING_CAMPAIGN',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT',
         showLoading: true,
       },
       disableClose: true,
@@ -291,8 +301,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       loadingPopup.close();
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
+          title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
+          description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
           type: "SUCCESS"
         }
       }
@@ -309,11 +319,11 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     }, (err: any) => {
       loadingPopup.close();
       if (err) {
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
+        let title = this.translateService.instant(this.FAILED_CREATE_CAMPAIGN);
+        let desc = this.translateService.instant(this.NOT_POSSIBLE);
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
         const errorPopup = this.dialog.open(PopupComponent, {
           data: {
@@ -338,8 +348,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     };
     const loadingDialog = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait',
-        description: 'Loading existing created campaigns...',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_LOAD',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.LOADING_CAMPAIGNS',
         type: 'LOADING',
       },
       disableClose: true,
@@ -406,8 +416,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
       const successDiaglo = this.dialog.open(PopupComponent, {
         data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
+          title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
+          description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
           type: "SUCCESS"
         }
       }
@@ -425,11 +435,11 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
     }, (err: any) => {
       if (err) {
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
+        let title = this.translateService.instant(this.FAILED_CREATE_CAMPAIGN);
+        let desc = this.translateService.instant(this.NOT_POSSIBLE);
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
 
         const errDialog = this.dialog.open(PopupComponent, {
@@ -448,12 +458,16 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   */
 
   validate() {
+    const updated_validation_error = this.translateService.instant(this.VALIDATION_ERROR);
+    const updated_fill_all_fields = this.translateService.instant(this.FILL_ALL_FIELDS);
+
+    console.log("in validate", this.getVal('campaignName'), this.getVal('campaignDescription'))
     this.missedFields = [];
     this.newCampaignForm.markAllAsTouched();
     // this.getVal('campaignName').length === 0 ||
     //     this.getVal('campaignDescription').length === 0
     if (this.newCampaignForm.invalid) {
-      this.intercom.showToaster('Validation Error', 'Please fill in all the required fields.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_validation_error, updated_fill_all_fields, TOASTER_TYPES.ERROR);
       return false;
     }
     return true;
@@ -483,8 +497,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     if (this.validate()) {
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "Confirm Campaign Creation",
-          description: 'Do you want to proceed with campaign creation ?',
+          title: "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION",
+          description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION_DESC',
           progressTitle: '',
           showLoading: false,
           showCompleted: false,

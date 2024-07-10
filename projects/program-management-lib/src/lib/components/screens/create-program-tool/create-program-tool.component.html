@@ -1,6 +1,6 @@
 <base-layout
-  pageTitle="Document and Tools"
-  breadcrumb="Tools > Add Emulator">
+  pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DOCUMENTS_AND_TOOLS' | translate}}"
+  breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.BREADCRUMB' | translate}}">
   <div class="container-fluid program-emulator-section py-4 px-5 content-wrapper">
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
@@ -16,9 +16,9 @@
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="emulator_name">Emulator Name: </label>
+                  <label for="emulator_name">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_NAME' | translate}} </label>
                   <input
-                    placeholder="Enter Emulator Name"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_NAME_PLACEHOLDER' | translate}}"
                     id="emulator_name"
                     formControlName="emulatorName"
                     class="form-control"
@@ -28,13 +28,13 @@
                   />
                   <mat-error
                     *ngIf="firstFormGroup.controls['emulatorName'].hasError('minlength') || firstFormGroup.controls['emulatorName'].hasError('maxlength')">
-                    Emulator Name must be between 3 and 250 characters.
+                    {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_NAME_ERR' | translate}}
                   </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="emulator_version">Emulator Version: </label>
+                  <label for="emulator_version">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_VERSION' | translate}} </label>
                   <input
                     placeholder="v2.1"
                     id="emulator_version"
@@ -48,9 +48,9 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="description">Brief Description: </label>
+                  <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DESCRIPTION' | translate}} </label>
                   <textarea
-                    placeholder="Add Description"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DESCRIPTION_PLACEHOLDER' | translate}}"
                     id="description"
                     formControlName="description"
                     class="form-control"
@@ -61,18 +61,18 @@
                   </textarea>
                   <mat-error
                     *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
-                    Description must be between 3 and 500 characters.
+                    {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DESCRIPTION_ERR' | translate}}
                   </mat-error>
                 </div>
               </div>
-              <label for="fileInput">Select Emulator: </label>
+              <label for="fileInput">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.SELECT_EMULATOR' | translate}} </label>
                       <div class="text-center drag-area select-emulator">
                         <div class="d-flex align-items-center justify-content-center emulator-center">
                           <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
                           <div class="drag-drop-area">
                             <p class="drag-drop">
-                              Drag and drop or
-                              <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                              {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DRAG_AND_DROP' | translate}}
+                              <a (click)="fileInput.click()" class="browse">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.BROWSE' | translate}}</a> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.YOUR_FILE_HERE' | translate}}
                             </p>
                             <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
                           </div>

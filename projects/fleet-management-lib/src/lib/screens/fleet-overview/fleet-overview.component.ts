@@ -55,11 +55,13 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   /*
     // jscpd:ignore-end
   */
-  xAxisLabel: string = 'Trip Count & Distance';
+  xAxisLabel: string = 'FLEET_MANAGEMENT.DASHBOARD.TRIP_COUNT_AND_DISTANCE';
   showYAxisLabel: boolean = true;
-  yAxisLabel: string = 'Month';
-  xAxisLabel1: string = 'Month';
-  yAxisLabel1: string = 'Cost in Dollars';
+  yAxisLabel: string = 'FLEET_MANAGEMENT.DASHBOARD.MONTH';
+  xAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.MONTH';
+  yAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.COST_IN_DOLLARS';
+  FLEET_OVERVIEW = 'FLEET_MANAGEMENT.DASHBOARD.FLEET_OVERVIEW';
+  
   colorScheme1 = {
     domain: ['#CA6A08'],
   };
@@ -539,9 +541,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.fleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.commandList = res.vehiclePerformance.map(ele => {
         return {
-          params: ele.paramName,
-          'remaining life %': ele.remainingLife.toFixed(2),
-          'vehicle count': this.selectedFleet?.vins?.length
+          'FLEET_MANAGEMENT.DASHBOARD.PARAMS': ele.paramName,
+          'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': ele.remainingLife.toFixed(2),
+          'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': this.selectedFleet?.vins?.length
         }
       });
     });
@@ -551,9 +553,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.fleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.fleetAnalytics = res.analyticsDetail.map(ele => {
         return {
-          params: ele.paramName,
-          'remaining life %': ele.remainingLife.toFixed(2),
-          'vehicle count': this.selectedFleet?.vins?.length
+          'FLEET_MANAGEMENT.DASHBOARD.PARAMS': ele.paramName,
+          'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': ele.remainingLife.toFixed(2),
+          'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': this.selectedFleet?.vins?.length
         }
       });
     });

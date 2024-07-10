@@ -13,6 +13,7 @@ import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-po
 import { CreateSoftwareCampaignComponent } from '../create-software-campaign/create-software-campaign.component';
 import { FormGroup } from '@angular/forms';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
 
 @Component({
@@ -21,14 +22,23 @@ declare let FullscreenControl;
   styleUrls: ["../../common-screen.scss", "./software-new-campaign-screen.component.scss"]
 })
 export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
+
+  PACKAGE_REPOSITORIES = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_REPOSITORIES';
+  DEVICES = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES';
+  CAMPAIGN = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN';
+  PACKAGE_ERROR = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR';
+  PACKAGE_ERROR_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR_DESC';
+  SELECT_DEVICE_TYPE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE';
+  SELECT_DEVICE_TYPE_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE_DESC';
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   isDisabled: boolean = true;
   createDBtn = 'Create Campaign'
   contentOptions = {
     createBtn: this.createDBtn,
-    cancleBtn: 'Cancel',
-    tab: ['New Campaign'],
+    cancleBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CANCEL',
+    tab: ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN'],
     onCreateClicked: this.createCampaign.bind(this), // Bind the method here
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
@@ -49,15 +59,15 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   drawingManager: AtlasDrawingTools.drawing.DrawingManager;
   lng: any = [];
   lat: any = [];
-  activeTab: string = 'Package Repositories';
-  tabs = ['Package Repositories', 'Devices', 'Campaign'];
+  activeTab: string = this.PACKAGE_REPOSITORIES;
+  tabs = [this.PACKAGE_REPOSITORIES, this.DEVICES, this.CAMPAIGN];
   packageDetails = [];
   deviceOptions = [
     {
-      device: 'Devices'
+      device: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES'
     },
     {
-      device: 'Device Groups'
+      device: 'COMMON.DEVICE_GROUPS'
     }
   ];
   selectedDeviceOption: string;
@@ -65,9 +75,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   devices = [];
   filteredDevices: any;
   deviceGroups = []
-  selectedConnectionStatus = 'Any Status';
+  selectedConnectionStatus = 'COMMON.ANY_STATUS';
   selectedFaultsStatus: any;
-  selectedOperationalStatus = 'Any Status';
+  selectedOperationalStatus = 'COMMON.ANY_STATUS';
   searchModel: string;
   mapEnabled = false;
   goClicked = false;
@@ -92,7 +102,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     selectedGateArray: "",
     selectedArrayPosition: ""
   };
-  selectedDevice = 'Devices';
+  selectedDevice = this.DEVICES;
   listOptions = {
     sortKeys: ['groupName', 'deviceCount'],
     sortLabels: ['DEVICE GROUP NAME', 'DEVICE COUNT'],
@@ -121,24 +131,24 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   conectionStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: 'Connected'
+      status: 'COMMON.CONNECTED'
     },
     {
-      status: 'Disconnected'
+      status: 'COMMON.DISCONNECTED'
     }
   ];
   operationalStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: 'In Operation'
+      status: 'COMMON.IN_OPERATION'
     },
     {
-      status: 'Not In Operation'
+      status: 'COMMON.NOT_IN_OPERATION'
     }
   ]
   faults = [
@@ -155,216 +165,216 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   faultsList: [];
   faultSelectionArr = [
     {
-      type: 'Any Fault'
+      type: 'COMMON.ANY_FAULT'
     },
     {
-      type: 'Select Fault Code'
+      type: 'COMMON.SELECT_FAULT_CODE'
     },
     {
-      type: 'No Faults'
+      type: 'COMMON.NO_FAULTS'
     },
     {
-      type: 'Unfiltered'
+      type: 'COMMON.UNFILTERED'
     }];
 
-  faultSelectionType = 'Unfiltered';
+  faultSelectionType = 'COMMON.UNFILTERED';
   packageSelectedCheck: boolean = false;
   @ViewChild('child') child: any;
   @ViewChild('forCampBtnValue') forCampBtnValue: any;
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'busId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
   sortOptionsForBusValidator = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
 
   sortOptionsForTVM = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Station Name',
+      key: 'COMMON.SORT_BY_STATION_NAME',
       value: 'stationName'
     },
     {
-      key: 'Sort by Substation Name',
+      key: 'COMMON.SORT_BY_SUBSTATION_NAME',
       value: 'substationName'
     },
     {
-      key: 'Sort by Station Device Position',
+      key: 'COMMON.SORT_BY_STATION_DEVICE_POSITION',
       value: 'stationDevicePosiition'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
 
   sortOptionsForGATE = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Station Name',
+      key: 'COMMON.SORT_BY_STATION_NAME',
       value: 'stationName'
     },
     {
-      key: 'Sort by Substation Name',
+      key: 'COMMON.SORT_BY_SUBSTATION_NAME',
       value: 'substationName'
     },
     {
-      key: 'Sort by Station Device Position',
+      key: 'COMMON.SORT_BY_STATION_DEVICE_POSITION',
       value: 'stationDevicePosiition'
     },
     {
-      key: 'Sort by Gate Array',
+      key: 'COMMON.SORT_BY_GATE_ARRAY',
       value: 'arrayName'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
   // showMenu = false;
   selectOptions = [
     {
-      key: 'Select all shown on page'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE'
     },
     {
-      key: 'Select all devices'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES'
     },
     {
-      key: 'Clear page selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION'
     },
     {
-      key: 'Clear all selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION'
     }
   ];
   dataViewOptions = [
     {
-      key: 'Operational Status'
+      key: 'COMMON.OPERATIONAL_STATUS'
     },
     {
-      key: 'Fault Status'
+      key: 'COMMON.FAULT_STATUS'
     },
     {
-      key: 'Agency Name'
+      key: 'COMMON.AGENCY_NAME'
     },
     {
-      key: 'Operator Name'
+      key: 'COMMON.OPERATIOR_NAME'
     },
     {
-      key: 'Facility Name'
+      key: 'COMMON.FACILITY_NAME'
     },
     {
-      key: 'Bus ID'
+      key: 'COMMON.BUS_ID'
     },
     {
-      key: 'Device Position'
+      key: 'COMMON.DEVICE_POSITION'
     }
   ];
   sortType = [];
@@ -396,49 +406,49 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   selectedDeviceGroup: any;
   selectCols = [
     {
-      name: 'Operational Status',
+      name: 'COMMON.OPERATIONAL_STATUS',
       value: 'operationalStatus',
       selected: true
     },
     {
-      name: 'Fault Codes',
+      name: 'COMMON.FAULT_CODES',
       value: 'activeFaults',
       selected: true
     },
     {
-      name: 'Agency Name',
+      name: 'COMMON.AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      name: 'Operator Name',
+      name: 'COMMON.OPERATIOR_NAME',
       value: 'operatorName'
     },
     {
-      name: 'Facility Name',
+      name: 'COMMON.FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      name: 'Bus ID',
+      name: 'COMMON.BUS_ID',
       value: 'busId'
     },
     {
-      name: 'Device Position',
+      name: 'COMMON.DEVICE_POSITION',
       value: 'position'
     },
     {
-      name: 'Station Name',
+      name: 'COMMON.STATION_NAME',
       value: 'stationName'
     },
     {
-      name: 'Sub Station Name',
+      name: 'COMMON.SUB_STATION_NAME',
       value: 'subStationName'
     },
     {
-      name: 'Station Device Position',
+      name: 'COMMON.STATION_DEVICE_POSITION_BOX',
       value: 'stationDevicePosition'
     },
     {
-      name: 'Gate Array Name',
+      name: 'COMMON.GATE_ARRAY_NAME',
       value: 'arrayName'
     }
   ];
@@ -460,7 +470,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   constructor(private intercom: IntercomService,
     private route: ActivatedRoute, private router: Router, private dialog: MatDialog
-    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService) {
+    , private deviceGroupControllerService: DeviceGroupControllerService, private packageVersionResourceService: PackageVersionResourceService, private deviceTypeControllerService: DeviceTypeControllerService, private deviceController: DeviceControllerService, private translateService: TranslateService
+  ) {
     this.cols = ['operationalStatus', 'activeFaults']
   }
   ngAfterViewInit(): void {
@@ -516,7 +527,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   changeRadioButton(val, type) {
     if (type === 'selectedConnectionStatus') {
-      if (val === 'Disconnected') {
+      if (val === 'COMMON.DISCONNECTED') {
         this.filterCriteria.selectedConnectionStatus = 'Offline';
       } else {
         this.filterCriteria.selectedConnectionStatus = val;
@@ -552,17 +563,20 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   createCampaign() {
-    if (this.activeTab === 'Package Repositories') {
+    const updated_package_error = this.translateService.instant(this.PACKAGE_ERROR);
+    const updated_package_error_desc = this.translateService.instant(this.PACKAGE_ERROR_DESC);
+
+    if (this.activeTab === this.PACKAGE_REPOSITORIES) {
       if (this.packageDataCount === null || this.packageDataCount === 0) {
-        this.intercom.showToaster('Package Error', `Please select a package to continue`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_package_error, updated_package_error_desc, TOASTER_TYPES.ERROR);
         return;
       }
 
 
       this.selectedPackage = this.createCampaignData.packageData;
       this.selectedDevicesCount = this.createCampaignData.devices.length;
-      this.activeTab = 'Devices';
-      this.selectedTab('Devices');
+      this.activeTab = this.DEVICES;
+      this.selectedTab(this.DEVICES);
 
       // this.contentOptions.createBtn = 'Create Campaign';
       this.child.selectTab(1);
@@ -570,11 +584,11 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.checkPageValidation();
 
 
-    } else if (this.activeTab === 'Devices') {
+    } else if (this.activeTab === this.DEVICES) {
       this.contentOptions.createBtn = 'Create Campaign';
       this.child.selectTab(2);
-      this.activeTab = 'Campaign';
-      this.selectedTab('Campaign');
+      this.activeTab = this.CAMPAIGN;
+      this.selectedTab(this.CAMPAIGN);
 
     }
 
@@ -588,7 +602,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   selectedTab(tab) {
     this.activeTab = tab;
-    if (tab === 'Devices') {
+    if (tab === this.DEVICES) {
       //this.packageDataCount = 0;
       //this.createCampaignData.devices = []
       setTimeout(() => {
@@ -597,7 +611,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.getDeviceGroups();
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-    } else if (tab === 'Campaign') {
+    } else if (tab === this.CAMPAIGN) {
       this.CURR_PAGE = 1;
       this.PAGES = this.packageDataSource.data.length;
 
@@ -612,7 +626,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
       this.packageDataSource.data = this.packageDetails.map((x: any) => {
-        return { 'NAME': x.title, 'DESCRIPTION': x.description, 'DEVICE TYPE': x.targetType, 'EFFECTIVE DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), 'UPLOADED BY': x.createdBy, data: x }
+        return { 'NAME': x.title, 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION': x.description, 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_TYPE': x.targetType, 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.EFFECTIVE_DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.UPLOADED_BY': x.createdBy, data: x }
 
       });
       this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE);
@@ -644,9 +658,14 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   afterSelectingConnection(event) {
     this.currentSelectedFilter = '';
     this.selectedConnectionStatus = event.status;
-    if (event.status === 'Disconnected') {
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
+    if (event.status === 'COMMON.DISCONNECTED') {
       this.filterCriteria.selectedConnectionStatus = 'Offline';
-    } else {
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteria.selectedConnectionStatus = 'Connected';
+    }
+    else {
       this.filterCriteria.selectedConnectionStatus = event.status;
     }
     this.searchDevices();
@@ -655,7 +674,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   afterFaultSelection(event) {
     this.currentSelectedFilter = '';
     this.faultSelectionType = event.type;
-    if (this.faultSelectionType === "Select Fault Code") {
+    if (this.faultSelectionType === "COMMON.SELECT_FAULT_CODE") {
       this.getActiveFaults();
     } else {
       this.filterCriteria.selectedFaultsStatus = event.type;
@@ -673,9 +692,22 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
   afterSelectingOperationalStatus(event) {
     this.currentSelectedFilter = '';
-    event.status = event.status.replace("Not In Operation", "Not in operation");
-    this.filterCriteria.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+    // event.status = event.status.replace("Not In Operation", "Not in operation");
+    // this.filterCriteria.selectedOperationalStatus = event.status;
+    // this.selectedOperationalStatus = event.status;
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteria.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
   afterSelectingDeviceType(event) {
@@ -774,39 +806,39 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     previousSortKey = [...this.sortType]
     this.sortType = [];
     const isSortViewClicked = true;
-    if (event.key === 'Sort by Operational Status') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS') {
       this.sortType.push('operational_status:asc');
-    } else if (event.key === 'Sort by Fault Status') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS') {
       this.sortType.push('fault_status:asc');
-    } else if (event.key === 'Sort by Ascending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
       if (type === 'deviceGroup') {
         this.sortType.push('serial_no,asc');
       } else {
         this.sortType.push('serial_no,asc');
       }
-    } else if (event.key === 'Sort by Descending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       if (type === 'deviceGroup') {
         this.sortType.push('serial_no,desc');
       } else {
         this.sortType.push('serial_no,desc');
       }
-    } else if (event.key === 'Sort by Agency Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME') {
       this.sortType.push('agency_name:asc');
-    } else if (event.key === 'Sort by Operator Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME') {
       this.sortType.push('operator_name:asc');
-    } else if (event.key === 'Sort by Facility Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME') {
       this.sortType.push('facility_name:asc');
-    } else if (event.key === 'Sort by Bus ID') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID') {
       this.sortType.push('vehicle_id:asc');
-    } else if (event.key === 'Sort by Device Position') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION') {
       this.sortType.push('position:asc');
-    } else if (event.key === 'Sort by Station Name') {
+    } else if (event.key === 'COMMON.SORT_BY_STATION_NAME') {
       this.sortType.push('station_name:asc');
-    } else if (event.key === 'Sort by Substation Name') {
+    } else if (event.key === 'COMMON.SORT_BY_SUBSTATION_NAME') {
       this.sortType.push('sub_station_name:asc');
-    } else if (event.key === 'Sort by Station Device Position') {
+    } else if (event.key === 'COMMON.SORT_BY_STATION_DEVICE_POSITION') {
       this.sortType.push('position_name:asc');
-    } else if (event.key === 'Sort by Gate Array') {
+    } else if (event.key === 'COMMON.SORT_BY_GATE_ARRAY') {
       this.sortType.push('array_name:asc');
     }
     if (this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]) {
@@ -819,7 +851,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     }
   }
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -828,28 +860,28 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     }
   }
   selectedViewOptions(event, option) {
-    if (option.key === 'Select all shown on page') {
+    if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Select all devices') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES') {
       this.devicesForFilter.forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Clear page selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = false;
       });
-    } else if (option.key === 'Clear all selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION') {
       this.devicesForFilter.forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
@@ -890,7 +922,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
-        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId,1, 100).subscribe((x: any) => {
+        this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;
         });
       }
@@ -1343,6 +1375,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
 
   searchDevices(isSortViewClicked?: boolean) {
+    const updated_select_device_type = this.translateService.instant(this.SELECT_DEVICE_TYPE);
+    const updated_select_device_type_desc = this.translateService.instant(this.SELECT_DEVICE_TYPE_DESC);
+
     this.mapEnabled = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
@@ -1363,20 +1398,20 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.createCampaignData.devices = [];
     for (const property in this.filterCriteria) {
       if (typeof (this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== '') {
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Select Fault Code") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.SELECT_FAULT_CODE") {
           queryArr.push(selectedFaultsStatus)
         }
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "No Faults") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.NO_FAULTS") {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
-        if (property === 'selectedFaultsStatus' && (this.faultSelectionType == "Any Fault" || this.faultSelectionType == "Select Fault Code")) {
+        if (property === 'selectedFaultsStatus' && (this.faultSelectionType == "COMMON.ANY_FAULT" || this.faultSelectionType == "COMMON.SELECT_FAULT_CODE")) {
           // queryArr.push(`{\"fault_status\":\"Out of Service\"}`)
           queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
-        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
+        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedOperationalStatus)
         }
-        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'Any Status') {
+        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedConnectionStatus)
         }
         if (property === 'deviceTypeId') {
@@ -1466,7 +1501,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       })
 
     } else {
-      this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_select_device_type, updated_select_device_type_desc, TOASTER_TYPES.ERROR);
       this.devices = []
     }
 
@@ -1494,6 +1529,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   onSelectDevice(device) {
+    console.log("testing", this.createCampaignData.devices);
+
     if (this.createCampaignData.devices.some(e => e.deviceId === device.deviceId)) {
       this.createCampaignData.devices = this.createCampaignData.devices.filter(e => e.deviceId !== device.deviceId);
     } else {
@@ -1504,7 +1541,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.selectedDevicesForFilter = this.createCampaignData.devices;
     this.checkPageValidation();
   }
-  
+
 
   onSelectDeviceView(device) {
     if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
@@ -1579,6 +1616,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
       this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+
+    });
+
+    this.map.events.add('ready', () => {
       let mapControls = this.map.controls.getControls();
       this.map.controls.remove(mapControls);
       // Construct a zoom control and add it to the map.
@@ -1630,40 +1671,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.onClear();
     // Remove custom map layers if exists
     this.removeMapLayers();
-    // this.isLoading = true;
-    // this.vehicleListSubscription = this.vehicleCampaignResourceService.
-    //   viewApplicableVehiclesUsingPOST({ filter_criteria: JSON.stringify(this.filterCriteria) },
-    //     this.page.page, this.page.size, null, 'response')
-    //   .subscribe((response) => {
-    //     const responseData = response.body;
-    //     if (responseData && (responseData.length > 0)) {
-    //       // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-    //       if (response.headers.get('X-Total-Count')) {
-    //         this.page.totalElements = +response.headers.get('X-Total-Count');
-    //       } else {
-    //         this.page.totalElements = 50; // fallback count
-    //       }
-    //       this.rows = responseData;
-    //       this.addMarker();
-    //     } else {
-    //       this.rows = [];
-    //     }
-    //     this.isLoading = false;
-    //   }, (error) => {
-    //     this.rows = [];
-    //     //this.errorHandlingService.errorHandling(error.status, '', 'No vehicles found');
-    //     this.isLoading = false;
-    //   });
-
     const responseData = [...this.devicesForFilter];
     const response = {};
     if (responseData && (responseData.length > 0)) {
-      // fetch the X-Total-Count header from response headers since we don't get this total record count in response body
-      // if (response != null && response.headers.get('X-Total-Count')) {
-      //   this.page.totalElements = +response.headers.get('X-Total-Count');
-      // } else {
-      //this.page.totalElements = 50; // fallback count
-      // }
       this.rows = responseData;
       this.addMarker();
     } else {
@@ -1698,7 +1708,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   addMarker() {
     this.lng = [];
     this.lat = [];
-    const popupTemplate = '<div class="customInfobox marker-popup-template"><div class="name">Device ID: {id}</div> Status: {description}</div>';
+    let stringDeviceId = this.translateService.instant('COMMON.DEVICE_ID_TITLE');
+    let statusString = this.translateService.instant("DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS")
+    const popupTemplate = `<div class="customInfobox marker-popup-template"><div class="name">${stringDeviceId}: {id}</div> ${statusString}: {description}</div>`;
     /*Create a data source and add it to the map*/
     const dataSource = new Atlas.source.DataSource(null, {
       cluster: true,
@@ -1721,12 +1733,12 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
         if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
           description = 'Faulty';
-        } else if (device.operationalStatus != 'In Operation') {
+        } else if (device.operationalStatus != 'COMMON.IN_OPERATION') {
           iconName = 'red-vehicle-icon';
-          description = 'Not In Operation';
-        } else if (device.connectionState != 'Connected') {
+          description = 'COMMON.NOT_IN_OPERATION';
+        } else if (device.connectionState != 'COMMON.CONNECTED') {
           iconName = 'grey-vehicle-icon';
-          description = 'Disconnected';
+          description = 'COMMON.DISCONNECTED';
         } else {
           iconName = 'green-vehicle-icon';
           description = 'Healthy';

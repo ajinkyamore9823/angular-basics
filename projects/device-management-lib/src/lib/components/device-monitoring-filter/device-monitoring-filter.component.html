@@ -10,7 +10,7 @@
                         <!-- Search Bar -->
 
                         <div class="search-wrapper search-input-div">
-                            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                            <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                                 (ngModelChange)="updateSearchModel($event)">
                             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                         </div>
@@ -22,18 +22,18 @@
                     <div class="example-container" [class.example-is-mobile]="true">
                       <div *ngIf="selectedViewDevicesOption === 'Device Groups'" class="col-md-12 display-inline-flex">
                         <div class="col-md-6 mr-3 device-founds-desc">
-                          {{ devicesFound }} devices found
+                          {{ devicesFound }}  {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICES_FOUND' | translate}}
                         </div>
                       </div>
                         <div *ngIf="selectedViewDevicesOption !== 'Device Groups'" class="col-md-12- display-inline-flex">
-                          <div class="col-md-4 mr-3 selected-devices-info" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
+                          <div class="col-md-4 mr-3 selected-devices-info" [ngStyle]="{'display': devices.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}}  {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICES_FOUND' | translate}}</div>
                           <div class="col-md-4 mr-3 selected-devices-info"
                             [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
                       
                             <div #menu class="device-selection-dropdown-menu">
                               <div class="menu-container" (click)="showMenu = !showMenu">
-                                <div class="menu-container-inner-div">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">Device Selected</span> 
-                                  <span *ngIf="selectedDevices.length>1">Devices Selected</span>
+                                <div class="menu-container-inner-div">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_SELECTED' | translate}}</span> 
+                                  <span *ngIf="selectedDevices.length>1">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_SELECTED' | translate}}</span>
                                 </div>
                                 <mat-icon>expand_more</mat-icon>
                               </div>
@@ -41,30 +41,29 @@
                               <div class="menu-option-wrapper" *ngIf="showMenu">
                                 <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                                   <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                    option['key'] }}</button>
+                                    option['key'] | translate}}</button>
                                 </div>
                                 <ng-template #showSimpleOptions>
                                   <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                    option }}</button>
+                                    option | translate}}</button>
                                 </ng-template>
                               </div>
-                              <span class="total-devices-span"> out of {{devices.length}} </span>
+                              <span class="total-devices-span"> {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OUT_OF' | translate}}  {{devices.length}} </span>
                             </div>
                           </div>
                           <button class="col-md-2 selected-view-btn" mat-stroked-button color="primary"
-                            [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle(); selectedDevicesView = selectedDevices">View
-                            Selected</button>
+                            [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle(); selectedDevicesView = selectedDevices">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.VIEW_SELECTED' | translate}}</button>
                           <div class="col-md-6" *ngIf="devices.length>0">
                             
                             <app-dropdown
-                              [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'"
-                              class="filterSelect col-md-4 app-sort-dropdown">Sort by
+                              [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
+                              class="filterSelect col-md-4 app-sort-dropdown">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate}}
                             </app-dropdown>
                             <app-select-search [dropdownName]="'Data View'"
                               [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                               (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                               class="filterSelect2 col-md-6 app-select-search-dropdown" [maxSelection]="2" [showSelectAll]="false"
-                              [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                              [searchPlaceholder]="'Select max 2 properties'">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW' | translate}}</app-select-search>
                           </div>
                         </div>
                         <div class="col-md-12">
@@ -73,7 +72,7 @@
                               class="row">
                               <mat-nav-list>
                                 <div id="test1">
-                                  <div class="devices-count selected-devices-div">{{selectedDevices.length}} selected devices
+                                  <div class="devices-count selected-devices-div">{{selectedDevices.length}} {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECTED_DEVICES' | translate}}
                                     <span class="toolbar-filler toolbar-filler-span"></span>
                                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                                       [hidden]="!snav.opened">
@@ -83,13 +82,13 @@
                                   <mat-divider></mat-divider>
                                   <div class="sidenav-header-div">
                                     <div class="search-wrapper sidenav-search-div">
-                                      <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
+                                      <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
                                         (ngModelChange)="updateSelectedSearchModel($event)">
                                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                     </div>
                                     <app-dropdown class="sidenav-sort-dropdown"
                                       [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                      [value]="'Sort by'" class="">Sort by
+                                      [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate}}
                                     </app-dropdown>
                                   </div>
                                 </div>
@@ -123,10 +122,8 @@
                                       <img src="assets/img/no_devices.svg">
                                       <br>
                                       <div class="no-device-view-desc">
-                                        Please select
-                                        View
-                                        Devices & Device Type filters to view the device
-                                        list.</div>
+                                        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.PLEASE_SELECT_MESSAGE' | translate}}
+                                      </div>
                                     </div>
                       
                                   </div>

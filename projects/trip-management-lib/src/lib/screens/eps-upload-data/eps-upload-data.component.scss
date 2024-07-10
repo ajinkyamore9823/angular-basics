@@ -1,52 +1,5 @@
 @import './../add-data-sets/add-data-sets.component.scss';
 
-// .header-row-last {
-//   margin: 0 24px 0 24px;
-//   font-size: 16px;
-// }
-
-// .upload-form {
-//   width: 50%;
-// }
-
-// .sticky-container {
-//   position: sticky;
-//   right: 0px;
-//   background-color: var(--application-background-color-layer-2);
-//   z-index: 10000;
-//   margin-left: 20px;
-//   max-height: 80vh;
-//   overflow-y: auto;
-// }
-
-// .buttons-container {
-//   display: flex;
-//   position: absolute;
-//   right: 16px;
-//   top: 8px;
-//   z-index: 10;
-// }
-
-// .cancel-button {
-//   color: var(--primary-button-text-color);
-//   background-color: #464545;
-//   border: 1px solid #111111;
-//   letter-spacing: 1px;
-//   width: 140px;
-//   height: 40px;
-// }
-
-// .upload-button {
-//   color: var(--primary-button-text-color);
-//   background-color: var(--primary-button-background);
-//   border: 1px solid var(--primary-button-border-color);
-//   letter-spacing: 1px;
-//   width: 140px;
-//   height: 38px;
-//   margin-left: 5px;
-// }
-
-
 ::ng-deep .data-dropdown .menu-option-wrapper {
   z-index: 9999 !important;
 }
@@ -72,7 +25,3 @@
 /*
     // jscpd:ignore-end
   */
-
-// .position{
-//   margin-top: 3px;
-// }

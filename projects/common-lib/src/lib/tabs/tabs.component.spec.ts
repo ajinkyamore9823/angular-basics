@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TabsComponent } from './tabs.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TabsComponent', () => {
   let component: TabsComponent;
@@ -12,6 +13,7 @@ describe('TabsComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [TabsComponent],
+      imports:[TranslateModule.forRoot()],
       providers: [{ provide: ActivatedRoute, useFactory: activatedRouteStub }]
     });
     fixture = TestBed.createComponent(TabsComponent);

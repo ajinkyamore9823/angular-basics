@@ -1,4 +1,4 @@
-<app-select-search [dropdownName]="'Column View'" [options]="selectCols" [key]="'name'"
+<app-select-search [dropdownName]="'COMMON.COLUMN_VIEW'" [options]="selectCols" [key]="'name'"
   [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
   [isSearch]="true" [isCheckbox]="true" class="multiSelect sl-1"></app-select-search>
 <div class="div-cont-1" >
@@ -25,7 +25,7 @@
     </ngx-datatable-column>
     <!-- <ngx-datatable-column *ngFor="let col of cols.slice(0,3)" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass" [sortable]="false">        
       </ngx-datatable-column> -->
-    <ngx-datatable-column class="data-table-1"  *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" [cellClass]="getCellClass"
+    <ngx-datatable-column class="data-table-1"  *ngFor="let col of cols" [name]="(keyCol[col] | translate)" [prop]="col" [cellClass]="getCellClass"
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
        <span title="{{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode : 'None':''}}{{col.includes('hierarchy')? row['hierarchy'][col.slice(col.indexOf('.')+1)]: col !== 'activeFaults' ? row[col]:''}}"> {{col === 'activeFaults'? row.activeFaults&&row.activeFaults.length>0 ? row.activeFaults[0].reasonCode :
@@ -41,91 +41,59 @@
           placement="left" container="body">info_outlined</mat-icon>
         <ng-template #infoicon>
           <div>
-            <label  class="label-1">Logical ID</label><br />
-            <span class="sp-1"  title="{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
-              available'}}">{{row.logicalDeviceId ? row.logicalDeviceId : 'No data
-              available'}}
+            <label  class="label-1">{{'COMMON.LOGICAL_ID' | translate}}</label><br />
+            <span class="sp-1"  title="{{row.logicalDeviceId ? row.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.logicalDeviceId ? row.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)}}
               <br /></span>
             <mat-divider class="mat-div-1"></mat-divider>
-            <label class="agency-name" >Agency Name</label><br />
-            <span class="sp-1"  title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
-              available'}}">{{row.hierarchy.agencyName?row.hierarchy.agencyName: 'No data
-              available'}} <br /></span>
+            <label class="agency-name" >{{'COMMON.AGENCY_NAME_BOX' | translate}}</label><br />
+            <span class="sp-1"  title="{{row.hierarchy.agencyName?row.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.agencyName?row.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             <mat-divider class="mat-div-1"></mat-divider>
-            <label class="agency-name">Operator Name</label><br />
-            <span class="sp-1"  title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
-              data
-              available'}}">{{row.hierarchy.operatorName?row.hierarchy.operatorName: 'No
-              data
-              available'}} <br /></span>
+            <label class="agency-name">{{'COMMON.OPERATOR_NAME' | translate}}</label><br />
+            <span class="sp-1"  title="{{row.hierarchy.operatorName?row.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.operatorName?row.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider  class="mat-div-1"></mat-divider>
-              <label class="agency-name">Facility Name</label><br />
-              <span class="sp-1"  title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
-                data
-                available'}}">{{row.hierarchy.facilityName?row.hierarchy.facilityName: 'No
-                data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.FACILITY_NAME_BOX' | translate}}</label><br />
+              <span class="sp-1"  title="{{row.hierarchy.facilityName?row.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.facilityName?row.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider class="mat-div-1"></mat-divider>
-              <label class="agency-name" >Vehicle ID</label><br />
-              <span class="sp-1"  title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
-                available'}}">{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: 'No data
-                available'}}
+              <label class="agency-name" >{{'COMMON.VEHICLE_ID' | translate}}</label><br />
+              <span class="sp-1"  title="{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.vehicleId?row.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)}}
                 <br /></span>
             </div>
             <div *ngIf="row.deviceType == '47'">
               <mat-divider class="mat-div-1"></mat-divider>
-              <label class="agency-name">Device Position</label><br />
-              <span class="sp-1" title="{{row.hierarchy.position?row.hierarchy.position: 'No data
-                available'}}">{{row.hierarchy.position?row.hierarchy.position: 'No data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.DEVICE_POSITION_BOX' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.position?row.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.position?row.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
               <mat-divider class="mat-div-1" ></mat-divider>
 
-              <label class="agency-name">Station</label><br />
-              <span class="sp-1" title="{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
-                data
-                available'}}">{{row.hierarchy.stationName?row.hierarchy.stationName: 'No
-                data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.STATION_BOX' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.stationName?row.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.stationName?row.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30' || row.deviceType == '27'">
               <mat-divider class="mat-div-1" ></mat-divider>
-              <label class="agency-name">Sub Station</label><br />
-              <span class="sp-1" title="{{row.hierarchy.subStationName?row.hierarchy.subStationName:
-                'No data
-                available'}}">{{row.hierarchy.subStationName?row.hierarchy.subStationName:
-                'No data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.SUB_STATION_BOX' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.subStationName?row.hierarchy.subStationName:('COMMON.NO_DATA_AVAILABLE' | translate)}}">
+                {{row.hierarchy.subStationName?row.hierarchy.subStationName:('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '30'">
               <mat-divider class="mat-div-1"></mat-divider>
 
-              <label class="agency-name">Station Device Position</label><br />
-              <span class="sp-1" title="{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
-                data
-                available'}}">{{row.hierarchy.positionName?row.hierarchy.positionName: 'No
-                data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.STATION_DEVICE_POSITION_BOX' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.positionName?row.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">
+                {{row.hierarchy.positionName?row.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
               <mat-divider class="mat-div-1"  *ngIf="row.deviceType == '27'"></mat-divider>
-              <label class="agency-name">Gate Array</label><br />
-              <span class="sp-1" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
-                available'}}">{{row.hierarchy.arrayName?row.hierarchy.arrayName: 'No data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.GATE_ARRAY_BOX' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.arrayName?row.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.arrayName?row.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
             <div *ngIf="row.deviceType == '27'">
               <mat-divider class="mat-div-1" *ngIf="row.deviceType == '27'"></mat-divider>
-              <label class="agency-name">Gate Position</label><br />
-              <span class="sp-1" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
-                data
-                available'}}">{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: 'No
-                data
-                available'}} <br /></span>
+              <label class="agency-name">{{'COMMON.GATE_POSITION' | translate}}</label><br />
+              <span class="sp-1" title="{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{row.hierarchy.arrayPosition?row.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br /></span>
             </div>
           </div>
         </ng-template>

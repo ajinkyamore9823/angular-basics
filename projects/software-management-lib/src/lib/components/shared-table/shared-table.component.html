@@ -13,16 +13,16 @@
         </app-scrollabel-tabs>
       </div>
 
-      <div *ngIf="activeTab === 'Upload File'" class="row-vc-2">
+      <div *ngIf="activeTab === UPLOAD_FILE" class="row-vc-2">
         <form class="needs-validation" [formGroup]="newSWPkgForm">
           <div class="form-group form-flat">
             <div class="w-100">
               <label for="first_name" class="package-name"
-                >Software package name:</label
+                >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_PKG_NAME'| translate}}</label
               >
 
               <input
-                placeholder="Enter Package Name"
+                placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.ENTER_PKG_NAME_PLACEHOLDER'| translate}}"
                 formControlName="swName"
                 name="swName"
                 [(ngModel)]="formData.title"
@@ -53,12 +53,12 @@
           <div class="form-group form-flat">
             <div class="w-100">
               <label for="last_name" class="xm-desc"
-                >Software package description:</label
+                >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_DESC'| translate}}</label
               >
 
               <input
                 formControlName="description"
-                placeholder="Enter Package Description"
+                placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.ENTER_PKG_DESC'| translate}}"
                 name="decs"
                 [(ngModel)]="formData.description"
                 class="form-control"
@@ -86,7 +86,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name">Package Version #</label>
+              <label for="last_name">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PKG_VERSION'| translate}}</label>
 
               <div class="version-no">
                 <!-- {{ dataSource.data.OpSoftwareManifest['version-num'] }} -->
@@ -99,7 +99,7 @@
           <div class="form-group form-flat">
             <div class="w-100">
               <label for="last_name" class="device-type"
-                >Target Device Types:</label
+                >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.TARGET_DEVICE_TYPE'| translate}}</label
               >
 
               <app-dropdown
@@ -180,7 +180,7 @@
         </form>
       </div>
 
-      <div *ngIf="activeTab == 'Package Components'">
+      <div *ngIf="activeTab == PACKAGE_COMPONENTS">
         <app-nested-collapsible-table
           [forSoftware]="false"
           [dataSource]="dataSource.data"

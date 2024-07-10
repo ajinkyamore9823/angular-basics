@@ -8,8 +8,8 @@
     <div class="main-content-wrapper flex-10-main">
       <div #breadcrumbEl *ngIf="pageTitle || breadcrumb" class="notification-bar comp-page-breadcrumb-div"
         [ngStyle]="{'top': headHeight}">
-        <div class="f-18-FB">{{ pageTitle }}</div>
-        <div class="breadcrumbs">{{ breadcrumb }}</div>
+        <div class="f-18-FB">{{ pageTitle | translate }}</div>
+        <div class="breadcrumbs">{{ breadcrumb | translate }}</div>
       </div>
       <div class="h-100">
         <ng-content></ng-content>

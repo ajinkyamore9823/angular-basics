@@ -6,6 +6,7 @@ import { COMPONENT_STATE, ErrorHandlingService, IntercomService, MenuService, Pa
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 
 // export const INTERCOM_SERVICE = new InjectionToken<IntercomService>('IntercomService');
 
@@ -18,6 +19,10 @@ import { Subscription } from "rxjs";
 })
 export class PackagesScreenComponent implements OnInit, OnDestroy {
 
+  THANK_YOU = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.THANK_YOU';
+  DATA_NOT_FOUND = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.DATA_NOT_FOUND';
+  NO_DATA = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.NO_DATA';
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
 
@@ -27,14 +32,11 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     public packageService: PackageVersionResourceService, private renderer: Renderer2,
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     private binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
-    public menuService: MenuService
-
+    public menuService: MenuService,
+    public translateService: TranslateService
   ) { }
   @ViewChild('dgnPagination') elPagination: any
-  /*
-    // jscpd:ignore-start
-  */
-  displayedColumns: string[] = ['File Name', 'File Size', 'File Type','Created By', ' '];
+  displayedColumns: string[] = ['FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_NAME', 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_SIZE', 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_TYPE','FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.CREATED_BY', ' '];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -114,14 +116,11 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.CURR_PAGE = page;
   }
 
+
   onAddToCampaignClicked() {
+    const updated_thank_you = this.translateService.instant(this.THANK_YOU);
     this.intercom
-      .showToaster(
-        ' ',
-        `Thank you for adding the package for campaign creation.
-         This feature is not available right now,
-         This will be available super soon! Thanks you !`,
-        TOASTER_TYPES.ERROR);
+      .showToaster(' ',updated_thank_you,TOASTER_TYPES.ERROR);
   }
 
   onExternalLinkClicked(element) {
@@ -150,10 +149,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((data: any) => {
       this.content = data.map(x => {
         return {
-          'File Name': x.binaryFileName,
-          'File Size': x.fileSize,
-          'File Type':x.fileType,
-          'Created By': x.createdBy,
+          'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_NAME': x.binaryFileName,
+          'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_SIZE': x.fileSize,
+          'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_TYPE':x.fileType,
+          'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.CREATED_BY': x.createdBy,
           // 'Created At': x.createdOn,
           // 'Effective Date': x.activationTime,
           // 'Upload Information': x.uploadInformation || x.version,
@@ -238,13 +237,16 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
    downloadPackage(file) {   
+    const updated_data_not_found = this.translateService.instant(this.DATA_NOT_FOUND);
+    const updated_no_data = this.translateService.instant(this.NO_DATA);
+
     this.binaryFileDetailsResourceService.downloadBinaryFileUsingGET(file.data.id).subscribe(resp => {
       const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
       window.open(resp['downloadUrl'], "_blank");
     }, error => {
-      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_data_not_found, updated_no_data, TOASTER_TYPES.ERROR);
     });
   }
 

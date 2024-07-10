@@ -8,16 +8,16 @@
                         (change)="onFileChange($event,'upload')" multiple />
                 <div *ngIf="!files.length && !uploadingInProgress && !isInvalidFormat" fxLayout="column"
                         fxLayoutAlign="space-between center" class="upload-text">                    
-                        <p  class="p-txt">Drag your {{fileType.toUpperCase()}} file or <a (click)="onLinkClick()"
-                                      class="a-txt">browse</a> here</p>
+                        <p  class="p-txt">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DRAG_YOUR'|translate}} {{fileType.toUpperCase()}} {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.FILE_OR'|translate}} <a (click)="onLinkClick()"
+                                      class="a-txt">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE'|translate}}</a> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.HERE'|translate}}</p>
                 </div>
 
                 <div *ngIf="uploadingInProgress" fxLayout="column" fxLayoutAlign="center center" class="upload-text">
-                        <span class="upload-text">Uploading... </span>
+                        <span class="upload-text">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOADING'|translate}} </span>
                 </div>
                 <div *ngIf="!uploadingInProgress && isInvalidFormat" fxLayout="column"
                         fxLayoutAlign="space-between center" class="upload-text h-7" >
-                        <span id="errorMsg">Invalid File Format!</span>
+                        <span id="errorMsg">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.INVALID_FILE_FORMAT'|translate}}</span>
                         <span> <img src="assets/img/icon/Refresh.svg" alt="Refresh" (click)="refresh()"
                                         class="img-cur"> </span>
                 </div>
@@ -28,10 +28,9 @@
                         </mat-chip-list>
                         <div fxLayout.xs="column">
                                 <button class="button-dimensions button-text" mat-raised-button (click)="discard()"
-                                        type="button" id="cancel-btn">DISCARD</button>
+                                        type="button" id="cancel-btn">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DISCARD'|translate}}</button>
                                 <button class=" button-dimensions button-text ml-7" mat-raised-button type="button"
-                                         (click)="onLinkClick()" color="primary" >BROWSE
-                                        MORE</button>
+                                         (click)="onLinkClick()" color="primary" >{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.BROWSE_MORE'|translate}}</button>
                         </div>
 
                 </div>

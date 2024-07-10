@@ -1,16 +1,16 @@
 <div class="bc-container">
   <div class="col my-auto">
-    <span class="page-title">{{pageTitle}}</span>
+    <span class="page-title">{{pageTitle | translate}}</span>
 
   </div>
   <div class="page-path" *ngIf="breadcrumbPathEnable">
     <ul class="app-breadcrumb">
       <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="breadcrumb-item">
-        <span id="label" *ngIf="!last" routerLink="{{breadcrumb.url}}">
-          {{ breadcrumb.label }}
+        <span id="label" *ngIf="!last" routerLink="{{breadcrumb.url | translate}}">
+          {{ breadcrumb.label | translate }}
         </span>
         <span *ngIf="last">
-          {{ breadcrumb.label }}
+          {{ breadcrumb.label | translate}}
         </span>
       </li>
     </ul>

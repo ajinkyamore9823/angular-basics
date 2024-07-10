@@ -33,7 +33,7 @@ export class FaultsDetailsComponent implements OnInit, OnChanges {
     // jscpd:ignore-end
 */
 
-  faultDisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information'];
+  faultDisplayedColumns: string[] = ['DRIVER_MANAGEMENT.DASHBOARD.FAULTS', 'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION', 'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME', 'DRIVER_MANAGEMENT.DASHBOARD.INFORMATION'];
 
   faultDataSource = [];
 
@@ -66,10 +66,10 @@ export class FaultsDetailsComponent implements OnInit, OnChanges {
   createTableArr(res){
     this.faultDataSource = res.faultDetails.map(ele => {
       return {
-        faults: ele.reasonCode,
-        'vehicle Registration': ele.registrationNumber,
-        'date Time': ele.dateTime,
-        information: ele.description,
+        'DRIVER_MANAGEMENT.DASHBOARD.FAULTS': ele.reasonCode,
+        'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION': ele.registrationNumber,
+        'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME': ele.dateTime,
+        'DRIVER_MANAGEMENT.DASHBOARD.INFORMATION': ele.description,
       }
     })
     this.createPagination();

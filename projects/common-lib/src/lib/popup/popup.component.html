@@ -12,9 +12,8 @@
     <div class="roles-content" >
       <img *ngIf="type !== 'ERROR' && type !== 'SUCCESS'" src="assets/img/upload-cloud.svg" />
       <span class="span-content" [ngClass]="type === 'ERROR' ? 'error-title' : type === 'SUCCESS' ? 'success-title' : 'regular-title'"
-      title="{{ title }}">{{
-        title
-        }}</span>
+      [title]="title">
+      {{ title | translate }}</span>
     </div>
     <div *ngIf="showLoading">
       <small class="small-content">{{ progressTitle }}</small>
@@ -34,9 +33,9 @@
       <div>
         <form class="login-form">
           <mat-form-field>
-            <label for="selectCommand" class="form-label">Select Command</label>
+            <label for="selectCommand" class="form-label">{{'COMMON.SELECT_COMMAND'|translate}}</label>
             <input matInput  id="selectCommand" type="text" class="form-control input-class"
-              name="select command" placeholder="Select Command" disabled [(ngModel)]="executeCommandData.command"
+              name="select command" placeholder="{{'COMMON.SELECT_COMMAND'|translate}}" disabled [(ngModel)]="executeCommandData.command"
               id="command" autocomplete="off">
           </mat-form-field>
           <br>
@@ -47,27 +46,27 @@
                 {{one}}
               </mat-option>
             </mat-select> -->
-            <label for="hc" class="form-label">Hardware Component</label>
+            <label for="hc" class="form-label">{{'COMMON.HARDWARE_COMPONENT'|translate}}</label>
             <select  id="hc" name="hc" class="form-control select-content" [(ngModel)]="executeCommandData.hardwareComponent">
               <option *ngFor="let one of hardwareComponents" [value]="one">{{one}}</option>
             </select>
           </mat-form-field>
           <br>
           <mat-form-field>
-            <label for="id" class="form-label">Command ID</label>
+            <label for="id" class="form-label">{{'COMMON.COMMAND_ID'|translate}}</label>
 
-            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="Command ID"
+            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="{{'COMMON.COMMAND_ID'|translate}}"
               [(ngModel)]="executeCommandData.id" id="commandId">
           </mat-form-field>
         </form>
       </div>
     </div>
 
-    <p class="popup-description">{{ description }}</p>
+    <p class="popup-description">{{ description | translate }}</p>
     <div class="align-item" *ngIf="showConfirm">
       <div class="sm-div">
-          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-          <app-button class="lf-10" (click)="onconfirmClicked()">Confirm</app-button>
+          <app-button color="secondary" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
+          <app-button class="lf-10" (click)="onconfirmClicked()">{{'COMMON.CONFIRM'|translate}}</app-button>
       </div>
   </div>
   </div>
