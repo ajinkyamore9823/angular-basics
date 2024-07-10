@@ -32,7 +32,7 @@
                 </div>
                 <div class="container-reset">
                   <div class="reset-button-container">
-                    <button class="kamp-primary-button" (click)="resetFilter('active'); $event.stopPropagation();">Reset</button>
+                    <button class="kamp-primary-button-reset" (click)="resetFilter('active'); $event.stopPropagation();">Reset</button>
                   </div>
                 </div>
               </mat-menu>
@@ -85,7 +85,7 @@
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
                     container="table-container-top" [placement]="['bottom']" (mouseenter)="tooltip(row)">
-                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
+                    <!-- <div class="progress-section failed" [style.width.%]="row.status.failed"></div> -->
                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
@@ -112,7 +112,7 @@
             </div>
             </div>
             <div class="legend-class">
-              <div class="mr-25">
+              <!-- <div class="mr-25">
                 <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
@@ -120,7 +120,7 @@
                 </svg>
               </span>
                 Failed
-              </div>
+              </div> -->
               <div class="mr-25">
                 <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill"
@@ -191,7 +191,7 @@
               </div>
               <div class="container-reset">
                 <div class="reset-button-container">
-                  <button class="kamp-primary-button" (click)="resetFilter('paused'); $event.stopPropagation();">Reset</button>
+                  <button class="kamp-primary-button-reset" (click)="resetFilter('paused'); $event.stopPropagation();">Reset</button>
                 </div>
               </div>
             </mat-menu>
@@ -250,7 +250,7 @@
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
                     tooltipClass="my-custom-tooltip paused-tooltip" container="table-container-top" placement="bottom"
                     (mouseenter)="tooltip(row)">
-                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
+                    <!-- <div class="progress-section failed" [style.width.%]="row.status.failed"></div> -->
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
                     <div class="progress-section paused" [style.width.%]="row.status.paused"></div>
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
@@ -278,7 +278,7 @@
             </div>
             </div>
             <div class="legend-class">
-              <div class="mr-25">
+              <!-- <div class="mr-25">
                 <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
@@ -286,7 +286,7 @@
                 </svg>
               </span>
                 Failed
-              </div>
+              </div> -->
               <div class="mr-25">
                 <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
@@ -370,10 +370,10 @@
 
 <ng-template #tooltipTemplate>
   <div class="tooltip-active">
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.failed | number:'1.0-1'}}%
+    </svg> {{rowData.status.failed | number:'1.0-1'}}% -->
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#FFBF00" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
@@ -390,10 +390,10 @@
 </ng-template>
 <ng-template #pausedtooltipTemplate>
   <div class="tooltip-paused">
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.failed | number:'1.0-1'}}%
+    </svg> {{rowData.status.failed | number:'1.0-1'}}% -->
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />

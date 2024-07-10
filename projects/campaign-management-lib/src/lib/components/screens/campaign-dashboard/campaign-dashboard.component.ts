@@ -26,8 +26,8 @@ export class CampaignDashboardComponent implements OnInit {
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = ['Sort by Date', 'Pending', 'Failed', 'In-Progress', 'Complete'];
-  pausedsortFilterArray = ['Sort by Date', 'Failed', 'Paused', 'Complete'];
+  sortFilterArray = ['Sort by Date', 'Pending', 'In-Progress', 'Complete'];
+  pausedsortFilterArray = ['Sort by Date', 'Paused', 'Complete'];
   activeSortBy: string | null = null;
   pausedSortBy: string | null = null;
   rowData;
@@ -275,7 +275,7 @@ export class CampaignDashboardComponent implements OnInit {
         switch (sortBy) {
           case 'Sort by Date': key = 'startOn'; break;
           case 'Pending': key = 'status.pending'; break;
-          case 'Failed': key = 'status.failed'; break;
+          // case 'Failed': key = 'status.failed'; break;
           case 'In-Progress': key = 'status.inProgress'; break;
           case 'Complete': key = 'status.complete'; break;
           case 'Paused': key = 'status.paused'; break;
