@@ -49,7 +49,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     fileName: '',
     referenceDataFileType: null
   };
-
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   fileName;
   public loading = false;
   public data: any = null;
@@ -334,13 +335,20 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
         [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,

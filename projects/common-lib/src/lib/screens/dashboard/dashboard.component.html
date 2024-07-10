@@ -57,9 +57,9 @@
             <div>
               <div class="row-device">
                 Device Type</div>
-              <app-dropdown class="w-180"  [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
+              <app-dropdown class="w-180"  [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType?.deviceTypeName + ' - ' + activeDeviceType?.deviceType"
                 (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
-                [value]="activeDeviceType.deviceType"></app-dropdown>
+                [value]="activeDeviceType?.deviceType"></app-dropdown>
             </div>
           </div>
         </div>

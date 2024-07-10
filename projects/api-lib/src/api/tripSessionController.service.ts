@@ -27,17 +27,16 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class TripSessionControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'tracking';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
     }
 
@@ -82,7 +81,7 @@ export class TripSessionControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<Array<TrackingSessionDTO>>(`https://kamp-backend-demo.azurefd.net/services/tracking/api/v1/trip/sessions/view/all`,
+        return this.httpClient.get<Array<TrackingSessionDTO>>(`${this.basePath}/api/v1/trip/sessions/view/all`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,

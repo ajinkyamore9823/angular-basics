@@ -172,6 +172,7 @@ export class PackagesScreenComponent implements OnInit {
   }
  
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('binary-mgmt');
     this.getVersionData();
     this.breadHeight = this.intercom.getPersist('breadHeight');

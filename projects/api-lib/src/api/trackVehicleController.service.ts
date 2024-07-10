@@ -33,19 +33,17 @@ import { UpdateVehicleAdtnlDetailsResDTO } from '../model/updateVehicleAdtnlDeta
 @Injectable()
 export class TrackVehicleControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'tracking';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
     }
 
     /**

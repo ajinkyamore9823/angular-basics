@@ -1,11 +1,19 @@
 <base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="'CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB'">
   <div class="main-container campaign-dashboard">
     <div class="campaign-table-wrapper">
-      <div class="active-campaigns">
+      <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
         <div class="campaign-container">
+          <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
+            <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
+          </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
-            <!-- <div class="view-all"> View All</div> -->
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
+            </div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <div>
               <button class="progress-filter-button" [matMenuTriggerFor]="filterMenu">
                 <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
@@ -27,7 +35,7 @@
           </div>
         </div>
 
-        <div class="table-container-top">
+        <div class="table-container-top" #tableContainer>
           <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]" [columnMode]="ColumnMode.force"
             [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
             [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_ACTIVE_CAMPAIGNS' | translate)}">
@@ -71,7 +79,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
-                    container="body" placement="bottom" (mouseenter)="tooltip(row)">
+                    container="table-container-top" [placement]="['bottom']" (mouseenter)="tooltip(row)">
                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
@@ -90,11 +98,13 @@
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container campaign-page-size-container">
+            <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="filteredActiveCampaigns.length > 5" >
               <span class="page-size-title">{{'CAMPAIGN_MANAGER_DASHBOARD.ROWS_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingActivePageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
+            </div>
             </div>
             <div class="legend-class">
               <div class="mr-25">
@@ -134,7 +144,7 @@
               {{'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'|translate}}
               </div>
             </div>
-            <div class="pagination-bar-div">
+            <div *ngIf="viewAllbtn" class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="PAGES > 1">
               <pagination id="pagination-bar" #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterActivePageSelected($event)" [currentPage]="CURR_PAGE">
@@ -147,11 +157,18 @@
 
       </div>
       <!-- paused campaign table -->
-      <div class="paused-campaigns">
+      <div class="paused-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showPausedCampaign">
         <div class="campaign-container">
+          <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
+            <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
+          </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
-            <!-- <div class="view-all"> View All</div> -->
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
               <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
             </button>
@@ -221,7 +238,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
-                    tooltipClass="my-custom-tooltip paused-tooltip" container="body" placement="bottom"
+                    tooltipClass="my-custom-tooltip paused-tooltip" container="table-container-top" placement="bottom"
                     (mouseenter)="tooltip(row)">
                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
@@ -242,11 +259,13 @@
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container campaign-page-size-container">
+            <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="filteredPausedCampaigns.length > 5">
               <span class="page-size-title">{{'CAMPAIGN_MANAGER_DASHBOARD.ROWS_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptionsPaused"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
               </app-dropdown>
+            </div>
             </div>
             <div class="legend-class">
               <div class="mr-25">
@@ -277,7 +296,7 @@
               {{'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'|translate}}
               </div>
             </div>
-            <div class="pagination-bar-div">
+            <div *ngIf="viewAllbtn" class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="P_PAGES > 1">
               <pagination id="pagination-bar" #ndgFPg [pageCount]="P_PAGES" [visiblePages]="pausedSelectedPageSize"
                 (afterPageSelected)="afterPageSelected($event)" [currentPage]="P_CURR_PAGE">
@@ -333,10 +352,7 @@
         </div>
       </div>
 
-
     </div>
-
-
 
   </div>
   <!-- Resume Confirmation Popup -->

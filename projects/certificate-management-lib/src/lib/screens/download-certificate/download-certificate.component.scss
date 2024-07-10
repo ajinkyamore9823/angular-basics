@@ -1,0 +1,18 @@
+@import '../certificate.scss';
+ 
+.custom-tabs {
+  padding: 20px 30px 0 30px;
+  margin-left: 15px;
+
+  ::ng-deep .snakebar-wrapper {
+    border-bottom: none !important;
+  }
+}
+
+.outer-section {
+  background-color: var(--application-background-color-layer-3);
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 8px;
+  margin: 0px 30px;
+  padding: 50px 0px;
+}

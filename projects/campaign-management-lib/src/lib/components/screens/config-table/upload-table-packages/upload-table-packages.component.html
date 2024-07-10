@@ -20,6 +20,7 @@
                             <h3 class="mb-1 mn-1" >{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.SELECT_NEW_CONFIGURATION_TABLES' | translate}}</h3>
                             <p class="p-cs">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DRAG_AND_DROP_OR' | translate}} 
                                 <a (click)="onUploadClicked()" class="a-1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.BROWSE' | translate}}</a> 
+                                <input type="file" name="file" id="file_input" hidden accept=".zip">
                                 {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.YOUR_PACKAGE_HERE' | translate}}
                             </p>
                         </div>
@@ -28,7 +29,6 @@
                 </div>
 
             </div>
-            <input type="file" name="file" id="file_input" hidden accept=".zip">
 
             <div *ngIf="fileData">
                 <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>

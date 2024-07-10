@@ -479,8 +479,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.createCampaignData['packageData'] = JSON.parse(localStorage.getItem('selectedPackageVersionId'))['data'];
       this.packageDataCount = 1;
     }
-    console.log('Selected Package ng:', this.selectedPackage);
-    console.log('Selected Devices Count:', this.selectedDevicesCount);
   }
 
   afterColSelect(event) {
@@ -501,7 +499,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.selectedCustomerId = data?.customerId
       this.getAllPackages();
     });
-    console.log('crefilenameateCampaignData11:', this.createCampaignData);
 
     this.intercom.setSelectedModule('software-mgmt');
 
@@ -530,7 +527,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   changeRadioButton(val, type) {
     if (type === 'selectedConnectionStatus') {
-      console.log('selectedConnectionStatus changed', val)
       if (val === 'COMMON.DISCONNECTED') {
         this.filterCriteria.selectedConnectionStatus = 'Offline';
       } else {
@@ -538,12 +534,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       }
     }
     if (type === 'selectedFaultsStatus') {
-      console.log('selectedFaultsStatus changed', val)
       this.filterCriteria.selectedFaultsStatus = val;
 
     }
     if (type === 'selectedOperationalStatus') {
-      console.log('selectedOperationalStatus changed', val)
       this.filterCriteria.selectedOperationalStatus = val;
 
     }
@@ -555,20 +549,14 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if (type === 'selectedConnectionStatus' && val === this.filterCriteria.selectedConnectionStatus) {
       this.filterCriteria.selectedConnectionStatus = '';
       this.selectedConnectionStatus = undefined;
-      console.log('selectedConnectionStatus clicked', this.filterCriteria.selectedConnectionStatus)
-
     }
     if (type === 'selectedFaultsStatus' && val === this.filterCriteria.selectedFaultsStatus) {
       this.filterCriteria.selectedFaultsStatus = '';
       this.selectedFaultsStatus = undefined;
-      console.log('selectedFaultsStatus clicked', this.filterCriteria.selectedFaultsStatus)
-
     }
     if (type === 'selectedOperationalStatus' && val === this.filterCriteria.selectedOperationalStatus) {
       this.filterCriteria.selectedOperationalStatus = '';
       this.selectedOperationalStatus = undefined;
-      console.log('selectedOperationalStatus clicked', this.filterCriteria.selectedOperationalStatus)
-
     }
     this.searchDevices();
 
@@ -643,7 +631,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       });
       this.packageDataSource.data = PaginationComponent.processPages(this.packageDataSource.data, this.PAGES, this.PER_PAGE);
       this.PAGES = this.packageDataSource.data.length;
-      console.log('package data', x, this.packageDataSource.data);
       this.isLoading = false;
     });
   }
@@ -666,9 +653,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.checkPageValidation();
     this.devicesFound = this.devices.length;
     this.resetFilter();
-    // console.log("device selected",event.device,this.createCampaignData.deviceGroupId);
-
   }
+
   afterSelectingConnection(event) {
     this.currentSelectedFilter = '';
     this.selectedConnectionStatus = event.status;
@@ -777,8 +763,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     this.elFaultSelection.resetLabel();
     this.searchDevices();
     this.checkPageValidation();
-
   }
+
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
@@ -792,8 +778,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
       this.devicesFound = filterData.length;
-      console.log('filtered devices on search text', this.devices, this.filteredDevices);
-    } else {
+    } 
+    else {
       this.devices = PaginationComponent.processPages(this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
@@ -861,7 +847,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if (type !== 'deviceGroup') {
       this.searchDevices(isSortViewClicked);
     } else {
-      console.log('current roup', this);
       this.getDeviceByGroupId(this.selectedDeviceGroup.deviceGroupId);
     }
   }
@@ -1472,7 +1457,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       filter = {
         'filterCriteria': `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},${queryArr}]}`
       }
-      console.log('query array', filter);
       if (['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'].includes(this.currentSelectedFilter)) {
         this.getHierarchyData(filter);
         // this.getBusIds(filter);
@@ -1503,7 +1487,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
         this.PAGES = this.devices.length;
         this.CURR_PAGE = 1;
         //this.createCampaignData.devices = this.devices;
-        console.log('search devices', this.devices, this.mapEnabled, this.CURR_PAGE);
         this.mapEnabled = true;
         if (this.mapEnabled) {
           //this.mapEnabled = false;
@@ -1553,20 +1536,14 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     } else {
       this.createCampaignData.devices.push(device);
     }
-
-    this.selectedDevicesCount = this.createCampaignData.devices.length;
-    console.log("count", this.selectedDevicesCount);
-    console.log('device selected', this.createCampaignData.devices, '>>>>>>>>>>>>', device);
-
+  
+    this.selectedDevicesCount = this.createCampaignData.devices.length; 
     this.selectedDevicesForFilter = this.createCampaignData.devices;
     this.checkPageValidation();
   }
 
 
   onSelectDeviceView(device) {
-    console.log("device", device)
-    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
-
     if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);
       // this.isDisabled = false;
@@ -1578,12 +1555,12 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   getDeviceByGroupId(deviceId) {
     this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceId, 0, 2000, this.sortType).subscribe((x: any) => {
-      console.log('devices by groupId', x);
       let devices = x.content.map(device => {
         device.activeFaults = (device.activeFaults != undefined && device.activeFaults != null) ? device.activeFaults : []
         return device;
       })
       this.devices = devices;
+      this.selectedDevicesCount=this.devices.length;
       this.devicesForFilter = devices;
       this.devicesFound = devices.length;
       if (this.devices.length) {
@@ -1606,12 +1583,10 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
     })
   }
-
   onSelectItem(item) {
     this.selectedDeviceGroup = item;
     if (this.selectedDevice === 'Device Groups') {
       this.createCampaignData.devices = [];
-      console.log('selected device group', item);
       this.getDeviceByGroupId(item.deviceGroupId);
       this.createCampaignData.deviceGroupId = item.deviceGroupId;
     } else {
@@ -1915,12 +1890,9 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
 
   packageSelectedEvent(event) {
-    console.log('packageSelectedEvent triggered with event:', event);
-
     if (event != undefined) {
       this.createCampaignData.packageData = event?.data;
       this.packageDataCount = [event].length;
-      console.log('package selected', this.packageDataCount, event);
       localStorage.setItem('selectedPackageVersionId', JSON.stringify(event));
       this.packageSelectedCheck = true;
     } else {
@@ -1995,10 +1967,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
   onFilter() {
     const source = this.drawingManager.getSource().toJson();
-    console.log('on filter', source.features);
     if (source.features.length > 0) {
       const data = source.features[source.features.length - 1];
-      console.log(data);
 
       if (data.geometry.coordinates) {
         this.filterCriteria.location['lat'] = Number(data.geometry.coordinates[1]);
@@ -2007,7 +1977,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
       if (data.properties.radius) {
         this.filterCriteria.location['radius'] = data.properties.radius;
       }
-      console.log(this.filterCriteria);
       // this.getVehiclesByGeofence();
       this.searchDevices();
     } else {
@@ -2025,9 +1994,6 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if (this.showView === 'map') {
       this.onMapClicked();
     }
-
-    console.log('tabsss', this.contentOptions);
-
   }
 
   showBusFilters() {

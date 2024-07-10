@@ -75,7 +75,6 @@ export class NavSidebarComponent implements OnInit {
 
     console.log('***************** -> ',this.navItems);
     
-
   }
 
   checkLocalStorage(item) {

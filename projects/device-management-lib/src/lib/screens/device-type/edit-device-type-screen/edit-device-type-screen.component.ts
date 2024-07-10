@@ -182,9 +182,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     
     this.deviceManagementService.getProtocolList().subscribe(
       protocolNames => {
-        console.log("hii");
         this.protolOption = protocolNames; 
-        console.log("protoloption",this.protolOption);
       },
       error => {
         console.error('Error fetching Protocol List:', error);
@@ -263,22 +261,15 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   }
 
   afterSelectingProtocol(event) {
-    console.log("Event Object:", event);
   
     this.selectedProtocolOption = event.protocolName;
     this.selectedProtocolId = event.protocolId;
-  
-    console.log('Selected Protocol Name:', event.protocolName);
-    console.log('Selected Protocol ID:', this.selectedProtocolId);
   }
   
   afterSelectingOTA(event) {
-    console.log("Event Object:", event);
   
     this.selectedOTAOption = event.otaTypeName; // Display OTA type name
     this.selectedOTAId = event.otaTypeId; // Store OTA type ID for internal use
   
-    console.log('Selected OTA Type Name:', event.otaTypeName);
-    console.log('Selected OTA Type ID:', this.selectedOTAId);
   }
 }

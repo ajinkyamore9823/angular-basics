@@ -76,6 +76,8 @@ export class ErrorHandlingService {
     const alphabetsSpaceHypenOnly = '/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/';
     const noSpaceAtStart = '/^\\S(.*\\S)?$/';
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
+    const alphaNumericHyphen = '/^[a-zA-Z0-9-]+$/';
+    const alphaNumericHyphenDot = '/^[a-zA-Z0-9-.]+$/';
     const returnValue = {
       hasError: false,
       getErrorMsg: ''
@@ -93,18 +95,18 @@ export class ErrorHandlingService {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
         formControl.getError('maxlength').requiredLength + ' characters';
     } else if (formControl.hasError('minlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
-      if(formControl.getError('minlength').requiredLength === 3) {
+      if (formControl.getError('minlength').requiredLength === 3) {
         returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_NUMBERS_REQUIRED';
       } else {
         returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' numbers required';
       }
     } else if (formControl.hasError('minlength')) {
-      if(formControl.getError('minlength').requiredLength === 3) {
+      if (formControl.getError('minlength').requiredLength === 3) {
         returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED';
       } else {
         returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' characters required';
       }
-      
+
     } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
       returnValue.getErrorMsg = 'Maximum' + formControl.getError('maxlength').requiredLength + ' numbers allowed';
     }
@@ -155,10 +157,14 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';
       } else if (pattern.requiredPattern === alphaPattern2) {
         returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';;
-      }else if(pattern.requiredPattern === alphabetsSpaceHypenOnly){
+      } else if (pattern.requiredPattern === alphabetsSpaceHypenOnly) {
         returnValue.getErrorMsg = 'COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED';
-      }else if(pattern.requiredPattern === noSpaceAtStart){
+      } else if (pattern.requiredPattern === noSpaceAtStart) {
         returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
+      } else if (pattern.requiredPattern === alphaNumericHyphen) {
+        returnValue.getErrorMsg = 'Please follow naming rules as per instructions provided in (i)';
+      } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
+        returnValue.getErrorMsg = 'Must contain alphanumeric characters, dash and dot';
       }
     } else {
       returnValue.getErrorMsg = '';

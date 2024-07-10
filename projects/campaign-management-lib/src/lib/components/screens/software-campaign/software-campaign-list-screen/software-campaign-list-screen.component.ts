@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 declare var bigInt;
@@ -109,6 +109,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
       this.getAllCampaigns();

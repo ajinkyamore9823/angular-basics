@@ -20,6 +20,7 @@
                             <h3 class="mb-1 Helvetica-font">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.SELECT_NEW_BINARY_FILE' | translate}}</h3>
                             <p class="Helvetica-font">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.DRAG_AND_DROP_OR' | translate}} 
                                 <a (click)="onUploadClicked()" class="browse-link">{{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BROWSE' | translate}}</a> 
+                                <input type="file" name="file" id="file_input" hidden accept=".rpm">
                                 {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.YOUR_PACKAGE' | translate}} {{'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.HERE' | translate}}
                             </p>
                         </div>
@@ -28,7 +29,6 @@
         </div>
 
       </div>
-      <input type="file" name="file" id="file_input" hidden accept=".rpm">
 
       <div *ngIf="fileData">
         <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>

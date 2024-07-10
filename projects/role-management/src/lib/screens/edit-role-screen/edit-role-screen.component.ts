@@ -121,11 +121,11 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
     let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
-      const l = [];
+      const list = [];
       privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
-        l.push(privilege.authorityName);
+        list.push(privilege.authorityName);
       });
-      acceptedAuthorities = acceptedAuthorities.concat(l);
+      acceptedAuthorities = acceptedAuthorities.concat(list);
     });
 
     if (acceptedAuthorities.length == 0) {
@@ -184,11 +184,11 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
       if (this.selectedCustomerId) {
 
-        this.selectedRole = this.intercom.getPersist('selectedRole');
+    this.selectedRole = this.intercom.getPersist('selectedRole');
         this.newRoleForm.controls['roleInput'].setValue(this.selectedRole.name)
-        if (!this.selectedRole.name) {
-          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
-        }
+    if (!this.selectedRole.name) {
+      this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    }
 
 
         this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {

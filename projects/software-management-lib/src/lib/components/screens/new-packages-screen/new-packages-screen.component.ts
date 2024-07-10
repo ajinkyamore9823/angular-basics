@@ -112,6 +112,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   deviceTypeListData = [];
   versionNumber: any;
   
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
+
   selectedDevice;
   public file: any;
   public loading = false;
@@ -302,13 +305,20 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl;
       uploadingPopup.disableClose = true;
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         const payload = {
           applyCampaign: false,
           fileUploadRequestUuid: x.uuid,
@@ -615,8 +625,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
             };
 
           });
-
-          console.log('args', arg, this.dataSource.data);
         }
         this.isUploading = false;
         setTimeout(() => {

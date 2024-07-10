@@ -98,6 +98,28 @@ export class CampaignDetailsScreenComponent implements OnInit {
     this.getCampaignDevices(event.element.data.id);
   }
 
+  mapCampaignDetails(details) {
+    return details.map(x => {
+      return {
+        data: { id: x.campaignId },
+        'NAME': x.title,
+        'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
+        'TARGET DEVICE TYPE': x.targetType,
+        'DEVICE COUNT': x.count,
+        'IN PROGRESS': this.inprogressDevices,
+        'FAILED': this.failedDevices,
+        'CAMPAIGN STATUS': x.status,
+        'CREATED BY': x.createdBy,
+        'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        }),
+        children: []
+      };
+    });
+  }
+
   /*
     // jscpd:ignore-start
   */
@@ -115,51 +137,10 @@ export class CampaignDetailsScreenComponent implements OnInit {
           if (y.campaignId === parseInt(this.id)) {
             return x;
           }
-        });
-        console.log('get all campaign data', x, this.campaignDetails, typeof (this.id));
+        }); 
 
-
-        this.campaignDataSource.data = this.campaignDetails.map(x => {
-          return {
-            data: { id: x.campaignId },
-            'NAME': x.title,
-            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
-            'TARGET DEVICE TYPE': x.targetType,
-            'DEVICE COUNT': x.count,
-            'IN PROGRESS': this.inprogressDevices,
-            'FAILED': this.failedDevices,
-            'CAMPAIGN STATUS': x.status,
-            'CREATED BY': x.createdBy,
-            'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric'
-            }),
-           
-            children: []
-          };
-        });
-
-        this.configTableDataSource.data = this.campaignDetails.map(x => {
-          return {
-            data: { id: x.campaignId },
-            'NAME': x.title,
-            'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description,
-            'TARGET DEVICE TYPE': x.targetType,
-            'DEVICE COUNT': x.count,
-            'IN PROGRESS': this.inprogressDevices,
-            'FAILED': this.failedDevices,
-            'CAMPAIGN STATUS': x.status,
-            'CREATED BY': x.createdBy,
-            'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric'
-            }),
-           
-            children: []
-          };
-        });
+        this.campaignDataSource.data = this.mapCampaignDetails(this.campaignDetails);
+        this.configTableDataSource.data = this.mapCampaignDetails(this.campaignDetails);
 
         this.campaignDataSource.data = [...this.campaignDataSource.data];
         this.getCampaignDevices(this.id);
