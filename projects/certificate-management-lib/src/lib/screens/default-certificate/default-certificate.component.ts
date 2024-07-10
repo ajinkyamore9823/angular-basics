@@ -59,7 +59,7 @@ export class DefaultCertificateComponent implements OnInit {
   saveCertificate() {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let payload = {
-      customerId: selectedCustomer.customerId,
+      customerId: selectedCustomer?.customerId,
       defaultCaPrefix: this.defaultCertForm.value.defaultCA,
       defaultCnName: this.defaultCertForm.value.defaultCertificateName,
       intermediateCnName: this.selectInterCnName,
@@ -101,8 +101,8 @@ export class DefaultCertificateComponent implements OnInit {
     this.rootCertificateOption = []
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate = 'root';
-    this.certificateService.fetchCertificateNamesUsingGET(certificate, selectedCustomer.customerId).subscribe((res) => {
-      res.certificateNames.forEach((cert) => {
+    this.certificateService.fetchCertificateNamesUsingGET(certificate, selectedCustomer?.customerId).subscribe((res) => {
+      res.certificateNames?.forEach((cert) => {
         this.rootCertificateOption.push(cert)
       })
     });
@@ -112,8 +112,8 @@ export class DefaultCertificateComponent implements OnInit {
     this.intermediateCertificateOption=[];
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='intermediate'
-    this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId,selectedRootName).subscribe((res)=>{
-      res.certificateNames.forEach((cert)=>{
+    this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer?.customerId,selectedRootName).subscribe((res)=>{
+      res.certificateNames?.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })
     });

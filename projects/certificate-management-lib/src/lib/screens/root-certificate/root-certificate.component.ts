@@ -116,15 +116,21 @@ export class RootCertificateComponent implements OnInit {
   getCitiesOfSelectedState() {
     this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
-      this.cities = resp;
-      this.filterCities = resp;
+      if(resp){
+        this.cities = resp;
+        this.filterCities = resp;
+      } else {
+        this.cities = [];
+        this.filterCities = [];
+      }
+    
       
     });
     
   }
 
   filterAllCountries(event) {
-    this.countries = this.filterCountries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
+    this.countries = this.filterCountries.filter((ele: any) => ele?.countryName.toLowerCase().includes(event.toLowerCase()));
   }
 
   filterAllStates(event) {
