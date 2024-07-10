@@ -28,7 +28,6 @@ export class HeaderComponent implements OnInit {
     private route:Router
   ) {
     this.translate.setDefaultLang('en');
-    console.log('_______________+++++++++++++',this.translate.getBrowserLang());
     
   }
 
@@ -54,7 +53,6 @@ export class HeaderComponent implements OnInit {
 
   }
   changeLanguage(language) {
-    console.log(language)
     this.selectedLanguage = language;
     this.intercom.setPersist('selectedUserLanguage', language);
     // Implement language change logic here
