@@ -131,6 +131,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.viewAllbtn = false;
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
+    this.activeSortBy=this.pausedSortBy='';
     
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
@@ -156,6 +157,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedSelectedPageSize = this.selectedPageSize = 5;
     this.getTableData();
     this.searchTerm = "";
+    this.activeSortBy=this.pausedSortBy='';
     
     if (!isInitialLoad) {
       this.router.navigate([], {
