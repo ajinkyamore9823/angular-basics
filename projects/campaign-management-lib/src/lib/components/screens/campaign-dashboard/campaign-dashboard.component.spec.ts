@@ -8,6 +8,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-dropdown',
@@ -32,7 +34,7 @@ describe('CampaignDashboardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [CampaignDashboardComponent, AppDropdownStubComponent],
-      imports: [MatMenuModule, NgbTooltipModule],
+      imports: [MatMenuModule, NgbTooltipModule, HttpClientModule,TranslateModule.forRoot()],
       providers: [
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         {

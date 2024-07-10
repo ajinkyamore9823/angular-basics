@@ -15,6 +15,7 @@ import { PackageDataResourceService } from 'api-lib';
 import { UploadTablePackagesComponent } from './upload-table-packages.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription, of } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('UploadTablePackagesComponent', () => {
   let component: UploadTablePackagesComponent;
@@ -93,7 +94,7 @@ describe('UploadTablePackagesComponent', () => {
       updatePackageDataUsingPUT: arg => ({ subscribe: f => f({}) })
     });
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [HttpClientTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [UploadTablePackagesComponent],
       providers: [
@@ -116,7 +117,8 @@ describe('UploadTablePackagesComponent', () => {
         {
           provide: PackageDataResourceService,
           useFactory: packageDataResourceServiceStub
-        }
+        },
+        TranslateService
       ]
     });
     fixture = TestBed.createComponent(UploadTablePackagesComponent);
