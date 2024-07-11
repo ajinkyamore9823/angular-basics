@@ -105,11 +105,11 @@ export class RootCertificateComponent implements OnInit {
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
-      this.filterStates.sort(function(a, b){
-        if(a.stateName < b.stateName) { return -1; }
-        if(a.stateName > b.stateName) { return 1; }
-        return 0;
-    })
+    //   this.filterStates.sort(function(a, b){
+    //     if(a.stateName < b.stateName) { return -1; }
+    //     if(a.stateName > b.stateName) { return 1; }
+    //     return 0;
+    // })
     });
   }
 
