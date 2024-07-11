@@ -44,6 +44,7 @@ export class CampaignDashboardComponent implements OnInit {
   showActiveCampaign=true;
   showPausedCampaign=true;
   isResetActive = true;
+  isViewAll: boolean = true;
   currentView: 'dashboard' | 'active' | 'paused' = 'dashboard';
   activeCampaigns = [];
   pausedCampaigns = [];
@@ -127,6 +128,11 @@ export class CampaignDashboardComponent implements OnInit {
     this.viewAllbtn = false;
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
+    this.isViewAll = false;
+    
+    // Reset sort options when switching to view all
+    this.activeSortBy = null;
+    this.pausedSortBy = null;
     
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
@@ -152,6 +158,11 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedSelectedPageSize = this.selectedPageSize = 5;
     this.getTableData();
     this.searchTerm = "";
+    this.isViewAll = true;
+    
+    // Reset sort options when showing both tables
+    this.activeSortBy = null;
+    this.pausedSortBy = null;
     
     if (!isInitialLoad) {
       this.router.navigate([], {
