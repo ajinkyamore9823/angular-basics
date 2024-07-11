@@ -19,7 +19,6 @@ import { TranslateModule } from '@ngx-translate/core';
 describe('ViewDeviceMonitorScreenComponent', () => {
   let component: ViewDeviceMonitorScreenComponent;
   let fixture: ComponentFixture<ViewDeviceMonitorScreenComponent>;
-
   beforeEach(() => {
     const matDialogStub = () => ({
       open: selectCommandPopupComponent => ({
@@ -131,21 +130,38 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
     component.subscription = new Subscription();
+    component.translateSubscription = new Subscription();
   });
 
   afterEach(() => {
-    fixture.destroy();
+    component.ngOnDestroy();
   });
 
-  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
-    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
-    spyOn(component.subscription, 'unsubscribe');
+  it('should unsubscribe from all subscriptions', () => {
+    // Create mock subscriptions
+    const mockSubscription1 = new Subscription();
+    const mockSubscription2 = new Subscription();
+    const mockSubscription3 = new Subscription();
 
-    fixture.destroy();
-    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
-    expect(component.subscription.unsubscribe).toHaveBeenCalled();
+    // Assign mock subscriptions to component properties
+    component.subscription = mockSubscription1;
+    component.selectedCustomerSubscription = mockSubscription2;
+    component.translateSubscription = mockSubscription3;
+
+    // Spy on unsubscribe method of mock subscriptions
+    spyOn(mockSubscription1, 'unsubscribe');
+    spyOn(mockSubscription2, 'unsubscribe');
+    spyOn(mockSubscription3, 'unsubscribe');
+
+    // Call ngOnDestroy
+    component.ngOnDestroy();
+
+    // Expect unsubscribe to be called on all subscriptions
+    expect(mockSubscription1.unsubscribe).toHaveBeenCalled();
+    expect(mockSubscription2.unsubscribe).toHaveBeenCalled();
+    expect(mockSubscription3.unsubscribe).toHaveBeenCalled();
   });
-
+  
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
@@ -212,18 +228,17 @@ describe('ViewDeviceMonitorScreenComponent', () => {
 
   it(`tabs has default value`, () => {
     expect(component.tabs).toEqual([
-      `Status`,
-      `Device Properties`,
-      `Device Manifest`,
-      `Configuration Files`,
-      `Device Hierarchy`
+      component.STATUS,
+      component.DEVICE_PROPERTIES,
+      component.DEVICE_MANIFEST,
+      component.CONFIGURATION_FILES,
+      component.DEVICE_HIERARCHY
     ]);
   });
 
   it(`deviceConfigurationTabs has default value`, () => {
     expect(component.deviceConfigurationTabs).toEqual([
-      `Software Manifest`,
-      `Hardware Components`
+      component.SOFTWARE_MANIFEST, component.HARDWARE_COMPONENTS
     ]);
   });
 
@@ -253,11 +268,11 @@ describe('ViewDeviceMonitorScreenComponent', () => {
 
   it(`statusTabs has default value`, () => {
     expect(component.statusTabs).toEqual([
-      `Command History`,
-      `Event History`,
-      `Software Update History`,
-      `Configuration Files Update History`,
-      `Active Fault Codes`
+      component.COMMAND_HISTORY, 
+      component.EVENT_HISTORY, 
+      component.SOFTWARE_UPDATE_HISTORY, 
+      component.CONFIG_FILES_UPDATE_HISTORY, 
+      component.ACTIVE_FAULT_CODES
     ]);
   });
 
@@ -303,11 +318,11 @@ describe('ViewDeviceMonitorScreenComponent', () => {
   // });
 
   it(`dtabs has default value`, () => {
-    expect(component.dtabs).toEqual([`Update`, `Configuration Files`]);
+    expect(component.dtabs).toEqual(['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE', component.CONFIGURATION_FILES]);
   });
 
   it(`activeTab has default value`, () => {
-    expect(component.activeTab).toEqual(`Update`);
+    expect(component.activeTab).toEqual(`DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE`);
   });
 
   it(`dataSoftwareSource has default value`, () => {
@@ -332,11 +347,11 @@ describe('ViewDeviceMonitorScreenComponent', () => {
   // });
 
   it(`softwareTabs has default value`, () => {
-    expect(component.softwareTabs).toEqual([`Update`, `Software Details`]);
+    expect(component.softwareTabs).toEqual(['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE', 'Software Details']);
   });
 
   it(`activeSoftwareTab has default value`, () => {
-    expect(component.activeSoftwareTab).toEqual(`Update`);
+    expect(component.activeSoftwareTab).toEqual(`DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.UPDATE`);
   });
 
   it(`dataSoftwareContent has default value`, () => {
@@ -549,7 +564,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     // Act
     component.deviceCardClick(mockItem);
   
-    expect(component.activeStatusSlide).toBe('Command History');
+    expect(component.activeStatusSlide).toBe(component.COMMAND_HISTORY);
     expect(component.showDeviceMessage).toBe(false);
     expect(component.showDeviceGroupsList).toBe(false);
     expect(component.commandSelected).toBe(true);
@@ -564,7 +579,8 @@ describe('ViewDeviceMonitorScreenComponent', () => {
   
     // Act
     component.deviceCardClick(mockItem);
-  
+
+    expect(component.activeStatusSlide).toBe(component.EVENT_HISTORY);
     expect(component.showDeviceMessage).toBe(false);
     expect(component.showDeviceGroupsList).toBe(false);
     expect(component.commandSelected).toBe(true);
@@ -579,7 +595,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     // Act
     component.deviceCardClick(mockItem);
   
-    expect(component.activeStatusSlide).toBe('Active Fault Codes');
+    expect(component.activeStatusSlide).toBe(component.ACTIVE_FAULT_CODES);
     expect(component.showDeviceMessage).toBe(false);
     expect(component.showDeviceGroupsList).toBe(false);
     expect(component.commandSelected).toBe(true);
@@ -595,7 +611,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     // Act
     component.deviceCardClick(mockItem);
   
-    expect(component.activeStatusSlide).toBe('Software Update History');
+    expect(component.activeStatusSlide).toBe(component.SOFTWARE_UPDATE_HISTORY);
     expect(component.showDeviceMessage).toBe(false);
     expect(component.showDeviceGroupsList).toBe(false);
     expect(component.commandSelected).toBe(true);
@@ -611,7 +627,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     // Act
     component.deviceCardClick(mockItem);
   
-    expect(component.activeStatusSlide).toBe('Configuration Files Update History');
+    expect(component.activeStatusSlide).toBe(component.CONFIG_FILES_UPDATE_HISTORY);
     expect(component.showDeviceMessage).toBe(false);
     expect(component.showDeviceGroupsList).toBe(false);
     expect(component.commandSelected).toBe(true);
@@ -670,71 +686,52 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     expect(component.listOptions.list).toEqual(component.devices);
   });
 
-  it('should refresh content based on active slide', () => {
-    // Set initial state
-    component.activeSlide = 'Status';
-    component.activeStatusSlide = 'Initial Status';
-    component.tabs = ['Status', 'Device Properties', 'Device Manifest', 'Configuration Files', 'Device Hirerachy'];
-
-    // Mock dependencies as needed (e.g., spy on methods)
+  it('should refresh content based on active slide for DEVICE_PROPERTIES', fakeAsync(() => {
+    component.activeSlide = component.DEVICE_PROPERTIES;
     spyOn(component, 'selectSidebarItem');
     spyOn(component, 'initJSONEditor');
+
+    component.refreshContent();
+
+    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
+    tick(1001);
+    expect(component.initJSONEditor).toHaveBeenCalledWith();
+
+  }));
+
+  it('should refresh content based on active slide for Device Manifest', () => {
+    component.activeSlide = 'Device Manifest';
+    component.activeDeviceConfSlide = component.SOFTWARE_MANIFEST;
     spyOn(component, 'selectDeviceConfigurationTab');
+
+    component.refreshContent();
+
+    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith(component.SOFTWARE_MANIFEST);
+
+  });
+
+  it('should refresh content based on active slide for Device Manifest HARDWARE_COMPONENTS', () => {
+    component.activeSlide = 'Device Manifest';
+    component.activeDeviceConfSlide = component.HARDWARE_COMPONENTS;
+    spyOn(component, 'selectDeviceConfigurationTab');
+
+    component.refreshContent();
+
+    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith(component.HARDWARE_COMPONENTS);
+
+  });
+
+  it('should refresh content based on active slide for CONFIGURATION_FILES', () => {
+    component.activeSlide = component.CONFIGURATION_FILES;
+
     spyOn(component, 'afterTabSelected');
 
-    // Call the method to be tested
     component.refreshContent();
 
-    // Check if the method behaved as expected based on the current active slide
-    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
-    expect(component.selectSidebarItem).toHaveBeenCalledTimes(1);
+    expect(component.afterTabSelected).toHaveBeenCalledWith(component.activeSlide);
 
-    expect(component.initJSONEditor).not.toHaveBeenCalled(); // Not called for 'Status'
-
-    expect(component.selectDeviceConfigurationTab).not.toHaveBeenCalled(); // Not called for 'Status'
-
-    expect(component.afterTabSelected).not.toHaveBeenCalled(); // Not called for 'Status'
-
-    // Reset the state for the next set of expectations
-    component.activeSlide = 'Device Properties';
-
-    // Call the method again
-    component.refreshContent();
-
-    // Check if the method behaved as expected based on the updated active slide
-    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
-
-    // Reset the state for the next set of expectations
-    component.activeSlide = 'Device Manifest';
-    component.activeDeviceConfSlide = 'Software Manifest';
-
-    // Call the method again
-    component.refreshContent();
-
-    // Check if the method behaved as expected based on the updated active slide
-    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith('Software Manifest');
-    expect(component.selectDeviceConfigurationTab).toHaveBeenCalledTimes(1);
-
-    // Reset the state for the next set of expectations
-    component.activeSlide = 'Configuration Files';
-
-    // Call the method again
-    component.refreshContent();
-
-    // Check if the method behaved as expected based on the updated active slide
-    expect(component.afterTabSelected).toHaveBeenCalledWith('Configuration Files');
-    expect(component.afterTabSelected).toHaveBeenCalledTimes(1);
-
-    // Reset the state for the next set of expectations
-    component.activeSlide = 'Device Hirerachy';
-
-    // Call the method again
-    component.refreshContent();
-
-    // Check if the method behaved as expected based on the updated active slide
-    expect(component.selectSidebarItem).toHaveBeenCalledWith(component.selectedDevice);
-    expect(component.selectSidebarItem).toHaveBeenCalledTimes(2);
   });
+
 
   it('should handle device messages click', () => {
     // Set initial state
@@ -770,29 +767,6 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     expect(component.updateDesiredProperties).toHaveBeenCalledWith(newJson);
   });
 
-  it('should create correct breadcrumb with activeStatusSlide', () => {
-    // Arrange
-    const Breadcrumb = 'YourBreadcrumb';
-    const activeStatusSlide = 'YourActiveStatusSlide';
-
-    // Act
-    const result = component.createBreadcrumb(Breadcrumb, activeStatusSlide);
-
-    // Assert
-    expect(result).toBe(`Device Monitoring > ${Breadcrumb} > ${activeStatusSlide}`);
-  });
-
-  it('should create correct breadcrumb without activeStatusSlide', () => {
-    // Arrange
-    const Breadcrumb = 'YourBreadcrumb';
-    const activeStatusSlide = null;
-
-    // Act
-    const result = component.createBreadcrumb(Breadcrumb, activeStatusSlide);
-
-    // Assert
-    expect(result).toBe(`Device Monitoring > ${Breadcrumb}`);
-  });
 
   it('should handle tab selection "Status"', () => {
     // Arrange

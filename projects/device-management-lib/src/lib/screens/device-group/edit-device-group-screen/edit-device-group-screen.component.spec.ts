@@ -109,7 +109,7 @@ describe('EditDeviceGroupScreenComponent', () => {
   // });
 
   it(`faultSelectionType has default value`, () => {
-    expect(component.faultSelectionType).toEqual(`Unfiltered`);
+    expect(component.faultSelectionType).toEqual(`COMMON.UNFILTERED`);
   });
 
   // it(`sortOptions has default value`, () => {
@@ -239,19 +239,19 @@ describe('EditDeviceGroupScreenComponent', () => {
   });
 
   it(`selectedConnectionStatus has default value`, () => {
-    expect(component.selectedConnectionStatus).toEqual(`Any Status`);
+    expect(component.selectedConnectionStatus).toEqual(`COMMON.ANY_STATUS`);
   });
 
   it(`selectedOperationalStatus has default value`, () => {
-    expect(component.selectedOperationalStatus).toEqual(`Any Status`);
+    expect(component.selectedOperationalStatus).toEqual(`COMMON.ANY_STATUS`);
   });
 
   it(`tabs has default value`, () => {
-    expect(component.tabs).toEqual([`Device Details`, `Select Devices`]);
+    expect(component.tabs).toEqual([`DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS`, `DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES`]);
   });
 
   it(`activeTab has default value`, () => {
-    expect(component.activeTab).toEqual(`Device Details`);
+    expect(component.activeTab).toEqual(`DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS`);
   });
 
   it(`content has default value`, () => {
@@ -763,10 +763,10 @@ describe('EditDeviceGroupScreenComponent', () => {
   
   it('should set selectedConnectionStatus to "Offline" when event status is "Disconnected"', () => {
     // Define a mock event object with status "Disconnected"
-    const mockEvent = { status: 'Disconnected' };
+    const mockEvent = { status: 'COMMON.DISCONNECTED' };
 
     // Initially, selectedConnectionStatus should be undefined
-    expect(component.selectedConnectionStatus).toBe('Any Status');
+    expect(component.selectedConnectionStatus).toBe('COMMON.ANY_STATUS');
 
     // Initially, filterCriteriaForDevices.selectedConnectionStatus should be an empty string
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('');
@@ -775,7 +775,7 @@ describe('EditDeviceGroupScreenComponent', () => {
     component.afterSelectingConnection(mockEvent);
 
     // After calling afterSelectingConnection, selectedConnectionStatus should be set to "Offline"
-    expect(component.selectedConnectionStatus).toBe('Disconnected');
+    expect(component.selectedConnectionStatus).toBe('COMMON.DISCONNECTED');
 
    
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('Offline');
@@ -787,7 +787,7 @@ describe('EditDeviceGroupScreenComponent', () => {
 
   it('should call searchDevices method', () => {
     // Define a mock event object
-    const mockEvent = { status: 'Connected' };
+    const mockEvent = { status: 'COMMON.CONNECTED' };
 
     // Create a spy for the searchDevices method
     spyOn(component, 'searchDevices');
@@ -992,7 +992,7 @@ describe('EditDeviceGroupScreenComponent', () => {
       // Add more sample data as needed
     ];
     // Define a mock event object with the specific key for "Sort by Descending"
-    const mockEvent = { key: 'Sort by Descending', value: 'operationalStatus' };
+    const mockEvent = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING', value: 'operationalStatus' };
 
     // Call the afterSortTypeSelected function with the mock event
     component.afterSortTypeSelected(mockEvent);
@@ -1216,18 +1216,18 @@ describe('EditDeviceGroupScreenComponent', () => {
  
   it('should set contentOptions and checkPageValidation when the tab is "Select Devices"', fakeAsync(() => {
     // Arrange
-    const mockTab = 'Select Devices';
+    const mockTab = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
 
     // Act
     component.selectedTab(mockTab);
 
     // Assert
     expect(component.activeTab).toEqual(mockTab);
-    expect(component.contentOptions.createBtn).toEqual('Save Group');
+    expect(component.contentOptions.createBtn).toEqual('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.SAVE_GROUP');
 
     // Use fakeAsync to wait for the setTimeout to complete
     spyOn(component, 'checkPageValidation');
-    tick(500);
+    tick(501);
     expect(component.checkPageValidation).toHaveBeenCalled();
   }));
 
@@ -1316,7 +1316,7 @@ describe('EditDeviceGroupScreenComponent', () => {
     component.filterCriteriaForDevices.selectedConnectionStatus = 'Connected';
 
     // Call the function to be tested
-    component.changeRadioButton('Disconnected', 'selectedConnectionStatus');
+    component.changeRadioButton('COMMON.DISCONNECTED', 'selectedConnectionStatus');
 
     // Assert that selectedConnectionStatus is changed to 'Offline'
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('Offline');

@@ -71,8 +71,8 @@ describe('ConfirmationPopupComponent', () => {
     component.ngOnInit();
 
     // Expect btnText and cardTitle to have the correct values
-    expect(component.btnText).toBe('Yes');
-    expect(component.cardTitle).toBe('New Device Group');
+    expect(component.btnText).toBe('COMMON.YES');
+    expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_DEVICE_GROUP');
   });
 
   it('should set btnText and cardTitle correctly when data.create is false', () => {

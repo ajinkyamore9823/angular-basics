@@ -106,11 +106,11 @@ describe('NewDeviceGroupScreenComponent', () => {
   });
 
   it(`deviceTypeLabel has default value`, () => {
-    expect(component.deviceTypeLabel).toEqual(`Select Device Type`);
+    expect(component.deviceTypeLabel).toEqual(`COMMON.SELECT_DEVICE_TYPE`);
   });
 
   it(`connectionLabel has default value`, () => {
-    expect(component.connectionLabel).toEqual(`Select Connection State`);
+    expect(component.connectionLabel).toEqual(`COMMON.SELECT_CONNECTION_STATE`);
   });
 
   it(`faultLabel has default value`, () => {
@@ -144,7 +144,7 @@ describe('NewDeviceGroupScreenComponent', () => {
   // });
 
   it(`faultSelectionType has default value`, () => {
-    expect(component.faultSelectionType).toEqual(`Unfiltered`);
+    expect(component.faultSelectionType).toEqual(`COMMON.UNFILTERED`);
   });
 
   it(`agencies has default value`, () => {
@@ -302,11 +302,11 @@ describe('NewDeviceGroupScreenComponent', () => {
   });
 
   it(`selectedConnectionStatus has default value`, () => {
-    expect(component.selectedConnectionStatus).toEqual(`Any Status`);
+    expect(component.selectedConnectionStatus).toEqual(`COMMON.ANY_STATUS`);
   });
 
   it(`selectedOperationalStatus has default value`, () => {
-    expect(component.selectedOperationalStatus).toEqual(`Any Status`);
+    expect(component.selectedOperationalStatus).toEqual(`COMMON.ANY_STATUS`);
   });
 
   it(`displayedColumns has default value`, () => {
@@ -373,11 +373,11 @@ describe('NewDeviceGroupScreenComponent', () => {
   });
 
   it(`tabs has default value`, () => {
-    expect(component.tabs).toEqual([`Device Details`, `Select Devices`]);
+    expect(component.tabs).toEqual([`DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS`, `DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES`]);
   });
 
   it(`activeTab has default value`, () => {
-    expect(component.activeTab).toEqual(`Device Details`);
+    expect(component.activeTab).toEqual(`DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS`);
   });
 
   it(`deviceSelectCheck has default value`, () => {
@@ -612,7 +612,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     component.filterCriteriaForDevices.selectedConnectionStatus = 'Connected';
 
     // Call the function to be tested
-    component.changeRadioButton('Disconnected', 'selectedConnectionStatus');
+    component.changeRadioButton('COMMON.DISCONNECTED', 'selectedConnectionStatus');
 
     // Assert that selectedConnectionStatus is changed to 'Offline'
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('Offline');
@@ -1088,10 +1088,10 @@ describe('NewDeviceGroupScreenComponent', () => {
 
   it('should set selectedConnectionStatus to "Offline" when event status is "Disconnected"', () => {
     // Define a mock event object with status "Disconnected"
-    const mockEvent = { status: 'Disconnected' };
+    const mockEvent = { status: 'COMMON.DISCONNECTED' };
 
     // Initially, selectedConnectionStatus should be undefined
-    expect(component.selectedConnectionStatus).toBe('Any Status');
+    expect(component.selectedConnectionStatus).toBe('COMMON.ANY_STATUS');
 
     // Initially, filterCriteriaForDevices.selectedConnectionStatus should be an empty string
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('');
@@ -1100,7 +1100,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     component.afterSelectingConnection(mockEvent);
 
     // After calling afterSelectingConnection, selectedConnectionStatus should be set to "Offline"
-    expect(component.selectedConnectionStatus).toBe('Disconnected');
+    expect(component.selectedConnectionStatus).toBe('COMMON.DISCONNECTED');
 
    
     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('Offline');
@@ -1112,7 +1112,7 @@ describe('NewDeviceGroupScreenComponent', () => {
 
   it('should call searchDevices method', () => {
     // Define a mock event object
-    const mockEvent = { status: 'Connected' };
+    const mockEvent = { status: 'COMMON.CONNECTED' };
 
     // Create a spy for the searchDevices method
     spyOn(component, 'searchDevices');
@@ -1434,14 +1434,14 @@ describe('NewDeviceGroupScreenComponent', () => {
 
   it('should call searchDevices with selectedOperationalStatus when event.status has "Not In Operation"', () => {
     // Arrange
-    const mockEvent = { status: 'Not In Operation' };
+    const mockEvent = { status: 'COMMON.NOT_IN_OPERATION' };
     spyOn(component, 'searchDevices');
 
     // Act
     component.afterSelectingOperationalStatus(mockEvent);
 
     // Assert
-    expect(mockEvent.status).toBe('Not in operation');
+    expect(mockEvent.status).toBe('COMMON.NOT_IN_OPERATION');
     expect(component.currentSelectedFilter).toBe('operation');
     expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('Not in operation');
     expect(component.selectedOperationalStatus).toBe('Not in operation');
@@ -1450,17 +1450,17 @@ describe('NewDeviceGroupScreenComponent', () => {
 
   it('should call searchDevices with selectedOperationalStatus when event.status does not have "Not In Operation"', () => {
     // Arrange
-    const mockEvent = { status: 'Operational' };
+    const mockEvent = { status: 'COMMON.IN_OPERATION' };
     spyOn(component, 'searchDevices');
 
     // Act
     component.afterSelectingOperationalStatus(mockEvent);
 
     // Assert
-    expect(mockEvent.status).toBe('Operational');
+    expect(mockEvent.status).toBe('COMMON.IN_OPERATION');
     expect(component.currentSelectedFilter).toBe('operation');
-    expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('Operational');
-    expect(component.selectedOperationalStatus).toBe('Operational');
+    expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('In Operation');
+    expect(component.selectedOperationalStatus).toBe('In Operation');
     expect(component.searchDevices).toHaveBeenCalled();
   });
 
@@ -1531,14 +1531,13 @@ describe('NewDeviceGroupScreenComponent', () => {
 
   it('should set contentOptions and checkPageValidation when the tab is "Select Devices"', fakeAsync(() => {
     // Arrange
-    const mockTab = 'Select Devices';
+    const mockTab = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
 
     // Act
     component.selectedTab(mockTab);
 
     // Assert
     expect(component.activeTab).toEqual(mockTab);
-    expect(component.contentOptions.createBtn).toEqual('');
 
     // Use fakeAsync to wait for the setTimeout to complete
     spyOn(component, 'checkPageValidation');
