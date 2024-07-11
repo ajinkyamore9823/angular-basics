@@ -1,62 +1,62 @@
 <div class="container">
-    <h3>Visualization of the hierarchy of the device</h3>
+    <h3>{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.VISUALIZATION'|translate}}</h3>
     <div class="card-container">
         <div class="card">
             <img  src="assets/img/icon/Frame 45.svg" alt="" srcset="">
-                <h5 class="mb-1 other-heading">Agency Name:</h5>
+                <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.AGENCY_NAME'|translate}}</h5>
                 <h4 title="{{selectedDeviceDetails.agencyName}}">{{selectedDeviceDetails.agencyName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="">
         <div class="card">
             <img  src="assets/img/icon/Frame 45 (1).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Operator Name:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.OPERATOR_NAME'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.operatorName}}">{{selectedDeviceDetails.operatorName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="">
         <div class="card" *ngIf="selectedDevice.deviceType == '47'">
             <img  src="assets/img/icon/Frame 45 (2).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Facility Name:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.FACILITY_NAME'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.facilityName}}">{{selectedDeviceDetails.facilityName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '47'">
         <div class="card" *ngIf="selectedDevice.deviceType == '47'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Vehicle Id:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.VEHICLE_ID'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.vehicleId}}">{{selectedDeviceDetails.vehicleId}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '47'">
         <div class="card" *ngIf="selectedDevice.deviceType == '47'">
             <img  src="assets/img/icon/Frame 44.svg" height="15px" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Device Position:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.DEVICE_POSITION'|translate}}</h5>
             <h4   title="{{selectedDeviceDetails.position}}">{{selectedDeviceDetails.position}}</h4>
         </div>
         <div class="card" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (2).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Station Name:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.STATION_NAME'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.stationName}}">{{selectedDeviceDetails.stationName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
         <div class="card" *ngIf="selectedDevice.deviceType == '30' || selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Substation Name:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.SUB_STATION_NAME'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.subStationName}}">{{selectedDeviceDetails.subStationName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '30'">
         <div class="card" *ngIf="selectedDevice.deviceType == '30'">
             <img  src="assets/img/icon/Frame 45 (2).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Station Device Position:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.STATION_DEVICE_POSITION'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.stationPositionName}}">{{selectedDeviceDetails.stationPositionName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '27'">
         <div class="card" *ngIf="selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Array Name:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.ARRAY_NAME'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.arrayName}}">{{selectedDeviceDetails.arrayName}}</h4>
         </div>
         <img class="arrow" src="assets\img\icon\Arrow.svg" alt="" *ngIf="selectedDevice.deviceType == '27'">
         <div class="card" *ngIf="selectedDevice.deviceType == '27'">
             <img  src="assets/img/icon/Frame 45 (3).svg" alt="" srcset="">
-            <h5 class="mb-1 other-heading">Array Position:</h5>
+            <h5 class="mb-1 other-heading">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_HIERARCHY.ARRAY_POSITION'|translate}}</h5>
             <h4  title="{{selectedDeviceDetails.arrayPosition}}">{{selectedDeviceDetails.arrayPosition}}</h4>
         </div>
     </div>

@@ -9,10 +9,10 @@
     </div>
     <div class="message-container">
         <div *ngIf="!data.isError" class="message-data">
-            {{data.message}}
+            {{data.message|translate}}
         </div>
         <div *ngIf="data.isError" class="message-data">
-            {{data.message}}
+            {{data.message|translate}}
         </div>
     </div>
 </div>

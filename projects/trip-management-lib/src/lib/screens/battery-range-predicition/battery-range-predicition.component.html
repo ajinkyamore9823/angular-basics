@@ -2,7 +2,7 @@
 
     <div class="dropdowncontainer">
         <div class="vehicle-id">
-            <div class="inner-content ml-1"> Vehicle ID</div>
+            <div class="inner-content ml-1"> {{'DATA_SCIENCE.EV_RANGE_PREDECTION.VEHICLE_ID'|translate}}</div>
             <app-dropdown #selectedvin class="vehicle-dropdown" [options]="vinlist"
                 [key]="'vin'" [value]="selectedVin" (afterSelected)="onVehicleChange($event)">
             </app-dropdown>
@@ -14,7 +14,7 @@
     <div class="mid-upper-container mt-4">
         <div class="inner-container set-bordr">
             <div class="inner-content">
-                Remaining Range
+                {{'DATA_SCIENCE.EV_RANGE_PREDECTION.REMAINING_RANGE'|translate}}
             </div>
             <div class="inner-text-val">
                 {{dataResponse?.est_range != null ? dataResponse.est_range.toFixed(2) : '-'}} Kms
@@ -22,7 +22,7 @@
         </div>
         <div class="inner-container">
             <div class="inner-content">
-                Distance Travelled
+                {{'DATA_SCIENCE.EV_RANGE_PREDECTION.DISTANCE_TRAVELLED'|translate}}
             </div>
             <div class="inner-text-val">
                 {{dataResponse?.total_od != null ? dataResponse.total_od.toFixed(2) : '-'}} Kms
@@ -40,43 +40,43 @@
         <div class="left-container">
             <div class="left-map-content">
                 <div class="left-map-value">
-                    Start Location
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.START_LOCATION'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ currentLocation.name }}
                 </div>
                 <div class="left-map-value">
-                    Latitude
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.LATITUDE'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ currentLocation.latitude }}
                 </div>
                 <div class="left-map-value">
-                    Longitude
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.LONGITUDE'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ currentLocation.longitude }}
                 </div>
                 <div class="left-map-value">
-                    End Location
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.END_LOCATION'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ destinationLocation.name }}
                 </div>
                 <div class="left-map-value">
-                    Latitude
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.LATITUDE'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ destinationLocation.latitude }}
                 </div>
                 <div class="left-map-value">
-                    Longitude
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.LONGITUDE'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ destinationLocation.longitude }}
                 </div>
                 <div class="left-map-value">
-                    GeoFence Radius
+                    {{'DATA_SCIENCE.EV_RANGE_PREDECTION.GEO_RADIUS'|translate}}
                 </div>
                 <div class="left-map-text">
                     {{ geofenceRadius }}

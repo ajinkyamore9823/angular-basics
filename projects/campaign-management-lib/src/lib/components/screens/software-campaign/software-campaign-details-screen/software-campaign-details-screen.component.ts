@@ -17,6 +17,7 @@ import { RxStompService } from '../../../services/rx-stomp.service';
 import { RxStompState } from '@stomp/rx-stomp';
 import { myRxStompConfig } from '../../../services/my-rx-stomp.config';
 import { WebSocketServiceService } from '../../../services/web-socket-service.service';
+import { TranslateService } from '@ngx-translate/core';
 declare var bigInt;
 
 @Component({
@@ -38,6 +39,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     private router: Router, private activatedRoute: ActivatedRoute,
     private batchDetailsService: BatchDetailResourceService,
     private dialog: MatDialog,
+    private TranslateService: TranslateService,
     private queueService: AccountResourceService,
     private rxStompService: RxStompService,
     private webSocketService: WebSocketServiceService,
@@ -45,10 +47,11 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     private deviceUpdateResourceService: DeviceUpdateResourceService,
     private campaignResourceService: CampaignDataResourceService,
     private kdmService: KdmServerResourceService,
-    private intercom: IntercomService) {
+    private intercom: IntercomService,
+    private translateService:TranslateService) {
 
   }
-  displayedColumnsSecondTable: string[] = ['NAME', 'BATCH NUMBER', 'DEVICE COUNT', 'BATCH STATUS', 'PLAY'];
+  displayedColumnsSecondTable: string[] = ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.NAME', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.BATCH_NUMBER', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.DEVICE_COUNT', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.BATCH_STATUS', 'PLAY'];
   isFadedButton: boolean = false; // Initialize to false by default
   buttonClass: string = '';
   campaignDetails = [];
@@ -57,8 +60,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   otaStatus: string;
   campaignID: any
   mainContentOptions = {
-    createBtn: 'New Campaign',
-    tabs: ['Campaign Details'],
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN',
+    tabs: ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_DETAILS'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     // onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
@@ -80,7 +83,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   campaignDataSource = new MatTableDataSource<any>();
   configTableDataSource = new MatTableDataSource<any>();
   configTableDataSource2 = new MatTableDataSource<any>();
-  breadcrumb = "Software Campaign Management > Campaign Details";
+  breadcrumb = "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.BREADCRUMB";
   packageDetails: any;
   inprogressDevices: number = 0;
   failedDevices: number = 0;
@@ -216,25 +219,33 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   pauseButtonClicked(data) {
     this.iD = data.data.id;
     this.iD = "" + bigInt(parseInt(this.iD)).value;
-    const confirmationMessage = `Are you sure you want to pause this campaign`;
-    this.openConfirmationDialog('Pause Campaign Confirm', confirmationMessage, () => {
-      this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.iD)
-        .subscribe((response: any) => {
-          this.getAllCampaigns();
+
+    this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.CONFIRM_PAUSE_MESSAGE').subscribe((confirmationMessage: string) => {
+        this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.PAUSE_CAMPAIGN_CONFIRM').subscribe((dialogTitle: string) => {
+            this.openConfirmationDialog(dialogTitle, confirmationMessage, () => {
+                this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.iD)
+                    .subscribe((response: any) => {
+                        this.getAllCampaigns();
+                    });
+            });
         });
     });
-  }
+}
+
 
   resumeButtonClicked(data) {
     this.iD = data.data.id;
     this.iD = "" + bigInt(parseInt(this.iD)).value;
     console.log("campigncehcl", this.iD)
-    const confirmationMessage = `Are you sure you want to resume this campaign`;
-    this.openConfirmationDialog('Resume Campaign Confirm', confirmationMessage, () => {
-      this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.iD)
-        .subscribe((response: any) => {
-          this.getAllCampaigns();
+    this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.CONFIRM_RESUME_MESSAGE').subscribe((confirmationMessage: string) => {
+      this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.RESUME_CAMPAIGN_CONFIRM').subscribe((dialogTitle: string) => {
+        this.openConfirmationDialog(dialogTitle, confirmationMessage, () => {
+          this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.iD)
+            .subscribe((response: any) => {
+              this.getAllCampaigns();
+            });
         });
+      });
     });
   }
 
@@ -242,12 +253,15 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.iD = data.data.id;
     this.iD = "" + bigInt(parseInt(this.iD)).value;
 
-    const confirmationMessage = `Are you sure you want to stop this campaign`;
-    this.openConfirmationDialog('Stop Campaign Confirm', confirmationMessage, () => {
-      this.pauseCampaignRequestResourceService.cancelCampaignUsingPOST(this.iD)
-        .subscribe((response: any) => {
-          this.getAllCampaigns();
+    this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.CONFIRM_STOP_CAMPAIGN').subscribe((confirmationMessage: string) => {
+      this.translateService.get('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.STOP_CAMPAIGN_CONFIRM').subscribe((dialogTitle: string) => {
+        this.openConfirmationDialog(dialogTitle, confirmationMessage, () => {
+          this.pauseCampaignRequestResourceService.cancelCampaignUsingPOST(this.iD)
+            .subscribe((response: any) => {
+              this.getAllCampaigns();
+            });
         });
+      });
     });
   }
 
@@ -273,7 +287,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     this.campaignID = campaignId
     const batchDetailId = this.batchDetailIds[index];
     console.log("campaignid", campaignId)
-    const batchStatus = element['BATCH STATUS'];
+    const batchStatus = element['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CAMPAIGN_DETAILS.BATCH_STATUS'];
     if (batchStatus === 'pending') {
       this.getPendingBatchData(batchDetailId, campaignId);
     } else {

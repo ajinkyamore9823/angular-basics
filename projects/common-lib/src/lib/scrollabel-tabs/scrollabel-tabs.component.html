@@ -3,11 +3,11 @@
     <span class="arr-m-b-4">&lsaquo;</span>
   </span>
 
-  <ul class="tabs" [ngStyle]="{'transform': abc }">
+  <ul class="tabs" [ngStyle]="{'transform': abc | translate }">
     <li class="tab li-font" *ngFor="let tab of tabs; let i=index" [class.active]="selectedIndex===i" (click)="selectTab(i)"
      (click)="changeTab();changeSftCampBtn();changeSaveTab()">
       <div class="tab-class" >
-        {{ tab }}
+        {{ tab | translate}}
       </div>
     </li>
   </ul>

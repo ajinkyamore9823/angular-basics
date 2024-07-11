@@ -17,49 +17,49 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
 
   selectCols = [
     {
-      name: 'Operational Status',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OPERATIONAL_STATUS_COL',
       value: 'operationalStatus',
       selected: true
     },
     {
-      name: 'Fault Codes',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.FAULT_CODES',
       value: 'activeFaults',
       selected: true
     },
     {
-      name: 'Agency Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      name: 'Operator Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      name: 'Facility Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      name: 'Bus ID',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.BUS_ID',
       value: 'busId'
     },
     {
-      name: 'Device Position',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_POSITION',
       value: 'position'
     },
     {
-      name: 'Station Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATION_NAME',
       value: 'stationName'
     },
     {
-      name: 'Sub Station Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SUB_STATION_NAME',
       value: 'subStationName'
     },
     {
-      name: 'Station Device Position',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATION_DEVICE_POSITION',
       value: 'stationDevicePosition'
     },
     {
-      name: 'Gate Array Name',
+      name: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.GATE_ARRAY_NAME',
       value: 'arrayName'
     }
     ];
@@ -77,74 +77,74 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
 
     sortOptions2 = [
     {
-      key : "Device Logical Id"
+      key : "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_LOGICAL_ID"
     },
     {
-      key : "Status"
+      key : "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.STATUS"
     },
     {
-      key : "Timestamp"
+      key : "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.TIMESTAMP"
     },
     {
-      key : "Ascending"
+      key : "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.ASCENDING"
     },
     {
-      key : "Descending"
+      key : "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DESCENDING"
     }
     
   ];
   @Output() afterSortClicked: EventEmitter<any> = new EventEmitter();
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'busId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
   // showMenu = false;
   selectOptions = [
     {
-      key: 'Select all shown on page'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE'
     },
     {
-      key: 'Select all devices'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES'
     },
     {
-      key: 'Clear page selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION'
     },
     {
-      key: 'Clear all selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION'
     }
   ];
   dataViewOptions = [
@@ -280,30 +280,30 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
 
   afterSelectingSortParams(event) {
     this.sortType = [];
-    if (event.key === 'Sort by Operational Status') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS') {
       this.sortType.push('operational_status,asc');
-    } else if (event.key === 'Sort by Fault Status') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS') {
       this.sortType.push('fault_status,asc');
-    } else if (event.key === 'Sort by Ascending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
       this.sortType.push('title,asc');
-    } else if (event.key === 'Sort by Descending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.sortType.push('title,desc');
-    } else if (event.key === 'Sort by Agency Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME') {
       this.sortType.push('agency_name,asc');
-    } else if (event.key === 'Sort by Operator Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME') {
       this.sortType.push('operator_name,asc');
-    } else if (event.key === 'Sort by Facility Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME') {
       this.sortType.push('facility_name,asc');
-    } else if (event.key === 'Sort by Bus ID') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID') {
       this.sortType.push('bus_id,asc');
-    } else if (event.key === 'Sort by Device Position') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION') {
       this.sortType.push('position,asc');
     }
     this.isSortViewClicked = true;
     this.afterSortClicked.emit(this.sortType);
   }
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -312,28 +312,28 @@ export class DeviceMonitoringFilterComponent implements OnInit,OnChanges, OnDest
     }
   }
   selectedViewOptions(event, option) {
-    if (option.key === 'Select all shown on page') {
+    if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE') {
       this.paginatedDevices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Select all devices') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES') {
       this.devices.forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Clear page selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION') {
       this.paginatedDevices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = false;
       });
-    } else if (option.key === 'Clear all selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION') {
       this.devices.forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);

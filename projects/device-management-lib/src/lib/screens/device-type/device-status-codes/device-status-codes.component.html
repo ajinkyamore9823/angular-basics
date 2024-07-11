@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Device Status Codes">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.DEVICE_STATUS_CODES'|translate}}">
   <div class="container-fluid px-5 row-conatainer">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation nd-form">
@@ -17,7 +17,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div class="row-div">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div class="pz-2">
@@ -26,10 +26,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent ">
-                  Drag and drop or <a (click)="onUploadClicked()" class="nd-p">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" class="nd-p">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -56,12 +56,11 @@
               </div>
               <div class="div-class">
                 <div class="mb-2 mn-1">
-                  SELECT DEVICE STATUS CODES
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.SELET_DEVICE_STATUS_CODES' | translate }}
                 </div>
                 <span class="sp-1">
-                  Drag & drop or <span (click)="onUploadClicked()" class="sp-2">browse</span>
-                  your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" class="sp-2">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.BROWSE' | translate }}</span>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>

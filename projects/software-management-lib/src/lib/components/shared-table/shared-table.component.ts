@@ -35,6 +35,14 @@ const moment = moment_;
   ],
 })
 export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
+
+
+
+  PACKAGE_COMPONENTS = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PACKAGE_COMPONENTS';
+  UPLOAD_FILE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_FILE';
+
+
+
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
 
@@ -52,8 +60,16 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
   public expandedElement: any;
 
-  @Input() tabs = ['Package Components', 'Upload File'];
-  @Input() activeTab = 'Package Components';
+
+
+  @Input() tabs = [this.PACKAGE_COMPONENTS, this.UPLOAD_FILE];
+
+
+
+  @Input() activeTab = this.PACKAGE_COMPONENTS;
+
+
+
   @Input() fileData: any;
 
   updateUserForm: FormGroup;

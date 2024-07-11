@@ -17,18 +17,18 @@ export class LiIonBatteryComponent implements OnInit {
   datasetId: any;
   selectedBatteryTitle: any;
 
-  tabDataManagement = 'Data Management';
-  tabModelTraining = 'Model Training';
-  tabModelList = 'Predictions';
-  tabStatus = 'Status';
+  tabDataManagement = 'DATA_SCIENCE.LI_ION_BATTERY.DATA_MANAGEMENT';
+  tabModelTraining = 'DATA_SCIENCE.LI_ION_BATTERY.MODEL_TRAINING';
+  tabModelList = 'DATA_SCIENCE.LI_ION_BATTERY.PREDICTION';
+  tabStatus = 'DATA_SCIENCE.LI_ION_BATTERY.STATUS';
 
 
   mainContentOptions = {
     tabs: [this.tabDataManagement, this.tabModelTraining, this.tabModelList, this.tabStatus]
   };
-  activeSlide = 'Data Management';
+  activeSlide = this.tabDataManagement;
   breadcrumb = 'Data Science > Li-ion Battery > Data Management';
-  pageTitle = 'Li-ion Battery';
+  pageTitle = 'DATA_SCIENCE.LI_ION_BATTERY.LI_ION_BATTERY';
   routeSubscribe: Subscription;
 
   constructor(private route: ActivatedRoute,
@@ -38,18 +38,35 @@ export class LiIonBatteryComponent implements OnInit {
 
 
   ngOnInit(): void {
-
     this.getDataSets();
-
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Data Science > Li-ion Battery > ' + this.activeSlide;
-        // this.pageTitle = this.activeSlide;
+        this.setBreadCrumb(selectedTab);
       }
-    })
+    });
 
+  }
+
+  setBreadCrumb(selectedTab){
+      switch (selectedTab) {
+        case this.tabDataManagement:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Data Management';
+          return;
+
+        case this.tabModelTraining:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Model Training';
+          return;
+
+        case this.tabModelList:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Predictions';
+          return;
+
+        case this.tabStatus:
+          this.breadcrumb = 'Data Science > Li-ion Battery > Status';
+          return;
+      }
   }
 
   navigateToAdd() {

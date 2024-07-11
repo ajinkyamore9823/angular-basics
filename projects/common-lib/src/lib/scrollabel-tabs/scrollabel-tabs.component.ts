@@ -76,13 +76,13 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   changeTab() {
     // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
-      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.createBtn = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.NEXT'
       this.contentOptions.isDisabled = false;
       this.tabValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
     }
     else if (this.selectedIndex == 1) {
-      this.contentOptions.createBtn = 'Create New Group'
+      this.contentOptions.createBtn = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.CREATE_NEW_GROUP'
       this.contentOptions.isDisabled = true;
       this.tabValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
@@ -107,19 +107,19 @@ export class ScrollabelTabsComponent implements OnInit, OnDestroy {
   changeSftCampBtn() {
     // console.log('tabs from scroll', this.selectedIndex);
     if (this.selectedIndex == 0) {
-      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEXT'
       this.contentOptions.isDisabled = false;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
     }
     else if (this.selectedIndex == 1) {
-      this.contentOptions.createBtn = 'Next'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEXT'
       this.contentOptions.isDisabled = true;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
 
     }
     else if (this.selectedIndex == 2) {
-      this.contentOptions.createBtn = 'Create Campaign'
+      this.contentOptions.createBtn = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATE_CAMPAIGN'
       this.contentOptions.isDisabled = false;
       this.tabsftCampValue.emit({ createBtn: this.contentOptions.createBtn, isDisabled: this.contentOptions.isDisabled });
       

@@ -1,16 +1,16 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Customer Management"
-  breadcrumb="Customer Management > Customer Details">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}"
+breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_DETAILS' | translate}}">
   <div class="sticky-header">
     <div class="page-with-tab-and-btns">
       <div class="tab-and-back-btn">
         <div class="kamp-tabs">
-          <tabs [tabs]='["Customer Details"]'></tabs>
+          <tabs [tabs]='["CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_DETAILS"]'></tabs>
         </div>
 
         <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
           <ng-container *hasPermission="createPermission">
             <app-button *ngIf="showNewCustomer" class="new-customer-button" (click)="onCreateClicked()">
-              New Customer
+              {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.NEW_CUSTOMER' | translate}}
             </app-button>
           </ng-container>
         </div>
@@ -26,16 +26,16 @@
       <div class="field-container">
         <div class="content-1 content-border-bottom col-md-12">
           <div class="device-name col-md-4">
-            <h5 class="mb-1 content-heading">Customer Name:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_NAME' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.name}}">{{selectionCustomer?.name}}</h3>
           </div>
 
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading">Users:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.USERS' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.userCount}}">{{selectionCustomer?.userCount}}</h3>
           </div>
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading">Devices:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.DEVICES' | translate}}:</h5>
             <h3 class="text-ellipses w-225" title="{{selectionCustomer?.deviceCount}}">
               {{selectionCustomer?.deviceCount}}</h3>
           </div>
@@ -43,15 +43,15 @@
         </div>
         <div class="content-1 col-md-12">
           <div class="device-name col-md-4">
-            <h5 class="mb-1 content-heading">Email:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.EMAIL' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.email}}">{{selectionCustomer?.email}} </h3>
           </div>
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading">Location:</h5>
+            <h5 class="mb-1 content-heading">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOCATION' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.location}}">{{selectionCustomer?.location}}</h3>
           </div>
           <div class="device-type col-md-4">
-            <h5 class="mb-1 content-heading w-225">Contact Number:</h5>
+            <h5 class="mb-1 content-heading w-225">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CONTACT_NUMBER' | translate}}:</h5>
             <h3 class="text-ellipses" title="{{selectionCustomer?.contactNo}}">{{selectionCustomer?.contactNo}}</h3>
           </div>
         </div>
@@ -61,14 +61,14 @@
 
   <div class="row">
     <div class="col-md-6 view-list-container">
-      View List for &nbsp;
+      {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_LIST_FOR' | translate}} &nbsp;
       <app-dropdown id="refDataTyoe" class="dropdown-container" [options]="refDataTyoe" [key]="'key'"
         (afterSelected)="afterSelectingRefDataType($event)" [value]="selectedRefDataType">
       </app-dropdown>
     </div>
     <div class="col-md-6 action-buttons-container">
-      <button class="button upload-button mr-0" (click)="onHumbergClick()">UPLOAD NEW FILE + </button>
-      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">VIEW PREVIOUS
+      <button class="button upload-button mr-0" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD_NEW_FILE_+' | translate}} </button>
+      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}
         FILES</button>
     </div>
 
@@ -84,7 +84,7 @@
         <div class="py-2 search-div">
           <!-- Search Bar -->
           <div class="search-wrapper">
-            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+            <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [ngModel]="searchModel"
               (ngModelChange)="updateSelectedSearchModelForData($event)" />
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
           </div>
@@ -108,7 +108,8 @@
 
     <div class="p-3 col-md-12 data-container">
       <h2 class="data-container-heading">
-        Total {{totalItems}} {{getLabel(totalItems,activeSlide)}}</h2>
+        {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.TOTAL' | translate}}  {{totalItems}} {{getLabel(totalItems,activeSlide) | translate}}  
+      </h2>
       <div class="filterSelect">
         <app-dropdown #sortRefData class="sort-dropdown" [options]="allSortType" [key]="'key'"
           (afterSelected)="afterSelectingSortKey($event)">
@@ -116,7 +117,7 @@
       </div>
     </div>
     <button *ngIf="isBtnShow" class="col-md-2 view-sel-btn" mat-stroked-button color="primary">
-      View Selected
+      {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_SELECTED' | translate}}
     </button>
     <div class="row p-3" *ngIf="showView == 'grid'">
       <div *ngFor="let one of filteredRefData" class="col-md-4 mt-2 mb-2 grid-item">
@@ -153,7 +154,7 @@
             </div>
             <div class="padding-lr-15" >
               <div class="search-wrapper">
-                <input class="search-input" placeholder="Search File" type="search" [(ngModel)]="searchFile" (ngModelChange)="updateSelectedSearchModel($event)" />
+                <input class="search-input" placeholder="'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_FILE' | translate" type="search" [(ngModel)]="searchFile" (ngModelChange)="updateSelectedSearchModel($event)" />
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
               </div>
               <div class="file-table" *ngIf="showPrevious">

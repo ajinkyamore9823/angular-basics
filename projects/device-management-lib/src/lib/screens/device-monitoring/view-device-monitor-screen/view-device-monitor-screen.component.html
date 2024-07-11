@@ -1,6 +1,6 @@
 <listing-content-area [forDeviceMonitoring]="true" (mapClicked)="mapClickedEvent($event)"
   (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
-  [listOptions]="listOptions" pageTitle="Device Monitoring" (getAllDevices)="refreshDeviceList()"
+  [listOptions]="listOptions" pageTitle="DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_MONITORING_TITLE" (getAllDevices)="refreshDeviceList()"
   [breadcrumb]="createBreadcrumb(Breadcrumb, activeStatusSlide)" [sortOptionChanged]="sortOptionChanged"
   (viewDevicesClicked)="viewDevicesSelected($event)">
   <tabs-content-area *ngIf="showFilter" [mainContentOptions]="mainContentOptionsForFilter">
@@ -22,38 +22,38 @@
     <div class="field-container">
       <div class="content-1 col-md-12 nd-content2">
           <div class="device-name col-md-3"  >
-        <h5 class="mb-1 content-heading">Device Name:</h5>
+        <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_NAME' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.serialNo}}">{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
         
           <div class="logical-id col-md-3 nd-logical-id" >
-            <h5 class="mb-1 content-heading">Logical-Id:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.LOGICAL_ID' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.logicalDeviceId}}">{{selectedDeviceDetails?.logicalDeviceId}}</h3>
       </div>
           <div class="device-type col-md-3 nd-device-type">
-            <h5 class="mb-1 content-heading">Serial Number:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SERIAL_NUMBER' | translate }}</h5>
             <h3 class ="nd-serial" title="{{selectedDeviceDetails?.serialNo}}">{{selectedDeviceDetails?.serialNo}}</h3>
           </div>
           <div class="device-type col-md-3 nd-device-type">
-            <h5 class="mb-1 content-heading">Device Type:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_TYPE' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.deviceTypeName}}">{{selectedDeviceDetails?.deviceTypeName}} </h3>
         </div>
         </div>
       <div class="content-1 col-md-12 nd-content2">         
           <div class="device-name col-md-3"  >
-            <h5 class="mb-1 content-heading">Device Status:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.connectionState}}">{{selectedDeviceDetails?.connectionState}} </h3>
       </div>
           <div class="logical-id col-md-3 nd-device-type ">
-            <h5 class="mb-1 content-heading">Fault Status:</h5>
+            <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.FAULT_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.faultStatus}}">{{selectedDeviceDetails?.faultStatus}} </h3>
           </div>
           <div class="device-type col-md-3 nd-device-type">
-            <h5 class="mb-1 content-heading nd-h5">Operational Status:</h5>
+            <h5 class="mb-1 content-heading nd-h5">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OPERATIONAL_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.operationalStatus}}">{{selectedDeviceDetails?.operationalStatus}}</h3>
           </div>
         <div class="device-type col-md-3 nd-device-type">
-          <h5 class="mb-1 content-heading nd-h5">Neighbouring Devices:</h5>
+          <h5 class="mb-1 content-heading nd-h5">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NEIGHBOURING_DEVICES' | translate }}</h5>
           <ng-container *hasPermission="viewPermission"> 
             <h3 class="view-devices"  mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">View Devices
           </h3>
@@ -67,7 +67,7 @@
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count nd-count">
-                  <span class="toolbar-filler nd-toolbar"> {{deviceCount}} Devices Found</span>
+                  <span class="toolbar-filler nd-toolbar"> {{deviceCount}} {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICES_FOUND' | translate }}</span>
                   <button mat-icon-button (click)="snav.toggle();clearSearchText(); searchInput.value=''" class="mat-icon-button sidenav-toggle-button nd-button"
                     [hidden]="!snav.opened" >
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
@@ -76,7 +76,7 @@
                 <mat-divider></mat-divider>
                 <div class="nd-search">
                   <div class="search-wrapper nd-search-wrapper">
-                    <input class="search-input" placeholder="Search Device" type="search" [ngModel]="searchDevice"
+                    <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       "#searchInput />
@@ -85,7 +85,7 @@
                   </div>
                     <app-dropdown class="nd-dropdown"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="sortby">Sort by
+                                  [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="sortby">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate }}
                     </app-dropdown>
                   
                 </div>
@@ -93,7 +93,7 @@
                   <div *ngFor="let one of selectedDevicesView"  class="col-4 mt-2 mb-2 device-card">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0" class="nd-device-count">No data available.</span>
+                  <span *ngIf="deviceCount == 0" class="nd-device-count">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
                 </div>
               </div>
             </mat-nav-list>
@@ -115,7 +115,7 @@
         
 
         <!-- Status -->
-        <ng-container *ngIf="activeSlide == 'Status' && listOptions['list'].length > 0">
+        <ng-container *ngIf="activeSlide == STATUS && listOptions['list'].length > 0">
 
           <!-- TABS -->
           <div *ngIf="commandSelected"
@@ -147,23 +147,23 @@
               </div>
             </div>
             <div class="p-2 nd-active">
-              <ng-container *ngIf="activeStatusSlide == 'Command History'">
+              <ng-container *ngIf="activeStatusSlide == COMMAND_HISTORY">
                 <lib-device-mon-cmd-hist></lib-device-mon-cmd-hist>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Event History'">
+              <ng-container *ngIf="activeStatusSlide == EVENT_HISTORY">
                 <lib-device-mon-event-hist></lib-device-mon-event-hist>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Software Update History'">
+              <ng-container *ngIf="activeStatusSlide == SOFTWARE_UPDATE_HISTORY">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Configuration Files Update History'">
+              <ng-container *ngIf="activeStatusSlide == CONFIG_FILES_UPDATE_HISTORY">
                 <lib-nested-tab-table [activeTab]="activeSoftwareTab" [dataSource]="dataSoftwareSource"
                   [tabs]="softwareTabs" [updateItems]="updateSoftwareItems" (rowClicked)="updateRowClicked($event)"
                   [displayedColumns]="softwareColumns"></lib-nested-tab-table>
               </ng-container>
-              <ng-container *ngIf="activeStatusSlide == 'Active Fault Codes'">
+              <ng-container *ngIf="activeStatusSlide == ACTIVE_FAULT_CODES">
                 <lib-device-active-faults-hist #devActFaults></lib-device-active-faults-hist>
               </ng-container>
             </div>
@@ -205,11 +205,11 @@
             <div class="nd-show-default">
               <div class="p-3 row-set vcenter nd-row-centre">
                   <app-button (click)="deviceMessages()">
-                    DEVICE MESSAGES
+                    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_MESSAGES' | translate }}
                   </app-button>
                   <span class="p-2"></span>
                   <app-button (click)="sendCommand()">
-                    SEND COMMAND
+                    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND_COMMAND' | translate }}
                   </app-button>
                 </div>
 
@@ -220,20 +220,20 @@
                     <div class="container">       
                     <div class="list-item " *ngFor="let device of filteredContents || commandList">
                       <div class="row">
-                        <div (click)='deviceCardClick(device)' class="col-md-2 list-heading">{{ device.subTitle }}                          
+                        <div (click)='deviceCardClick(device)' class="col-md-2 list-heading">{{ device.subTitle | translate }}                          
                           </div>
-                        <div class="col-md-4 listing-head-data nd-heading">{{ device.title }}                          
+                        <div class="col-md-4 listing-head-data nd-heading">{{ device.title | translate }}                          
                         </div>
                         <div class="col-md-3 listing-timestamp">
                           {{ device.createdOn| date : 'MMM d, y, h:mm:ss a'}}
                       </div>                       
-                      <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>View Details</button></div>  
+                      <div class="col-md-3 viewBtn"><button *ngIf="device.link" class="btnClr" (click)='deviceCardClick(device)'>{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VIEW_DETAILS' | translate }}</button></div>  
                     </div>
                   </div>
                 </div>
                     <div class="row">
                       <div class="px-4 pb-4 pt-2 nd-pt2-2">
-                        <div  class="list-heading nd-list-heading">Device Location :</div>
+                        <div  class="list-heading nd-list-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_LOCATION' | translate }}</div>
                   <div class="map-container nd-map-container">                 
                     <div *ngIf="showMap1" class="map-container-ota-group" (resized)="onResized($event)">
                       <div id="geoFenceMap"></div>
@@ -250,7 +250,7 @@
         </ng-container>
 
         <!-- Device Configuration Tab -->
-        <ng-container *ngIf="activeSlide == 'Device Manifest'">
+        <ng-container *ngIf="activeSlide == DEVICE_MANIFEST">
           <div class="command">
             <div class="p-3 nd-device-tab">
               <div class="mx-auto">
@@ -260,7 +260,7 @@
               </div>
             </div>
             <div class="p-2 nd-active">
-              <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'">
+              <ng-container *ngIf="activeDeviceConfSlide == SOFTWARE_MANIFEST">
                 <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data"
                   (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
                   <div class="software-manifest">
@@ -272,7 +272,7 @@
                   </div>
                 </app-nested-collapsible-table>
               </ng-container>
-              <ng-container *ngIf="activeDeviceConfSlide == 'Hardware Components'">
+              <ng-container *ngIf="activeDeviceConfSlide == HARDWARE_COMPONENTS">
                 <app-nested-collapsible-table [dataSource]="hardwareManifestDataSource" [forSoftware]='false'>
                 </app-nested-collapsible-table>
               </ng-container>
@@ -281,7 +281,7 @@
         </ng-container>
 
         <!-- Configuration Filess Tab -->
-        <ng-container *ngIf="activeSlide == 'Configuration Files'">
+        <ng-container *ngIf="activeSlide == CONFIGURATION_FILES">
           <div class="command">
             <!-- <div class="p-3" st="border-bottom: 2px solid #15191C !important;">
               <div class="mx-auto">
@@ -332,7 +332,7 @@
         </ng-container> -->
 
         <!-- Device Properties -->
-        <ng-container *ngIf="activeSlide == 'Device Properties'">
+        <ng-container *ngIf="activeSlide == DEVICE_PROPERTIES">
           <div fxLayout="row" fxLayoutAlign="space-between none" class="nd-device-properties">
             <div class="nd-width">
               <div class="map-grid nd-map-grid">
@@ -354,7 +354,7 @@
             </div>
           </div>
         </ng-container>
-        <ng-container *ngIf="activeSlide == 'Device Hierarchy'">
+        <ng-container *ngIf="activeSlide == DEVICE_HIERARCHY">
           <div class="command">
             <div class="p-3 nd-device-tab">
               <div class="mx-auto">

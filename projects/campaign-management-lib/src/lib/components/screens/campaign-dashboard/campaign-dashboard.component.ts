@@ -18,6 +18,14 @@ import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-c
   styleUrls: ['./campaign-dashboard.component.scss'],
 })
 export class CampaignDashboardComponent implements OnInit {
+
+  SORT_BY_DATE = 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE';
+  PENDING = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+  FAILED = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';
+  IN_PROGRESS = 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS';
+  COMPLETE = 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE';
+  PAUSED = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';
+
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any;
@@ -26,8 +34,8 @@ export class CampaignDashboardComponent implements OnInit {
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = ['Sort by Date', 'Pending', 'In-Progress', 'Complete'];
-  pausedsortFilterArray = ['Sort by Date', 'Paused', 'Complete'];
+  sortFilterArray = [this.SORT_BY_DATE, this.PENDING, this.IN_PROGRESS, this.COMPLETE];
+  pausedsortFilterArray = [this.SORT_BY_DATE, this.PAUSED, this.COMPLETE];
   activeSortBy: string | null = null;
   pausedSortBy: string | null = null;
   rowData;
@@ -284,12 +292,12 @@ export class CampaignDashboardComponent implements OnInit {
       if (sortBy) {
         let key = '';
         switch (sortBy) {
-          case 'Sort by Date': key = 'startOn'; break;
-          case 'Pending': key = 'status.pending'; break;
+          case 'this.SORT_BY_DATE': key = 'startOn'; break;
+          case 'this.PENDING': key = 'status.pending'; break;
           // case 'Failed': key = 'status.failed'; break;
-          case 'In-Progress': key = 'status.inProgress'; break;
-          case 'Complete': key = 'status.complete'; break;
-          case 'Paused': key = 'status.paused'; break;
+          case 'this.IN_PROGRESS': key = 'status.inProgress'; break;
+          case 'this.COMPLETE': key = 'status.complete'; break;
+          case 'this.PAUSED': key = 'status.paused'; break;
         }
   
         campaigns.sort((a, b) => {
@@ -414,6 +422,7 @@ export class CampaignDashboardComponent implements OnInit {
     // this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
+        // this.openPausedSuccessPopup(this.rowData.campaignName, this.PAUSED);
         this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
           data:{
             campaignName:this.rowData.campaignName,

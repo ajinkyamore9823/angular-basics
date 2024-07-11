@@ -36,7 +36,7 @@ export class DropdownComponent implements OnInit {
       if (this.value) {
         this.label = this.value;
       } else {
-        this.label = 'Select';
+        this.label = 'COMMON.SELECT';
       }
     }
     
@@ -61,7 +61,7 @@ export class DropdownComponent implements OnInit {
   }
 
   resetLabel(){
-    this.label = 'Select';
+    this.label = 'COMMON.SELECT';
   }
 
   setValue(option) {
@@ -76,8 +76,8 @@ export class DropdownComponent implements OnInit {
   }
 
   convertDateForLabel(data){
-    if(this.label === 'Select'){
-      return 'Select'
+    if(this.label === 'COMMON.SELECT'){
+      return 'COMMON.SELECT'
     }else{
       return new Date(data)
     }
