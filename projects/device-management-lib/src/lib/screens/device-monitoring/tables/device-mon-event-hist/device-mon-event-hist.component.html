@@ -3,7 +3,7 @@
   <mat-table [dataSource]="dataSource">
     <ng-container matColumnDef="dateTime">
       <mat-header-cell *matHeaderCellDef>
-        DATE & TIME
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -16,7 +16,7 @@
 
     <ng-container matColumnDef="eventCode">
       <mat-header-cell *matHeaderCellDef>
-        EVENT
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -27,7 +27,7 @@
 
     <ng-container matColumnDef="message">
       <mat-header-cell *matHeaderCellDef>
-        EVENT DESCRIPTION
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT_DESCRIPTION' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -37,7 +37,7 @@
 
     <ng-container matColumnDef="reasonCode">
       <mat-header-cell *matHeaderCellDef>
-        REASON CODE
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -48,7 +48,7 @@
 
     <ng-container matColumnDef="hardwareId">
       <mat-header-cell *matHeaderCellDef>
-        HARDWARE ID
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -60,7 +60,7 @@
     <!-- Symbol Column -->
     <ng-container matColumnDef="hardwarePosition">
       <mat-header-cell *matHeaderCellDef>
-        HARDWARE POSITION
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_POSITION' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
@@ -74,6 +74,6 @@
   </mat-table>
 </div>
   <h3 class="p-1 px-5" class="nd-h3" *ngIf="dataSource.data.length === 0">
-    No records found
+    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}
   </h3>
 </div>

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ErrorType } from '../kpit-component/models/error-config.model';
 import { AbstractControl, FormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService } from './error-handling.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ErrorHandlingService', () => {
   let service: ErrorHandlingService;
@@ -20,6 +21,7 @@ describe('ErrorHandlingService', () => {
     });
     const routerStub = () => ({ navigate: (array, object) => ({}) });
     TestBed.configureTestingModule({
+      imports:[TranslateModule.forRoot()],
       providers: [
         ErrorHandlingService,
         { provide: SnackBarService, useFactory: snackBarServiceStub },
@@ -102,7 +104,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Cannot be left blank');
+    expect(result.getErrorMsg).toBe('COMMON.CANNOT_BE_LEFT_BLANK');
   });
 
   it('should return combined error message for minlength and maxlength', () => {
@@ -147,7 +149,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Password mismatch');
+    expect(result.getErrorMsg).toBe('COMMON.PASSWORD_MISMATCH');
   });
 
   it('should return "Invalid email" error message', () => {
@@ -156,7 +158,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Invalid email');
+    expect(result.getErrorMsg).toBe('COMMON.INVALID_EMAIL');
   });
 
   it('should return "Username requirements not matching" error message', () => {
@@ -165,7 +167,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Username requirements not matching');
+    expect(result.getErrorMsg).toBe('COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING');
   });
 
   it('should return "Password requirements not matching" error message', () => {
@@ -183,7 +185,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters, numbers, spaces & "-"');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_NUMBERS_SAPCES_DASH');
   });
 
   it('should return empty error message when no pattern error', () => {
@@ -201,7 +203,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters, numbers & spaces');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_NUMBERS_SAPCES');
   });
 
   it('should return "only "+", numbers & spaces" error message', () => {
@@ -210,7 +212,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only "+", numbers & spaces');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_PLUS_NUMBERS_SPACES');
   });
 
   it('should return "only letters, special letters & \\"-\\"" error message', () => {
@@ -219,7 +221,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters, special letters & "-"');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_SPECIAL_LETTERS_DASH');
   });
 
   it('should return "only letters, special letters & spaces" error message', () => {
@@ -228,7 +230,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters, special letters & spaces');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_SPECIAL_LETTERS_SAPCES');
   });
 
   it('should return "only numbers & \\".\\"" error message', () => {
@@ -237,7 +239,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only numbers & "."');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_NUMBERS_AND_DOT');
   });
 
   it('should return "only letters & numbers" error message', () => {
@@ -246,7 +248,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters & numbers');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_AND_NUMBERS');
   });
 
   it('should return "Email validation failed" error message', () => {
@@ -273,7 +275,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must starts & ends with Alphabets and Space are allowed');
+    expect(result.getErrorMsg).toBe('COMMON.MUST_START_END_WITH_ALPHABETS_AND_SAPCE_ARE_ALLOWED');
   });
 
   it('should return "Alphanumeric and Underscore are allowed" error message', () => {
@@ -282,7 +284,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Alphanumeric and Underscore are allowed');
+    expect(result.getErrorMsg).toBe('COMMON.ALPHANUMERIC_AND_UNDERSCORE_ARE_ALLOWED');
   });
 
 
@@ -301,7 +303,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters are allowed');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_ARE_ALLOWED');
   });
 
   it('should return "only letters are allowed" error message (alphaPattern2)', () => {
@@ -310,7 +312,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('only letters are allowed');
+    expect(result.getErrorMsg).toBe('COMMON.ONLY_LETTERS_ARE_ALLOWED');
   });
 
   it('should return "Must starts & ends with Alphabets,Space are allowed" error message', () => {
@@ -319,7 +321,7 @@ describe('ErrorHandlingService', () => {
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('Must starts & ends with Alphabets,Space are allowed');
+    expect(result.getErrorMsg).toBe('COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED');
   });
 
 });

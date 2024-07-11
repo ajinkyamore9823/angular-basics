@@ -246,7 +246,9 @@
     }
 
     .new-data {
-      opacity: 0.8
+      opacity: 0.8;
+      padding-top: 2px;
+      margin-right: 5px;
     }
   
     .reset-btn {
@@ -267,4 +269,10 @@
       height: 38px;
       margin-left: 5px;
     }
+  }
+
+  .center-align-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }

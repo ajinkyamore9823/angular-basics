@@ -5,11 +5,25 @@ import { NgxSpinnerModule } from "ngx-spinner";
 import { FormsModule } from '@angular/forms';
 import { LoginCheckPopupComponent } from './auth-screens/login-check-popup/login-check-popup.component';
 import { LoginSsoServiceService } from './authentication/login-sso-service.service';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [LoginCheckPopupComponent],
   providers: [], // check if required
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     AuthScreensModule,
     NgOtpInputModule,
     NgxSpinnerModule,

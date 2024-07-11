@@ -1,6 +1,6 @@
 <base-layout
-  pageTitle="Programs"
-  breadcrumb="New Program >  Basic information"
+  pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAMS' | translate}}"
+  breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.NEW_PROGRAM' | translate}} >  {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.BASIC_INFORMATION' | translate}}"
 >
   <div
     class="container-fluid program-create-section py-4 px-5 cf"
@@ -21,9 +21,9 @@
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="program_name">Program Name <span class="astriks-color">*</span>: </label>
+                  <label for="program_name">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_NAME' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
-                    placeholder="Enter Program Name"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ENTER_PROGRAM_NAME' | translate}}"
                     id="program_name"
                     formControlName="programName"
                     class="form-control"
@@ -34,13 +34,13 @@
                   <mat-error
                     *ngIf="firstFormGroup.controls['programName'].hasError('minlength') || firstFormGroup.controls['programName'].hasError('maxlength')"
                     class="error-message">
-                    Program Name must be between 3 and 30 characters.
+                    {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_NAME_MUST_BE_BETWEEN' | translate}}
                   </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="email">Contact Person Email <span class="astriks-color">*</span>: </label>
+                  <label for="email">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CONTACT_PERSON_MAIL' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
                     placeholder="help@mycompany.com"
                     id="email"
@@ -54,9 +54,9 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="description">Description <span class="astriks-color">*</span>: </label>
+                  <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION' | translate}} <span class="astriks-color">*</span>: </label>
                   <textarea
-                    placeholder="Add Description"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ADD_DESCRIPTION' | translate}}"
                     id="description"
                     formControlName="description"
                     class="form-control"
@@ -67,15 +67,15 @@
                   </textarea>
                   <mat-error *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')"
                   class="error-message">
-                   Description must be between 3 and 500 characters.                  
+                   {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION_MUST_BE_BETWEEN' | translate}}                
                  </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="locals">Program documentation URL <span class="astriks-color">*</span>: </label>
+                  <label for="locals">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_DUCUMENTATION_URL' | translate}} <span class="astriks-color">*</span>: </label>
                   <input
-                    placeholder="Select Locals"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SELECT_LOCALS' | translate}}"
                     id="locals"
                     formControlName="locals"
                     class="form-control"

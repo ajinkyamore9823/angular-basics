@@ -6,7 +6,7 @@
       <mat-header-cell *matHeaderCellDef>
         <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
           [ngClass]="column === 'NAME' ? 'first-header' : ''">
-          {{ column | uppercase }}
+          {{ column | translate | uppercase }}
         </div>
 
         <img class="pl-10"  (click)="sort(column)" src="assets/img/sort.svg" />
@@ -75,7 +75,7 @@
                 class="status-icon failed" />
             </div>
             <div class="status-text">
-              {{ element[column] }}
+              {{ element[column]  | translate}}
             </div>
           </div>
         </ng-container>
@@ -83,7 +83,7 @@
         <ng-template #otherColumns>
 
 
-          <div>{{ element[column] }}</div>
+          <div>{{ element[column] | translate}}</div>
         </ng-template>
       </mat-cell>
 
@@ -123,7 +123,7 @@
 
           <table mat-table [dataSource]="element?.children2" multiTemplateDataRows class="mat-elevation-z8">
             <ng-container matColumnDef="{{column}}" *ngFor="let column of innerDisplayedColumns2">
-              <th mat-header-cell *matHeaderCellDef> {{column}} </th>
+              <th mat-header-cell *matHeaderCellDef> {{column | translate}} </th>
               <td class="td-cell"  mat-cell *matCellDef="let element">
                 <div class="name">
 
@@ -186,7 +186,7 @@
                       <ng-container *ngFor="let innerColumn of innerDisplayedColumns" matColumnDef="{{innerColumn}}">
                         <mat-header-cell 
                           *matHeaderCellDef mat-sort-header>
-                          {{innerColumn}}
+                          {{innerColumn | translate}}
                         </mat-header-cell>
                         <mat-cell 
                           *matCellDef="let element">

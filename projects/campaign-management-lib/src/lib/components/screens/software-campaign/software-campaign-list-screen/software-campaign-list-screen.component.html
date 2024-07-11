@@ -1,4 +1,4 @@
-<base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT'| translate}}" [breadcrumb]="breadcrumb | translate">
   <div class="container-fluid py-4 px-4 container-fluid-wrapper">
     <tabs-content-area [mainContentOptions]="mainContentOptions" id="setMrgnRgt">
 
@@ -9,7 +9,7 @@
             <div>
               <div class="tab-wrapper-inner">
                 <div class="search-wrapper mt-3">
-                  <input class="search-input" placeholder="Search" type="search" [ngModel]="packageSearchModel"
+                  <input class="search-input" placeholder="{{ 'COMMON.SEARCH' | translate }}" type="search" [ngModel]="packageSearchModel"
                     (ngModelChange)="updateSearchModel($event,'package')">
                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                 </div>
@@ -17,7 +17,7 @@
                   [forSoftware]='false' [showSelection]="true">
                 </lib-config-table>
                 <h3 *ngIf="packageDataSource.data.length === 0" class="p-1 px-5 no-records-found">
-                  No records found
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
                 </h3>
                 <div class="row-sb p-3 vcenter pagination-wrapper">
                   <div>
@@ -43,10 +43,10 @@
               <div class="tab-wrapper-inner">
                 <div class="row-sb p-3  vcenter">
                   <div class="total-packages">
-                    Total {{totalPackage}} Campaigns
+                    Total {{totalPackage}} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGNS' | translate}}
                   </div>
                   <div class="search-wrapper mt-3">
-                    <input class="search-input" placeholder="Search" type="search" [ngModel]="campaignSearchModel"
+                    <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SEARCH' | translate}}" type="search" [ngModel]="campaignSearchModel"
                       (ngModelChange)="updateSearchModel($event,'campaign')">
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                   </div>
@@ -60,11 +60,11 @@
                 </lib-config-table>
 
                 <h3 *ngIf="isFetchingData" class="p-1 px-5 no-records-found">
-                  Please wait, currently fetching software campaign list from the server.
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
                 </h3>
                 <h3 *ngIf="!isFetchingData && (!campaignDataSource.data || campaignDataSource.data.length === 0)"
                   class="p-1 px-5 no-records-found">
-                  No records found
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
                 </h3>
 
 
@@ -73,7 +73,7 @@
 
 
                   <div class="page-size-container">
-                    <span class="page-size-title">Row per page</span>
+                    <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ROW_PER_PAGE'| translate}}</span>
                     <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="rows-per-page-dropdown"
                       [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
                       [value]="selectedPageSize">
@@ -84,12 +84,12 @@
                     <button *ngIf="showApproveButton" mat-raised-button
                             class="approve-btn-green-color"
                             (click)="onApproveClick(selectedItems)">
-                      APPROVE
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.APPROVE'|translate}}
                     </button>
                     <button mat-raised-button 
                             class="reject-btn-red-color"
                             (click)="onRejectClick(selectedItems)">
-                      REJECT
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.REJECT'|translate}}
                     </button>
                   </div>
 

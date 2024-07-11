@@ -1,33 +1,32 @@
 <div class="container1">
   <div class="header-text">
-    Triage System
+   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TRIAGE_SYSTEM'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="text">
-    Based on fault information most probable cause is Purge valve 90%
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BASED_ON'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="txt">
-    Additional - Service Action SA456 to be carried out on window lift system
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ADDITIONAL'|translate}}
     <mat-divider class="divider"></mat-divider>
   </div>
   <div class="text-style">
-    Below is workshop availability, please select to create repair order
+    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BELOW_TXT'|translate}}
   </div>
 
 
 
   <div class="second-container">
     <div class="container-vc" >
-      <span  class="ml-15">Workshop</span><br><span  class="ml-41">1</span>
+      <span  class="ml-15">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span  class="ml-41">1</span>
     </div>
     <div class="row-sd">
-      <span class="col-wh" >LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
-        97665</span>
+      <span class="col-wh" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LA_FLEET'|translate}}</span>
     </div>
     <div  class="third-container">
-      <span class="col-wh" >Monday 8th Jan <br />
-        Parts to be delivered</span>
+      <span class="col-wh" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MONDAY'|translate}} <br />
+        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_DELIVEF'|translate}}</span>
     </div>
     <div class="fourth-container">
       <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
@@ -35,15 +34,15 @@
   </div>
   <div class="second-container">
     <div class="row-vb" >
-      <span class="ml-15" >Workshop</span><br><span  class="ml-41">2</span>
+      <span class="ml-15" >{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.WORKSHOP'|translate}}</span><br><span  class="ml-41">2</span>
 
     </div>
     <div class="row-sa">
-      <span  class="col-wh">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
+      <span  class="col-wh">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.JOES'|translate}}
       </span>
     </div>
     <div class="third-container">
-      <span class="col-wh">Friday 5th Jan <br />Parts available </span>
+      <span class="col-wh">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FRIDAY'|translate}} <br />{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.PARTS_AVAILABLE'|translate}} </span>
     </div>
     <div  class="fourth-container">
       <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
@@ -52,8 +51,8 @@
 
   <div class="row-l">
     <div class="row-b">
-      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button class="ml-10" (click)="onBtnClicked()">Submit</app-button>
+      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
+      <app-button class="ml-10" (click)="onBtnClicked()">{{'COMMON.SUBMIT'|translate}}</app-button>
     </div>
   </div>
 </div>

@@ -10,6 +10,7 @@ import { LocalStorageService } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -18,6 +19,16 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./packages-screen.component.scss'],
 })
 export class PackagesScreenComponent implements OnInit, OnDestroy {
+
+  THANK_YOU = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.THANK_YOU';
+  PACKAGE_VERSION_UPDATED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE_VERSION_UPDATED';
+  PKG_DATE_UPDATED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_DATE_UPDATED';
+  PKG_VERSION_UPDATE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_VERSION_UPDATE';
+  PKG_DATE_FAILED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_DATE_FAILED';
+  DATA_NOT_FOUND = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_NOT_FOUND';
+  NO_DATA = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_DATA';
+  
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
 
@@ -31,7 +42,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     private localStorageService: LocalStorageService,
     private queueService:AccountResourceService,
     private dialog: MatDialog,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private translateService: TranslateService
   ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
@@ -82,51 +94,51 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   isHierarchyDisabled = false;
   packageOptions = [
     {
-      key: "Action",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION",
       value: 'Action',
       selected: true
     },
     {
-      key: "Name",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME",
       value: 'Name',
       selected: true
     },
     {
-      key: "Description",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION",
       value: 'Description',
       selected: true
     },
     {
-      key: "Target Device",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE",
       value: 'Target Device',
       selected: true
     },
     {
-      key: "Status",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS",
       value: 'Status',
       selected: true
     },
     {
-      key: "Effective Date",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE",
       value: 'Effective Date',
       selected: true
     },
     {
-      key: "Uploaded Info ",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION",
       value: 'Upload Information',
       selected: true
     },
     {
-      key: "Download",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DOWNLOAD",
       value: ' ',
       selected: true
     },
     {
-      key: "Created By",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY",
       value: 'Created By'
     },
     {
-      key: "Action Taken By",
+      key: "SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY",
       value: 'Action Taken By'
     }
   ];
@@ -216,13 +228,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   onAddToCampaignClicked() {
+    const updated_thank_you = this.translateService.instant(this.THANK_YOU);
+
     this.intercom
-      .showToaster(
-        ' ',
-        `Thank you for adding the package for campaign creation.
-         This feature is not available right now,
-         This will be available super soon! Thanks you !`,
-        TOASTER_TYPES.ERROR);
+      .showToaster( ' ', updated_thank_you,TOASTER_TYPES.ERROR);
   }
 
   onExternalLinkClicked(element) {
@@ -319,17 +328,25 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   afterDateSelected(event: any) {
-    let reqJSON = {
+    const updated_package_version_updated = this.translateService.instant(this.PACKAGE_VERSION_UPDATED);
+    const updated_pkg_date_updated = this.translateService.instant(this.PKG_DATE_UPDATED);
+    const updated_pkg_version_update = this.translateService.instant(this.PKG_VERSION_UPDATE);
+    const updated_pkg_date_failed= this.translateService.instant(this.PKG_DATE_FAILED);
+
+    console.log(event);
+    console.log(this.selectedRow);
+    let payload = {
       "activationTime": event,//event+"T18:12:05.415Z",
       "description": this.selectedRow.Description,
       "packageVersionId": this.selectedRow.Id
     }
-    this.packageService.updatePackageVersionUsingPUT(reqJSON).subscribe(data => {
-      this.intercom.showToaster('Packge Version Updated', `The package activation date updated successfully`, TOASTER_TYPES.SUCCESS);
+    this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data => {
+      console.log("Updated date for : " + payload.packageVersionId);
+      this.intercom.showToaster(updated_package_version_updated, updated_pkg_date_updated, TOASTER_TYPES.SUCCESS);
       this.show = 0;
       this.getPackagesData();
     }, error => {
-      this.intercom.showToaster('Packge Version Update', `The package activation date update failed`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_pkg_version_update, updated_pkg_date_failed, TOASTER_TYPES.ERROR);
     });
   }
   /*
@@ -352,13 +369,16 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   downloadPackage(file) {
+    const updated_data_not_found= this.translateService.instant(this.DATA_NOT_FOUND);
+    const updated_no_data= this.translateService.instant(this.NO_DATA);
+
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
       const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
       window.open(resp['downloadUrl'], "_blank");
     }, error => {
-      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_data_not_found, updated_no_data, TOASTER_TYPES.ERROR);
     });
   }
   /*
@@ -486,8 +506,8 @@ rejectButtonClick() {
 onApproveClicked(selectedItems: any[]) {
   const dialogRefProcessing = this.dialog.open(PopupComponent, {
     data: {
-      title: 'Please wait while package is approving',
-      description: 'Processing…',
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE',
+      description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
       progressTitle: '',
       showLoading: true,
     },
@@ -509,8 +529,8 @@ onApproveClicked(selectedItems: any[]) {
       dialogRefProcessing.close();
       const dialogRefSuccess = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Success',
-          description: 'Package approved successfully!',
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_APPROVED_SUCCESS',
           progressTitle: '',
           showLoading: false,
         },
@@ -526,8 +546,8 @@ onApproveClicked(selectedItems: any[]) {
       dialogRefProcessing.close();
       const dialogRefError = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Error',
-          description: 'Error occurred while approving package versions.',
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_APPROVE_PKG',
           progressTitle: '',
           showLoading: false,
         },
@@ -542,8 +562,8 @@ onApproveClicked(selectedItems: any[]) {
 onRejectClicked(selectedItems: any[]) {
   const dialogRefProcessing = this.dialog.open(PopupComponent, {
     data: {
-      title: 'Please wait while package is rejecting',
-      description: 'Processing…',
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT',
+      description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
       progressTitle: '',
       showLoading: true,
     },
@@ -564,8 +584,8 @@ onRejectClicked(selectedItems: any[]) {
       dialogRefProcessing.close();
       const dialogRefSuccess = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Success',
-          description: 'Package rejected successfully!',
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_REJECTED_SUCCESS',
           progressTitle: '',
           showLoading: false,
         },
@@ -581,8 +601,8 @@ onRejectClicked(selectedItems: any[]) {
       dialogRefProcessing.close();
       const dialogRefError = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Error',
-          description: 'Error occurred while rejecting package versions.',
+          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_REJECT_PKG',
           progressTitle: '',
           showLoading: false,
         },
