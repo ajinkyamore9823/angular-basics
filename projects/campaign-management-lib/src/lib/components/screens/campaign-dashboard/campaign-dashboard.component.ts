@@ -34,8 +34,8 @@ export class CampaignDashboardComponent implements OnInit {
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = [this.SORT_BY_DATE, this.PENDING, this.IN_PROGRESS, this.COMPLETE];
-  pausedsortFilterArray = [this.SORT_BY_DATE, this.PAUSED, this.COMPLETE];
+  sortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PENDING', 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
+  pausedsortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
   activeSortBy: string | null = null;
   pausedSortBy: string | null = null;
   rowData;
@@ -283,7 +283,7 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
   /*
-    // jscpd:ignore-start
+    // jscpd:ignore-start// case 'Failed': key = 'status.failed'; break;
   */
     applyFilters(type: 'active' | 'paused') {
       let campaigns = type === 'active' ? [...this.activeCampaigns] : [...this.pausedCampaigns];
@@ -292,12 +292,12 @@ export class CampaignDashboardComponent implements OnInit {
       if (sortBy) {
         let key = '';
         switch (sortBy) {
-          case 'this.SORT_BY_DATE': key = 'startOn'; break;
-          case 'this.PENDING': key = 'status.pending'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE': key = 'startOn'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.PENDING': key = 'status.pending'; break;
           // case 'Failed': key = 'status.failed'; break;
-          case 'this.IN_PROGRESS': key = 'status.inProgress'; break;
-          case 'this.COMPLETE': key = 'status.complete'; break;
-          case 'this.PAUSED': key = 'status.paused'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS': key = 'status.inProgress'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE': key = 'status.complete'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED': key = 'status.paused'; break;
         }
   
         campaigns.sort((a, b) => {
