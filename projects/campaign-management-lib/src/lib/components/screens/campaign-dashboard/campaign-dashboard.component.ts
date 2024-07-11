@@ -1,16 +1,13 @@
 import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { IntercomService, PaginationComponent } from 'common-lib';
+import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
 import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
-import { CampaignChangeSuccessPopupComponent } from '../../popups/campaign-change-success-popup/campaign-change-success-popup.component';
-import { CampaignChangeErrorPopupComponent } from '../../popups/campaign-change-error-popup/campaign-change-error-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
-import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-campaign-popup.component';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -136,11 +133,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.viewAllbtn = false;
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
-    this.isViewAll = false;
-    
-    // Reset sort options when switching to view all
-    this.activeSortBy = null;
-    this.pausedSortBy = null;
+    this.activeSortBy=this.pausedSortBy=null;
+
     
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
@@ -166,11 +160,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedSelectedPageSize = this.selectedPageSize = 5;
     this.getTableData();
     this.searchTerm = "";
-    this.isViewAll = true;
+    this.activeSortBy=this.pausedSortBy=null;
     
-    // Reset sort options when showing both tables
-    this.activeSortBy = null;
-    this.pausedSortBy = null;
     
     if (!isInitialLoad) {
       this.router.navigate([], {
@@ -376,10 +367,11 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmResume() {
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+        this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            campaignName:this.rowData.campaignName,
-            activeCampaign:true
+            closable:false,
+            title:`Campaign Resumed`,
+            message:`${this.rowData.campaignName} has been successfully added in the Active Campaigns list.`
           },
           backdropClass: "blur-background"
         });
@@ -393,8 +385,13 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openErrorDialog(action: string, isApiError: boolean): void {
-    this.errorDialogRef = this.dialog.open(CampaignChangeErrorPopupComponent, {
-      data: { action, isApiError },
+    const errorMessage = isApiError ? `An error occurred while trying to ${action.toLowerCase()} the ${this.rowData.campaignName}, Please try again later.`:`${this.rowData.campaignName} could not be ${action.toLowerCase()}d. Please try again later.`;
+    this.errorDialogRef = this.dialog.open(ErrorPopup, {
+      data:{
+        closable:false,
+        title:`Error`,
+        message:errorMessage
+      },
       backdropClass: "blur-background"
     });
     this.closePopup(this.errorDialogRef);
@@ -419,14 +416,13 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onConfirmPause() {
-    // this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        // this.openPausedSuccessPopup(this.rowData.campaignName, this.PAUSED);
-        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+        this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            campaignName:this.rowData.campaignName,
-            activeCampaign:false
+            closable:false,
+            title:`Campaign Paused`,
+            message:`${this.rowData.campaignName} has been successfully added in the Paused Campaigns list.`
           },
           backdropClass: "blur-background"
         });
@@ -512,7 +508,6 @@ export class CampaignDashboardComponent implements OnInit {
       this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
         .subscribe(
           (response) => {
-            console.log("campaignApprovalReqDTO.campaignIds - "+campaignApprovalReqDTO.campaignIds);
             this.approveConfirmationDialogRef.close();
             this.openApproveSuccessPopup(this.selectedAlert);
             setTimeout(() => {
@@ -555,10 +550,11 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openApproveSuccessPopup(alert): void {
-    this.approveSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+    this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        alert,
-        isApprovalPopup:true
+        closable:false,
+        title:`Campaign Added`,
+        message:`${alert?.displayMessage} has been successfully added in Active Campaigns list..`
       },
       backdropClass: "blur-background"
     });
@@ -566,10 +562,11 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openRejectSuccessPopup(alert): void {
-    this.rejectSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+    this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        alert,
-        isApprovalPopup:false
+        closable:false,
+        title:`Campaign Rejected`,
+        message:`${alert?.displayMessage} has been successfully rejected from Alerts & Notifications.`
       },
       backdropClass: "blur-background"
     });
