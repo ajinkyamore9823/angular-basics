@@ -11,6 +11,7 @@ import { FileUploadRequestResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { SoftwareComponentListComponent } from './software-component-list.component';
 import { Subscription } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('SoftwareComponentListComponent', () => {
   let component: SoftwareComponentListComponent;
@@ -44,7 +45,7 @@ describe('SoftwareComponentListComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [HttpClientTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SoftwareComponentListComponent],
       providers: [

@@ -990,9 +990,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.searchDevices();
   }
   afterSelectingOperationalStatus(event) {
-    // event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
-    // this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
-    // this.selectedOperationalStatus = event.status;
     this.currentSelectedFilter = 'operation';
 
     let updatedStatus = this.translateService.instant(event.status);

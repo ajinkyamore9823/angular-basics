@@ -13,6 +13,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { ViewDeviceMonitorScreenComponent } from './view-device-monitor-screen.component';
 import { Subscription } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 describe('ViewDeviceMonitorScreenComponent', () => {
@@ -89,6 +90,7 @@ describe('ViewDeviceMonitorScreenComponent', () => {
     const routerStub = () => ({});
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [ViewDeviceMonitorScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
