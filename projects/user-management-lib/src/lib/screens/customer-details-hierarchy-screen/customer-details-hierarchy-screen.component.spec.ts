@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CustomerDetailsHierarchyScreenComponent } from './customer-details-hierarchy-screen.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CustomerDetailsHierarchyScreenComponent', () => {
   let component: CustomerDetailsHierarchyScreenComponent;
@@ -9,6 +10,7 @@ describe('CustomerDetailsHierarchyScreenComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [CustomerDetailsHierarchyScreenComponent]
     });
     fixture = TestBed.createComponent(CustomerDetailsHierarchyScreenComponent);

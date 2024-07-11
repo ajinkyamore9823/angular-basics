@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NewPackagesScreenComponent } from './new-packages-screen.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;

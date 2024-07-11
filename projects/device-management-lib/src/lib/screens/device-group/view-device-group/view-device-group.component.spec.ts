@@ -18,6 +18,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { HttpClient } from '@angular/common/http';
 import { Subscription } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ViewDeviceGroupComponent', () => {
   let component: ViewDeviceGroupComponent;
@@ -76,7 +77,7 @@ describe('ViewDeviceGroupComponent', () => {
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,RouterTestingModule,HttpClientTestingModule, HttpClientModule],
+      imports: [FormsModule,RouterTestingModule,HttpClientTestingModule, HttpClientModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ViewDeviceGroupComponent],
       providers: [
@@ -483,7 +484,7 @@ describe('ViewDeviceGroupComponent', () => {
   });
 
   it('should set activeSlide and call loadMap when afterTabSelected is called', fakeAsync(() => {
-    const tab = 'Group Details';
+    const tab = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_DETAILS';
 
     // Mock the loadMap method
     spyOn(component, 'loadMap');
