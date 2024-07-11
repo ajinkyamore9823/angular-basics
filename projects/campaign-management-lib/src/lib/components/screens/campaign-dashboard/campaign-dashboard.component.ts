@@ -11,6 +11,7 @@ import { CampaignChangeSuccessPopupComponent } from '../../popups/campaign-chang
 import { CampaignChangeErrorPopupComponent } from '../../popups/campaign-change-error-popup/campaign-change-error-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
 import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-campaign-popup.component';
+import { MatSelect } from '@angular/material/select';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -29,6 +30,9 @@ export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any;
+  @ViewChild('activeSelect') activeSelect: MatSelect;
+  @ViewChild('pausedSelect') pausedSelect: MatSelect;
+
   resumeConfirmationDialogRef: MatDialogRef<any>;
   errorDialogRef: MatDialogRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
@@ -328,9 +332,11 @@ export class CampaignDashboardComponent implements OnInit {
       if (type === 'active') {
         this.activeSortBy = null;
         this.filteredActiveCampaigns = [...this.activeCampaigns];
+        this.activeSelect.close();
       } else {
         this.pausedSortBy = null;
         this.filteredPausedCampaigns = [...this.pausedCampaigns];
+        this.pausedSelect.close();
       }
       this.isResetActive = true;
       this.applyFilters(type);
