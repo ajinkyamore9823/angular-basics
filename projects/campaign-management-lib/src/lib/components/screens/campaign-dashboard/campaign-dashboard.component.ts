@@ -1,16 +1,13 @@
 import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { IntercomService, PaginationComponent } from 'common-lib';
+import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
 import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
-import { CampaignChangeSuccessPopupComponent } from '../../popups/campaign-change-success-popup/campaign-change-success-popup.component';
-import { CampaignChangeErrorPopupComponent } from '../../popups/campaign-change-error-popup/campaign-change-error-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
-import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-campaign-popup.component';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -34,10 +31,10 @@ export class CampaignDashboardComponent implements OnInit {
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = [this.SORT_BY_DATE, this.PENDING, this.FAILED, this.IN_PROGRESS, this.COMPLETE];
-  pausedsortFilterArray = [this.SORT_BY_DATE, this.FAILED, this.PAUSED, this.COMPLETE];
-  activeSortBy = '';
-  pausedSortBy = '';
+  sortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PENDING', 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
+  pausedsortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
+  activeSortBy: string | null = null;
+  pausedSortBy: string | null = null;
   rowData;
   selectedItem: any;
   successMessage: string;
@@ -51,6 +48,8 @@ export class CampaignDashboardComponent implements OnInit {
   viewAllbtn=true;
   showActiveCampaign=true;
   showPausedCampaign=true;
+  isResetActive = true;
+  isViewAll: boolean = true;
   currentView: 'dashboard' | 'active' | 'paused' = 'dashboard';
   activeCampaigns = [];
   pausedCampaigns = [];
@@ -128,6 +127,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.viewAllbtn = false;
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
+    this.activeSortBy=this.pausedSortBy=null;
+
     
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
@@ -153,6 +154,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.pausedSelectedPageSize = this.selectedPageSize = 5;
     this.getTableData();
     this.searchTerm = "";
+    this.activeSortBy=this.pausedSortBy=null;
+    
     
     if (!isInitialLoad) {
       this.router.navigate([], {
@@ -175,8 +178,8 @@ export class CampaignDashboardComponent implements OnInit {
       this.activeCampaigns = [...res];
       this.filteredActiveCampaigns = this.activeCampaigns;
       if (this.activeCampaigns) {
-        this.selectedPageSize = pageSize;
-        this.activePaginatedRows = PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize)
+        this.selectedPageSize = this.viewAllbtn ? this.selectedPageSize:this.activeCampaigns.length;
+        this.activePaginatedRows =  PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize);
         this.PAGES = this.activePaginatedRows.length;
         this.CURR_PAGE = 1;
       }
@@ -189,8 +192,8 @@ export class CampaignDashboardComponent implements OnInit {
       this.pausedCampaigns = [...res];
       this.filteredPausedCampaigns=this.pausedCampaigns;
       if (this.pausedCampaigns) {
-        this.pausedSelectedPageSize = pageSize;
-        this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize)
+        this.pausedSelectedPageSize = this.viewAllbtn ? this.pausedSelectedPageSize:this.pausedCampaigns.length;
+        this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize);
         this.P_PAGES = this.pausedPaginatedRows.length;
         this.P_CURR_PAGE = 1;
       }
@@ -265,87 +268,70 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
   /*
-    // jscpd:ignore-start
+    // jscpd:ignore-start// case 'Failed': key = 'status.failed'; break;
   */
-  filterClickHandle(e) {
-    this.activeSortBy = e;
-    let key = '';
-
-    if (this.activeSortBy === this.SORT_BY_DATE) {
-      key = 'startOn';
-    } else if (this.activeSortBy ===  this.PENDING) {
-      key = 'status.pending';
-    } else if (this.activeSortBy === this.FAILED) {
-      key = 'status.failed';
-    } else if (this.activeSortBy === this.IN_PROGRESS) {
-      key = 'status.inProgress';
-    } else if (this.activeSortBy === this.COMPLETE) {
-      key = 'status.complete';
-    }
-
-
-    let sortArr = [...this.activeCampaigns];
-
-    if (key) {
-      sortArr.sort((a, b) => {
-        let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
-        let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-
-        if (typeof valueA === 'string') {
-          valueA = new Date(valueA).getTime();
+    applyFilters(type: 'active' | 'paused') {
+      let campaigns = type === 'active' ? [...this.activeCampaigns] : [...this.pausedCampaigns];
+      let sortBy = type === 'active' ? this.activeSortBy : this.pausedSortBy;
+  
+      if (sortBy) {
+        let key = '';
+        switch (sortBy) {
+          case 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE': key = 'startOn'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.PENDING': key = 'status.pending'; break;
+          // case 'Failed': key = 'status.failed'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS': key = 'status.inProgress'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE': key = 'status.complete'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED': key = 'status.paused'; break;
         }
-        if (typeof valueB === 'string') {
-          valueB = new Date(valueB).getTime();
-        }
-
-        return valueA - valueB;
-      });
+  
+        campaigns.sort((a, b) => {
+          let valueA = key === 'startOn' ? new Date(a[key]).getTime() : key.split('.').reduce((obj, prop) => obj[prop], a);
+          let valueB = key === 'startOn' ? new Date(b[key]).getTime() : key.split('.').reduce((obj, prop) => obj[prop], b);
+          return valueA - valueB; // Ascending order
+        });
+      } else if (this.isResetActive) {
+        // If reset is active, sort by date in descending order
+        campaigns.sort((a, b) => new Date(b.startOn).getTime() - new Date(a.startOn).getTime());
+      }
+  
+      // Update paginated rows
+      if (type === 'active') {
+        this.filteredActiveCampaigns = campaigns;
+        this.activePaginatedRows = PaginationComponent.processPages(campaigns, this.PAGES, this.selectedPageSize);
+        this.PAGES = this.activePaginatedRows.length;
+        this.CURR_PAGE = 1;
+      } else {
+        this.filteredPausedCampaigns = campaigns;
+        this.pausedPaginatedRows = PaginationComponent.processPages(campaigns, this.P_PAGES, this.pausedSelectedPageSize);
+        this.P_PAGES = this.pausedPaginatedRows.length;
+        this.P_CURR_PAGE = 1;
+      }
     }
-
-    this.activePaginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
-    this.PAGES = this.activePaginatedRows.length;
-    this.CURR_PAGE = 1;
-  }
-  /*
-    // jscpd:ignore-end
-  */
-  pausedFilterClickHandle(e) { 
-    this.pausedSortBy = e;
-    let key = '';
-
-    if (this.pausedSortBy === this.SORT_BY_DATE) {
-      key = 'startOn';
-    } else if (this.pausedSortBy === this.FAILED) {
-      key = 'status.failed';
-    } else if (this.pausedSortBy === this.PAUSED) {
-      key = 'status.paused';
-    } else if (this.pausedSortBy === this.COMPLETE) {
-      key = 'status.complete';
+  
+    resetFilter(type: 'active' | 'paused') {
+      if (type === 'active') {
+        this.activeSortBy = null;
+        this.filteredActiveCampaigns = [...this.activeCampaigns];
+      } else {
+        this.pausedSortBy = null;
+        this.filteredPausedCampaigns = [...this.pausedCampaigns];
+      }
+      this.isResetActive = true;
+      this.applyFilters(type);
     }
-
-    let sortArr = [...this.pausedCampaigns];
-
-    if (key) {
-      sortArr.sort((a, b) => {
-        let valueA = key.split('.').reduce((obj, prop) => obj[prop], a);
-        let valueB = key.split('.').reduce((obj, prop) => obj[prop], b);
-
-        if (typeof valueA === 'string') {
-          valueA = new Date(valueA).getTime();
-        }
-        if (typeof valueB === 'string') {
-          valueB = new Date(valueB).getTime();
-        }
-
-        return valueA - valueB;
-      });
+  
+    filterClickHandle(e) {
+      this.activeSortBy = e;
+      this.isResetActive = false;
+      this.applyFilters('active');
     }
-
-    this.pausedPaginatedRows = PaginationComponent.processPages(sortArr, this.P_PAGES, this.pausedSelectedPageSize);
-    this.P_PAGES = this.pausedPaginatedRows.length;
-    this.P_CURR_PAGE = 1;
-  }
-
+  
+    pausedFilterClickHandle(e) { 
+      this.pausedSortBy = e;
+      this.isResetActive = false;
+      this.applyFilters('paused');
+    }
   afterActivePageSelected(page : any) {
     this.CURR_PAGE = page;
   }
@@ -375,10 +361,11 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmResume() {
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+        this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            campaignName:this.rowData.campaignName,
-            activeCampaign:true
+            closable:false,
+            title:`Campaign Resumed`,
+            message:`${this.rowData.campaignName} has been successfully added in the Active Campaigns list.`
           },
           backdropClass: "blur-background"
         });
@@ -392,8 +379,13 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openErrorDialog(action: string, isApiError: boolean): void {
-    this.errorDialogRef = this.dialog.open(CampaignChangeErrorPopupComponent, {
-      data: { action, isApiError },
+    const errorMessage = isApiError ? `An error occurred while trying to ${action.toLowerCase()} the ${this.rowData.campaignName}, Please try again later.`:`${this.rowData.campaignName} could not be ${action.toLowerCase()}d. Please try again later.`;
+    this.errorDialogRef = this.dialog.open(ErrorPopup, {
+      data:{
+        closable:false,
+        title:`Error`,
+        message:errorMessage
+      },
       backdropClass: "blur-background"
     });
     this.closePopup(this.errorDialogRef);
@@ -418,14 +410,13 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   onConfirmPause() {
-    // this.pauseConfirmationDialogRef.close();
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
-        // this.openPausedSuccessPopup(this.rowData.campaignName, this.PAUSED);
-        this.successPopupDialogRef = this.dialog.open(CampaignChangeSuccessPopupComponent, {
+        this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            campaignName:this.rowData.campaignName,
-            activeCampaign:false
+            closable:false,
+            title:`Campaign Paused`,
+            message:`${this.rowData.campaignName} has been successfully added in the Paused Campaigns list.`
           },
           backdropClass: "blur-background"
         });
@@ -511,7 +502,6 @@ export class CampaignDashboardComponent implements OnInit {
       this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
         .subscribe(
           (response) => {
-            console.log("campaignApprovalReqDTO.campaignIds - "+campaignApprovalReqDTO.campaignIds);
             this.approveConfirmationDialogRef.close();
             this.openApproveSuccessPopup(this.selectedAlert);
             setTimeout(() => {
@@ -554,10 +544,11 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openApproveSuccessPopup(alert): void {
-    this.approveSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+    this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        alert,
-        isApprovalPopup:true
+        closable:false,
+        title:`Campaign Added`,
+        message:`${alert?.displayMessage} has been successfully added in Active Campaigns list..`
       },
       backdropClass: "blur-background"
     });
@@ -565,10 +556,11 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openRejectSuccessPopup(alert): void {
-    this.rejectSuccessPopupDialogRef = this.dialog.open(NewCampaignPopupComponent, {
+    this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        alert,
-        isApprovalPopup:false
+        closable:false,
+        title:`Campaign Rejected`,
+        message:`${alert?.displayMessage} has been successfully rejected from Alerts & Notifications.`
       },
       backdropClass: "blur-background"
     });

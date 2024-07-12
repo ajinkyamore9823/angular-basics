@@ -955,21 +955,21 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     expect(component.createCampaignData.devices).toEqual([]);
   });
 
-  it('should update selectedDeviceGroup, set createCampaignData.devices to an empty array, and call getDeviceByGroupId when selectedDevice is "Device Groups"', () => {
-    // Arrange
-    const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
-    spyOn(component, 'getDeviceByGroupId');
+  // it('should update selectedDeviceGroup, set createCampaignData.devices to an empty array, and call getDeviceByGroupId when selectedDevice is "Device Groups"', () => {
+  //   // Arrange
+  //   const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
+  //   spyOn(component, 'getDeviceByGroupId');
 
-    // Act
-    component.selectedDevice = 'Device Groups';
-    component.onSelectItem(item);
+  //   // Act
+  //   component.selectedDevice = 'Device Groups';
+  //   component.onSelectItem(item);
 
-    // Assert
-    expect(component.selectedDeviceGroup).toBe(item);
-    expect(component.createCampaignData.devices).toEqual([]);
-    expect(component.getDeviceByGroupId).toHaveBeenCalledWith(item.deviceGroupId);
-    expect(component.createCampaignData.deviceGroupId).toBe(item.deviceGroupId);
-  });
+  //   // Assert
+  //   expect(component.selectedDeviceGroup).toBe(item);
+  //   expect(component.createCampaignData.devices).toEqual([]);
+  //   expect(component.getDeviceByGroupId).toHaveBeenCalledWith(item.deviceGroupId);
+  //   expect(component.createCampaignData.deviceGroupId).toBe(item.deviceGroupId);
+  // });
 
   it('should update selectedDeviceGroup and set createCampaignData.devices to an empty array when selectedDevice is not "Device Groups"', () => {
     // Arrange

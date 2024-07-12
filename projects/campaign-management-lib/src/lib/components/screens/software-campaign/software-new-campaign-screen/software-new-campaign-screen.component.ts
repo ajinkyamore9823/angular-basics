@@ -30,6 +30,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   PACKAGE_ERROR_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR_DESC';
   SELECT_DEVICE_TYPE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE';
   SELECT_DEVICE_TYPE_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE_DESC';
+  DEVICE_GROUPS = 'COMMON.DEVICE_GROUPS'
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -637,7 +638,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
   afterSelectingDevice(event) {
     this.selectedDevice = event.device;
-    if (event.device !== 'Device Groups') {
+    if (event.device !== 'COMMON.DEVICE_GROUPS') {
       this.selectedDeviceOption = event.device;
       this.createCampaignData.deviceGroupId = null;
       this.devices = [];
@@ -1585,7 +1586,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   }
   onSelectItem(item) {
     this.selectedDeviceGroup = item;
-    if (this.selectedDevice === 'Device Groups') {
+    if (this.selectedDevice === this.DEVICE_GROUPS) {
       this.createCampaignData.devices = [];
       this.getDeviceByGroupId(item.deviceGroupId);
       this.createCampaignData.deviceGroupId = item.deviceGroupId;

@@ -1,0 +1,21 @@
+<div mat-dialog-content class="resolution-popup-class">
+    <div>
+        <div class="popup-container" *ngIf="data.closable">
+            <div class="close-btn" (click)="onClose()">
+              <img src="assets/img/delete.svg" alt="Cancel Icon" class="img-class"
+                />
+            </div>
+          </div>
+        <div class="popup-heading">
+            <div>
+                <img src="assets/img/Cross.png" alt="">
+            </div>
+            <div class="popup-title mt-30">
+                {{data.title}}
+            </div>
+            <div class="popup-message">
+                {{data.message}}
+            </div>
+        </div>
+    </div>
+</div>

@@ -105,26 +105,32 @@ export class RootCertificateComponent implements OnInit {
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
-      this.filterStates.sort(function(a, b){
-        if(a.stateName < b.stateName) { return -1; }
-        if(a.stateName > b.stateName) { return 1; }
-        return 0;
-    })
+    //   this.filterStates.sort(function(a, b){
+    //     if(a.stateName < b.stateName) { return -1; }
+    //     if(a.stateName > b.stateName) { return 1; }
+    //     return 0;
+    // })
     });
   }
 
   getCitiesOfSelectedState() {
     this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
-      this.cities = resp;
-      this.filterCities = resp;
+      if(resp){
+        this.cities = resp;
+        this.filterCities = resp;
+      } else {
+        this.cities = [];
+        this.filterCities = [];
+      }
+    
       
     });
     
   }
 
   filterAllCountries(event) {
-    this.countries = this.filterCountries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
+    this.countries = this.filterCountries.filter((ele: any) => ele?.countryName.toLowerCase().includes(event.toLowerCase()));
   }
 
   filterAllStates(event) {

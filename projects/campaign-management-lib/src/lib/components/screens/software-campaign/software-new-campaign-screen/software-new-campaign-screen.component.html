@@ -104,7 +104,7 @@
                     </app-dropdown>
                   </div>
                   <div class="device-tab-left-colmn-2">
-                    <div *ngIf="selectedDevice === 'Devices'" class="p-3 dropdown-section-border">
+                    <div *ngIf="selectedDevice === DEVICES" class="p-3 dropdown-section-border">
                       <div class="dropdown-section-label">
                         {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_TYPE' | translate}}
                       </div>
@@ -135,7 +135,7 @@
 
                      </app-select-search> -->
                     </div>
-                    <div *ngIf="selectedDevice === 'Devices'">
+                    <div *ngIf="selectedDevice === DEVICES">
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
                           {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONNECTION_STATUS' | translate}}
@@ -147,45 +147,7 @@
                           [options]="conectionStatuses" [key]="'status'"
                           (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
                         </app-dropdown>
-                        <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="radio">
-                                                    <div>
-                                                        <input [(ngModel)]="selectedConnectionStatus"
-                                                            (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
-                                                            (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
-                                                            [value]="one" type="radio" name="flexRadioDefault"
-                                                            [id]="one" class="radio__input">
-                                                        <label [for]="one" class="radio__label">{{one}}</label>
-                                                    </div>
-                                                    <br>
-                                                </div> -->
-                        <!-- <mat-radio-group
-  aria-labelledby="example-radio-group-label"
-  class="example-radio-group"
-  [(ngModel)]="selectedConnectionStatus">
-  <mat-radio-button *ngFor="let ConnectionStatus of ['Connected', 'Disconnected']" [value]="ConnectionStatus" (change)="conStateChange('selectedConnectionStatus', $event)">
-    <label [for]="ConnectionStatus"> {{ConnectionStatus}} </label>
-  </mat-radio-button>
-  </mat-radio-group> -->
-                        <!-- <div *ngFor="let one of ['Connected', 'Offline']" class="form-check">
-                                                    <input class="form-check-input"
-                                                        [(ngModel)]="selectedConnectionStatus"
-                                                        (click)="clickedRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
-                                                        (change)="changeRadioButton(selectedConnectionStatus,'selectedConnectionStatus')"
-                                                        [value]="one" type="radio" name="flexRadioDefault"
-                                                        id="flexRadioDefault1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        {{one}}
-                                                    </label>
-                                                </div> -->
-
-                        <!-- <mat-radio-group [(ngModel)]="selectedConnectionStatus"
-                                                    aria-label="Select an option">
-                                                    <mat-radio-button *ngFor="let one of ['Connected', 'Offline']"
-                                                         [value]="one">
-                                                        {{one}}
-                                                    </mat-radio-button>
-
-                                                </mat-radio-group> -->
+                        
                       </div>
                       <div class="p-3 dropdown-section-border">
                         <div class="dropdown-section-label">
@@ -368,10 +330,10 @@
                                             </div> -->
                     </div>
                   </div>
-                  <div *ngIf="selectedDevice !== 'Device Groups'" class="p-3 reset-btn">
+                  <div *ngIf="selectedDevice !== DEVICE_GROUPS" class="p-3 reset-btn">
                     <app-button (click)="resetFilter()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.RESET' | translate}}</app-button>
                   </div>
-                  <div *ngIf="selectedDevice === 'Device Groups' && listOptions.list.length > 0"
+                  <div *ngIf="selectedDevice === DEVICE_GROUPS && listOptions.list.length > 0"
                     class="device-tab-bg">
                     <div>
                       <lib-config-listing-sidebar [listOptions]="listOptions">
@@ -406,7 +368,7 @@
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">Filter</button> -->
                   </div>
                   <div class="example-container" [class.example-is-mobile]="true">
-                    <div *ngIf="selectedDevice === 'Device Groups'" class="col-md-12 img-wrapper">
+                    <div *ngIf="selectedDevice === DEVICE_GROUPS" class="col-md-12 img-wrapper">
                       <div class="col-md-6 mr-3 no-device-found">
                         {{ devicesFound }} {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICES_FOUND' | translate}}
                       </div>
@@ -417,7 +379,7 @@
                         </app-dropdown>
                       </div> -->
                     </div>
-                    <div *ngIf="selectedDevice !== 'Device Groups'" class="col-md-12 img-wrapper">
+                    <div *ngIf="selectedDevice !== DEVICE_GROUPS" class="col-md-12 img-wrapper">
                       <div class="col-md-4 mr-3 no-device-found" [ngStyle]="{
                           display:
                             devicesForFilter.length > 0
@@ -534,8 +496,7 @@
                               <div *ngFor="let one of selectedDevicesView"
                                 class="col-md-3 mt-2 mb-2 row-1-inner">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)" [allowSelection]="
-                                    selectedDevice !== 'Device Groups'
-                                   " [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
+                                    selectedDevice !==DEVICE_GROUPS" [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
                             </div>
                             <!-- <div class="footer" #footer id="test3">
@@ -557,7 +518,7 @@
                                 let one of filteredDevices ||
                                   devices[CURR_PAGE - 1]" class="col-md-4 mt-2 mb-2">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"
-                                [allowSelection]="selectedDevice !== 'Device Groups'"
+                                [allowSelection]="selectedDevice !== DEVICE_GROUPS"
                                 [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
