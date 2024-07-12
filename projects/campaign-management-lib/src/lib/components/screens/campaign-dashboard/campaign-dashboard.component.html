@@ -33,7 +33,7 @@
                 <div class="container-reset">
                   <div class="reset-button-container">
                   <button  
-                    [ngClass]="{'kamp-primary-button-reset': isResetActiveForActive, 'kamp-primary-button-reset-inactive': !isResetActiveForActive}"
+                    class="kamp-primary-button"
                     (click)="resetFilter('active')" 
                     [disabled]="!isResetActiveForActive">
                       Reset
@@ -197,7 +197,7 @@
               <div class="container-reset">
                 <div class="reset-button-container">
                   <button  
-                    [ngClass]="{'kamp-primary-button-reset': isResetActiveForPaused, 'kamp-primary-button-reset-inactive': !isResetActiveForPaused}"
+                    class="kamp-primary-button"
                     (click)="resetFilter('paused')" 
                     [disabled]="!isResetActiveForPaused">
                       Reset

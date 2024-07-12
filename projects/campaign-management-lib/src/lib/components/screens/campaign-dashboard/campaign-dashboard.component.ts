@@ -142,6 +142,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
     this.activeSortBy=this.pausedSortBy=null;
+    this.isResetActiveForPaused = this.isResetActiveForActive = false;
 
     
     if (campaign === 'paused') {
@@ -169,6 +170,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.getTableData();
     this.searchTerm = "";
     this.activeSortBy=this.pausedSortBy=null;
+    this.isResetActiveForPaused = this.isResetActiveForActive = false;
     
     
     if (!isInitialLoad) {
@@ -449,9 +451,9 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   closePopup(popupRef){
-    setTimeout(() => {
-      popupRef.close();
-    }, 3000);
+    // setTimeout(() => {
+    //   popupRef.close();
+    // }, 3000);
   }
 
 

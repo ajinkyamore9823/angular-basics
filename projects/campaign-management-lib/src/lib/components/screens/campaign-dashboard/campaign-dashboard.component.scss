@@ -514,47 +514,11 @@
   justify-content: center;
   align-items: center;
 }
-.kamp-primary-button-reset {
-  color: var(--primary-button-text-color);
-  background-color: var(--primary-button-background);
-  border: 1px solid var(--primary-button-border-color);
+.kamp-primary-button {
   height: 30px !important;
   min-width: 84px !important;
   border-radius: 20px;
-  padding:3px, 20px, 3px, 20px;
   text-transform: initial;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  cursor: pointer;
-  font-family: 'Work Sans';
   font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  display: flex;
-
-}
- 
-.kamp-primary-button-reset-inactive {
-  color: var(--primary-button-text-color);
-  background-color: var(#ffffff);
-  border: 1px solid var(#FFFFFF);
-  height: 30px !important;
-  min-width: 84px !important;
-  border-radius: 20px;
-  padding:3px, 20px, 3px, 20px;
-  text-transform: initial;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  opacity: 0.5;
-  cursor: pointer;
-  font-family: 'Work Sans';
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  display: flex;
 
 }
