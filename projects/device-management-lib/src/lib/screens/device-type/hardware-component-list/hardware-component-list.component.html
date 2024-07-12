@@ -1,5 +1,5 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Hardware Component List">
-  <div class="container-fluid py-4 px-5 pz-1">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.HARDWARE_COMPONENT_LIST'|translate}}">
+  <div class="container-fluid px-5 pz-1">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation pz-2">
 
@@ -17,7 +17,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div class="row-sx">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div class="row-sx1">
@@ -26,10 +26,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent p-content">
-                  Drag and drop or <a (click)="onUploadClicked()">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -56,13 +56,12 @@
               </div>
               <div class="row-content2">
                 <div class="mb-2 mn-1" >
-                  SELECT HARDWARE COMPONENTS
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.SELET_HARDWARE_COMPONENTS' | translate }}
                 </div>
                 <span
                 class="sp-1">
-                  Drag & drop or <span (click)="onUploadClicked()" class="sp-2">browse</span>
-                  your
-                  file here
+                {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <span (click)="onUploadClicked()" class="sp-2"> {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.BROWSE' | translate }}</span>
+                {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>

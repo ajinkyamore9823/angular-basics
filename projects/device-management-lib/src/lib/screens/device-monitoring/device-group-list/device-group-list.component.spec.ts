@@ -4,6 +4,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceGroupListComponent } from './device-group-list.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceGroupListComponent', () => {
   let component: DeviceGroupListComponent;
@@ -17,6 +18,7 @@ describe('DeviceGroupListComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [DeviceGroupListComponent],
       providers: [
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },

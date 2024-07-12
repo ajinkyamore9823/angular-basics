@@ -6,6 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { BatteryRangeControllerService } from 'api-lib';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('AddDataSetsComponent', () => {
   let component: AddDataSetsComponent;
@@ -26,9 +27,10 @@ describe('AddDataSetsComponent', () => {
         { provide: MatDialog, useValue: {} }, // Add MatDialog provider with an empty object
         { provide: BatteryRangeControllerService, useValue: batteryRangeControllerServiceMock }, // Provide the mock
         { provide: MatSnackBar, useValue: matSnackBarMock },
+        TranslateService
       ],
       imports: [
-        RouterTestingModule,MatSnackBarModule],
+        RouterTestingModule,MatSnackBarModule,TranslateModule.forRoot()],
     })
     .compileComponents();
   });

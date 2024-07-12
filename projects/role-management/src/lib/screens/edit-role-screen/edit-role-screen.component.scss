@@ -4,7 +4,7 @@
 
 
 ::ng-deep #rolemgmtTab .tabs-container{
-    margin-left: 37px;
+    margin-left: 9px;
   }
 
   .edit-screen {
@@ -25,6 +25,8 @@
   }
   
   .new-role-text-2 {
+    color: #dadde0;
+    font-size: 14px !important;
     padding-bottom: 1px;
   }
   
@@ -32,4 +34,12 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-around;
+  }
+
+  ::ng-deep .role-based-dashboard-dropdown{
+    .mat-select-arrow{
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+    }
   }

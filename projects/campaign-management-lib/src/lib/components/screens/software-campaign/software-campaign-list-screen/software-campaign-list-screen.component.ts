@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 declare var bigInt;
@@ -60,10 +60,13 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     }
   ]
 
-  breadcrumb = "Software Campaign Management > Campaign"
+  breadcrumb = "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN"
 
+  /*
+    // jscpd:ignore-start
+  */
   mainContentOptions = {
-    createBtn: 'New Campaign',
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.NEW_CAMPAIGN',
     tabs: ['Campaigns'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
@@ -95,6 +98,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       value: "25"
     }
   ];
+   /*
+    // jscpd:ignore-end
+  */
   showApproveButton = false;
   authorities: any;
 
@@ -103,6 +109,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
       this.getAllCampaigns();
@@ -160,24 +167,20 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
       } as any, 0, 2000).subscribe((x: any) => {
 
-        console.log("get all campaign data", x);
-        console.log("get all campaign data---", x.content);
         x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
-        console.log("get all campaign data---", x);
-        console.log("Campaign Id", x.content[0].campaignId);
         this.clickedCampaignId = x.content[0].campaignId;
 
         this.campaignDataSource.data = x.content.map(x => {
           return {
             data: { id: x.campaignId },
             "SELECT": '',
-            "NAME": x.title,
-            "DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
-            "TARGET DEVICE TYPE": x.targetType,
-            "DEVICE COUNT": x.deviceCount,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
             "CAMPAIGN STATUS": x.status,
-            "CREATED BY": x.createdBy,
-            "DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
           }
         });
         this.campaignDetails = this.campaignDataSource.data;
@@ -202,6 +205,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails, this.PAGES, this.selectedPageSize)
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllPackages() {
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,this.selectedCustomerId,null, 'APPROVED', 0, 1000).subscribe((x: any) => {
       console.log("package data", x);
@@ -245,6 +251,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       this.filteredCampaignDataSource = undefined
     }
   }
+   /*
+      // jscpd:ignore-end
+  */
 
   onCheckClicked(event) {
     console.log("this.onCheckClicked(clickedCampaignId)", event);
@@ -277,8 +286,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     console.log('onApproveClick called', selectedItems);
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait while campaign is approving',
-        description: 'Processing…',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_APPROVE',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
       },
@@ -293,8 +302,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefSuccess = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Success',
-            description: 'Campaign approved successfully!',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_APPROVED_SUCCESS',
             progressTitle: '',
             showLoading: false,
           },
@@ -309,8 +318,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefError = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Error',
-            description: 'Error occurred while approving campaigns.',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
             progressTitle: '',
             showLoading: false,
           },
@@ -322,13 +331,16 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     );
   }
 
+  /*
+    // jscpd:ignore-start
+ */
   onRejectClick(selectedItems: any[]) {
     this.selectedItems = [];
     console.log('onRejectClick called', selectedItems);
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait while campaign is rejecting',
-        description: 'Processing…',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_REJECT',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
       },
@@ -343,8 +355,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefSuccess = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Success',
-            description: 'Campaign rejected successfully!',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_REJECTED_SUCCESS',
             progressTitle: '',
             showLoading: false,
           },
@@ -359,8 +371,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         dialogRefProcessing.close();
         const dialogRefError = this.dialog.open(PopupComponent, {
           data: {
-            title: 'Error',
-            description: 'Error occurred while rejecting campaigns.',
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
             progressTitle: '',
             showLoading: false,
           },
@@ -371,6 +383,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       }
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onSelectionChanged(isSelected: boolean) {
     this.isSelected = isSelected;

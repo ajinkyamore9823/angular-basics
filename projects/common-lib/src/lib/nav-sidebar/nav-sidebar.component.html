@@ -1,6 +1,6 @@
 
 <div class="main-nav-wrapper">
-  <mat-drawer #drawer mode="side" disableClose="true" opened="true">
+  <mat-drawer #drawer mode="side" disableClose="true" opened="true" (mouseleave)="closeSideBar();sideNavBar.closeAll();" >
     <div *ngIf="!openSidebarBool" class="sidebar-open-close-btn-area" (click)="openSideBar()">
       <span class="material-icons">density_medium</span>
     </div>
@@ -17,7 +17,7 @@
         
         <div [ngClass]="{'change-main-menu-bg': accordionItem.expanded}">
 
-          <div class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group), 'accordion-custom-header': accordionItem.expanded}"
+          <div (mouseenter)="openSideBar()" class="example-accordion-item-header" [ngClass]="{'active-menu-bg': isActiveGroup(group), 'accordion-custom-header': accordionItem.expanded}"
             (click)="group.children.length === 1  ? checkLocalStorage(group.children[0]) : ''"
             (click)="group.children.length > 1 && !openSidebarBool ? openSideBar() : '' "
             (click)="group.children.length > 1 && openSidebarBool ? accordionItem.toggle() : '' " [routerLink]="group.children.length === 1 ? group.children[0].link : null " >

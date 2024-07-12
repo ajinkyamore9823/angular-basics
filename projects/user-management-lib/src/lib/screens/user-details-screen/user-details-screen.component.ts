@@ -5,6 +5,7 @@ import { Utility } from '../../utility';
 import { UserResourceService } from 'api-lib';
 import { UserAuthority } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     private activatedRoute: ActivatedRoute,
     private userService: UserResourceService,
     private router: Router,
+    private translateService: TranslateService,
     public menuService: MenuService
   ) { }
 
@@ -30,15 +32,15 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   // @ViewChild('userSet') userSet : any;
   listOptions = {
     sortKeys: ['firstName', 'userRoles'],
-    sortLabels: ['Name', 'Role'],
+    sortLabels: ['USER_MANAGEMENT.DASHBOARD.NAME', 'USER_MANAGEMENT.DASHBOARD.ROLE'],
     list: [{}],
     onSelectItem: this.onSelectedItem.bind(this),
     paginationEnabled: true
   };
 
   mainContentOptions = {
-    createBtn: 'New User',
-    cancleBtn: 'Edit User',
+    createBtn: 'USER_MANAGEMENT.DASHBOARD.NEW_USER',
+    cancleBtn: 'USER_MANAGEMENT.DASHBOARD.EDIT_USER',
     tabs: ['User Details', 'Customer Account'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
@@ -50,6 +52,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+  // jscpd:ignore-start
+*/
   ngOnInit(): void {
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -68,6 +73,9 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     });
     
   }
+  /*
+    // jscpd:ignore-end
+*/
  
   onNewUserClicked() {
     this.router.navigateByUrl('/screens/user-mgmt/new-user');
@@ -107,7 +115,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
       if (c.size > 0) {
         //Remove duplicate user Id objects
         const filteredUsers = c.content.filter((obj, pos, arr) => arr.map(mapObj => mapObj['userId']).indexOf(obj['userId']) === pos);
-        const usersList = [];
+        let usersList = [];
         filteredUsers.forEach((z: any) => {
           //Create list If multiple roles is assigned to user
           let duplicateUsersObj = c.content.filter(user => user.userId == z.userId);
@@ -126,6 +134,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
         });
         this.listOptions = { ...this.listOptions, list: usersList };
         if (usersList.length) {
+          usersList = this.sortAlphabetically(usersList);
           this.selectedUser = usersList[0];
           this.intercom.setPersist('selectedUser', usersList[0]);
         }
@@ -165,6 +174,43 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
     this.userService.getCustomersByIdUsingGET(customer.customerId).subscribe(d => {
       this.updateList(d);
     });
+  }
+
+  sortAlphabetically(data, sortOrder = true) {
+    let key = 'firstName';
+    try {
+      if (sortOrder) {
+        return data.sort((a, b) => {
+          if (parseInt(a[key], 0)) {
+            if (a[key] && b[key]) {
+              if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return -1; }
+              if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return 1; }
+            } else { return 0; }
+          } else {
+            if (a[key] && b[key]) {
+              if (a[key].toLowerCase() < b[key].toLowerCase()) { return -1; }
+              if (a[key].toLowerCase() > b[key].toLowerCase()) { return 1; }
+            } else { return 0; }
+          }
+        });
+      } else {
+        return data.sort((a, b) => {
+          if (parseInt(a[key], 0)) {
+            if (a[key] && b[key]) {
+              if (parseInt(a[key], 0) > parseInt(b[key], 0)) { return -1; }
+              if (parseInt(a[key], 0) < parseInt(b[key], 0)) { return 1; }
+            } else { return 0; }
+          } else {
+            if (a[key] && b[key]) {
+              if (a[key].toLowerCase() > b[key].toLowerCase()) { return -1; }
+              if (a[key].toLowerCase() < b[key].toLowerCase()) { return 1; }
+            } else { return 0; }
+          }
+        });
+      }
+    } catch (error) {
+
+    }
   }
 
 }

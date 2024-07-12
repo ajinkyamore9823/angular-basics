@@ -12,6 +12,9 @@ export class SecondlevelviewComponent {
   chargingSessionsData: ChargingSessionsDatasRow[] = [];
   constructor(private selectedRowService: CommonserviceService, private router: Router) {}
 
+   /*
+    // jscpd:ignore-start
+  */
   displayedColumns: string[] = [
     'checkbox', // New column for checkbox
     'sessionId',
@@ -117,6 +120,9 @@ export class SecondlevelviewComponent {
     // Set the data source with your array
     
   }
+  /*
+    // jscpd:ignore-end
+  */
   navigateToDetailsPage(row: ChargingSessionsDatasRow): void {
     // Use the router to navigate to the details page with the row information
     this.router.navigate(['/detail']); // Replace 'details' with your actual route

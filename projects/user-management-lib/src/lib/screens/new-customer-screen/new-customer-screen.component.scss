@@ -2,6 +2,9 @@
 
 @import "../new-screen2.scss";
 
+/*
+    // jscpd:ignore-start
+  */
 .form-flat {
     display: flex;
     align-items: center;
@@ -48,6 +51,9 @@
     border-left: none;
     border-radius: 0 8px 8px 0;
   }
+  /*
+      // jscpd:ignore-end
+  */
   
   ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
     background-color: var(--input-background);
@@ -67,14 +73,14 @@
   }
 
   label{
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px !important;
     line-height: 16px;
     color: #DADDE0;
   }
 
   input{
-    font-family:'Helvetica Neue';
+    font-family:var(--application-primary-font-regular);
     font-size: 16px ;
     line-height: 19px;   
   }

@@ -12,6 +12,7 @@ import { of } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { Utility } from '../../utility';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CustomerDetailsScreenComponent', () => {
   let component: CustomerDetailsScreenComponent;
@@ -117,7 +118,7 @@ describe('CustomerDetailsScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule, HttpClientModule, HttpClientTestingModule],
+      imports: [FormsModule, HttpClientModule, HttpClientTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CustomerDetailsScreenComponent],
       providers: [
@@ -244,7 +245,7 @@ describe('CustomerDetailsScreenComponent', () => {
   // });
 
   it(`selectedRefDataType has default value`, () => {
-    expect(component.selectedRefDataType).toEqual(`Agency`);
+    expect(component.selectedRefDataType).toEqual(`CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY`);
   });
 
   it(`selectColsHierarchy has default value`, () => {
@@ -252,7 +253,7 @@ describe('CustomerDetailsScreenComponent', () => {
   });
 
   it(`activeSlide has default value`, () => {
-    expect(component.activeSlide).toEqual(`Agency`);
+    expect(component.activeSlide).toEqual(`CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY`);
   });
 
   it(`cardKeys has default value`, () => {
@@ -429,55 +430,55 @@ describe('CustomerDetailsScreenComponent', () => {
     spyOn(component, 'getStationDevicePositionData');
   
     // Select 'Agency' key
-    component.afterSelectingRefDataType({ key: 'Agency' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY' });
   
     //expect(component.getAgencyData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByAgency);
   
     // Select 'Operator' key
-    component.afterSelectingRefDataType({ key: 'Operator' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR' });
   
     //expect(component.getOperatorData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByOperator);
   
     // Select 'Facility' key
-    component.afterSelectingRefDataType({ key: 'Facility' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY' });
   
     //expect(component.getFacilityData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByFacility);
   
     // Select 'Station' key
-    component.afterSelectingRefDataType({ key: 'Station' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION' });
   
     //expect(component.getStationData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByStations);
   
     // Select 'Sub Station' key
-    component.afterSelectingRefDataType({ key: 'Sub Station' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION' });
   
    // expect(component.getSubstationData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsBySubStation);
   
     // Select 'Vehicle' key
-    component.afterSelectingRefDataType({ key: 'Vehicle' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE' });
   
    // expect(component.getVehicleData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByListOfVehicles);
   
     // Select 'Vehicle Device Position' key
-    component.afterSelectingRefDataType({ key: 'Vehicle Device Position' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION' });
   
     //expect(component.getVehiclePositonData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByPosition);
   
     // Select 'Gate Array' key
-    component.afterSelectingRefDataType({ key: 'Gate Array' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY' });
   
     //expect(component.getGateArrayyData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByGateArrays);
   
     // Select 'Station Device Position' key
-    component.afterSelectingRefDataType({ key: 'Station Device Position' });
+    component.afterSelectingRefDataType({ key: 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION' });
   
     //expect(component.getStationDevicePositionData).toHaveBeenCalledWith(sort);
     expect(component.allSortType).toEqual(component.sortOptionsByStationDevicePosition);
@@ -1454,7 +1455,7 @@ describe('CustomerDetailsScreenComponent', () => {
   it('should set totalHierarchy to 0 and call getHierarchyData method with the correct id', () => {
     // Arrange
     const event = { agencyId: 1 }; // Replace with the actual event data
-
+    component.activeSlide = 'Agency';
     // Mock the toggle method on myNav
     const myNavMock = jasmine.createSpyObj('myNav', ['toggle']);
     component.myNav = myNavMock;
@@ -1545,14 +1546,14 @@ describe('CustomerDetailsScreenComponent', () => {
   it('should return label based on activeSlide when size is greater than 1', () => {
     // Arrange
     const size = 2;
-    const label = 'Facility';
-    component.activeSlide = 'Facility';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Facilities');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY');
   });
 
   it('should return undefined when label is undefined', () => {
@@ -1570,41 +1571,41 @@ describe('CustomerDetailsScreenComponent', () => {
 
   it('should return "Agencies" when activeSlide is "Agency"', () => {
     // Arrange
-    component.activeSlide = 'Agency';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
     const size = 2;
-    const label = 'Agency';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Agencies');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
   });
 
   it('should return "Operators" when activeSlide is "Operator"', () => {
     // Arrange
-    component.activeSlide = 'Operator';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR';
     const size = 2;
-    const label = 'Operator';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Operators');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR');
   });
 
   it('should return "Facilities" when activeSlide is "Facility"', () => {
     // Arrange
-    component.activeSlide = 'Facility';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
     const size = 2;
-    const label = 'Facility';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Facilities');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY');
   });
 
   // Add similar test cases for other activeSlide values
@@ -1624,80 +1625,80 @@ describe('CustomerDetailsScreenComponent', () => {
 
   it('should return "Stations" when activeSlide is "Station"', () => {
     // Arrange
-    component.activeSlide = 'Station';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
     const size = 2;
-    const label = 'Station';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Stations');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION');
   });
 
   it('should return "Sub Stations" when activeSlide is "Sub Station"', () => {
     // Arrange
-    component.activeSlide = 'Sub Station';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION';
     const size = 2;
-    const label = 'Sub Station';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Sub Stations');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION');
   });
 
   it('should return "Vehicles" when activeSlide is "Vehicle"', () => {
     // Arrange
-    component.activeSlide = 'Vehicle';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE';
     const size = 2;
-    const label = 'Vehicle';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Vehicles');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE');
   });
 
   it('should return "Vehicle Device Positions" when activeSlide is "Vehicle Device Position"', () => {
     // Arrange
-    component.activeSlide = 'Vehicle Device Position';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION';
     const size = 2;
-    const label = 'Vehicle Device Position';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Vehicle Device Positions');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION');
   });
 
   it('should return "Gate Arrays" when activeSlide is "Gate Array"', () => {
     // Arrange
-    component.activeSlide = 'Gate Array';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY';
     const size = 2;
-    const label = 'Gate Array';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Gate Arrays');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY');
   });
 
   it('should return "Station Device Positions" when activeSlide is "Station Device Position"', () => {
     // Arrange
-    component.activeSlide = 'Station Device Position';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION';
     const size = 2;
-    const label = 'Station Device Position';
+    const label = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION';
 
     // Act
     const result = component.getLabel(size, label);
 
     // Assert
-    expect(result).toBe('Station Device Positions');
+    expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION');
   });
 
 });

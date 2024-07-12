@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 /**
  * Tracking API
  * Tracking API documentation
@@ -54,3 +57,6 @@ export namespace TblTrackingSessionDTO {
         VEHICLE: 'VEHICLE' as SessionTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

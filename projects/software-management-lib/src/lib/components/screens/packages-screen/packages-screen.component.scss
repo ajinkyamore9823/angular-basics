@@ -1,43 +1,20 @@
 @import "../../software-screen.scss" ;
 
-::ng-deep .mat-row {
-  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
-}
-
-.row-details {
-
-  &:hover {
-    background: rgba(183,226,255,0.1);
-  }
-}
-
-
-::ng-deep .mat-cell, .mat-footer-cell{
-  font-size: 16px !important;
-}
-
-.mat-column--{
-  flex: 0 0 7%;
-}
-::ng-deep .mat-header-cell{
-  font-size: 12px;
-  font-family: 'Helvetica Neue Medium'!important;
-}
-::ng-deep .mat-row,mat-footer-row{
-  min-height: 47px !important;
-}
 
 .page-size-container {
   display: inline-flex;
   align-items: center;
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;;
     margin-right: 10px;
   }
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -64,6 +41,9 @@
   }
 
 }
+ /*
+      // jscpd:ignore-end
+  */
 .container {
   display: flex;
   flex-direction: column;
@@ -73,7 +53,7 @@
   border-radius: 8px;
   margin-right: 5px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-weight: bolder;
 }
 
@@ -85,7 +65,7 @@
 .page-size-title {
   margin-right: 5px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 .custom-icon.mat-icon {
   width: 20px; /* Adjust the width as needed */

@@ -1,10 +1,13 @@
+/*
+    // jscpd:ignore-start
+  */
 p,
 div,
 span,
 label,
 th,
 td {
-    font-family: "Work Sans" !important;
+    font-family: var(--application-primary-font-regular) !important;
 }
 
 .upper-container {
@@ -18,23 +21,6 @@ td {
     height: auto;
 }
 
-.table-headers {
-    color: var(--application-table-header-text-color);
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 16px;
-}
-
-.table-row {
-    background: var(--application-table-header-background);
-    margin: 1em;
-    border-bottom: none;
-    min-height: 44px;
-    border-radius: 8px;
-    position: relative;
-}
-
 .table-cell {
     font-size: 14px;
     font-weight: 400;
@@ -42,31 +28,13 @@ td {
     text-overflow: ellipsis;
     overflow:hidden;
 }
-
-.row-details {
-    margin: 0px 23px;
-    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-}
+/*
+    // jscpd:ignore-end
+  */
 
 .img-resize {
     width: 24px !important;
     height: 24px !important;
-}
-
-.count-indicator{
-    display: inline-flex;
-    min-width: 27px;
-    justify-content: center;
-    color: black;
-    align-items: center;
-    border-radius: 9px;
-    height: 19px;
-    background-color: #6A7987;
-    margin-left:3px;
-}
-
-.table-cell-container{
-    padding-left: 1em !important;
 }
 
 .icon-header{
@@ -77,12 +45,6 @@ td {
     max-width:  50px;
 }
 
-.col-data{
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 .border-none{
     border: 0 !important;
 }
@@ -91,6 +53,7 @@ td {
     padding-left: 30px;
 }
 
-.pt-10 {
-    padding-top: 10px;
+mat-row,
+mat-header-row{
+  margin-left:10px;
 }

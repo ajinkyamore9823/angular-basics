@@ -18,7 +18,7 @@
 //   font-size: 14px;
 //   line-height: 16px;
 //   color:#DADDE0; 
-//   font-family: 'Helvetica Neue ';
+//   font-family: var(--application-primary-font-regular);
 // }
 // .eye-grey {
 //   color: #4C555C;
@@ -45,7 +45,7 @@
 //   border-radius: 8px 8px 8px 8px;
 //   height:45px;
 //   font-size: 16px;
-//   font-family: 'Helvetica Neue';
+//   font-family: var(--application-primary-font-regular);
 
 //   &:focus {
 //     background-color: transparent;
@@ -87,14 +87,22 @@
 }
 
 ::ng-deep #rolemgmtTab .tabs-container {
-  margin-left: 37px;
+  margin-left: 9px;
+}
+
+::ng-deep .role-based-dashboard-dropdown{
+  .mat-select-arrow{
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
 }
 
 .duplicate-block {
   max-width: 60%;
   flex: 1;
   margin: 0 auto;
-  padding: 1em 1em 2em 1em;
+  padding: 1em 1em 2em 0.8em;
 }
 
 .new-screen {
@@ -123,6 +131,8 @@
 }
 
 .new-role-text-2 {
+  color: #dadde0;
+  font-size: 14px !important;
   padding-bottom: 1px;
 }
 

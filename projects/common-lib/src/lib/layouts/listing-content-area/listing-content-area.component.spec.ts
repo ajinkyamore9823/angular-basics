@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 import { ListingContentAreaComponent } from './listing-content-area.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ListingContentAreaComponent', () => {
   let component: ListingContentAreaComponent;
@@ -12,6 +13,7 @@ describe('ListingContentAreaComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ListingContentAreaComponent],
+      imports:[TranslateModule.forRoot()],
       providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
     });
     fixture = TestBed.createComponent(ListingContentAreaComponent);

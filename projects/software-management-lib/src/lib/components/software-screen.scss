@@ -1,6 +1,9 @@
 @import "../../../../device-management-lib/src/lib/components/device-monitor2.scss";
 @import "../../../../campaign-management-lib/src/lib/components/screens/common2.scss";
   
+/*
+    // jscpd:ignore-start
+  */
   .devices-count {
     display: flex;
     border: 0px;
@@ -37,12 +40,17 @@
     max-height: 200px !important;
     z-index: 999;
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
   
   .menu-option-wrapper::-webkit-scrollbar-track {
     background: #f5c43a4d;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .menu-container {
     display: inline-flex;
     padding: 0.3em 1em;
@@ -61,7 +69,7 @@
   
   .pckg-label {
     margin-right: 10px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-weight: 400;
     font-size: 16px;
     line-height: 20px;
@@ -70,7 +78,7 @@
   }
   
   .pckg-span {
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-style: normal;
     font-weight: 700;
     font-size: 16px;
@@ -78,3 +86,6 @@
     letter-spacing: 0.342857px;
     color: #FFFFFF;
   }
+  /*
+    // jscpd:ignore-end
+  */

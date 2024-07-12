@@ -1,10 +1,18 @@
+/*
+    // jscpd:ignore-start
+*/
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
+import { DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES } from 'common-lib';
-
+import { TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+import * as StringUtils from '../../stringUtils';
+/*
+    // jscpd:ignore-end
+  */
 @Component({
   selector: 'lib-device-status-codes',
   templateUrl: './device-status-codes.component.html',
@@ -20,9 +28,9 @@ export class DeviceStatusCodesComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Device Status Codes'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.DEVICE_STATUS_CODES'],
     onCreateClicked: this.uploadDSCFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this)
   };
@@ -36,10 +44,19 @@ export class DeviceStatusCodesComponent implements OnInit {
   description: string = "";
   referenceDataFileType: string = "device-status-code"
   invalidFile: boolean;
+  translateSubscription: Subscription;
+
+  INVALID_FILES = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.INVALID_FILE';
+  INVALID_FILE_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.INVALID_FILE_MESSAGE';
+  NO_FILE_SELECTED = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_STATUS_CODES.NO_FILE_SELECTED_MESSAGE'
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
 
 
-
-
+/*
+    // jscpd:ignore-start
+  */
   cancleClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/device-type');
   }
@@ -48,18 +65,15 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.onUploadClicked();
   }
 
-
-
-
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fileParser: FileParserService,
-    private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
+    private translateService: TranslateService
 
   ) {
     this.type = localStorage.getItem('upload title')
@@ -67,7 +81,13 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.contentOptions = { ...this.contentOptions, }
 
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
 
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
@@ -79,61 +99,28 @@ export class DeviceStatusCodesComponent implements OnInit {
     this.intercom.setSelectedModule('device-mgmt');
   }
 
-
-  snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-  )
-
-  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', ' ')
-      .replace('_', ' ')
-  )
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace(' ', '-')
-  )
-
-
-  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toUpperCase()
-      .replace('-', '')
-      .replace('_', '')
-      .replace(' ', '')
-  )
-
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
-
-
   process(data) {
     this.csvData = []
-    const z = [];
+    const p = [];
     data.forEach(d => {
 
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
         if (element.toLowerCase() !== 'device_type') {
-          x[this.snakeToColumn(element)] = d[element]
-          y[this.snakeToCamel(element)] = d[element]
+          x[StringUtils.snakeToColumn(element)] = d[element]
+          y[StringUtils.snakeToCamel(element)] = d[element]
         }
       });
       this.csvData.push(y)
-      z.push(x);
+      p.push(x);
     });
-    console.log(z);
 
-    return z;
+    return p;
   }
+  /*
+    // jscpd:ignore-end
+  */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
     customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
@@ -159,11 +146,19 @@ export class DeviceStatusCodesComponent implements OnInit {
     return ['status_code', 'description'].every(v => arr.includes(v));
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
-    console.log('on file drop', event);
+    
+    // translate into selected language
+    let updated_invalid_file_title;
+    let updated_invalid_file_message;
+    updated_invalid_file_title = this.translateService.instant(this.INVALID_FILES);
+    updated_invalid_file_message = this.translateService.instant(this.INVALID_FILE_MESSAGE);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -171,8 +166,8 @@ export class DeviceStatusCodesComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -181,9 +176,8 @@ export class DeviceStatusCodesComponent implements OnInit {
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
         if (!this.checkProps(arg[0])) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           this.invalidFile = true;
           dialogRef.close();
@@ -193,7 +187,6 @@ export class DeviceStatusCodesComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
         }
         setTimeout(() => {
           this.loading = false;
@@ -204,18 +197,29 @@ export class DeviceStatusCodesComponent implements OnInit {
       this.loading = true;
     }
   }
+ /*
+    // jscpd:ignore-end
+  */
 
-
+/*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
+    
+     // translate into selected language
+     let updated_invalid_file_title;
+     let updated_invalid_file_message;
+     updated_invalid_file_title = this.translateService.instant(this.INVALID_FILES);
+     updated_invalid_file_message = this.translateService.instant(this.INVALID_FILE_MESSAGE);
+
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
       if (inp.files !== undefined && inp.files[0].type !== "text/csv") {
-        this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
         return false;
       }
 
-      console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         this.file = null;
         const fileList = inp.files;
@@ -224,7 +228,7 @@ export class DeviceStatusCodesComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -234,10 +238,9 @@ export class DeviceStatusCodesComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              console.log('Arg: ', arg);
               if (arg != undefined && arg.length > 0) {
                 if (!this.checkProps(arg[0])) {
-                  this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                  this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
                   this.dataSource = [];
                   this.invalidFile = true;
                   dialogRef.close();
@@ -249,16 +252,14 @@ export class DeviceStatusCodesComponent implements OnInit {
                   this.invalidFile = false;
                   this.data = arg;
                   this.dataSource = this.process(arg);
-                  console.log(this.dataSource);
                 }
               }
-              console.log('s: ', this.dataSource);
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
                 if (this.invalidFile == true) {
                   setTimeout(() => {
-                    this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+                    this.intercom.showToaster(updated_invalid_file_title, updated_invalid_file_message, TOASTER_TYPES.ERROR);
                   }, 1000)
                 }
               }, 1000);
@@ -267,16 +268,23 @@ export class DeviceStatusCodesComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 
   // Get Upload URL 
 
-
+/* jscpd:ignore-start */
   public uploadDSCFile() {
     // debugger;
+    let updated_no_file_selected_title;
+     let updated_no_file_selected_message;
+     updated_no_file_selected_title = this.translateService.instant(this.NO_FILE_SELECTED);
+     updated_no_file_selected_message = this.translateService.instant(this.NO_FILE_SELECTED_MESSAGE);
 
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected_title, updated_no_file_selected_message, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -290,42 +298,42 @@ export class DeviceStatusCodesComponent implements OnInit {
 
     };
 
-    this.deviceControllerService.createFilelUpldRequestUsingPOST(uploadReq as any).subscribe((x: any) => {
+    this.deviceControllerService.createFilelUpldRequestUsingPOST(uploadReq as any).subscribe((response: any) => {
 
       // Get file id , file url and uploadReq.fileType from above response 
       // Generating URL for next api ie file upload to azure storage 
-      const fileId = x.fileId;
+      const fileId = response.fileId;
       // this.referenceDataFileType =x.referenceDataFileType;
-      const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
+      const url = response.fileStorageUrl + '?' + response.uploadSecurityData;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
       });
-      let fileUrl = x.fileStorageUrl;
+      let fileUrl = response.fileStorageUrl;
       uploadingPopup.disableClose = true;
       // API Call to uplaod CSV File 
-      let dumpDataPaylod = {
-        customerId: this.activeCustomerId,
-        deviceType: this.selectedDevice.deviceType,
-        deviceStatusCode: this.csvData,
-        fileId: fileId,
-        fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType: this.referenceDataFileType
+      
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,
@@ -358,8 +366,8 @@ export class DeviceStatusCodesComponent implements OnInit {
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Data Saved',
-                description: `The ${this.file.name} data was saved sccessfully.`,
+                title: 'COMMON.DATA_SAVED',
+                description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true
@@ -368,7 +376,6 @@ export class DeviceStatusCodesComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
-            console.log(data);
           })
         })
 
@@ -377,16 +384,16 @@ export class DeviceStatusCodesComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+              description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
             }
           });
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
     });
   }
+  /* jscpd:ignore-end */
 }

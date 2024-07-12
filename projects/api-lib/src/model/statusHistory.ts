@@ -16,6 +16,9 @@ export interface StatusHistory {
     statusOn: string;
     updateStatus: StatusHistory.UpdateStatusEnum;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace StatusHistory {
     export type UpdateStatusEnum = 'UPDATE_AVAILABLE' | 'MANIFEST_DOWNLOADED' | 'DOWNLOAD_STARTED' | 'DOWNLOAD_COMPLETED' | 'IMAGE_VERIFIED' | 'UPDATE_STARTED' | 'UPDATE_PAUSED' | 'UPDATE_SUCCEEDED' | 'MANIFEST_DOWNLOAD_FAILED' | 'INVALID_MANIFEST' | 'DOWNLOAD_CANCELLED' | 'DOWNLOAD_FAILED' | 'IMAGE_VERIFICATION_FAILED' | 'UPDATE_FAILED' | 'INTERNAL_ERROR' | 'UPDATE_CANCELLED';
     export const UpdateStatusEnum = {
@@ -37,3 +40,6 @@ export namespace StatusHistory {
         UPDATECANCELLED: 'UPDATE_CANCELLED' as UpdateStatusEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

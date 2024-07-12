@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-<base-layout pageTitle="Package Repository Management" breadcrumb="Package Repository Management > Versions">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_REPOSITORY_MANAGEMENT' | translate}}> {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS' | translate}}">
   <div class="container-fluid py-4 prm-version-screen">
     <div class="pos-rel">
 
@@ -17,13 +17,14 @@
 
           <div class="tab-and-back-btn">
             <div class="kamp-tabs">
-              <tabs [tabs]='["Versions"]' class="prm-tabs"></tabs>
+              <tabs [tabs]='["SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS"]' class="prm-tabs"></tabs>
             </div>
     
             <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
               <ng-container *hasPermission="newVersionPermission">
-                <app-button *ngIf="showNewVersion" class="ml-10" (click)="onVersionClick()">+&nbsp;&nbsp;New
-                  Version</app-button>
+                <app-button *ngIf="showNewVersion" class="ml-10" (click)="onVersionClick()">+&nbsp;&nbsp;
+                  {{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.NEW_VERSION' | translate}}
+                </app-button>
               </ng-container>
             </div>
     
@@ -37,11 +38,11 @@
           <div class="row-sb p-3  vcenter">
 
             <div class="total-packages">
-              Total {{totalPackage}} Versions
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.VERSIONS' | translate}}
             </div>
 
             <div class="search-wrapper">
-              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
+              <input class="search-input" placeholder="{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
@@ -53,7 +54,7 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2 class="ff-Helvetica">Device Count</h2>
+                    <h2 class="ff-Helvetica">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DEVICE_COUNT' | translate}}</h2>
                     <span class="toolbar-filler devices-count-span1"></span>
                     <button mat-icon-button (click)="snav.toggle()"
                       class="mat-icon-button sidenav-toggle-button right-btn" [hidden]="!snav.opened">
@@ -85,74 +86,74 @@
 
             <mat-sidenav-content class="full-w">
 
-
+              <div class="kamp-mat-table">
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
-                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
-                    {{ displayedColumns[0] | uppercase}} &nbsp;
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[0] | uppercase | translate}} &nbsp;
                     <img class="pb-5px" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div class="prm-mat-cell-div pointer-cur" (click)="onExternalLinkClicked(element)"
+                    <div class="row-container-2 pointer-cur" (click)="onExternalLinkClicked(element)"
                       title="{{element[displayedColumns[0]]}}"> {{
-                      element[displayedColumns[0]] }}</div>
+                      element[displayedColumns[0]] | translate }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
-                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[1])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[1] | uppercase | translate}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div class="prm-mat-cell-div" title="{{element[displayedColumns[1]]}}"> {{
-                      element[displayedColumns[1]] }}</div>
+                    <div class="row-container-2" title="{{element[displayedColumns[1]]}}"> {{
+                      element[displayedColumns[1]]| translate }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[2])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[2] | uppercase| translate}} &nbsp; <img class="pb-5px" (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
-                    <div class="prm-mat-cell-div" title="{{element[displayedColumns[2]]}}"> {{
-                      element[displayedColumns[2]] }}</div>
+                    <div class="row-container-2" title="{{element[displayedColumns[2]]}}"> {{
+                      element[displayedColumns[2]]| translate }}</div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
-                  <mat-header-cell *matHeaderCellDef class="prm-table-mat-header-cell">
-                    {{ displayedColumns[3] | uppercase}}
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[3] | uppercase| translate}}
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element; let i = index">
-                    <div class="prm-mat-cell-div" title="{{element[displayedColumns[3]]}}">
+                    <div class="row-container-2" title="{{element[displayedColumns[3]]}}">
                       <img *ngIf="displayDisableBtn != (i+1)" src="assets/img/Union.svg" class="action-btn"
                         (click)="disableBtnDisplay(i+1)" />
                       <div *ngIf="displayDisableBtn == (i+1)" class="disable-btn-container">
                         <button type="button" mat-flat-button class="disable-version-btn"
-                          (click)="disableVersion(element)">DISABLE</button>
+                          (click)="disableVersion(element)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DISABLE' | translate}}</button>
                         <mat-icon class="cancle-btn" (click)="disableBtnHide()">highlight_off</mat-icon>
                       </div>
                     </div>
                   </mat-cell>
                 </ng-container>
 
-                <mat-header-row *matHeaderRowDef="displayedColumns" class="prm-mat-header-row">
+                <mat-header-row *matHeaderRowDef="displayedColumns">
                 </mat-header-row>
-                <mat-row class="row-details" *matRowDef="let row; columns: displayedColumns;"
+                <mat-row *matRowDef="let row; columns: displayedColumns;"
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
 
               </mat-table>
-
+            </div>
 
             </mat-sidenav-content>
           </mat-sidenav-container>
 
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 no-record">No records found </h3>
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 no-record">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}</h3>
 
 
 
@@ -161,7 +162,7 @@
 
 
             <div class="page-size-container">
-              <span class="page-size-title">Row per page</span>
+              <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="row-per-page-drop" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>

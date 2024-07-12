@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { VehiclesUsedScreenComponent } from './vehicles-used-screen.component';
 import { DriverScoreControllerService } from 'api-lib';
 import { of } from 'rxjs';
+import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 
 class MockDriverScoreControllerService {
   getAllVehiclesByDriverIdUsingGET(driverId: number) {
@@ -19,6 +20,11 @@ describe('VehiclesUsedScreenComponent', () => {
       declarations: [ VehiclesUsedScreenComponent ],
       providers: [
         { provide: DriverScoreControllerService, useClass: MockDriverScoreControllerService }
+      ],
+      imports: [
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
       ]    
     })
     .compileComponents();

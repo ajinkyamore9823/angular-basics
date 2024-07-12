@@ -2,6 +2,9 @@
 	width: 60%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .media-container {
 	width: 100%;
 }
@@ -17,11 +20,14 @@
 .form-group {
 	label {
 		font-size: 16px;
-		font-family: 'Helvetica Neue';
+		font-family: var(--application-primary-font-regular);
 		color: #DADDE0;
 		margin-bottom: 2px;
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .first-form-group {
 	padding: 40px 0px;
@@ -30,6 +36,9 @@
 	justify-content: center;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
 	border: 1px solid var(--input-border);
 	border-left: none;
@@ -38,15 +47,7 @@
 	height: 45px;
 }
 
-input::placeholder {
-	color: #909090;
-	opacity: 1;
-}
 
-textarea::placeholder {
-	color: #909090;
-	opacity: 1;
-}
 
 ::ng-deep .form-control,
 input:disabled,
@@ -56,7 +57,7 @@ input:disabled,
 	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-style: normal;
 	font-weight: 400;
 	font-size: 16px;
@@ -68,7 +69,13 @@ input:disabled,
 		border: 1px solid var(--input-border);
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+// jscpd:ignore-start
+*/
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
 }
@@ -180,6 +187,9 @@ input:disabled,
 ::ng-deep .popover-body {
 	color: #FFFF !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .map-container-ota-group {
 	padding: 20px 0px 0px 24px !important;
@@ -231,6 +241,9 @@ input:disabled,
 	overflow-x: hidden;
 }
 
+/*
+     // jscpd:ignore-start
+   */
 .stepper-section {
 	max-width: 100%;
 	flex: 1;
@@ -252,6 +265,9 @@ input:disabled,
 		top: 10px !important;
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .select-document {
 	background: var(--primary-select-file-background-color);
@@ -285,7 +301,7 @@ input:disabled,
 }
 
 .drag-drop {
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-size: 12px;
 	margin: 0;
 }

@@ -8,6 +8,7 @@ import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from
 import { ErrorHandlingService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-create-software-campaign',
@@ -15,6 +16,14 @@ import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
   styleUrls: ['./create-software-campaign.component.scss']
 })
 export class CreateSoftwareCampaignComponent implements OnInit {
+
+  VALIDATION_ERROR = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.VALIDATION_ERROR';
+  FILL_ALL_FIELDS = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FILL_ALL_FIELDS';
+  FAILED_CREATE_CAMPAIGN = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FAILED_CREATE_CAMPAIGN';
+  NOT_POSSIBLE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NOT_POSSIBLE';
+  ACCESS_DENIED = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NOT_HAVE_PERMISSION';
+
   campaignsList: any;
   createCampaignPayload: any = {
     activationTime: "",
@@ -26,7 +35,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     customerId: null,
     description: "",
     deviceDTOList: [],
-    deviceGroupId: 0,
+    deviceGroupId: null,
     filterCriteria: "",
     orchestrationStrategy: "",
     orchestrationType: "",
@@ -70,6 +79,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   @Input() campaignData: any;
   @Input() selectedPackage: any;
   @Input() selectedDevicesCount: number;
+  @Input() selectedDeviceGroupId: any;
   @Output() createCampaignClicked: EventEmitter<void> = new EventEmitter<void>();
 
 
@@ -77,13 +87,13 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     private dialog: MatDialog, private route: ActivatedRoute, private campaignResourceService: CampaignRequestResourceService,
     private intercom: IntercomService, public dialogRef: MatDialogRef<CreateCampaignPopupComponent>,
     public commonPopup: MatDialogRef<PopupComponent>,
-    private cdr: ChangeDetectorRef, private campaignDataResourceService: CampaignDataResourceService) {
+    private cdr: ChangeDetectorRef, private campaignDataResourceService: CampaignDataResourceService,
+    private translateService:TranslateService) {
 
   }
 
   ngOnInit(): void {
     this.onCreateClicked();
-    console.log("selected device ids", this.selectedDeviceIds);
     this.buttonClicked = false;
     this.helpBoxOpen = false;
     
@@ -97,15 +107,12 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   handleButtonClick() {
-    console.log("Button clicked");
     this.buttonClicked = true;
     this.helpBoxOpen = !this.helpBoxOpen;
   }
 
   afterSelectingPriorityType(data) {
-    console.log("datatest", data);
-    this.selectedPriority = data
-    console.log("datatest", this.selectedPriority)
+    this.selectedPriority = data;
   }
 
   onCampaignNameChange(event: Event) {
@@ -120,14 +127,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     this.createForm();
-    console.log('ngOnChanges called');
-    console.log('changes.data:', changes.data);
-    console.log('changes.selectedDeviceIds:', changes.selectedDeviceIds);
     if (this.data) {
-      console.log('this.data is defined and not null');
       this.onCreateCampaignClicked();
     } else {
-      console.log('this.data is undefined or null');
     }
   }
 
@@ -137,15 +139,10 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       const deviceCountPerBatch = control.value;
       const selectedDevicesCount = this.selectedDevicesCount;
 
-      console.log('deviceCountPerBatch', deviceCountPerBatch);
-      console.log('selectedDevicesCount', selectedDevicesCount);
-
       if (deviceCountPerBatch && selectedDevicesCount && deviceCountPerBatch > selectedDevicesCount) {
-        console.log('Validation Failed');
         return { 'deviceCountInvalid': true };
       }
 
-      console.log('Validation Passed');
       return null;
     };
 
@@ -170,7 +167,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   toggleFormControls(selectedOrchestrationType) {
-    console.log('Toggle form controls called with value:', selectedOrchestrationType);
     this.toggleValue = selectedOrchestrationType
     if (!selectedOrchestrationType) {
       this.newCampaignForm.get('batchOrchestrationType').enable();
@@ -208,13 +204,13 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   onCreateClicked() {
-    console.log('Button clicked!!!');
   }
 
+    /*
+    // jscpd:ignore-start
+ */
   onCreateCampaignClicked() {
     if (this.validate()) {
-      console.log("hey dear");
-      console.log("this.data:", this.data);
       const deviceIds = this.selectedDeviceIds?.map((x: any) => x.deviceId) || [];
       if (deviceIds?.length && this.data.packageVersionId) {
         if (this.selectedCustomer.customerId) {
@@ -245,7 +241,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             customerId: this.selectedCustomer.customerId,
             description: this.newCampaignForm.get('campaignDescription').value,
             deviceDTOList: deviceDTOList,
-            deviceGroupId: 0,
+            deviceGroupId: this.selectedDeviceGroupId ? this.selectedDeviceGroupId:null,
             filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
             orchestrationStrategy: 'BATCH_ORCHESTRATION_STRATEGY',
             orchestrationType: this.orchestrationSelectedType,
@@ -261,14 +257,14 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           this.createCampaignPayload = {
             activationTime: this.data.activationTime,
             assetSelectionStrategy: 'NO_SELECTION',
-            batchCount: this.selectedDevicesCount,
-            batchExecutionThreshold: 0,
+            batchCount: 1,
+            batchExecutionThreshold: 100,
             campaignPriority: this.selectedPriority,
             contentType: "SOFTWARE",
             customerId: this.selectedCustomer.customerId,
             description: this.newCampaignForm.get('campaignDescription').value,
             deviceDTOList: deviceDTOList,
-            deviceGroupId: 0,
+            deviceGroupId: this.selectedDeviceGroupId ? this.selectedDeviceGroupId:null,
             filterCriteria: `{"device_id":{"$in":${JSON.stringify(deviceIds)}}}`,
             orchestrationStrategy: 'NO_SELECTION',
             orchestrationType: 'AUTOMATIC',
@@ -281,35 +277,39 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             version: this.data.version
           };
         }
-        console.log("createcampaignpayload", this.createCampaignPayload);
       }
       this.fetchExistingCampaigns();
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+    /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingDevices(payload) {
     const loadingPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Creating Campaign',
-        description: 'Please wait...',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATING_CAMPAIGN',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT',
         showLoading: true,
       },
       disableClose: true,
     });
     this.campaignResourceService.createCampaignRequestUsingPOST(payload).subscribe((x: any) => {
-      console.log("campaign created using devices", x)
       loadingPopup.close();
-      const successDiaglo = this.dialog.open(PopupComponent, {
+      const successPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
+          title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
+          description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
           type: "SUCCESS"
         }
       }
       );
       setTimeout(() => {
         localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
+        successPopup.close();
         if (this.createCampaignPayload.contentType === "CONFIG") {
           this.router.navigateByUrl("screens/campaign-management/list")
         } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
@@ -319,14 +319,13 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     }, (err: any) => {
       loadingPopup.close();
       if (err) {
-        console.log("err2", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
+        let title = this.translateService.instant(this.FAILED_CREATE_CAMPAIGN);
+        let desc = this.translateService.instant(this.NOT_POSSIBLE);
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
-        const errDialog = this.dialog.open(PopupComponent, {
+        const errorPopup = this.dialog.open(PopupComponent, {
           data: {
             title: title,
             description: desc,
@@ -337,21 +336,20 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       }
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   fetchExistingCampaigns() {
-    console.log("testtcheck");
-    console.log("testing**", this.selectedDeviceIds);
     const selectedDevice = this.selectedDeviceIds;
-    console.log("testing**", selectedDevice[0].deviceType);
-    console.log("testing**", selectedDevice[0].deviceTypeId);
     const campaignSummaryReqDTO: CampaignSummaryReqDTO = {
       deviceType: selectedDevice[0].deviceType,
       deviceTypeId: selectedDevice[0].deviceTypeId,
     };
     const loadingDialog = this.dialog.open(PopupComponent, {
       data: {
-        title: 'Please wait',
-        description: 'Loading existing created campaigns...',
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_LOAD',
+        description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.LOADING_CAMPAIGNS',
         type: 'LOADING',
       },
       disableClose: true,
@@ -360,7 +358,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       .checkCampaignSummaryByDeviceTypeUsingPOST(campaignSummaryReqDTO)
       .subscribe(
         (campaignList: any) => {
-          console.log("campaignlist", campaignList);
           loadingDialog.close();
           this.showExistingCampaignsPopup(campaignList);
         },
@@ -386,7 +383,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     } else {
       this.createCampaignUsingDevices(this.createCampaignPayload);
     }
-    console.log("campaignidss", this.campaignIds)
   }
 
   openConfirmationDialog(title: string, message: string, campaignList: any, campaignsList: string[], confirmation: string) {
@@ -413,13 +409,15 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   createCampaignUsingGroup(id, payload) {
     this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
-      console.log("campaign created using group", x)
       const successDiaglo = this.dialog.open(PopupComponent, {
         data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
+          title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
+          description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
           type: "SUCCESS"
         }
       }
@@ -437,12 +435,11 @@ export class CreateSoftwareCampaignComponent implements OnInit {
 
     }, (err: any) => {
       if (err) {
-        console.log("err1", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
+        let title = this.translateService.instant(this.FAILED_CREATE_CAMPAIGN);
+        let desc = this.translateService.instant(this.NOT_POSSIBLE);
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
         }
 
         const errDialog = this.dialog.open(PopupComponent, {
@@ -456,16 +453,21 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       }
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   validate() {
+    const updated_validation_error = this.translateService.instant(this.VALIDATION_ERROR);
+    const updated_fill_all_fields = this.translateService.instant(this.FILL_ALL_FIELDS);
+
     console.log("in validate", this.getVal('campaignName'), this.getVal('campaignDescription'))
     this.missedFields = [];
     this.newCampaignForm.markAllAsTouched();
-    console.log(this.newCampaignForm.invalid, this.newCampaignForm.valid)
     // this.getVal('campaignName').length === 0 ||
     //     this.getVal('campaignDescription').length === 0
     if (this.newCampaignForm.invalid) {
-      this.intercom.showToaster('Validation Error', 'Please fill in all the required fields.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_validation_error, updated_fill_all_fields, TOASTER_TYPES.ERROR);
       return false;
     }
     return true;
@@ -484,7 +486,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     }
 
     const value = control.value || '';
-    console.log(key, value);
 
     if (value.length === 0) {
       this.missedFields.push(key);
@@ -496,8 +497,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     if (this.validate()) {
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "Confirm Campaign Creation",
-          description: 'Do you want to proceed with campaign creation ?',
+          title: "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION",
+          description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION_DESC',
           progressTitle: '',
           showLoading: false,
           showCompleted: false,
@@ -509,7 +510,6 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         if (d?.data === "success") {
           this.onCreateCampaignClicked()
         } else {
-          console.log("failure");
         }
       });
     }

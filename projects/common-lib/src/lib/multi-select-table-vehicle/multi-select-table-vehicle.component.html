@@ -43,9 +43,9 @@
           placement="left" container="body">info_outlined</mat-icon>
         <ng-template #infoicon>
           <div>
-            <label class="label-class" >Model</label><br />
+            <label class="label-class" >{{'COMMON.MODEL'|translate}}</label><br />
             <span class="sp-class" 
-              title="{{row.tblVehicleModel.model ? row.tblVehicleModel.model : 'No data available'}}">{{row.tblVehicleModel.model ? row.tblVehicleModel.model : 'No data available'}}
+              title="{{row.tblVehicleModel.model ? row.tblVehicleModel.model : 'No data available'}}">{{row.tblVehicleModel.model ? row.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate)}}
               <br /></span>
             <mat-divider class="mat-divider-class" ></mat-divider>
           </div>

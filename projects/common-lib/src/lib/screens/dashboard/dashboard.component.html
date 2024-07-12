@@ -57,9 +57,9 @@
             <div>
               <div class="row-device">
                 Device Type</div>
-              <app-dropdown class="w-180"  [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType.deviceTypeName + ' - ' + activeDeviceType.deviceType"
+              <app-dropdown class="w-180"  [options]="deviceTypeOptions" [key]="'deviceType'" [label]="activeDeviceType?.deviceTypeName + ' - ' + activeDeviceType?.deviceType"
                 (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
-                [value]="activeDeviceType.deviceType"></app-dropdown>
+                [value]="activeDeviceType?.deviceType"></app-dropdown>
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@
           </div>
           <div class="col-md-6 row-ds">
             <!-- <div (click)="showCalender()"
-              st="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: 'Helvetica Neue Medium'; font-size: 14px; letter-spacing: 0;">
+              st="display: flex; justify-content: center; cursor: pointer; align-items: center; justify-content: center; text-align: center; color: #FFFFFF; font-family: var(--application-primary-font-medium); font-size: 14px; letter-spacing: 0;">
               <div st="line-height: 21px;"> Year {{ selectedDate.format('YYYY') }} </div>
               <div class="mx-1"><img src="/assets/img/icon/dash_calendar.svg"></div>
             </div>

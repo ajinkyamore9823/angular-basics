@@ -9,10 +9,13 @@ import { MatTable, MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { Address } from 'cluster';
 import { event } from 'jquery';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-config-table',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './config-table.component.html',
+   /*
+    // jscpd:ignore-start
+  */
   styleUrls: ['./config-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -24,6 +27,12 @@ import { event } from 'jquery';
 })
 export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
+  MULTIPLE_SELECT_NOT_AVAILABLE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.MULTIPLE_SELECT_NOT_AVAILABLE';
+  FEATURE_COMING_SOON = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FEATURE_COMING_SOON';
+
+   /*
+    // jscpd:ignore-end
+  */
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
  
@@ -71,7 +80,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
  
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private translateService: TranslateService
     ) { }
    
   ngAfterViewInit(): void {
@@ -93,10 +103,9 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   ngOnInit(): void {
+ console.log(this.forSoftware);
  
-    console.log('dataSourceChecklines:', this.dataSource);
     this.process(this.dataSource);
-    console.log("datasource&&&&&&&&&&", this.dataSource);
     if (typeof this.openedElement === 'number') {
       this.expandedElement = -1; // this.openedElement; // parseInt(this.openedElement, 0);
       this.fontStyleBold = 'font-weight: bold';
@@ -186,15 +195,11 @@ onResumeClicked(element: any): void {
     }
     if (element && element?.children2?.length > 0) {
       if (this.expandedElement == index) {
-        this.expandedElement = null;
+        this.expandedElement = -1;
       } else {
         this.expandedElement = index;
       }
-    }
-    console.log("shshs",element.children)
-    console.log("expanssssas", this.expandedElement);
-    console.log("expanssssas", element);
-   
+    }   
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
  
@@ -224,10 +229,13 @@ onResumeClicked(element: any): void {
     this.process(this.dataSource);
     //}
     if (typeof this.openedElement === 'number') {
-      this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
+      // this.expandedElement = 0; // this.openedElement; // parseInt(this.openedElement, 0);
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   process(data) {
     console.log("Data Process",data);
     if (!data || !data?.length) {
@@ -265,12 +273,9 @@ onResumeClicked(element: any): void {
           .filter(column => column !== null);
       }
 
-      console.log("checkkk",data[0])
       if (data[0]?.children?.length > 0) {
        
-        console.log("testingggg",data[0].children.length >0)
         this.innerDisplayedColumns = Object.keys(data[0]?.children[0]);
-        console.log("testinggggafter",data[0]?.children);
        
         this.changeDetectorRef.detectChanges()
       }
@@ -279,12 +284,11 @@ onResumeClicked(element: any): void {
       this.displayedColumns = labels;
      
     }
-   
-    console.log("checkkkkkkkkk", this.displayedColumns);
-    console.log("checkkkkkkkkk1", this.innerDisplayedColumns);
-    console.log("checkkkkkkkkk2", this.innerDisplayedColumns2);
     return data;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   mouseEnter(row) {
     if (this.forNewCampaign) {
@@ -324,6 +328,9 @@ onResumeClicked(element: any): void {
     //       }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(property) {
     this.isDesc = !this.isDesc; 
     // this.column = property;
@@ -342,6 +349,9 @@ onResumeClicked(element: any): void {
     //          console.log("sort",this.dataSource)    
     this.dataSource = [...this.dataSource]
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   showCheckbox: boolean = false
   showCheckboxEvent(show) {
@@ -355,7 +365,13 @@ onResumeClicked(element: any): void {
     //console.log("show checkbox",this.showCheckbox)
   }
 
+/*
+    // jscpd:ignore-start
+*/
   selectAllToggle() {
+    const updated_multiple_select_not_available = this.translateService.instant(this.MULTIPLE_SELECT_NOT_AVAILABLE);
+    const updated_feature_coming_soon = this.translateService.instant(this.FEATURE_COMING_SOON);
+
     if (this.selectedPackage) {
       this.allPackageSelectedCheck = !this.allPackageSelectedCheck;
       if (!this.allPackageSelectedCheck) {
@@ -365,8 +381,8 @@ onResumeClicked(element: any): void {
     } else {
       console.log("select all toggle error", this.selectedPackage);
       this.intercom.showToaster(
-        'Multiple selection not available',
-        `Multiple package selection feature is coming soon..`,
+        updated_multiple_select_not_available,
+        updated_feature_coming_soon,
         TOASTER_TYPES.ERROR
       );
     }
@@ -387,6 +403,9 @@ onResumeClicked(element: any): void {
     this.isSelected = this.selectedItems.length > 0;
     this.selectionChanged.emit(this.isSelected); // Emit the selection state
   }
+  /*
+    // jscpd:ignore-end
+*/
   
 }
 

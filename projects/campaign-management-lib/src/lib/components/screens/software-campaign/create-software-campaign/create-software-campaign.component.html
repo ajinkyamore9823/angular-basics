@@ -11,30 +11,29 @@
             <div class="form-group form-flat d-flex align-items-center">
              <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Target Package Details <span class="astriks-color">*</span></label>
+                <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_PACKAGE_DETAILS' | translate}} <span class="astriks-color">*</span></label>
                   <h3 class="form-g-label">
                     {{ data?.filename }}
                   </h3>
                    &nbsp;
                   <small class="form-text text-danger error-msg" *ngIf="!data?.filename">
-                    Please select package
+                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_PACKAGE' | translate}}
                   </small>
               </div>
             </div>
           </div>
-
           
           <div class="pt-20">
             <div class="form-group form-flat d-flex align-items-center">
              <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Device Count <span class="astriks-color">*</span></label>
+                <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT' | translate}} <span class="astriks-color">*</span></label>
                   <h3 class="form-g-label">
                     {{ selectedDevicesCount }}
                   </h3>
                   <small class="form-text text-danger error-msg"
                     *ngIf="!selectedDevicesCount">
-                    Please select device
+                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_SELECT_DEVICE' | translate}}
                   </small>
               </div>
             </div>
@@ -53,7 +52,7 @@
                   <div class="p-2"></div>
                 <div class="w-100 d-flex align-items-center">
                   
-                  <label class="label-margin">Batch Orchestration Strategy</label>
+                  <label class="label-margin">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_ORCHESTRATION_STRATEGY' | translate}}</label>
                   <div class="help-container">
                     <button (click)="handleButtonClick()" aria-label="More help for 'Frontend URL'"
                             class="pf-c-form__group-label-help custom-help-button">
@@ -82,7 +81,7 @@
               <div class="help-box-section"></div>
               <div class="help-box" [ngClass]="{ 'show': helpBoxOpen }">
                 <p *ngIf="helpBoxOpen">
-                  If batch orchestration is enabled, the OTA performed on devices are in batch. Devices per batch are sorted based on connection status and ids in ascending order.
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.IF_BATCH_ORCHESTRATION_IS_ENABLED' | translate}}
                 </p>
               </div>
               
@@ -95,14 +94,14 @@
                 <div class="form-group form-flat d-flex align-items-center">
                   <div class="p-2"></div>
                   <div class="w-100">
-                    <label for="batchOrchestrationType">Batch Orchestration Type:</label>
+                    <label for="batchOrchestrationType">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_ORCHESTRATION_TYPE' | translate}}: </label>
                     <div class="mt-2"> 
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; Manual
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="manual"> &nbsp; {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.MANUAL' | translate}}
                       </label>
                       &nbsp;&nbsp;&nbsp;
                       <label>
-                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic">&nbsp; Automatic
+                        <input type="radio" (change)="onOrchestrationTypeChange($event)" formControlName="batchOrchestrationType" value="automatic">&nbsp; {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.AUTOMATIC' | translate}}
                       </label>
                     </div>
                   </div>
@@ -114,7 +113,7 @@
                 <div class="form-group form-flat d-flex align-items-center">
                   <div class="p-2"></div>
                   <div class="w-100">
-                    <label for="deviceCount">Device Count Per Batch:</label>
+                    <label for="deviceCount">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT_PER_BATCH' | translate}}:</label>
                     <input type="number" placeholder="Enter Device Count" formControlName="deviceCount"
                     [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control">
                     <small class="form-text text-danger error-msg"
@@ -133,22 +132,22 @@
                 <div class="form-group form-flat d-flex align-items-center">
                  <div class="p-2"></div>
                   <div class="w-100">
-                    <label for="batchExecutionPercentage">Batch Execution Percentage:</label>
+                    <label for="batchExecutionPercentage">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE' | translate}}:</label>
                     <input type="number" placeholder="Enter Batch Execution Percentage"
                       formControlName="batchExecutionPercentage" [disabled]="!isBatchOrchestration" min="0" max="100"
                       class="form-control">
                       <small class="form-text text-danger error-msg"
                       *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('required') && newCampaignForm.get('batchExecutionPercentage').touched && !newCampaignForm.get('batchExecutionPercentage').value">
-                      Please enter Batch Execution Percentage.
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_ENTER_BATCH_EXECUTION_PERCENTAGE' | translate}}
                     </small>
                      <small class="form-text text-danger error-msg"
                         *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('min')">
-                     Batch Execution Percentage should be between 1 - 100.
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE_SHOULD_BE' | translate}}
                     </small>
 
                     <small class="form-text text-danger error-msg"
                           *ngIf="newCampaignForm.get('batchExecutionPercentage').hasError('max')">
-                          Batch Execution Percentage should be between 1 - 100.
+                          {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE_SHOULD_BE' | translate}}
                     </small>
                   </div>
                 </div>
@@ -166,7 +165,7 @@
         <div class="form-group form-flat d-flex align-items-center">
          <div class="p-2"></div>
           <div class="w-100">
-            <label for="campaignName">Campaign Name</label>
+            <label for="campaignName">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_NAME' | translate}} </label>
             <div class="input-group">
               <input
                 id="campaignName"
@@ -183,7 +182,7 @@
                 {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
             </small>
             <small class="form-text text-danger error-msg" *ngIf="newCampaignForm.get('campaignName').hasError('maxlength') && newCampaignForm.get('campaignName').touched">
-              Campaign name cannot exceed 50 characters.
+              {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_NAME_CANNOT_EXCEED' | translate}}
           </small>
           </div>
         </div>
@@ -194,17 +193,17 @@
         <div class="form-group form-flat d-flex align-items-center">
          <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Campaign Description <span class="astriks-color">*</span></label>
+            <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_DESCRIPTION' | translate}} <span class="astriks-color">*</span></label>
             <textarea formControlName="campaignDescription" maxlength=100 id="campaignDesc" name="campaignDesc" 
             placeholder="Enter Campaign Description" class="form-control textarea-width" type="text" autocomplete="off">
           </textarea>
       &nbsp;<small class="form-text text-danger error-msg" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
-        {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
+        {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg |translate }}
         
       </small>
 
       <small class="form-text text-danger  error-msg" *ngIf="newCampaignForm.get('campaignDescription').hasError('pattern')">
-        Special characters are not allowed.
+        {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SPECIAL_CHARACTERS_ARE_NOT_ALLOWED' | translate}}
       </small>
       
      
@@ -225,7 +224,7 @@
             <div class="form-group form-flat d-flex align-items-center">
                <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Priority:</label>
+                <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PRIORITY' | translate}}:</label>
                 <app-dropdown id="priority" [options]="priorityOptions" class="width-425"
                 [(value)]="selectedPriority" (afterSelected)="afterSelectingPriorityType($event)" >
                 </app-dropdown>
@@ -243,7 +242,7 @@
             <div class="form-group form-flat d-flex align-items-center">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="numberOfRetries">Number Of Re-tries:</label><br>
+                <label for="numberOfRetries">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NUMBER_OF_RE-TRIES' | translate}}:</label><br>
                 <input type="number" formControlName ="numberOfRetries" id="numberOfRetries"
                  name="numberOfRetries" class="form-control input-width-425" placeholder="Enter Number of Retries">
                 &nbsp;<small class="form-text text-danger error-msg"

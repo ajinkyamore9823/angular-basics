@@ -1,4 +1,4 @@
-<base-layout pageTitle="Device Groups" breadcrumb="Device Groups > Edit Group">
+<base-layout pageTitle="{{'COMMON.DEVICE_GROUPS' | translate}}" breadcrumb="{{'COMMON.DEVICE_GROUPS' | translate}} > {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_GROUP' | translate}}">
   <div class="container-fluid px-5 xm-1" >
     <creation-content-area [contentOptions]="contentOptions">
 
@@ -6,7 +6,7 @@
         [tabs]="tabs" (emitSelectedTab)="selectedTab($event)">
       </app-scrollabel-tabs>
 
-      <div *ngIf="activeTab === 'Device Details'">
+      <div *ngIf="activeTab === DEVICE_DETAILS">
         <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" class="form-class">
 
           <div  class="xm-3">
@@ -14,12 +14,12 @@
               <img class="img1" src="assets/img/device-management-logo.svg" alt="device-management-logo">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Device Group Name <span class="color-cs">*</span></label>
-                <input placeholder="Enter Device Group Name" formControlName="deviceTypeName" id="deviceTypeName"
+                <label for="email">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME' | translate}} <span class="color-cs">*</span></label>
+                <input placeholder="{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_PLACEHOLDER' | translate}}" formControlName="deviceTypeName" id="deviceTypeName"
                   class="form-control" type="text" autocomplete="off" >
                 &nbsp;<small  class="form-text text-danger sm-1"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceTypeName')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>
@@ -30,17 +30,17 @@
               <img class="img2" src="assets/img/device-management-logo.svg" alt="device-management-logo">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Device Group Description <span class="color-cs" >*</span></label>
+                <label for="email">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GEROUP_DESCRIPTION' | translate}} <span class="color-cs" >*</span></label>
                 <div class="textarea-wrapper">
                   <textarea  [(ngModel)]="value" (ngModelChange)="valueChange(value)"
                     maxlength="250" formControlName="deviceGroupDescription" id="deviceGroupDescription"
-                    class="form-control txt" cols="30" rows="4"></textarea>
+                    class="form-control description-textarea" cols="30" rows="4"></textarea>
                   <span class="remaning">/{{remainingText}}ch</span>
                 </div>
                 &nbsp;<small  class="form-text text-danger sm-1"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceGroupDescription')).hasError">
                   {{
-                  errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceGroupDescription')).getErrorMsg
+                  errorHandlingService.getErrorMsgsForFields(editDeviceForm.get('deviceGroupDescription')).getErrorMsg | translate
                   }}
                 </small>
               </div>
@@ -53,7 +53,7 @@
                >
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="phone label-1" >Device Groups Count:</label>
+                <label for="phone label-1" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUPS_COUNT' | translate}}</label>
                 <div class="mt-1 sm-2">{{ groupCount }}</div>
               </div>
             </div>
@@ -63,7 +63,7 @@
       </div>
 
 
-      <div *ngIf="activeTab === 'Select Devices'">
+      <div *ngIf="activeTab === SELECT_DEVICES">
         <div class="">
           <div class="sm-3">
             <!-- <div st="position: absolute;left: 3em;
@@ -79,12 +79,12 @@
     padding: 0px 5px;
     background-color: #344754;" class="mt-3" *ngIf="selectedDevices.length > 0">
               <span
-                st="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 11px; letter-spacing: 0; line-height: 30px;">
+                st="color: #FFFFFF; font-family: var(--application-primary-font-regular); font-size: 11px; letter-spacing: 0; line-height: 30px;">
                 {{selectedDevices.length}} devices are selected out of {{devicesForFilter.length}}</span>
             </div> -->
             <div>
               <!-- <div
-                st="font-family: 'Helvetica Neue Bold' !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
+                st="font-family: var(--application-primary-font-bold) !important;border-radius: 12px;background-color: #004373;margin: 3vh;"
                 class="row">
                 <div st="padding: 2vh;" class="col-md-4">FILTERS</div>
                 <div st="border-left: solid 0.5px rgba(0,154,255,0.15);padding: 2vh;" class="col-md-8">DEVICES FILTER
@@ -96,7 +96,7 @@
                   <div class="row-3">
                     <!-- <div st="border-bottom: solid 0.5px rgba(224,223,223,0.29);" class="p-3">
                             <div
-                              st="color: #FFFFFF; font-family: 'Helvetica Neue'; font-size: 12px; letter-spacing: 0; line-height: 30px;">
+                              st="color: #FFFFFF; font-family: var(--application-primary-font-regular); font-size: 12px; letter-spacing: 0; line-height: 30px;">
                               View Devices</div>
                             <app-dropdown st="display: block; width: 100%;" [options]="deviceOptions" [key]="'device'"
                               (afterSelected)="afterSelectingDevice($event)">
@@ -104,7 +104,7 @@
                           </div> -->
                     <div class="p-3 row-4" aria-disabled="true">
                       <div class="row-5">
-                        Device Type:</div>
+                        {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_TYPE' | translate}}</div>
                         <p class="p-5" >{{selectedDeviceGroup.deviceTypeName}} - {{selectedDeviceType}}</p>
                       <!-- <app-dropdown st="display: block; width: 100%;" [options]="deviceTypes" [key]="'deviceType'"
                         [label]="deviceTypeName + ' - ' + deviceType" (afterSelected)="afterSelectingDeviceType($event)"
@@ -115,9 +115,9 @@
                       <div  class="p-3 row-6">
                         <div class="div-card1"
                         >
-                          Connection Status</div>
+                        {{'COMMON.CONNECTION_STATUS' | translate}}</div>
                         <p class="ps-1" >
-                          Filter the Device List based on the Connection Status
+                          {{'COMMON.CONNECTION_STATUS_FILTER' | translate}}
                         </p>
                         <app-dropdown #dgnConnectionState class="dropdown-1" [options]="conectionStatuses"
                           [key]="'status'" (afterSelected)="afterSelectingConnection($event)"
@@ -147,23 +147,23 @@
                       <div class="p-3 div-card2">
                         <div class="div-card3"
                          >
-                          Fault Code</div>
+                         {{'COMMON.FAULT_CODE' | translate}}</div>
                         <p class="ps-2">
-                          Filter the Device List based on the Fault Status
+                          {{'COMMON.FAULT_CODE_FILTER' | translate}}
                         </p>
                         <app-dropdown #dgnFaultSelection class="dropdown-2" [options]="faultSelectionArr" [key]="'type'"
                           (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType" >
                         </app-dropdown>
                       </div>
                       <div class="p-3 dropdown-3"
-                        *ngIf="faultSelectionType === 'Select Fault Code'">
+                        *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
                         <div class="div-card4">
                           {{faultSelectionType}}</div>
                         <p class="ps-3">
-                          Filter the Device List based on the Fault Status
+                          {{'COMMON.FAULT_CODE_FILTER' | translate}}
                         </p>
 
-                        <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
+                        <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'"
                           [dropdownName]="'Fault code'" class="select-1"  [options]="faultsList"
                           [key]="'description'" [isSelectAll]="false" [valueKey]="'reasonCode'"
                           (afterSelected)="afterSelectingFaults($event)" [value]="selectedFaultsStatus"
@@ -171,9 +171,9 @@
                       </div>
                       <div class="p-3 div-card5">
                         <div class="div-card6">
-                          Operational Status</div>
+                          {{'COMMON.OPERATIONAL_STATUS' | translate}}</div>
                         <p class="ps-4" >
-                          Filter the Device List based on the Operational Status
+                          {{'COMMON.OPEARTIONAL_STATUS_FILTER' | translate}}
                         </p>
                         <app-dropdown  #dgnOperationalState class="dropdown-4"  [options]="operationalStatuses"
                           [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
@@ -184,9 +184,9 @@
                       <div  class="p-3 div-card7">
                         <div class="row-div2"
                          >
-                          Agency Name</div>
+                         {{'COMMON.AGENCY_NAME' | translate}}</div>
                         <p class="pa-1">
-                          Filter the Device List based on the Agencies
+                          {{'COMMON.AGENCY_NAME_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Agency Name'" 
                           [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
@@ -197,9 +197,9 @@
                       <div  class="p-3 div-card8">
                         <div class="div-card9"
                           >
-                          Operator Name</div>
+                          {{'COMMON.OPERATIOR_NAME' | translate}}</div>
                         <p class="pa-2" >
-                          Filter the Device List based on the Operators
+                          {{'COMMON.OPERATOR_NAME_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Operator Name'" 
                           [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
@@ -208,11 +208,10 @@
                         </app-select-search>
                       </div>
                       <div *ngIf="showBusFilters()"  class="p-3 div-card8">
-                        <div class="div-card9"
-                         >
-                          Facility Name</div>
+                        <div class="div-card9">
+                         {{'COMMON.FACILITY_NAME' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Facilities
+                          {{'COMMON.FACILITY_NAME_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Facility Name'" 
                           [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
@@ -223,9 +222,9 @@
 
                       <div *ngIf="showBusFilters()"  class="p-3 div-card8">
                         <div class="div-card9">
-                          Bus ID</div>
+                          {{'COMMON.BUS_ID' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Bus IDs
+                          {{'COMMON.BUS_ID_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Bus ID'" 
                           [key]="'busId'" [isSelectAll]="false" [options]="busIds"
@@ -236,9 +235,9 @@
 
                       <div *ngIf="showBusFilters()"  class="p-3 div-card8">
                         <div class="div-card9">
-                          Device Position</div>
+                          {{'COMMON.DEVICE_POSITION' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Device Positions
+                          {{'COMMON.DEVICE_POSITION_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="multiSelect select-2" [dropdownName]="'Device Position'"
                           [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
@@ -250,9 +249,9 @@
                       <div *ngIf="showTvmGateFilters()"  class="p-3 div-card8">
                         <div class="div-card9"
                           >
-                          Station</div>
+                          {{'COMMON.STATION' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Stations
+                          {{'COMMON.STATION_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Station'" 
                           [key]="'stationName'" [isSelectAll]="false" [options]="stations"
@@ -264,9 +263,9 @@
                       <div *ngIf="showTvmGateFilters()"  class="p-3 div-card8">
                         <div class="div-card9"
                          >
-                          Sub Station</div>
+                         {{'COMMON.SUB_STATION' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Sub Stations
+                          {{'COMMON.SUB_STATION_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Station'" 
                           [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
@@ -277,9 +276,9 @@
 
                       <div *ngIf="deviceType.deviceTypeName === 'Ticket Vending Machine'"  class="p-3 div-card8">
                         <div class="div-card9">
-                          Station Device Position</div>
+                          {{'COMMON.STATION_DEVICE_POSITION' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Station Device Positions
+                          {{'COMMON.STATION_DEVICE_POSITION_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Station Device Position'"
                           [key]="'key'" [isSelectAll]="false" [options]="stationDevicePositions"
@@ -290,9 +289,9 @@
 
                       <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier'"  class="p-3 div-card8">
                         <div class="div-card9">
-                          Gate Array</div>
+                          {{'COMMON.GATE_ARRAY' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Gate Array
+                          {{'COMMON.GATE_ARRAY_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect select-2" [dropdownName]="'Gate Array'" 
                           [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
@@ -304,9 +303,9 @@
                       <div *ngIf="selectedDeviceGroup.deviceTypeName === 'Reversible Gate Barrier'"  class="p-3 div-card8">
                         <div class="div-card9"
                           >
-                          Array Position Name</div>
+                          {{'COMMON.ARRAY_POSITION_NAME' | translate}}</div>
                         <p class="pa-2">
-                          Filter the Device List based on the Array Position Name
+                          {{'COMMON.ARRAY_POSITION_NAME_FILTER' | translate}}
                         </p>
                         <app-select-search [disabled]="false" class="multiSelect select-2" [dropdownName]="'Array Position'"
                           [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
@@ -322,7 +321,7 @@
 
                   </div>
                   <div  class="p-3 div2">
-                    <app-button (click)="resetFilter()">RESET</app-button>
+                    <app-button (click)="resetFilter()">{{'COMMON.RESET_BUTTON' | translate}}</app-button>
                   </div>
                   <!-- <div *ngIf="selectedDevice === 'Device Groups'" st="background-color: #24354A;">
                           <div>
@@ -339,7 +338,7 @@
 
                     <!-- Search Bar -->
                     <div class="search-wrapper search-wrap">
-                      <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                      <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                         (ngModelChange)="updateSearchModel($event)">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
@@ -367,14 +366,14 @@
                   </div>
                   <div class="example-container" [class.example-is-mobile]="true">
                     <div class="col-md-12 col-1">
-                      <div class="col-md-4 mr-3 col-2" [ngStyle]="{'display': devicesForFilter.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} devices found</div>
+                      <div class="col-md-4 mr-3 col-2" [ngStyle]="{'display': devicesForFilter.length>0 ? (selectedDevices.length === 0 ? 'inline-flex': 'none'): 'none' }" >{{devicesFound}} {{'COMMON.DEVICES_FOUND' | translate}}</div>
                       <div  class="col-md-4 mr-3 col-3"
                         [ngStyle]="{'display': selectedDevices.length>0 ? 'inline-flex' : 'none'}">
                   
                         <div #menu  class="example-container1">
                           <div class="menu-container menu-container1" (click)="showMenu = !showMenu">
-                            <div class="container-1">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">Device Selected</span> 
-                              <span *ngIf="selectedDevices.length>1">Devices Selected</span>
+                            <div class="container-1">{{selectedDevices.length}} &nbsp;<span *ngIf="selectedDevices.length==1">{{'COMMON.DEVICE_SELECTED' | translate}}</span> 
+                              <span *ngIf="selectedDevices.length>1">{{'COMMON.DEVICES_SELECTED' | translate}}</span>
                             </div>
                             <mat-icon>expand_more</mat-icon>
                           </div>
@@ -382,19 +381,20 @@
                           <div class="menu-option-wrapper option-wrapper-1" *ngIf="showMenu ">
                             <div *ngIf="selectOptions[0] && selectOptions[0]['key'];else showSimpleOptions">
                               <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                option['key'] }}</button>
+                                option['key'] | translate }}</button>
                             </div>
                             <ng-template #showSimpleOptions>
                               <button mat-menu-item *ngFor="let option of selectOptions" (click)="selectedViewOptions($event, option)">{{
-                                option }}</button>
+                                option | translate }}</button>
                             </ng-template>
                           </div>
-                          <span class="span-1" > out of {{devicesForFilter.length}} </span>
+                          <span class="span-1" > {{'COMMON.OUT_OF' | translate}} {{devicesForFilter.length}}  </span>
                         </div>
                       </div>
                       <button class="col-md-2 md-btn-1" mat-stroked-button color="primary" *ngIf="showView !== 'map'"
-                        [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle();selectedDevicesView = selectedDevices ">View
-                        Selected</button>
+                        [ngStyle]="{'visibility': selectedDevices.length>0 ? 'visible' : 'hidden'}" (click)="snav.toggle();selectedDevicesView = selectedDevices ">
+                        {{'COMMON.VIEW_SELECTED' | translate}}
+                      </button>
                       <div class="col-md-6" *ngIf="devicesForFilter.length>0">
                         <!-- <app-select-search [dropdownName]="'properties'" st="display: block; float: right; margin-right: 5px;"
                           [options]="dataViewOptions" [key]="'key'" [isSelectAll]="false" [valueKey]="'key'"
@@ -403,15 +403,15 @@
                         </app-select-search> -->
                         <div class="container-2"  *ngIf="showView == 'map'">
                         <button class="md-btn-2"  [ngClass]="showView != 'map' ?'btn-disabled':'btn-primary'"
-                      [disabled]="showView != 'map'" mat-button (click)="onGoClicked(false)">Filter</button>
+                      [disabled]="showView != 'map'" mat-button (click)="onGoClicked(false)">{{'COMMON.FILTER' | translate}}</button>
                       </div>
                         <app-dropdown  *ngIf="showView != 'map'"  [options]="sortOptions" [key]="'key'"
-                          (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'" class="filterSelect col-md-4 app-dropdown-1">Sort by
+                          (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4 app-dropdown-1">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
-                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'Data View'"  [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
-                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'"  [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'" [isSearch]="true" [isCheckbox]="true"
                           class="filterSelect2 col-md-6 select-search" [maxSelection]="2" [showSelectAll]="false"
-                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                          [searchPlaceholder]="'COMMON.SELECT_MAX_2'">{{'COMMON.DATA_VIEW' | translate}}</app-select-search>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -420,7 +420,7 @@
                           class="row">
                           <mat-nav-list>
                             <div id="test1">
-                              <div class="devices-count">{{selectedDevices.length}} selected devices
+                              <div class="devices-count">{{selectedDevices.length}}  {{'COMMON.SELECTED_DEVICES' | translate}}
                                 <span class="toolbar-filler span-2"></span>
                                 <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button md-btn-3"
                                   [hidden]="!snav.opened">
@@ -430,13 +430,13 @@
                               <mat-divider></mat-divider>
                               <div class="container-3" >
                                 <div class="search-wrapper search-wrap-1">
-                                  <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
+                                  <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
                                     (ngModelChange)="updateSelectedSearchModel($event)">
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>
                                 <app-dropdown *ngIf="showView != 'map'" class="app-dropdown-2"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
-                                  [value]="'Sort by'" class="">Sort by
+                                  [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="">{{'COMMON.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>
@@ -470,10 +470,8 @@
                                   <img src="assets/img/no_devices.svg">
                                   <br>
                                   <div class="container-5">
-                                    Please select
-                                    View
-                                    Devices & Device Type filters to view the device
-                                    list.</div>
+                                    {{'COMMON.PLEASE_SELECT' | translate}}
+                                  </div>
                                 </div>
                   
                               </div>

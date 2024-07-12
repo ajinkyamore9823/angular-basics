@@ -1,5 +1,5 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Device Configuration Prameter">
-  <div class="container-fluid py-4 px-5 pz-1" >
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE'|translate}} > {{'COMMON.DEVICE_CONFIGURATION_PARAMETER'|translate}}">
+  <div class="container-fluid px-5 pz-1" >
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation pz-2">
 
@@ -17,7 +17,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div class="row-sx" >
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div class="row-sx1" >
@@ -27,10 +27,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent p-content">
-                  Drag and drop or <a (click)="onUploadClicked()">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -58,12 +58,11 @@
               </div>
               <div class="row-content2" >
                 <div class="mb-2 mn-1" >
-                  SELECT DEVICE CONFIGURATION PRAMETER
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.SELET_DEVICE_CONFIGURATION_PARAMETER' | translate }}
                 </div>
                 <span class="sp-1">
-                  Drag & drop or <span class="sp-2" (click)="onUploadClicked()" >browse</span>
-                  your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.DRAG_AND_DROP' | translate }}  <span class="sp-2" (click)="onUploadClicked()" >{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.BROWSE' | translate }}</span>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DEVICE_CONFIGURATION_PARAMETER.FILE_HERE' | translate }}
                 </span>
               </div>
             </div>

@@ -2,7 +2,6 @@
 
 @import "../../../../../role-management/src/lib/components/roles-selection-popup/roles-selection.scss" ;
 
-@import "../selection-popup2.scss" ;
 // .x-icon-wrapper {
 //   display: flex;
 //   align-items: center;
@@ -43,7 +42,8 @@
 
 .roles-select-wrapper {
   display: block;
-  border: 1px solid var(--yellow);
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 8px;
   width: 534px;
   position: absolute;

@@ -371,33 +371,50 @@
   <!-- ************************ KAMP mat-table starts here************************ -->
   <div class="kamp-primary-div-with-border-box">
     <div class="kamp-mat-table">
-        <mat-table #table [dataSource]="dataSource" class="bootstrap">
+        <mat-table #table [dataSource]="dataSource">
           <ng-container matColumnDef="firstName">
-            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> FIRST NAME </mat-header-cell>
-            <mat-cell class="mt-cell" *matCellDef="let element"> 
+            <mat-header-cell *matHeaderCellDef> FIRST NAME </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <mat-radio-button></mat-radio-button> 
               <div class="row-container-2">
               {{element.firstName}}
             </div> </mat-cell>
           </ng-container>
       
           <ng-container matColumnDef="lastName">
-            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> LAST NAME </mat-header-cell>
-            <mat-cell class="mt-cell" *matCellDef="let element">
+            <mat-header-cell *matHeaderCellDef> LAST NAME </mat-header-cell>
+            <mat-cell *matCellDef="let element">
                <div class="row-container-2">
               {{element.lastName}}
             </div></mat-cell>
           </ng-container>
       
           <ng-container matColumnDef="dateCreated">
-            <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1"> DATE </mat-header-cell>
-            <mat-cell class="mt-cell" *matCellDef="let element">
+            <mat-header-cell *matHeaderCellDef> DATE </mat-header-cell>
+            <mat-cell *matCellDef="let element">
                <div class="row-container-2">
               {{element.dateCreated}}
             </div></mat-cell>
           </ng-container>
+
+          <ng-container matColumnDef="email">
+            <mat-header-cell *matHeaderCellDef> EMAIL </mat-header-cell>
+            <mat-cell *matCellDef="let element"> 
+              <div class="row-container-2">
+              {{element.email}}
+            </div> </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="location">
+            <mat-header-cell *matHeaderCellDef> LOCATION </mat-header-cell>
+            <mat-cell *matCellDef="let element"> 
+              <div class="row-container-2">
+              {{element.location}}
+            </div> </mat-cell>
+          </ng-container>
       
           <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-          <mat-row class="row-details row-details-1" *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
         </mat-table>
       </div>
       
@@ -416,6 +433,22 @@
       </div>
       
     </div>
+
+
+    <div class="margin-for-ref"></div>
+    
+
+    <!-- ************************ component ************************ -->
+    <!-- kamp Radio Button -->
+    <div class="kamp-primary-div-with-border-box">
+      <div style="display: flex; flex-direction: column;">
+        <div><mat-radio-button></mat-radio-button></div>
+        <div><mat-radio-button>Option 2</mat-radio-button></div>
+        <div><mat-radio-button>Option 3</mat-radio-button></div>
+      </div>
+      
+    </div>
+    <!-- *****************components end**************************** -->
 
 
   </div>

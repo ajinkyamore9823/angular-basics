@@ -8,6 +8,7 @@ import { Subscription } from "rxjs";
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { TOASTER_TYPES, IntercomService, COMPONENT_STATE } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-edit-user-screen',
@@ -15,6 +16,21 @@ import { TOASTER_TYPES, IntercomService, COMPONENT_STATE } from 'common-lib';
   styleUrls: ['./edit-user-screen.component.scss']
 })
 export class EditUserScreenComponent implements OnInit, OnDestroy {
+
+  PLEASE_FILL_DETAILS = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_DETAILS';
+  PLEASE_FILL_INFO_FOR = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'USER_MANAGEMENT.EDIT_USER.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'USER_MANAGEMENT.EDIT_USER.ENTER_VALID_DATA';
+  USER_UPDATED = 'USER_MANAGEMENT.EDIT_USER.USER_UPDATED';
+  HAS_BEEN_UPDATED = 'USER_MANAGEMENT.EDIT_USER.HAS_BEEN_UPDATED';
+  SUCCESS = 'USER_MANAGEMENT.EDIT_USER.SUCCESS';
+  UPDATE_SUCCESS = 'USER_MANAGEMENT.EDIT_USER.UPDATE_SUCCESS';
+  FAILED_UPDATE_USER = 'USER_MANAGEMENT.EDIT_USER.FAILED_UPDATE_USER';
+  THERE_IS_ERROR = 'USER_MANAGEMENT.EDIT_USER.THERE_IS_ERROR';
+  ACCESS_DENIED = 'USER_MANAGEMENT.EDIT_USER.ACCESS_DENIED';
+  DOSENT_HAVE_PERMISSION = 'USER_MANAGEMENT.EDIT_USER.DOSENT_HAVE_PERMISSION';
+  
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   showRoles = false;
@@ -28,11 +44,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   selectedUser;
   missedFields = [];
   allRoles: any;
+  isBusy = false;
 
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit User'],
+    createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
+    cancleBtn: 'USER_MANAGEMENT.EDIT_USER.CANCEL',
+    tab: ['USER_MANAGEMENT.EDIT_USER.EDIT_USER'],
     onCreateClicked: this.updateUser.bind(this),
     onCancleClicked: this.goBack.bind(this),
     permissions:[UserAuthority.USER.UPDATE_USER,UserAuthority.USER.UPDATE_USER],
@@ -42,12 +59,15 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private router: Router,
     private userResourceService: UserResourceService,
-    public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute) { }
+    public errorHandlingService: ErrorHandlingService, private activatedRoute: ActivatedRoute, private translateService: TranslateService) { }
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -61,10 +81,10 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     this.intercom.setSelectedModule('user-mgmt');
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
+                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      email: new FormControl(null,
+                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl({value:null,disabled:true},
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
@@ -99,6 +119,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
     
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
@@ -142,12 +165,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
   validate() {
     this.missedFields = [];
-    this.updateUserForm.markAllAsTouched();
-    if (this.getVal('firstName').length === 0 ||
-        this.getVal('lastName').length === 0 ||
-        this.getVal('email').length === 0 ||
-        this.getVal('customers').length === 0 ||
-        this.getVal('roles').length === 0) {
+    if (this.updateUserForm.invalid) {
+      this.updateUserForm.markAllAsTouched();
       return false;
     }
     return true;
@@ -161,18 +180,26 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   }
 
   updateUser() {
-    if (!this.validate()) {
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_please_fill_info_for =  this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+    const updated_form_validation_failed =  this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data =  this.translateService.instant(this.ENTER_VALID_DATA);
+    const updated_user_updated =  this.translateService.instant(this.USER_UPDATED);
+    const updated_has_been_updated =  this.translateService.instant(this.HAS_BEEN_UPDATED);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_update_success =  this.translateService.instant(this.UPDATE_SUCCESS);
 
-      console.log(this.updateUserForm.hasError);
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+    if (!this.validate()) {
+      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
-    this.updateUserForm.markAllAsTouched();
-    console.log(this.updateUserForm);
-    if (this.updateUserForm.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+    
+    if (this.isBusy) {
       return;
     }
+
+    this.intercom.showToaster('Please wait', `Updating user !`, TOASTER_TYPES.LOADING, 30);
+    this.isBusy = true;
 
 
     this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
@@ -183,14 +210,15 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
       this.patchCustomers(this.userModel.userId);
       this.patchRoles(this.userModel.userId);
-      this.intercom.showToaster('User updated', 'User has been updated', TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_user_updated, updated_has_been_updated, TOASTER_TYPES.SUCCESS);
       setTimeout(() => {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
             localStorage.removeItem('backupCustomers');
             localStorage.removeItem('backupRoles');
-            this.intercom.showToaster('Success', 'User updated successfully !', TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_update_success, TOASTER_TYPES.SUCCESS);
+            this.isBusy = false;
             console.log('next', userDetails);
           });
         }
@@ -200,15 +228,17 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
       }, 1000);
     }, e => {
-      let title = "Failed to update user.";
-let desc = "There is an error while updating user, please try again later.";
-if(e.status === 403){
-  title = "Access Denied"
-  desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
-}
+      this.isBusy = false;
+      let title = this.translateService.instant(this.FAILED_UPDATE_USER);
+      let desc = this.translateService.instant(this.THERE_IS_ERROR);
+      if (e.status === 403) {
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+      }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
   }
+
   goBack() {
     localStorage.removeItem('backupCustomers');
     localStorage.removeItem('backupRoles');

@@ -1,15 +1,15 @@
 <div mat-dialog-content class="resolution-class">
     <div class="popup-heading">
-        Confirmation Required
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRMATION_REQUIRED'|translate}}
     </div>
     <div class="bottom-line"></div>
     <div class="trip-text">
-        <li>You are replacing broken car with new car.</li>
-        <li> Are you sure, you have selected an extra car for the trip.</li> <br>
-        Please click "Yes" to proceed.
+        <li>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.BROKEN_WITH_NEW'|translate}}</li>
+        <li> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ARE_YOU_SURE_SELECTED_CAR'|translate}}</li> <br>
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CLICK_YES'|translate}}
     </div>
 </div>
 <div class="position">
-    <button class="kamp-secondary-button mr-15" [mat-dialog-close]="false">Cancel</button>
-    <button class="kamp-primary-button" [mat-dialog-close]="true">Yes</button>
+    <button class="kamp-secondary-button mr-15" [mat-dialog-close]="false">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}}</button>
+    <button class="kamp-primary-button" [mat-dialog-close]="true">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.YES'|translate}}</button>
 </div>

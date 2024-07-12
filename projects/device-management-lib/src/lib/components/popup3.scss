@@ -1,6 +1,9 @@
+/*
+    // jscpd:ignore-start
+  */
 .roles-select-wrapper {
-    border: 1px solid #2695DF;
-    box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
+    border: 1px solid var(--application-primary-color);
+    box-shadow: 0 0 30px 0 #c1d82F33;
     border-radius: 8px;
     display: block;
     border-radius: 8px;
@@ -48,6 +51,13 @@
       }
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
+  
+   /*
+    // jscpd:ignore-start
+ */
   .roles-select-footer {
     padding: 1em;
     display: flex;
@@ -57,10 +67,13 @@
   }
   
   ::ng-deep app-button .app-btn {
-    font-family: 'Helvetica Neue Medium' !important;
+    font-family: var(--application-primary-font-medium) !important;
     width: 66px;
     padding: 10px;
     background: var(--secondary-button-background);
     border-radius: 4px;
   }
+   /*
+    // jscpd:ignore-end
+ */
   

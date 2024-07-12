@@ -12,6 +12,7 @@ import { ReferenceDataFilesControllerService } from 'api-lib';
 import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { NewCustomerPackagesScreenComponent } from './new-customer-packages-screen.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewCustomerPackagesScreenComponent', () => {
   let component: NewCustomerPackagesScreenComponent;
@@ -43,7 +44,7 @@ describe('NewCustomerPackagesScreenComponent', () => {
       showToaster: (string, arg, eRROR) => ({})
     });
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [HttpClientTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCustomerPackagesScreenComponent],
       providers: [

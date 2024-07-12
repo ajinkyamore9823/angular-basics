@@ -31,17 +31,8 @@
   display: block;
 }
 
-.header-content {
-  color:  var(--application-table-header-text-color);
-  font-family: 'Helvetica Neue Medium';
-  padding: 0 1em;
-  font-size: 12px;
-  letter-spacing: 0.42px;
-  line-height: 15px
-}
-
 .rows-content {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -50,24 +41,7 @@
   cursor: pointer;
 }
 
-.pt-10 {
-  padding-top: 10px;
-}
-
-.pd-l {
-  padding-left: 1em !important;
-}
-
-.fault-header-col {
-  background: var(--application-table-header-background);
-  margin: 1em;
-  border-bottom: none;
-  font-size: 18px;
-  border-radius: 12px;
-  min-height: 36px
-}
-
-.fault-col {
-  margin: 0px 23px;
-  border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+mat-row,
+mat-header-row{
+  margin-left:10px;
 }

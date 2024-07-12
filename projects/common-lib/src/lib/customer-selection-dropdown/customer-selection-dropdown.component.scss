@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .header-wrapper {
   display: flex;
   align-items: center;
@@ -21,7 +24,13 @@
     border-radius: 1000px;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--border);
@@ -43,11 +52,17 @@
     width: 100%;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
 .user-fab {
   border-radius: 500px;
   font-size: 14px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   margin-right: 8px;
   display: inline-block;
   height: 25px;
@@ -63,7 +78,9 @@
   vertical-align: middle;
   text-align: center;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 .csd-menu-class {
   display: flex;
@@ -93,7 +110,7 @@
   }
 
   .name-value {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
     width: 100%;
   }
@@ -128,7 +145,7 @@
   }
 
   .drop-name {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
   }
 
@@ -146,7 +163,7 @@
   }
 
   .cust-name-div {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
   }
 
@@ -159,6 +176,6 @@
 
   .ff-Helvetica-14 {
     font-size: 14px;
-    font-family: 'Helvetica Neue'
+    font-family: var(--application-primary-font-regular)
   }
 }

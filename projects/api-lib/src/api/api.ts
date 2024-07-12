@@ -140,6 +140,8 @@ export * from './dtcMasterController.service';
 import { DtcMasterControllerService } from './dtcMasterController.service';
 export * from './fleetResource.service';
 import { FleetResourceService } from './fleetResource.service';
+export * from './certificateController.service'
+import { CertificateControllerService } from './certificateController.service';
 
 
 
@@ -172,5 +174,6 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     TblViolationReportControllerService,GeofenceAssetMappingControllerService,GeofenceUserMappingControllerService,
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
     BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,
-    PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService
+    PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
+    CertificateControllerService
 ];

@@ -1,4 +1,4 @@
-<base-layout pageTitle="Customer Management" breadcrumb="Customer Management > Create Customer">
+<base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CREATE_CUSTOMER' | translate}}">
   <div class="container-fluid px-5 pd-r">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" class="form-css">
@@ -9,12 +9,12 @@
               <img src="assets/img/Customer .svg" alt="user-icon" class="user-img">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="customer_name">Customer Name <span class="astriks-color">*</span></label>
-                <input autocomplete='off'  placeholder="Enter Customer Name" id="customer_name" formControlName="customerName"
+                <label for="customer_name">{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CUSTOMER_NAME' | translate}} <span class="astriks-color">*</span></label>
+                <input autocomplete='off'  placeholder="{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.ENTER_CUSTOMER_NAME' | translate}}" id="customer_name" formControlName="customerName"
                   class="form-control" type="text" autocomplete="off" (change)="checkMultipleSpace($event.target)">
                   &nbsp;<small class="form-text text-danger font-12"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('customerName')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>
@@ -27,11 +27,11 @@
               <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="email">Email ID <span class="astriks-color">*</span></label>
-                <input autocomplete='off' placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="email">
+                <label for="email">{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.EMAIL_ID' | translate}} <span class="astriks-color">*</span></label>
+                <input autocomplete='off' placeholder="{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.XYZ@ABCD.COM' | translate}}" formControlName="email" id="email" class="form-control" type="email">
                 &nbsp;<small class="form-text text-danger font-12"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('email')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>
@@ -44,7 +44,7 @@
               <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="phone">Phone</label>
+                <label for="phone">{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.PHONE' | translate}}</label>
                 <input autocomplete='off' placeholder="+1 7877229900" formControlName="phoneNumber" id="phone" class="form-control"
                   type="text" autocomplete="off">
                   &nbsp;<small class="form-text text-danger font-12"
@@ -62,12 +62,12 @@
               <img src="assets/img/location-icon.svg" alt="location-icon" class="user-img">
               <div class="p-2"></div>
               <div class="w-100">
-                <label for="location">Location <span class="astriks-color">*</span></label>
-                <input autocomplete='off' placeholder="Select Location" formControlName="location" id="location" class="form-control"
+                <label for="location">{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.LOCATION' | translate}} <span class="astriks-color">*</span></label>
+                <input autocomplete='off' placeholder="{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.SELECT_LOCATION' | translate}}" formControlName="location" id="location" class="form-control"
                   type="text" autocomplete="off">
                   &nbsp;<small class="form-text text-danger font-12"
                   *ngIf="errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).hasError">
-                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg }}
+                  {{ errorHandlingService.getErrorMsgsForFields(newCustomerForm.get('location')).getErrorMsg | translate}}
                 </small>
               </div>
             </div>

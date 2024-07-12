@@ -1,21 +1,22 @@
-<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Package Details">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS' | translate}}">
   <div class="container-fluid py-4 px-5">
     <div class="pz-1">
 
       <div class="pz-2" [ngStyle]="">
         <div class="row-upload" >
-          <app-button class="btn-class" (click)="onPackageClicked()">Upload Table Packages</app-button>
+          <app-button class="btn-class" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
         </div>
 
-        <tabs [tabs]='["Package Details"]' class="tabs-class" ></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_DETAILS"]' class="tabs-class" ></tabs>
       </div>
+
 
       <div class="py-3">
         <div class="rows-content">
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0'>
           </app-nested-collapsible-table>
           <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 no-record">
-            No records found
+            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
           </h3>
         </div>
       </div>

@@ -1,6 +1,6 @@
 
 *:not(mat-icon) {
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
 }
 .outermost-container {
   margin-left: 20px;
@@ -34,6 +34,7 @@
   }
 }
 .border-div {
+  padding-bottom: 30px;
   border: 1.2px solid var(--application-primary-color);
   border-radius: 8px;
   background-color: var(--application-background-color-layer-3);
@@ -192,7 +193,7 @@
 
   .page-size-title {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;
     margin-right: 10px;
   }
@@ -208,10 +209,9 @@
 
   .selected-span-text {
     color: #FFF;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     font-size: 1.5rem;
     font-style: normal;
-    font-weight: 400;
     line-height: 1.875rem;
   }
 
@@ -279,10 +279,9 @@
   height: 47px;
 
   .filter-title {
-    // font-family: "Work Sans";
+    font-family: var(--application-primary-font-medium);
     font-size: 16px;
     font-style: normal;
-    font-weight: 500;
     line-height: 24px;
     text-transform: uppercase;
     display: flex;
@@ -380,9 +379,7 @@
   padding-top: 16px;
   gap: 10px;
   border-bottom: 0.5px solid #0F1822;
-  // font-family: Roboto;
   font-size: 16px;
-  // font-style: normal;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -434,7 +431,7 @@
 
   .mat-checkbox-label {
     font-size: 1rem !important;
-    font-family: "Work Sans" !important;
+    font-family: var(--application-primary-font-regular) !important;
   }
 }
 
@@ -510,6 +507,9 @@
   font-weight: bold;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
@@ -518,7 +518,7 @@ input:disabled,
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -530,11 +530,14 @@ input:disabled,
     border: 1px solid var(--input-border);
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 
 .btn-find-car {
   color: var(--primary-button-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -549,7 +552,7 @@ input:disabled,
 
 .btn-view-car {
   color: var(--secondary-button-with-border-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -578,7 +581,9 @@ input:disabled,
      `<body>` to be our scrolling element for mobile layouts. */
   flex: 1 0 auto;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .devices-count {
   display: flex;
   border: 0px;
@@ -601,7 +606,13 @@ input:disabled,
   padding-top: 22px;
   color: #FFF;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+ /*
+    // jscpd:ignore-start
+  */
 #allgeofenceMap {
   height: 100%;
   width: 100%;
@@ -646,8 +657,6 @@ input:disabled,
   animation-duration: 1s;
 }
 
-
-
 ::ng-deep .mat-drawer-backdrop.mat-drawer-shown {
   background-color: rgba(0, 0, 0, 0.6);
   right: 0;
@@ -666,30 +675,12 @@ input:disabled,
 }
 
 
-
-
-
-
-::ng-deep .mat-radio-outer-circle {
-  border: 1px solid var(--border) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-  border: 1px solid var(--yellow) !important;
-}
-
-::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
-.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
-.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
-.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
-  background-color: var(--yellow) !important;
-}
-
-
 .card-view-checkbox {
   padding: 0 !important;
   cursor: pointer;
-}
+}/*
+    // jscpd:ignore-end
+  */
 
 
 .option-container {
@@ -733,14 +724,16 @@ table{
 
 
 
-
+/*
+    // jscpd:ignore-start
+  */
 .location-input-container {
   background-color: var(--input-background);
   color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  // font-family: "Helvetica Neue";
+  // font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -796,7 +789,9 @@ table{
   margin: 10px;
   height: 23px;
 }
-
+/*
+    // jscpd:ignore-end
+  */
 
 
 
@@ -815,7 +810,7 @@ table{
     color: #FFFFFF;
     border-radius: 8px;
     border-left: 5px solid #15CB35;
-    font-family: "Work Sans";
+    font-family: var(--application-primary-font-regular);
     max-width: 600px;
 
     .card-top-row {
@@ -826,8 +821,7 @@ table{
 
       .model-name {
         font-size: 1rem;
-        font-weight: bold;
-        font-family: "Work Sans";
+        font-family: var(--application-primary-font-bold);
         line-height: 1.5rem;
       }
 

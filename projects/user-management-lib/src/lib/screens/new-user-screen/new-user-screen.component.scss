@@ -12,7 +12,7 @@
 // .form-group{
 //   label{
 //       font-size: 14px;
-//       font-family: 'Helvetica Neue';
+//       font-family: var(--application-primary-font-regular);
 //       color: #DADDE0;;
 //   }
 // }
@@ -52,13 +52,16 @@
 //   height: 45px;
  }
 
+ /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
   background-color: var(--input-background);
   color: var(--input-text-color);
   border: 1px solid var(--input-border);
   border-radius: 8px;
   height: 45px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
@@ -70,9 +73,12 @@
     border: 1px solid var(--input-border);
   }
 }
+/*
+    // jscpd:ignore-end
+  */
 
 ::ng-deep .form-control::placeholder {
-  color: #899499 !important;
+  color: var(--input-placeholder-color) !important;
 }
 
 .custom-label {

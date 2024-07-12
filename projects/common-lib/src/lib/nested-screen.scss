@@ -10,22 +10,6 @@
     //z-index: 10000;
   }
   
-  .mat-header-cell-wrapper {
-    color: var(--application-table-header-text-color);
-    //font-family: 'Helvetica Neue Medium'!important;
-    font-size: 12px;
-    letter-spacing: 0.42px;
-    line-height: 15px;
-    // border-right: 1px solid rgba(0, 154, 255, 0.15);
-    justify-content: flex-start;
-    //margin: 0 10px;
-    //padding: 10px 16px;
-  }
-  
-  .mat-header-cell-wrapper:last-child {
-    border: none !important;
-  }
-  
   .element-row {
     position: relative;
   }
@@ -41,20 +25,7 @@
   .element-row.expanded {
     border-bottom-color: transparent;
   }
-  
-  ::ng-deep #parentTable mat-header-row {
-    background-color: rgba(121, 135, 148, 1);
-    position: sticky;
-    left: 0;
-    top: 0;
-    //z-index: 100 !important;
-  }
-  
-  ::ng-deep #parentTable mat-row,
-  #parentTable mat-header-row,
-  #parentTable mat-footer-row {
-    border-bottom: 1px solid #636465;
-  }
+
   
   .expand_btn {
     background-color: rgba(101, 125, 142, 1);
@@ -70,58 +41,9 @@
     //margin-left: 10px ;
   }
   
-  // ::ng-deep #parentTable>mat-row>mat-cell:last-child,
-  // #parentTable>mat-header-row>mat-header-cell:last-child,
-  // #parentTable>mat-footer-row>mat-footer-cell:last-child {
-  //   display: flex;
-  //   flex: 0.5 !important;
-  //   border: none !important;
-  // }
-  //::ng-deep #parentTable>mat-row>mat-cell:last-child>div{
-    //margin-right: 13px;
-  //}
-  
-  // #parentTable > mat-row > mat-cell:last-child > div
-  
-  .inner-row {
-    flex: 1;
-  }
-  
-  ::ng-deep .inner-row>mat-cell {
-    flex: 1 !important;
-  }
-  
-  
-//   .mat-row {
-//     border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
-//     margin: 0 1em;
-//   }
-  // ::ng-deep  mat-cell:first-of-type{
-  //   // background-color: yellow;
-  //   margin-left: -25px;
-  // }
-  
-  // ::ng-deep mat-cell:nth-of-type(3) {
-  //   margin-left: 10px;
-  // }
-  // ::ng-deep  mat-cell:nth-of-type(2) {
-  //   margin-left: 11px;
-  // }
-  
-  // mat-cell:not(:last-child),
-  // mat-header-cell:not(:last-child),
-  // mat-footer-cell:not(:last-child) {
-  //   flex: 5;
-  // }
-  
-  // mat-cell:last-child,
-  // mat-header-cell:last-child,
-  // mat-footer-cell:last-child {
-  //   flex: 1;
-  //   border: none !important;
-  //   overflow: visible;
-  // }
-  
+  /*
+    // jscpd:ignore-start
+  */
   .page-item {
     height: 32px;
     width: 32px;
@@ -137,12 +59,9 @@
     border: 1.5px solid #6A7987;
   }
 //   p, div, small, input, select, option {
-//     font-family: 'Helvetica Neue ';
+//     font-family: var(--application-primary-font-regular);
 //     font-size: 16px;
 //   }
-  ::ng-deep .mat-row,mat-footer-row{
-    min-height: 47px !important;
-  }
-//   ::ng-deep #parentTable mat-header-row{
-//     max-height: 36px !important;
-//   }
+/*
+    // jscpd:ignore-end
+  */

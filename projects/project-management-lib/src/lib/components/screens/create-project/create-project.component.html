@@ -1,6 +1,6 @@
 <base-layout
-  pageTitle="Project Management"
-  breadcrumb="Project Management > {{breadcrumb}}"
+  pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.PROJECT_MANAGEMENT' | translate}} "
+  breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.PROJECT_MANAGEMENT' | translate}} > {{breadcrumb | translate}}"
 >
   <div
     class="container-fluid py-4 px-5 content-wrapper outermost-container">
@@ -15,13 +15,13 @@
         <mat-step [stepControl]="firstFormGroup">
           <form
             [formGroup]="firstFormGroup" class="form-section">
-            <ng-template matStepLabel>Basic Information</ng-template>
+            <ng-template matStepLabel>{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BASIC_INFORMATION' | translate}}</ng-template>
             <div class="details-container">
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="geofence_name">Application Name <span class="required-fields">*</span>: </label>
+                  <label for="geofence_name">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.APPLICATION_NAME' | translate}} <span class="required-fields">*</span>: </label>
                   <input
-                    placeholder="Enter Application Name"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.ENTER_APPLICATION_NAME' | translate}}"
                     id="application_name"
                     formControlName="applicationName"
                     class="form-control"
@@ -31,13 +31,13 @@
                   />
                   <mat-error
                     *ngIf="firstFormGroup.controls['applicationName'].hasError('minlength') || firstFormGroup.controls['applicationName'].hasError('maxlength')">
-                    Project Name must be between 3 and 250 characters.
+                    {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROJECT_NAME_MUST_BE_BETWEEN' | translate}}
                   </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="support_email">Support Email <span class="required-fields">*</span>: </label>
+                  <label for="support_email">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SUPPORT_EMAIL' | translate}} <span class="required-fields">*</span>: </label>
                   <input
                     placeholder="help@mycompany.com"
                     id="support_email"
@@ -51,9 +51,9 @@
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="description">Description <span class="required-fields">*</span>: </label>
+                  <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DESCRIPTION' | translate}} <span class="required-fields">*</span>: </label>
                   <textarea
-                    placeholder="Add Description"
+                    placeholder="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.ADD_DESCRIPTION' | translate}}"
                     id="description"
                     formControlName="description"
                     class="form-control"
@@ -64,13 +64,13 @@
                   </textarea>
                   <mat-error
                     *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
-                    Description must be between 3 and 250 characters.
+                    {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DESCRIPTION_MUST_BE_BETWEEN' | translate}}
                   </mat-error>
                 </div>
               </div>
               <div class="form-group form-flat">
                 <div class="w-100">
-                  <label for="locals">Locals <span class="required-fields">*</span>: </label>
+                  <label for="locals">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.LOCALS' | translate}} <span class="required-fields">*</span>: </label>
                   <input
                     placeholder="Select Locals"
                     id="locals"
@@ -87,14 +87,14 @@
         </mat-step>
         <mat-step [stepControl]="secondFormGroup">
           <form [formGroup]="secondFormGroup">
-            <ng-template matStepLabel>Media</ng-template>
+            <ng-template matStepLabel>{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.MEDIA' | translate}}</ng-template>
             <div class="form-group form-flat">
               <div class="media-container">
                 <div class="media-controls">
                   <div class="form-group form-flat">
                     <div class="w-100">
-                      <label for="image">Store page hero image: </label>
-                      <p class="file-size-info">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <label for="image">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.STORE_PAGE_HERO_IMAGE' | translate}}: </label>
+                      <p class="file-size-info">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.RECOMMENDED_SIZE' | translate}}</p>
                       <div class="text-center drag-area hero-drag-area">
                         <div class="d-flex align-items-center justify-content-center inner-drag-area">
                           <img class="hero-uploaded-image" *ngIf="heroImage" [src]="heroImageUrl" alt="Uploaded image" (click)="imageFileInput.click()">
@@ -107,8 +107,8 @@
                   </div>
                   <div class="form-group form-flat">
                     <div class="w-100">
-                      <label for="screenshot">Application screenshot: </label>
-                      <p class="file-size-info">Recommended size: 1000px * 300px | 1MB | JPG, PNG</p>
+                      <label for="screenshot">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.APPLICATION_SCREENSHOT' | translate}}: </label>
+                      <p class="file-size-info">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.RECOMMENDED_SIZE' | translate}}: 1000px * 300px | 1MB | JPG, PNG</p>
                       <div fxLayout="row" fxLayoutGap="15px">
                         <div class="text-center drag-area screenshot-drag-area">
                           <div class="d-flex align-items-center justify-content-center inner-drag-area">
@@ -159,7 +159,7 @@
                     <div class="w-100">
                         <div class="text-center drag-area add-ss-btn-area">
                           <div class="d-flex align-items-center justify-content-center add-ss-btn-div">
-                            <span class="add-ss-btn" (click)="addButtonClicked($event)">+ Add More Screenshot</span>
+                            <span class="add-ss-btn" (click)="addButtonClicked($event)">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.ADD_MORE_SCREENSHOT' | translate}}</span>
                           </div>
                         </div>
                     </div>
@@ -171,19 +171,19 @@
         </mat-step>
         <mat-step [stepControl]="thirdFormGroup">
           <form [formGroup]="thirdFormGroup">
-            <ng-template matStepLabel>Binaries</ng-template>
+            <ng-template matStepLabel>{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BINARIES' | translate}}</ng-template>
             <div class="form-group form-flat">
               <div class="media-container">
                 <div class="media-controls">
 
-                      <label for="fileInput">Select Package: </label>
+                      <label for="fileInput">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SELECT_PACKAGE' | translate}}: </label>
                       <div class="text-center drag-area package-drag-area">
                         <div class="d-flex align-items-center justify-content-center inner-drag-area">
                           <img class="package-upload-image" src="assets/img/upload-doc.svg" alt="Upload Icon">
                           <div class="drag-drop-div">
                             <p class="drag-drop-para">
-                              Drag and drop or
-                              <a (click)="fileInput.click()" class="browse-link">browse</a> your file here
+                              {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DRAG_AND_DROP_OR' | translate}}
+                              <a (click)="fileInput.click()" class="browse-link">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BROWSE' | translate}}</a> {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.YOUR_FILE_HERE' | translate}}
                             </p>
                             <span class="bold-text" *ngIf="uploadedFileName">{{ uploadedFileName }}</span>
                           </div>
@@ -194,14 +194,14 @@
                       
                       <div class="form-group form-flat">
                         <div class="w-100">
-                          <label for="version">Version: </label>
+                          <label for="version">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.VERSION' | translate}}: </label>
                           <input placeholder="v.2.1" id="version" formControlName="version" class="form-control" type="text"
                             autocomplete="off" (change)="checkMultipleSpace($event.target)">
                         </div>
                       </div>
                       <div class="form-group form-flat">
                         <div class="w-100">
-                          <label for="description">Description: </label>
+                          <label for="description">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DESCRIPTION' | translate}}: </label>
                           <textarea
                         placeholder="Add Description"
                         id="description"

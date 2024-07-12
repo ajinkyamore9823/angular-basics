@@ -12,6 +12,7 @@ import { PackagesDetailsComponent } from '../packages-details/packages-details.c
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of, throwError } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PackagesScreenComponent', () => {
   let component: PackagesScreenComponent;

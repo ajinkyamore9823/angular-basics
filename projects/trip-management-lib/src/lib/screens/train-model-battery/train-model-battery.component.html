@@ -3,7 +3,7 @@
     <div class="model-training-section">
 
         <div class="pd-15">
-            <div class="mr-1">Vehicle</div>
+            <div class="mr-1">{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE' | translate}}</div>
             <div class="inner-drop">
                 <app-dropdown id="selectedBattery" #selectedBattery 
                     class="battery-dropdown drop-width"
@@ -18,7 +18,7 @@
             <div class="header-row-last data-content">
                 <div class="custom-column">
                     <div class="column-header">
-                        Training Data
+                        {{'DATA_SCIENCE.LI_ION_BATTERY.TRAINING_DATA' | translate}}
                     </div>
                     <div class="custom-row" *ngFor="let data of trainingData">
                         <label class="checkbox-container">{{data}}
@@ -39,7 +39,7 @@
                 </div>
                 <div class="custom-column">
                     <div class="column-header">
-                        Available Data
+                        {{'DATA_SCIENCE.LI_ION_BATTERY.AVAILABLE_DATA' | translate}}
                     </div>
                     <div class="custom-row" *ngFor="let data of allData">
                         <label class="checkbox-container">{{data}}
@@ -59,7 +59,7 @@
                 </div>
                 <div class="custom-column">
                     <div class="column-header">
-                        Testing Data
+                        {{'DATA_SCIENCE.LI_ION_BATTERY.TESTING_DATA' | translate}}
                     </div>
                     <div class="custom-row" *ngFor="let data of testData">
                         <label class="checkbox-container">{{data}}

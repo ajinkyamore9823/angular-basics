@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { FaultsDetailsComponent } from './faults-details.component';
 import { DriverScoreControllerService } from 'api-lib';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -12,7 +12,11 @@ describe('FaultsDetailsComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ FaultsDetailsComponent ],
       providers: [DriverScoreControllerService],
-      imports: [ HttpClientTestingModule ], 
+      imports: [ HttpClientTestingModule ,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
+      ], 
     })
     .compileComponents();
   });

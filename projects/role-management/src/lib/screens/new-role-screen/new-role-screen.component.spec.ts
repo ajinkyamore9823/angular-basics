@@ -11,6 +11,7 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription, of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
@@ -20,8 +21,8 @@ describe('NewRoleScreenComponent', () => {
   const mockDashboardList = [{ name: 'Dashboard 1' }, { name: 'Dashboard 2' }];
 
   beforeEach(() => {
-    const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
-    userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
+    // const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
+    // userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
     const matDialogStub = () => ({
       open: (rolesSelectionPopupComponent, object) => ({
         afterClosed: () => ({ subscribe: f => ({}) })
@@ -34,6 +35,7 @@ describe('NewRoleScreenComponent', () => {
     });
     const userResourceServiceStub = () => ({
       getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
+      getDashboardNameUsingGET: () => ({ subscribe: f => ({}) }),
       authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
     });
     const errorHandlingServiceStub = () => ({});
@@ -45,9 +47,9 @@ describe('NewRoleScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , ReactiveFormsModule, HttpClientTestingModule],
+      imports: [ FormsModule, ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot() ],
       schemas: [NO_ERRORS_SCHEMA],
-      declarations: [EditRoleScreenComponent],
+      declarations: [NewRoleScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useFactory: routerStub },
@@ -58,7 +60,7 @@ describe('NewRoleScreenComponent', () => {
         { provide: UserResourceService, useFactory: userResourceServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: UserResourceService, useValue: userServiceSpy }
+
       ]
     });
     fixture = TestBed.createComponent(NewRoleScreenComponent);
@@ -67,7 +69,7 @@ describe('NewRoleScreenComponent', () => {
     component.newRoleForm = new FormGroup({
       roleInput: new FormControl('', [Validators.required]),
     });
-    userService = TestBed.inject(UserResourceService);
+    // userService = TestBed.inject(UserResourceService);
   });
 
 

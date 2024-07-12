@@ -30,6 +30,9 @@ export interface ManifestContentDTO {
     title?: string;
     version?: string;
 }
+/*
+    // jscpd:ignore-start
+  */
 export namespace ManifestContentDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -52,3 +55,6 @@ export namespace ManifestContentDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

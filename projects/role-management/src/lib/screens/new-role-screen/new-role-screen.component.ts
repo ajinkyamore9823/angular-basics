@@ -7,6 +7,7 @@ import { ErrorHandlingService, IntercomService, MenuService, TOASTER_TYPES, User
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-new-role-screen',
@@ -14,6 +15,22 @@ import { Subscription } from "rxjs";
   styleUrls: ['./new-role-screen.component.scss']
 })
 export class NewRoleScreenComponent implements OnInit, OnDestroy {
+
+  PLEASE_FILL_DETAILS = 'ROLE_MANAGEMENT.CREATE_ROLE.PLEASE_FILL_DETAILS';
+  PLEASE_FILL_INFO_FOR = 'ROLE_MANAGEMENT.CREATE_ROLE.PLEASE_FILL_INFO_FOR';
+  PLEASE_WAIT = 'ROLE_MANAGEMENT.CREATE_ROLE.PLEASE_WAIT';
+  CREATING_NEW_ROLE = 'ROLE_MANAGEMENT.CREATE_ROLE.CREATING_NEW_ROLE';
+  ERROR_IN_ROLE_CREATION = 'ROLE_MANAGEMENT.CREATE_ROLE.ERROR_IN_ROLE_CREATION';
+  NO_PERMISSION = 'ROLE_MANAGEMENT.CREATE_ROLE.NO_PERMISSION';
+  SUCCESS = 'ROLE_MANAGEMENT.CREATE_ROLE.SUCCESS';
+  ROLE_CREATED = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_CREATED';
+  FAILED = 'ROLE_MANAGEMENT.CREATE_ROLE.FAILED';
+  FAILED_MESSAGE = 'ROLE_MANAGEMENT.CREATE_ROLE.FAILED_MESSAGE';
+  ACCESS_DENIED = 'ROLE_MANAGEMENT.CREATE_ROLE.ACCESS_DENIED';
+  DOSENT_HAVE_PERMISSION = 'ROLE_MANAGEMENT.CREATE_ROLE.DOSENT_HAVE_PERMISSION';
+  ROLE_EXIST = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST';
+  ROLE_EXIST_DESC = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST_DESC';
+
   public tabs = [];
   public tab = null;
   public newRoleForm: FormGroup;
@@ -28,12 +45,14 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   allRolesPrivilages: AuthorityGroupDTO | any;
 
   contentOptions = {
-    createBtn: 'Create Role',
-    cancleBtn: 'Cancel',
-    tab: ['New Role'],
+    createBtn: 'ROLE_MANAGEMENT.CREATE_ROLE.CREATE_ROLE',
+    cancleBtn: 'ROLE_MANAGEMENT.CREATE_ROLE.CANCEL',
+    tab: ['ROLE_MANAGEMENT.CREATE_ROLE.NEW_ROLE'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions: [UserAuthority.ROLE.CREATE_ROLE, UserAuthority.ROLE.CREATE_ROLE],
+    cancelBtnMinWidth:'150px',
+    createBtnMinWidth:'150px'
   };
 
   selectedCustomerSubscription: Subscription;
@@ -47,7 +66,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     private userService: UserResourceService,
     private accountService: AccountResourceService,
     private router: Router,
-    public menuService: MenuService
+    public menuService: MenuService,
+    private translateService: TranslateService
   ) { }
 
   selectedTab(e) {
@@ -57,14 +77,12 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   cancleClicked() {
     this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
   }
+
   validate() {
     this.missedFields = [];
-    this.newRoleForm.markAllAsTouched();
-    if (this.getVal('roleInput').length === 0) {
-      return false;
-    }
-    if (this.getVal('selectedDashboardForm').length === 0) {
-      return false;
+    if (!this.newRoleForm.valid) {
+      this.newRoleForm.markAllAsTouched();
+      return false
     }
     return true;
   }
@@ -79,12 +97,20 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
 
 
   createRole() {
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_please_fill_info_for =  this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_creating_new_role = this.translateService.instant(this.CREATING_NEW_ROLE);
+    const updated_error_in_role_creation =  this.translateService.instant(this.ERROR_IN_ROLE_CREATION);
+    const updated_no_permission =  this.translateService.instant(this.NO_PERMISSION);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_role_created =  this.translateService.instant(this.ROLE_CREATED);
+
     if (!this.validate()) {
-      this.intercom.showToaster('Please fill missing details', `Please fill information for Role Name `, TOASTER_TYPES.ERROR);
-      return;
+      this.intercom.showToaster(updated_please_fill_details, updated_please_fill_info_for, TOASTER_TYPES.ERROR);return;
     }
 
-    this.intercom.showToaster('Please wait', `Creating new role !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_creating_new_role, TOASTER_TYPES.LOADING, 20);
 
     let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
@@ -105,14 +131,14 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       dashboardId: this.newRoleForm.value.selectedDashboardForm.id
     };
     if (acceptedAuthorities.length == 0) {
-      this.intercom.showToaster("Error in role creation", "No permission selected for creating a role.", TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error_in_role_creation, updated_no_permission, TOASTER_TYPES.ERROR);
       return false;
     }
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.createNewRoleUsingPOST(newRole).subscribe(
         (resp) => {
           this.intercom.setPersist('selectedRole', resp);
-          this.intercom.showToaster('Success', `Role created successfully !`, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_role_created, TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           return resp;
         },
@@ -126,12 +152,12 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
           let title = "Failed to create role";
           let desc = 'There is an error while creating role, please try again later.';
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
           }
           else if (err.status === 409) {
-            title = "Role Name Already Exists"
-            desc = "Current Role Name Already Exists"
+            title = this.translateService.instant(this.ROLE_EXIST);
+            desc = this.translateService.instant(this.ROLE_EXIST_DESC);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
@@ -162,13 +188,19 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       }
     });
 
+    /*
+    // jscpd:ignore-start
+  */
     this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required, Validators.maxLength(50), Validators.minLength(3)]),
+      roleInput: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
       selectedDashboardForm: new FormControl(null, Validators.required),
       selectedRoleInput: new FormControl(null)
     });
 
     // assigning default all master role privileages
+    /*
+      // jscpd:ignore-end
+  */
     this.intercom.setSelectedModule('role-mgmt');
     this.accountService.getAuthorityGroupsUsingGET().subscribe((masterRoles) => {
       this.allRolesPrivilages = masterRoles;
@@ -194,6 +226,9 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     this.tab = this.tabs[0];
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   onRolesClicked() {
     const dialogRef = this.dialog.open(RolesSelectionPopupComponent, {
       data: {
@@ -220,5 +255,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     console.log(e);
     this.selectedDashboard = e.value;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
 }

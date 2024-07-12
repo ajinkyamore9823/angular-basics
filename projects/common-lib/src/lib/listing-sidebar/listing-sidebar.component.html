@@ -29,26 +29,26 @@
 
       <div class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          View Devices</div>
+          {{'COMMON.VIEW_DEVICES' | translate}}</div>
         <app-dropdown class="filter-app-dropdown-class" [options]="deviceOptions" [key]="'device'"
           (afterSelected)="afterSelectingDevice($event)" [value]="selectedDeviceOption">
         </app-dropdown>
       </div>
 
-      <div *ngIf="selectedDevice === 'Devices'" class="p-3 filter-div-2">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE'" class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Device Type</div>
+          {{'COMMON.DEVICE_TYPE' | translate}}</div>
         <app-dropdown #lsDeviceType class="filter-app-dropdown-class" [options]="deviceTypes" [key]="'deviceType'"
           (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
         </app-dropdown>
       </div>
 
-      <div *ngIf="selectedDevice === 'Devices'">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE'">
         <div class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Connection Status</div>
+            {{'COMMON.CONNECTION_STATUS' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Connection Status
+            {{'COMMON.CONNECTION_STATUS_FILTER' | translate}}
           </p>
           <app-dropdown #lsConnectionState class="filter-app-dropdown-class" [options]="conectionStatuses"
             [key]="'status'" (afterSelected)="afterSelectingConnection($event)" [value]="selectedConnectionStatus">
@@ -58,22 +58,22 @@
         </div>
         <div class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Fault Code</div>
+            {{'COMMON.FAULT_CODE' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Fault Status
+            {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
           <app-dropdown #lsFaultSelection class="filter-app-dropdown-class" [options]="faultSelectionArr" [key]="'type'"
             (afterSelected)="afterFaultSelection($event)" [value]="faultSelectionType">
           </app-dropdown>
         </div>
-        <div class="p-3 filter-div-2" *ngIf="faultSelectionType === 'Select Fault Code'">
+        <div class="p-3 filter-div-2" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'">
           <div class="filter-div-label-name">
             {{faultSelectionType}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Fault Status
+            {{'COMMON.FAULT_CODE_FILTER' | translate}}
           </p>
 
-          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'Select Fault Code'"
+          <app-select-search [dropdownName]="'fault status'" *ngIf="faultSelectionType === 'COMMON.SELECT_FAULT_CODE'"
             [dropdownName]="'Fault code'" class="filter-app-dropdown-class" [options]="faultsList" [key]="'description'"
             [isSelectAll]="false" [valueKey]="'reasonCode'" (afterSelected)="afterSelectingFaults($event)"
             [value]="selectedFaultsStatus" [isSearch]="true" [isCheckbox]="true"
@@ -81,9 +81,9 @@
         </div>
         <div class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Operational Status</div>
+            {{'COMMON.OPERATIONAL_STATUS' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Operational Status
+            {{'COMMON.OPEARTIONAL_STATUS_FILTER' | translate}}
           </p>
           <app-dropdown #lsOperationalState class="filter-app-dropdown-class" [options]="operationalStatuses"
             [key]="'status'" (afterSelected)="afterSelectingOperationalStatus($event)"
@@ -93,9 +93,9 @@
 
         <div class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Agency Name</div>
+            {{'COMMON.AGENCY_NAME' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Agencies
+            {{'COMMON.AGENCY_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Agency Name'"
             class="filter-app-dropdown-class" [key]="'agencyName'" [isSelectAll]="false" [options]="agencies"
@@ -105,9 +105,9 @@
         </div>
         <div class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Operator Name</div>
+            {{'COMMON.OPERATIOR_NAME' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Operators
+            {{'COMMON.OPERATOR_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Operator Name'"
             class="filter-app-dropdown-class" [key]="'operatorName'" [isSelectAll]="false" [options]="operators"
@@ -117,9 +117,9 @@
         </div>
         <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Facility Name</div>
+            {{'COMMON.FACILITY_NAME' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Facilities
+            {{'COMMON.FACILITY_NAME_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Facility Name'"
             class="filter-app-dropdown-class" [key]="'facilityName'" [isSelectAll]="false" [options]="facilities"
@@ -130,9 +130,9 @@
 
         <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Bus ID</div>
+            {{'COMMON.BUS_ID' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Bus IDs
+            {{'COMMON.BUS_ID_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Bus ID'"
             class="filter-app-dropdown-class" [key]="'busId'" [isSelectAll]="false" [options]="busIds"
@@ -143,9 +143,9 @@
 
         <div *ngIf="showBusFilters()" class="p-3 filter-div-2">
           <div class="filter-div-label-name">
-            Device Position</div>
+            {{'COMMON.DEVICE_POSITION' | translate}}</div>
           <p class="filter-div-para-class">
-            Filter the Device List based on the Device Positions
+            {{'COMMON.DEVICE_POSITION_FILTER' | translate}}
           </p>
           <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Device Position'"
             class="filter-app-dropdown-class" [key]="'key'" [isSelectAll]="false" [options]="devicePositions"
@@ -157,9 +157,10 @@
 
       <div *ngIf="showTvmGateFilters()" class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Station</div>
+          {{'COMMON.STATION' | translate}}
+        </div>
         <p class="filter-div-para-class">
-          Filter the Device List based on the Stations
+          {{'COMMON.STATION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Station'"
           class="filter-app-dropdown-class" [key]="'stationName'" [isSelectAll]="false" [options]="stations"
@@ -170,9 +171,9 @@
 
       <div *ngIf="showTvmGateFilters()" class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Sub Station</div>
+          {{'COMMON.SUB_STATION' | translate}}</div>
         <p class="filter-div-para-class">
-          Filter the Device List based on the Sub Stations
+          {{'COMMON.SUB_STATION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Sub Station'"
           class="filter-app-dropdown-class" [key]="'subStationName'" [isSelectAll]="false" [options]="subStation"
@@ -184,9 +185,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Ticket Vending Machine'"
         class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Station Device Position</div>
+          {{'COMMON.STATION_DEVICE_POSITION' | translate}}</div>
         <p class="filter-div-para-class">
-          Filter the Device List based on the Station Device Positions
+          {{'COMMON.STATION_DEVICE_POSITION_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect"
           [dropdownName]="'Station Device Position'" class="filter-app-dropdown-class" [key]="'key'"
@@ -199,9 +200,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
         class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Gate Array</div>
+          {{'COMMON.GATE_ARRAY' | translate}}</div>
         <p class="filter-div-para-class">
-          Filter the Device List based on the Gate Array
+          {{'COMMON.GATE_ARRAY_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="isHierarchyDisabled" class="multiSelect" [dropdownName]="'Gate Array'"
           class="filter-app-dropdown-class" [key]="'arrayName'" [isSelectAll]="false" [options]="gateArray"
@@ -213,9 +214,9 @@
       <div *ngIf="currentDeviceType&&currentDeviceType.deviceTypeName === 'Reversible Gate Barrier'"
         class="p-3 filter-div-2">
         <div class="filter-div-label-name">
-          Array Position Name</div>
+          {{'COMMON.ARRAY_POSITION_NAME' | translate}}</div>
         <p class="filter-div-para-class">
-          Filter the Device List based on the Array Position Name
+          {{'COMMON.ARRAY_POSITION_NAME_FILTER' | translate}}
         </p>
         <app-select-search [disabled]="false" class="multiSelect" [dropdownName]="'Array Position'"
           class="filter-app-dropdown-class" [key]="'key'" [isSelectAll]="false" [options]="arrayPositions"
@@ -224,7 +225,7 @@
         </app-select-search>
       </div>
 
-      <div *ngIf="selectedDevice === 'Device Groups'" class="bg-color">
+      <div *ngIf="selectedDevice === 'COMMON.DEVICE_GROUPS'" class="bg-color">
         <div>
           <!-- <div>hiiiiiiii</div> -->
           <lib-config-listing-sidebar [listOptions]="sideListOptions">
@@ -233,14 +234,14 @@
         </div>
       </div>
     </div>
-    <div class="p-3 right-float" *ngIf="selectedDevice !== 'Device Groups'">
-      <app-button (click)="resetFilter();emitGetAllDevice()">RESET</app-button>
+    <div class="p-3 right-float" *ngIf="selectedDevice !== 'COMMON.DEVICE_GROUPS'">
+      <app-button (click)="resetFilter();emitGetAllDevice()">{{'COMMON.RESET_BUTTON' | translate}}</app-button>
     </div>
   </div>
   <div class="listing" *ngIf="!showFilter">
     <div class="sort-wrapper">
       <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
-        <div>{{ key }} </div>
+        <div>{{ key | translate }} </div>
         <div *ngIf="sortIndex == i" class="listoption-sort-class">
           <mat-icon class="sort-order-icon" *ngIf="!sortOrder">south</mat-icon>
           <mat-icon class="sort-order-icon" *ngIf="sortOrder">north</mat-icon>
@@ -263,9 +264,9 @@
           </span>
           <span *ngIf="item[listOptions.sortKeys[1]]" class="list-wrap-span-3"
             title="{{ item[listOptions.sortKeys[1]] }}">{{ item[listOptions.sortKeys[1]] }}</span>
-          <span *ngIf="item.showPending" class="list-wrap-span-4">Pending</span>
+          <span *ngIf="item.showPending" class="list-wrap-span-4">{{'COMMON.PENDING' | translate}}</span>
           <span class="hide list-wrap-span-5" *ngIf="listOptions.showDelete"
-            (click)="deleteSidebarItem(item)">Delete</span>
+            (click)="deleteSidebarItem(item)">{{'COMMON.DELETE' | translate}}</span>
         </div>
       </div>
       <div *ngIf="forDeviceMonitoring">
@@ -280,13 +281,13 @@
             <div class="mat-card-div-1-for-DM">
               <div class="flex-1">
                 <div class="mat-card-div-2-for-DM" class="mat-card-div-2-for-DM">
-                  Operational Status: </div>
+                  {{'COMMON.OPERATIONAL_STATUS_LABEL' | translate}} </div>
                 <div class="mat-card-div-3-for-DM">
                   {{item.operationalStatus || "NA"}}</div>
               </div>
               <div class="mat-card-div-4-for-DM">
                 <div class="mat-card-div-2-for-DM">
-                  Fault Code:
+                  {{'COMMON.FAULT_CODE_LABEL' | translate}}
                 </div>
                 <div>
                   <div class="mat-card-div-3-for-DM left-float">
@@ -300,7 +301,7 @@
       </div>
 
       <div *ngIf="content?.length === 0">
-        No Devices Found with Selected Filter <br /> <b>{{ searchModel }}</b>
+        {{'COMMON.NO_DEVICE_FOUND' | translate}} <br /> <b>{{ searchModel }}</b>
       </div>
     </div>
     <div class="px-4 py-2 pagination-div-bg" *ngIf="listOptions.paginationEnabled && PAGES>1">

@@ -1,4 +1,4 @@
-<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > New Configuration Package">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NEW_CONFIGURATION_PACKAGE' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <div *ngIf="!fileData">
@@ -8,7 +8,7 @@
                             <img src="assets/img/header.svg" />
                         </div>
                         <div class="row-upload">
-                            Upload an attachment
+                            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_AN_ATTACHMENT' | translate}}
                         </div>
                     </div>
 
@@ -17,18 +17,18 @@
                             <img src="assets/img/upload-doc.svg">
                         </div>
                         <div class="color-cs">
-                            <h3 class="mb-1 mn-1" >Select New Configuration Tables Package file</h3>
-                            <p class="p-cs">Drag and drop or <a (click)="onUploadClicked()" class="a-1"
-                               >browse</a> your
-                                package
-                                here</p>
+                            <h3 class="mb-1 mn-1" >{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.SELECT_NEW_CONFIGURATION_TABLES' | translate}}</h3>
+                            <p class="p-cs">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DRAG_AND_DROP_OR' | translate}} 
+                                <a (click)="onUploadClicked()" class="a-1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.BROWSE' | translate}}</a> 
+                                <input type="file" name="file" id="file_input" hidden accept=".zip">
+                                {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.YOUR_PACKAGE_HERE' | translate}}
+                            </p>
                         </div>
                     </div>
 
                 </div>
 
             </div>
-            <input type="file" name="file" id="file_input" hidden accept=".zip">
 
             <div *ngIf="fileData">
                 <!-- <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='true'>
@@ -58,19 +58,15 @@
                                 <img src="assets/img/upload-doc.svg">
                             </div>
                             <div class="color-cs" >
-                                <h3 class="h3-l">Select New Configuration Tables Package file</h3>
-                                <p class="ps-2">
-                                    Drag and drop or <a (click)="onUploadClicked()"
-                                       class="a-1">browse</a>
-                                    your
-                                    package here
+                                <h3 class="h3-l">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.SELECT_NEW_CONFIGURATION_TABLES' | translate}}</h3>
+                                <p class="ps-2"> {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DRAG_AND_DROP_OR' | translate}}
+                                    <a (click)="onUploadClicked()" class="a-1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.BROWSE' | translate}}</a>
+                                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.YOUR_PACKAGE_HERE' | translate}}
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
-
-
 
 
             </div>

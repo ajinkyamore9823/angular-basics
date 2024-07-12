@@ -9,6 +9,7 @@ import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription, of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 class MatDialogRefMock {
   afterClosed() {
@@ -57,6 +58,7 @@ describe('EditUserScreenComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [EditUserScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },

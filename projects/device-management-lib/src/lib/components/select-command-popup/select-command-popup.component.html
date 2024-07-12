@@ -5,16 +5,16 @@
   </div>
 
   <div class="px-5 mb-4 py-2 popup-inner-container">
-    <h2 class="mb-3 inner-div-header">Send command to Selected Device</h2>
+    <h2 class="mb-3 inner-div-header">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND_COMMAND_MESSAGE' | translate }}</h2>
     <div class="mb-3">
-      <div class="select-command-header">Select Command:</div>
+      <div class="select-command-header">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SELECT_COMMAND' | translate }}</div>
       <app-dropdown class="select-command" [options]="commandOptions" [key]="'commandName'"
         (afterSelected)="afterSelectingDeviceType($event)"></app-dropdown>
     </div>
   </div>
 
   <div class="px-5 mb-4 py-2 popup-inner-container" *ngIf="commandParams?.length > 0">
-    <h2 class="mb-3 inner-div-header">Command Parameters</h2>
+    <h2 class="mb-3 inner-div-header">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COMMAND_PARAMETERS' | translate }}</h2>
     <div class="mb-3" *ngFor="let param of commandParams;">
       <div class="w-100 command-parameter-header">
         {{param.paramName}}:
@@ -25,8 +25,8 @@
 
   <div class="buttons-outer-div">
     <div class="buttons-inner-div">
-      <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-      <app-button class="confirm-btn" (click)="onCreateClicked()">Send</app-button>
+      <app-button color="secondary" (click)="onCancleClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.CANCEL_BUTTON' | translate }}</app-button>
+      <app-button class="confirm-btn" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SEND' | translate }}</app-button>
     </div>
   </div>
 

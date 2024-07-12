@@ -7,6 +7,7 @@ import { CommandResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { SelectCommandPopupComponent } from './select-command-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('SelectCommandPopupComponent', () => {
   let component: SelectCommandPopupComponent;
@@ -35,7 +36,7 @@ describe('SelectCommandPopupComponent', () => {
       showToaster: (string, arg, sUCCESS) => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule],
+      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SelectCommandPopupComponent],
       providers: [

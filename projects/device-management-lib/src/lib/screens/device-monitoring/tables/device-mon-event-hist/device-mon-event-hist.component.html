@@ -1,12 +1,12 @@
 <div>
+  <div class="kamp-mat-table">
   <mat-table [dataSource]="dataSource">
     <ng-container matColumnDef="dateTime">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        DATE & TIME
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        class="nd-mat-cell"
         title="{{ element.dateTime | date : 'MMM d, y, h:mm:ss a' }}">
         <span class="ellipses">{{
           element.dateTime | date : "MMM d, y, h:mm:ss a"
@@ -15,75 +15,65 @@
     </ng-container>
 
     <ng-container matColumnDef="eventCode">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        EVENT
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        title="{{ element.eventCode }}"
-        class="nd-mat-cell">
+        title="{{ element.eventCode }}">
         <span class="ellipses">{{ element.eventCode }}</span>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="message">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        EVENT DESCRIPTION
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.EVENT_DESCRIPTION' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        title="{{ element.data }}"
-        class="nd-mat-cell">
+        title="{{ element.data }}">
         <span class="ellipses">{{ element.data }}</span></mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="reasonCode">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        REASON CODE
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        title="{{ element.reasonCode }}"
-        class="nd-mat-cell">
+        title="{{ element.reasonCode }}">
         <span class="ellipses">{{ element.reasonCode }}</span>
       </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="hardwareId">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        HARDWARE ID
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        title="{{ element.hardwareId }}"
-        class="nd-mat-cell">
+        title="{{ element.hardwareId }}">
         <span class="ellipses">{{ element.hardwareId }}</span>
       </mat-cell>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container matColumnDef="hardwarePosition">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-        HARDWARE POSITION
+      <mat-header-cell *matHeaderCellDef>
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_POSITION' | translate }}
       </mat-header-cell>
       <mat-cell
         *matCellDef="let element"
-        title="{{ element.hardwarePosition }}"
-        class="nd-mat-cell">
+        title="{{ element.hardwarePosition }}">
         <span class="ellipses">{{ element.hardwarePosition }}</span>
       </mat-cell>
     </ng-container>
 
-    <mat-header-row
-      *matHeaderRowDef="displayedColumns"
-      class="nd-mat-header-row">
-    </mat-header-row>
-    <mat-row
-      class="nd-mat-row"
-      *matRowDef="let row; columns: displayedColumns"></mat-row>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
   </mat-table>
-
+</div>
   <h3 class="p-1 px-5" class="nd-h3" *ngIf="dataSource.data.length === 0">
-    No records found
+    {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}
   </h3>
 </div>

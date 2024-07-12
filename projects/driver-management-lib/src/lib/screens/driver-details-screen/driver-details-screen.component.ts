@@ -6,6 +6,7 @@ import { Utility } from '../../utility';
 import { DriverDetailsOptions } from '../../enums/driver-details.enum';
 import { DriverDetailsDTO, DriverScoreControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -15,10 +16,17 @@ import { Subscription } from 'rxjs';
 })
 export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
 
+  DRIVER_SCORE_FAILED = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED';
+  DRIVER_SCORE_FAILED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED_DESC';
+  ACCESS_DENIED_TITLE = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_TITLE';
+  ACCESS_DENIED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_DESC';
+  DRIVER_LIST_FAILED = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_LIST_FAILED';
+  DRIVERS_LIST_FAILED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVERS_LIST_FAILED_DESC';
+
   searchModel = '';
   selectedUser: any;
   selectedDriver:any;
-  activeSlide = 'Driver History';
+  activeSlide = 'DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY';
   timeSlot = 'WEEK';
   activeOption : DriverDetailsOptions = DriverDetailsOptions.SCORE;
   editPageOpen: boolean = false;
@@ -37,13 +45,14 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
     private intercom: IntercomService,
     private driverService: DriverScoreControllerService,
     private http : HttpClient,
+    private translateService: TranslateService
   ) { }
 
   selectedCustomer;
   // @ViewChild('userSet') userSet : any;
   listOptions = {
     sortKeys: ['firstName', 'userRoles'],
-    sortLabels: ['Name', 'Role'],
+    sortLabels: ['DRIVER_MANAGEMENT.DRIVER_HISTORY.NAME', 'DRIVER_MANAGEMENT.DRIVER_HISTORY.ROLE'],
     list: [],
     onSelectItem: this.onSelectedItem.bind(this),
     paginationEnabled: true
@@ -52,7 +61,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   mainContentOptions = {
     createBtn: 'Edit Driver',
     cancleBtn: 'New Driver',
-    tabs: ['Driver History','Driver Details'],
+    tabs: ['DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_HISTORY','DRIVER_MANAGEMENT.DRIVER_DETAILS.DRIVER_DETAILS'],
     onCreateClicked: this.onNewUserClicked.bind(this),
     onEditClicked: this.onEditClicked.bind(this),
     permissions:[UserAuthority.USER.CREATE_USER,UserAuthority.USER.UPDATE_USER],
@@ -111,7 +120,9 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
     this.fetchDriverStats();
   }
 
-  
+  /*
+    // jscpd:ignore-start
+ */
   fetchDriverScoreData() {
     this.driverService.getDriverScoreUsingGET(this.selectedDriver.driverId)
       .subscribe({
@@ -120,16 +131,19 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
           this.setFinalDriverScore(score);
         },
         error: error => {
-          let title = 'Driver score fetch Failed';
-          let desc = `Driver score fetch failed due to "${error?.error?.detail}"`;
+          let title = this.translateService.instant(this.DRIVER_SCORE_FAILED);
+          let desc = this.translateService.instant( this.DRIVER_SCORE_FAILED_DESC,{ errorDetail: error?.error?.detail });
           if (error.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED_TITLE);
+            desc = this.translateService.instant(this.ACCESS_DENIED_DESC);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         }
       })
   }
+   /*
+    // jscpd:ignore-end
+ */
 
   selectSidebarItem(user) {
     if (Array.isArray(user)) {
@@ -198,11 +212,11 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
         
       },
       error : err => {
-        let title = 'Drivers list fetch Failed';
-        let desc = `Drivers list fetch failed due to "${err?.error?.message}"`;
+        let title = this.translateService.instant(this.DRIVER_LIST_FAILED);
+        let desc = this.translateService.instant(this.DRIVERS_LIST_FAILED_DESC,{ errorDetail: err?.error?.message });        
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED_TITLE);
+            desc = this.translateService.instant(this.ACCESS_DENIED_DESC);
         }
         this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       }

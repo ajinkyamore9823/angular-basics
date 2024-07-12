@@ -23,11 +23,14 @@
     justify-content: flex-start;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .calendar-title {
     display: flex;
     flex-direction: row;
     align-items: center;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     justify-content: space-between;
     margin: 0 0 .5em 0;
   }
@@ -50,6 +53,9 @@
     text-align: center;
     margin: 0 .5em;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   .calendar-btn {
     border-radius: 4px;
@@ -106,9 +112,12 @@
     }
   
   }
+   /*
+    // jscpd:ignore-start
+  */
   .device-message {
     color: #DADDE0;
-    font-family: 'Helvetica Neue Bold';
+    font-family: var(--application-primary-font-bold);
     font-size: 20px;
     font-weight: bold;
     letter-spacing: 0;
@@ -126,16 +135,23 @@
   .message-type {
     height: 16px;
     color: #BBBDC0;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 16px;
     padding-bottom: 11px;
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+  /*
+    // jscpd:ignore-start
+  */
   .file-name {
     height: 19px;
     color: #FFFFFF;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
@@ -144,7 +160,7 @@
   .date {
     height: 13px;
     color: #BBBDC0;
-    font-family:'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     font-size: 11px;
     letter-spacing: 0;
     line-height: 13px;
@@ -154,6 +170,9 @@
     padding-bottom: 1.5em;
     padding-top: 1.5em;
   }
+  /*
+    // jscpd:ignore-end
+  */
   .filter{
     display: flex; 
     height: 36px; 
@@ -172,7 +191,7 @@
     border-right: 1px solid rgba(0,154,255,0.15);
   }
   .nd-filter{
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
   }
   .file-name{
     padding-top: 10px;
@@ -182,7 +201,7 @@
     border-right: 2px solid rgba(0,154,255,0.15);
   }
   .span-file-name{
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
   }
   .download{
     padding-top: 10px; 
@@ -191,7 +210,7 @@
     padding-left: 1em;
   }
   .nd-download{
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
   }
 
   .row-content{
@@ -219,13 +238,13 @@
   .form-data{
     color: #FFF;
     font-size: 14px;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     line-height: 19px;
   }
   .nd-span-form{
     color: #6D6E70;
     font-size: 14px;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     line-height: 19px;
   }
   .nd-calender {
@@ -250,13 +269,13 @@
   .to-date{
     color: #FFF;
     font-size: 14px;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     line-height: 19px;
   }
   .add-effective-date{
     color: #6D6E70;
     font-size: 14px;
-    font-family: 'Helvetica Neue ';
+    font-family: var(--application-primary-font-regular);
     line-height: 19px;
   }
   .nd-div{

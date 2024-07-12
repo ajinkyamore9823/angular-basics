@@ -1,15 +1,15 @@
 <div class="device-msg">
-  <span class="device-message">Device Message</span>
+  <span class="device-message">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_MESSAGE' | translate}}</span>
 </div>
 <div class="filter">
   <div class="filter-class">
-    <span class="nd-filter">FILTER</span>
+    <span class="nd-filter">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FILTER' | translate}}</span>
   </div>
   <div class="file-name">
-    <span class="span-file-name" >FILE NAME</span>
+    <span class="span-file-name" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FILE_NAME' | translate}}</span>
   </div>
   <div class="download">
-    <span class="nd-download">DOWNLOAD</span>
+    <span class="nd-download">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DOWNLOAD' | translate}}</span>
   </div>
 </div>
 <ng-container>
@@ -69,14 +69,15 @@
         </div>         -->
         <div class="w-100">
           <label for="first_name" class="nd-label">
-            From Date:
+            {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FROM_DATE' | translate}}
           </label>
           <div class="input-group mb-2 nd-input-class" (click)="showCalender()">
             <div>
               <span *ngIf="fromDate" class="form-data">{{
                 fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span  class="nd-span-form" *ngIf="!fromDate">Add Effective
-                Date</span>
+              <span  class="nd-span-form" *ngIf="!fromDate">
+                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
+              </span>
             </div>
             <img src="assets/img/calender.svg" alt="">
           </div>
@@ -86,20 +87,21 @@
         </small> -->
 
           <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid" class="nd-calender"
-            description="Are you sure, do you want to add the package effective date ?"
+            description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_DESCRIPTION' | translate}}"
           >
           </calender>
         </div>
         <div class="w-100">
           <label for="first_name"  class="first-name">
-            To Date:
+            {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.TO_DATE' | translate}}
           </label>
           <div class="input-group mb-2 nd-input-group" (click)="showCalender2()">
             <div>
               <span *ngIf="toDate" class="to-date">{{
                 toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span  class="add-effective-date" *ngIf="!toDate">Add Effective
-                Date</span>
+              <span  class="add-effective-date" *ngIf="!toDate">
+                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
+              </span>
             </div>
             <img src="assets/img/calender.svg" alt="">
           </div>
@@ -109,11 +111,11 @@
         </small> -->
 
           <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
-            description="Are you sure, do you want to add the package effective date ?" class="nd-calender">
+            description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}" class="nd-calender">
           </calender>
         </div>
         <div class="nd-div">
-          <div class="message-type nd-message-type" >Message Type:</div>
+          <div class="message-type nd-message-type" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.MESSAGE_TYPE' | translate}}</div>
           <app-dropdown   class="nd-message-dropdown" [options]="messageTypeOptions" [key]="'messageType'"
             [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
@@ -132,7 +134,7 @@
               <div class="image"  (click)='downloadFile(file)'><img src="assets/img/Upload_File.svg"/></div>
             </div>
           </div>
-          <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" class="no-records">No records found</h3>
+          <h3 *ngIf="fileDetails.length === 0" class="p-1 px-5" class="no-records">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate}}</h3>
         </div>
       </div>
     </div>

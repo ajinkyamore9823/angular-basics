@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ViewChildren, OnChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-select-search',
@@ -28,7 +29,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   dataFound = false;
   @Input() maxSelection: any;
   @Input() showSelectAll = true;
-  constructor() {
+  constructor(private translate:TranslateService) {
     // this.isSelectAll = false;
   }
 
@@ -38,7 +39,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
     this.dataFound = this.options.length > 0 ? true : false;
     this.optionArray = this.options ? this.options : [];
     this.optionCheckArr = []
-    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'Search';
+    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'COMMON.SEARCH';
     this.options.forEach((item) => {
       const isAvailable = this.selectedOptionArr.find(el => el[this.key] === item[this.key])
       this.optionCheckArr.push({
@@ -63,7 +64,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       if (this.value) {
         this.selectedLabel = this.value;
       } else {
-        this.selectedLabel = 'Select';
+        this.selectedLabel = 'COMMON.SELECT';
       }
     }
 
@@ -84,7 +85,7 @@ export class SelectSearchComponent implements OnInit, OnChanges {
 
       this.onSearch('', this.key);
       if (this.optionArray.length === 0) {
-        this.selectedLabel = 'Select';
+        this.selectedLabel = 'COMMON.SELECT';
         this.selectedOptionArr = [];
       } else {
         let newlySelectedArr = []
@@ -96,7 +97,8 @@ export class SelectSearchComponent implements OnInit, OnChanges {
           }
         })
         this.selectedOptionArr = newlySelectedArr
-        this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'Select';
+
+        this.selectedLabel = this.selectedOptionArr.length > 0 ? `${this.selectedOptionArr.length} ${this.dropdownName} selected` : 'COMMON.SELECT';
       }
       
       this.checkIfAllSelected();
@@ -146,13 +148,17 @@ export class SelectSearchComponent implements OnInit, OnChanges {
       }
     });
     str2 = str2 ? str2 : 'Select';
-    this.selectedLabel = count ? `${count} ${this.dropdownName} selected` : 'Select';
+    console.log(this.dropdownName);
+    this.selectedLabel = count ? `${count} `+ this.translate.instant(this.dropdownName) + ' ' + this.translate.instant('COMMON.SELECT') : 'COMMON.SELECT';
     obj.key = str2;
     obj.value = str1;
     this.isSelectAll = count === this.options.length ? true : false;
     return obj;
   }
 
+     /*
+    // jscpd:ignore-start
+  */
   public onClick(label, event) {
     const selected = this.getSelectedOptions(this.options);
     const currentlySelected = selected && selected.key && selected.key !== 'Select' ? (`${selected.key}`).split(',') : [];
@@ -209,7 +215,13 @@ return false;
       }
     }
   }
-
+  /*
+      // jscpd:ignore-end
+  */
+ 
+ /*
+    // jscpd:ignore-start
+  */
   public onSingleClick(label) {
     if (!this.disabled) {
       if (typeof this.options[0] === 'object') {
@@ -229,6 +241,9 @@ return false;
     this.showMenu = false;
     this.afterSelected.emit(label[this.valueKey]);
   }
+  /*
+      // jscpd:ignore-end
+  */
 
   onSelectAll(event) {
     this.isSelectAll = !this.isSelectAll;

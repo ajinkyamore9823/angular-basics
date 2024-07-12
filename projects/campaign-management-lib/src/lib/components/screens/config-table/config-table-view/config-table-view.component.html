@@ -1,18 +1,17 @@
-<base-layout pageTitle="Configuration Tables Management" breadcrumb="Configuration Tables Management > Packages">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CONFIGURATION_TABLES_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES' | translate}}">
   <div class="container-fluid py-4 px-5 container-fluid-1">
     <div class="container-ps">
 
       <div class="container-0" [ngStyle]="">
         <div class="row-container-1">
-          <app-button class="m-10" (click)="onPackageClicked()">Upload Table Packages</app-button>
+          <app-button class="m-10" (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.UPLOAD_TABLE_PACKAGES' | translate}}</app-button>
         </div>
 
-        <tabs [tabs]='["Packages"]' class="tabs-class-10" ></tabs>
+        <tabs [tabs]='["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES"]' class="tabs-class-10" ></tabs>
       </div>
 
       <div class="py-3">
         <div class="div-class-p">
-
 
           <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
             <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
@@ -20,7 +19,7 @@
               <mat-nav-list>
                 <div id="test1">
                   <div class="devices-count">
-                    <h2 class="device-class">Device Count</h2>
+                    <h2 class="device-class">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DEVICE_COUNT' | translate}}</h2>
                     <span class="toolbar-filler tl-1" ></span>
                     <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button icon-btn-class"
                       [hidden]="!snav.opened">
@@ -31,11 +30,11 @@
                   <div class="row row-w-100">
                     <!-- <span>TITLE OF SIDENAV</span> -->
                     <div class="col-md-12 col-pd-1">
-                      <label class="pckg-label">Packages Name</label>
+                      <label class="pckg-label">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGES_NAME' | translate}}</label>
                       <span class="pckg-span">{{packageName}}</span>
                     </div>
                     <div class="col-md-12 col-pd-2">
-                      <label class="pckg-label pckg-label-1" >Total Devices</label>
+                      <label class="pckg-label pckg-label-1" >{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TOTAL_DEVICES' | translate}}</label>
                       <span class="pckg-span">{{deviceData.length}}</span>
                     </div>
                   </div>
@@ -52,15 +51,15 @@
 
             <mat-sidenav-content class="wd-100">
 
-
+              <div class="kamp-mat-table">
               <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
 
                 <ng-container [matColumnDef]="displayedColumns[0]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
-                    {{ displayedColumns[0] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[0])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[0] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[0])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell class="mt-cell" *matCellDef="let element"
+                  <mat-cell *matCellDef="let element"
                     (click)="onRowClicked(element)" title="{{element[displayedColumns[0]]}}">
                     <div class="row-container-2">{{
                       element[displayedColumns[0]] }}</div>
@@ -68,24 +67,24 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[1]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
-                    {{ displayedColumns[1] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[1])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[1] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[1])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element"  class="pl-1">
+                  <mat-cell *matCellDef="let element">
                     <div class="row-container-2" > {{
                       element[displayedColumns[1]] }} </div>
                   </mat-cell>
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[2]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
-                    {{ displayedColumns[2] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[2])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[2] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[2])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div class="w-55">
-                      <div class="row-container-3">
+                      <div class="row-container-2">
                         <span class="span-3" 
                           title="{{element[displayedColumns[2]] | date : 'MMM d, y, h:mm:ss a'}}">{{element[displayedColumns[2]]
                           | date : 'MMM d, y, h:mm:ss a'}}</span>
@@ -105,8 +104,8 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[3]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
-                    {{ displayedColumns[3] | uppercase}} &nbsp; <img (click)="sort(displayedColumns[3])"
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[3] | uppercase | translate}} &nbsp; <img (click)="sort(displayedColumns[3])"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -117,29 +116,29 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="displayedColumns[4]">
-                  <mat-header-cell *matHeaderCellDef class="mat-hdr-c-1">
-                    {{ displayedColumns[4] | uppercase}} &nbsp;
+                  <mat-header-cell *matHeaderCellDef>
+                    {{ displayedColumns[4] | uppercase | translate}} &nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="mt-cell-cs" >
+                  <mat-cell *matCellDef="let element">
                       <mat-icon class="mt-t-1" (click)="snav.toggle();getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
                       <mat-icon class="icon-cl"  (click)="downloadPackage(element);">download</mat-icon>
                   </mat-cell>
                 </ng-container>
 
 
-                <mat-header-row *matHeaderRowDef="displayedColumns" class="mt-hdr-r">
+                <mat-header-row *matHeaderRowDef="displayedColumns">
                 </mat-header-row>
-                <mat-row class="row-details row-details-1" *matRowDef="let row; columns: displayedColumns;"  
+                <mat-row *matRowDef="let row; columns: displayedColumns;"  
                   (mouseenter)="mouseEnter(row)" (mouseleave)="mouseLeave(row)">
                 </mat-row>
               </mat-table>
 
-
+            </div>
             </mat-sidenav-content>
           </mat-sidenav-container>
 
-          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 pm-1">No records
-            found
+          <h3 *ngIf="!dataSource[0]" class="p-1 px-5 pm-1">
+            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_RECORDS_FOUND' | translate}}
           </h3>
 
           <div class="row-sb p-3 mt-3 vcenter">

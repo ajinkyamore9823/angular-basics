@@ -2,40 +2,40 @@
 
 <div mat-dialog-content class="dialog-container">
     <div class="roles-select-header">
-      Add New Node
+      {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_NEW_NODE' | translate }}
     </div>
     <div class="roles-select-body">
       <div class="roles-select-radio">
         
-        <label class="radio-label">Property Name</label>
+        <label class="radio-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_NAME' | translate }}</label>
         <mat-radio-group [(ngModel)]="selectedType" (change)="packageSelected($event)">
-        <mat-radio-button class="radio-key-button" [value]="keyvalue">Key Value</mat-radio-button>
-      <mat-radio-button class="radio-object-button" [value]="objectKey"> Object</mat-radio-button>
+        <mat-radio-button class="radio-key-button" [value]="keyvalue">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.KEY_VALUE' | translate }}</mat-radio-button>
+      <mat-radio-button class="radio-object-button" [value]="objectKey"> {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.OBJECT' | translate }}</mat-radio-button>
       </mat-radio-group>
       </div>
       <div class="inputs-div">
         <div class="key-input-div">
-        <label class="key-label">Add Key</label>
-        <input class="key-input" placeholder="Enter key" [(ngModel)]="Name">
+        <label class="key-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_KEY' | translate }}</label>
+        <input class="key-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.KEY_PLACEHOLDER' | translate }}" [(ngModel)]="Name">
         </div>
       <div class="value-input-div">
-        <label class="value-label" *ngIf="selectedType === 'keyvalue'">Add Value</label>
-        <input class="value-input" placeholder="Enter value" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'">
+        <label class="value-label" *ngIf="selectedType === 'keyvalue'">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD_VALUE' | translate }}</label>
+        <input class="value-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.VALUE_PLACEHOLDER' | translate }}" [(ngModel)]="Description" *ngIf="selectedType === 'keyvalue'">
         </div>
       </div>
     </div>
     <div class="buttons-container">
       <button mat-flat-button [mat-dialog-close]="{}" color="secondary">
-        CANCEL
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.CANCEL' | translate }}
       </button>
       <span class="p-2"></span>
       <button mat-flat-button class="key-value-addbtn" [disabled]="!(Name || Description)"
         [mat-dialog-close]="{nodeName: Name, nodeDescription: Description, selectedType: selectedType}" *ngIf="selectedType === 'keyvalue'">
-        ADD
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD' | translate }}
       </button>
       <button mat-flat-button class="object-addbtn" [disabled]="!(Name)"
         [mat-dialog-close]="{nodeName: Name, selectedType: selectedType}" *ngIf="selectedType === 'object'">
-        ADD
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.ADD' | translate }}
       </button>
     </div>
   </div>

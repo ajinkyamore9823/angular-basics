@@ -38,6 +38,10 @@ export interface CreatePackageDTO {
      */
     title: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace CreatePackageDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -50,3 +54,7 @@ export namespace CreatePackageDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */
+

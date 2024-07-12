@@ -14,44 +14,44 @@
     <div class="dc-div-2">
         <div class="dc-data-view-div" *ngIf="checkToShow('operationalStatus')">
             <div class="dc-data-label-1">
-                Operational Status: </div>
+                {{'COMMON.OPERATIONAL_STATUS_LABEL'| translate}}: </div>
             <div class="dc-data-value-div-1">
                 {{one.operationalStatus || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('agencyName')">
             <div class="dc-data-label-2">
-                Agency Name: </div>
+                {{'COMMON.AGENCY_NAME_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.agencyName || 'NA'}}">
                 {{one.hierarchy.agencyName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('operatorName')">
             <div class="dc-data-label-2">
-                Operator Name: </div>
+                {{'COMMON.OPERATOR_NAME_LABEL'| translate}} </div>
             <div class="dc-data-value-div-1">
                 {{one.hierarchy.operatorName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('facilityName')">
             <div class="dc-data-label-2">
-                Facility Name: </div>
+                {{'COMMON.FACILITY_NAME_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.facilityName || 'NA'}}">
                 {{one.hierarchy.facilityName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('busId')">
             <div class="dc-data-label-2">
-                Bus ID: </div>
+                {{'COMMON.BUS_ID_LABEL'| translate}} </div>
             <div class="dc-data-value-div-1">
                 {{one.hierarchy.busId || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('position')">
             <div class="dc-data-label-2">
-                Device Position: </div>
+                {{'COMMON.DEVICE_POSITION_LABEL'| translate}} </div>
             <div class="dc-data-value-div-1">
                 {{one.hierarchy.position || "NA"}}</div>
         </div>
 
         <div class="dc-active-fault-class" *ngIf="checkToShow('activeFaults')">
             <div class="dc-data-label-1">
-                Fault Codes:
+               {{'COMMON.FAULT_CODES_LABEL'| translate}}
             </div>
             <div>
                 <div class="dc-fault-code-div">
@@ -65,31 +65,31 @@
 
         <div class="dc-data-view-div" *ngIf="checkToShow('stationName')">
             <div class="dc-data-label-2">
-                Station: </div>
+                {{'COMMON.STATION_LABEL'| translate}}: </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.stationName || 'NA'}}">
                 {{one.hierarchy.stationName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('subStationName')">
             <div class="dc-data-label-2">
-                Sub Station: </div>
+                {{'COMMON.SUB_STATION_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.subStationName || 'NA'}}">
                 {{one.hierarchy.subStationName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('stationDevicePosition')">
             <div class="dc-data-label-2">
-                Station Device Position: </div>
+                {{'COMMON.STATION_DEVICE_POSITION_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.stationDevicePosition || 'NA'}}">
                 {{one.hierarchy.stationDevicePosition || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('arrayName')">
             <div class="dc-data-label-2">
-                Gate Array: </div>
+                {{'COMMON.GATE_ARRAY_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.arrayName || 'NA'}}">
                 {{one.hierarchy.arrayName || "NA"}}</div>
         </div>
         <div class="dc-data-view-div" *ngIf="checkToShow('vin')">
             <div class="dc-data-label-1">
-                VIN: </div>
+                {{'COMMON.VIN_LABEL'| translate}} </div>
             <div class="dc-data-value-div-1">
                 {{one.vin || "NA"}}</div>
         </div>
@@ -110,112 +110,111 @@
 <ng-template #infoicon class="info-popup-class">
 
     <div *ngIf="!showVehicle">
-        <label class="info-icon-popup-label">Logical ID</label><br />
+        <label class="info-icon-popup-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.LOGICAL_ID_LABEL' | translate}}</label><br />
         <span class="info-icon-popup-label-span"
-            title="{{one.logicalDeviceId ? one.logicalDeviceId : 'No data available'}}"> {{one.logicalDeviceId ?
-            one.logicalDeviceId : 'No data available'}}
+            title="{{one.logicalDeviceId ? one.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)}}"> {{one.logicalDeviceId ?
+            one.logicalDeviceId : ('COMMON.NO_DATA_AVAILABLE' | translate)}}
             <br />
         </span>
 
         <mat-divider class="p-top-7px"></mat-divider>
 
-        <label class="info-icon-popup-label">Agency Name</label><br />
+        <label class="info-icon-popup-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.AGENCY_NAME' | translate}}</label><br />
         <span class="info-icon-popup-label-span" title="{{one.hierarchy.agencyName ? 
-          one.hierarchy.agencyName: 'No data available'}}"> {{one.hierarchy.agencyName ?
-            one.hierarchy.agencyName: 'No data available'}}
+          one.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}"> {{one.hierarchy.agencyName ?
+            one.hierarchy.agencyName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}
             <br />
         </span>
 
         <mat-divider class="p-top-7px"></mat-divider>
 
-        <label class="info-icon-popup-label">Operator Name</label><br />
+        <label class="info-icon-popup-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.OPERATOR_NAME' | translate}}</label><br />
         <span class="info-icon-popup-label-span" title="{{one.hierarchy.operatorName ? 
-          one.hierarchy.operatorName: 'No data available' }}">{{one.hierarchy.operatorName ?
-            one.hierarchy.operatorName: 'No data available'}} <br />
+          one.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate) }}">{{one.hierarchy.operatorName ?
+            one.hierarchy.operatorName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
         </span>
 
         <div *ngIf="one.deviceType == '47'">
             <mat-divider class="p-top-7px"></mat-divider>
-            <label class="info-icon-popup-label">Facility Name</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.FACILITY_NAME_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.facilityName ? 
-                one.hierarchy.facilityName: 'No data available'}}">{{one.hierarchy.facilityName ?
-                one.hierarchy.facilityName: 'No data available'}} <br />
+                one.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.facilityName ?
+                one.hierarchy.facilityName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '47'">
             <mat-divider class="p-top-7px"></mat-divider>
-            <label class="info-icon-popup-label">Vehicle ID</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.VEHICLE_ID'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.vehicleId?
-                one.hierarchy.vehicleId: 'No data available'}}">{{one.hierarchy.vehicleId?
-                one.hierarchy.vehicleId: 'No data available'}}
+                one.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.vehicleId?
+                one.hierarchy.vehicleId: ('COMMON.NO_DATA_AVAILABLE' | translate)}}
                 <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '47'">
             <mat-divider class="p-top-7px"></mat-divider>
-            <label class="info-icon-popup-label">Device Position</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.DEVICE_POSITION_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.position?
-                one.hierarchy.position: 'No data available'}}">{{one.hierarchy.position?
-                one.hierarchy.position: 'No data available'}} <br />
+                one.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.position?
+                one.hierarchy.position: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
             <mat-divider class="p-top-7px"></mat-divider>
 
-            <label class="info-icon-popup-label">Station</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.STATION_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.stationName?
-          one.hierarchy.stationName: 'No data available'}}">{{one.hierarchy.stationName?
-                one.hierarchy.stationName: 'No data available'}} <br />
+          one.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.stationName?
+                one.hierarchy.stationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
             <mat-divider class="p-top-7px"></mat-divider>
-            <label class="info-icon-popup-label">Sub Station</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.SUB_STATION_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.subStationName?
-                one.hierarchy.subStationName: 'No data available'}}">{{one.hierarchy.subStationName?
-                one.hierarchy.subStationName: 'No data available'}} <br />
+                one.hierarchy.subStationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.subStationName?
+                one.hierarchy.subStationName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '30'">
             <mat-divider class="p-top-7px"></mat-divider>
 
-            <label class="info-icon-popup-label">Station Device
-                Position</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.STATION_DEVICE_POSITION_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.positionName?
-                one.hierarchy.positionName: 'No data available'}}">{{one.hierarchy.positionName?
-                one.hierarchy.positionName: 'No data available'}} <br />
+                one.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.positionName?
+                one.hierarchy.positionName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '27'">
             <mat-divider class="p-top-7px" *ngIf="one.deviceType == '27'"></mat-divider>
-            <label class="info-icon-popup-label">Gate Array</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.GATE_ARRAY_BOX'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.arrayName?
-                one.hierarchy.arrayName: 'No data available'}}">{{one.hierarchy.arrayName?
-                one.hierarchy.arrayName: 'No data available'}} <br />
+                one.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.arrayName?
+                one.hierarchy.arrayName: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
 
         <div *ngIf="one.deviceType == '27'">
             <mat-divider class="p-top-7px" *ngIf="one.deviceType == '27'"></mat-divider>
-            <label class="info-icon-popup-label">Gate Position</label><br />
+            <label class="info-icon-popup-label">{{'COMMON.GATE_POSITION'|translate}}</label><br />
             <span class="info-icon-popup-label-span" title="{{one.hierarchy.arrayPosition?
-                one.hierarchy.arrayPosition: 'No data available'}}">{{one.hierarchy.arrayPosition?
-                one.hierarchy.arrayPosition: 'No data available'}} <br />
+                one.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.hierarchy.arrayPosition?
+                one.hierarchy.arrayPosition: ('COMMON.NO_DATA_AVAILABLE' | translate)}} <br />
             </span>
         </div>
     </div>
 
     <div *ngIf="showVehicle">
-        <label class="info-icon-popup-label">Model</label><br />
+        <label class="info-icon-popup-label">{{'COMMON.MODEL'|translate}}</label><br />
         <span class="info-icon-popup-label-span" title="{{one.tblVehicleModel ? 
-            one.tblVehicleModel.model : 'No data available'}}">{{one.tblVehicleModel ?
-            one.tblVehicleModel.model : 'No data available' }}
+            one.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate)}}">{{one.tblVehicleModel ?
+            one.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate) }}
             <br />
         </span>
     </div>

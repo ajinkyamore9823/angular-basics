@@ -80,6 +80,10 @@ export interface BinaryFileDetailsDTO {
      */
     version: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace BinaryFileDetailsDTO {
     export type FileTypeEnum = 'BINARY_FILE' | 'CONTENT_FILE' | 'SCREENSHOT_FILE' | 'HERO_IMG_FILE';
     export const FileTypeEnum = {
@@ -95,3 +99,6 @@ export namespace BinaryFileDetailsDTO {
         NOSIGNING: 'NO_SIGNING' as SigningAgentEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

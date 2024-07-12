@@ -35,20 +35,17 @@ import { UpdateVehicleStatusRespDTO } from '../model/updateVehicleStatusRespDTO'
 @Injectable()
 export class KdmServerResourceService {
 
-    protected basePath = 'https://20.219.138.179:9503';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'updatemgmt';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
-        }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/updatemgmt';
-   
+        }   
     }
 
     /**

@@ -1,18 +1,18 @@
 <div>
-<mat-table #table id="parentTable" [dataSource]="dataSource" class="nd-mat-table" multiTemplateDataRows>
+  <div class="kamp-mat-table">
+<mat-table #table id="parentTable" [dataSource]="dataSource" multiTemplateDataRows>
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
     <div *ngIf="column != '#';else showE">
-      <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper" class="nd-mat-header-cell">
-        {{ column | uppercase }}
+      <mat-header-cell *matHeaderCellDef>
+        {{ column | uppercase | translate }}
       </mat-header-cell>
-      <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}"
-        class="nd-mat-cell">
+      <mat-cell *matCellDef="let element" title="{{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column]) }}">
         {{ column === 'TIMESTAMP'?(element[column] | date : 'MMM d, y, h:mm:ss a'):(element[column] | truncate:[25]) }}
       </mat-cell>
     </div>
     <ng-template #showE>
-      <mat-header-cell *matHeaderCellDef class="nd-mat-cell1"></mat-header-cell>
-      <mat-cell *matCellDef="let element;let j = index;"  class="nd-mat-cell1">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let element;let j = index;">
         <div *ngIf="expandedElement == j" class="page-item">
           <mat-icon  class="nd-mat-icon">expand_more</mat-icon>
         </div>
@@ -27,7 +27,7 @@
 
   <!-- Expandable Table -->
   <ng-container matColumnDef="expandedDetail">
-    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length" class="nd-mat-cell2">
+    <mat-cell *matCellDef="let element; let j = index" [attr.colspan]="displayedColumns?.length">
       <div class="p-2 example-element-detail row-container"
         *ngIf="element?.children" [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
         <div class="inner-table">
@@ -40,7 +40,7 @@
           </div>
 
           <!-- 3rd row -->
-          <div *ngIf="activeTab == 'Update'" class="privilages-options row-container2">
+          <div *ngIf="activeTab == UPDATE" class="privilages-options row-container2">
             <div class="p-3"></div>
             
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement]?.children[activeTab] || []">
@@ -59,7 +59,7 @@
           <div *ngIf="activeTab == 'Software Details'" class="privilages-options software-details">
             <div class="p-3">
               <div class="row-container4"  *ngIf="dataSource[expandedElement].children[activeTab]?.length == 0">
-                Pacakge details are available after manifest is downloaded by device.
+                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.PACKAGE_DETAILS_TEXT' | translate }}
               </div>
             </div>
             <div class="row-vc mb-4 px-4" *ngFor="let one of dataSource[expandedElement].children[activeTab] || []">
@@ -80,15 +80,15 @@
     </mat-cell>
   </ng-container>
 
-  <mat-header-row class="headerIndex  mat-header-row-class"
-    *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let element; columns: displayedColumns;let i = dataIndex" [class.example-element-row]="4"
     [class.example-expanded-row]="expandedElement === i" (click)="toggleRow(element, i)">
   </mat-row>
   <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
-    [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" class="example-detail-row">
+    [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}">
   </mat-row>
 </mat-table>
+</div>
 
-<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" class="nd-h3" >No records found</h3>
+<h3 class="p-1 px-5" *ngIf="dataSource.length === 0" class="nd-h3" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate }}</h3>
 </div>
