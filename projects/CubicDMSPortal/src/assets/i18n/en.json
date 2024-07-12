@@ -2499,7 +2499,10 @@
   "CAMPAIGN_MANAGER_DASHBOARD": {
       "CAMPAIGN_MANAGER": "Campaign Manager",
       "BREADCRUMB": "Dashboard",
-      "ACTIVE_CAMPAIGN": "Active Campaign",
+      "ACTIVE_CAMPAIGN_MANAGER": {
+        "ACTIVE_CAMPAIGN": "Active Campaign",
+        "BREADCRUMB": "Dashboard >> Active Campaign"
+      },
       "CAMPAIGN_NAME": "Campaign Name",
       "BATCH_COUNT": "Batch Count",
       "DEVICE_GROUP": "Device Group",
@@ -2511,7 +2514,10 @@
       "PENDING": "Pending",
       "IN_PROGRESS": "In-Progress",
       "COMPLETE": "Complete",
-      "PAUSED_CAMPAIGN": "Paused Campaign",
+      "PAUSED_CAMPAIGN_MANAGER": {
+        "PAUSED_CAMPAIGN": "Paused Campaign",
+        "BREADCRUMB": "Dashboard >> Paused Campaign"
+      },
       "RESUME": "Resume",
       "PAUSED": "Paused",
       "QUICK_LINKS": "Quick Links",
