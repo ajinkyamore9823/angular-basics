@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="'CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB'">
+<base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="breadCrumb">
   <div class="main-container campaign-dashboard">
     <div class="campaign-table-wrapper">
       <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
@@ -6,7 +6,7 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
             </div>
@@ -172,7 +172,7 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
@@ -299,12 +299,12 @@
               </div>
               <div class="mr-25">
                 <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
-                  viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg>
-              </span>
-              {{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED'|translate}}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
+                    viewBox="0 0 16 16">
+                    <circle cx="8" cy="8" r="8" />
+                  </svg>
+                </span>
+                {{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED'|translate}}
               </div>
               <div class="mr-25">
                 <span class="color-dots">
@@ -375,155 +375,6 @@
     </div>
 
   </div>
-  <!-- Resume Confirmation Popup -->
-  <!-- <ng-template #resumeConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.RESUME_CAMPAIGN'|translate}}</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">{{'CAMPAIGN_MANAGER_DASHBOARD.YOU_ARE_RESUMING'|translate}} '{{rowData.campaignName}}', {{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_LIST'|translate}}
-        </p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="onCancelResume()">{{'CAMPAIGN_MANAGER_DASHBOARD.CANCEL'|translate}}</button>
-          <button class="popup-button popup-button-confirm" (click)="onConfirmResume()">{{'CAMPAIGN_MANAGER_DASHBOARD.YES'|translate}}</button>
-        </div>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Resume Success Popup -->
-  <!-- <ng-template #successPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_RESUMED'|translate}}</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{rowData.campaignName}} {{'CAMPAIGN_MANAGER_DASHBOARD.ADDED_SUCCESS'|translate}}</p>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Pause Confirmation Popup -->
-  <!-- <ng-template #pauseConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSE_CAMPAIGN'|translate}}</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">{{'CAMPAIGN_MANAGER_DASHBOARD.YOU_ARE_PAUSING'|translate}} '{{rowData.campaignName}}'. {{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_LIST'|translate}}
-        </p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="onCancelPause()">{{'CAMPAIGN_MANAGER_DASHBOARD.CANCEL'|translate}}</button>
-          <button class="popup-button popup-button-confirm" (click)="onConfirmPause()">{{'CAMPAIGN_MANAGER_DASHBOARD.YES'|translate}}</button>
-        </div>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Pause Success Popup -->
-  <!-- <ng-template #pausedsuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup" (click)="$event.stopPropagation">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSED'|translate}}</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{rowData.campaignName}} {{'CAMPAIGN_MANAGER_DASHBOARD.ADDED_IN_PAUSED_LIST'|translate}}</p>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Reject Confirmation Popup -->
-  <!-- <ng-template #rejectConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.REJECT_CAMPAIGN'|translate}}</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">{{'CAMPAIGN_MANAGER_DASHBOARD.YOU_ARE_REJECTING'|translate}} '{{selectedAlert?.displayMessage}}',{{'CAMPAIGN_MANAGER_DASHBOARD.REMOVED_ALERTS'|translate}}
-        </p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="cancelReject()">{{'CAMPAIGN_MANAGER_DASHBOARD.CANCEL'|translate}}</button>
-          <button class="popup-button popup-button-confirm" (click)="confirmReject()">{{'CAMPAIGN_MANAGER_DASHBOARD.YES'|translate}}</button>
-        </div>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Approve Confirmation Popup -->
-  <!-- <ng-template #approveConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.APPROVAL_REQUEST'|translate}}</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">{{'CAMPAIGN_MANAGER_DASHBOARD.YOU_ARE_APPROVING'|translate}} '{{selectedAlert?.displayMessage}}', {{'CAMPAIGN_MANAGER_DASHBOARD.ADDED_IN_ACTIVE_LIST'|translate}}
-        </p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="cancelApprove()">{{'CAMPAIGN_MANAGER_DASHBOARD.CANCEL'|translate}}</button>
-          <button class="popup-button popup-button-confirm" (click)="confirmApprove()">{{'CAMPAIGN_MANAGER_DASHBOARD.YES'|translate}}</button>
-        </div>
-      </div>
-    </div>
-  </ng-template> -->
-  <!-- Approve Success Popup -->
-  <!-- <ng-template #approveSuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED'|translate}}</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{selectedAlert?.displayMessage}} {{'CAMPAIGN_MANAGER_DASHBOARD.SUCCESS_ADDED_ACTIVE'|translate}}
-        </p>
-      </div>
-    </div>
-  </ng-template> -->
-
-  <!-- Reject Success Popup -->
-  <!-- <ng-template #rejectSuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED'|translate}}</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{selectedAlert?.displayMessage}} {{'CAMPAIGN_MANAGER_DASHBOARD.REJECTED_SUCCESS'|translate}}
-        </p>
-      </div>
-    </div>
-  </ng-template> -->
-  <!-- API Error Popup -->
-  <!-- Error Dialog Template -->
-  <!-- <ng-template #errorDialog let-data>
-    <div class="popup-container-error">
-      <h2 mat-dialog-title class="popup-title-error">{{'CAMPAIGN_MANAGER_DASHBOARD.ERROR'|translate}}</h2>
-      <div class="popup-divider"></div>
-      <mat-dialog-content class="popup-text-error">
-        <p *ngIf="data.isApiError">
-          {{'CAMPAIGN_MANAGER_DASHBOARD.ERROR_OCCURED'|translate}} {{data.action.toLowerCase()}} {{'CAMPAIGN_MANAGER_DASHBOARD.THE'|translate}} {{rowData.campaignName}}, {{'CAMPAIGN_MANAGER_DASHBOARD.TRY_AGAIN'|translate}}
-        </p>
-        <p *ngIf="!data.isApiError">
-          {{rowData.campaignName}} {{'CAMPAIGN_MANAGER_DASHBOARD.COULD_NOT_BE'|translate}} {{data.action.toLowerCase()}}{{'CAMPAIGN_MANAGER_DASHBOARD.D'|translate}}. {{'CAMPAIGN_MANAGER_DASHBOARD.TRY_AGAIN'|translate}}
-        </p>
-      </mat-dialog-content>
-    </div>
-  </ng-template> -->
-
 
 </base-layout>
 

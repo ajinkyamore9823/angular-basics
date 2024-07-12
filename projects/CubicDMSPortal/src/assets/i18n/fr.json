@@ -2498,7 +2498,10 @@
   "CAMPAIGN_MANAGER_DASHBOARD": {
     "CAMPAIGN_MANAGER": "Gestionnaire de campagnes",
     "BREADCRUMB": "Tableau de bord",
-    "ACTIVE_CAMPAIGN": "Campagne active",
+    "ACTIVE_CAMPAIGN_MANAGER": {
+      "ACTIVE_CAMPAIGN": "Campagne active",
+      "BREADCRUMB": "Tableau de bord >> Campagne active"
+    },
     "CAMPAIGN_NAME": "Nom de la campagne",
     "BATCH_COUNT": "Nombre de lots",
     "DEVICE_GROUP": "Groupe de périphériques",
@@ -2510,7 +2513,10 @@
     "PENDING": "En attente",
     "IN_PROGRESS": "En cours",
     "COMPLETE": "Complet",
-    "PAUSED_CAMPAIGN": "Campagne en pause",
+    "PAUSED_CAMPAIGN_MANAGER": {
+      "PAUSED_CAMPAIGN": "Campagne en pause",
+      "BREADCRUMB": "Tableau de bord >> Campagne en pause"
+    },
     "RESUME": "Reprendre",
     "PAUSED": "En pause",
     "QUICK_LINKS": "Liens rapides",
