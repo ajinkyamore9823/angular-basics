@@ -170,9 +170,9 @@ xdescribe('HardwareComponentListComponent', () => {
     expect(component.referenceDataFileType).toBe('device-logical-component');
   });
 
-  it('should convert snake_case to camelCase', () => {
-    const result = component.snakeToCamel('my_snake_case_string');
-    expect(result).toBe('mySnakeCaseString');
-  });
+  // it('should convert snake_case to camelCase', () => {
+  //   const result = component.snakeToCamel('my_snake_case_string');
+  //   expect(result).toBe('mySnakeCaseString');
+  // });
 
 });

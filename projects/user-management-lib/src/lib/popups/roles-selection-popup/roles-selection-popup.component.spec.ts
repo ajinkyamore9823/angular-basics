@@ -5,6 +5,7 @@ import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('RolesSelectionPopupComponent', () => {
   let component: RolesSelectionPopupComponent;
@@ -16,7 +17,7 @@ describe('RolesSelectionPopupComponent', () => {
     const userResourceServiceStub = () => ({});
     const intercomServiceStub = () => ({});
     TestBed.configureTestingModule({
-      imports: [FormsModule, MatDialogModule],
+      imports: [FormsModule, MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RolesSelectionPopupComponent],
       providers: [

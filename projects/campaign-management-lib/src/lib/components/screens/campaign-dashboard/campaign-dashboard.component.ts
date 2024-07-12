@@ -106,12 +106,6 @@ export class CampaignDashboardComponent implements OnInit {
       }
     });
     this.getAlertData();
-    this.dialog.afterOpened.subscribe(() => {      
-      document.body.classList.add('popup-open');    
-    });     
-    this.dialog.afterAllClosed.subscribe(() => {       
-      document.body.classList.remove('popup-open');     
-    });
   }
 
   initializeViewAndData() {

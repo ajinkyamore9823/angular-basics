@@ -5,6 +5,7 @@ import { IntercomService } from 'common-lib';
 import { DeviceHierarchyComponent } from './device-hierarchy.component';
 import { of } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceHierarchyComponent', () => {
   let component: DeviceHierarchyComponent;
@@ -25,6 +26,7 @@ describe('DeviceHierarchyComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [DeviceHierarchyComponent],
       providers: [
         {
