@@ -549,14 +549,14 @@
 </ng-template>
 <ng-template #pausedtooltipTemplate>
   <div class="tooltip-paused">
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
-      viewBox="0 0 16 16">
-      <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.paused | number:'1.0-1'}}%
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#15CB35" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
     </svg> {{rowData.status.complete | number:'1.0-1'}}%
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
+      viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" />
+    </svg> {{rowData.status.paused | number:'1.0-1'}}%
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
