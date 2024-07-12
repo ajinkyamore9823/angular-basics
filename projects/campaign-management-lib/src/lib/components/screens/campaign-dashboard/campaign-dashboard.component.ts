@@ -23,6 +23,8 @@ export class CampaignDashboardComponent implements OnInit {
   COMPLETE = 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE';
   PAUSED = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';
 
+  breadCrumb = 'CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB';
+
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any;
@@ -133,9 +135,11 @@ export class CampaignDashboardComponent implements OnInit {
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
       this.getPausedTableData(this.pausedSelectedPageSize);
+      this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.BREADCRUMB';
     } else {
       this.selectedPageSize = pageSize || this.activeCampaigns.length || this.selectedPageSize;
       this.getActiveTableData(this.selectedPageSize);
+      this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.BREADCRUMB';
     }
     
     if (!isInitialLoad) {
@@ -155,7 +159,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.getTableData();
     this.searchTerm = "";
     this.activeSortBy=this.pausedSortBy=null;
-    
+    this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB';
     
     if (!isInitialLoad) {
       this.router.navigate([], {
@@ -363,7 +367,7 @@ export class CampaignDashboardComponent implements OnInit {
       resp => {
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            closable:false,
+            closable:true,
             title:`Campaign Resumed`,
             message:`${this.rowData.campaignName} has been successfully added in the Active Campaigns list.`
           },
@@ -382,7 +386,7 @@ export class CampaignDashboardComponent implements OnInit {
     const errorMessage = isApiError ? `An error occurred while trying to ${action.toLowerCase()} the ${this.rowData.campaignName}, Please try again later.`:`${this.rowData.campaignName} could not be ${action.toLowerCase()}d. Please try again later.`;
     this.errorDialogRef = this.dialog.open(ErrorPopup, {
       data:{
-        closable:false,
+        closable:true,
         title:`Error`,
         message:errorMessage
       },
@@ -414,7 +418,7 @@ export class CampaignDashboardComponent implements OnInit {
       resp => {
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
-            closable:false,
+            closable:true,
             title:`Campaign Paused`,
             message:`${this.rowData.campaignName} has been successfully added in the Paused Campaigns list.`
           },
@@ -546,7 +550,7 @@ export class CampaignDashboardComponent implements OnInit {
   openApproveSuccessPopup(alert): void {
     this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        closable:false,
+        closable:true,
         title:`Campaign Added`,
         message:`${alert?.displayMessage} has been successfully added in Active Campaigns list..`
       },
@@ -558,7 +562,7 @@ export class CampaignDashboardComponent implements OnInit {
   openRejectSuccessPopup(alert): void {
     this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
-        closable:false,
+        closable:true,
         title:`Campaign Rejected`,
         message:`${alert?.displayMessage} has been successfully rejected from Alerts & Notifications.`
       },
