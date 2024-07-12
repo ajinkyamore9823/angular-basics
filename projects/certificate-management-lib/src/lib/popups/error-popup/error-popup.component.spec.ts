@@ -59,7 +59,7 @@ describe("ErrorPopupComponent", () => {
             downloadCertificateByNameUsingGET: jasmine
               .createSpy()
               .and.returnValue(of([])),
-            defaultCertificateUsingPOST: jasmine
+            generateLeafCertificateUsingPOST: jasmine
               .createSpy()
               .and.returnValue(of([])),
           },
