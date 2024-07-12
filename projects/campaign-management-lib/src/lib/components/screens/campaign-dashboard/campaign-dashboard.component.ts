@@ -23,6 +23,8 @@ export class CampaignDashboardComponent implements OnInit {
   COMPLETE = 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE';
   PAUSED = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';
 
+  breadCrumb = 'CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB';
+
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any;
@@ -139,9 +141,11 @@ export class CampaignDashboardComponent implements OnInit {
     if (campaign === 'paused') {
       this.pausedSelectedPageSize = pageSize || this.pausedCampaigns.length || this.pausedSelectedPageSize;
       this.getPausedTableData(this.pausedSelectedPageSize);
+      this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.BREADCRUMB';
     } else {
       this.selectedPageSize = pageSize || this.activeCampaigns.length || this.selectedPageSize;
       this.getActiveTableData(this.selectedPageSize);
+      this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.BREADCRUMB';
     }
     
     if (!isInitialLoad) {
@@ -161,7 +165,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.getTableData();
     this.searchTerm = "";
     this.activeSortBy=this.pausedSortBy=null;
-    
+    this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB';
     
     if (!isInitialLoad) {
       this.router.navigate([], {

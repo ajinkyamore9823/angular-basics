@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="'CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB'">
+<base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="breadCrumb">
   <div class="main-container campaign-dashboard">
     <div class="campaign-table-wrapper">
       <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
@@ -6,7 +6,7 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
             </div>
@@ -158,7 +158,7 @@
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
           </button>
-          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
