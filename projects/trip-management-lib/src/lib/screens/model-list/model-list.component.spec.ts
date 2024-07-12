@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModelListComponent } from './model-list.component';
 import { BatteryRangeControllerService } from 'api-lib';
 import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ModelListComponent', () => {
   let component: ModelListComponent;
@@ -11,8 +12,8 @@ describe('ModelListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ ModelListComponent ],
-      providers: [BatteryRangeControllerService],
-      imports: [HttpClientModule] 
+      providers: [BatteryRangeControllerService, TranslateService],
+      imports: [HttpClientModule, TranslateModule.forRoot()] 
     })
     .compileComponents();
   });
