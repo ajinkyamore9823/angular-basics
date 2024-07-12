@@ -9,6 +9,7 @@ import { IntercomService } from 'common-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EditRoleScreenComponent } from './edit-role-screen.component';
 import { Subscription, of } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('EditRoleScreenComponent', () => {
   let component: EditRoleScreenComponent;
@@ -39,7 +40,7 @@ describe('EditRoleScreenComponent', () => {
       setSelectedModule: string => ({}),
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , ReactiveFormsModule],
+      imports: [FormsModule , ReactiveFormsModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [EditRoleScreenComponent],
       providers: [
@@ -51,7 +52,8 @@ describe('EditRoleScreenComponent', () => {
         },
         { provide: UserResourceService, useFactory: userResourceServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        TranslateService
       ]
     });
     fixture = TestBed.createComponent(EditRoleScreenComponent);

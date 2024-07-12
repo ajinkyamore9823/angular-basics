@@ -14,6 +14,7 @@ import { Subscription, of, throwError } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import {  MatDialog } from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 describe('DeviceTypeScreenComponent', () => {
@@ -94,7 +95,7 @@ describe('DeviceTypeScreenComponent', () => {
     });
 
     TestBed.configureTestingModule({
-      imports: [FormsModule,HttpClientTestingModule, HttpClientModule],
+      imports: [FormsModule,HttpClientTestingModule, HttpClientModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceTypeScreenComponent],
       providers: [
@@ -199,12 +200,11 @@ describe('DeviceTypeScreenComponent', () => {
 
   it(`tabs has default value`, () => {
     expect(component.tabs).toEqual([
-      `Software Components`,
-      `Writeback Commands`,
-      `Hardware Components`,
-      `Device Status Codes`,
-      `Device Configuration Parameter Help`
-    ]);
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS',
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS', 
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS', 
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES', 
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP']);
   });
 
   it(`componentSelected has default value`, () => {
@@ -634,6 +634,8 @@ describe('DeviceTypeScreenComponent', () => {
   });
 
   it('should return the correct value for software-component', () => {
+
+    component.componentSelected = 'software-component';
     // Act
     const result = component.getActive();
 
@@ -641,16 +643,16 @@ describe('DeviceTypeScreenComponent', () => {
     expect(result).toBe('forSoftComp');
   });
 
-  // it('should return the correct value for Writeback Commands', () => {
-  //   // Arrange
-  //   component.componentSelected = 'Writeback Commands';
+  it('should return the correct value for Writeback Commands', () => {
+    // Arrange
+    component.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS';
 
-  //   // Act
-  //   const result = component.getActive();
+    // Act
+    const result = component.getActive();
 
-  //   // Assert
-  //   expect(result).toBe('forWriteComp');
-  // });
+    // Assert
+    expect(result).toBe('forWriteComp');
+  });
 
   it('should return the correct value for Hardware-component', () => {
     // Arrange
@@ -676,7 +678,7 @@ describe('DeviceTypeScreenComponent', () => {
 
   it('should return the correct value for Device Configuration Parameter Help', () => {
     // Arrange
-    component.componentSelected = 'Device Configuration Parameter Help';
+    component.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP';
 
     // Act
     const result = component.getActive();

@@ -4,6 +4,7 @@ import { EpsDataManagementComponent } from './eps-data-management.component';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('EpsDataManagementComponent', () => {
   let component: EpsDataManagementComponent;
@@ -12,7 +13,8 @@ describe('EpsDataManagementComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsDataManagementComponent ],
-      imports: [RouterTestingModule,MatDialogModule,HttpClientModule]
+      imports: [RouterTestingModule,MatDialogModule,HttpClientModule,TranslateModule.forRoot() ],
+      providers: [ TranslateService ]
     })
     .compileComponents();
   });

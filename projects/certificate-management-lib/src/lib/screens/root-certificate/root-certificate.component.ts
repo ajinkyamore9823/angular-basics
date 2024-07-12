@@ -169,8 +169,8 @@ export class RootCertificateComponent implements OnInit {
     this.states = [];
     this.filterStates = [];
     this.getStatesOfSelectedCountry();
-    this.selectedCityName = null;
-    this.selectedStateName = null;
+    this.selectedCityName = '';
+    this.selectedStateName = '';
     this.cities = [];
     this.filterCities = [];
   }

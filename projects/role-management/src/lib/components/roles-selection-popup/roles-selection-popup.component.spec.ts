@@ -3,8 +3,9 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
-import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
 import { RouterTestingModule } from '@angular/router/testing';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { RolesSelectionPopupComponent } from './roles-selection-popup.component';
 
 describe('RolesSelectionPopupComponent', () => {
   let component: RolesSelectionPopupComponent;
@@ -17,12 +18,12 @@ describe('RolesSelectionPopupComponent', () => {
       getISub: string => ({ subscribe: f => ({}) })
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule, RouterTestingModule],
+      imports: [FormsModule , MatDialogModule, RouterTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RolesSelectionPopupComponent],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
         { provide: MatDialogRef, useFactory: matDialogRefStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: IntercomService, useFactory: intercomServiceStub },
       ]
     });
     fixture = TestBed.createComponent(RolesSelectionPopupComponent);

@@ -60,13 +60,13 @@ export class DefaultCertificateComponent implements OnInit {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let payload = {
       customerId: selectedCustomer?.customerId,
-      defaultCaPrefix: this.defaultCertForm.value.defaultCA,
-      defaultCnName: this.defaultCertForm.value.defaultCertificateName,
+      leafCaPrefix: this.defaultCertForm.value.defaultCA,
+      leafCnName: this.defaultCertForm.value.defaultCertificateName,
       intermediateCnName: this.selectInterCnName,
       rootCnName: this.selectedRootName
     }
     this.spinnerService.show();
-    this.certificateService.defaultCertificateUsingPOST(payload).subscribe((res) => {
+    this.certificateService.generateLeafCertificateUsingPOST(payload).subscribe((res) => {
       if (res) {
         this.spinnerService.hide();
         const dialogRef = this.dialog.open(SuccessPopupComponent, {

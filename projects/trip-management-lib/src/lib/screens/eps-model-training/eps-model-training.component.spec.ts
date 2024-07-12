@@ -6,6 +6,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('EpsModelTrainingComponent', () => {
   let component: EpsModelTrainingComponent;
@@ -14,8 +15,8 @@ describe('EpsModelTrainingComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsModelTrainingComponent ],
-      providers: [EpsDataService],
-      imports: [HttpClientModule,MatDialogModule,RouterTestingModule,MatSnackBarModule]
+      providers: [EpsDataService, TranslateService],
+      imports: [HttpClientModule,MatDialogModule,RouterTestingModule,MatSnackBarModule,TranslateModule.forRoot()]
     })
     .compileComponents();
   });

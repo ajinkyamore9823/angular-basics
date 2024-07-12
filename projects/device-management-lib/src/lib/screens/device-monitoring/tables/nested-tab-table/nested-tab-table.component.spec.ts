@@ -31,21 +31,22 @@ describe('NestedTabTableComponent', () => {
   });
 
   it(`activeTab has default value`, () => {
-    expect(component.activeTab).toEqual(`Update`);
+    expect(component.activeTab).toEqual(`DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.UPDATE`);
   });
 
   it(`tabs has default value`, () => {
-    expect(component.tabs).toEqual([`Update`, `Configuration tables`]);
+    expect(component.tabs).toEqual([`DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.UPDATE`, `DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CONFIGURATION_TABLES`]);
   });
 
   it(`displayedColumns has default value`, () => {
-    expect(component.displayedColumns).toEqual([
-      `Software components file name`,
-      `Version No.`,
-      `Collection Name`,
-      `Device Type`,
-      `#`
-    ]);
+    expect(component.displayedColumns).toEqual(
+      ['DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.SOFTWARE_COMPONENTS_FILE_NAME', 
+       'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VERSION_NO', 
+       'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.COLLECTION_NAME', 
+       'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_TYPE', 
+       '#'
+      ]
+    );
   });
 
   describe('ngOnChanges', () => {

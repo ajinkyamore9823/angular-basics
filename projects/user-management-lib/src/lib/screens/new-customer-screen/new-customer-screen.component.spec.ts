@@ -10,6 +10,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { of, throwError } from 'rxjs';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewCustomerScreenComponent', () => {
   let component: NewCustomerScreenComponent;
@@ -50,7 +51,7 @@ describe('NewCustomerScreenComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCustomerScreenComponent],
-      imports: [HttpClientModule, HttpClientTestingModule],
+      imports: [HttpClientModule, HttpClientTestingModule, TranslateModule.forRoot()],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: IntercomService, useFactory: intercomServiceStub },

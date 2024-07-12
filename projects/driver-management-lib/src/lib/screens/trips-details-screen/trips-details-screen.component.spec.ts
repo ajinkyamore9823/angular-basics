@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TripsDetailsScreenComponent } from './trips-details-screen.component';
 import { DriverScoreControllerService } from 'api-lib';
+import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 
 class MockDriverScoreControllerService {}
 
@@ -14,6 +15,11 @@ describe('TripsDetailsScreenComponent', () => {
       declarations: [ TripsDetailsScreenComponent ],
       providers: [
         { provide: DriverScoreControllerService, useClass: MockDriverScoreControllerService } // Provide the mock service here
+      ],
+      imports: [
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
       ]
     })
     .compileComponents();

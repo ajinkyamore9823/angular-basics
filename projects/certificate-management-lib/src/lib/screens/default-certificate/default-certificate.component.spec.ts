@@ -30,7 +30,7 @@ describe('DefaultCertificateComponent', () => {
           useValue: {
             fetchCertificateNamesUsingGET: jasmine.createSpy().and.returnValue(of([])),
             downloadCertificateByNameUsingGET: jasmine.createSpy().and.returnValue(of([])),
-            defaultCertificateUsingPOST: jasmine.createSpy().and.returnValue(of([])),
+            generateLeafCertificateUsingPOST: jasmine.createSpy().and.returnValue(of([])),
           },
         },
       ]
