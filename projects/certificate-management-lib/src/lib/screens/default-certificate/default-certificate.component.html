@@ -26,7 +26,9 @@
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg}}
+                    <!-- {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg |translate}} -->
+                    {{ errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                    (errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}            
                   </small>
             </div>
                 <div class="kamp-input-box m-24">
@@ -36,7 +38,10 @@
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg}}
+                    <!-- {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg |translate}} -->
+                    {{ errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                    (errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Must contain alphanumeric characters, dash and dot') }}
+            
                   </small>
                 </div>
 

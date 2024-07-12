@@ -7,7 +7,9 @@
             [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
-                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg}}
+                <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg |translate}} -->
+                {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                  (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}
             </small>
         </div>
         <div class="row-div m-24">
@@ -18,8 +20,11 @@
                     [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
                 <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg}}
-                </small>
+                    <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg |translate}} -->
+                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                    (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}
+          
+                  </small>
             </div>
             <div class="col-2 kamp-input-box">
                 <label class="kamp-input-label">Validity (in years)</label>
@@ -125,8 +130,10 @@
             [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
-                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg}}
-            </small>
+                <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg |translate}} -->
+                {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Must contain alphanumeric characters, dash and dot') }}
+              </small>
         </div>
 
         <button class="kamp-primary-button" [disabled]="!dataUploadForm.valid" (click)="onGenerateClick()">
