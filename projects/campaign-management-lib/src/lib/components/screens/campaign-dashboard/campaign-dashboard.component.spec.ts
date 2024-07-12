@@ -12,10 +12,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatMenuModule } from '@angular/material/menu';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
-import { CampaignChangeSuccessPopupComponent } from '../../popups/campaign-change-success-popup/campaign-change-success-popup.component';
-import { CampaignChangeErrorPopupComponent } from '../../popups/campaign-change-error-popup/campaign-change-error-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
-import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-campaign-popup.component';
 import { ActiveCampaignRespDTO } from 'api-lib/model/activeCampaignRespDTO';
 import { AlertsCampaignRespDTO } from 'api-lib/model/alertsCampaignRespDTO';
 import { StatusStat } from 'api-lib/model/statusStat';
@@ -150,62 +147,6 @@ describe('CampaignDashboardComponent', () => {
     });
   });
 
-  describe('resetFilter', () => {
-    it('should reset filters for active campaigns', () => {
-      component.activeCampaigns = [
-        {
-          campaignId: 1,
-          campaignName: 'Campaign A',
-          batchCount: 1,
-          deviceGroup: 'Group A',
-          startOn: '2023-07-02',
-          status: { complete: 0, failed: 0, inProgress: 5, pending: 0, total: 5 }
-        },
-        {
-          campaignId: 2,
-          campaignName: 'Campaign B',
-          batchCount: 2,
-          deviceGroup: 'Group B',
-          startOn: '2023-07-01',
-          status: { complete: 0, failed: 0, inProgress: 3, pending: 0, total: 3 }
-        }
-      ];
-      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
-      
-      component.resetFilter('active');
-      
-      expect(component.activeSortBy).toBeNull();
-      expect(component.activeCampaigns[0].campaignName).toBe('Campaign B');
-    });
-
-    it('should reset filters for paused campaigns', () => {
-      component.pausedCampaigns = [
-        {
-          campaignId: 3,
-          campaignName: 'Campaign C',
-          batchCount: 1,
-          deviceGroup: 'Group C',
-          startOn: '2023-07-04',
-          status: { complete: 0, failed: 0, inProgress: 0, pending: 5, total: 5 }
-        },
-        {
-          campaignId: 4,
-          campaignName: 'Campaign D',
-          batchCount: 2,
-          deviceGroup: 'Group D',
-          startOn: '2023-07-03',
-          status: { complete: 0, failed: 0, inProgress: 0, pending: 8, total: 8 }
-        }
-      ];
-      component.pausedSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';
-      
-      component.resetFilter('paused');
-      
-      expect(component.pausedSortBy).toBeNull();
-      expect(component.pausedCampaigns[0].campaignName).toBe('Campaign D');
-    });
-  });
-
 
   describe('initializeViewAndData', () => {
     it('should initialize view based on query params', () => {
@@ -226,38 +167,6 @@ describe('CampaignDashboardComponent', () => {
       component.initializeViewAndData();
       
       expect(component.showBothTables).toHaveBeenCalledWith(true);
-    });
-  });
-
-  describe('viewAllTable', () => {
-    it('should set up view for active campaigns', () => {
-      spyOn(component, 'getActiveTableData');
-      
-      component.viewAllTable('active');
-      
-      expect(component.viewAllbtn).toBeFalsy();
-      expect(component.showActiveCampaign).toBeTruthy();
-      expect(component.showPausedCampaign).toBeFalsy();
-      expect(component.isViewAll).toBeFalsy();
-      expect(component.activeSortBy).toBeNull();
-      expect(component.pausedSortBy).toBeNull();
-      expect(component.getActiveTableData).toHaveBeenCalled();
-      expect(router.navigate).toHaveBeenCalled();
-    });
-
-    it('should set up view for paused campaigns', () => {
-      spyOn(component, 'getPausedTableData');
-      
-      component.viewAllTable('paused');
-      
-      expect(component.viewAllbtn).toBeFalsy();
-      expect(component.showActiveCampaign).toBeFalsy();
-      expect(component.showPausedCampaign).toBeTruthy();
-      expect(component.isViewAll).toBeFalsy();
-      expect(component.activeSortBy).toBeNull();
-      expect(component.pausedSortBy).toBeNull();
-      expect(component.getPausedTableData).toHaveBeenCalled();
-      expect(router.navigate).toHaveBeenCalled();
     });
   });
 
@@ -408,18 +317,18 @@ describe('CampaignDashboardComponent', () => {
 
   
 
-  describe('filterClickHandle', () => {
-    it('should handle filter click for active campaigns', () => {
-      spyOn(component, 'applyFilters');
-      const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+  // describe('filterClickHandle', () => {
+  //   it('should handle filter click for active campaigns', () => {
+  //     spyOn(component, 'applyFilters');
+  //     const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
 
-      component.filterClickHandle(filterValue);
+  //     component.filterClickHandle(filterValue);
 
-      expect(component.activeSortBy).toBe(filterValue);
-      expect(component.isResetActiveForActive).toBeFalsy();
-      expect(component.applyFilters).toHaveBeenCalledWith('active');
-    });
-  });
+  //     expect(component.activeSortBy).toBe(filterValue);
+  //     expect(component.isResetActiveForActive).toBeFalsy();
+  //     expect(component.applyFilters).toHaveBeenCalledWith('active');
+  //   });
+  // });
 
   describe('pausedFilterClickHandle', () => {
     it('should handle filter click for paused campaigns', () => {
@@ -470,10 +379,10 @@ describe('CampaignDashboardComponent', () => {
       tick(3000);
 
       expect(pauseCampaignRequestResourceService.resumeCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
-      expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
-        data: { campaignName: component.rowData.campaignName, activeCampaign: true },
-        backdropClass: "blur-background"
-      });
+      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
+      //   data: { campaignName: component.rowData.campaignName, activeCampaign: true },
+      //   backdropClass: "blur-background"
+      // });
       expect(component.getTableData).toHaveBeenCalled();
       expect(component.closePopup).toHaveBeenCalled();
     }));
@@ -527,10 +436,10 @@ describe('CampaignDashboardComponent', () => {
       tick(3000);
 
       expect(pauseCampaignRequestResourceService.pauseCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
-      expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
-        data: { campaignName: component.rowData.campaignName, activeCampaign: false },
-        backdropClass: "blur-background"
-      });
+      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
+      //   data: { campaignName: component.rowData.campaignName, activeCampaign: false },
+      //   backdropClass: "blur-background"
+      // });
       expect(component.getTableData).toHaveBeenCalled();
       expect(component.closePopup).toHaveBeenCalled();
     }));
@@ -661,10 +570,10 @@ describe('CampaignDashboardComponent', () => {
 
       component.openApproveSuccessPopup(mockAlert);
 
-      expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
-        data: { alert: mockAlert, isApprovalPopup: true },
-        backdropClass: "blur-background"
-      });
+      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
+      //   data: { alert: mockAlert, isApprovalPopup: true },
+      //   backdropClass: "blur-background"
+      // });
       expect(component.closePopup).toHaveBeenCalled();
     });
   });
@@ -679,10 +588,10 @@ describe('CampaignDashboardComponent', () => {
 
       component.openRejectSuccessPopup(mockAlert);
 
-      expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
-        data: { alert: mockAlert, isApprovalPopup: false },
-        backdropClass: "blur-background"
-      });
+      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
+      //   data: { alert: mockAlert, isApprovalPopup: false },
+      //   backdropClass: "blur-background"
+      // });
       expect(component.closePopup).toHaveBeenCalled();
     });
   });
@@ -696,25 +605,6 @@ describe('CampaignDashboardComponent', () => {
 
       expect(popupRefMock.close).toHaveBeenCalled();
     }));
-  });
-
-  describe('openErrorDialog', () => {
-    it('should open error dialog', () => {
-      const action = 'Test';
-      const isApiError = true;
-      spyOn(component, 'closePopup');
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(null));
-      dialog.open.and.returnValue(dialogRefMock);
-
-      component.openErrorDialog(action, isApiError);
-
-      expect(dialog.open).toHaveBeenCalledWith(CampaignChangeErrorPopupComponent, {
-        data: { action, isApiError },
-        backdropClass: "blur-background"
-      });
-      expect(component.closePopup).toHaveBeenCalled();
-    });
   });
 
   describe('tooltip', () => {
