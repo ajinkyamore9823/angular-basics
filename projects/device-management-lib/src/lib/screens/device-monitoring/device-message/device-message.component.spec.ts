@@ -5,6 +5,7 @@ import { DeviceResourcesService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { DeviceMessageComponent } from './device-message.component';
 import * as moment from 'moment';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceMessageComponent', () => {
   let component: DeviceMessageComponent;
@@ -32,6 +33,7 @@ describe('DeviceMessageComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceMessageComponent],
+      imports:[TranslateModule.forRoot()],
       providers: [
         { provide: Renderer2, useFactory: renderer2Stub },
         {
@@ -75,7 +77,7 @@ describe('DeviceMessageComponent', () => {
   // });
 
   it(`defaultMessageType has default value`, () => {
-    expect(component.defaultMessageType).toEqual(`Application Logs`);
+    expect(component.defaultMessageType).toEqual(`DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.APPLICATION_LOGS`);
   });
 
   it(`selectedMessageType has default value`, () => {

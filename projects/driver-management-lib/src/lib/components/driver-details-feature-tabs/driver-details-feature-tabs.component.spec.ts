@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { DriverDetailsFeatureTabsComponent } from './driver-details-feature-tabs.component';
 
 describe('DriverDetailsFeatureTabsComponent', () => {
@@ -8,7 +8,12 @@ describe('DriverDetailsFeatureTabsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DriverDetailsFeatureTabsComponent ]
+      declarations: [ DriverDetailsFeatureTabsComponent ],
+      imports: [
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
+      ]  
     })
     .compileComponents();
   });

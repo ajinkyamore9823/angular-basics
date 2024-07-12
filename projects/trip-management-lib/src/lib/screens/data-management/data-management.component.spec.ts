@@ -6,6 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientModule } from '@angular/common/http';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { BatteryRangeControllerService } from 'api-lib';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('DataManagementComponent', () => {
   let component: DataManagementComponent;
@@ -18,11 +19,13 @@ describe('DataManagementComponent', () => {
         MatDialogModule,
         RouterTestingModule,
         HttpClientModule,
-        NgxDatatableModule // Include this if your component uses NgxDatatable
+        NgxDatatableModule, // Include this if your component uses NgxDatatable,
+        TranslateModule.forRoot()
       ],
       providers: [
         IntercomService,
-        BatteryRangeControllerService
+        BatteryRangeControllerService,
+        TranslateService
       ]
     })
     .compileComponents();

@@ -3,6 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { DeviceControllerService } from 'api-lib';
 import { DeviceMonitoringMapComponent } from './device-monitoring-map.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceMonitoringMapComponent', () => {
   let component: DeviceMonitoringMapComponent;
@@ -17,6 +18,7 @@ describe('DeviceMonitoringMapComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [DeviceMonitoringMapComponent],
       providers: [
         { provide: IntercomService, useFactory: intercomServiceStub },

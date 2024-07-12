@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { AddPopupComponent } from './add-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('AddPopupComponent', () => {
   let component: AddPopupComponent;
@@ -13,7 +14,7 @@ describe('AddPopupComponent', () => {
     const matDialogStub = () => ({});
     const matDialogRefStub = () => ({ close: () => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [AddPopupComponent],
       providers: [

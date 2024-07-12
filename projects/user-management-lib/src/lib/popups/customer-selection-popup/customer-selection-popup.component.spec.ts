@@ -6,6 +6,7 @@ import { IntercomService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { CustomerSelectionPopupComponent } from './customer-selection-popup.component';
 import { of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CustomerSelectionPopupComponent', () => {
   let component: CustomerSelectionPopupComponent;
@@ -21,7 +22,7 @@ describe('CustomerSelectionPopupComponent', () => {
     });
     const intercomServiceStub = () => ({ getPersist: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule],
+      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CustomerSelectionPopupComponent],
       providers: [

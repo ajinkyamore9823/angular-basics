@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ConfirmationPopupComponent } from './confirmation-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ConfirmationPopupComponent', () => {
   let component: ConfirmationPopupComponent;
@@ -13,7 +14,7 @@ describe('ConfirmationPopupComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ConfirmationPopupComponent],
-      imports : [MatDialogModule],
+      imports : [MatDialogModule,TranslateModule.forRoot()],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
         { provide: MatDialogRef, useFactory: matDialogRefStub }]
     });
@@ -70,8 +71,8 @@ describe('ConfirmationPopupComponent', () => {
     component.ngOnInit();
 
     // Expect btnText and cardTitle to have the correct values
-    expect(component.btnText).toBe('Yes');
-    expect(component.cardTitle).toBe('New Device Group');
+    expect(component.btnText).toBe('COMMON.YES');
+    expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_DEVICE_GROUP');
   });
 
   it('should set btnText and cardTitle correctly when data.create is false', () => {
@@ -82,8 +83,8 @@ describe('ConfirmationPopupComponent', () => {
     component.ngOnInit();
 
     // Expect btnText and cardTitle to have the correct values
-    expect(component.btnText).toBe('Save');
-    expect(component.cardTitle).toBe('Edit Device Group');
+    expect(component.btnText).toBe('COMMON.SAVE');
+    expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP');
   });
 
 });

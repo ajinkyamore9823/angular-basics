@@ -3,6 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { ExecuteCommandPopupComponent } from './execute-command-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ExecuteCommandPopupComponent', () => {
   let component: ExecuteCommandPopupComponent;
@@ -12,10 +13,13 @@ describe('ExecuteCommandPopupComponent', () => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: arg => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule],
+      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ExecuteCommandPopupComponent],
-      providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },{ provide: MatDialogRef, useFactory: matDialogRefStub }]
+      providers: [
+        { provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },
+        { provide: MatDialogRef, useFactory: matDialogRefStub }
+      ]
     });
     fixture = TestBed.createComponent(ExecuteCommandPopupComponent);
     component = fixture.componentInstance;
