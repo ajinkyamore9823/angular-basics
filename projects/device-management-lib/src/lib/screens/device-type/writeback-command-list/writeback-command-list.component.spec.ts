@@ -7,6 +7,7 @@ import { CommandResourceService } from 'api-lib';
 import { FileParserService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { WritebackCommandListComponent } from './writeback-command-list.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('WritebackCommandListComponent', () => {
   let component: WritebackCommandListComponent;
@@ -45,6 +46,7 @@ describe('WritebackCommandListComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [WritebackCommandListComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },

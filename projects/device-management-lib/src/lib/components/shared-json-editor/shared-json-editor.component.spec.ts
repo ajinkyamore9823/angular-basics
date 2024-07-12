@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { FileDatabase } from './shared-json-editor.component';
 import { SharedJsonEditorComponent } from './shared-json-editor.component';
 import { BrowserDynamicTestingModule } from '@angular/platform-browser-dynamic/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('FileDatabase', () => {
   let service: FileDatabase;
@@ -23,6 +24,7 @@ describe('FileDatabase', () => {
     });
     const matDialogRefStub = () => ({});
     TestBed.configureTestingModule({
+      imports:[TranslateModule.forRoot()],
       providers: [
         { provide: FileDatabase, useFactory: service },
         { provide: MatDialog, useFactory: matDialogStub },
@@ -51,7 +53,7 @@ describe('SharedJsonEditorComponent', () => {
     });
     const matDialogRefStub = () => ({});
     TestBed.configureTestingModule({
-      imports: [FormsModule, BrowserDynamicTestingModule],
+      imports: [FormsModule, BrowserDynamicTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ SharedJsonEditorComponent],
       providers: [

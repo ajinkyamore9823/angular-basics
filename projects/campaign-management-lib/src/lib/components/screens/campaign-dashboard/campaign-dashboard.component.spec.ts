@@ -19,7 +19,6 @@ import { NewCampaignPopupComponent } from '../../popups/new-campaign-popup/new-c
 import { ActiveCampaignRespDTO } from 'api-lib/model/activeCampaignRespDTO';
 import { AlertsCampaignRespDTO } from 'api-lib/model/alertsCampaignRespDTO';
 import { StatusStat } from 'api-lib/model/statusStat';
-
 describe('CampaignDashboardComponent', () => {
   let component: CampaignDashboardComponent;
   let fixture: ComponentFixture<CampaignDashboardComponent>;
@@ -82,6 +81,7 @@ describe('CampaignDashboardComponent', () => {
     router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     route = TestBed.inject(ActivatedRoute);
 
+    
     component.selectedCustomerId = 1;
     component.status = ['IN_PROGRESS'];
 

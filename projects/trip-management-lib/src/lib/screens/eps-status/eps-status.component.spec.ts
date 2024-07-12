@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateFakeLoader, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { EpsStatusComponent } from './eps-status.component';
 import { EpsDataService } from '../../service/eps-data.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -12,7 +12,11 @@ describe('EpsStatusComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsStatusComponent ],
       providers: [EpsDataService],
-      imports:[HttpClientModule]
+      imports:[HttpClientModule,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
+      ]
     })
     .compileComponents();
   });

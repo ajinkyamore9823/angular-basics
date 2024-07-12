@@ -11,10 +11,10 @@
  */
 
 
-export interface DefaultRequestDTO { 
+export interface LeafRequestDTO { 
     customerId?: number;
-    defaultCaPrefix?: string;
-    defaultCnName?: string;
     intermediateCnName?: string;
+    leafCaPrefix?: string;
+    leafCnName?: string;
     rootCnName?: string;
 }

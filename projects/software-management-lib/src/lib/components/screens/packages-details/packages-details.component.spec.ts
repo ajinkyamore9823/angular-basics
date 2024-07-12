@@ -9,6 +9,7 @@ import { ContentDataMappingResourceService } from 'api-lib';
 import { PackagesDetailsComponent } from './packages-details.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PackagesDetailsComponent', () => {
   let component: PackagesDetailsComponent;
@@ -44,6 +45,7 @@ describe('PackagesDetailsComponent', () => {
     };
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [PackagesDetailsComponent],
       providers: [
         { provide: ActivatedRoute, useFactory: activatedRouteStub },

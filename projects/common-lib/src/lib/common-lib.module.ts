@@ -96,6 +96,8 @@ import { CardListSidebarComponent } from './card-list-sidebar/card-list-sidebar.
 import { DirectivesModule } from './directives/directives.module';
 import { HasPermissionDirective } from './directives/has-permission.directive';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
+import { SuccessPopup } from './popups/success-popup/success-popup.component';
+import { ErrorPopup } from './popups/error-popup/error-popup.component';
 import { TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
@@ -180,7 +182,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DataTableLibComponent,
     MultiSelectTableVehicleComponent,
     CardListSidebarComponent,
-    HasPermissionDirective
+    HasPermissionDirective,
+    SuccessPopup,
+    ErrorPopup
   ],
   imports: [
     TranslateModule.forRoot({
@@ -281,7 +285,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DataTableLibComponent,
     MultiSelectTableComponent,
     MultiSelectTableVehicleComponent,
-    HasPermissionDirective
+    HasPermissionDirective,
+    SuccessPopup,
+    ErrorPopup
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -291,7 +297,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup
   ],
   providers: [
     BsModalRef,

@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceMonitoringFilterComponent', () => {
   let component: DeviceMonitoringFilterComponent;
@@ -26,6 +27,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     const activatedRouteStub = () => ({ queryParams: { subscribe: f => f({}) } });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [DeviceMonitoringFilterComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
@@ -333,7 +335,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Operational Status' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS' };
 
     component.afterSelectingSortParams(event);
 
@@ -347,7 +349,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Fault Status' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS' };
 
     component.afterSelectingSortParams(event);
 
@@ -361,7 +363,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Ascending' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING' };
 
     component.afterSelectingSortParams(event);
 
@@ -375,7 +377,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Descending' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING' };
 
     component.afterSelectingSortParams(event);
 
@@ -389,7 +391,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Agency Name' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME' };
 
     component.afterSelectingSortParams(event);
 
@@ -403,7 +405,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Operator Name' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME' };
 
     component.afterSelectingSortParams(event);
 
@@ -417,7 +419,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Facility Name' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME' };
 
     component.afterSelectingSortParams(event);
 
@@ -431,7 +433,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Bus ID' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID' };
 
     component.afterSelectingSortParams(event);
 
@@ -445,7 +447,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     component.afterSortClicked = afterSortClickedSpy;
 
 
-    const event = { key: 'Sort by Device Position' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION' };
 
     component.afterSelectingSortParams(event);
 
@@ -460,7 +462,7 @@ describe('DeviceMonitoringFilterComponent', () => {
       { deviceId: 2, operationalStatus: 'Inactive', faultStatus: 'Warning', title: 'Device 2', hierarchy: { name: 'Hierarchy 2' } },
       { deviceId: 3, operationalStatus: 'Active', faultStatus: 'Error', title: 'Device 3', hierarchy: { name: 'Hierarchy 3' } },
     ];
-    const event = { key: 'Sort by Descending', value: 'operationalStatus' };
+    const event = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING', value: 'operationalStatus' };
 
     component.afterSortTypeSelected(event);
 
@@ -542,7 +544,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     ];
     component.CURR_PAGE = 1;
     component.onSelectDevice = jasmine.createSpy('onSelectDevice');
-    const option = { key: 'Select all shown on page' };
+    const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE' };
 
     component.selectedViewOptions(null, option);
 
@@ -564,7 +566,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     ];
     component.CURR_PAGE = 1;
     component.onSelectDevice = jasmine.createSpy('onSelectDevice');
-    const option = { key: 'Select all devices' };
+    const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES' };
 
     component.selectedViewOptions(null, option);
 
@@ -586,7 +588,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     ];
     component.CURR_PAGE = 1;
     component.onSelectDevice = jasmine.createSpy('onSelectDevice');
-    const option = { key: 'Clear page selection' };
+    const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION' };
     component.paginatedDevices[0][0].isChecked = true;
 
     component.selectedViewOptions(null, option);
@@ -607,7 +609,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     ];
     component.CURR_PAGE = 1;
     component.onSelectDevice = jasmine.createSpy('onSelectDevice');
-    const option = { key: 'Clear all selection' };
+    const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION' };
     component.devices[0].isChecked = true;
 
     component.selectedViewOptions(null, option);
@@ -628,7 +630,7 @@ describe('DeviceMonitoringFilterComponent', () => {
     ];
     component.CURR_PAGE = 1;
     component.onSelectDevice = jasmine.createSpy('onSelectDevice');
-    const option = { key: 'Select all shown on page' };
+    const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE' };
 
     component.selectedViewOptions(null, option);
 
