@@ -25,7 +25,9 @@
                 <label class="kamp-input-label">Validity (in years)</label>
                 <div class="validity-class">
                     <span class="icon" (click)="onDecrement()">
-                        <img src="assets/img/Remove.svg" alt="">
+                        <img *ngIf="!showMinusIcon" class="filter-expansion-icon img-icon" src="assets/img/Remove.svg" alt="">
+                        <img *ngIf="showMinusIcon" class="filter-expansion-icon" src="assets/img/Remove.svg" alt="">
+                        <!-- <img  class="filter-expansion-icon" src="assets/img/Remove.svg"> -->
                     </span>
                     <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year" readonly>
                     <span class="icon" (click)="onIncrement()">

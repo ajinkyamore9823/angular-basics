@@ -34,7 +34,8 @@ export class RootCertificateComponent implements OnInit {
   public selectedCustomerId;
   public selectedCustomerSubscription: Subscription;
   showIcon: boolean=false;
-
+  showMinusIcon:boolean=false
+  currValue: number;
   constructor(
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
@@ -49,6 +50,7 @@ export class RootCertificateComponent implements OnInit {
     this.getCountries();
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
+      this.currValue=value
       this.updateDays(value);
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -77,13 +79,13 @@ export class RootCertificateComponent implements OnInit {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear < 10) {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
+      this.showMinusIcon=true;
     }
-    if(currentYear ==10){
+    if(this.currValue ==10){
       this.showIcon=true
     } else{
       this.showIcon=false
     }
-    console.log('currentYear',currentYear,this.showIcon)
   }
 
   onDecrement() {
@@ -91,10 +93,14 @@ export class RootCertificateComponent implements OnInit {
     if (currentYear > 1) {
       this.dataUploadForm.get('year').setValue(currentYear - 1);
     }
-    if(currentYear <9 ){
-      this.showIcon=false
+    if(this.currValue < 10){
+      this.showIcon=false;
+    } else{
+      this.showIcon=true;
     }
-    console.log('decremented',currentYear,this.showIcon)
+    if(currentYear ==2 ){
+      this.showMinusIcon=false;
+    }
   }
 
   updateDays(years: number) {
