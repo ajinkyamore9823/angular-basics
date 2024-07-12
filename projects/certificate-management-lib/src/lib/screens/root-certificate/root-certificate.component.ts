@@ -33,6 +33,7 @@ export class RootCertificateComponent implements OnInit {
   selectedStateCode: any;
   public selectedCustomerId;
   public selectedCustomerSubscription: Subscription;
+  showIcon: boolean=false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -77,6 +78,12 @@ export class RootCertificateComponent implements OnInit {
     if (currentYear < 10) {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
     }
+    if(currentYear ==10){
+      this.showIcon=true
+    } else{
+      this.showIcon=false
+    }
+    console.log('currentYear',currentYear,this.showIcon)
   }
 
   onDecrement() {
@@ -84,6 +91,10 @@ export class RootCertificateComponent implements OnInit {
     if (currentYear > 1) {
       this.dataUploadForm.get('year').setValue(currentYear - 1);
     }
+    if(currentYear <9 ){
+      this.showIcon=false
+    }
+    console.log('decremented',currentYear,this.showIcon)
   }
 
   updateDays(years: number) {
@@ -114,6 +125,7 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getCitiesOfSelectedState() {
+    this.selectedCityName = '';
     this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       if(resp){
@@ -181,7 +193,7 @@ export class RootCertificateComponent implements OnInit {
         rootCnName: formValues.rootName,
         country: this.selectedCountryCode,
         state: this.selectedStateCode,
-        locality: formValues.cityName,
+        locality: this.selectedCityName,
         orgName: formValues.organizationName,
         daysTillExpire: formValues.days.slice(0, -5),
         rootCaPrefix: formValues.prefixName,

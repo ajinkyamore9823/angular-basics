@@ -29,7 +29,8 @@
                     </span>
                     <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year" readonly>
                     <span class="icon" (click)="onIncrement()">
-                        <img src="assets/img/Add.svg" alt="">
+                        <img *ngIf="!showIcon" src="assets/img/Add.svg" alt="">
+                        <img *ngIf="showIcon" src="assets/img/Add.svg" alt="" style="opacity:0.5">
                     </span>
                 </div>
             </div>
