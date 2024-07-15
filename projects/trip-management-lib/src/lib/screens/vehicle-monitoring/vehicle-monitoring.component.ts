@@ -45,6 +45,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA';
   ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
   START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
+  DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -437,37 +438,37 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   deviceTypeOptions = [
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
-      value: 'Trip Name',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
-      value: 'Distance in Km',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
-      value: 'Duration in Hrs',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
-      value: 'Avg Speed kph',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
-      value: 'Status',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
-      value: 'Start Time',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
       selected: false
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
-      value: 'End Time',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
       selected: false
     },
   ];
@@ -1057,14 +1058,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
       this.content = response.content.map(x => {
         return {
-          'Trip Name': `Trip_${x.trackingSessionId}`,
-          'Distance in Km': this.uptoTwoDecimalData(x.distance),
-          'Duration in Hrs': x.durationHours,
-          'Avg Speed kph': x.avgSpeed,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME': `Trip_${x.trackingSessionId}`,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM': this.uptoTwoDecimalData(x.distance),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS': x.durationHours,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH': x.avgSpeed,
           'trackingSessionId': x.trackingSessionId,
-          'Status': x.sessionStatus,
-          'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
-          'End Time': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS': x.sessionStatus,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
           'FuelConsumption': x.fuelConsumption,
           'Alerts': x.alerts,
           'Driver Name': x.driverName,
