@@ -1,7 +1,7 @@
 <base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="breadCrumb">
   <div class="main-container campaign-dashboard">
     <div class="campaign-table-wrapper">
-      <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
+            <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
         <div class="campaign-container">
           <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
             <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
@@ -89,7 +89,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
-                    container="table-container-top" [placement]="['bottom']" (mouseenter)="tooltip(row)">
+                    container="campaign-container" [placement]="['bottom']" (mouseenter)="tooltip(row)">
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
@@ -159,10 +159,10 @@
               <pagination id="pagination-bar" #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterActivePageSelected($event)" [currentPage]="CURR_PAGE">
               </pagination>
-            </div>
           </div>
           </div>
         </div>
+      </div>
 
 
       </div>
@@ -258,11 +258,11 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
-                    tooltipClass="my-custom-tooltip paused-tooltip" container="table-container-top" placement="bottom"
+                    tooltipClass="my-custom-tooltip paused-tooltip" container="campaign-container" placement="bottom"
                     (mouseenter)="tooltip(row)">
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
-                    <div class="progress-section paused" [style.width.%]="row.status.paused"></div>
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
+                    <div class="progress-section paused" [style.width.%]="row.status.paused"></div>
                     <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                   </div>
                 </div>
@@ -341,13 +341,13 @@
         <!-- <div class="link-color" [routerLink]="['']"> Config Tables Management</div> -->
         <div class="link-color" [routerLink]="['/screens/user-mgmt/user-details']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_USERS'|translate}}</div>
         <div class="link-color" [routerLink]="['/screens/device-mgmt/device-type']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_DEVICE_TYPE'|translate}}</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-group']">{{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_DEVICE_GROUPS'|translate}}
+        <div class="link-color last-quick-link" [routerLink]="['/screens/device-mgmt/view-device-group']">{{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_DEVICE_GROUPS'|translate}}
         </div>
       </div>
 
       <div class="links-container mt-30 alert-box">
         <div class="quick-label">{{'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS'|translate}}</div>
-        <div *ngFor="let item of alertsData">
+        <div class="alerts-container" *ngFor="let item of alertsData">
 
           <div class="card-border">
             <div class="row"
