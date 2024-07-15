@@ -1805,3 +1805,20 @@ button>span {
   color:var(--primary-disabled-button-text-color);
   border-color:var(--primary-disabled-button-border-color);
 }
+
+.hidden-container-vehicle-monitor {
+  visibility: hidden;
+
+  .custom-info-box {
+    padding: 15px;
+    font-size: 12px;
+    font-family: var(--application-primary-font-medium);
+  }
+
+  .vehicle-popup-label{
+    opacity: 0.5;
+    font-size: 14px;
+  }
+ 
+  
+}
