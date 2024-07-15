@@ -2635,7 +2635,10 @@
   "CAMPAIGN_MANAGER_DASHBOARD": {
     "CAMPAIGN_MANAGER": "Director de campaña",
     "BREADCRUMB": "Panel",
-    "ACTIVE_CAMPAIGN": "Campaña activa",
+    "ACTIVE_CAMPAIGN_MANAGER": {
+      "ACTIVE_CAMPAIGN": "Campaña activa",
+      "BREADCRUMB": "Panel >> Campaña activa"
+    },
     "CAMPAIGN_NAME": "Nombre de campaña",
     "BATCH_COUNT": "Recuento de lotes",
     "DEVICE_GROUP": "Grupo de dispositivos",
@@ -2647,7 +2650,10 @@
     "PENDING": "Pendiente",
     "IN_PROGRESS": "En curso",
     "COMPLETE": "Completa",
-    "PAUSED_CAMPAIGN": "Campaña pausada",
+    "PAUSED_CAMPAIGN_MANAGER": {
+      "PAUSED_CAMPAIGN": "Campaña pausada",
+      "BREADCRUMB": "Panel >> Campaña pausada"
+    },
     "RESUME": "Reanudar",
     "PAUSED": "En pausa",
     "QUICK_LINKS": "enlaces rápidos",

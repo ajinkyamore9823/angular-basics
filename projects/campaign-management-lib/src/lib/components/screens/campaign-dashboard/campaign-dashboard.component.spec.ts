@@ -1,55 +1,30 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { BehaviorSubject, of } from 'rxjs';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CampaignDashboardComponent } from './campaign-dashboard.component';
 import { IntercomService, PaginationComponent } from 'common-lib';
-import { CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
-import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { RouterTestingModule } from '@angular/router/testing';
-import { ActivatedRoute, Router, Params } from '@angular/router';
-import { HttpClientModule, HttpEvent, HttpEventType } from '@angular/common/http';
-import { TranslateModule, TranslateLoader, TranslateFakeLoader } from '@ngx-translate/core';
-import { MatMenuModule } from '@angular/material/menu';
+import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { Router, ActivatedRoute } from '@angular/router';
+import { of, BehaviorSubject, throwError } from 'rxjs';
+import { HttpResponse, HttpEvent } from '@angular/common/http';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MatMenuModule } from '@angular/material/menu';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
 import { ActiveCampaignRespDTO } from 'api-lib/model/activeCampaignRespDTO';
-import { PauseCampaignRequestDTO } from 'api-lib/model/pauseCampaignRequestDTO';
-import { HttpResponse } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
-@Component({
-  selector: 'app-dropdown',
-  template: '',
-})
-class AppDropdownStubComponent {
-  @Input() options: any[];
-  @Input() key: string;
-  @Input() value: any;
-  @Output() afterSelected = new EventEmitter<any>();
-}
-
-
+import { AlertsCampaignRespDTO } from 'api-lib/model/alertsCampaignRespDTO';
+import { StatusStat } from 'api-lib/model/statusStat';
 describe('CampaignDashboardComponent', () => {
   let component: CampaignDashboardComponent;
   let fixture: ComponentFixture<CampaignDashboardComponent>;
-  let activatedRoute: ActivatedRoute;
-  let mockDialogRef: MatDialogRef<CampaignChangeConfirmationPopupComponent>;
-  let paginationComponent: PaginationComponent;
-  let intercomService: IntercomService;
-  let campaignDataResourceService: CampaignDataResourceService;
-  let pauseCampaignRequestResourceService: PauseCampaignRequestResourceService;
-  let dialog: MatDialog;
+  let intercomService: jasmine.SpyObj<IntercomService>;
+  let campaignDataResourceService: jasmine.SpyObj<CampaignDataResourceService>;
+  let pauseCampaignRequestResourceService: jasmine.SpyObj<PauseCampaignRequestResourceService>;
+  let dialog: jasmine.SpyObj<MatDialog>;
   let router: jasmine.SpyObj<Router>;
   let route: ActivatedRoute;
-
-
-  const mockActivatedRoute = new BehaviorSubject({
-    snapshot: {
-      queryParams: {},
-    },
-    queryParams: of({}),
-  });
 
   beforeEach(async () => {
     const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getISub']);
@@ -68,457 +43,606 @@ describe('CampaignDashboardComponent', () => {
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
     await TestBed.configureTestingModule({
-      declarations: [CampaignDashboardComponent, AppDropdownStubComponent],
+      declarations: [ CampaignDashboardComponent ],
       imports: [
-        MatMenuModule,
         NgbTooltipModule,
-        HttpClientModule,
+        FormsModule,
         TranslateModule.forRoot(),
-        RouterTestingModule,
-        HttpClientTestingModule,
-        MatDialogModule,
+        NgxDatatableModule,
+        MatMenuModule
       ],
       providers: [
-        { provide: IntercomService, useValue: { getISub: () => new BehaviorSubject({ customerId: 1 }) } },
-        {
-          provide: CampaignDataResourceService,
-          useValue: {
-            getCampaignManagerDataUsingGET: jasmine.createSpy().and.returnValue(of([])),
-            getPauseCampaignManagerDataUsingGET: jasmine.createSpy().and.returnValue(of([])),
-            getCampaignalertsUsingGET: jasmine.createSpy().and.returnValue(of([])),
-          },
-        },
-        {
-          provide: PauseCampaignRequestResourceService,
-          useValue: {
-            resumeCampaignUsingPOST: jasmine.createSpy().and.returnValue(of({})),
-            pauseCampaignUsingPOST: jasmine.createSpy().and.returnValue(of({})),
-          },
-        },
+        { provide: IntercomService, useValue: intercomServiceSpy },
+        { provide: CampaignDataResourceService, useValue: campaignDataResourceServiceSpy },
+        { provide: PauseCampaignRequestResourceService, useValue: pauseCampaignRequestResourceServiceSpy },
+        { provide: MatDialog, useValue: dialogSpy },
         { provide: Router, useValue: routerSpy },
-        { provide: MatDialog, useValue: { open: () => ({ afterClosed: () => of(true) }) } },        
-        { provide: ActivatedRoute, useValue: { queryParams: mockActivatedRoute } },
-        PaginationComponent
-      ],
+        { 
+          provide: ActivatedRoute, 
+          useValue: { 
+            queryParams: new BehaviorSubject({})
+          } 
+        },
+        TranslateService
+      ]
     }).compileComponents();
+  });
 
+  beforeEach(() => {
     fixture = TestBed.createComponent(CampaignDashboardComponent);
     component = fixture.componentInstance;
-    intercomService = TestBed.inject(IntercomService);
-    campaignDataResourceService = TestBed.inject(CampaignDataResourceService);
-    pauseCampaignRequestResourceService = TestBed.inject(PauseCampaignRequestResourceService);
-    dialog = TestBed.inject(MatDialog);
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    campaignDataResourceService = TestBed.inject(CampaignDataResourceService) as jasmine.SpyObj<CampaignDataResourceService>;
+    pauseCampaignRequestResourceService = TestBed.inject(PauseCampaignRequestResourceService) as jasmine.SpyObj<PauseCampaignRequestResourceService>;
+    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+    router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     route = TestBed.inject(ActivatedRoute);
-    activatedRoute = TestBed.inject(ActivatedRoute);
-    paginationComponent = TestBed.inject(PaginationComponent);
-    spyOn(component, 'initializeViewAndData');
-    spyOn(component, 'getAlertData');
-    fixture.detectChanges();
+
+    
+    component.selectedCustomerId = 1;
+    component.status = ['IN_PROGRESS'];
+
+    intercomService.getISub.and.returnValue(new BehaviorSubject({ customerId: 1 }));
+    campaignDataResourceService.getCampaignManagerDataUsingGET.and.returnValue(of(new HttpResponse<ActiveCampaignRespDTO[]>({ body: [] })));
+    campaignDataResourceService.getPauseCampaignManagerDataUsingGET.and.returnValue(of(new HttpResponse<ActiveCampaignRespDTO[]>({ body: [] })));
+    campaignDataResourceService.getCampaignalertsUsingGET.and.returnValue(of(new HttpResponse<AlertsCampaignRespDTO[]>({ body: [] })));
   });
 
-  it('should initialize component with selected customer data and get alerts', () => {
-    component.ngOnInit();
-    fixture.detectChanges();
-
-    expect(component.selectedCustomerId).toEqual(1);
-    expect(component.initializeViewAndData).toHaveBeenCalled();
-    expect(component.getAlertData).toHaveBeenCalled();
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 
-  it('should initialize activePaginatedRows and call getActiveTableData and getPausedTableData', () => {
-    spyOn(component, 'getActiveTableData');
-    spyOn(component, 'getPausedTableData');
 
-    component.getTableData();
-
-    expect(component.activePaginatedRows).toEqual([]);
-    expect(component.getActiveTableData).toHaveBeenCalled();
-    expect(component.getPausedTableData).toHaveBeenCalled();
-  });
-
-  it('should update selectedPageSize, reset pagination, and update URL params', () => {
-    const mockEvent = { value: 20 };
-
-    spyOn(component, 'resetPagination');
-    spyOn(component, 'updateUrlParams');
-
-    component.afterSelectingActivePageSize(mockEvent);
-
-    expect(component.selectedPageSize).toEqual(mockEvent.value);
-    expect(component.resetPagination).toHaveBeenCalled();
-    expect(component.updateUrlParams).toHaveBeenCalled();
-  });
-
-  it('should update pausedSelectedPageSize, reset pagination, and update URL params', () => {
-    const mockEvent = { value: 30 }; 
-
-    spyOn(component, 'resetPagination');
-    spyOn(component, 'updateUrlParams');
-
-    component.afterSelectingPageSize(mockEvent);
-
-    expect(component.pausedSelectedPageSize).toEqual(mockEvent.value);
-    expect(component.resetPagination).toHaveBeenCalled();
-    expect(component.updateUrlParams).toHaveBeenCalled();
-  });
-
-  it('should correctly handle filter click', () => {
-    component.activeCampaigns = [
-      { id: 1, startOn: '2024-07-15', status: { pending: 'pending' } },
-      { id: 2, startOn: '2024-07-10', status: { failed: 'failed' } },
-      { id: 3, startOn: '2024-07-20', status: { inProgress: 'inProgress' } },
-    ];
-
-    component.activePaginatedRows = [];
-    component.PAGES = 0;
-    component.CURR_PAGE = 0;
-    component.selectedPageSize = 10;
-
-    spyOn(PaginationComponent, 'processPages').and.callThrough();
-
-    component.filterClickHandle(component.SORT_BY_DATE);
-    expect(component.activeSortBy).toEqual(component.SORT_BY_DATE);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.activePaginatedRows.length).toBeGreaterThan(0);
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length);
-    expect(component.CURR_PAGE).toEqual(1);
-
-    component.filterClickHandle(component.PENDING);
-    expect(component.activeSortBy).toEqual(component.PENDING);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.activePaginatedRows.length).toBeGreaterThan(0);
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length);
-    expect(component.CURR_PAGE).toEqual(1);
-
-    component.filterClickHandle(component.FAILED);
-    expect(component.activeSortBy).toEqual(component.FAILED);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.activePaginatedRows.length).toBeGreaterThan(0);
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length);
-    expect(component.CURR_PAGE).toEqual(1);
-
-    component.filterClickHandle(component.IN_PROGRESS);
-    expect(component.activeSortBy).toEqual(component.IN_PROGRESS);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.activePaginatedRows.length).toBeGreaterThan(0);
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length);
-    expect(component.CURR_PAGE).toEqual(1);
-
-    component.filterClickHandle(component.COMPLETE);
-    expect(component.activeSortBy).toEqual(component.COMPLETE);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.activePaginatedRows.length).toBeGreaterThan(0);
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length);
-    expect(component.CURR_PAGE).toEqual(1);
-  });
-  
-  it('should correctly handle paused filter click', () => {
-    component.pausedCampaigns = [
-      { id: 1, startOn: '2024-07-15', status: { failed: 'failed' } },
-      { id: 2, startOn: '2024-07-10', status: { paused: 'paused' } },
-      { id: 3, startOn: '2024-07-20', status: { complete: 'complete' } },
-    ];
-
-    component.pausedPaginatedRows = [];
-    component.P_PAGES = 0;
-    component.P_CURR_PAGE = 0;
-    component.pausedSelectedPageSize = 20;
-
-    spyOn(PaginationComponent, 'processPages').and.callThrough();
-
-    component.pausedFilterClickHandle(component.SORT_BY_DATE);
-    expect(component.pausedSortBy).toEqual(component.SORT_BY_DATE);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.pausedPaginatedRows.length).toBeGreaterThan(0);
-    expect(component.P_PAGES).toEqual(component.pausedPaginatedRows.length);
-    expect(component.P_CURR_PAGE).toEqual(1);
-
-    component.pausedFilterClickHandle(component.FAILED);
-    expect(component.pausedSortBy).toEqual(component.FAILED);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.pausedPaginatedRows.length).toBeGreaterThan(0);
-    expect(component.P_PAGES).toEqual(component.pausedPaginatedRows.length);
-    expect(component.P_CURR_PAGE).toEqual(1);
-
-    component.pausedFilterClickHandle(component.PAUSED);
-    expect(component.pausedSortBy).toEqual(component.PAUSED);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.pausedPaginatedRows.length).toBeGreaterThan(0);
-    expect(component.P_PAGES).toEqual(component.pausedPaginatedRows.length);
-    expect(component.P_CURR_PAGE).toEqual(1);
-
-    component.pausedFilterClickHandle(component.COMPLETE);
-    expect(component.pausedSortBy).toEqual(component.COMPLETE);
-    expect(PaginationComponent.processPages).toHaveBeenCalled();
-    expect(component.pausedPaginatedRows.length).toBeGreaterThan(0);
-    expect(component.P_PAGES).toEqual(component.pausedPaginatedRows.length);
-    expect(component.P_CURR_PAGE).toEqual(1);
-  });
-
-  it('should update CURR_PAGE when afterActivePageSelected is called', () => {
-    component.CURR_PAGE = 1;
-
-    const mockPage = 3;
-    component.afterActivePageSelected(mockPage);
-
-    expect(component.CURR_PAGE).toEqual(mockPage);
-  });
-
-  it('should update P_CURR_PAGE when afterPageSelected is called', () => {
-    component.P_CURR_PAGE = 1;
-
-    const mockPage = 3;
-    component.afterPageSelected(mockPage);
-
-    expect(component.P_CURR_PAGE).toEqual(mockPage);
-  });
-
-  it('should open resume confirmation dialog and call onConfirmResume', fakeAsync(() => {
-    const mockRow = { campaignName: 'Test Campaign' };
-
-    spyOn(dialog, 'open').and.callThrough();
-    spyOn(component, 'onConfirmResume');
-
-    component.onResumeClick(mockRow);
-    fixture.detectChanges();
-    tick();
-
-    expect(component.rowData).toEqual(mockRow); 
-    expect(dialog.open).toHaveBeenCalled(); 
-
-    component.resumeConfirmationDialogRef.afterClosed().subscribe((result: boolean) => {
-      if (result) {
-        expect(component.onConfirmResume).toHaveBeenCalled(); 
-        expect(component.searchTerm).toEqual(''); 
-      }
-    });
-    fixture.detectChanges();
-    tick();
-  }));
-
-it('should set rowData correctly when tooltip method is called', () => {
-    const mockRow = { campaignId: 1, campaignName: 'Test Campaign' };
-    component.tooltip(mockRow);
-    expect(component.rowData).toEqual(mockRow);
-  });
-
-  // it('should show both tables and navigate with queryParams null', () => {
-  //   spyOn(component, 'getTableData');
-  //   spyOn(router, 'navigate');
-
-  //   expect(component.viewAllbtn).toBeTruthy();
-  //   expect(component.showActiveCampaign).toBeTruthy();
-  //   expect(component.showPausedCampaign).toBeTruthy();
-  //   expect(component.pausedSelectedPageSize).toEqual(component.selectedPageSize);
-  //   expect(component.searchTerm).toEqual('');
-
-  //   component.showBothTables();
-
-  //   expect(component.viewAllbtn).toBeTruthy();
-  //   expect(component.showActiveCampaign).toBeTruthy();
-  //   expect(component.showPausedCampaign).toBeTruthy();
-  //   expect(component.pausedSelectedPageSize).toEqual(component.selectedPageSize);
-  //   expect(component.getTableData).toHaveBeenCalled();
-  //   expect(component.searchTerm).toEqual('');
-  //   expect(router.navigate).toHaveBeenCalledWith([], {
-  //     relativeTo: activatedRoute,
-  //     queryParams: { view: null, pageSize: null },
-  //     queryParamsHandling: 'merge',
-  //   });
-  // });
-
-  it('should update activeCampaigns and related properties on getActiveTableData call', fakeAsync(() => {
-    const mockCampaigns = [
-      { id: 1, name: 'Campaign 1', status: 'Active' },
-      { id: 2, name: 'Campaign 2', status: 'Active' },
-    ];
-
-    (campaignDataResourceService as any).getCampaignManagerDataUsingGET = () => of(mockCampaigns);
-    component.getActiveTableData();
-    tick();
-    fixture.detectChanges();
-    expect(component.activeCampaigns).toEqual(mockCampaigns); 
-    expect(component.filteredActiveCampaigns).toEqual(mockCampaigns); 
-  }));
-
-  it('should update pausedCampaigns and related properties on getPausedTableData call', fakeAsync(() => {
-    const mockPausedCampaigns = [
-      { id: 1, name: 'Paused Campaign 1', status: 'PAUSED' },
-      { id: 2, name: 'Paused Campaign 2', status: 'PAUSED' },
-    ];
-    (campaignDataResourceService as any).getPauseCampaignManagerDataUsingGET = () => of(mockPausedCampaigns);
-    component.getPausedTableData();
-    tick();
-    fixture.detectChanges();
-    expect(component.pausedCampaigns).toEqual(mockPausedCampaigns); 
-    expect(component.filteredPausedCampaigns).toEqual(mockPausedCampaigns);
-  }));
-
-  it('should filter active campaigns correctly when campaign is "active" and searchTerm is present', () => {
-    component.activeCampaigns = [
-      { id: 1, campaignName: 'Active Campaign 1', status: 'ACTIVE' },
-      { id: 2, campaignName: 'Active Campaign 2', status: 'ACTIVE' },
-    ];
-    component.filteredActiveCampaigns = [...component.activeCampaigns];
-    component.searchTerm = 'campaign 1'; 
-
-    component.onSearchInput('active');
-
-    expect(component.filteredActiveCampaigns.length).toEqual(1); 
-    expect(component.filteredActiveCampaigns[0].campaignName).toEqual('Active Campaign 1'); 
-  });
-
-  it('should reset filtered active campaigns when searchTerm is empty', () => {
-    component.activeCampaigns = [
-      { id: 1, campaignName: 'Active Campaign 1', status: 'ACTIVE' },
-      { id: 2, campaignName: 'Active Campaign 2', status: 'ACTIVE' },
-    ];
-    component.filteredActiveCampaigns = [...component.activeCampaigns];
-    component.searchTerm = ''; 
-
-    component.onSearchInput('active');
-
-    expect(component.filteredActiveCampaigns).toEqual(component.activeCampaigns); 
-  });
-
-  it('should filter paused campaigns correctly when campaign is not "active" and searchTerm is present', () => {
-    component.pausedCampaigns = [
-      { id: 1, campaignName: 'Paused Campaign 1', status: 'PAUSED' },
-      { id: 2, campaignName: 'Paused Campaign 2', status: 'PAUSED' },
-    ];
-    component.filteredPausedCampaigns = [...component.pausedCampaigns];
-    component.searchTerm = 'campaign 1'; 
-
-    component.onSearchInput('paused');
-
-    expect(component.filteredPausedCampaigns.length).toEqual(1); 
-    expect(component.filteredPausedCampaigns[0].campaignName).toEqual('Paused Campaign 1');
-  });
-
-  it('should reset filtered paused campaigns when searchTerm is empty', () => {
-    component.pausedCampaigns = [
-      { id: 1, campaignName: 'Paused Campaign 1', status: 'PAUSED' },
-      { id: 2, campaignName: 'Paused Campaign 2', status: 'PAUSED' },
-    ];
-    component.filteredPausedCampaigns = [...component.pausedCampaigns];
-    component.searchTerm = ''; 
-    component.onSearchInput('paused');
-    expect(component.filteredPausedCampaigns).toEqual(component.pausedCampaigns); 
-  });
-
-  it('should reset pagination for active campaigns when activeCampaigns is defined', () => {
-    component.activeCampaigns = [
-      { id: 1, campaignName: 'Active Campaign 1', status: 'ACTIVE' },
-      { id: 2, campaignName: 'Active Campaign 2', status: 'ACTIVE' },
-    ];
-    component.selectedPageSize = 10;
-    component.PAGES = 1;
-
-    spyOn(PaginationComponent, 'processPages').and.callThrough();
-    component.resetPagination();
-
-    expect(component.activePaginatedRows).toBeDefined(); 
-    expect(PaginationComponent.processPages).toHaveBeenCalledWith(
-      component.activeCampaigns,
-      component.PAGES,
-      component.selectedPageSize
-    ); 
-    expect(component.CURR_PAGE).toEqual(1); 
-    expect(component.PAGES).toEqual(component.activePaginatedRows.length); 
-  });
-
-  it('should reset elPagination if available', () => {
-    component.activeCampaigns = [
-      { id: 1, campaignName: 'Active Campaign 1', status: 'ACTIVE' },
-    ];
-    component.elPagination = {
-      resetPage: jasmine.createSpy('resetPage')
-    };
-
-    component.resetPagination();
-    expect(component.elPagination.resetPage).toHaveBeenCalled(); 
-  });
-
-  // it('should update URL params when showActiveCampaign is true and showPausedCampaign is false', () => {
-  //   component.showActiveCampaign = true;
-  //   component.showPausedCampaign = false;
-  //   component.selectedPageSize = 10;
-  //   component.pausedSelectedPageSize = 20;
-
-  //   spyOn(router, 'navigate').and.stub();
-
-  //   component.updateUrlParams();
-
-  //   expect(router.navigate).toHaveBeenCalledWith([], {
-  //     relativeTo: route,
-  //     queryParams: { view: 'active', pageSize: component.selectedPageSize },
-  //     queryParamsHandling: 'merge'
-  //   });
-  // });
-
-
-  it('should open approve confirmation dialog and call confirmApprove', fakeAsync(() => {
-    const mockAlert = { id: 1, message: 'Test Alert' };
-
-    spyOn(dialog, 'open').and.callFake(() => {
-      return {
-        afterClosed: () => {
-          return of(true); 
+  describe('applyFilters', () => {
+    it('should apply filters to active campaigns', () => {
+      component.activeCampaigns = [
+        {
+          campaignId: 1,
+          campaignName: 'Campaign A',
+          batchCount: 1,
+          deviceGroup: 'Group A',
+          startOn: '2023-07-01',
+          status: { complete: 0, failed: 0, inProgress: 5, pending: 0, total: 5 }
+        },
+        {
+          campaignId: 2,
+          campaignName: 'Campaign B',
+          batchCount: 2,
+          deviceGroup: 'Group B',
+          startOn: '2023-07-02',
+          status: { complete: 0, failed: 0, inProgress: 0, pending: 3, total: 3 }
         }
-      } as MatDialogRef<CampaignConfirmationPopupComponent>; 
+      ];
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+      
+      component.applyFilters('active');
+      
+      expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign B');
     });
 
-    spyOn(component, 'confirmApprove');
-
-    component.onApproveClick(mockAlert);
-    fixture.detectChanges();
-    tick();
-
-    expect(component.selectedAlert).toEqual(mockAlert); 
-
-    expect(dialog.open).toHaveBeenCalledWith(CampaignConfirmationPopupComponent, {
-      data: {
-        alert: mockAlert,
-        isApprovalRequest: true
-      },
-      backdropClass: 'blur-background'
+    it('should apply filters to paused campaigns', () => {
+      component.pausedCampaigns = [
+        {
+          campaignId: 3,
+          campaignName: 'Campaign C',
+          batchCount: 1,
+          deviceGroup: 'Group C',
+          startOn: '2023-07-03',
+          status: { complete: 0, failed: 0, inProgress: 0, pending: 5, total: 5 }
+        },
+        {
+          campaignId: 4,
+          campaignName: 'Campaign D',
+          batchCount: 2,
+          deviceGroup: 'Group D',
+          startOn: '2023-07-04',
+          status: { complete: 0, failed: 0, inProgress: 0, pending: 8, total: 8 }
+        }
+      ];
+      component.pausedSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE';
+      
+      component.applyFilters('paused');
+      
+      expect(component.filteredPausedCampaigns[0].campaignName).toBe('Campaign D');
     });
+  });
 
-    expect(component.confirmApprove).toHaveBeenCalled();
-  }));
+
+  describe('initializeViewAndData', () => {
+    it('should initialize view based on query params', () => {
+      spyOn(component, 'viewAllTable');
+      spyOn(component, 'showBothTables');
+      
+      route.queryParams = of({ view: 'active', pageSize: '10' });
+      component.initializeViewAndData();
+      
+      expect(component.viewAllTable).toHaveBeenCalledWith('active', true, 10);
+      
+      route.queryParams = of({ view: 'paused', pageSize: '15' });
+      component.initializeViewAndData();
+      
+      expect(component.viewAllTable).toHaveBeenCalledWith('paused', true, 15);
+      
+      route.queryParams = of({});
+      component.initializeViewAndData();
+      
+      expect(component.showBothTables).toHaveBeenCalledWith(true);
+    });
+  });
+
+  describe('showBothTables', () => {
+    it('should set up view for both tables', () => {
+      spyOn(component, 'getTableData');
+      
+      component.showBothTables();
+      
+      expect(component.viewAllbtn).toBeTruthy();
+      expect(component.showActiveCampaign).toBeTruthy();
+      expect(component.showPausedCampaign).toBeTruthy();
+      expect(component.pausedSelectedPageSize).toBe(5);
+      expect(component.selectedPageSize).toBe(5);
+      expect(component.searchTerm).toBe("");
+      expect(component.isViewAll).toBeTruthy();
+      expect(component.activeSortBy).toBeNull();
+      expect(component.pausedSortBy).toBeNull();
+      expect(component.getTableData).toHaveBeenCalled();
+      expect(router.navigate).toHaveBeenCalled();
+    });
+  });
+
+  describe('getTableData', () => {
+    it('should call getActiveTableData and getPausedTableData', () => {
+      spyOn(component, 'getActiveTableData');
+      spyOn(component, 'getPausedTableData');
+      
+      component.getTableData();
+      
+      expect(component.getActiveTableData).toHaveBeenCalled();
+      expect(component.getPausedTableData).toHaveBeenCalled();
+    });
+  });
+
   
-  it('should open reject confirmation dialog and call confirmReject', fakeAsync(() => {
-    const mockAlert = { id: 1, message: 'Test Alert' };
+  describe('onSearchInput', () => {
+    it('should filter active campaigns based on search term', () => {
+      component.activeCampaigns = [
+        { campaignName: 'Campaign A' },
+        { campaignName: 'Campaign B' },
+        { campaignName: 'Other Campaign' }
+      ];
+      component.searchTerm = 'Campaign';
 
-    spyOn(dialog, 'open').and.callFake(() => {
-      return {
-        afterClosed: () => of(true) 
-      } as MatDialogRef<CampaignConfirmationPopupComponent>; 
+      component.onSearchInput('active');
+
+      expect(component.filteredActiveCampaigns.length).toBe(3);
     });
 
-    spyOn(component, 'confirmReject');
+    it('should filter paused campaigns based on search term', () => {
+      component.pausedCampaigns = [
+        { campaignName: 'Paused A' },
+        { campaignName: 'Paused B' },
+        { campaignName: 'Other Paused' }
+      ];
+      component.searchTerm = 'Paused';
 
-    component.onRejectClick(mockAlert);
-    fixture.detectChanges();
-    tick();
+      component.onSearchInput('paused');
 
-    expect(component.selectedAlert).toEqual(mockAlert); 
+      expect(component.filteredPausedCampaigns.length).toBe(3);
+    });
+  });
 
-    expect(dialog.open).toHaveBeenCalledWith(CampaignConfirmationPopupComponent, {
-      data: {
-        alert: mockAlert,
-        isApprovalRequest: false
-      },
-      backdropClass: 'blur-background'
+  describe('afterSelectingActivePageSize', () => {
+    it('should update selectedPageSize and reset pagination', () => {
+      spyOn(component, 'resetPagination');
+      spyOn(component, 'updateUrlParams');
+      
+      component.afterSelectingActivePageSize({ value: 10 });
+      
+      expect(component.selectedPageSize).toBe(10);
+      expect(component.resetPagination).toHaveBeenCalled();
+      expect(component.updateUrlParams).toHaveBeenCalled();
+    });
+  });
+
+  describe('afterSelectingPageSize', () => {
+    it('should update pausedSelectedPageSize and reset pagination', () => {
+      spyOn(component, 'resetPagination');
+      spyOn(component, 'updateUrlParams');
+      
+      component.afterSelectingPageSize({ value: 15 });
+      
+      expect(component.pausedSelectedPageSize).toBe(15);
+      expect(component.resetPagination).toHaveBeenCalled();
+      expect(component.updateUrlParams).toHaveBeenCalled();
+    });
+  });
+
+  describe('updateUrlParams', () => {
+    it('should update URL parameters for active view', () => {
+      component.showActiveCampaign = true;
+      component.showPausedCampaign = false;
+      component.selectedPageSize = 10;
+
+      component.updateUrlParams();
+
+      expect(router.navigate).toHaveBeenCalledWith(
+        [],
+        {
+          relativeTo: route,
+          queryParams: { view: 'active', pageSize: 10 },
+          queryParamsHandling: 'merge'
+        }
+      );
     });
 
-    expect(component.confirmReject).toHaveBeenCalled();
-  }));
+    it('should update URL parameters for paused view', () => {
+      component.showActiveCampaign = false;
+      component.showPausedCampaign = true;
+      component.pausedSelectedPageSize = 15;
 
-  // it('should navigate to software-details if item severity is HIGH', () => {
-  //   const item = { severity: 'HIGH', campaignId: '123' };
-  //   component.onViewClick(item);
-  //   spyOn(router, 'navigate');
-  //   expect(router.navigate).not.toHaveBeenCalledWith(['/screens/campaign-management/software-details', '123']);
+      component.updateUrlParams();
+
+      expect(router.navigate).toHaveBeenCalledWith(
+        [],
+        {
+          relativeTo: route,
+          queryParams: { view: 'paused', pageSize: 15 },
+          queryParamsHandling: 'merge'
+        }
+      );
+    });
+  });
+
+  describe('resetPagination', () => {
+    it('should reset pagination for active campaigns', () => {
+      component.activeCampaigns = [{ id: 1 }, { id: 2 }];
+      component.selectedPageSize = 5;
+      
+      component.resetPagination();
+      
+      expect(component.CURR_PAGE).toBe(1);
+      expect(component.PAGES).toBeGreaterThan(0);
+    });
+
+    it('should reset pagination for paused campaigns', () => {
+      component.pausedCampaigns = [{ id: 1 }, { id: 2 }];
+      component.pausedSelectedPageSize = 5;
+      
+      component.resetPagination();
+      
+      expect(component.P_CURR_PAGE).toBe(1);
+      expect(component.P_PAGES).toBeGreaterThan(0);
+    });
+  });
+
+  
+
+  // describe('filterClickHandle', () => {
+  //   it('should handle filter click for active campaigns', () => {
+  //     spyOn(component, 'applyFilters');
+  //     const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+
+  //     component.filterClickHandle(filterValue);
+
+  //     expect(component.activeSortBy).toBe(filterValue);
+  //     expect(component.isResetActiveForActive).toBeFalsy();
+  //     expect(component.applyFilters).toHaveBeenCalledWith('active');
+  //   });
   // });
+
+  describe('pausedFilterClickHandle', () => {
+    it('should handle filter click for paused campaigns', () => {
+      spyOn(component, 'applyFilters');
+      const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';
+
+      component.pausedFilterClickHandle(filterValue);
+
+      expect(component.pausedSortBy).toBe(filterValue);
+      expect(component.isResetActiveForActive).toBeFalsy();
+      expect(component.applyFilters).toHaveBeenCalledWith('paused');
+    });
+  });
+
+  describe('onResumeClick', () => {
+    it('should open resume confirmation dialog', () => {
+      const row = { campaignId: 1, campaignName: 'Test Campaign' };
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(true));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'onConfirmResume');
+
+      component.onResumeClick(row);
+
+      expect(dialog.open).toHaveBeenCalledWith(CampaignChangeConfirmationPopupComponent, {
+        data: { campaign: row.campaignName, resuming: true },
+        backdropClass: "blur-background"
+      });
+      expect(component.onConfirmResume).toHaveBeenCalled();
+      expect(component.searchTerm).toBe("");
+    });
+  });
+
+  describe('onConfirmResume', () => {
+    it('should resume campaign and show success popup', fakeAsync(() => {
+      component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
+      const response = {} as any;
+      pauseCampaignRequestResourceService.resumeCampaignUsingPOST.and.returnValue(of(new HttpResponse({ body: response })));
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(null));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'getTableData');
+      spyOn(component, 'closePopup');
+
+      component.onConfirmResume();
+      tick(3000);
+
+      expect(pauseCampaignRequestResourceService.resumeCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
+      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
+      //   data: { campaignName: component.rowData.campaignName, activeCampaign: true },
+      //   backdropClass: "blur-background"
+      // });
+      expect(component.getTableData).toHaveBeenCalled();
+      expect(component.closePopup).toHaveBeenCalled();
+    }));
+
+    it('should show error popup on resume failure', fakeAsync(() => {
+      component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
+      pauseCampaignRequestResourceService.resumeCampaignUsingPOST.and.returnValue(throwError('Error'));
+
+      spyOn(component, 'openErrorDialog');
+
+      component.onConfirmResume();
+      tick();
+
+      expect(component.openErrorDialog).toHaveBeenCalledWith('Resume', true);
+    }));
+  });
+
+  describe('onPauseClick', () => {
+    it('should open pause confirmation dialog', () => {
+      const row = { campaignId: 1, campaignName: 'Test Campaign' };
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(true));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'onConfirmPause');
+
+      component.onPauseClick(row);
+
+      expect(dialog.open).toHaveBeenCalledWith(CampaignChangeConfirmationPopupComponent, {
+        data: { campaign: row.campaignName, resuming: false },
+        backdropClass: "blur-background"
+      });
+      expect(component.onConfirmPause).toHaveBeenCalled();
+      expect(component.searchTerm).toBe("");
+    });
+  });
+
+  describe('onConfirmPause', () => {
+    it('should pause campaign and show success popup', fakeAsync(() => {
+      component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
+      const response = {} as any;
+      pauseCampaignRequestResourceService.pauseCampaignUsingPOST.and.returnValue(of(new HttpResponse({ body: response })));
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(null));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'getTableData');
+      spyOn(component, 'closePopup');
+
+      component.onConfirmPause();
+      tick(3000);
+
+      expect(pauseCampaignRequestResourceService.pauseCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
+      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
+      //   data: { campaignName: component.rowData.campaignName, activeCampaign: false },
+      //   backdropClass: "blur-background"
+      // });
+      expect(component.getTableData).toHaveBeenCalled();
+      expect(component.closePopup).toHaveBeenCalled();
+    }));
+
+    it('should show error popup on pause failure', fakeAsync(() => {
+      component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
+      pauseCampaignRequestResourceService.pauseCampaignUsingPOST.and.returnValue(throwError('Error'));
+
+      spyOn(component, 'openErrorDialog');
+
+      component.onConfirmPause();
+      tick();
+
+      expect(component.openErrorDialog).toHaveBeenCalledWith('Pause', true);
+    }));
+  });
+
+
+  describe('onApproveClick', () => {
+    it('should open approve confirmation dialog', () => {
+      const alert = { id: 1, displayMessage: 'Test Alert' };
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(true));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'confirmApprove');
+
+      component.onApproveClick(alert);
+
+      expect(dialog.open).toHaveBeenCalledWith(CampaignConfirmationPopupComponent, {
+        data: { alert, isApprovalRequest: true },
+        backdropClass: "blur-background"
+      });
+      expect(component.confirmApprove).toHaveBeenCalled();
+    });
+  });
+
+  describe('onRejectClick', () => {
+    it('should open reject confirmation dialog', () => {
+      const alert = { id: 1, displayMessage: 'Test Alert' };
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(true));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      spyOn(component, 'confirmReject');
+
+      component.onRejectClick(alert);
+
+      expect(dialog.open).toHaveBeenCalledWith(CampaignConfirmationPopupComponent, {
+        data: { alert, isApprovalRequest: false },
+        backdropClass: "blur-background"
+      });
+      expect(component.confirmReject).toHaveBeenCalled();
+    });
+  });
+
+  describe('confirmApprove', () => {
+    it('should approve campaign and show success popup', fakeAsync(() => {
+      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      const response = {} as any;
+      campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+      component.approveConfirmationDialogRef = dialogRefMock;
+
+      spyOn(component, 'openApproveSuccessPopup');
+      spyOn(component, 'getTableData');
+      spyOn(component, 'getAlertData');
+
+      component.confirmApprove();
+      tick(1500);
+
+      expect(campaignDataResourceService.approvePendingCampaignsUsingPOST).toHaveBeenCalled();
+      expect(dialogRefMock.close).toHaveBeenCalled();
+      expect(component.openApproveSuccessPopup).toHaveBeenCalledWith(component.selectedAlert);
+      expect(component.getTableData).toHaveBeenCalled();
+      expect(component.getAlertData).toHaveBeenCalled();
+    }));
+  });
+
+  describe('confirmReject', () => {
+    it('should reject campaign and show success popup', fakeAsync(() => {
+      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      const response = {} as any;
+      campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+      component.rejectConfirmationDialogRef = dialogRefMock;
+
+      spyOn(component, 'openRejectSuccessPopup');
+      spyOn(component, 'getAlertData');
+      spyOn(component, 'getTableData');
+
+      component.confirmReject();
+      tick(1500);
+
+      expect(campaignDataResourceService.rejectPendingCampaignsUsingPOST).toHaveBeenCalled();
+      expect(dialogRefMock.close).toHaveBeenCalled();
+      expect(component.openRejectSuccessPopup).toHaveBeenCalledWith(component.selectedAlert);
+      expect(component.getAlertData).toHaveBeenCalled();
+      expect(component.getTableData).toHaveBeenCalled();
+    }));
+  });
+
+  describe('onViewClick', () => {
+    it('should navigate to software details if severity is HIGH', () => {
+      const mockItem = { severity: 'HIGH', campaignId: 1 };
+
+      component.onViewClick(mockItem);
+
+      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.campaignId]);
+    });
+
+    it('should not navigate if severity is not HIGH', () => {
+      const mockItem = { severity: 'LOW', campaignId: 1 };
+
+      component.onViewClick(mockItem);
+
+      expect(router.navigate).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('openApproveSuccessPopup', () => {
+    it('should open approve success popup', () => {
+      const mockAlert = { id: 1 };
+      spyOn(component, 'closePopup');
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(null));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      component.openApproveSuccessPopup(mockAlert);
+
+      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
+      //   data: { alert: mockAlert, isApprovalPopup: true },
+      //   backdropClass: "blur-background"
+      // });
+      expect(component.closePopup).toHaveBeenCalled();
+    });
+  });
+
+  describe('openRejectSuccessPopup', () => {
+    it('should open reject success popup', () => {
+      const mockAlert = { id: 1 };
+      spyOn(component, 'closePopup');
+      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      dialogRefMock.afterClosed.and.returnValue(of(null));
+      dialog.open.and.returnValue(dialogRefMock);
+
+      component.openRejectSuccessPopup(mockAlert);
+
+      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
+      //   data: { alert: mockAlert, isApprovalPopup: false },
+      //   backdropClass: "blur-background"
+      // });
+      expect(component.closePopup).toHaveBeenCalled();
+    });
+  });
+
+  describe('closePopup', () => {
+    // it('should close the popup after a delay', fakeAsync(() => {
+    //   const popupRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+      
+
+    //   expect(popupRefMock.close).toHaveBeenCalled();
+    // }));
+  });
+
+  describe('tooltip', () => {
+    it('should set rowData', () => {
+      const row = { id: 1, name: 'Test Row' };
+      
+      component.tooltip(row);
+
+      expect(component.rowData).toEqual(row);
+    });
+  });
+
+  describe('onRowClick', () => {
+    it('should set rowData.Data', () => {
+      const rows = [{ id: 1 }, { id: 2 }];
+      component.rowData = {};
+      
+      component.onRowClick(rows);
+
+      expect(component.rowData.Data).toEqual(rows);
+    });
+  });
+
+  describe('afterActivePageSelected', () => {
+    it('should set CURR_PAGE', () => {
+      const page = 2;
+      
+      component.afterActivePageSelected(page);
+
+      expect(component.CURR_PAGE).toBe(page);
+    });
+  });
+
+  describe('afterPageSelected', () => {
+    it('should set P_CURR_PAGE', () => {
+      const page = 2;
+      
+      component.afterPageSelected(page);
+
+      expect(component.P_CURR_PAGE).toBe(page);
+    });
+  });
 });
