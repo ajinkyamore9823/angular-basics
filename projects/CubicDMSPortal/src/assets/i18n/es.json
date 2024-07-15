@@ -1713,7 +1713,9 @@
         "FRIDAY": "viernes 5 de enero",
         "PARTS_AVAILABLE": "Piezas disponibles",
         "REPAIR_CONFIRMED": "Orden de reparación 1017 confirmada",
-        "OKAY": "Bueno"
+        "OKAY": "Bueno",
+        "LATITUDE": "Latitud",
+        "LONGITUDE": "Longitud"  
       },
       "TRIPS": {
         "MODEL": "Modelo",
