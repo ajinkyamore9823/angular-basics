@@ -51,7 +51,7 @@
                 <label class="kamp-input-label">Country </label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a Country </mat-label>
-                    <mat-select (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search" formControlName="countryName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="countryName"
                       #singleSelect [value]="selectedCountryName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
@@ -77,7 +77,7 @@
                 <label class="kamp-input-label">State</label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a State</mat-label>
-                    <mat-select (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search" formControlName="stateName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="stateName"
                       #singleSelectState [value]="selectedStateName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
@@ -103,7 +103,7 @@
                 <label class="kamp-input-label">Locality</label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a Locality</mat-label>
-                    <mat-select (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search" formControlName="cityName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="cityName"
                       #singleSelectLocality [value]="selectedCityName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"

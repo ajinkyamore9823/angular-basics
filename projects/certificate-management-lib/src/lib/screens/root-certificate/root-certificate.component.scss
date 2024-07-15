@@ -98,3 +98,7 @@ input[type=number] {
   .img-icon{
     opacity: 0.5;
   }
+
+  ::ng-deep .dropdown-with-search {
+    max-width: 200px !important;
+  }
