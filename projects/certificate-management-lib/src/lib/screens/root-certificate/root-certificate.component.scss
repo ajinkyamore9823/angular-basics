@@ -86,3 +86,19 @@ input[type=number] {
     -webkit-appearance: none;
     appearance: none;
 }
+.filter-expansion-icon {
+    right: 10px;
+    font-weight: bolder;
+    display: block;
+    width: 25px;
+    height: 25px;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  .img-icon{
+    opacity: 0.5;
+  }
+
+  ::ng-deep .dropdown-with-search {
+    max-width: 200px !important;
+  }

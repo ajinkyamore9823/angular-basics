@@ -14,7 +14,10 @@
         [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
-        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg}}
+        <!-- {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg |translate}} -->
+        {{ errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+        (errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}
+ 
       </small>
     </div>
     <div class="kamp-input-box m-24">
@@ -24,7 +27,10 @@
         [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
-        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg}}
+        <!-- {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg |translate}} -->
+        {{ errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+        (errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Must contain alphanumeric characters, dash and dot') }}
+
       </small>
     </div>
 

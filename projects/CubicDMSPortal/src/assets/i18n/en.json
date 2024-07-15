@@ -1576,7 +1576,9 @@
         "FRIDAY": "Friday 5th Jan",
         "PARTS_AVAILABLE": "Parts available",
         "REPAIR_CONFIRMED": "Repair Order 1017 Confirmed",
-        "OKAY": "Okay"
+        "OKAY": "Okay",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "TRIPS": {
         "MODEL": "Model",

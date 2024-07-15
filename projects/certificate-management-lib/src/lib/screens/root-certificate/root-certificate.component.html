@@ -7,7 +7,9 @@
             [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
-                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg}}
+                <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg |translate}} -->
+                {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                  (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}
             </small>
         </div>
         <div class="row-div m-24">
@@ -18,18 +20,24 @@
                     [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
                 <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg}}
-                </small>
+                    <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg |translate}} -->
+                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                    (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Please follow naming rules as per instructions provided in (i)') }}
+          
+                  </small>
             </div>
             <div class="col-2 kamp-input-box">
                 <label class="kamp-input-label">Validity (in years)</label>
                 <div class="validity-class">
                     <span class="icon" (click)="onDecrement()">
-                        <img src="assets/img/Remove.svg" alt="">
+                        <img *ngIf="!showMinusIcon" class="filter-expansion-icon img-icon" src="assets/img/Remove.svg" alt="">
+                        <img *ngIf="showMinusIcon" class="filter-expansion-icon" src="assets/img/Remove.svg" alt="">
+                        <!-- <img  class="filter-expansion-icon" src="assets/img/Remove.svg"> -->
                     </span>
                     <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year" readonly>
                     <span class="icon" (click)="onIncrement()">
-                        <img src="assets/img/Add.svg" alt="">
+                        <img *ngIf="!showIcon" src="assets/img/Add.svg" alt="">
+                        <img *ngIf="showIcon" src="assets/img/Add.svg" alt="" style="opacity:0.5">
                     </span>
                 </div>
             </div>
@@ -43,7 +51,7 @@
                 <label class="kamp-input-label">Country </label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a Country </mat-label>
-                    <mat-select (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search" formControlName="countryName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="countryName"
                       #singleSelect [value]="selectedCountryName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
@@ -69,7 +77,7 @@
                 <label class="kamp-input-label">State</label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a State</mat-label>
-                    <mat-select (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search" formControlName="stateName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="stateName"
                       #singleSelectState [value]="selectedStateName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
@@ -95,7 +103,7 @@
                 <label class="kamp-input-label">Locality</label>
                 <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
                     <mat-label class="material-select-placeholder">Select a Locality</mat-label>
-                    <mat-select (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search" formControlName="cityName"
+                    <mat-select [disableOptionCentering]="true" (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="cityName"
                       #singleSelectLocality [value]="selectedCityName" (closed)="onClose()" >
                       <div class="col search-wrapper">
                         <input class="search-input" placeholder="Search" type="search"
@@ -124,8 +132,10 @@
             [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
             <small class="input-error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
-                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg}}
-            </small>
+                <!-- {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg |translate}} -->
+                {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg === 'COMMON.CANNOT_BE_LEFT_BLANK' ? 'Cannot be left blank' : 
+                (errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg === 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED' ? 'Minimum 3 characters required' : 'Must contain alphanumeric characters, dash and dot') }}
+              </small>
         </div>
 
         <button class="kamp-primary-button" [disabled]="!dataUploadForm.valid" (click)="onGenerateClick()">

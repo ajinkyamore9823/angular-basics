@@ -890,4 +890,26 @@
     </ng-container>
 
   </div>
+
+  <div #popupTemp class="hidden-container-vehicle-monitor">
+    <div class="custom-info-box">
+      <div>
+        <span class="vehicle-popup-label"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL' | translate}}: </span>
+        <span>{{selectedVehicle?.tblVehicleModel?.model}}</span>
+      </div>
+      <div>
+        <span class="vehicle-popup-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIN' | translate}}: </span>
+        <span>{{selectedVehicle?.vin}}</span>
+      </div>
+      <div>
+        <span class="vehicle-popup-label"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LATITUDE' | translate }}: </span>
+        <span>{{selectedVehicle?.latitude}}</span>
+      </div>
+      <div>
+        <span class="vehicle-popup-label"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LONGITUDE' | translate}}: </span>
+        <span>{{selectedVehicle?.longitude}}</span>
+      </div>
+    </div>
+  
+  </div>
 </listing-content-area>

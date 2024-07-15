@@ -33,7 +33,9 @@ export class RootCertificateComponent implements OnInit {
   selectedStateCode: any;
   public selectedCustomerId;
   public selectedCustomerSubscription: Subscription;
-
+  showIcon: boolean=false;
+  showMinusIcon:boolean=false
+  currValue: number;
   constructor(
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
@@ -48,6 +50,7 @@ export class RootCertificateComponent implements OnInit {
     this.getCountries();
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
+      this.currValue=value
       this.updateDays(value);
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -76,6 +79,12 @@ export class RootCertificateComponent implements OnInit {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear < 10) {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
+      this.showMinusIcon=true;
+    }
+    if(this.currValue ==10){
+      this.showIcon=true
+    } else{
+      this.showIcon=false
     }
   }
 
@@ -83,6 +92,14 @@ export class RootCertificateComponent implements OnInit {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear > 1) {
       this.dataUploadForm.get('year').setValue(currentYear - 1);
+    }
+    if(this.currValue < 10){
+      this.showIcon=false;
+    } else{
+      this.showIcon=true;
+    }
+    if(currentYear ==2 ){
+      this.showMinusIcon=false;
     }
   }
 
@@ -114,6 +131,7 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getCitiesOfSelectedState() {
+    this.selectedCityName = '';
     this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       if(resp){
@@ -181,7 +199,7 @@ export class RootCertificateComponent implements OnInit {
         rootCnName: formValues.rootName,
         country: this.selectedCountryCode,
         state: this.selectedStateCode,
-        locality: formValues.cityName,
+        locality: this.selectedCityName,
         orgName: formValues.organizationName,
         daysTillExpire: formValues.days.slice(0, -5),
         rootCaPrefix: formValues.prefixName,
