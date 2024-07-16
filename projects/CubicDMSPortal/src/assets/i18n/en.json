@@ -2565,6 +2565,42 @@
       "NO_ACTIVE_CAMPAIGNS": "No Active Campaign data available",
       "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available"
   },
+  "CERTIFICATE_MANAGEMENT":{
+    "ROOT_CERTIFICATE":{
+      "ROOT_CERTIFICATE":"Root Certificate",
+      "ROOT_CERTIFICATE_NAME":"Root Certificate Name",
+      "ENTER_ROOT_CERTIFICATE_NAME":"Enter Root Certificate Name",
+      "ORGANIZATION_NAME":"Organization Name",
+      "ENTER_ORGANIZATION_NAME":"Enter Organization Name",
+      "VALIDITY_IN_YEARS":"Validity (in years)",
+      "COUNTRY":"Country",
+      "SELECT_A_COUNTRY":"Select a Country",
+      "STATE":"State",
+      "SELECT_A_STATE":"Select a State",
+      "LOCALITY":"Locality",
+      "SELECT_A_LOCALITY":"Select a Locality",
+      "ROOT_CA_PREFIX":"Root CA Prefix",
+      "ENTER_ROOT_CA_PREFIX":"Enter Root CA Prefix",
+      "ROOT_CERTIFICATE_BREADCRUMB":"Generate Certificate > Root Certificate"
+    },
+    "INTERMEDIATE_CERTIFICATE":{
+      "INTERMEDIATE_CERTIFICATE":"Intermediate Certificate",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB":"Generate Certificate > Intermediate Certificate"
+
+    },
+    "LEAF_CERTIFICATE":{
+      "LEAF_CERTIFICATE":"Leaf Certificate",
+      "LEAF_CERTIFICATE_BREADCRUMB":"Generate Certificate > Leaf Certificate"
+    },
+    "GENERATE_CERTIFICATE":"Generate Certificate",
+    "CERTIFICATE_INFO_MSG_1":"The Value Must Not Be Empty.",
+    "CERTIFICATE_INFO_MSG_2":"The Value Must Be Between 3 to 64 Characters Long.",
+    "CERTIFICATE_INFO_MSG_3":"Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",
+    "CERTIFICATE_INFO_MSG_4":"Note: The Value You Provide May Be Copied Globally To Run The Service. The Value Provided Should Not Include Personally Identifiable Or Sensitive Information."
+
+
+  },
+
   "COMMON": {
     "SELECTED": "Selected",
     "SAVE": "Save",

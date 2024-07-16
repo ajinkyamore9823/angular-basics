@@ -133,8 +133,7 @@
       "DELETION_SUCCESS": "Función eliminada correctamente",
       "FAILED_TO_DELETE_ROLE": "No se pudo eliminar el rol: {{roleName}}",
       "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}",
-      "ROLE" : "Rol"
-
+      "ROLE": "Rol"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -213,9 +212,9 @@
         "INVALID_FILE_MESSAGE": "Por favor, seleccione un archivo de texto/csv válido que contenga detalles válidos de códigos de estado del dispositivo.",
         "SEARCH_FILE": "Buscar Archivo",
         "FILE_NAME": "NOMBRE DEL ARCHIVO",
-        "DATE_&_TIME":"fecha y hora",
-        "UPLOADED_BY":"subido por",
-        "DOWNLOAD":"descargar",
+        "DATE_&_TIME": "fecha y hora",
+        "UPLOADED_BY": "subido por",
+        "DOWNLOAD": "descargar",
         "TARGET_TYPE": "Tipo de Destino",
         "COMMAND": "Comando",
         "DESCRIPTION": "Descripción",
@@ -1033,7 +1032,6 @@
       }
     }
   },
-
   "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {
@@ -1219,7 +1217,7 @@
         "PLEASE_WAIT": "Espere por favor",
         "PACKAGE_DISABLED_PROGRESS": "¡Desactivación de la versión del paquete en progreso!",
         "SUCCESS": "Éxito",
-        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!" 
+        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!"
       },
       "NEW_VERSION": {
         "CONFIRM_DELETION": "Confirmar eliminación de rol",
@@ -1338,8 +1336,7 @@
       "FILE_NAME": "Nombre del Archivo",
       "UPLOADED_BY": "Subido Por",
       "UPLOADED_ON": "Fecha de Subida",
-      "SERIAL_NO":"Número de Serie."
-
+      "SERIAL_NO": "Número de Serie."
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nombre del Cliente",
@@ -1715,7 +1712,7 @@
         "REPAIR_CONFIRMED": "Orden de reparación 1017 confirmada",
         "OKAY": "Bueno",
         "LATITUDE": "Latitud",
-        "LONGITUDE": "Longitud"  
+        "LONGITUDE": "Longitud"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -2512,7 +2509,7 @@
       "DATA_SCIENCE": "Ciencia de Datos",
       "DATA_MANAGEMENT": "Gestión de Datos",
       "UPLOAD_DATA": "Subir Datos",
-      "EDIT_DATA":"Editar Datos",
+      "EDIT_DATA": "Editar Datos",
       "EXPLORATORY_DATA_ANALYSIS": "Análisis Exploratorio de Datos",
       "MODEL_TRAINING": "Entrenamiento del Modelo",
       "PREDICTIONS": "Predicciones",
@@ -2623,13 +2620,12 @@
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Bajo",
       "HEALTHY": "Saludable",
-      "SOH":"SOH",
+      "SOH": "SOH",
       "CRITICAL": "CRÍTICO",
       "VEHICLE_ID": "ID del Vehículo",
       "BATTERY_HEALTH": "Salud de la Batería",
       "FLEET_INSIGHT_BATTERY_TITLE": "Análisis de Flota - Batería",
-      "BREADCRUMB":"Ciencia de Datos > Análisis de Flota - Batería"
-
+      "BREADCRUMB": "Ciencia de Datos > Análisis de Flota - Batería"
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
@@ -2698,7 +2694,35 @@
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
     "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
-},
+  },
+  "CERTIFICATE_MANAGEMENT": {
+    "ROOT_CERTIFICATE": {
+      "ROOT_CERTIFICATE": "Certificado Raíz",
+      "ROOT_CERTIFICATE_NAME": "Nombre del Certificado Raíz",
+      "ENTER_ROOT_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Raíz",
+      "ORGANIZATION_NAME": "Nombre de la Organización",
+      "ENTER_ORGANIZATION_NAME": "Ingrese el Nombre de la Organización",
+      "VALIDITY_IN_YEARS": "Validez (en años)",
+      "COUNTRY": "País",
+      "SELECT_A_COUNTRY": "Seleccione un País",
+      "STATE": "Estado",
+      "SELECT_A_STATE": "Seleccione un Estado",
+      "LOCALITY": "Localidad",
+      "SELECT_A_LOCALITY": "Seleccione una Localidad",
+      "ROOT_CA_PREFIX": "Prefijo de CA Raíz",
+      "ENTER_ROOT_CA_PREFIX": "Ingrese el Prefijo de CA Raíz",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz"
+    },
+    "INTERMEDIATE_CERTIFICATE": {
+      "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio"
+    },
+    "LEAF_CERTIFICATE": {
+      "LEAF_CERTIFICATE": "Certificado Hoja",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Hoja"
+    },
+    "GENERATE_CERTIFICATE":"Generar Certificado"
+  },
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SAVE": "Guardar",
@@ -2916,35 +2940,27 @@
     "COMMAND_ID": "ID de comando",
     "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
   },
-
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",
   "VERSION NUMBER": "Número de versión",
   "SOFTWARE MANIFEST FILE": "Archivo de manifiesto de software",
-
   "Target Type": "Tipo de objetivo",
   "Command": "Comando",
   "Description": "Descripción",
   "Parameter Count": "Cantidad de parámetros",
-
   "COMPONENT ID": "ID del componente",
   "DESCRIPTION": "Descripción",
-
   "STATUS CODE": "Código de estado",
   "TYPE": "Tipo",
-
   "Device type": "Tipo de dispositivo",
   "CONFIGURATION LABEL": "Etiqueta de configuración",
-
   "HARDWARE MANIFEST FILENAME": "Nombre del archivo de manifiesto de hardware",
   "Hardware Id": "ID de hardware",
   "Version": "Versión",
   "Serial": "Número de serie",
   "Hardware Position": "Posición del hardware",
-
   "CAMPAIGN STATUS": "Estado de la campaña",
   "SELECT": "Seleccionar",
-
   "NAME": "NOMBRE",
   "TARGET DEVICE TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
   "CREATED BY": "CREADO POR",
@@ -2952,36 +2968,25 @@
   "PRIORITY": "PRIORIDAD",
   "ORCHESTRATION TYPE": "TIPO DE ORQUESTACIÓN",
   "ACTION": "ACCIÓN",
-
   "BATCH NUMBER": "NÚMERO DE LOTE",
   "DEVICE COUNT": "CANTIDAD DE DISPOSITIVIVOS",
   "BATCH STATUS": "ESTADO DEL LOTE",
-
   "DEVICE ID": "ID DEL DISPOSITIVO",
   "UPDATE STATUS": "ESTADO DE ACTUALIZACIÓN",
   "TIMESTAMP": "ESTAMPILLA DE TIEMPO",
   "FILE NAME": "NOMBRE DEL ARCHIVO",
   "DOWNLOAD": "DESCARGAR",
-
   "Data Science > EV Range Prediction > Data Management": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Gestión de Datos",
   "Data Science > EV Range Prediction > Range Prediction": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Predicción de Rango",
-  
   "Data Science > Li-ion Battery > Data Management": "Ciencia de Datos > Batería Li-ion > Gestión de Datos",
   "Data Science > Li-ion Battery > Model Training": "Ciencia de Datos > Batería Li-ion > Entrenamiento del Modelo",
   "Data Science > Li-ion Battery > Predictions": "Ciencia de Datos > Batería Li-ion > Predicciones",
   "Data Science > Li-ion Battery > Status": "Ciencia de Datos > Batería Li-ion > Estado",
-
   "Data Science > Electric Power Steering > Data Management": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos",
   "Data Science > Electric Power Steering > Exploratory Data Analysis": "Ciencia de Datos > Dirección Eléctrica Asistida > Análisis Exploratorio de Datos",
   "Data Science > Electric Power Steering > Model Training": "Ciencia de Datos > Dirección Eléctrica Asistida > Entrenamiento del Modelo",
   "Data Science > Electric Power Steering > Predictions": "Ciencia de Datos > Dirección Eléctrica Asistida > Predicciones",
   "Data Science > Electric Power Steering > Status": "Ciencia de Datos > Dirección Eléctrica Asistida > Estado",
-
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Subir Datos",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Editar Datos"
-
-
-
-
-
 }
