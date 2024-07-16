@@ -333,16 +333,17 @@
 
 
     <div class="side-section">
-      <div class="links-container">
-        <div class="quick-label"> <img src="assets/img/link-icon.png" alt=""> {{'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS'|translate}}</div>
-        <div class="link-color" [routerLink]="['/screens/campaign-management/software-list']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_CAMPAIGNS'|translate}}</div>
-        <div class="link-color" [routerLink]="['/screens/package-management/packages']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_PACKAGES'|translate}}</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-monitoring']"> {{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_MONITORING'|translate}}</div>
-        <!-- <div class="link-color" [routerLink]="['']"> Config Tables Management</div> -->
-        <div class="link-color" [routerLink]="['/screens/user-mgmt/user-details']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_USERS'|translate}}</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/device-type']"> {{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_DEVICE_TYPE'|translate}}</div>
-        <div class="link-color last-quick-link" [routerLink]="['/screens/device-mgmt/view-device-group']">{{'CAMPAIGN_MANAGER_DASHBOARD.MANAGE_DEVICE_GROUPS'|translate}}
+      <div class="links-container" *ngIf="quickLinks?.length > 0">
+        <div class="quick-label">
+          <img src="assets/img/link-icon.png" />
+          {{'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate}}
         </div>
+        
+        <ng-container *ngFor="let link of quickLinks; let last = last">
+          <div [class]="'link-color' + (last ? ' last-quick-link' : '')" [routerLink]="[link.pathUrl]">
+            {{link.displayName | translate}}
+          </div>
+        </ng-container>
       </div>
 
       <div class="links-container mt-30 alert-box">
