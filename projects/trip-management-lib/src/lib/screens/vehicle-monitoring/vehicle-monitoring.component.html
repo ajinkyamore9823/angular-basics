@@ -33,11 +33,11 @@
           <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
             <ng-container *hasPermission="enableTrackingPermission">
               <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
-                (click)="openConfirmPopup();">Enable Tracking</app-button>
+                (click)="openConfirmPopup();">{{'VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING'|translate}}</app-button>
             </ng-container>
             <ng-container #isDisable>
               <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
-                (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking
+                (click)="openStopConfirmPopup();" [color]="'#E76C6C'">{{'VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING'|translate}}
               </app-button>
             </ng-container>
           </div>
@@ -461,7 +461,7 @@
             <div id="test1">
               <div>
                 <div class="devices-count trip-side-heading">
-                  <span>{{selectedTripDetails['Trip Name']}}</span>
+                  <span>{{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME']}}</span>
                   <button mat-icon-button (click)="snav.toggle()" class="mat-icon-button sidenav-toggle-button"
                     [hidden]="!snav.opened">
                     <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
@@ -471,7 +471,7 @@
                 <div class="devices-count trip-overview-sticky">
                   <div class="trip-overview-div-2">
 
-                    <div class="trip-overview-div-3">'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_OVERVIEW'|translate</div>
+                    <div class="trip-overview-div-3">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_OVERVIEW'|translate}}</div>
 
                     <app-button class="newBtn trip-details-btn" [isDisabled]="false" (click)="redirectToTripDetails();">
                       {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_DETAILS'|translate}}
@@ -747,10 +747,10 @@
                     <ng-container *ngFor="let col of selectedCols" [matColumnDef]="col">
                       <mat-header-cell *matHeaderCellDef>
                         <div *ngIf="col !== 'Distance in Km' && col !== 'Avg Speed kph'">
-                          {{ col | uppercase | translate}} &nbsp;
+                          {{  col | translate | uppercase}} &nbsp;
                         </div>
                         <div *ngIf="col == 'Distance in Km'">
-                          {{ col | uppercase | translate}} &nbsp;
+                          {{ col | uppercase}} &nbsp;
                         </div>
                         <div *ngIf="col == 'Avg Speed kph'">
                           {{ col | uppercase}} &nbsp;
