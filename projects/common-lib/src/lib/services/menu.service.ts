@@ -11,7 +11,7 @@ import { Observable, mergeMap, of } from 'rxjs';
 export class MenuService {
   clickedMenuItemAuthorities: string[] = [];
   localStorage: Storage = window.localStorage;
-
+  serviceMenuData;
   constructor(
     private http: HttpClient,
     private accountResourceService: AccountResourceService,
@@ -19,24 +19,42 @@ export class MenuService {
     }
 
   getMenuData(): Observable<any> {
-    return this.accountResourceService.getAccountDetailsUsingGET().pipe(
-      mergeMap((userData: UserDTO) => {
-        this.localStorage.setItem('authorityData', JSON.stringify(userData));
-        console.log('User Data:', userData);
-       
-        const menuGroups: MenuGroupDTO[] = userData.menuGroups || [];
+
+    if(this.serviceMenuData){
+      const menuGroups: MenuGroupDTO[] = this.serviceMenuData.menuGroups || [];
         const menuData: MenuItemsDTO[] = menuGroups.reduce(
           (acc: MenuItemsDTO[], menuGroup: MenuGroupDTO) =>
             acc.concat(menuGroup.menuItems || []),
           []
         );
         const dynamicMenuData = {
-          user: userData,
+          user: this.serviceMenuData,
           menuData: menuData,
         };
         return of(dynamicMenuData);
-      })
-    );
+    }else{
+      return this.accountResourceService.getAccountDetailsUsingGET().pipe(
+        mergeMap((userData: UserDTO) => {
+          this.localStorage.setItem('authorityData', JSON.stringify(userData));
+          console.log('User Data:', userData);
+          this.serviceMenuData = userData;
+         
+          const menuGroups: MenuGroupDTO[] = userData.menuGroups || [];
+          const menuData: MenuItemsDTO[] = menuGroups.reduce(
+            (acc: MenuItemsDTO[], menuGroup: MenuGroupDTO) =>
+              acc.concat(menuGroup.menuItems || []),
+            []
+          );
+          const dynamicMenuData = {
+            user: userData,
+            menuData: menuData,
+          };
+          return of(dynamicMenuData);
+        })
+      );
+    }
+
+    
   }
   setClickedMenuItemAuthorities(authorities: string[]) {
     this.clickedMenuItemAuthorities = authorities;
