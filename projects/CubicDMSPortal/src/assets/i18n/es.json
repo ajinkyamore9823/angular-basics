@@ -2695,6 +2695,7 @@
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
     "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
   },
+
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
       "ROOT_CERTIFICATE": "Certificado Raíz",
@@ -2703,15 +2704,20 @@
       "ORGANIZATION_NAME": "Nombre de la Organización",
       "ENTER_ORGANIZATION_NAME": "Ingrese el Nombre de la Organización",
       "VALIDITY_IN_YEARS": "Validez (en años)",
+      "DAYS": "días",
       "COUNTRY": "País",
-      "SELECT_A_COUNTRY": "Seleccione un País",
+      "SELECT_A_COUNTRY": "Seleccionar un País",
+      "NO_COUNTRY_FOUND": "No se encontró ningún país",
       "STATE": "Estado",
-      "SELECT_A_STATE": "Seleccione un Estado",
+      "SELECT_A_STATE": "Seleccionar un Estado",
+      "NO_STATE_FOUND": "No se encontró ningún estado",
       "LOCALITY": "Localidad",
-      "SELECT_A_LOCALITY": "Seleccione una Localidad",
+      "SELECT_A_LOCALITY": "Seleccionar una Localidad",
+      "NO_LOCALITY_FOUND": "No se encontró ninguna localidad",
       "ROOT_CA_PREFIX": "Prefijo de CA Raíz",
       "ENTER_ROOT_CA_PREFIX": "Ingrese el Prefijo de CA Raíz",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz"
+      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz",
+      "GENERATE": "Generar"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
@@ -2721,8 +2727,13 @@
       "LEAF_CERTIFICATE": "Certificado Hoja",
       "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Hoja"
     },
-    "GENERATE_CERTIFICATE":"Generar Certificado"
+    "GENERATE_CERTIFICATE": "Generar Certificado",
+    "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",
+    "CERTIFICATE_INFO_MSG_2": "El valor debe tener entre 3 y 64 caracteres de longitud.",
+    "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
+    "CERTIFICATE_INFO_MSG_4": "Nota: El valor proporcionado puede copiarse globalmente para ejecutar el servicio. El valor proporcionado no debe incluir información personal identificable o sensible."
   },
+
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SAVE": "Guardar",

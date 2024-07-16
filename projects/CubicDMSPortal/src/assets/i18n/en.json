@@ -2573,15 +2573,20 @@
       "ORGANIZATION_NAME":"Organization Name",
       "ENTER_ORGANIZATION_NAME":"Enter Organization Name",
       "VALIDITY_IN_YEARS":"Validity (in years)",
+      "DAYS":"days",
       "COUNTRY":"Country",
       "SELECT_A_COUNTRY":"Select a Country",
+      "NO_COUNTRY_FOUND":"No Country Found",
       "STATE":"State",
       "SELECT_A_STATE":"Select a State",
+      "NO_STATE_FOUND":"No State Found",
       "LOCALITY":"Locality",
       "SELECT_A_LOCALITY":"Select a Locality",
+      "NO_LOCALITY_FOUND":"No Locality Found",
       "ROOT_CA_PREFIX":"Root CA Prefix",
       "ENTER_ROOT_CA_PREFIX":"Enter Root CA Prefix",
-      "ROOT_CERTIFICATE_BREADCRUMB":"Generate Certificate > Root Certificate"
+      "ROOT_CERTIFICATE_BREADCRUMB":"Generate Certificate > Root Certificate",
+      "GENERATE" : "Generate"
     },
     "INTERMEDIATE_CERTIFICATE":{
       "INTERMEDIATE_CERTIFICATE":"Intermediate Certificate",
