@@ -17,7 +17,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { CommonLibModule } from 'common-lib';
-import { NgxOrgChartModule } from 'ngx-org-chart';
+// import { NgxOrgChartModule } from 'ngx-org-chart';
 import { DriverScoreBreakupComponent } from './screens/driver-score-breakup/driver-score-breakup.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DriverDetailsFeatureTabsComponent } from './components/driver-details-feature-tabs/driver-details-feature-tabs.component';
@@ -50,7 +50,7 @@ import { TripsDetailsScreenComponent } from './screens/trips-details-screen/trip
     MatFormFieldModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxOrgChartModule,
+    // NgxOrgChartModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,

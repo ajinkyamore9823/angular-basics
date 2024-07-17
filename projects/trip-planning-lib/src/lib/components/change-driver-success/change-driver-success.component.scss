@@ -1,9 +1,9 @@
 /*
     // jscpd:ignore-start
   */
-@import "../../popup.scss";
+  @import "../../../../../device-management-lib/src/lib/components/popup.scss";
 
-@import "../../popup2.scss";
+  @import "../../../../../device-management-lib/src/lib/components/popup2.scss";
 
 ::ng-deep .mat-dialog-content {
   overflow: hidden !important;

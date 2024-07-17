@@ -50,7 +50,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     MatDatepickerModule,
     MatNativeDateModule,
     MatSlideToggleModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     MatSnackBarModule,
     MatRadioModule,
     MatExpansionModule,
