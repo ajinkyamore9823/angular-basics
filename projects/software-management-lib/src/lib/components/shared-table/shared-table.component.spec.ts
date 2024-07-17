@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
-import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
 import { of } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -32,7 +32,7 @@ describe('SharedTableComponent', () => {
       imports: [FormsModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SharedTableComponent],
-      providers: [FormBuilder,
+      providers: [UntypedFormBuilder,
         {
           provide: DeviceTypeControllerService,
           useFactory: deviceTypeControllerServiceStub
@@ -46,9 +46,9 @@ describe('SharedTableComponent', () => {
     });
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
-    component.updateUserForm = new FormGroup({
-      swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+    component.updateUserForm = new UntypedFormGroup({
+      swName: new UntypedFormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      description: new UntypedFormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     component.child = {
       selectTab: jasmine.createSpy('selectTab'),
@@ -155,7 +155,7 @@ describe('SharedTableComponent', () => {
   });
 
   it('should update selectedDate and formData.activationDate', () => {
-    const formBuilder: FormBuilder = TestBed.inject(FormBuilder);
+    const formBuilder: UntypedFormBuilder = TestBed.inject(UntypedFormBuilder);
     component.newSWPkgForm = formBuilder.group({});
     component.selectedDate = null;
     component.formData = { activationDate: null };
@@ -166,7 +166,7 @@ describe('SharedTableComponent', () => {
   });
 
   it('should update isDisabled and contentOptions based on form validity and data', () => {
-    const formBuilder: FormBuilder = TestBed.inject(FormBuilder);
+    const formBuilder: UntypedFormBuilder = TestBed.inject(UntypedFormBuilder);
     component.newSWPkgForm = formBuilder.group({});
     component.selectedDate = '2023-05-26';
     component.formData = {
@@ -201,8 +201,8 @@ describe('SharedTableComponent', () => {
   });
   
   it('should update activeTab and mark newSWPkgForm as untouched', () => {
-    const formControl = new FormControl();
-    const formBuilder: FormBuilder = TestBed.inject(FormBuilder);
+    const formControl = new UntypedFormControl();
+    const formBuilder: UntypedFormBuilder = TestBed.inject(UntypedFormBuilder);
     component.newSWPkgForm = formBuilder.group({});
     spyOn(formControl, 'markAsUntouched');
     const tab = 'details';

@@ -6,7 +6,7 @@ import { CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { LoginComponent } from './login.component';
-import { FormControl, FormGroup } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { Validators } from '@angular/forms';
 import { AbstractControl } from '@angular/forms';
@@ -60,9 +60,9 @@ describe('LoginComponent', () => {
     spyOn(LoginComponent.prototype, 'initForm');
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
-    component.loginForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
+    component.loginForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new UntypedFormControl(null, [Validators.required, Validators.maxLength(18)])
     });
     component.initForm(); // Initialize the login form
     // fixture.detectChanges();
@@ -284,13 +284,13 @@ describe('LoginComponent', () => {
     component.initForm();
   
     expect(component.loginForm).toBeDefined();
-    expect(component.loginForm instanceof FormGroup).toBe(true);
+    expect(component.loginForm instanceof UntypedFormGroup).toBe(true);
   
     const formControls = component.loginForm.controls;
     expect(formControls.username).toBeDefined();
-    expect(formControls.username instanceof FormControl).toBe(true);
+    expect(formControls.username instanceof UntypedFormControl).toBe(true);
     expect(formControls.password).toBeDefined();
-    expect(formControls.password instanceof FormControl).toBe(true);
+    expect(formControls.password instanceof UntypedFormControl).toBe(true);
   
     // const usernameValidators = formControls.username.validator;
     // expect(usernameValidators).toContain(Validators.required);

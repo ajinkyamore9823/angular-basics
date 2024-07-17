@@ -7,7 +7,7 @@ import { DeviceControllerService } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { MatDialog } from '@angular/material/dialog';
-import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { UntypedFormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NewDeviceGroupScreenComponent } from './new-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription, of } from 'rxjs';
@@ -1586,7 +1586,7 @@ describe('NewDeviceGroupScreenComponent', () => {
   it('should return form controls', () => {
     // Arrange: Set up any necessary data or component state
     // Assuming you have a FormBuilder instance in your component, you can create a form
-    const formBuilder: FormBuilder = TestBed.inject(FormBuilder);
+    const formBuilder: UntypedFormBuilder = TestBed.inject(UntypedFormBuilder);
     component.newDeviceForm = formBuilder.group({
       // Define your form controls here based on your actual implementation
       control1: ['initialValue1'],

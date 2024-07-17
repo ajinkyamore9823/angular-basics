@@ -1,5 +1,5 @@
 import { Component, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -28,9 +28,9 @@ export class CreateProjectComponent implements OnInit {
 
   @ViewChild('stepper') public myStepper: MatStepper;
 
-  firstFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
-  thirdFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
+  thirdFormGroup: UntypedFormGroup;
   public file:any;
   public heroImage:any;
   dataSource = new MatTableDataSource<any>();
@@ -68,7 +68,7 @@ export class CreateProjectComponent implements OnInit {
     public router: Router,
     public dialog: MatDialog,
     public httpClient: HttpClient,
-    public _formBuilder: FormBuilder,
+    public _formBuilder: UntypedFormBuilder,
     public intercom: IntercomService,
     public projectDataResourceService: ProjectDataResourceService,
     public sanitizer: DomSanitizer,

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
@@ -16,7 +16,7 @@ export class DefaultCertificateComponent implements OnInit {
 
   rootCertificateOption = []
   selectedCertId: number;
-  defaultCertForm: FormGroup;
+  defaultCertForm: UntypedFormGroup;
   intermediateCertificateOption = [];
   selectedInterCertId: number;
   selectedRootName: any;
@@ -30,10 +30,10 @@ export class DefaultCertificateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.defaultCertForm = new FormGroup({
-      defaultCertificateName: new FormControl(null, [Validators.required, Validators.minLength(3),
+    this.defaultCertForm = new UntypedFormGroup({
+      defaultCertificateName: new UntypedFormControl(null, [Validators.required, Validators.minLength(3),
       Validators.maxLength(64), Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
-      defaultCA: new FormControl(null, [Validators.required, Validators.minLength(3),
+      defaultCA: new UntypedFormControl(null, [Validators.required, Validators.minLength(3),
       Validators.maxLength(20), Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
 
     })

@@ -5,7 +5,7 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
 
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { DeviceTypeControllerService } from 'api-lib';
 
@@ -179,11 +179,11 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
-  updateUserForm: FormGroup;
+  updateUserForm: UntypedFormGroup;
 
 
 
-  public newSWPkgForm: FormGroup;
+  public newSWPkgForm: UntypedFormGroup;
 
 
 
@@ -536,7 +536,7 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
-    this.newSWPkgForm = new FormGroup({
+    this.newSWPkgForm = new UntypedFormGroup({
 
 
 
@@ -544,11 +544,11 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
 
 
 
-      swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      swName: new UntypedFormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
 
 
 
-      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+      description: new UntypedFormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
 
 
 

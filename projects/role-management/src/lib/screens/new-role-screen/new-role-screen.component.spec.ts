@@ -7,7 +7,7 @@ import { AccountResourceService } from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription, of } from 'rxjs';
@@ -65,8 +65,8 @@ describe('NewRoleScreenComponent', () => {
     fixture = TestBed.createComponent(NewRoleScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.newRoleForm = new FormGroup({
-      roleInput: new FormControl('', [Validators.required]),
+    component.newRoleForm = new UntypedFormGroup({
+      roleInput: new UntypedFormControl('', [Validators.required]),
     });
     // userService = TestBed.inject(UserResourceService);
   });

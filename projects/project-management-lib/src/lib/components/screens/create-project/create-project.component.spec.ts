@@ -7,7 +7,7 @@ import { HttpClient, HttpEvent, HttpEventType, HttpResponse } from '@angular/com
 import { BehaviorSubject, of } from 'rxjs';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { UntypedFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -23,7 +23,7 @@ describe('CreateProjectComponent', () => {
   let matDialog: MatDialog;
   let sanitizer: DomSanitizer;
   let intercom: IntercomService;
-  let fb: FormBuilder;
+  let fb: UntypedFormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -43,7 +43,7 @@ describe('CreateProjectComponent', () => {
     }).compileComponents();
 
 
-    fb = TestBed.inject(FormBuilder);
+    fb = TestBed.inject(UntypedFormBuilder);
     fixture = TestBed.createComponent(CreateProjectComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
@@ -486,7 +486,7 @@ it('should update contentOptions when selectedIndex is not 2', () => {
 
 it('should handle project creation failure', () => {
   // Mock form values
-  component.firstFormGroup = new FormBuilder().group({
+  component.firstFormGroup = new UntypedFormBuilder().group({
     applicationName: 'Test App',
     supportEmail: 'test@example.com',
     description: 'Test Description',

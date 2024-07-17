@@ -1,6 +1,6 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
 import * as moment_ from 'moment';
@@ -86,8 +86,8 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
   @Input() fileData: any;
   @ViewChild('fromDateTime') fromDateTimeEl: any;
 
-  updateUserForm: FormGroup;
-  public newSWPkgForm: FormGroup;
+  updateUserForm: UntypedFormGroup;
+  public newSWPkgForm: UntypedFormGroup;
   deciveType: any;
   isCompValid: boolean = false;
   isDisabled: boolean = true;
@@ -229,10 +229,10 @@ handleDateSelection(selectedDate: Date) {
       this.selectedCustomerId = data.customerId
       this.getAllBinaryFiles();
     });
-    this.newSWPkgForm = new FormGroup({
-      swName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
-      esTime: new FormControl(null, [Validators.required, Validators.maxLength(30)])
+    this.newSWPkgForm = new UntypedFormGroup({
+      swName: new UntypedFormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      description: new UntypedFormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+      esTime: new UntypedFormControl(null, [Validators.required, Validators.maxLength(30)])
     });
     this.getAllSoftwareVersions();
     this.getAllDevices();

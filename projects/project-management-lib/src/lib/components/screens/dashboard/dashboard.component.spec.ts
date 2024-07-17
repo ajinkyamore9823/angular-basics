@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DomSanitizer } from '@angular/platform-browser';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { UntypedFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { GetAllProjectDataDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
@@ -24,7 +24,7 @@ describe('DashboardComponent', () => {
   let sanitizer: DomSanitizer;
   let router: Router;
   let intercom: IntercomService;
-  let fb: FormBuilder;
+  let fb: UntypedFormBuilder;
   let projects: any;
 
   beforeEach(async () => {
@@ -41,7 +41,7 @@ describe('DashboardComponent', () => {
     })
       .compileComponents();
 
-    fb = TestBed.inject(FormBuilder);
+    fb = TestBed.inject(UntypedFormBuilder);
     httpClient = TestBed.inject(HttpClient);
     projectDataResourceService = TestBed.inject(ProjectDataResourceService);
     programDataResourceService = TestBed.inject(ProgramDataResourceService);

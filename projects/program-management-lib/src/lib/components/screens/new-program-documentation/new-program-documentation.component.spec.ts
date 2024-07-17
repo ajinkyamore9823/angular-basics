@@ -3,7 +3,7 @@ import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { NewProgramDocumentationComponent } from './new-program-documentation.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UntypedFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatStepperModule } from '@angular/material/stepper';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
@@ -18,7 +18,7 @@ describe('NewProgramDocumentationComponent', () => {
   let component: NewProgramDocumentationComponent;
   let fixture: ComponentFixture<NewProgramDocumentationComponent>;
   let router: Router;
-  let formBuilder: FormBuilder;
+  let formBuilder: UntypedFormBuilder;
 
 
 
@@ -26,7 +26,7 @@ describe('NewProgramDocumentationComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [NewProgramDocumentationComponent],
       imports: [MatDialogModule, RouterTestingModule, ReactiveFormsModule, MatStepperModule, BrowserAnimationsModule, HttpClientModule],
-      providers: [FormBuilder,
+      providers: [UntypedFormBuilder,
         { provide: ProjectDataResourceService, useClass: MockProjectDataResourceService },
         ProgramDataResourceService
       ],
@@ -34,7 +34,7 @@ describe('NewProgramDocumentationComponent', () => {
       .compileComponents();
 
     router = TestBed.inject(Router);
-    formBuilder = TestBed.inject(FormBuilder);
+    formBuilder = TestBed.inject(UntypedFormBuilder);
   });
 
   beforeEach(() => {

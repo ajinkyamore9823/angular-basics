@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -15,8 +15,8 @@ import { UploadPopupComponent } from '../../popups/upload-popup/upload-popup.com
 })
 export class CreateProgramToolComponent implements OnInit {
 
-  firstFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
   emulatorFile: any;
   uploadedFileName: any;
   emulatorName: any;
@@ -32,7 +32,7 @@ export class CreateProgramToolComponent implements OnInit {
 
   constructor(
     public router: Router,
-    public _formBuilder: FormBuilder,
+    public _formBuilder: UntypedFormBuilder,
     public intercom: IntercomService,
     public projectDataResourceService: ProjectDataResourceService,
     public dialog: MatDialog,

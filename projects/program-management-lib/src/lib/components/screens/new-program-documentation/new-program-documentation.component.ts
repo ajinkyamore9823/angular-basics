@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -21,7 +21,7 @@ export class NewProgramDocumentationComponent implements OnInit {
   constructor(
     public intercom: IntercomService,
     public dialog: MatDialog,
-    private _formBuilder: FormBuilder ,
+    private _formBuilder: UntypedFormBuilder ,
     private router: Router ,
     public projectDataResourceService: ProjectDataResourceService,
     public httpClient: HttpClient,
@@ -59,8 +59,8 @@ export class NewProgramDocumentationComponent implements OnInit {
     onCreateClicked: this.saveDocument.bind(this),
     onCancleClicked: this.cancelClicked.bind(this) 
   };
-  firstFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
   uploadedFileName:any = null;
   public file:any;
   documentName: any;

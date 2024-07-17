@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from 'common-lib';
 
@@ -26,7 +26,7 @@ export class BinaryPopupComponent implements OnInit {
 
   progressPercent = 0;
   infiniteLoading = false;
-  executeCommandFormGroup: FormGroup;
+  executeCommandFormGroup: UntypedFormGroup;
   executeCommandData = {
     hardwareComponent: '',
     command: '',

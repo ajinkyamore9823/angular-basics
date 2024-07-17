@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RootCertificateComponent } from './root-certificate.component';
-import { FormBuilder } from '@angular/forms';
+import { UntypedFormBuilder } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { CertificateControllerService } from 'api-lib';
@@ -18,7 +18,7 @@ describe('RootCertificateComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ RootCertificateComponent ],
       providers: [
-        FormBuilder,MatSnackBar,
+        UntypedFormBuilder,MatSnackBar,
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         {
           provide: CertificateControllerService,

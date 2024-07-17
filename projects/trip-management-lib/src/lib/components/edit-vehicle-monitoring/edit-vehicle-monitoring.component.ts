@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TrackVehicleControllerService } from 'api-lib';
 import { VehicleAdtnlDetailsReqDTO } from 'api-lib/model/vehicleAdtnlDetailsReqDTO';
@@ -31,7 +31,7 @@ export class EditVehicleMonitoringComponent implements OnInit {
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG,UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
-  newVehicleForm: FormGroup;
+  newVehicleForm: UntypedFormGroup;
   selectedVehicle: any={};
   missedFields = [];
 
@@ -119,10 +119,10 @@ export class EditVehicleMonitoringComponent implements OnInit {
     if (!this.selectedVehicle && Object.keys(this.selectedVehicle).length === 0){
       this.router.navigateByUrl('/screens/trip-mgmt/vehicle-monitoring');
     }
-    this.newVehicleForm = new FormGroup({
-      licenceNo: new FormControl(null,
+    this.newVehicleForm = new UntypedFormGroup({
+      licenceNo: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(255), Validators.minLength(2)]),
-        friendlyName: new FormControl(null,
+        friendlyName: new UntypedFormControl(null,
       [Validators.required, Validators.maxLength(50), Validators.minLength(2)]),
     });
     this.newVehicleForm.patchValue({

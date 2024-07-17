@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
@@ -39,8 +39,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') private myStepper: MatStepper;
 
   selectedStep = 0;
-  vehicleForm: FormGroup;
-  secondForm: FormGroup;
+  vehicleForm: UntypedFormGroup;
+  secondForm: UntypedFormGroup;
   showCal = false;
   allGeofenceMap: Atlas.Map;
   isFindBtnClick = false;
@@ -118,7 +118,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   
   constructor(
     private intercom: IntercomService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,

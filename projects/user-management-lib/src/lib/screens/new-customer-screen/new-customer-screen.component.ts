@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AssignCustomerDTO, CustomerDTO } from 'api-lib';
 import { IntercomService, emailValidator, ErrorHandlingService, TOASTER_TYPES, MenuService, UserAuthority, LocalStorageService } from 'common-lib';
@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 export class NewCustomerScreenComponent implements OnInit {
 
   showCustomers = false;
-  newCustomerForm: FormGroup;
+  newCustomerForm: UntypedFormGroup;
 
   contentOptions = {
     createBtn: 'Create Customer',
@@ -39,11 +39,11 @@ export class NewCustomerScreenComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    this.newCustomerForm = new FormGroup({
-      customerName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(30), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, emailValidator]),
-      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
-      location: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
+    this.newCustomerForm = new UntypedFormGroup({
+      customerName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(30), Validators.minLength(3)]),
+      email: new UntypedFormControl(null, [Validators.email, Validators.required, emailValidator]),
+      phoneNumber: new UntypedFormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      location: new UntypedFormControl(null, [Validators.required,Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(100)])
     });
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));

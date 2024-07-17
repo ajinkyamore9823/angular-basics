@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild, ElementRef, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
@@ -377,7 +377,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     permissions:[UserAuthority.DEVICE.CREATE_DEVICE_GROUP,UserAuthority.DEVICE.CREATE_DEVICE_GROUP],
   };
 
-  newDeviceForm: FormGroup;
+  newDeviceForm: UntypedFormGroup;
 
   searchModel: string;
   searchSelectedModel: string;
@@ -536,10 +536,10 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         });
       }
     });
-    this.newDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null,
+    this.newDeviceForm = new UntypedFormGroup({
+      deviceTypeName: new UntypedFormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      deviceGroupDescription: new FormControl(null,
+      deviceGroupDescription: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.intercom.setSelectedModule('device-mgmt');

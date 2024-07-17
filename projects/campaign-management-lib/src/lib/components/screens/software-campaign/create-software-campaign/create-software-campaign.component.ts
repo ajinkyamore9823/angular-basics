@@ -4,7 +4,7 @@ import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { CampaignDataResourceService, CampaignRequestResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, UntypedFormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CampaignSummaryReqDTO } from 'api-lib/model/campaignSummaryReqDTO';
@@ -44,7 +44,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     // onCancleClicked: this.onCancleClicked().bind(this),
   };
   missedFields = [];
-  newCampaignForm: FormGroup;
+  newCampaignForm: UntypedFormGroup;
   selectedCustomer: any;
   priorityOptions = ['REGULAR', 'CRITICAL'];
   selectedPriority: string = this.priorityOptions[0];
@@ -150,22 +150,22 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     };
 
 
-    this.newCampaignForm = new FormGroup({
-      campaignNamePrefix: new FormControl(this.data?.title, [
+    this.newCampaignForm = new UntypedFormGroup({
+      campaignNamePrefix: new UntypedFormControl(this.data?.title, [
         Validators.required,
       ]),
-      campaignName: new FormControl('', [
+      campaignName: new UntypedFormControl('', [
         Validators.maxLength(50),
       ]),
-      campaignDescription: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_ ]+$/),
+      campaignDescription: new UntypedFormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9_ ]+$/),
       Validators.maxLength(100), Validators.minLength(3)]),
-      selectedOrchestrationType: new FormControl(false),
-      batchOrchestrationType: new FormControl('automatic'),
-      deviceCount: new FormControl({ value: null, disabled: true }, [Validators.required, deviceCountValidator]),
-      batchExecutionPercentage: new FormControl({ value: null, disabled: true }, [Validators.required,
+      selectedOrchestrationType: new UntypedFormControl(false),
+      batchOrchestrationType: new UntypedFormControl('automatic'),
+      deviceCount: new UntypedFormControl({ value: null, disabled: true }, [Validators.required, deviceCountValidator]),
+      batchExecutionPercentage: new UntypedFormControl({ value: null, disabled: true }, [Validators.required,
       Validators.min(1), Validators.max(100)]),
-      selectedPriority: new FormControl(this.priorityOptions[0], [Validators.required]),
-      numberOfRetries: new FormControl(1, [Validators.required, Validators.min(1), Validators.max(10)])
+      selectedPriority: new UntypedFormControl(this.priorityOptions[0], [Validators.required]),
+      numberOfRetries: new UntypedFormControl(1, [Validators.required, Validators.min(1), Validators.max(10)])
     });
   }
 

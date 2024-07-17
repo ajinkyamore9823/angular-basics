@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UserResourceService } from 'api-lib';
@@ -16,7 +16,7 @@ import { Subscription } from "rxjs";
 export class NewRoleScreenComponent implements OnInit, OnDestroy {
   public tabs = [];
   public tab = null;
-  public newRoleForm: FormGroup;
+  public newRoleForm: UntypedFormGroup;
   public newRoleError = false;
   public roleExistsError = false;
   roles: RoleDTO[] | any;
@@ -165,10 +165,10 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
     /*
     // jscpd:ignore-start
   */
-    this.newRoleForm = new FormGroup({
-      roleInput: new FormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
-      selectedDashboardForm: new FormControl(null, Validators.required),
-      selectedRoleInput: new FormControl(null)
+    this.newRoleForm = new UntypedFormGroup({
+      roleInput: new UntypedFormControl(null, [Validators.required,Validators.pattern(new RegExp(/^\S(.*\S)?$/)),Validators.maxLength(50), Validators.minLength(3) ]),
+      selectedDashboardForm: new UntypedFormControl(null, Validators.required),
+      selectedRoleInput: new UntypedFormControl(null)
     });
 
     // assigning default all master role privileages

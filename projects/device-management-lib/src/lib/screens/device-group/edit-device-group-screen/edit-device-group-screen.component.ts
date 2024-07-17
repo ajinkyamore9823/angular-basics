@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, Input, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, Page, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
 import {
@@ -393,7 +393,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   };
   tabs = ['Device Details', 'Select Devices'];
   activeTab = 'Device Details';
-  editDeviceForm: FormGroup;
+  editDeviceForm: UntypedFormGroup;
   selectedDeviceGroup;
   selectedDeviceGroupId: any;
   searchModel: string;
@@ -627,10 +627,10 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         });
       }
     });
-    this.editDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null,
+    this.editDeviceForm = new UntypedFormGroup({
+      deviceTypeName: new UntypedFormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^([-. &_a-zA-Z0-9])+$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      deviceGroupDescription: new FormControl(null,
+      deviceGroupDescription: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     this.editDeviceForm.patchValue({

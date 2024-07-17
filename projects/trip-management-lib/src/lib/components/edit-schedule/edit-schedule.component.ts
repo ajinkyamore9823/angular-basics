@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatSidenav } from '@angular/material/sidenav';
 import { ActivatedRoute, Router } from '@angular/router';
 import { id } from '@swimlane/ngx-datatable';
@@ -17,7 +17,7 @@ const moment = require('moment-timezone');
   styleUrls: ['./edit-schedule.component.scss']
 })
 export class EditScheduleComponent implements OnInit {
-  updateScheduleFormGroup: FormGroup;
+  updateScheduleFormGroup: UntypedFormGroup;
   scheduleName: string;
   recipient: string;
   mobile: number;
@@ -78,12 +78,12 @@ export class EditScheduleComponent implements OnInit {
   ngOnInit(): void {
     this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
     this.intercom.setSelectedModule('trip-mgmt');
-    this.updateScheduleFormGroup = new FormGroup({
-      scheduleName: new FormControl(null, [Validators.required]),
-      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
-      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
-      frequency: new FormControl(),
-      durationHours: new FormControl(null, [Validators.required])
+    this.updateScheduleFormGroup = new UntypedFormGroup({
+      scheduleName: new UntypedFormControl(null, [Validators.required]),
+      recipient: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new UntypedFormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      frequency: new UntypedFormControl(),
+      durationHours: new UntypedFormControl(null, [Validators.required])
     });
     if (this.selectedGeofence && this.selectedGeofence.geofenceId) {
       this.scheduleControllerService.getAllSchedulesUsingGET(this.selectedGeofence.geofenceId).subscribe((resp: any) => {

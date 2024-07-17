@@ -6,7 +6,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { UserResourceService, AccountResourceService } from 'api-lib';
 import { Router } from '@angular/router';
 import { NewCustomerScreenComponent } from './new-customer-screen.component';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { of, throwError } from 'rxjs';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -62,15 +62,15 @@ describe('NewCustomerScreenComponent', () => {
     });
     fixture = TestBed.createComponent(NewCustomerScreenComponent);
     component = fixture.componentInstance;
-    component.newCustomerForm = new FormGroup({
-      customerName: new FormControl('', Validators.required),
-      email: new FormControl('', Validators.required)
+    component.newCustomerForm = new UntypedFormGroup({
+      customerName: new UntypedFormControl('', Validators.required),
+      email: new UntypedFormControl('', Validators.required)
     });
-    component.newCustomerForm = new FormGroup({
-      customerName: new FormControl('', Validators.required),
-      email: new FormControl('', Validators.required),
-      phoneNumber: new FormControl('', Validators.required),
-      location: new FormControl('', Validators.required)
+    component.newCustomerForm = new UntypedFormGroup({
+      customerName: new UntypedFormControl('', Validators.required),
+      email: new UntypedFormControl('', Validators.required),
+      phoneNumber: new UntypedFormControl('', Validators.required),
+      location: new UntypedFormControl('', Validators.required)
     });
     component.loggedUser = { id: 'user123' }; // Mocked logged in user
   });
@@ -109,11 +109,11 @@ describe('NewCustomerScreenComponent', () => {
   });
 
   it('should return the controls of the newCustomerForm FormGroup', () => {
-    const newCustomerForm = new FormGroup({
-      customerName: new FormControl(),
-      email: new FormControl(),
-      phoneNumber: new FormControl(),
-      location: new FormControl()
+    const newCustomerForm = new UntypedFormGroup({
+      customerName: new UntypedFormControl(),
+      email: new UntypedFormControl(),
+      phoneNumber: new UntypedFormControl(),
+      location: new UntypedFormControl()
     });
     component.newCustomerForm = newCustomerForm;
     const controls = component.formControls;

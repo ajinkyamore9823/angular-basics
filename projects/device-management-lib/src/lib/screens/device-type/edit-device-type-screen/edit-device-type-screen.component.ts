@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
@@ -36,7 +36,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.DEVICE.UPDATE_DEVICE_TYPE,UserAuthority.DEVICE.UPDATE_DEVICE_TYPE],
   };
-  editDeviceForm: FormGroup;
+  editDeviceForm: UntypedFormGroup;
   selectedDeviceTypeId: any;
   content = []; // Rendred Content
   missedFields = [];
@@ -171,12 +171,12 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     if (!this.selectedDeviceType && Object.keys(this.selectedDeviceType).length === 0) {
       this.router.navigateByUrl('/screens/device-mgmt/device-type');
     }
-    this.editDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null,
+    this.editDeviceForm = new UntypedFormGroup({
+      deviceTypeName: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(255), Validators.minLength(2)]),
-      deviceType: new FormControl(null,
+      deviceType: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(50), Validators.minLength(2)]),
-      acronym: new FormControl(null,
+      acronym: new UntypedFormControl(null,
         [Validators.required, Validators.maxLength(50), Validators.minLength(2)])
     });
     this.editDeviceForm.patchValue({

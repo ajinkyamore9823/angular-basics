@@ -11,7 +11,7 @@ import { IntercomService } from 'common-lib';
 import { TOASTER_TYPES } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CreateSoftwareCampaignComponent } from '../create-software-campaign/create-software-campaign.component';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { Subscription } from "rxjs";
 declare let FullscreenControl;
 
@@ -33,7 +33,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
   };
-  @Input() newCampaignForm: FormGroup;
+  @Input() newCampaignForm: UntypedFormGroup;
   @ViewChild('swcDeviceType') elDeviceType: any;
   @ViewChild('swcConnectionState') elConnectionState: any
   @ViewChild('swcFaultSelection') elFaultSelection: any

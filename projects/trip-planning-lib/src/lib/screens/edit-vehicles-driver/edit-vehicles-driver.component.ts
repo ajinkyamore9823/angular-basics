@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { ColumnMode } from "@swimlane/ngx-datatable";
@@ -28,8 +28,8 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Vehicles & Drivers';
 
   selectedStep = 0;
-  vehicleForm: FormGroup;
-  secondForm: FormGroup;
+  vehicleForm: UntypedFormGroup;
+  secondForm: UntypedFormGroup;
   isFindBtnClick = false;
   fromDate: any = new Date(new Date().getTime() + 5 * 60000).toLocaleString(
     "en-US",
@@ -98,7 +98,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
   constructor(
     private intercom: IntercomService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     // public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,

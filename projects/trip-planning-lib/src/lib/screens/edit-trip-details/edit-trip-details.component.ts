@@ -1,5 +1,5 @@
 import { ChangeDetectorRef,Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
@@ -22,7 +22,7 @@ export class EditTripDetailsComponent implements OnInit {
     tabs: ['Route Details: Edit Route']
   };
   public activeSlide = 'Route Details: Edit Route';
-  public vehicleForm: FormGroup;
+  public vehicleForm: UntypedFormGroup;
   public showCal = false;
   public allGeofenceMap: Atlas.Map;
   public isFindBtnClick = false;
@@ -62,7 +62,7 @@ export class EditTripDetailsComponent implements OnInit {
 
   constructor(
     private intercom: IntercomService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,

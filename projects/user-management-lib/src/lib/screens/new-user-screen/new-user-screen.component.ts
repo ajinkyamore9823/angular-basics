@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
@@ -21,7 +21,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   selectedCustomerId;
   showRoles = false;
   showCustomers = false;
-  newUserForm: FormGroup;
+  newUserForm: UntypedFormGroup;
   selectedCustomers;
   selectedRoles: any = [];
   roles; missedFields = [];
@@ -122,18 +122,18 @@ if(err.status === 403){
     });
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-    this.newUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+    this.newUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
                                         Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+      lastName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      email: new UntypedFormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
+      phoneNumber: new UntypedFormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.maxLength(10), Validators.minLength(3)]),
       // userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
-      userRoles: new FormControl(null, [Validators.required]),
-      selectedCustomers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(2)
+      userRoles: new UntypedFormControl(null, [Validators.required]),
+      selectedCustomers: new UntypedFormControl(null, [Validators.required]),
+      tenantId: new UntypedFormControl(2)
     });
     if (!this.intercom.getPersist('selectedCustomer')) {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');

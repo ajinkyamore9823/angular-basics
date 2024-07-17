@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
@@ -14,7 +14,7 @@ export class IntermediateCertificateComponent implements OnInit {
   @ViewChild('elRootDrop') elRootDrop: any
   certificateOption = [];
   selectedCertName: any;
-  intermediateCertForm:FormGroup;
+  intermediateCertForm:UntypedFormGroup;
   selectedCustomerSubscription: Subscription;
   constructor(
     public errorHandlingService: ErrorHandlingService, 
@@ -22,10 +22,10 @@ export class IntermediateCertificateComponent implements OnInit {
     private certificateService:CertificateControllerService) { }
 
   ngOnInit(): void {
-    this.intermediateCertForm = new FormGroup({
-      certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
+    this.intermediateCertForm = new UntypedFormGroup({
+      certificateName: new UntypedFormControl(null, [Validators.required,Validators.minLength(3), 
       Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
-      intermediateCA:new FormControl(null,[Validators.required,Validators.minLength(3), 
+      intermediateCA:new UntypedFormControl(null,[Validators.required,Validators.minLength(3), 
       Validators.maxLength(20),Validators.pattern(/^[a-zA-Z0-9-.]+$/)])
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {

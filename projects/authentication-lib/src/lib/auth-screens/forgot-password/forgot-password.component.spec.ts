@@ -16,7 +16,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { AccountResourceService, UserResourceService } from 'api-lib';
 import { Router } from '@angular/router';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ErrorHandlingService } from 'projects/common-lib/src/lib/services/error-handling.service';
 import { defer } from 'rxjs';
 
@@ -485,17 +485,17 @@ describe('ForgotPasswordComponent', () => {
   });
   
   it('should have formControls', () => {
-    const formGroup: FormGroup = component.forgotPasswordForm;
+    const formGroup: UntypedFormGroup = component.forgotPasswordForm;
 
     expect(formGroup).toBeDefined();
 
     const controls = component.formControls;
 
     expect(controls).toBeDefined();
-    expect(controls.username instanceof FormControl).toBe(false);
-    expect(controls.verificationCode instanceof FormControl).toBe(false);
-    expect(controls.password instanceof FormControl).toBe(false);
-    expect(controls.confirmPassword instanceof FormControl).toBe(false);
+    expect(controls.username instanceof UntypedFormControl).toBe(false);
+    expect(controls.verificationCode instanceof UntypedFormControl).toBe(false);
+    expect(controls.password instanceof UntypedFormControl).toBe(false);
+    expect(controls.confirmPassword instanceof UntypedFormControl).toBe(false);
   });
 
   it('should handle error with attempt limit exceeded', async () => {
