@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
 import { LocalStorageService } from 'common-lib';
 
 @Injectable({
   providedIn: 'root'
 })
-export class PolicyDeclineGuard implements CanActivate {
+export class PolicyDeclineGuard  {
   constructor(private localStorageService: LocalStorageService) { }
   /**
    * Route guard to open policy-decline component
