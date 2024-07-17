@@ -2728,8 +2728,14 @@
       "ENTER_INTERMEDIATE_CA_PREFIX": "Ingrese el Prefijo de CA Intermedio"
     },
     "LEAF_CERTIFICATE": {
-      "LEAF_CERTIFICATE": "Certificado Hoja",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Hoja"
+      "LEAF_CERTIFICATE": "Certificado de Hoja",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado de Hoja",
+      "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
+      "SELECT_INTERMEDIATE_CERTIFICATE": "Seleccionar Certificado Intermedio",
+      "LEAF_CERTIFICATE_NAME": "Nombre del Certificado de Hoja",
+      "ENTER_LEAF_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado de Hoja",
+      "LEAF_CA_PREFIX": "Prefijo del CA de Hoja",
+      "ENTER_LEAF_CA_PREFIX": "Ingrese el Prefijo del CA de Hoja"
     },
     "GENERATE_CERTIFICATE": "Generar Certificado",
     "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",

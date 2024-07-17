@@ -2599,7 +2599,13 @@
     },
     "LEAF_CERTIFICATE":{
       "LEAF_CERTIFICATE":"Leaf Certificate",
-      "LEAF_CERTIFICATE_BREADCRUMB":"Generate Certificate > Leaf Certificate"
+      "LEAF_CERTIFICATE_BREADCRUMB":"Generate Certificate > Leaf Certificate",
+      "SELECT_ROOT_CERTIFICATE":"Select Root Certificate",
+      "SELECT_INTERMEDIATE_CERTIFICATE":"Select Intermediate Certificate",
+      "LEAF_CERTIFICATE_NAME":"Leaf Certificate Name",
+      "ENTER_LEAF_CERTIFICATE_NAME":"Enter Leaf Certificate Name",
+      "LEAF_CA_PREFIX":"Leaf CA Prefix",
+      "ENTER_LEAF_CA_PREFIX":"Enter Leaf CA Prefix"
     },
     "GENERATE_CERTIFICATE":"Generate Certificate",
     "CERTIFICATE_INFO_MSG_1":"The Value Must Not Be Empty.",
