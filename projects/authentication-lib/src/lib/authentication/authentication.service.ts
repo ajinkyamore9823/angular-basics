@@ -296,7 +296,9 @@ export class AuthenticationService  {
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
         this.keyclockService.getKeycloakInstance().clearToken();
-        this.router.navigate(['auth/login']);
+        this.router.navigate(['auth/login']).then(() => {
+          window.location.reload();
+        });
         resolve(true);
       }, error => {
         console.log(error);
@@ -314,7 +316,9 @@ export class AuthenticationService  {
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
         this.keyclockService.getKeycloakInstance().clearToken();
-        this.router.navigate(['auth/login']);
+        this.router.navigate(['auth/login']).then(() => {
+          window.location.reload();
+        });
         resolve(true);
       });
     });
