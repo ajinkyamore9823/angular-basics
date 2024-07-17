@@ -2,13 +2,14 @@ import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
-import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
 import { MatSelect } from '@angular/material/select';
+import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -41,6 +42,7 @@ export class CampaignDashboardComponent implements OnInit {
   pausedsortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE','CAMPAIGN_MANAGER_DASHBOARD.FAILED'];
   activeSortBy: string | null = null;
   pausedSortBy: string | null = null;
+  quickLinks: IQuickLinksData[] = [];
   rowData;
   selectedItem: any;
   successMessage: string;
@@ -103,6 +105,7 @@ export class CampaignDashboardComponent implements OnInit {
     private campaignDataResourceService: CampaignDataResourceService,
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
+    private userResourceService: UserResourceService,
     private router: Router,
     private route: ActivatedRoute
   ) { }
@@ -114,6 +117,7 @@ export class CampaignDashboardComponent implements OnInit {
         this.initializeViewAndData();
       }
     });
+    this.getQuickLinks();
     this.getAlertData();
     this.dialog.afterOpened.subscribe(() => {      
       document.body.classList.add('popup-open');    
@@ -164,6 +168,13 @@ export class CampaignDashboardComponent implements OnInit {
         queryParamsHandling: 'merge'
       });
     }
+  }
+  getQuickLinks() {
+    this.userResourceService.getQuickLinksUsingGET().subscribe(
+      response => {
+        this.quickLinks=response;
+      }
+    );
   }
   
   showBothTables(isInitialLoad: boolean = false) {
