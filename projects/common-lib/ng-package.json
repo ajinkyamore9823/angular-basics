@@ -14,7 +14,7 @@
       "shared-material-lib" : "shared-material-lib"
     }
   },
-  "whitelistedNonPeerDependencies": [
+  "allowedNonPeerDependencies": [
     "bootstrap",
     "ngx-bootstrap"
   ]
