@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CampaignDashboardComponent } from './campaign-dashboard.component';
 import { IntercomService, PaginationComponent } from 'common-lib';
-import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService, UserResourceService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, BehaviorSubject, throwError } from 'rxjs';
@@ -22,6 +22,7 @@ describe('CampaignDashboardComponent', () => {
   let intercomService: jasmine.SpyObj<IntercomService>;
   let campaignDataResourceService: jasmine.SpyObj<CampaignDataResourceService>;
   let pauseCampaignRequestResourceService: jasmine.SpyObj<PauseCampaignRequestResourceService>;
+  let userResourceService: jasmine.SpyObj<UserResourceService>;
   let dialog: jasmine.SpyObj<MatDialog>;
   let router: jasmine.SpyObj<Router>;
   let route: ActivatedRoute;
@@ -39,6 +40,11 @@ describe('CampaignDashboardComponent', () => {
       'resumeCampaignUsingPOST',
       'pauseCampaignUsingPOST'
     ]);
+
+    const UserResourceServiceSpy = jasmine.createSpyObj('UserResourceService', [
+      'getQuickLinksUsingGET',
+    ]);
+
     const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
@@ -54,6 +60,7 @@ describe('CampaignDashboardComponent', () => {
       providers: [
         { provide: IntercomService, useValue: intercomServiceSpy },
         { provide: CampaignDataResourceService, useValue: campaignDataResourceServiceSpy },
+        { provide: UserResourceService, useValue: UserResourceServiceSpy },
         { provide: PauseCampaignRequestResourceService, useValue: pauseCampaignRequestResourceServiceSpy },
         { provide: MatDialog, useValue: dialogSpy },
         { provide: Router, useValue: routerSpy },
@@ -72,6 +79,7 @@ describe('CampaignDashboardComponent', () => {
     fixture = TestBed.createComponent(CampaignDashboardComponent);
     component = fixture.componentInstance;
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    userResourceService = TestBed.inject(UserResourceService) as jasmine.SpyObj<UserResourceService>;
     campaignDataResourceService = TestBed.inject(CampaignDataResourceService) as jasmine.SpyObj<CampaignDataResourceService>;
     pauseCampaignRequestResourceService = TestBed.inject(PauseCampaignRequestResourceService) as jasmine.SpyObj<PauseCampaignRequestResourceService>;
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
