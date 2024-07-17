@@ -4,6 +4,7 @@ import { GenerateCertificateComponent } from './generate-certificate.component';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('GenerateCertificateComponent', () => {
   let component: GenerateCertificateComponent;
@@ -24,6 +25,7 @@ describe('GenerateCertificateComponent', () => {
     });
     await TestBed.configureTestingModule({
       declarations: [ GenerateCertificateComponent ],
+      imports:[TranslateModule.forRoot()],
       providers: [
         { provide: Router, useFactory: routerStub },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },

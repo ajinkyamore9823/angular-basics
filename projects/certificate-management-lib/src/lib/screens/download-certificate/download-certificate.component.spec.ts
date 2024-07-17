@@ -8,6 +8,7 @@ import { CertificateControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DownloadCertificateComponent', () => {
   let component: DownloadCertificateComponent;
@@ -22,6 +23,7 @@ describe('DownloadCertificateComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [DownloadCertificateComponent,
       ],
+      imports:[TranslateModule.forRoot()],
       providers: [MatSnackBar,
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         {
@@ -87,7 +89,7 @@ describe('DownloadCertificateComponent', () => {
     component.afterSelectingCertificate(mockEvent);
     expect(component.isDisabled).toBe(true);
     expect(component.selectedCerName).toEqual('');
-    expect(component.certName).toEqual('Select');
+    expect(component.certName).toEqual('COMMON.SELECT');
     expect(component.selectedCertType).toEqual(mockEvent);
     expect(component.getCertificateName).toHaveBeenCalled();
   });

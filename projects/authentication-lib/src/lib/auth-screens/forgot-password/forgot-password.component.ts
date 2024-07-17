@@ -156,9 +156,7 @@ export class ForgotPasswordComponent implements OnDestroy {
         this.isUsernameSubmitted = true;    
         this.errMessage = '';
         this.updatePasswordErrorMsg = "";
-        this.router.navigate(['auth/login']).then(() => {
-          window.location.reload();
-        });
+        this.router.navigate(['auth/login']);
         this.isLoading = false;
       }).catch((errMessage) => {
         this.isLoading = false;
@@ -207,9 +205,7 @@ export class ForgotPasswordComponent implements OnDestroy {
   }
 
   btnBackClick() {
-    this.router.navigate(['auth/login']).then(() => {
-      window.location.reload();
-    });
+    this.router.navigate(['auth/login']);
   }
 
   onOtpChange(otp: any) {

@@ -9,6 +9,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DefaultCertificateComponent', () => {
   let component: DefaultCertificateComponent;
@@ -19,6 +20,7 @@ describe('DefaultCertificateComponent', () => {
       getErrorMsgsForFields: (string) => ({}),
     });
     await TestBed.configureTestingModule({
+      imports:[TranslateModule.forRoot()],
       declarations: [ DefaultCertificateComponent ],
       providers: [
         MatSnackBar,SnackBarService,OverlayModule,
@@ -53,12 +55,12 @@ describe('DefaultCertificateComponent', () => {
     expect(component.intermediateValue).toBe('IntermediateCert1');
   });
   it('should handle basic event with string value', () => {
-    // const component = new YourComponent(); // Instantiate your component
+    spyOn(component, 'getInterMCertificate').and.callThrough();
+
     component.afterSelectingRootCert('RootCert1');
-    // spyOn(component.afterSelectingIntrCert,'afterSelectingIntrCert' as never).and.callThrough()
+    
     expect(component.selectedRootName).toBe('RootCert1');
     expect(component.intermediateValue).toBe('Select');
-    spyOn(component, 'getInterMCertificate').and.callThrough();
     expect(component.getInterMCertificate).toHaveBeenCalledWith('RootCert1');
 });
 

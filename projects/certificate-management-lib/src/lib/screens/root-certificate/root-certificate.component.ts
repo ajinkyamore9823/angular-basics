@@ -237,11 +237,13 @@ export class RootCertificateComponent implements OnInit {
   }
 
   resetFormValues(){
+    
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: '365 days',
+      days: `365 ${daysStr}`,
       prefixName:''
     });
     this.states = [];
