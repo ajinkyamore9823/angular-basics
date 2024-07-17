@@ -2695,7 +2695,6 @@
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
     "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
   },
-
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
       "ROOT_CERTIFICATE": "Certificado Raíz",
@@ -2721,7 +2720,12 @@
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio"
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio",
+      "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
+      "INTERMEDIATE_CERTIFICATE_NAME": "Nombre del Certificado Intermedio",
+      "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Intermedio",
+      "INTERMEDIATE_CA_PREFIX": "Prefijo de CA Intermedio",
+      "ENTER_INTERMEDIATE_CA_PREFIX": "Ingrese el Prefijo de CA Intermedio"
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Certificado Hoja",
@@ -2733,7 +2737,6 @@
     "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
     "CERTIFICATE_INFO_MSG_4": "Nota: El valor proporcionado puede copiarse globalmente para ejecutar el servicio. El valor proporcionado no debe incluir información personal identificable o sensible."
   },
-
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SAVE": "Guardar",

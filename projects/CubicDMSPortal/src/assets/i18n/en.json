@@ -2590,8 +2590,12 @@
     },
     "INTERMEDIATE_CERTIFICATE":{
       "INTERMEDIATE_CERTIFICATE":"Intermediate Certificate",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB":"Generate Certificate > Intermediate Certificate"
-
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB":"Generate Certificate > Intermediate Certificate",
+      "SELECT_ROOT_CERTIFICATE":"Select Root Certificate",
+      "INTERMEDIATE_CERTIFICATE_NAME":"Intermediate Certificate Name",
+      "ENTER_INTERMEDIATE_CERTIFICATE_NAME":"Enter Intermediate Certificate Name",
+      "INTERMEDIATE_CA_PREFIX":"Intermediate CA Prefix",
+      "ENTER_INTERMEDIATE_CA_PREFIX":"Enter Intermediate CA Prefix"
     },
     "LEAF_CERTIFICATE":{
       "LEAF_CERTIFICATE":"Leaf Certificate",
