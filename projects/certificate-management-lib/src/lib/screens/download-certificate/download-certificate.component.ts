@@ -14,17 +14,16 @@ import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.compon
 export class DownloadCertificateComponent implements OnInit {
   @ViewChild('elCertType') elCertType: any
   @ViewChild('elCertName') elCertName: any
+  getTab = 'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.GET_CERTIFICATE';
   mainContentOptions = {
-    tabs: ['Get Certificate']
+    tabs: [this.getTab]
   };
-  activeSlide = 'Get Certificate';
+  activeSlide = this.getTab;
   certificateOption = ['Root', 'Intermediate', 'Leaf'];
   selectedCertType: any;
   selectedCerName: any;
   isDisabled = true
-  contentOptions = {
-    tab: ['Get Certificate'],
-  };
+
   downloadCertificateForm: FormGroup;
   certificateNameOption = [];
   certName: any;
@@ -55,7 +54,7 @@ export class DownloadCertificateComponent implements OnInit {
   afterSelectingCertificate(event) {
     this.isDisabled = true;
     this.selectedCerName = '';
-    this.certName = 'Select';
+    this.certName = 'COMMON.SELECT';
     this.selectedCertType = event;
     this.getCertificateName();
   }
