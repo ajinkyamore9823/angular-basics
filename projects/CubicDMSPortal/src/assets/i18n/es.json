@@ -181,7 +181,8 @@
       "SUCCESS": "Éxito",
       "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
       "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
-      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde."
+      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
+      "SELECT_DASHBOARD":"Seleccionar panel"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -2697,7 +2698,12 @@
     "SORT_BY_DATE": "Ordenar por fecha",
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
-    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
+    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles",
+    "NO_QUICK_LINKS":"No hay enlaces rápidos disponibles",
+    "NO_ALERTS":"No hay alertas ni notificaciones disponibles",
+    "VIEW_ALL":"Ver todo",
+    "RESET":"Reiniciar",
+    "SEARCH":"Buscar"
 },
   "COMMON": {
     "SELECTED": "Seleccionado",

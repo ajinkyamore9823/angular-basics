@@ -419,6 +419,7 @@
 ::ng-deep ngx-charts-bar-horizontal-2d text,
 ::ng-deep ngx-charts-bar-vertical text {
   fill: #fff;
+  
 }
 
 ::ng-deep .ngx-charts .gridline-path {
@@ -428,7 +429,7 @@
 
 .header-text {
   text-align: center;
-  width: 130px;
+  width: fit-content;
   height: 29px;
   font-family: var(--application-primary-font-medium);
   font-style: normal;
@@ -737,7 +738,7 @@
   .monitor-btn {
     margin-left: 10px;
     padding: 5px;
-    width:63px;
+    width:fit-content;
     height: 28px;
     background: var(--primary-button-background);
     border: 1px solid var(--primary-button-border-color);

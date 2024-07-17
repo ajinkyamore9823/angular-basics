@@ -180,7 +180,8 @@
       "SUCCESS": "Success",
       "ROLE_UPDATED_SUCCESS": "Role updated successfully !",
       "FAILED_TO_UPDATE": "Failed to update role.",
-      "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later."
+      "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later.",
+      "SELECT_DASHBOARD":"Select Dashboard"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -2563,7 +2564,12 @@
       "SORT_BY_DATE": "Sort by Date",
       "D": "d",
       "NO_ACTIVE_CAMPAIGNS": "No Active Campaign data available",
-      "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available"
+      "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available",
+      "NO_QUICK_LINKS":"No Quick Links Available",
+      "NO_ALERTS":"No Alerts & Notifications Available",
+      "VIEW_ALL":"View All",
+      "RESET":"Reset",
+      "SEARCH":"Search"
   },
   "COMMON": {
     "SELECTED": "Selected",

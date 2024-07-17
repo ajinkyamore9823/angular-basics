@@ -8,10 +8,10 @@
           </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
-            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL'|translate}}  
             </div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <input class="search-input" placeholder="{{'CAMPAIGN_MANAGER_DASHBOARD.SEARCH' | translate}}" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <div>
@@ -36,7 +36,7 @@
                     class="kamp-primary-button"
                     (click)="resetFilter('active')" 
                     [disabled]="!isResetActiveForActive">
-                      Reset
+                    {{'CAMPAIGN_MANAGER_DASHBOARD.RESET'|translate}} 
                   </button>
                   </div>
                 </div>
@@ -57,13 +57,13 @@
                   </div>
               </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column [width]="85"
+            <ngx-datatable-column [width]="125"
               name="{{'CAMPAIGN_MANAGER_DASHBOARD.BATCH_COUNT'|translate}}" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false" >
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}" prop="deviceGroup" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column [width]="170" name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}" prop="deviceGroup" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
@@ -174,9 +174,9 @@
           </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
-            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL'|translate}}</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <input class="search-input" placeholder="{{'CAMPAIGN_MANAGER_DASHBOARD.SEARCH' | translate}}" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
@@ -200,7 +200,7 @@
                     class="kamp-primary-button"
                     (click)="resetFilter('paused')" 
                     [disabled]="!isResetActiveForPaused">
-                      Reset
+                    {{'CAMPAIGN_MANAGER_DASHBOARD.RESET'|translate}}  
                   </button>
                 </div>
               </div>
@@ -222,14 +222,14 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column  [width]="85"
+            <ngx-datatable-column  [width]="125"
               name="{{'CAMPAIGN_MANAGER_DASHBOARD.BATCH_COUNT'|translate}}" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}"  prop="deviceGroup" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column [width]="170" name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}"  prop="deviceGroup" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
@@ -333,49 +333,64 @@
 
 
     <div class="side-section">
-      <div class="links-container" *ngIf="quickLinks?.length > 0">
-        <div class="quick-label">
-          <img src="assets/img/link-icon.png" />
-          {{'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate}}
-        </div>
-        
-        <ng-container *ngFor="let link of quickLinks; let last = last">
-          <div [class]="'link-color' + (last ? ' last-quick-link' : '')" [routerLink]="[link.pathUrl]">
-            {{link.displayName | translate}}
+        <div class="links-container">
+          <div class="quick-label">
+            <img src="assets/img/link-icon.png" />
+            {{ 'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate }}
           </div>
-        </ng-container>
-      </div>
+    
+          <ng-container *ngIf="quickLinks && quickLinks.length > 0; else noQuickLinks">
+            <div *ngFor="let link of quickLinks; last as last"
+                 [class]="'link-color' + (last ? ' last-quick-link' : '')"
+                 [routerLink]="[link.pathUrl]">
+              {{ link.displayName | translate }}
+            </div>
+          </ng-container>
+    
+          <ng-template #noQuickLinks>
+            <div class="quick-msg">
+              {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_QUICK_LINKS' | translate }}
+            </div>
+          </ng-template>
+        </div>
 
-      <div class="links-container mt-30 alert-box">
-        <div class="quick-label">{{'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS'|translate}}</div>
-        <div class="alerts-container" *ngFor="let item of alertsData">
-
-          <div class="card-border">
-            <div class="row"
-              [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
-              <div class="col-md-11">
-                <div class="alert-description">{{item?.displayMessage}}</div>
-                <div class="btn-container">
-                  <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
-                  <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
-                    <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
-                    <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
+        <div class="links-container mt-30">
+          <div class="quick-label">
+            {{ 'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS' | translate }}
+          </div>
+    
+          <div class="alert-box" *ngIf="alertsData && alertsData.length > 0; else noAlerts">
+            <div class="alerts-container" *ngFor="let item of alertsData">
+              <div class="card-border">
+                <div class="row" [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
+                  <div class="col-md-11">
+                    <div class="alert-description">
+                      {{item?.displayMessage}}
+                    </div>
+                    <div class="btn-container">
+                      <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
+                      <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
+                        <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
+                        <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
+                      </div>
+                      <div *ngIf="item.severity === 'HIGH'" class="action-btns">
+                        <button class="approve" (click)="onViewClick(item)">{{'CAMPAIGN_MANAGER_DASHBOARD.VIEW'|translate}}</button>
+                      </div>
+                    </div>
                   </div>
-                  <div *ngIf="item.severity === 'HIGH'" class="action-btns">
-                    <button class="approve" (click)="onViewClick(item)">{{'CAMPAIGN_MANAGER_DASHBOARD.VIEW'|translate}}</button>
-                  </div>
-
                 </div>
               </div>
             </div>
           </div>
-
+    
+          <ng-template #noAlerts>
+            <div class="quick-msg">
+              {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_ALERTS' | translate }}
+            </div>
+          </ng-template>
         </div>
       </div>
-
     </div>
-
-  </div>
 
 </base-layout>
 
