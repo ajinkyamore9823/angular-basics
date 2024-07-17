@@ -16,6 +16,7 @@ export class roleAuthorityGuard implements CanActivate {
     if (!allowedDashboardUrl) {
       this.router.navigate(['auth/login']).then(() => {
         localStorage.clear();
+        window.location.reload();
       });
     }
 

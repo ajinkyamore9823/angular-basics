@@ -29,7 +29,6 @@ export class IntermediateCertificateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // this.getRootCertificate();
     this.intermediateCertForm = new FormGroup({
       certificateName: new FormControl(null, [Validators.required,Validators.minLength(3), 
       Validators.maxLength(64),Validators.pattern(/^[a-zA-Z0-9-]+$/)]),
