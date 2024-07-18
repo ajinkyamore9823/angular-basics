@@ -571,7 +571,6 @@
         "DATE_DESCRIPTION": "Êtes-vous sûr de vouloir ajouter la date effective du package ?",
         "TO_DATE": "Jusqu'à la date :",
         "MESSAGE_TYPE": "Type de message :",
-        "FETCH": "RÉCUPÉRER",
         "CANCEL": "ANNULER",
         "SAVE": "ENREGISTRER",
         "APPLICATION_LOGS": "Journaux d'application",
