@@ -225,9 +225,10 @@ export class RootCertificateComponent implements OnInit {
         }
       }, (err) => {
         this.spinnerService.hide();
+        const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
         const dialogRef = this.dialog.open(ErrorPopupComponent, {
           data: {
-            title: "Failed to generate certificate",
+            title: errorMsg,
             desc : err.error.detail
           },
           backdropClass: "blur-background"

@@ -92,26 +92,20 @@ export class ErrorHandlingService {
     if (formControl.hasError('required')) {
       returnValue.getErrorMsg = 'COMMON.CANNOT_BE_LEFT_BLANK';
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
-      returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
-        formControl.getError('maxlength').requiredLength + ' characters';
+      const errorStr = this.translateService.instant('COMMON.MUST_BE_BETWEEN_TWO_NUMBERS', { minlength: formControl.getError('minlength').requiredLength, maxlength: formControl.getError('maxlength').requiredLength });
+      returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('minlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
-      if (formControl.getError('minlength').requiredLength === 3) {
-        returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_NUMBERS_REQUIRED';
-      } else {
-        returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' numbers required';
-      }
+        const errorStr = this.translateService.instant('COMMON.MINIMUM_NUMBER_REQUIRED',{minlength:formControl.getError('minlength').requiredLength});
+        returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('minlength')) {
-      if (formControl.getError('minlength').requiredLength === 3) {
-        returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED';
-      } else {
-        returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' characters required';
-      }
-
+        const errorStr = this.translateService.instant("COMMON.MINIMUM_CHAR_REQUIRED",{'minlength':formControl.getError('minlength').requiredLength});
+        returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
-      returnValue.getErrorMsg = 'Maximum' + formControl.getError('maxlength').requiredLength + ' numbers allowed';
-    }
-    else if (formControl.hasError('maxlength')) {
-      returnValue.getErrorMsg = 'Maximum ' + formControl.getError('maxlength').requiredLength + ' characters allowed';
+      const errorStr = this.translateService.instant("COMMON.MAXIMUM_NUMBERS_ALLOWED",{'maxlength':formControl.getError('maxlength').requiredLength});
+      returnValue.getErrorMsg = errorStr;
+    } else if (formControl.hasError('maxlength')) {
+      const errorStr = this.translateService.instant("COMMON.MAXIMUM_CHARS_ALLOWED",{'maxlength':formControl.getError('maxlength').requiredLength});
+      returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'COMMON.PASSWORD_MISMATCH';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
@@ -160,11 +154,11 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphabetsSpaceHypenOnly) {
         returnValue.getErrorMsg = 'COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED';
       } else if (pattern.requiredPattern === noSpaceAtStart) {
-        returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
+        returnValue.getErrorMsg = 'COMMON.NO_LEADING_TRAILING_SPACES';
       } else if (pattern.requiredPattern === alphaNumericHyphen) {
-        returnValue.getErrorMsg = 'Please follow naming rules as per instructions provided in (i)';
+        returnValue.getErrorMsg = 'COMMON.INSTRUCTIONS_PROVIDED';
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
-        returnValue.getErrorMsg = 'Must contain alphanumeric characters, dash and dot';
+        returnValue.getErrorMsg = 'COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION';
       }
     } else {
       returnValue.getErrorMsg = '';
