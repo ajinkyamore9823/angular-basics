@@ -83,7 +83,9 @@
       "USER_CREATION_FAILED": "Error al crear usuario",
       "ATTACHING_CUSTOMERS": "Adjuntando clientes...",
       "SELECT_USER_ROLE": "Seleccionar rol de usuario",
-      "SELECT_CUSTOMERS": "Seleccionar clientes"
+      "SELECT_CUSTOMERS": "Seleccionar clientes",
+      "CREATING_NEW_USER":"Création d'un nouvel utilisateur !",
+      "ONLY_ACCEPT_NUMERIC":"Sólo acepte '+' y 13 caracteres numéricos"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Nombre",
@@ -161,7 +163,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "ROLE_EXIST": "El nombre del rol ya existe",
-      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe"
+      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
+      "FAILED_TO_CREATE_ROLE":"No se pudo crear el rol"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -2903,6 +2907,7 @@
     "CHARACTERS_REQUIRED": "caracteres requeridos",
     "MAXIMUM": "Máximo",
     "NUMBERS_ALLOWED": "números permitidos",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Máximo de 30 caracteres permitidos",
     "CHARACTERS_ALLOWED": "caracteres permitidos",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Se requieren al menos 3 caracteres",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Se requieren al menos 3 números",
@@ -2920,7 +2925,8 @@
     "SELECT_COMMAND": "Seleccionar comando",
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
-    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
+    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos",
+    "PLEASE_ENSURE_NO_SPACE":"Asegúrese de que no haya espacios iniciales o finales."
   },
 
   "COLLECTION NAME": "Nombre de la colección",

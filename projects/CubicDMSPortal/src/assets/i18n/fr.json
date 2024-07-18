@@ -83,7 +83,8 @@
       "USER_CREATION_FAILED": "Échec de la création de l'utilisateur",
       "ATTACHING_CUSTOMERS": "Attachement des clients...",
       "SELECT_USER_ROLE": "Sélectionnez le rôle de l'utilisateur",
-      "SELECT_CUSTOMERS": "Sélectionner des clients"
+      "SELECT_CUSTOMERS": "Sélectionner des clients",
+      "ONLY_ACCEPT_NUMERIC":"N'acceptez que le '+' et 13 caractères numériques"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Prénom",
@@ -160,7 +161,9 @@
       "ACCESS_DENIED": "Accès refusé",
       "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n’a pas la permission d’effectuer l’action respective, veuillez contacter l’administrateur",
       "ROLE_EXIST": "Le nom du rôle existe déjà",
-      "ROLE_EXIST_DESC": "Le nom du rôle actuel existe déjà"
+      "ROLE_EXIST_DESC": "Le nom du rôle actuel existe déjà",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"Une erreur s'est produite lors de la création du rôle, veuillez réessayer plus tard.",
+      "FAILED_TO_CREATE_ROLE":"Échec de la création du rôle"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestion des rôles",
@@ -2765,6 +2768,7 @@
     "AND": "et",
     "CHARACTERS": "caractères",
     "MINIMUM": "Minimum",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Nombre maximum 30 de caractères autorisés",
     "NUMBERS_REQUIRED": "chiffres requis",
     "CHARACTERS_REQUIRED": "caractères requis",
     "MAXIMUM": "Maximum",
@@ -2786,7 +2790,8 @@
     "SELECT_COMMAND": "Sélectionner une commande",
     "HARDWARE_COMPONENT": "Composant matériel",
     "COMMAND_ID": "Identifiant de commande",
-    "SELECT_ALL_VEHICLES": "Sélectionner tous les véhicules"
+    "SELECT_ALL_VEHICLES": "Sélectionner tous les véhicules",
+    "PLEASE_ENSURE_NO_SPACE":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin."
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

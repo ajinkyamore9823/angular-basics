@@ -104,14 +104,15 @@ export class ErrorHandlingService {
       if (formControl.getError('minlength').requiredLength === 3) {
         returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED';
       } else {
-        returnValue.getErrorMsg = 'Minimum ' + formControl.getError('minlength').requiredLength + ' characters required';
+        returnValue.getErrorMsg = 'COMMON.MINIMUM ' + formControl.getError('minlength').requiredLength + ' characters required';
       }
 
     } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
       returnValue.getErrorMsg = 'Maximum' + formControl.getError('maxlength').requiredLength + ' numbers allowed';
     }
     else if (formControl.hasError('maxlength')) {
-      returnValue.getErrorMsg = 'Maximum ' + formControl.getError('maxlength').requiredLength + ' characters allowed';
+      let maxLength = formControl.getError('maxlength').requiredLength;
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MAXIMUM_CHARACTERS_ALLOWED', { count: maxLength });
     } else if (formControl.hasError('doesMatchPassword')) {
       returnValue.getErrorMsg = 'COMMON.PASSWORD_MISMATCH';
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
@@ -160,7 +161,7 @@ export class ErrorHandlingService {
       } else if (pattern.requiredPattern === alphabetsSpaceHypenOnly) {
         returnValue.getErrorMsg = 'COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED';
       } else if (pattern.requiredPattern === noSpaceAtStart) {
-        returnValue.getErrorMsg = 'Please ensure there are no leading or trailing spaces.';
+        returnValue.getErrorMsg = 'COMMON.PLEASE_ENSURE_NO_SPACE';
       } else if (pattern.requiredPattern === alphaNumericHyphen) {
         returnValue.getErrorMsg = 'Please follow naming rules as per instructions provided in (i)';
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {

@@ -83,7 +83,8 @@
       "USER_CREATION_FAILED": "User creation failed",
       "ATTACHING_CUSTOMERS": "Attaching customers...",
       "SELECT_USER_ROLE": "Select User Role",
-      "SELECT_CUSTOMERS": "Select Customers"
+      "SELECT_CUSTOMERS": "Select Customers",
+      "ONLY_ACCEPT_NUMERIC":"Only accept '+' and 13 numeric characters"
     },
     "EDIT_USER": {
       "FIRST_NAME": "First Name",
@@ -160,7 +161,9 @@
       "ACCESS_DENIED": "Access Denied",
       "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
       "ROLE_EXIST": "Role Name Already Exists",
-      "ROLE_EXIST_DESC": "Current Role Name Already Exists"
+      "ROLE_EXIST_DESC": "Current Role Name Already Exists",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"There is an error while creating role, please try again later.",
+      "FAILED_TO_CREATE_ROLE":"Failed to create Role"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -2769,6 +2772,7 @@
     "CHARACTERS_REQUIRED": "characters required",
     "MAXIMUM": "Maximum",
     "NUMBERS_ALLOWED": "numbers allowed",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Maximum 30  characters allowed",
     "CHARACTERS_ALLOWED": "characters allowed",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Minimum 3 characters required",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Minimum 3 numbers required",
@@ -2786,7 +2790,8 @@
     "SELECT_COMMAND": "Select Command",
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
-    "SELECT_ALL_VEHICLES": "Select all vehicles"
+    "SELECT_ALL_VEHICLES": "Select all vehicles",
+    "PLEASE_ENSURE_NO_SPACE":"Please ensure there are no leading or trailing spaces."
   },
 
   "COLLECTION NAME":"COLLECTION NAME",
