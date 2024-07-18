@@ -46,7 +46,8 @@
       "STOP_TRACKING": "Stop Tracking",
       "PARAMS": "params",
       "RAMAINING_LIFE": "remaining life %",
-      "VEHICLE_COUNT": "vehicle count"
+      "VEHICLE_COUNT": "vehicle count",
+      "NO_LINKS_AVAILABLE" : "No Links Available"
     }
   },
   "USER_MANAGEMENT": {
@@ -2562,7 +2563,8 @@
     "SORT_BY_DATE": "Sort by Date",
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No Active Campaign data available",
-    "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available"
+    "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available",
+    "NO_LINKS_AVAILABLE" : "No Links Available"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {

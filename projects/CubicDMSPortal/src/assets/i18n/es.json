@@ -46,7 +46,8 @@
       "STOP_TRACKING": "Detener Seguimiento",
       "PARAMS": "parámetros",
       "RAMAINING_LIFE": "vida restante %",
-      "VEHICLE_COUNT": "cantidad de vehículos"
+      "VEHICLE_COUNT": "cantidad de vehículos",
+      "NO_LINKS_AVAILABLE" : "No hay enlaces disponibles"
     }
   },
   "USER_MANAGEMENT": {
@@ -2693,7 +2694,8 @@
     "SORT_BY_DATE": "Ordenar por fecha",
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
-    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
+    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles",
+    "NO_LINKS_AVAILABLE" : "No hay enlaces disponibles"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
