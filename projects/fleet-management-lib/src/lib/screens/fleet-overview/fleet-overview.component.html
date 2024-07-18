@@ -276,32 +276,23 @@
       <div class="top"> {{'FLEET_MANAGEMENT.DASHBOARD.QUICK_LINKS' | translate}} </div>
       <div class="container1">
         <div class="list-item">
-          <div class="row links-container">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']">
-              {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_MONITORING' | translate}}</div>
-              <div class="link-position" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']">
-              <img class="link-icon" src="../../../assets/img/icon/logout.svg"
-                mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
+          <ng-container *ngIf="quickLinks.length > 0">
+            <div *ngFor="let link of quickLinks" class="row links-container">
+              <div class="col-md-8 list-heading" [routerLink]="[link.pathUrl]">
+                {{link.displayName | translate}}
               </div>
-          </div>
-          <div class="row links-container">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']">
-              {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_GEOFENCE' | translate}}</div>
               <div class="link-position" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']">
               <img class="link-icon"
                 src="../../../assets/img/icon/logout.svg"
                 mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200">
               </div>
-          </div>
-          <div class="row links-container br-b">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/driver-mgmt/driver-details']">
-              {{'FLEET_MANAGEMENT.DASHBOARD.DRIVER_MANAGEMENT' | translate}}</div>
-              <div class="link-position" [routerLink]="['/screens/driver-mgmt/driver-details']"><img class="link-icon"
-                src="../../../assets/img/icon/logout.svg"
-                mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
-              </div>
-          </div>
-    
+            </div>
+          </ng-container>
+          <ng-container *ngIf="quickLinks.length === 0">
+            <span class="no_links_status">
+              {{'FLEET_MANAGEMENT.DASHBOARD.NO_LINKS_AVAILABLE' | translate}}
+            </span>
+          </ng-container>
         </div>
       </div>
     

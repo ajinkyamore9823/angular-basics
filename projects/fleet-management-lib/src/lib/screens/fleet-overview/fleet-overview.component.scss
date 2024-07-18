@@ -679,6 +679,14 @@
   border-bottom:1px solid rgba(109,110,112,0.4);
   text-align:left;
 }
+.no_links_status {
+  padding: 15px 30px;
+  display: inline-block;
+}
+
+.links-container:last-child {
+  border-bottom: none;
+}
 .br-b {
   border-bottom: none;
 }
