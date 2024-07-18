@@ -593,7 +593,8 @@
         "COMMAND_SENT_SUCCESS": "Command sent successfully",
         "DEVICE_ACCEPTED_COMMAND": "The device has accepted the command for",
         "COMMAND_FAILED": "Failed to send command",
-        "DEVICE_FAILED_COMMAND": "The device has failed to send the command for"
+        "DEVICE_FAILED_COMMAND": "The device has failed to send the command for",
+        "FETCH":"FETCH"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Device Properties",
@@ -625,7 +626,8 @@
         "REVISION_NUMBER": "REVISION NUMBER",
         "SOFTWARE_COMPONENTS_FILE_NAME": "SOFTWARE COMPONENTS FILE NAME",
         "VERSION_NO": "VERSION NO.",
-        "DDVERSION": "DDVERSION"
+        "DDVERSION": "DDVERSION",
+        "COMPONENT_FILE_NAME":"COMPONENT FILE NAME"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualization of the hierarchy of the device",
@@ -2761,7 +2763,7 @@
     "ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED": "Alphanumeric and Special characters (Dot, Hyfen) and Underscore are allowed",
     "MUST_START_END_WITH_ALPHANUMERIC_NUMBERS": "Must starts & ends with Alphanumeric contains numbers",
     "MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH": "Must starts & ends with Alphanumeric. Contains space, dot, dash and ampersand",
-    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Alphanumeric, space, dot, dash, underscore and ampersand are allowed",
+    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Alphanumeric, space, dot, dash, underscore and ampersand are not allowed",
     "ONLY_LETTERS_ARE_ALLOWED": "only letters are allowed",
     "MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED": "Must starts & ends with Alphabets,Space are allowed",
     "MUST_BE_BETWEEN": "Must be between ",
@@ -2791,7 +2793,8 @@
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
     "SELECT_ALL_VEHICLES": "Select all vehicles",
-    "PLEASE_ENSURE_NO_SPACE":"Please ensure there are no leading or trailing spaces."
+    "PLEASE_ENSURE_NO_SPACE":"Please ensure there are no leading or trailing spaces.",
+    "MINIMUM_CHARACTERS_ALLOWED":"Minimum 3 Characters Allowed"
   },
 
   "COLLECTION NAME":"COLLECTION NAME",

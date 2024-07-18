@@ -593,7 +593,8 @@
         "COMMAND_SENT_SUCCESS": "Commande envoyée avec succès",
         "DEVICE_ACCEPTED_COMMAND": "L'appareil a accepté la commande pour",
         "COMMAND_FAILED": "Échec de l'envoi de la commande",
-        "DEVICE_FAILED_COMMAND": "L'appareil n'a pas réussi à envoyer la commande pour"
+        "DEVICE_FAILED_COMMAND": "L'appareil n'a pas réussi à envoyer la commande pour",
+        "FETCH":"ALLER CHERCHER"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propriétés de l'appareil",
@@ -625,7 +626,8 @@
         "REVISION_NUMBER": "NUMÉRO DE RÉVISION",
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOM DU FICHIER DES COMPOSANTS LOGICIELS",
         "VERSION_NO": "NUMÉRO DE VERSION",
-        "DDVERSION": "VERSION DD"
+        "DDVERSION": "VERSION DD",
+        "COMPONENT_FILE_NAME":"NOM DU FICHIER DU COMPOSANT"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualisation de la hiérarchie de l'appareil",
@@ -2761,7 +2763,7 @@
     "ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques et les caractères spéciaux (point, trait d'union) et le soulignement sont autorisés",
     "MUST_START_END_WITH_ALPHANUMERIC_NUMBERS": "Doit commencer et se terminer par des chiffres alphanumériques",
     "MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH": "Doit commencer et se terminer par alphanumérique. Contient espace, point, tiret et esperluette",
-    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques, l'espace, le point, le tiret, le trait de soulignement et l'esperluette sont autorisés",
+    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques, espace, point, trait d'union, trait de soulignement et esperluette ne sont pas autorisés.",
     "ONLY_LETTERS_ARE_ALLOWED": "uniquement des lettres sont autorisées",
     "MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED": "Doit commencer et se terminer par des alphabets, l'espace est autorisé",
     "MUST_BE_BETWEEN": "Doit être entre",
@@ -2791,7 +2793,8 @@
     "HARDWARE_COMPONENT": "Composant matériel",
     "COMMAND_ID": "Identifiant de commande",
     "SELECT_ALL_VEHICLES": "Sélectionner tous les véhicules",
-    "PLEASE_ENSURE_NO_SPACE":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin."
+    "PLEASE_ENSURE_NO_SPACE":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "MINIMUM_CHARACTERS_ALLOWED":"Minimum 3 caractères autorisés"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

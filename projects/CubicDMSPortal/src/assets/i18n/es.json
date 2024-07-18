@@ -594,7 +594,8 @@
         "COMMAND_SENT_SUCCESS": "Comando enviado exitosamente",
         "DEVICE_ACCEPTED_COMMAND": "El dispositivo ha aceptado el comando para",
         "COMMAND_FAILED": "Error al enviar comando",
-        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para"
+        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para",
+        "FETCH":"BUSCAR"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propiedades del Dispositivo",
@@ -626,7 +627,8 @@
         "REVISION_NUMBER": "NÚMERO DE REVISIÓN",
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DE SOFTWARE",
         "VERSION_NO": "NÚMERO DE VERSIÓN",
-        "DDVERSION": "DDVERSION"
+        "DDVERSION": "DDVERSION",
+        "COMPONENT_FILE_NAME":"NOMBRE DEL ARCHIVO DEL COMPONENTE"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualización de la jerarquía del dispositivo.",
@@ -2926,7 +2928,8 @@
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
     "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos",
-    "PLEASE_ENSURE_NO_SPACE":"Asegúrese de que no haya espacios iniciales o finales."
+    "PLEASE_ENSURE_NO_SPACE":"Asegúrese de que no haya espacios iniciales o finales.",
+    "MINIMUM_CHARACTERS_ALLOWED":"Mínimo 3 caracteres permitidos"
   },
 
   "COLLECTION NAME": "Nombre de la colección",

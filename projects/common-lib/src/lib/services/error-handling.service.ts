@@ -103,9 +103,9 @@ export class ErrorHandlingService {
     } else if (formControl.hasError('minlength')) {
       if (formControl.getError('minlength').requiredLength === 3) {
         returnValue.getErrorMsg = 'COMMON.MINIMUM_THREE_CHARACTERS_REQUIRED';
-      } else {
-        returnValue.getErrorMsg = 'COMMON.MINIMUM ' + formControl.getError('minlength').requiredLength + ' characters required';
-      }
+      } else if (formControl.hasError('minlength')) {
+        let minLength = formControl.getError('minlength').requiredLength;
+          returnValue.getErrorMsg = this.translateService.instant('COMMON.MINIMUM_CHARACTERS_ALLOWED', { count: minLength }); }
 
     } else if (formControl.hasError('maxlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
       returnValue.getErrorMsg = 'Maximum' + formControl.getError('maxlength').requiredLength + ' numbers allowed';
