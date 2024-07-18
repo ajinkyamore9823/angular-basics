@@ -115,10 +115,10 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.initializeViewAndData();
+        this.getQuickLinks();
+        this.getAlertData();
       }
     });
-    this.getQuickLinks();
-    this.getAlertData();
     this.dialog.afterOpened.subscribe(() => {      
       document.body.classList.add('popup-open');    
     });     
@@ -483,7 +483,7 @@ export class CampaignDashboardComponent implements OnInit {
   
 
   getAlertData() {
-    this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
+    this.campaignDataResourceService.getCampaignalertsUsingGET(this.selectedCustomerId).subscribe(
       (resp) => {
         this.alertsData = resp.map(alert => ({
           ...alert,
