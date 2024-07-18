@@ -1651,6 +1651,29 @@
         "ACCESS_DENIED": "Accès refusé",
         "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur",
         "UPDATE_VEHICLE_FAILED_DUE_TO": "Échec de la mise à jour du véhicule en raison de \"{{errorDetail}} \""
+      },
+      "VEHICLE_COMPONENT_LIST": {
+        "VEHICLE_MONITORING": "Surveillance des véhicules",
+        "BREADCRUMB": "Tableau de bord >> Statut >> Liste des composants",
+        "COMPONENTS_LIST": "Liste des composants",
+        "DOWNLOAD": "Télécharger",
+        "SORT_BY": "Trier par",
+        "CRITICAL": "Critique",
+        "BELOW": "Ci-dessous",
+        "BAD": "Mauvaise",
+        "OK": "D'ACCORD",
+        "GOOD": "Bien",
+        "ABOVE": "Au-dessus de",
+        "ALPHABETICAL_ORDER": "Ordre alphabétique",
+        "RUL_LOW": "% RUL Faible à élevé",
+        "RUL_HIGH": "RUL % Haut à Bas",
+        "VERSION_LOW": "Version basse à haute",
+        "VERSION_HIGH": "Version haute à basse",
+        "CLEAR_FILTER": "Effacer le filtre",
+        "YOU_ARE_ABOUT": "Vous êtes sur le point de télécharger la liste RUL des composants pour",
+        "FORMAT": "Format: Excel",
+        "CANCEL_BUTTON": "ANNULER",
+        "DOWNLOAD_BUTTON": "TÉLÉCHARGER"
       }
     },
     "VEHICLE_GEOFENCE": {
