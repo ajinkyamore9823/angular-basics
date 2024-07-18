@@ -22,26 +22,26 @@ export class VehicleComponentListComponent implements OnInit {
   mainContentOptions = {
     tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_LIST'],
   };
-  sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW,this.VERSION_HIGH]; 
+  sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW, this.VERSION_HIGH];
   activeSortBy: string | null = null;
   isResetActiveForActive = false;
   components = [
-    { name: 'DC Converter', version: 'V1.0', remaining: '270K - 290K Miles Remaining', status: 'good', progress: 90 },
-    { name: 'E-Power Train', version: 'V1.0', remaining: 'Life Time', status: 'good', progress: 80 },
-    { name: 'Electric Motor', version: 'V1.0', remaining: '250K - 270K Miles Remaining', status: 'good', progress: 85 },
-    { name: 'High Voltage Battery', version: 'V3.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55 },
-    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'bad', progress: 19 },
-    { name: 'Ignition Switch', version: 'V1.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55 },
-    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K Miles Remaining', status: 'bad', progress: 20 },
-    { name: 'On Board Charger', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'good', progress: 70 },
-    { name: 'Power Inverter', version: 'V1.0', remaining: '100K - 110K Miles Remaining', status: 'good', progress: 80 },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K Miles Remaining', status: 'ok', progress: 40 },
-    { name: 'Thermal System', version: 'V1.0', remaining: '90K - 100K Miles Remaining', status: 'good', progress: 90 },
-    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K Miles Remaining', status: 'bad', progress: 15 },
-    { name: 'Traction (EV) Batteries', version: 'V2.0', remaining: '85K - 100K Miles Remaining', status: 'ok', progress: 55 },
     { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K Miles Remaining', status: 'critical', progress: 9 },
-    { name: 'Transmission Control Module (TCM)', version: 'V2.0', remaining: 'Life Time', status: 'good', progress: 85 }
-  ];
+    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K Miles Remaining', status: 'bad', progress: 15 },
+    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'bad', progress: 19 },
+    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K Miles Remaining', status: 'bad', progress: 20 },
+    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K Miles Remaining', status: 'ok', progress: 40 },
+    { name: 'High Voltage Battery', version: 'V3.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55 },
+    { name: 'Traction (EV) Batteries', version: 'V2.0', remaining: '85K - 100K Miles Remaining', status: 'ok', progress: 55 },
+    { name: 'Ignition Switch', version: 'V1.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55 },
+    { name: 'On Board Charger', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'good', progress: 70 },
+    { name: 'E-Power Train', version: 'V1.0', remaining: 'Life Time', status: 'good', progress: 80 },
+    { name: 'Power Inverter', version: 'V1.0', remaining: '100K - 110K Miles Remaining', status: 'good', progress: 80 },
+    { name: 'Electric Motor', version: 'V1.0', remaining: '250K - 270K Miles Remaining', status: 'good', progress: 85 },
+    { name: 'Transmission Control Module (TCM)', version: 'V2.0', remaining: 'Life Time', status: 'good', progress: 85 },
+    { name: 'Thermal System', version: 'V1.0', remaining: '90K - 100K Miles Remaining', status: 'good', progress: 90 },
+    { name: 'DC Converter', version: 'V1.0', remaining: '270K - 290K Miles Remaining', status: 'good', progress: 90 }
+  ]
 
   filteredComponents = [...this.components];
   activeFilterStatus: string | null = null;
@@ -94,8 +94,8 @@ export class VehicleComponentListComponent implements OnInit {
       this.filteredComponents = [...this.components];
       this.sortData();
     }
-  }  
-  
+  }
+
 
   filterByStatus(status: string): void {
     if (this.activeFilterStatus === status) {

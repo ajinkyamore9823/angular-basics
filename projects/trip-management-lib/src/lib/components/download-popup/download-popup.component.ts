@@ -16,7 +16,7 @@ export class DownloadPopupComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onCancelClick(){
+  onCancelClick() {
     this.dialogRef.close();
-    }
+  }
 }
