@@ -1584,7 +1584,6 @@
         "OKAY": "D'accord",
         "LATITUDE": "Latitude",
         "LONGITUDE": "Longitude"
-  
       },
       "TRIPS": {
         "MODEL": "Modèle",
@@ -2575,6 +2574,61 @@
     "VIEW_ALL":"Voir tout",
     "RESET":"Réinitialiser",
     "SEARCH":"Rechercher"
+  },
+  "CERTIFICATE_MANAGEMENT": {
+    "ROOT_CERTIFICATE": {
+      "ROOT_CERTIFICATE": "Certificat Racine",
+      "ROOT_CERTIFICATE_NAME": "Nom du Certificat Racine",
+      "ENTER_ROOT_CERTIFICATE_NAME": "Entrez le Nom du Certificat Racine",
+      "ORGANIZATION_NAME": "Nom de l'Organisation",
+      "ENTER_ORGANIZATION_NAME": "Entrez le Nom de l'Organisation",
+      "VALIDITY_IN_YEARS": "Validité (en années)",
+      "DAYS": "jours",
+      "COUNTRY": "Pays",
+      "SELECT_A_COUNTRY": "Sélectionnez un Pays",
+      "NO_COUNTRY_FOUND": "Pays non trouvé",
+      "STATE": "État",
+      "SELECT_A_STATE": "Sélectionnez un État",
+      "NO_STATE_FOUND": "État non trouvé",
+      "LOCALITY": "Localité",
+      "SELECT_A_LOCALITY": "Sélectionnez une Localité",
+      "NO_LOCALITY_FOUND": "Localité non trouvée",
+      "ROOT_CA_PREFIX": "Préfixe du CA Racine",
+      "ENTER_ROOT_CA_PREFIX": "Entrez le Préfixe du CA Racine",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Racine",
+      "GENERATE": "Générer"
+    },
+    "INTERMEDIATE_CERTIFICATE": {
+      "INTERMEDIATE_CERTIFICATE": "Certificat Intermédiaire",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Intermédiaire",
+      "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
+      "INTERMEDIATE_CERTIFICATE_NAME": "Nom du Certificat Intermédiaire",
+      "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Entrez le Nom du Certificat Intermédiaire",
+      "INTERMEDIATE_CA_PREFIX": "Préfixe du CA Intermédiaire",
+      "ENTER_INTERMEDIATE_CA_PREFIX": "Entrez le Préfixe du CA Intermédiaire"
+    },
+    "LEAF_CERTIFICATE": {
+      "LEAF_CERTIFICATE": "Certificat de Feuille",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat de Feuille",
+      "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
+      "SELECT_INTERMEDIATE_CERTIFICATE": "Sélectionner Certificat Intermédiaire",
+      "LEAF_CERTIFICATE_NAME": "Nom du Certificat de Feuille",
+      "ENTER_LEAF_CERTIFICATE_NAME": "Entrez le Nom du Certificat de Feuille",
+      "LEAF_CA_PREFIX": "Préfixe du CA de Feuille",
+      "ENTER_LEAF_CA_PREFIX": "Entrez le Préfixe du CA de Feuille"
+    },
+    "DOWNLOAD_CERTIFICATE": {
+      "DOWNLOAD_CERTIFICATE": "Télécharger Certificat",
+      "GET_CERTIFICATE": "Obtenir Certificat",
+      "CERTIFICATE_TYPE": "Type de Certificat",
+      "CERTIFICATE_NAME": "Nom du Certificat",
+      "DOWNLOAD": "Télécharger"
+    },
+    "GENERATE_CERTIFICATE": "Générer Certificat",
+    "CERTIFICATE_INFO_MSG_1": "La valeur ne doit pas être vide.",
+    "CERTIFICATE_INFO_MSG_2": "La valeur doit comporter entre 3 et 64 caractères de longueur.",
+    "CERTIFICATE_INFO_MSG_3": "Le nom du certificat ne peut contenir que des caractères alphanumériques et des tirets.",
+    "CERTIFICATE_INFO_MSG_4": "Remarque : La valeur que vous fournissez peut être copiée globalement pour exécuter le service. La valeur fournie ne doit pas inclure d'informations personnellement identifiables ou sensibles."
   },
   "COMMON": {
     "SELECTED": "Sélectionné",

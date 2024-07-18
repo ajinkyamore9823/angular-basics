@@ -2,9 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SuccessPopup } from './success-popup.component';
 
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ErrorHandlingService, IntercomService, SnackBarService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, SnackBarService } from 'common-lib';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { of } from 'rxjs';
 import { InjectionToken } from '@angular/core';
@@ -12,9 +12,8 @@ import { InjectionToken } from '@angular/core';
 describe('SuccessPopup', () => {
   let component: SuccessPopup;
   let fixture: ComponentFixture<SuccessPopup>;
-  let dialogRef: MatDialogRef<any>;
-  const dialogSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
-  const MAT_DIALOG_DATA = new InjectionToken<any>('MAT_DIALOG_DATA');
+  let dialogRef: MatDialogRef<SuccessPopup>;
+  let dialog: MatDialog;
 
   beforeEach(async () => {
     const errorHandlingServiceStub = () => ({
@@ -24,20 +23,23 @@ describe('SuccessPopup', () => {
       declarations: [ SuccessPopup ],
       providers: [
         MatSnackBar,SnackBarService,OverlayModule,
-        { provide: MatDialogRef, useValue: {} },
-        { provide: MAT_DIALOG_DATA, useValue: {  } },
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        {
-        provide: MatDialog, useValue: dialogRef 
-      }
+        { provide: MatDialogRef, useValue: {} },
+        { provide: MatDialog, useValue: {} }, 
+        { provide: MAT_DIALOG_DATA, useValue: {
+          closable : true,
+          title:'abc',
+          message:'abc'
+        } }
     ]
     })
     .compileComponents();
-    dialogRef = TestBed.inject(MatDialogRef);
   });
 
   beforeEach(() => {
+    dialogRef = TestBed.inject(MatDialogRef);
+    dialog = TestBed.inject(MatDialog);
     fixture = TestBed.createComponent(SuccessPopup);
     component = fixture.componentInstance;
     fixture.detectChanges();

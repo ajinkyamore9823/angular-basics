@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -43,6 +44,7 @@ export class RootCertificateComponent implements OnInit {
     private intercom: IntercomService,
     private dialog: MatDialog,
     private spinnerService: NgxSpinnerService,
+    private translateService : TranslateService
 
   ) { }
 
@@ -61,13 +63,16 @@ export class RootCertificateComponent implements OnInit {
   }
 
   createForm() {
+
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+
     this.dataUploadForm = this.formBuilder.group({
       rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       year: [1],
-      days: ['365 days'],
+      days: [`365 ${daysStr}`],
       countryName: ['', [Validators.required]],
       stateName: [''],
       cityName: [''],
@@ -105,7 +110,8 @@ export class RootCertificateComponent implements OnInit {
 
   updateDays(years: number) {
     const days = years * 365;
-    this.dataUploadForm.get('days').setValue(`${days} days`);
+    const daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+    this.dataUploadForm.get('days').setValue(`${days} ${daysStr}`);
   }
 
   getCountries() {
@@ -231,11 +237,13 @@ export class RootCertificateComponent implements OnInit {
   }
 
   resetFormValues(){
+    
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: '365 days',
+      days: `365 ${daysStr}`,
       prefixName:''
     });
     this.states = [];

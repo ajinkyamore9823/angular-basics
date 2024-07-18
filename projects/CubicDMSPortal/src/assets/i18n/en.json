@@ -134,7 +134,7 @@
       "DELETION_SUCCESS": "Role successfully deleted",
       "FAILED_TO_DELETE_ROLE": "Failed to delete role: {{roleName}}",
       "ASSOCIATED_USERS": " as it is associated with {{count}} {{userText}}",
-      "ROLE" : "Role"
+      "ROLE": "Role"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -216,9 +216,9 @@
         "INVALID_FILE_MESSAGE": "Please select a valid text/csv file that contains valid  device status code details.",
         "SEARCH_FILE": "Search File",
         "FILE_NAME": "FILE NAME",
-        "DATE_&_TIME":"date & time",
-        "UPLOADED_BY":"uploaded by",
-        "DOWNLOAD":"download",
+        "DATE_&_TIME": "date & time",
+        "UPLOADED_BY": "uploaded by",
+        "DOWNLOAD": "download",
         "TARGET_TYPE": "Target Type",
         "COMMAND": "Command",
         "DESCRIPTION": "Description",
@@ -398,7 +398,7 @@
         "COMMAND_SENT_MESSAGE": "Command sent to all the devices of device group",
         "COMMAND_FAILED": "Failed to send command",
         "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group",
-        "REDIRECT_TO_DEVICE_MONITORING":"Redirect to Device Monitoring"
+        "REDIRECT_TO_DEVICE_MONITORING": "Redirect to Device Monitoring"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "New Group",
@@ -582,7 +582,7 @@
         "COMMAND_PARAMETERS": "Command Parameters",
         "SEND": "Send",
         "CANCEL_BUTTON": "Cancel",
-        "EXECUTE_COMMAND":"Execute Command",
+        "EXECUTE_COMMAND": "Execute Command",
         "RESOLUTION_LIST": "Resolution List",
         "PLEASE_VISIT": "Please visit service center",
         "VALIDATION_ERROR": "Validation Error",
@@ -593,8 +593,7 @@
         "COMMAND_SENT_SUCCESS": "Command sent successfully",
         "DEVICE_ACCEPTED_COMMAND": "The device has accepted the command for",
         "COMMAND_FAILED": "Failed to send command",
-        "DEVICE_FAILED_COMMAND": "The device has failed to send the command for",
-        "FETCH":"FETCH"
+        "DEVICE_FAILED_COMMAND": "The device has failed to send the command for"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Device Properties",
@@ -1207,8 +1206,7 @@
       "FILE_NAME": "File Name",
       "UPLOADED_BY": "Uploaded By",
       "UPLOADED_ON": "Uploaded On",
-      "SERIAL_NO":"Serial No"
-
+      "SERIAL_NO": "Serial No"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Customer Name",
@@ -1583,8 +1581,8 @@
         "PARTS_AVAILABLE": "Parts available",
         "REPAIR_CONFIRMED": "Repair Order 1017 Confirmed",
         "OKAY": "Okay",
-        "LATITUDE":"Latitude",
-        "LONGITUDE":"Longitude"
+        "LATITUDE": "Latitude",
+        "LONGITUDE": "Longitude"
       },
       "TRIPS": {
         "MODEL": "Model",
@@ -2385,7 +2383,7 @@
       "DATA_SCIENCE": "Data Science",
       "DATA_MANAGEMENT": "Data Management",
       "UPLOAD_DATA": "Upload Data",
-      "EDIT_DATA":"Edit Data",
+      "EDIT_DATA": "Edit Data",
       "EXPLORATORY_DATA_ANALYSIS": "Exploratory Data Analysis",
       "MODEL_TRAINING": "Model Training",
       "PREDICTIONS": "Predictions",
@@ -2496,12 +2494,12 @@
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Low",
       "HEALTHY": "Healthy",
-      "SOH":"SOH",
-      "CRITICAL":"CRITICAL",
+      "SOH": "SOH",
+      "CRITICAL": "CRITICAL",
       "VEHICLE_ID": "Vehicle ID",
       "BATTERY_HEALTH": "Battery Health",
       "FLEET_INSIGHT_BATTERY_TITLE": "Fleet Insights - Battery",
-      "BREADCRUMB":"Data Science > Fleet Insights - Battery"
+      "BREADCRUMB": "Data Science > Fleet Insights - Battery"
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
@@ -2575,6 +2573,61 @@
       "VIEW_ALL":"View All",
       "RESET":"Reset",
       "SEARCH":"Search"
+  },
+  "CERTIFICATE_MANAGEMENT": {
+    "ROOT_CERTIFICATE": {
+      "ROOT_CERTIFICATE": "Root Certificate",
+      "ROOT_CERTIFICATE_NAME": "Root Certificate Name",
+      "ENTER_ROOT_CERTIFICATE_NAME": "Enter Root Certificate Name",
+      "ORGANIZATION_NAME": "Organization Name",
+      "ENTER_ORGANIZATION_NAME": "Enter Organization Name",
+      "VALIDITY_IN_YEARS": "Validity (in years)",
+      "DAYS": "days",
+      "COUNTRY": "Country",
+      "SELECT_A_COUNTRY": "Select a Country",
+      "NO_COUNTRY_FOUND": "No Country Found",
+      "STATE": "State",
+      "SELECT_A_STATE": "Select a State",
+      "NO_STATE_FOUND": "No State Found",
+      "LOCALITY": "Locality",
+      "SELECT_A_LOCALITY": "Select a Locality",
+      "NO_LOCALITY_FOUND": "No Locality Found",
+      "ROOT_CA_PREFIX": "Root CA Prefix",
+      "ENTER_ROOT_CA_PREFIX": "Enter Root CA Prefix",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Generate Certificate > Root Certificate",
+      "GENERATE": "Generate"
+    },
+    "INTERMEDIATE_CERTIFICATE": {
+      "INTERMEDIATE_CERTIFICATE": "Intermediate Certificate",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generate Certificate > Intermediate Certificate",
+      "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
+      "INTERMEDIATE_CERTIFICATE_NAME": "Intermediate Certificate Name",
+      "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Enter Intermediate Certificate Name",
+      "INTERMEDIATE_CA_PREFIX": "Intermediate CA Prefix",
+      "ENTER_INTERMEDIATE_CA_PREFIX": "Enter Intermediate CA Prefix"
+    },
+    "LEAF_CERTIFICATE": {
+      "LEAF_CERTIFICATE": "Leaf Certificate",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Generate Certificate > Leaf Certificate",
+      "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
+      "SELECT_INTERMEDIATE_CERTIFICATE": "Select Intermediate Certificate",
+      "LEAF_CERTIFICATE_NAME": "Leaf Certificate Name",
+      "ENTER_LEAF_CERTIFICATE_NAME": "Enter Leaf Certificate Name",
+      "LEAF_CA_PREFIX": "Leaf CA Prefix",
+      "ENTER_LEAF_CA_PREFIX": "Enter Leaf CA Prefix"
+    },
+    "DOWNLOAD_CERTIFICATE": {
+      "DOWNLOAD_CERTIFICATE": "Download Cretificate",
+      "GET_CERTIFICATE": "Get Certificate",
+      "CERTIFICATE_TYPE": "Certificate Type",
+      "CERTIFICATE_NAME": "Certificate Name",
+      "DOWNLOAD": "Download"
+    },
+    "GENERATE_CERTIFICATE": "Generate Certificate",
+    "CERTIFICATE_INFO_MSG_1": "The Value Must Not Be Empty.",
+    "CERTIFICATE_INFO_MSG_2": "The Value Must Be Between 3 to 64 Characters Long.",
+    "CERTIFICATE_INFO_MSG_3": "Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",
+    "CERTIFICATE_INFO_MSG_4": "Note: The Value You Provide May Be Copied Globally To Run The Service. The Value Provided Should Not Include Personally Identifiable Or Sensitive Information."
   },
   "COMMON": {
     "SELECTED": "Selected",
@@ -2796,69 +2849,53 @@
     "PLEASE_ENSURE_NO_SPACE":"Please ensure there are no leading or trailing spaces.",
     "MINIMUM_CHARACTERS_ALLOWED":"Minimum 3 Characters Allowed"
   },
-
-  "COLLECTION NAME":"COLLECTION NAME",
-  "DEVICE TYPE":"DEVICE TYPE",
-  "VERSION NUMBER":"VERSION NUMBER",
-  "SOFTWARE MANIFEST FILE":"SOFTWARE MANIFEST FILE",
-
-  "Target Type":"Target Type",
-  "Command":"Command",
-  "Description":"Description",
-  "Parameter Count":"Parameter Count",
-
-  "COMPONENT ID":"COMPONENT ID",
-  "DESCRIPTION":"DESCRIPTION",
-
-  "STATUS CODE":"Status Code",
-  "TYPE":"type",
-
-  "Device type":"Device type",
-  "CONFIGURATION LABEL":"Configuration label",
-
-  "HARDWARE MANIFEST FILENAME":"HARDWARE MANIFEST FILENAME",
-  "Hardware Id":"Hardware Id",
-  "Version":"Version",
-  "Serial":"Serial",
-  "Hardware Position":"Hardware Position",
-
-  "CAMPAIGN STATUS":"CAMPAIGN STATUS",
+  "COLLECTION NAME": "COLLECTION NAME",
+  "DEVICE TYPE": "DEVICE TYPE",
+  "VERSION NUMBER": "VERSION NUMBER",
+  "SOFTWARE MANIFEST FILE": "SOFTWARE MANIFEST FILE",
+  "Target Type": "Target Type",
+  "Command": "Command",
+  "Description": "Description",
+  "Parameter Count": "Parameter Count",
+  "COMPONENT ID": "COMPONENT ID",
+  "DESCRIPTION": "DESCRIPTION",
+  "STATUS CODE": "Status Code",
+  "TYPE": "type",
+  "Device type": "Device type",
+  "CONFIGURATION LABEL": "Configuration label",
+  "HARDWARE MANIFEST FILENAME": "HARDWARE MANIFEST FILENAME",
+  "Hardware Id": "Hardware Id",
+  "Version": "Version",
+  "Serial": "Serial",
+  "Hardware Position": "Hardware Position",
+  "CAMPAIGN STATUS": "CAMPAIGN STATUS",
   "SELECT": "Select",
-
   "NAME": "NAME",
-  "TARGET DEVICE TYPE":"TARGET DEVICE TYPE",
-  "CREATED BY":"CREATED BY",
+  "TARGET DEVICE TYPE": "TARGET DEVICE TYPE",
+  "CREATED BY": "CREATED BY",
   "DATE": "DATE",
-  "PRIORITY":"PRIORITY",
-  "ORCHESTRATION TYPE":"ORCHESTRATION TYPE",
-  "ACTION":"ACTION",
-
-  "BATCH NUMBER":"BATCH NUMBER",
-  "DEVICE COUNT":"DEVICE COUNT",
-  "BATCH STATUS":"BATCH STATUS",
-
-  "DEVICE ID":"DEVICE ID",
-  "UPDATE STATUS":"UPDATE STATUS",
-  "TIMESTAMP":"TIMESTAMP",
-  "FILE NAME":"FILE NAME",
-  "DOWNLOAD":"DOWNLOAD",
-
+  "PRIORITY": "PRIORITY",
+  "ORCHESTRATION TYPE": "ORCHESTRATION TYPE",
+  "ACTION": "ACTION",
+  "BATCH NUMBER": "BATCH NUMBER",
+  "DEVICE COUNT": "DEVICE COUNT",
+  "BATCH STATUS": "BATCH STATUS",
+  "DEVICE ID": "DEVICE ID",
+  "UPDATE STATUS": "UPDATE STATUS",
+  "TIMESTAMP": "TIMESTAMP",
+  "FILE NAME": "FILE NAME",
+  "DOWNLOAD": "DOWNLOAD",
   "Data Science > EV Range Prediction > Data Management": "Data Science > EV Range Prediction > Data Management",
   "Data Science > EV Range Prediction > Range Prediction": "Data Science > EV Range Prediction > Range Prediction",
-  
   "Data Science > Li-ion Battery > Data Management": "Data Science > Li-ion Battery > Data Management",
   "Data Science > Li-ion Battery > Model Training": "Data Science > Li-ion Battery > Model Training",
   "Data Science > Li-ion Battery > Predictions": "Data Science > Li-ion Battery > Predictions",
   "Data Science > Li-ion Battery > Status": "Data Science > Li-ion Battery > Status",
-
-  "Data Science > Electric Power Steering > Data Management":"Data Science > Electric Power Steering > Data Management",
-  "Data Science > Electric Power Steering > Exploratory Data Analysis":"Data Science > Electric Power Steering > Exploratory Data Analysis",
-  "Data Science > Electric Power Steering > Model Training":"Data Science > Electric Power Steering > Model Training",
-  "Data Science > Electric Power Steering > Predictions":"Data Science > Electric Power Steering > Predictions",
-  "Data Science > Electric Power Steering > Status":"Data Science > Electric Power Steering > Status",
-
-  "Data Science > Electric Power Steering > Data Management > Upload Data":"Data Science > Electric Power Steering > Data Management > Upload Data",
+  "Data Science > Electric Power Steering > Data Management": "Data Science > Electric Power Steering > Data Management",
+  "Data Science > Electric Power Steering > Exploratory Data Analysis": "Data Science > Electric Power Steering > Exploratory Data Analysis",
+  "Data Science > Electric Power Steering > Model Training": "Data Science > Electric Power Steering > Model Training",
+  "Data Science > Electric Power Steering > Predictions": "Data Science > Electric Power Steering > Predictions",
+  "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
+  "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data"
-
-
 }
