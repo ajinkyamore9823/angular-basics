@@ -46,7 +46,8 @@
       "STOP_TRACKING": "Arrêter le suivi",
       "PARAMS": "paramètres",
       "RAMAINING_LIFE": "vie restante %",
-      "VEHICLE_COUNT": "nombre de véhicules"
+      "VEHICLE_COUNT": "nombre de véhicules",
+      "NO_LINKS_AVAILABLE" : "Aucun lien disponible"
     }
   },
   "USER_MANAGEMENT": {

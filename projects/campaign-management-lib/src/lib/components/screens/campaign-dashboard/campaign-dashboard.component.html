@@ -333,64 +333,64 @@
 
 
     <div class="side-section">
-        <div class="links-container">
-          <div class="quick-label">
-            <img src="assets/img/link-icon.png" />
-            {{ 'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate }}
-          </div>
-    
-          <ng-container *ngIf="quickLinks && quickLinks.length > 0; else noQuickLinks">
-            <div *ngFor="let link of quickLinks; last as last"
-                 [class]="'link-color' + (last ? ' last-quick-link' : '')"
-                 [routerLink]="[link.pathUrl]">
-              {{ link.displayName | translate }}
-            </div>
-          </ng-container>
-    
-          <ng-template #noQuickLinks>
-            <div class="quick-msg">
-              {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_QUICK_LINKS' | translate }}
-            </div>
-          </ng-template>
+      <div class="links-container">
+        <div class="quick-label">
+          <img src="assets/img/link-icon.png" />
+          {{ 'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate }}
         </div>
-
-        <div class="links-container mt-30">
-          <div class="quick-label">
-            {{ 'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS' | translate }}
+  
+        <ng-container *ngIf="quickLinks && quickLinks.length > 0; else noQuickLinks">
+          <div *ngFor="let link of quickLinks; last as last"
+               [class]="'link-color' + (last ? ' last-quick-link' : '')"
+               [routerLink]="[link.pathUrl]">
+            {{ link.displayName | translate }}
           </div>
-    
-          <div class="alert-box" *ngIf="alertsData && alertsData.length > 0; else noAlerts">
-            <div class="alerts-container" *ngFor="let item of alertsData">
-              <div class="card-border">
-                <div class="row" [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
-                  <div class="col-md-11">
-                    <div class="alert-description">
-                      {{item?.displayMessage}}
+        </ng-container>
+  
+        <ng-template #noQuickLinks>
+          <div class="quick-msg">
+            {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_QUICK_LINKS' | translate }}
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="links-container mt-30">
+        <div class="quick-label">
+          {{ 'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS' | translate }}
+        </div>
+  
+        <div class="alert-box" *ngIf="alertsData && alertsData.length > 0; else noAlerts">
+          <div class="alerts-container" *ngFor="let item of alertsData">
+            <div class="card-border">
+              <div class="row" [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
+                <div class="col-md-11">
+                  <div class="alert-description">
+                    {{item?.displayMessage}}
+                  </div>
+                  <div class="btn-container">
+                    <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
+                    <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
+                      <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
+                      <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
                     </div>
-                    <div class="btn-container">
-                      <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
-                      <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
-                        <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
-                        <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
-                      </div>
-                      <div *ngIf="item.severity === 'HIGH'" class="action-btns">
-                        <button class="approve" (click)="onViewClick(item)">{{'CAMPAIGN_MANAGER_DASHBOARD.VIEW'|translate}}</button>
-                      </div>
+                    <div *ngIf="item.severity === 'HIGH'" class="action-btns">
+                      <button class="approve" (click)="onViewClick(item)">{{'CAMPAIGN_MANAGER_DASHBOARD.VIEW'|translate}}</button>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-    
-          <ng-template #noAlerts>
-            <div class="quick-msg">
-              {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_ALERTS' | translate }}
-            </div>
-          </ng-template>
         </div>
+  
+        <ng-template #noAlerts>
+          <div class="quick-msg">
+            {{ 'CAMPAIGN_MANAGER_DASHBOARD.NO_ALERTS' | translate }}
+          </div>
+        </ng-template>
       </div>
     </div>
+  </div>
 
 </base-layout>
 
