@@ -6,7 +6,7 @@ import {throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { fakeAsync, tick } from '@angular/core/testing';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
@@ -14,11 +14,14 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Component, OnInit} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IntercomService, MenuService, TOASTER_TYPES, ErrorHandlingService } from 'common-lib';
-import { CampaignRequestResourceService, SoftwareVersionResourceService, AccountResourceService } from 'api-lib';
+import { CampaignRequestResourceService, SoftwareVersionResourceService, AccountResourceService, CampApplyRespDTO } from 'api-lib';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
 import { HttpResponse } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync } from '@angular/core/testing';
+import { SoftwareVersion } from 'api-lib/model/softwareVersion';
+import { SoftwareVersionRespDTO } from 'api-lib/model/softwareVersionRespDTO';
+import { HttpClientModule } from '@angular/common/http';
 describe('PopupScreenComponent', () => {
   let component: PopupScreenComponent;
   let fixture: ComponentFixture<PopupScreenComponent>;
@@ -279,3 +282,142 @@ describe('PopupScreenComponent', () => {
  });
  
 });
+
+
+/*
+
+describe('PopupScreenComponent', () => {
+  let component: PopupScreenComponent;
+  let fixture: ComponentFixture<PopupScreenComponent>;
+  let mockIntercomService: jasmine.SpyObj<IntercomService>;
+  let mockSoftwareVersionResourceService: jasmine.SpyObj<SoftwareVersionResourceService>;
+  let mockDialog: jasmine.SpyObj<MatDialog>;
+  let mockDialogRef: jasmine.SpyObj<MatDialogRef<PopupScreenComponent>>;
+  let mockErrorHandlingService: jasmine.SpyObj<ErrorHandlingService>;
+  let mockRouter: jasmine.SpyObj<Router>;
+  let mockCampaignRequestResourceService: jasmine.SpyObj<CampaignRequestResourceService>;
+  let mockAccountResourceService: jasmine.SpyObj<AccountResourceService>
+
+  beforeEach(async () => {
+    mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'getPersist']);
+    mockSoftwareVersionResourceService = jasmine.createSpyObj('SoftwareVersionResourceService', ['createSoftwareVersionUsingPOST', 'enableSoftwareVersionUsingPUT']);
+    mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
+    mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['close', 'afterClosed']);
+    mockErrorHandlingService = jasmine.createSpyObj('ErrorHandlingService', ['getErrorMsgsForFields']);
+    mockRouter = jasmine.createSpyObj('Router', ['navigate']);
+    mockCampaignRequestResourceService = jasmine.createSpyObj('CampaignRequestResourceService', ['createCampaignRequestDevicesUsingPOST']);
+    mockAccountResourceService = jasmine.createSpyObj('AccountResourceService',['createNewRoleUsingPOST'])
+
+    await TestBed.configureTestingModule({
+      declarations: [PopupScreenComponent],
+      imports: [
+        MatDialogModule,
+        ReactiveFormsModule,
+        MatSnackBarModule, // Import MatSnackBarModule
+        HttpClientModule
+      ],
+      providers: [
+        { provide: IntercomService, useValue: mockIntercomService },
+        { provide: CampaignRequestResourceService, useValue: mockCampaignRequestResourceService },
+        { provide: SoftwareVersionResourceService, useValue: mockSoftwareVersionResourceService },
+        { provide: MatDialog, useValue: mockDialog },
+        { provide: MatDialogRef, useValue: mockDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: ErrorHandlingService, useValue: mockErrorHandlingService },
+        { provide: MatSnackBar, useValue: {} }, // Provide MatSnackBar
+        { provide: Router, useValue: mockRouter }, // Provide Router
+        { provide: AccountResourceService, useValue: mockAccountResourceService}
+      ]
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(PopupScreenComponent);
+    component = fixture.componentInstance;
+    component.newSWVersionForm = new FormGroup({
+      versionName: new FormControl('Test Version'),
+      versionDescription: new FormControl('Test Description')
+    });
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should call createSoftwareVersionUsingPOST and handle success response', () => {
+    const mockResponse = {
+      body: {
+        id: 1,
+        createdBy: 'user',
+        createdOn: new Date(),
+        description: 'Test Description',
+        isActive: true,
+        name: 'Test Version',
+        updatedBy: 'user',
+        updatedOn: new Date()
+      }
+    } as HttpResponse<SoftwareVersion>;
+
+    mockSoftwareVersionResourceService.createSoftwareVersionUsingPOST.and.returnValue(of(mockResponse));
+
+    component.confirmCreateSWVersion();
+
+    expect(mockSoftwareVersionResourceService.createSoftwareVersionUsingPOST).toHaveBeenCalledWith({
+      name: 'Test Version',
+      description: 'Test Description'
+    });
+    expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Success', 'Package version created successfully !', TOASTER_TYPES.SUCCESS);
+    expect(mockDialogRef.close).toHaveBeenCalledWith('SUCCESS');
+  });
+
+  it('should handle ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_DISABLED', () => {
+    const mockErrorResponse = {
+      status: 208,
+      title: 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_DISABLED'
+    };
+
+    mockSoftwareVersionResourceService.createSoftwareVersionUsingPOST.and.returnValue(of(mockErrorResponse as any));
+    const mockSuccessPopupRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+    mockDialog.open.and.returnValue(mockSuccessPopupRef);
+    mockSuccessPopupRef.afterClosed.and.returnValue(of({ data: 'success' }));
+
+    const mockEnableResponse = {
+      body: {
+        id: 1,
+        name: 'Test Version',
+        description: 'Test Description',
+        isActive: true
+      }
+    } as HttpResponse<SoftwareVersionRespDTO>;
+
+    mockSoftwareVersionResourceService.enableSoftwareVersionUsingPUT.and.returnValue(of(mockEnableResponse));
+
+    component.confirmCreateSWVersion();
+
+    expect(mockDialog.open).toHaveBeenCalled();
+    expect(mockSuccessPopupRef.afterClosed).toHaveBeenCalled();
+    expect(mockSoftwareVersionResourceService.enableSoftwareVersionUsingPUT).toHaveBeenCalledWith('Test Version');
+    expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Success', 'Package version enabled successfully !', TOASTER_TYPES.SUCCESS);
+    expect(mockDialogRef.close).toHaveBeenCalledWith('SUCCESS');
+  });
+
+  it('should handle ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_ENABLED', () => {
+    const mockErrorResponse = {
+      status: 208,
+      title: 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_ENABLED'
+    };
+
+    mockSoftwareVersionResourceService.createSoftwareVersionUsingPOST.and.returnValue(of(mockErrorResponse as any));
+
+    component.confirmCreateSWVersion();
+
+    expect(mockSoftwareVersionResourceService.createSoftwareVersionUsingPOST).toHaveBeenCalledWith({
+      name: 'Test Version',
+      description: 'Test Description'
+    });
+    expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Error', 'Package version already exist !', TOASTER_TYPES.SUCCESS);
+    expect(mockDialogRef.close).toHaveBeenCalledWith(null);
+  });
+});
+*/
