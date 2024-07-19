@@ -120,7 +120,7 @@
             [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
         </div>
         <div>
-          <app-button class="nd-button"(click)="afterSelectingMessageType({'value' : defaultMessageType})">FETCH</app-button>
+          <app-button class="nd-button"(click)="afterSelectingMessageType({'value' : defaultMessageType})">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FETCH' | translate}}</app-button>
         </div>
       </div>
       <div class="div-container">

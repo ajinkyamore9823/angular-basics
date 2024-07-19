@@ -30,6 +30,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   DOSENT_HAVE_PERMISSION = 'ROLE_MANAGEMENT.CREATE_ROLE.DOSENT_HAVE_PERMISSION';
   ROLE_EXIST = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST';
   ROLE_EXIST_DESC = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST_DESC';
+  FAILED_TO_CREATE_ROLE= 'ROLE_MANAGEMENT.CREATE_ROLE.FAILED_TO_CREATE_ROLE'
+  THERE_IS_AN_ERROR_WHILE_CREATING="ROLE_MANAGEMENT.CREATE_ROLE.THERE_IS_AN_ERROR_WHILE_CREATING"
 
   public tabs = [];
   public tab = null;
@@ -149,8 +151,8 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
             this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
             return;
           }
-          let title = "Failed to create role";
-          let desc = 'There is an error while creating role, please try again later.';
+          let title = this.translateService.instant(this.FAILED_TO_CREATE_ROLE);
+          let desc = this.translateService.instant(this.THERE_IS_AN_ERROR_WHILE_CREATING);
           if (err.status === 403) {
             title = this.translateService.instant(this.ACCESS_DENIED);
             desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);

@@ -506,7 +506,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmApprove', () => {
     it('should approve campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -529,7 +529,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmReject', () => {
     it('should reject campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -552,11 +552,11 @@ describe('CampaignDashboardComponent', () => {
 
   describe('onViewClick', () => {
     it('should navigate to software details if severity is HIGH', () => {
-      const mockItem = { severity: 'HIGH', campaignId: 1 };
+      const mockItem = { severity: 'HIGH', id: 1 };
 
       component.onViewClick(mockItem);
 
-      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.campaignId]);
+      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.id]);
     });
 
     it('should not navigate if severity is not HIGH', () => {

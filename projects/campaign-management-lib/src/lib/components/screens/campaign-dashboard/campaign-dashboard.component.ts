@@ -520,7 +520,7 @@ export class CampaignDashboardComponent implements OnInit {
     });
     this.approveConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
-      {
+      { 
         this.confirmApprove();
       }
     });
@@ -544,8 +544,8 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmApprove() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
+    if (this.selectedAlert && this.selectedAlert.id) {
+      const campaignId = [this.selectedAlert.id];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
         campaignIds: campaignId,
       };
@@ -566,8 +566,8 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmReject() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
+    if (this.selectedAlert && this.selectedAlert.id) {
+      const campaignId = [this.selectedAlert.id];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
         campaignIds: campaignId,
       };
@@ -589,7 +589,7 @@ export class CampaignDashboardComponent implements OnInit {
 
   onViewClick(item: any) {
     if (item.severity === 'HIGH') {
-      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+      this.router.navigate(['/screens/campaign-management/software-details', item.id]);
     }
   }
 

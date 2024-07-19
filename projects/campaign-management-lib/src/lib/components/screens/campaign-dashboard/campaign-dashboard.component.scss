@@ -270,6 +270,14 @@
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
   padding: 10px 25px;
 }
+.quick-msg{
+  font-family: var(--application-primary-font-regular);
+  font-size: 16px;
+  border-bottom: none;
+  padding: 10px 20px;
+  line-height: 24px;
+  font-weight: 400;
+}
 .alerts-container:last-child{
   .card-border{
   border-bottom: none !important;

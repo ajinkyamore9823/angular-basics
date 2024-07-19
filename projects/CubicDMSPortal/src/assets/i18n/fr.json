@@ -88,7 +88,8 @@
       "USER_CREATION_FAILED": "Échec de la création de l'utilisateur",
       "ATTACHING_CUSTOMERS": "Attachement des clients...",
       "SELECT_USER_ROLE": "Sélectionnez le rôle de l'utilisateur",
-      "SELECT_CUSTOMERS": "Sélectionner des clients"
+      "SELECT_CUSTOMERS": "Sélectionner des clients",
+      "ONLY_ACCEPT_NUMERIC": "N'acceptez que le '+' et 13 caractères numériques"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Prénom",
@@ -165,7 +166,9 @@
       "ACCESS_DENIED": "Accès refusé",
       "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n’a pas la permission d’effectuer l’action respective, veuillez contacter l’administrateur",
       "ROLE_EXIST": "Le nom du rôle existe déjà",
-      "ROLE_EXIST_DESC": "Le nom du rôle actuel existe déjà"
+      "ROLE_EXIST_DESC": "Le nom du rôle actuel existe déjà",
+      "THERE_IS_AN_ERROR_WHILE_CREATING": "Une erreur s'est produite lors de la création du rôle, veuillez réessayer plus tard.",
+      "FAILED_TO_CREATE_ROLE": "Échec de la création du rôle"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestion des rôles",
@@ -185,7 +188,8 @@
       "SUCCESS": "Succès",
       "ROLE_UPDATED_SUCCESS": "Rôle mis à jour avec succès !",
       "FAILED_TO_UPDATE": "Échec de la mise à jour du rôle.",
-      "FAILED_TO_UPDATE_DESC": "Il y a une erreur lors de la mise à jour du rôle, veuillez réessayer plus tard."
+      "FAILED_TO_UPDATE_DESC": "Il y a une erreur lors de la mise à jour du rôle, veuillez réessayer plus tard.",
+      "SELECT_DASHBOARD": "Sélectionnez le tableau de bord"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -572,7 +576,6 @@
         "DATE_DESCRIPTION": "Êtes-vous sûr de vouloir ajouter la date effective du package ?",
         "TO_DATE": "Jusqu'à la date :",
         "MESSAGE_TYPE": "Type de message :",
-        "FETCH": "RÉCUPÉRER",
         "CANCEL": "ANNULER",
         "SAVE": "ENREGISTRER",
         "APPLICATION_LOGS": "Journaux d'application",
@@ -594,7 +597,8 @@
         "COMMAND_SENT_SUCCESS": "Commande envoyée avec succès",
         "DEVICE_ACCEPTED_COMMAND": "L'appareil a accepté la commande pour",
         "COMMAND_FAILED": "Échec de l'envoi de la commande",
-        "DEVICE_FAILED_COMMAND": "L'appareil n'a pas réussi à envoyer la commande pour"
+        "DEVICE_FAILED_COMMAND": "L'appareil n'a pas réussi à envoyer la commande pour",
+        "FETCH": "ALLER CHERCHER"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propriétés de l'appareil",
@@ -626,7 +630,8 @@
         "REVISION_NUMBER": "NUMÉRO DE RÉVISION",
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOM DU FICHIER DES COMPOSANTS LOGICIELS",
         "VERSION_NO": "NUMÉRO DE VERSION",
-        "DDVERSION": "VERSION DD"
+        "DDVERSION": "VERSION DD",
+        "COMPONENT_FILE_NAME": "NOM DU FICHIER DU COMPOSANT"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualisation de la hiérarchie de l'appareil",
@@ -804,7 +809,16 @@
         "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
         "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment. Veuillez réessayer plus tard.",
         "MULTIPLE_SELECT_NOT_AVAILABLE": "Sélection multiple non disponible",
-        "FEATURE_COMING_SOON": "La fonctionnalité de sélection de plusieurs packages arrive bientôt."
+        "FEATURE_COMING_SOON": "La fonctionnalité de sélection de plusieurs packages arrive bientôt.",
+        "ENTER_DEVICE_COUNT": "Entrez le nombre de périphériques",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH": "Veuillez saisir le nombre d'appareils par lot.",
+        "DEVICE_COUNT_PER_BATCH_MUST": "Le nombre d'appareils par lot doit être inférieur ou égal au nombre d'appareils sélectionné.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE": "Saisir le pourcentage d'exécution par lots",
+        "ENTER_CAMPAIGN_DESCRIPTION": "Entrez la description de la campagne",
+        "ENTER_NUMBER_OF_RETRIES": "Entrez le nombre de tentatives",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS": "Veuillez patienter, nous récupérons actuellement les détails du lot de logiciels à partir du serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES": "Veuillez patienter, nous récupérons actuellement les détails des appareils de la campagne logicielle sur le serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES": "Veuillez patienter, nous récupérons actuellement les détails des lots de campagnes logicielles sur le serveur. "
       },
       "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Gestion des tables de configuration",
@@ -2515,7 +2529,7 @@
     "DEVICE_GROUP": "Groupe de Dispositifs",
     "START_DATE": "Date de Début",
     "ACTION": "Action",
-    "PAUSE": "Mettre en Pause",
+    "PAUSE": "Pause",
     "ROWS_PER_PAGE": "Lignes par page",
     "FAILED": "Échoué",
     "PENDING": "En Attente",
@@ -2560,9 +2574,12 @@
     "REJECT_CAMPAIGN": "Rejeter la Campagne",
     "APPROVAL_REQUEST": "Demande d'Approbation",
     "CAMPAIGN_APPROVE_MSG": "Vous approuvez '{{displayMessage}}', lors de l'approbation, elle sera ajoutée à la Liste des Campagnes Actives.",
-    "CAMPAIGN_REJECT_MSG": "Vous rejetez '{{displayMessage}}', lors du rejet, elle sera supprimée des Alertes et Notifications."
-}
-,
+    "CAMPAIGN_REJECT_MSG": "Vous rejetez '{{displayMessage}}', lors du rejet, elle sera supprimée des Alertes et Notifications.",
+    "NO_QUICK_LINKS": "Aucun lien rapide disponible",
+    "NO_ALERTS": "Aucune alerte et notification disponible",
+    "RESET": "Réinitialiser",
+    "SEARCH": "Rechercher"
+  },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
       "ROOT_CERTIFICATE": "Certificat Racine",
@@ -2810,13 +2827,14 @@
     "ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques et les caractères spéciaux (point, trait d'union) et le soulignement sont autorisés",
     "MUST_START_END_WITH_ALPHANUMERIC_NUMBERS": "Doit commencer et se terminer par des chiffres alphanumériques",
     "MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH": "Doit commencer et se terminer par alphanumérique. Contient espace, point, tiret et esperluette",
-    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques, l'espace, le point, le tiret, le trait de soulignement et l'esperluette sont autorisés",
+    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Les caractères alphanumériques, espace, point, trait d'union, trait de soulignement et esperluette ne sont pas autorisés.",
     "ONLY_LETTERS_ARE_ALLOWED": "uniquement des lettres sont autorisées",
     "MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED": "Doit commencer et se terminer par des alphabets, l'espace est autorisé",
     "MUST_BE_BETWEEN": "Doit être entre",
     "AND": "et",
     "CHARACTERS": "caractères",
     "MINIMUM": "Minimum",
+    "MAXIMUM_CHARACTERS_ALLOWED": "Nombre maximum 30 de caractères autorisés",
     "NUMBERS_REQUIRED": "chiffres requis",
     "CHARACTERS_REQUIRED": "caractères requis",
     "MAXIMUM": "Maximum",
