@@ -55,7 +55,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MyPackageLibModule } from 'my-package-lib';
+import { MyPackageLibModule } from 'projects/my-package-lib/src/projects';
 
 
 @NgModule({

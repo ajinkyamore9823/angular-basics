@@ -5,7 +5,6 @@ import { PaginationComponent } from '../pagination/pagination.component';
 import { IntercomService } from '../services/intercom.service';
 import * as Atlas from 'azure-maps-control';
 import { Router } from '@angular/router';
-import { ShowHideDirective } from '@angular/flex-layout';
 import { Subscription } from 'rxjs';
 @Component({
   selector: 'listing-sidebar',

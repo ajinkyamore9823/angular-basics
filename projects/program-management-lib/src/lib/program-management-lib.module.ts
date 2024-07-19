@@ -73,7 +73,7 @@ import { UploadSuccessComponent } from './components/popups/upload-success/uploa
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,

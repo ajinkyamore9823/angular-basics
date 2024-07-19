@@ -58,7 +58,7 @@ import { CommonLibModule } from 'common-lib';
     MatPaginatorModule,
     MatSnackBarModule,
     HttpClientModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     ChargingSessionsRoutingModule,
     CommonLibModule
   ],
@@ -66,7 +66,7 @@ import { CommonLibModule } from 'common-lib';
     ChargingSessionsLibComponent,
     ChargingSessionsComponent,
     GraphComponent,
-    FlexLayoutModule,
+    // FlexLayoutModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

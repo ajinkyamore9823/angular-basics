@@ -66,7 +66,7 @@ export function apiConfigFactory(): Configuration {
     SharedMaterialLibModule,
     AuthScreensModule,
     HttpClientModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
     MatTableModule,
