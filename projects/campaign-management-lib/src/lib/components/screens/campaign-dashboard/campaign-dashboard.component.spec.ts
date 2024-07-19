@@ -552,11 +552,11 @@ describe('CampaignDashboardComponent', () => {
 
   describe('onViewClick', () => {
     it('should navigate to software details if severity is HIGH', () => {
-      const mockItem = { severity: 'HIGH', campaignId: 1 };
+      const mockItem = { severity: 'HIGH', id: 1 };
 
       component.onViewClick(mockItem);
 
-      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.campaignId]);
+      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.id]);
     });
 
     it('should not navigate if severity is not HIGH', () => {
