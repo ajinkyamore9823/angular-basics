@@ -805,7 +805,16 @@
         "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
         "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment. Veuillez réessayer plus tard.",
         "MULTIPLE_SELECT_NOT_AVAILABLE": "Sélection multiple non disponible",
-        "FEATURE_COMING_SOON": "La fonctionnalité de sélection de plusieurs packages arrive bientôt."
+        "FEATURE_COMING_SOON": "La fonctionnalité de sélection de plusieurs packages arrive bientôt.",
+        "ENTER_DEVICE_COUNT":"Entrez le nombre de périphériques",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Veuillez saisir le nombre d'appareils par lot.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"Le nombre d'appareils par lot doit être inférieur ou égal au nombre d'appareils sélectionné.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Saisir le pourcentage d'exécution par lots",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Entrez la description de la campagne",
+        "ENTER_NUMBER_OF_RETRIES":"Entrez le nombre de tentatives",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Veuillez patienter, nous récupérons actuellement les détails du lot de logiciels à partir du serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Veuillez patienter, nous récupérons actuellement les détails des appareils de la campagne logicielle sur le serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Veuillez patienter, nous récupérons actuellement les détails des lots de campagnes logicielles sur le serveur. "
       },
       "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Gestion des tables de configuration",

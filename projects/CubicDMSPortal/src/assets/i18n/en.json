@@ -805,7 +805,16 @@
         "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
         "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at the moment. Please try again later.",
         "MULTIPLE_SELECT_NOT_AVAILABLE": "Multiple selection not available",
-        "FEATURE_COMING_SOON": "Multiple package selection feature is coming soon.."
+        "FEATURE_COMING_SOON": "Multiple package selection feature is coming soon..",
+        "ENTER_DEVICE_COUNT":"Enter Device Count",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Please enter Device Count Per Batch.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"Device count per batch must be less than or equal to selected device count.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Enter Batch Execution Percentage",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Enter Campaign Description",
+        "ENTER_NUMBER_OF_RETRIES":"Enter Number of Retries",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Please wait, currently fetching software batch details from server.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Please wait, currently fetching software campaign devices details from the server.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Please wait, currently fetching software campaign batches details from the server. "
       },
       "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Configuration Tables Management",

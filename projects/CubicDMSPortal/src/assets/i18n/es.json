@@ -753,7 +753,16 @@
         "CONFIGURATION_TABLES": "Tablas de Configuración",
         "CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS": "Detalles de los Componentes del Paquete de Tablas de Configuración",
         "PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER": "Espere. Actualmente se están Obteniendo los Detalles de la Campaña de Configuración del Servidor.",
-        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco"
+        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco",
+        "ENTER_DEVICE_COUNT":"Ingrese el recuento de dispositivos",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Ingrese el número de dispositivos por lote.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"El recuento de dispositivos por lote debe ser menor o igual al recuento de dispositivos seleccionados.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Ingrese el porcentaje de ejecución del lote",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Ingrese la descripción de la campaña",
+        "ENTER_NUMBER_OF_RETRIES":"Ingrese el número de reintentos",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Espere, actualmente se están obteniendo detalles del lote de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Espere, actualmente se están obteniendo detalles de los dispositivos de la campaña de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Espere, actualmente se están obteniendo detalles de los lotes de campañas de software del servidor. "
       },
       "CONFIG_TABLE_DETAILS": {
         "VALIDATION_ERROR": "Error de validacion",

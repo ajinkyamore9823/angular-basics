@@ -64,7 +64,7 @@
                     </mat-table>
                     </div>
                     <h3 *ngIf="loadingData" class="p-1 px-5 al-c">
-                      Please wait, currently fetching software campaign devices details from the server.
+                      {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES' | translate}}
                     </h3>
                   </div>
                 </div>
@@ -80,7 +80,7 @@
             <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
           </table>
           <h3 *ngIf="loadingDataa" class="p-1 px-5 h3-f">
-            Please wait, currently fetching software campaign batches details from the server.
+            {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES' | translate}}
           </h3>
          
        

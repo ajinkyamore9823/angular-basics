@@ -89,8 +89,8 @@ export class ErrorHandlingService {
 
     returnValue.hasError = true;
     const pattern = formControl.getError('pattern');
-    if (formControl.hasError('required')) {
-      returnValue.getErrorMsg = 'COMMON.CANNOT_BE_LEFT_BLANK';
+      if (formControl.hasError('required')) {
+      returnValue.getErrorMsg = this.translateService.instant('COMMON.CANNOT_BE_LEFT_BLANK');
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
       returnValue.getErrorMsg = 'Must be between ' + formControl.getError('minlength').requiredLength + ' and ' +
         formControl.getError('maxlength').requiredLength + ' characters';
