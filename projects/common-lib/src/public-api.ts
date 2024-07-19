@@ -114,5 +114,6 @@ export * from './lib/services/user-permission.service';
 export * from './lib/directives/directives.module';
 export * from './lib/directives/has-permission.directive';
 export * from './lib/kpit-component/guards/check-permission.guard';
+export * from './lib/kpit-component/guards/roleAuthority.guard';
 export * from './lib/popups/success-popup/success-popup.component';
 export * from './lib/popups/error-popup/error-popup.component';

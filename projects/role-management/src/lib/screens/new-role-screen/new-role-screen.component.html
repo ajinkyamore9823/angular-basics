@@ -24,11 +24,11 @@
 
           <div class="col-md-6 form-padding dashboard-drop-down-class">
             <label for="selectedDashboardForm" class="new-role-text-2 font-14">
-              Select Dashboard <span class="astriks-color">*</span>
+              {{ 'ROLE_MANAGEMENT.EDIT_ROLE.SELECT_DASHBOARD' | translate }} <span class="astriks-color">*</span>
             </label>
             <mat-form-field class="filter-dropdown-form-field role-based-dashboard-dropdown" [floatLabel]="'never'"
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError}">
-              <mat-label class="material-select-placeholder">Select Dashboard</mat-label>
+              <mat-label class="material-select-placeholder">{{ 'ROLE_MANAGEMENT.EDIT_ROLE.SELECT_DASHBOARD' | translate }}</mat-label>
               <mat-select [disableOptionCentering]="true" formControlName="selectedDashboardForm"
                 id="selectedDashboardForm" (selectionChange)="onDashboardSelect($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #singleSelect>
@@ -50,7 +50,7 @@
             <small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
               {{
-              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
+              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg | translate}}
             </small>
             &nbsp;
           </div>

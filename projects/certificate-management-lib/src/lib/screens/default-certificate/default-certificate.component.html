@@ -2,7 +2,7 @@
 <div class="outer-container">
     <form [formGroup]="defaultCertForm" (ngSubmit)="saveCertificate()" class="upload-form">
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Select Root Certificate </label>
+                  <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.SELECT_ROOT_CERTIFICATE' | translate}} </label>
                       <app-dropdown #elRootDrop id="protocolId" class="protocol-dropdown"
                       [options]="rootCertificateOption" [key]=""
                       (afterSelected)="afterSelectingRootCert($event)"
@@ -11,7 +11,7 @@
                
                 </div>
                   <div class="kamp-input-box m-24">
-                    <label class="kamp-input-label">Select Intermediate Certificate </label>
+                    <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.SELECT_INTERMEDIATE_CERTIFICATE' | translate}} </label>
                         <app-dropdown #elInterDrop id="protocolId" class="protocol-dropdown"
                         [options]="intermediateCertificateOption" [key]=""
                         (afterSelected)="afterSelectingIntrCert($event)" [label]="intermediateValue"
@@ -20,29 +20,29 @@
                   </div>
 
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Leaf Certificate Name </label>
-                  <input placeholder="Enter Leaf Certificate Name" class="form-control shadow-none kamp-input" formControlName="defaultCertificateName"
+                  <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.LEAF_CERTIFICATE_NAME' | translate}} </label>
+                  <input [placeholder]="'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.ENTER_LEAF_CERTIFICATE_NAME' | translate" class="form-control shadow-none kamp-input" formControlName="defaultCertificateName"
                   type="text" autocomplete="off"
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg}}
+                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg |translate}}
                   </small>
             </div>
                 <div class="kamp-input-box m-24">
-                  <label class="kamp-input-label">Leaf CA Prefix </label>
-                  <input placeholder="Enter Leaf CA Prefix" class="form-control shadow-none kamp-input" formControlName="defaultCA"
+                  <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.LEAF_CA_PREFIX' | translate}} </label>
+                  <input [placeholder]="'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.ENTER_LEAF_CA_PREFIX' | translate" class="form-control shadow-none kamp-input" formControlName="defaultCA"
                   type="text" autocomplete="off"
                   [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
                   <small class="input-error-msg"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
-                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg}}
+                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg |translate}}
                   </small>
                 </div>
 
          
               <button class="kamp-primary-button" [disabled]="!defaultCertForm.valid">
-                  Generate
+                {{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.GENERATE' | translate}}
               </button>
     </form>
   </div>

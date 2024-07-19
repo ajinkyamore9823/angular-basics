@@ -46,7 +46,8 @@
       "STOP_TRACKING": "Detener Seguimiento",
       "PARAMS": "parámetros",
       "RAMAINING_LIFE": "vida restante %",
-      "VEHICLE_COUNT": "cantidad de vehículos"
+      "VEHICLE_COUNT": "cantidad de vehículos",
+      "NO_LINKS_AVAILABLE" : "No hay enlaces disponibles"
     }
   },
   "USER_MANAGEMENT": {
@@ -83,7 +84,9 @@
       "USER_CREATION_FAILED": "Error al crear usuario",
       "ATTACHING_CUSTOMERS": "Adjuntando clientes...",
       "SELECT_USER_ROLE": "Seleccionar rol de usuario",
-      "SELECT_CUSTOMERS": "Seleccionar clientes"
+      "SELECT_CUSTOMERS": "Seleccionar clientes",
+      "CREATING_NEW_USER":"Création d'un nouvel utilisateur !",
+      "ONLY_ACCEPT_NUMERIC":"Sólo acepte '+' y 13 caracteres numéricos"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Nombre",
@@ -133,8 +136,7 @@
       "DELETION_SUCCESS": "Función eliminada correctamente",
       "FAILED_TO_DELETE_ROLE": "No se pudo eliminar el rol: {{roleName}}",
       "ASSOCIATED_USERS": " ya que está asociado con {{count}} {{userText}}",
-      "ROLE" : "Rol"
-
+      "ROLE": "Rol"
     },
     "CREATE_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -161,7 +163,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "ROLE_EXIST": "El nombre del rol ya existe",
-      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe"
+      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
+      "FAILED_TO_CREATE_ROLE":"No se pudo crear el rol"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -181,7 +185,8 @@
       "SUCCESS": "Éxito",
       "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
       "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
-      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde."
+      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
+      "SELECT_DASHBOARD":"Seleccionar panel"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -213,9 +218,9 @@
         "INVALID_FILE_MESSAGE": "Por favor, seleccione un archivo de texto/csv válido que contenga detalles válidos de códigos de estado del dispositivo.",
         "SEARCH_FILE": "Buscar Archivo",
         "FILE_NAME": "NOMBRE DEL ARCHIVO",
-        "DATE_&_TIME":"fecha y hora",
-        "UPLOADED_BY":"subido por",
-        "DOWNLOAD":"descargar",
+        "DATE_&_TIME": "fecha y hora",
+        "UPLOADED_BY": "subido por",
+        "DOWNLOAD": "descargar",
         "TARGET_TYPE": "Tipo de Destino",
         "COMMAND": "Comando",
         "DESCRIPTION": "Descripción",
@@ -567,7 +572,6 @@
         "DATE_DESCRIPTION": "¿Está seguro de que desea agregar la fecha efectiva del paquete?",
         "TO_DATE": "Hasta Fecha:",
         "MESSAGE_TYPE": "Tipo de Mensaje:",
-        "FETCH": "OBTENER",
         "CANCEL": "CANCELAR",
         "SAVE": "GUARDAR",
         "APPLICATION_LOGS": "Registros de Aplicación",
@@ -589,7 +593,8 @@
         "COMMAND_SENT_SUCCESS": "Comando enviado exitosamente",
         "DEVICE_ACCEPTED_COMMAND": "El dispositivo ha aceptado el comando para",
         "COMMAND_FAILED": "Error al enviar comando",
-        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para"
+        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para",
+        "FETCH":"BUSCAR"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propiedades del Dispositivo",
@@ -621,7 +626,8 @@
         "REVISION_NUMBER": "NÚMERO DE REVISIÓN",
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DE SOFTWARE",
         "VERSION_NO": "NÚMERO DE VERSIÓN",
-        "DDVERSION": "DDVERSION"
+        "DDVERSION": "DDVERSION",
+        "COMPONENT_FILE_NAME":"NOMBRE DEL ARCHIVO DEL COMPONENTE"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualización de la jerarquía del dispositivo.",
@@ -747,7 +753,16 @@
         "CONFIGURATION_TABLES": "Tablas de Configuración",
         "CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS": "Detalles de los Componentes del Paquete de Tablas de Configuración",
         "PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER": "Espere. Actualmente se están Obteniendo los Detalles de la Campaña de Configuración del Servidor.",
-        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco"
+        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco",
+        "ENTER_DEVICE_COUNT":"Ingrese el recuento de dispositivos",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Ingrese el número de dispositivos por lote.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"El recuento de dispositivos por lote debe ser menor o igual al recuento de dispositivos seleccionados.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Ingrese el porcentaje de ejecución del lote",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Ingrese la descripción de la campaña",
+        "ENTER_NUMBER_OF_RETRIES":"Ingrese el número de reintentos",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Espere, actualmente se están obteniendo detalles del lote de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Espere, actualmente se están obteniendo detalles de los dispositivos de la campaña de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Espere, actualmente se están obteniendo detalles de los lotes de campañas de software del servidor. "
       },
       "CONFIG_TABLE_DETAILS": {
         "VALIDATION_ERROR": "Error de validacion",
@@ -1033,7 +1048,6 @@
       }
     }
   },
-
   "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {
@@ -1219,7 +1233,7 @@
         "PLEASE_WAIT": "Espere por favor",
         "PACKAGE_DISABLED_PROGRESS": "¡Desactivación de la versión del paquete en progreso!",
         "SUCCESS": "Éxito",
-        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!" 
+        "PACKAGE_DISABLED_SUCCESS": "¡La versión del paquete se deshabilitó correctamente!"
       },
       "NEW_VERSION": {
         "CONFIRM_DELETION": "Confirmar eliminación de rol",
@@ -1338,8 +1352,7 @@
       "FILE_NAME": "Nombre del Archivo",
       "UPLOADED_BY": "Subido Por",
       "UPLOADED_ON": "Fecha de Subida",
-      "SERIAL_NO":"Número de Serie."
-
+      "SERIAL_NO": "Número de Serie."
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nombre del Cliente",
@@ -1713,7 +1726,9 @@
         "FRIDAY": "viernes 5 de enero",
         "PARTS_AVAILABLE": "Piezas disponibles",
         "REPAIR_CONFIRMED": "Orden de reparación 1017 confirmada",
-        "OKAY": "Bueno"
+        "OKAY": "Bueno",
+        "LATITUDE": "Latitud",
+        "LONGITUDE": "Longitud"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -2510,7 +2525,7 @@
       "DATA_SCIENCE": "Ciencia de Datos",
       "DATA_MANAGEMENT": "Gestión de Datos",
       "UPLOAD_DATA": "Subir Datos",
-      "EDIT_DATA":"Editar Datos",
+      "EDIT_DATA": "Editar Datos",
       "EXPLORATORY_DATA_ANALYSIS": "Análisis Exploratorio de Datos",
       "MODEL_TRAINING": "Entrenamiento del Modelo",
       "PREDICTIONS": "Predicciones",
@@ -2621,13 +2636,12 @@
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Bajo",
       "HEALTHY": "Saludable",
-      "SOH":"SOH",
+      "SOH": "SOH",
       "CRITICAL": "CRÍTICO",
       "VEHICLE_ID": "ID del Vehículo",
       "BATTERY_HEALTH": "Salud de la Batería",
       "FLEET_INSIGHT_BATTERY_TITLE": "Análisis de Flota - Batería",
-      "BREADCRUMB":"Ciencia de Datos > Análisis de Flota - Batería"
-
+      "BREADCRUMB": "Ciencia de Datos > Análisis de Flota - Batería"
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
@@ -2695,8 +2709,73 @@
     "SORT_BY_DATE": "Ordenar por fecha",
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
-    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles"
-},
+    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles",
+    "NO_QUICK_LINKS":"No hay enlaces rápidos disponibles",
+    "NO_ALERTS":"No hay alertas ni notificaciones disponibles",
+    "VIEW_ALL":"Ver todo",
+    "RESET":"Reiniciar",
+    "SEARCH":"Buscar"
+  },
+  "CERTIFICATE_MANAGEMENT": {
+    "ROOT_CERTIFICATE": {
+      "ROOT_CERTIFICATE": "Certificado Raíz",
+      "ROOT_CERTIFICATE_NAME": "Nombre del Certificado Raíz",
+      "ENTER_ROOT_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Raíz",
+      "ORGANIZATION_NAME": "Nombre de la Organización",
+      "ENTER_ORGANIZATION_NAME": "Ingrese el Nombre de la Organización",
+      "VALIDITY_IN_YEARS": "Validez (en años)",
+      "DAYS": "días",
+      "COUNTRY": "País",
+      "SELECT_A_COUNTRY": "Seleccione un País",
+      "NO_COUNTRY_FOUND": "País no encontrado",
+      "STATE": "Estado",
+      "SELECT_A_STATE": "Seleccione un Estado",
+      "NO_STATE_FOUND": "Estado no encontrado",
+      "LOCALITY": "Localidad",
+      "SELECT_A_LOCALITY": "Seleccione una Localidad",
+      "NO_LOCALITY_FOUND": "Localidad no encontrada",
+      "ROOT_CA_PREFIX": "Prefijo del CA Raíz",
+      "ENTER_ROOT_CA_PREFIX": "Ingrese el Prefijo del CA Raíz",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz",
+      "GENERATE": "Generar"
+    },
+    "INTERMEDIATE_CERTIFICATE": {
+      "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio",
+      "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
+      "INTERMEDIATE_CERTIFICATE_NAME": "Nombre del Certificado Intermedio",
+      "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Intermedio",
+      "INTERMEDIATE_CA_PREFIX": "Prefijo del CA Intermedio",
+      "ENTER_INTERMEDIATE_CA_PREFIX": "Ingrese el Prefijo del CA Intermedio"
+    },
+    "LEAF_CERTIFICATE": {
+      "LEAF_CERTIFICATE": "Certificado de Hoja",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado de Hoja",
+      "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
+      "SELECT_INTERMEDIATE_CERTIFICATE": "Seleccionar Certificado Intermedio",
+      "LEAF_CERTIFICATE_NAME": "Nombre del Certificado de Hoja",
+      "ENTER_LEAF_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado de Hoja",
+      "LEAF_CA_PREFIX": "Prefijo del CA de Hoja",
+      "ENTER_LEAF_CA_PREFIX": "Ingrese el Prefijo del CA de Hoja"
+    },
+    "DOWNLOAD_CERTIFICATE": {
+      "DOWNLOAD_CERTIFICATE": "Descargar Certificado",
+      "GET_CERTIFICATE": "Obtener Certificado",
+      "CERTIFICATE_TYPE": "Tipo de Certificado",
+      "CERTIFICATE_NAME": "Nombre del Certificado",
+      "DOWNLOAD": "Descargar"
+    },
+    "FAILED_TO_GENERATE_CERTIFICATE":"Failed to generate certificate",
+    "ROOT_CERTIFICATE_GENERATED":"Root Certificate generated",
+    "INTERMEDIATE_CERTIFICATE_GENERATED":"Intermediate Certificate generated",
+    "LEAF_CERTIFICATE_GENERATED":"Leaf Certificate generated",
+    "CERTIFICATE_DOWNLOADED":"Certificate Downloaded",
+    "GENERATE_CERTIFICATE": "Generar Certificado",
+    "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",
+    "CERTIFICATE_INFO_MSG_2": "El valor debe tener entre 3 y 64 caracteres de longitud.",
+    "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
+    "CERTIFICATE_INFO_MSG_4": "Nota: El valor que proporciona puede ser copiado globalmente para ejecutar el servicio. El valor proporcionado no debe incluir información personal identificable o sensible."
+  },
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SAVE": "Guardar",
@@ -2895,6 +2974,7 @@
     "CHARACTERS_REQUIRED": "caracteres requeridos",
     "MAXIMUM": "Máximo",
     "NUMBERS_ALLOWED": "números permitidos",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Máximo de 30 caracteres permitidos",
     "CHARACTERS_ALLOWED": "caracteres permitidos",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Se requieren al menos 3 caracteres",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Se requieren al menos 3 números",
@@ -2912,37 +2992,39 @@
     "SELECT_COMMAND": "Seleccionar comando",
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
-    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
-  },
+    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos",
+    "SUCCESS": "Éxito",
+    "MUST_BE_BETWEEN_TWO_NUMBERS":"Doit contenir entre {{minlength}} et {{maxlength}} caractèresers",
+    "MINIMUM_CHAR_REQUIRED":"Se requieren mínimo {{minlength}} caracteres",
+    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numéros requis",
+    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{maxlength}} numéros autorisés",
+    "MAXIMUM_CHARS_ALLOWED":"Maximum {{maxlength}} caractères autorisés",
+    "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point"
 
+  },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",
   "VERSION NUMBER": "Número de versión",
   "SOFTWARE MANIFEST FILE": "Archivo de manifiesto de software",
-
   "Target Type": "Tipo de objetivo",
   "Command": "Comando",
   "Description": "Descripción",
   "Parameter Count": "Cantidad de parámetros",
-
   "COMPONENT ID": "ID del componente",
   "DESCRIPTION": "Descripción",
-
   "STATUS CODE": "Código de estado",
   "TYPE": "Tipo",
-
   "Device type": "Tipo de dispositivo",
   "CONFIGURATION LABEL": "Etiqueta de configuración",
-
   "HARDWARE MANIFEST FILENAME": "Nombre del archivo de manifiesto de hardware",
   "Hardware Id": "ID de hardware",
   "Version": "Versión",
   "Serial": "Número de serie",
   "Hardware Position": "Posición del hardware",
-
   "CAMPAIGN STATUS": "Estado de la campaña",
   "SELECT": "Seleccionar",
-
   "NAME": "NOMBRE",
   "TARGET DEVICE TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
   "CREATED BY": "CREADO POR",
@@ -2950,36 +3032,25 @@
   "PRIORITY": "PRIORIDAD",
   "ORCHESTRATION TYPE": "TIPO DE ORQUESTACIÓN",
   "ACTION": "ACCIÓN",
-
   "BATCH NUMBER": "NÚMERO DE LOTE",
   "DEVICE COUNT": "CANTIDAD DE DISPOSITIVIVOS",
   "BATCH STATUS": "ESTADO DEL LOTE",
-
   "DEVICE ID": "ID DEL DISPOSITIVO",
   "UPDATE STATUS": "ESTADO DE ACTUALIZACIÓN",
   "TIMESTAMP": "ESTAMPILLA DE TIEMPO",
   "FILE NAME": "NOMBRE DEL ARCHIVO",
   "DOWNLOAD": "DESCARGAR",
-
   "Data Science > EV Range Prediction > Data Management": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Gestión de Datos",
   "Data Science > EV Range Prediction > Range Prediction": "Ciencia de Datos > Predicción de Rango de Vehículo Eléctrico (EV) > Predicción de Rango",
-  
   "Data Science > Li-ion Battery > Data Management": "Ciencia de Datos > Batería Li-ion > Gestión de Datos",
   "Data Science > Li-ion Battery > Model Training": "Ciencia de Datos > Batería Li-ion > Entrenamiento del Modelo",
   "Data Science > Li-ion Battery > Predictions": "Ciencia de Datos > Batería Li-ion > Predicciones",
   "Data Science > Li-ion Battery > Status": "Ciencia de Datos > Batería Li-ion > Estado",
-
   "Data Science > Electric Power Steering > Data Management": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos",
   "Data Science > Electric Power Steering > Exploratory Data Analysis": "Ciencia de Datos > Dirección Eléctrica Asistida > Análisis Exploratorio de Datos",
   "Data Science > Electric Power Steering > Model Training": "Ciencia de Datos > Dirección Eléctrica Asistida > Entrenamiento del Modelo",
   "Data Science > Electric Power Steering > Predictions": "Ciencia de Datos > Dirección Eléctrica Asistida > Predicciones",
   "Data Science > Electric Power Steering > Status": "Ciencia de Datos > Dirección Eléctrica Asistida > Estado",
-
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Subir Datos",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Editar Datos"
-
-
-
-
-
 }

@@ -103,6 +103,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.authService.authTokens = {};
         this.localStorageService.removeItem('authTokens');
         this.localStorageService.removeItem('userData');
+        this.localStorageService.clearStorage();
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -129,6 +130,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.authService.authTokens = {};
       this.localStorageService.removeItem('authTokens');
       this.localStorageService.removeItem('userData');
+      this.localStorageService.clearStorage();
       return throwError(error);
     }
   }
