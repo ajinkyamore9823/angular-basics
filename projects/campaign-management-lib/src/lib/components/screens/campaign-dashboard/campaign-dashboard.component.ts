@@ -576,7 +576,7 @@ export class CampaignDashboardComponent implements OnInit {
 
   onViewClick(item: any) {
     if (item.severity === 'HIGH') {
-      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+      this.router.navigate(['/screens/campaign-management/software-details', item.id]);
     }
   }
 
