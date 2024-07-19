@@ -506,7 +506,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmApprove', () => {
     it('should approve campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -529,7 +529,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmReject', () => {
     it('should reject campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
