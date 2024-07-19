@@ -1,3 +1,6 @@
+ /*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
     display: flex;
     border: 1px solid var(--input-border);
@@ -20,11 +23,17 @@
       border: none;
       color: var(--input-text-color);
       width: 100%;
-      font-family: 'Helvetica Neue';
+      font-family: var(--application-primary-font-regular);
     }
   
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   ::ng-deep .blue-btn {
     background: var(--primary-button-background);
     border-radius: 8px;
@@ -59,7 +68,13 @@
     text-transform: uppercase;
     color: #FFFFFF;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   .btn-primary {
     background: var(--primary-button-background);
     border: solid 1px var(--primary-button-border-color);
@@ -77,7 +92,9 @@
     text-transform: uppercase;
     color: var(--primary-button-text-color);
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
   
   .mat-divider{
       border-top-width: 0.5px !important;

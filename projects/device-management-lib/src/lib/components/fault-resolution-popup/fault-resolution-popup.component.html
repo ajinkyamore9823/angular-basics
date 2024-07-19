@@ -1,7 +1,7 @@
 <div mat-dialog-content class="resolution-popup-class">
     <div *ngIf="data?.length">
         <div class="popup-heading">
-            <h2>Resolution List</h2>
+            <h2>{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.RESOLUTION_LIST' | translate }}</h2>
         </div>
 
         <div *ngFor="let item of data;let ind = index">
@@ -11,7 +11,7 @@
         </div>
     </div>
     <div class="resolution-list" *ngIf="!data?.length">
-        Please visit service center
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.PLEASE_VISIT' | translate }}
     </div>
 
 </div>

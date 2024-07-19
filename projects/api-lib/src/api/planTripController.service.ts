@@ -40,12 +40,14 @@ import { DeletePlanTripsResponseDTO } from '../model/deletePlanTripsResponseDTO'
 @Injectable()
 export class PlanTripControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/tracking';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
-        
+        if (basePath) {
+            this.basePath = basePath + 'tracking';
+        }
         if (configuration) {
             this.configuration = configuration;
         }

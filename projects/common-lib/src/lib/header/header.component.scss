@@ -32,7 +32,7 @@
 
   .platform-name {
     border-left: 1px solid #979797;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
   }
 
   .cus-name-div {
@@ -55,7 +55,7 @@
   .logout-btn {
     background-color: #202e38;
     color: white;
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
   }
 }
 
@@ -80,4 +80,64 @@
 
 ::ng-deep .mat-menu-panel {
   box-shadow: none !important;
+}
+
+::ng-deep .language-filter-box-menu{
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 8px !important;
+  position: relative;
+  top: 12px;
+  // left: -10px;
+
+  .mat-menu-content:not(:empty) {
+    border: 0;
+    padding: 0;
+  }
+
+  .mat-menu-item:last-child {
+    border-bottom: 1px solid #6D6E7066;
+    border-radius: 0;
+  }
+
+  .selected-item {
+    background-color: #2F404C !important;
+  }
+
+  .text-span {
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+  }
+
+  .select-icon-span {
+    width: 20px;
+  }
+
+  .filter-menu-item {
+    display: flex;
+    column-gap: 10px;
+    border-bottom: 1px solid #6D6E7066;
+    background-color: #202E38 !important;
+    color: #fff !important;
+  }
+}
+
+// ::ng-deep .language-filter-box-menu .selected-item {
+//   background-color: #2F404C !important;
+// }
+
+.disp-none {
+  display: none;
+}
+
+.selection-check {
+  display: inline-block !important;
+}
+
+.panel-checkbox{
+  width: 18px;
+  height: 12px;
+}
+
+.selected-row{
+  background-color: #2F404C !important;
 }

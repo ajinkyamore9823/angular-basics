@@ -1,7 +1,7 @@
 <div class="roles-select-wrapper popup-outer-container">
     <div class="roles-select-header">
       <div>
-        <label class="popup-label">Remove Property</label>
+        <label class="popup-label">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE_PROPERTY' | translate }}</label>
       </div>
       <!-- <div>
         <div class="x-icon-wrapper" (click)="onClose()">
@@ -17,15 +17,15 @@
       <!-- <mat-radio-group [(ngModel)]="radioOptions" aria-label="Select an option">
         <mat-radio-button *ngFor="let r of roles" [value]="r">{{r.name}}</mat-radio-button>
       </mat-radio-group> -->
-      <div class="confirmation-text">Are you sure you want to remove this property?</div>
+      <div class="confirmation-text">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.PROPERTY_MESSAGE' | translate }}</div>
     </div>
       <div class="roles-select-footer">
         <button mat-flat-button (click)="onClose()"  color="secondary">
-          NO
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.NO' | translate }}
         </button>
         <span class="p-2"></span>
         <button class="confirm-btn"  mat-flat-button (click)="onConfirm()">
-          REMOVE
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_PROPERTIES.REMOVE' | translate }}
         </button>
       </div>
   </div>

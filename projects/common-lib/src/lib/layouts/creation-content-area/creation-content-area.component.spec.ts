@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 import { CreationContentAreaComponent } from './creation-content-area.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CreationContentAreaComponent', () => {
   let component: CreationContentAreaComponent;
@@ -12,6 +13,7 @@ describe('CreationContentAreaComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CreationContentAreaComponent],
+      imports:[TranslateModule.forRoot()],
       providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
     });
     fixture = TestBed.createComponent(CreationContentAreaComponent);
@@ -42,7 +44,7 @@ describe('CreationContentAreaComponent', () => {
 
     it('should set isDisabled to true and breadHeight from intercom service when createBtn is "Create New Group"', () => {
       // Arrange
-      component.contentOptions.createBtn = 'Create New Group';
+      component.contentOptions.createBtn = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.CREATE_NEW_GROUP';
       spyOn(component.intercom, 'getPersist').and.returnValue(42);
   
       // Act

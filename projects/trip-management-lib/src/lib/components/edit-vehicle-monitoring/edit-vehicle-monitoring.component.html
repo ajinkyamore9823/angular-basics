@@ -1,4 +1,4 @@
-<base-layout pageTitle="Vehicle Management" breadcrumb="Vehicle Management > Vehicle monitoring > Edit Vehicle">
+<base-layout pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.VEHICLE_MANAGEMENT'|translate}}" breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.BREADCRUMB'|translate}}">
   <div class="container-fluid py-4 px-5 ps-1">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation"  [formGroup]="newVehicleForm" (ngSubmit)='saveDevice()'>
@@ -6,8 +6,7 @@
        <div class="form-group form-flat row-s">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="friendlyName" class="new-vehicle-text vehicle-txt">Friendly
-                Name:</label>
+              <label for="friendlyName" class="new-vehicle-text vehicle-txt">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FRIENDLY_NAME'|translate}}</label>
                 <input [(ngModel)]="selectedVehicle.friendlyName" placeholder="Enter Vehicle Freiendly Name" formControlName="friendlyName" id="friendlyName"
                 class="form-control" type="text" autocomplete="off" >
               &nbsp;<small class="form-text text-danger f-12"
@@ -19,8 +18,7 @@
         <div class="form-group form-flat row-s" >
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="licenceNo" class="new-vehicle-text vehicle-txt">Licence
-                Number:</label>
+              <label for="licenceNo" class="new-vehicle-text vehicle-txt">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.LICENCE_NUMBER'|translate}}</label>
                 <input [(ngModel)]="selectedVehicle.licenceNo" placeholder="Enter Licence Number" formControlName="licenceNo" id="licenceNo"
                 class="form-control" type="text" autocomplete="off" >
               &nbsp;<small  class="form-text text-danger f-12"

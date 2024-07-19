@@ -6,14 +6,14 @@
     <div class="card-second-div">
         <div (click)="showHierarchy($event, one)" class="flex-wrap-div">
             <div class="card-third-div">
-                {{keyColumnMappaing[cardKeys[1]]}}: </div>
+                {{keyColumnMappaing[cardKeys[1]] | translate}}: </div>
             <div class="card-fourth-div">
                 {{one[cardKeys[1]] || "NA"}}</div>
         </div>
 
         <div (click)="showHierarchy($event, one)" class="flex-wrap-div ml-10" *ngIf="checkToShow('activeFaults')">
             <div class="card-third-div">
-                {{keyColumnMappaing[cardKeys[2]]}}:
+                {{keyColumnMappaing[cardKeys[2]] | translate}}:
             </div>
             <div>
                 <div class="card-fourth-div float-left">
@@ -32,7 +32,7 @@
     <div>
         <div *ngIf="keyColumnMappaing[cardKeys[3]] != null">
             <label class="infoicon-label">
-                {{keyColumnMappaing[cardKeys[3]]}}
+                {{keyColumnMappaing[cardKeys[3]]  | translate}}
             </label>
             <br />
             <span class="infoicon-span">{{one[cardKeys[3]] || "NA"}}
@@ -42,7 +42,7 @@
         <div *ngIf="keyColumnMappaing[cardKeys[4]] != null">
             <mat-divider class="pt-7"></mat-divider>
             <label class="infoicon-label">
-                {{keyColumnMappaing[cardKeys[4]]}}
+                {{keyColumnMappaing[cardKeys[4]] | translate}}
             </label>
             <br />
             <span class="infoicon-span">{{one[cardKeys[4]] || "NA"}}
@@ -52,7 +52,7 @@
         <div *ngIf="keyColumnMappaing[cardKeys[5]] != null">
             <mat-divider class="pt-7"></mat-divider>
             <label class="infoicon-label">
-                {{keyColumnMappaing[cardKeys[5]]}}
+                {{keyColumnMappaing[cardKeys[5]] | translate}}
             </label>
             <br />
             <span class="infoicon-span">{{one[cardKeys[5]] || "NA"}}

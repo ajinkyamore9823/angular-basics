@@ -4,7 +4,7 @@
   
   
   :host::ng-deep .login-form mat-label, :host::ng-deep .login-form .mat-form-field-label, :host::ng-deep .login-form .mat-input-element, :host::ng-deep .login-form .mat-input-element::placeholder{
-    color: var(--primary-dark) !important;
+    color: var(--input-placeholder-color) !important;
   }
   
   // ::ng-deep .mat-error  {

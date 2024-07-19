@@ -9,7 +9,6 @@
 //   span {
 //     padding-left: 1rem;
 //     font-size: 1rem;
-//     font-family: "Work Sans Medium";
 //   }
 // }
 
@@ -36,22 +35,19 @@
   height: 120px;
   width: 120px;
   font-size: 50px;
-  font-weight: 400;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   margin-right: 0.8em;
   border-radius: 50%;
 }
 label {
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 14px;
   line-height: 17px;
   color: #dadde0;
 }
 .bindWord {
-  font-family: "Work Sans Bold";
-  font-weight: 700;
+  font-family: var(--application-primary-font-bold);
   font-size: 30px;
   line-height: 37px;
   overflow: hidden;
@@ -65,7 +61,7 @@ label {
 
 .textBind {
   text-overflow: ellipsis;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   line-height: 19px;
   width: 150px;
@@ -78,9 +74,8 @@ label {
 
 .time-slot {
   height: 20px;
-  font-family: "Work Sans";
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
-  font-weight: 400;
   font-size: 16px;
   line-height: 16px;
   flex: none;
@@ -131,7 +126,7 @@ label,
 h3,
 button,
 span {
-  font-family: "Work Sans" !important;
+  font-family: var(--application-primary-font-regular) !important;
 }
 
 ::ng-deep .breadcrumbs,
@@ -139,17 +134,17 @@ span {
 ::ng-deep .search-input,
 ::ng-deep .sort-key,
 ::ng-deep .user-fab {
-  font-family: "Work Sans" !important;
+  font-family: var(--application-primary-font-regular) !important;
   div {
-    font-family: "Work Sans" !important;
+    font-family: var(--application-primary-font-regular) !important;
     opacity: 0.6 !important;
   }
 }
 ::ng-deep .list-item {
   span {
-    font-family: "Work Sans" !important;
+    font-family: var(--application-primary-font-regular) !important;
     .active-txt {
-      font-family: "Work Sans" !important;
+      font-family: var(--application-primary-font-regular) !important;
     }
   }
 }

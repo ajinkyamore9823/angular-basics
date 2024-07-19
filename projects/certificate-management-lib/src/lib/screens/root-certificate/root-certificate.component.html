@@ -1,0 +1,136 @@
+<div>
+    <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form">
+
+        <div class="kamp-input-box m-24">
+            <label class="kamp-input-label">Root Certificate Name </label>
+            <input placeholder="Enter Root Certificate Name" id="root_name" formControlName="rootName" class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+            [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
+            <small class="input-error-msg"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
+                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg}}
+            </small>
+        </div>
+        <div class="row-div m-24">
+            <div class="kamp-input-box wd-533">
+                <label class="kamp-input-label">Organization Name </label>
+                <input placeholder="Enter Organization Name" id="organization_name" formControlName="organizationName"
+                    class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+                    [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
+                <small class="input-error-msg"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).hasError">
+                    {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('organizationName')).getErrorMsg}}
+                </small>
+            </div>
+            <div class="col-2 kamp-input-box">
+                <label class="kamp-input-label">Validity (in years)</label>
+                <div class="validity-class">
+                    <span class="icon" (click)="onDecrement()">
+                        <img src="assets/img/Remove.svg" alt="">
+                    </span>
+                    <input type="number" class="form-control shadow-none kamp-input" id="year" formControlName="year" readonly>
+                    <span class="icon" (click)="onIncrement()">
+                        <img src="assets/img/Add.svg" alt="">
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-2 kamp-input-box">
+                <input type="text" class="form-control shadow-none kamp-input m-29" formControlName="days" readonly>
+            </div>
+        </div>
+        <div class="row-div  m-24">
+            <div class="kamp-input-box col-4 flex-css">
+                <label class="kamp-input-label">Country </label>
+                <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-label class="material-select-placeholder">Select a Country </mat-label>
+                    <mat-select (selectionChange)="afterSelectingCountry($event)" panelClass="dropdown-with-search" formControlName="countryName"
+                      #singleSelect [value]="selectedCountryName" (closed)="onClose()" >
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="countrySearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllCountries($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>    
+                      <mat-option *ngIf="!countries.length" [disabled]="true"> No Country Found </mat-option>
+                      <mat-option *ngFor="let item of countries" [value]="item.countryName">
+                            <div class="option-name-class">
+                              <span *ngIf="item.countryName == selectedCountryName">
+                                <img src="assets/img/trip_selected_driver.png" alt="">
+                              </span>
+                              {{item.countryName}}
+                            </div>
+                      </mat-option>
+                    </mat-select>
+                    <img *ngIf="!singleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                    <img *ngIf="singleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                  </mat-form-field>
+            </div>
+            <div class="kamp-input-box col-4 flex-css">
+                <label class="kamp-input-label">State</label>
+                <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-label class="material-select-placeholder">Select a State</mat-label>
+                    <mat-select (selectionChange)="afterSelectingState($event)" panelClass="dropdown-with-search" formControlName="stateName"
+                      #singleSelectState [value]="selectedStateName" (closed)="onClose()" >
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="stateSearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllStates($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>    
+                      <mat-option *ngIf="!states.length" [disabled]="true"> No State Found </mat-option>
+                      <mat-option *ngFor="let item of states" [value]="item.stateName">
+                        <div class="option-name-class">
+                            <span *ngIf="item.stateName == selectedStateName">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item.stateName}}
+                        </div>   
+                      </mat-option>
+                    </mat-select>
+                    <img *ngIf="!singleSelectState.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                    <img *ngIf="singleSelectState.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                  </mat-form-field>
+            </div>
+            <div class="kamp-input-box col-4 flex-css">
+                <label class="kamp-input-label">Locality</label>
+                <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-label class="material-select-placeholder">Select a Locality</mat-label>
+                    <mat-select (selectionChange)="afterSelectingCity($event)" panelClass="dropdown-with-search" formControlName="cityName"
+                      #singleSelectLocality [value]="selectedCityName" (closed)="onClose()" >
+                      <div class="col search-wrapper">
+                        <input class="search-input" placeholder="Search" type="search"
+                          [(ngModel)]="citySearchText" [ngModelOptions]="{standalone: true}" (keyup)="filterAllCities($event.target.value)"
+                          (keydown)="$event.stopPropagation()">
+                        <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                      </div>    
+                      <mat-option *ngIf="!cities.length" [disabled]="true"> No Locality Found </mat-option>
+                      <mat-option *ngFor="let item of cities" [value]="item">
+                        <div class="option-name-class">
+                            <span *ngIf="item == selectedCityName">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item}}
+                        </div> 
+                      </mat-option>
+                    </mat-select>
+                    <img *ngIf="!singleSelectLocality.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                    <img *ngIf="singleSelectLocality.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                  </mat-form-field>
+            </div>
+        </div>
+        <div class="kamp-input-box m-24">
+            <label class="kamp-input-label">Root CA Prefix </label>
+            <input placeholder="Enter Root CA Prefix" id="prefix" formControlName="prefixName" class="form-control shadow-none kamp-input" type="text" autocomplete="off"
+            [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
+            <small class="input-error-msg"
+                *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).hasError">
+                {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('prefixName')).getErrorMsg}}
+            </small>
+        </div>
+
+        <button class="kamp-primary-button" [disabled]="!dataUploadForm.valid" (click)="onGenerateClick()">
+            Generate
+        </button>
+
+    </form>
+</div>

@@ -1,20 +1,21 @@
 <div class="upper-container row">
-  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]" class="mat-elevation-z8 pt-10">
+  <div class="kamp-mat-table">
+  <mat-table [dataSource]="paginatedRows[CURR_PAGE-1]">
 
     <ng-container *ngFor="let col of vehiclesDisplayedColumns" [matColumnDef]="col">
 
-      <mat-header-cell *matHeaderCellDef class="table-headers" [ngClass]="col === ' '?'icon-header':''">
+      <mat-header-cell *matHeaderCellDef [ngClass]="col === ' '?'icon-header':''">
 
-        <div>{{ col | uppercase }}</div>
+        <div>{{ col | uppercase | translate}}</div>
 
       </mat-header-cell>
 
-      <mat-cell *matCellDef="let element" [ngClass]="col === ' '?'icon-cell':''" class="table-cell-container">
+      <mat-cell *matCellDef="let element" [ngClass]="col === ' '?'icon-cell':''">
 
         <div *ngIf="col !== ' '" class="table-cell" title="{{ element[col] }}">
 
           <div class="d-flex">
-            <div class="col-data">{{ element[col] || "-" }}</div>
+            <div class="row-container-2">{{ element[col] || "-" }}</div>
           </div>
 
         </div>
@@ -27,17 +28,18 @@
 
     </ng-container>
 
-    <mat-header-row *matHeaderRowDef="vehiclesDisplayedColumns" class="table-row">
+    <mat-header-row *matHeaderRowDef="vehiclesDisplayedColumns">
     </mat-header-row>
 
-    <mat-row class="row-details" *matRowDef="let row; columns: vehiclesDisplayedColumns">
+    <mat-row *matRowDef="let row; columns: vehiclesDisplayedColumns">
     </mat-row>
 
   </mat-table>
+</div>
 
   <div class="row-sb p-3 vcenter page-container-top border-none">
     <div class="page-size-container padding-30">
-      <span class="page-size-title">Row per page</span>
+      <span class="page-size-title">{{'DRIVER_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
       <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions" [key]="'value'"
         (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
       </app-dropdown>

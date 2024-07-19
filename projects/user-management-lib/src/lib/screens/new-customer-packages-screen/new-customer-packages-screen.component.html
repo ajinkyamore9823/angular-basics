@@ -1,4 +1,4 @@
-<base-layout pageTitle="Customer Management" breadcrumb="Customer Management > {{type}} List">
+<base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
             <form class="needs-validation" class="bg-color">
@@ -6,7 +6,7 @@
                 <div class="ribbon-wrapper file-div">
                   <div class="inner-div">
                     <span class="p-2 span-class">
-                      Upload {{type}} File
+                      {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD' | translate}} {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE' | translate}}
                     </span>
                   </div>
                 </div>
@@ -17,7 +17,7 @@
                       <img src="assets/img/header.svg" />
                     </div>
                     <div class="attachment-css">
-                      Upload an attachment
+                      {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD_AN_ATTACHMENT' | translate}}
                     </div>
                   </div>
                   <div class="mt-10">
@@ -26,10 +26,10 @@
                         <img src="assets/img/upload-doc.svg">
                       </div>
                       <div>
-                        <h3 class="mb-1 uploadContent" >Upload the Components</h3>
+                        <h3 class="mb-1 uploadContent" >{{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD_THE_COMPONENTS' | translate}}</h3>
                         <p class="dragDropcontent">
-                          Drag and drop or <a (click)="onUploadClicked()" class="link-css">browse</a>
-                          your package here
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DRAG_AND_DROP_OR' | translate}} <a (click)="onUploadClicked()" class="link-css">{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.BROWSE' | translate}}</a>
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.YOUR_PACKAGE_HERE' | translate}}
                         </p>
                       </div>
                     </div>

@@ -4,7 +4,8 @@ stages:
   - TEST
   - KATAPULT
   - POSTBUILD
-  - deploy
+  - deploy-az-dev
+  - deploy-aws-dev
 
 #Including Katapult Jobs
 #include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740.yml
@@ -23,7 +24,8 @@ build:
   script:
     - node --version
     - npm --version
-    - bash build.sh
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - bash build.sh build
   artifacts:
     paths:
       - dist/CubicDMSPortal/
@@ -55,17 +57,54 @@ test:karma:
     - shell_fmp_04
 
 
-deploy-frontend:
-  stage: deploy
+deploy-az-dev:
+  stage: deploy-az-dev
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm install 14.15.0
+    - nvm use 14.15.0
+    - npm install
   dependencies:
     - build
   script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - bash build.sh build:az-dev
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   tags:
     - shell_fmp_04
   when: manual
   only:
-    - dev
-    - rsm-kamp-demo-merge
-    - kamp-demo-rsm
+    - development
+    - development-test
+
+deploy-aws-dev:
+  image: amazon/aws-cli
+  stage: deploy-aws-dev
+  dependencies:
+    - build
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm install 14.15.0
+    - nvm use 14.15.0
+    - npm install
+  script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - bash build.sh build:aws-dev
+    - set -o allexport
+    - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+    - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
+    - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
+    - set +o allexport
+  when: manual
+  only:
+    - development
+    - development-test
+  tags:
+    - shell_fmp_04
+

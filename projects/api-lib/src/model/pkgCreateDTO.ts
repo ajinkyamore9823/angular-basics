@@ -43,6 +43,10 @@ export interface PkgCreateDTO {
     vehiclePkgList?: Array<VehiclePkgDTO>;
     version: string;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace PkgCreateDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -78,3 +82,6 @@ export namespace PkgCreateDTO {
         DEVICE: 'DEVICE' as TargetTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+  */

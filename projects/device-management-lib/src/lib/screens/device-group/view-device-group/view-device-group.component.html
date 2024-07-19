@@ -1,4 +1,4 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Device Groups" breadcrumb="Device Groups > Group Details"
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'COMMON.DEVICE_GROUPS' | translate}}" breadcrumb="{{'COMMON.DEVICE_GROUPS' | translate}} > {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.GROUP_DETAILS' | translate}}"
   [selectedDevice]="selectedDeviceGroup">
 
   <div class="kamp-tab-outer-area"  [ngStyle]="">
@@ -6,12 +6,13 @@
       <div class="kamp-tab-inner-area">
 
         <ng-container *hasPermission="createPermission">
-          <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">NEW
-            GROUP</app-button>
+          <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">
+            {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NEW_GROUP' | translate}}
+          </app-button>
         </ng-container>
         <ng-container *hasPermission="editPermission">
           <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup"
-            (click)="onEditClicked()" [isDisabled]="!isEdit">EDIT GROUP
+            (click)="onEditClicked()" [isDisabled]="!isEdit">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.EDIT_GROUP' | translate}}
           </app-button>
         </ng-container>
       </div>
@@ -20,28 +21,27 @@
   <div class="py-2 py-div" *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null">
     <div class="row  row-div ">
       <div class="col-md-4 col-div">
-        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels ms-lb">Device
-            Group Name:</label></p>
+        <p class="m-0"><label for="inputPassword5" class="form-label upper-card-labels ms-lb">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_NAME' | translate}}</label></p>
         <p class="upper-card-text">{{selectedDeviceGroup.groupName}}</p>
       </div>
       <div class="col-xs-12 col-md-6">
         <p class="m-0"><label for="inputPassword5" class="ms-lb2"
-            class="form-label upper-card-labels">Device Group Description:</label></p>
+            class="form-label upper-card-labels">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_DESCRIPTION' | translate}}</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.description}}</p>
       </div>
     </div>
     <div class="row row-div-1">
       <div class="col-md-4 col-div">
         <p class="m-0 pt-1"><label class="ms-lb3" for="inputPassword5" 
-            class="form-label upper-card-labels">Customer:</label></p>
+            class="form-label upper-card-labels">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CUSTOMER' | translate}}</label></p>
         <p class="upper-card-text2 text-3">{{selectedDeviceGroup.customerName}}</p>
       </div>
       <div class="col-md-4 div-sm-1">
-        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Device Type:</label></p>
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_TYPE' | translate}}</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.deviceTypeName}}</p>
       </div>
       <div class="col-xs-12 col-md-4">
-        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">Total Devices:</label></p>
+        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.TOTAL_DEVICES' | translate}}</label></p>
         <p class="upper-card-text2">{{selectedDeviceGroup.totalDeviceCount}}</p>
       </div>
     </div>
@@ -49,7 +49,7 @@
       *ngIf="selectedDeviceGroup!=undefined && selectedDeviceGroup!=null && selectedDeviceGroup.id!=null">
       <div class="col-md-4">
         <label for="inputPassword5" class="form-label upper-card-text2 pt-1 lb-pt"
-         >Connection Status</label>
+         >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTION_STATUS' | translate}}</label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme1" [results]="connectedDeviceData"
@@ -61,14 +61,14 @@
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
-                <p>&nbsp;Connected - {{ connectedDeviceData[0]?.value ? connectedDeviceData[0]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTED' | translate}}{{ connectedDeviceData[0]?.value ? connectedDeviceData[0]?.value :
                   connectedDeviceData[0]?.value === 0 ? 0 : ''}} </p>
               </div>
             </div>
             <div>
               <div class="gcircle gcircle-color"></div>
               <div class="ctext">
-                <p>&nbsp;Offline - {{ connectedDeviceData[1]?.value ? connectedDeviceData[1]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OFFLINE' | translate}}{{ connectedDeviceData[1]?.value ? connectedDeviceData[1]?.value :
                   connectedDeviceData[1]?.value === 0 ? 0 : ''}} </p>
               </div>
             </div>
@@ -113,8 +113,9 @@
   </div> -->
       </div>
       <div class="col-md-4">
-        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 lb-pt-2">Last
-          Fault Status</label>
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 lb-pt-2">
+          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.LAST_FAULT_STATUS' | translate}}
+        </label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme2" [results]="faultyDeviceData"
@@ -126,21 +127,21 @@
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
-                <p>&nbsp;None - {{faultyDeviceData[0]?.value ? faultyDeviceData[0]?.value : faultyDeviceData[0]?.value
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NONE' | translate}}{{faultyDeviceData[0]?.value ? faultyDeviceData[0]?.value : faultyDeviceData[0]?.value
                   === 0 ? 0 : ''}}</p>
               </div>
             </div>
             <div>
               <div class="gcircle gcircle-color-1"></div>
               <div class="ctext">
-                <p>&nbsp;Out of Service - {{faultyDeviceData[1]?.value ? faultyDeviceData[1]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OUT_OF_SERVICE' | translate}}{{faultyDeviceData[1]?.value ? faultyDeviceData[1]?.value :
                   faultyDeviceData[1]?.value === 0 ? 0 : ''}}</p>
               </div>
             </div>
             <div>
               <div class="gcircle gcircle-color-2" ></div>
               <div class="ctext">
-                <p>&nbsp;Degraded - {{faultyDeviceData[2]?.value ? faultyDeviceData[2]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEGRADED' | translate}}{{faultyDeviceData[2]?.value ? faultyDeviceData[2]?.value :
                   faultyDeviceData[2]?.value === 0 ? 0 : ''}}</p>
               </div>
             </div>
@@ -148,8 +149,8 @@
         </div>
       </div>
       <div class="col-xs-12 col-md-4">
-        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 pt-card-1">Last
-          Operational Status</label>
+        <label for="inputPassword5" class="form-label upper-card-text2 pt-1 pt-card-1">
+          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.LAST_OPERATIONAL_STATUS' | translate}}</label>
         <div class="row">
           <div class="col-xs-12 col-md-5">
             <ngx-charts-pie-chart [view]="view" [scheme]="colorScheme3" [results]="operationalDeviceData"
@@ -161,14 +162,14 @@
             <div>
               <div class="gcircle"></div>
               <div class="ctext">
-                <p>&nbsp;In Operation - {{operationalDeviceData[0]?.value ? operationalDeviceData[0]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.IN_OPERATION' | translate}}{{operationalDeviceData[0]?.value ? operationalDeviceData[0]?.value :
                   operationalDeviceData[0]?.value === 0 ? 0 : ''}}</p>
               </div>
             </div>
             <div>
               <div class="gcircle gcircle-color-2"></div>
               <div class="ctext">
-                <p>&nbsp;Not In Operation - {{operationalDeviceData[1]?.value ? operationalDeviceData[1]?.value :
+                <p>&nbsp;{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_IN_OPERATION' | translate}}{{operationalDeviceData[1]?.value ? operationalDeviceData[1]?.value :
                   operationalDeviceData[1]?.value === 0 ? 0 : ''}}</p>
               </div>
             </div>
@@ -180,14 +181,14 @@
   <tabs [tabs]='mainContentOptions.tabs' (afterTabSelected)="afterTabSelected($event)"></tabs>
   <tabs-content-area [mainContentOptions]="mainContentOptions">
     <div class="py-2">
-      <div *ngIf="activeSlide === 'Group Details'">
+      <div *ngIf="activeSlide === GROUP_DETAILS">
         <div class="device-groups-tabs-container"
           *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
               <div class="dg-name dg-name-1" >
                 <div class="dg-label">
-                  <p class="upper-card-label upper-card-1" >Device Group Name:</p>
+                  <p class="upper-card-label upper-card-1" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_NAME' | translate}}</p>
                 </div>
                 <div class="dg-name-value dataHide">
                   <strong class="upper-status-values status-val"
@@ -198,7 +199,7 @@
               </div>
               <div class="dg-desc dg-desc-1 ">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label upper-card-1">Device Groups Description:</p>
+                  <p class="upper-card-label upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUP_DESCRIPTION' | translate}}</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">
@@ -212,7 +213,7 @@
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label upper-card-1">Customer:</p>
+                    <p class="upper-card-label upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CUSTOMER' | translate}}</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
@@ -224,7 +225,7 @@
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
                   <div class="device-type-lavel">
-                    <p class="upper-card-label upper-card-1" >Device Type:</p>
+                    <p class="upper-card-label upper-card-1" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_TYPE' | translate}}</p>
                   </div>
                   <div class="device-type-val">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.deviceTypeName}}</p>
@@ -233,7 +234,7 @@
               </div>
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label upper-card-1">Total Devices:</p>
+                  <p class="upper-card-label upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.TOTAL_DEVICES' | translate}}</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
@@ -243,7 +244,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label ">
-                    <p class="upper-card-label forText upper-card-1">Connection Status</p>
+                    <p class="upper-card-label forText upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTION_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas ">
@@ -259,7 +260,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label ">Connected</p>
+                          <p class="upper-card-label ">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTED_LABEL' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -267,7 +268,7 @@
                           <p class="circle p-circle"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label p-circle" >Not Connected</p>
+                          <p class="upper-card-label p-circle" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_CONNECTED_LABEL' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -277,7 +278,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText upper-card-1">Fault Status</p>
+                    <p class="upper-card-label forText upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.FAULT_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -293,7 +294,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label">Not Faulty</p>
+                          <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_FAULTY' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -301,7 +302,7 @@
                           <p class="circle gcircle-color-1"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label gcircle-color-1" >Fault</p>
+                          <p class="upper-card-label gcircle-color-1" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.FAULT' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -311,7 +312,7 @@
               <div class="">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText upper-card-1">Operational Status</p>
+                    <p class="upper-card-label forText upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OPERATIONAL_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -327,7 +328,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label">Operational</p>
+                          <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OPERATIONAL' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -335,7 +336,7 @@
                           <p class="circle gcircle-color-2" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label gcircle-color-2" >Not In Operation</p>
+                          <p class="upper-card-label gcircle-color-2" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_IN_OPERATION_LABEL' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -349,7 +350,7 @@
               <div class="search-filter search-fl">
                 <div class="search-input">
                   <div class="search-wrapper">
-                    <input class="search-input" placeholder="Search" type="search" [ngModel]="searchDevice"
+                    <input class="search-input" placeholder="{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="updateDeviceList($event)">
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                   </div>
@@ -365,46 +366,46 @@
                         class="menu-btn menu-btn-3" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.connected,'connected')"
                           [checked]="filter.connected" [(ngModel)]="filter.connected" class="example-margin">
-                          Connected</mat-checkbox>
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTED_LABEL' | translate}}</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.notConnected,'notConnected')"
                         (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.notConnected,'notConnected')"
                           [checked]="filter.notConnected" [(ngModel)]="filter.notConnected"
-                          class="example-margin">Offline</mat-checkbox>
+                          class="example-margin">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OFFLINE_LABEL' | translate}}</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.noFaults,'noFaults')"
                         (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.noFaults,'noFaults')" [checked]="filter.noFaults"
                           [(ngModel)]="filter.noFaults" class="example-margin">
-                          No Faults
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NO_FAULTS' | translate}}
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.outOfService,'outOfService')"
                         (keydown)="$event.stopPropagation()" class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.outOfService,'outOfService')"
                           [checked]="filter.outOfService" [(ngModel)]="filter.outOfService" class="example-margin">
-                          Out of Service
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OUT_OF_SERVICE_LABEL' | translate}}
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.faulty,'faulty')"
                         (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.faulty,'faulty')" [checked]="filter.faulty"
                           [(ngModel)]="filter.faulty" class="example-margin">
-                          Degraded
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEGRADED_LABEL' | translate}}
                         </mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.inOperation,'inOperation')"
                         (keydown)="$event.stopPropagation()" class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.inOperation,'inOperation')"
-                          [checked]="filter.inOperation" [(ngModel)]="filter.inOperation" class="example-margin">In
-                          Operation</mat-checkbox>
+                          [checked]="filter.inOperation" [(ngModel)]="filter.inOperation" class="example-margin">
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.IN_OPERATION_LABEL' | translate}}</mat-checkbox>
                       </button>
                       <button (click)="$event.stopPropagation();filterToggle(filter.notInOperation,'notInOperation')"
                         (keydown)="$event.stopPropagation()"  class="menu-btn menu-button" mat-menu-item>
                         <mat-checkbox (change)="filterChanged(filter.notInOperation,'notInOperation')"
                           [checked]="filter.notInOperation" [(ngModel)]="filter.notInOperation" class="example-margin">
-                          Not in Operation</mat-checkbox>
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_IN_OPERATION_LABEL' | translate}}</mat-checkbox>
                       </button>
                     </mat-menu>
                   </div>
@@ -429,7 +430,7 @@
                         <div id="content">
                           <div id="left" class="div-sm-3" >
                             <div class="div-sm-4">
-                              Device ID</div>
+                              {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_ID' | translate}}</div>
                             <div class="div-sm-5">
                               {{item.deviceId}}
                             </div>
@@ -438,7 +439,7 @@
                             <div class="div-sm-7">
                               <img class="img-class-1"  (click)="redirectToMonitor(item)"
                                 src="../../../assets/img/icon/logout.svg" #tooltip="matTooltip"
-                                matTooltip="Redirect to Device Monitoring" matTooltipPosition="right"
+                                [matTooltip]="'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.REDIRECT_TO_DEVICE_MONITORING' | translate" matTooltipPosition="right"
                                 matTooltipHideDelay="200">
                             </div>
                           </div>
@@ -451,7 +452,7 @@
                           <div id="left" class="pd-lf" >
                             <div class="sx-div"
                              >
-                              Serial No</div>
+                             {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.SERIAL_NO' | translate}}</div>
                             <div title="{{item.serialNo}}" class="sx-div-1"
                             >
                               {{item.serialNo |
@@ -484,14 +485,14 @@
           </div>
         </div>
       </div>
-      <div *ngIf="activeSlide == 'Group Commands'">
+      <div *ngIf="activeSlide == GROUP_COMMANDS">
         <div class="device-groups-tabs-container"
           *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && selectedDeviceGroup.id!=null">
           <div class="device-group-upper-card">
             <div class="device-name-desc">
               <div class="dg-name dg-name-1">
                 <div class="dg-label">
-                  <p class="upper-card-label upper-card-1">Device Groups:</p>
+                  <p class="upper-card-label upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUPS' | translate}}</p>
                 </div>
                 <div class="dg-name-value dataHide">
                   <strong class="upper-status-values font-class"
@@ -500,7 +501,7 @@
               </div>
               <div class="dg-desc dg-name-1 dg-name-1">
                 <div class="dg-desc-label">
-                  <p class="upper-card-label upper-card-1">Device Groups Description:</p>
+                  <p class="upper-card-label upper-card-1">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_GROUPS_DESCRIPTION' | translate}}</p>
                 </div>
                 <div class="dg-desc-label-value">
                   <p class="upper-card-label" title=" {{selectedDeviceGroup.description}}">
@@ -514,7 +515,7 @@
                     src="assets/img/tenant-icon.svg"></div>
                 <div class="dg-cust-details">
                   <div class="cust-label">
-                    <p class="upper-card-label">Customer:</p>
+                    <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CUSTOMER' | translate}}</p>
                   </div>
                   <div class="cust-value">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.customerName}}</p>
@@ -526,7 +527,7 @@
                     src="assets/img/device-management-logo.svg"></div>
                 <div class="dg-device-type-details">
                   <div class="device-type-lavel">
-                    <p class="upper-card-label">Device Type:</p>
+                    <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEVICE_TYPE' | translate}}</p>
                   </div>
                   <div class="device-type-val">
                     <p class="upper-card-label label-F16">{{selectedDeviceGroup.deviceTypeName}}</p>
@@ -535,7 +536,7 @@
               </div>
               <div class="dg-total-devices">
                 <div class="total-devices-label">
-                  <p class="upper-card-label">Total Devices:</p>
+                  <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.TOTAL_DEVICES' | translate}}</p>
                 </div>
                 <div class="total-devices-count"><strong
                     class="upper-status-values">{{selectedDeviceGroup.totalDeviceCount}}</strong></div>
@@ -545,7 +546,7 @@
               <div class="con-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText">Connection Status</p>
+                    <p class="upper-card-label forText">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTION_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -561,7 +562,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label">Connected</p>
+                          <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTED_LABEL' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -569,7 +570,7 @@
                           <p class="circle circle-1"></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label p-circle">Not Connected</p>
+                          <p class="upper-card-label p-circle">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_CONNECTED_LABEL' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -579,7 +580,7 @@
               <div class="fault-staus-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText">Fault Status</p>
+                    <p class="upper-card-label forText">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.FAULT_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -595,7 +596,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label">Not Fault</p>
+                          <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_FAULT' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -603,7 +604,7 @@
                           <p class="circle gcircle-color-1" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label gcircle-color-1" >Fault</p>
+                          <p class="upper-card-label gcircle-color-1" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.FAULT' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -613,7 +614,7 @@
               <div class="operation-status-container">
                 <div class="graph">
                   <div class="status-label">
-                    <p class="upper-card-label forText">Operational Status</p>
+                    <p class="upper-card-label forText">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OPERATIONAL_STATUS' | translate}}</p>
                   </div>
                   <div class="chart-data contentSdeBySde">
                     <div class="graph-canvas">
@@ -629,7 +630,7 @@
                           <p class="circle"></p>
                         </div>
                         <div class="p-l-value">
-                          <p class="upper-card-label">Operational</p>
+                          <p class="upper-card-label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OPERATIONAL' | translate}}</p>
                         </div>
                       </div>
                       <div class="negative-legend">
@@ -637,7 +638,7 @@
                           <p class="circle gcircle-color-2" ></p>
                         </div>
                         <div class="n-l-value">
-                          <p class="upper-card-label gcircle-color-2" >Not In Operation</p>
+                          <p class="upper-card-label gcircle-color-2" >{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_IN_OPERATION_LABEL' | translate}}</p>
                         </div>
                       </div>
                     </div>
@@ -654,29 +655,29 @@
             <div class="device-commands-container">
               <div class="list-container list-cnt" >
                 <div class="data-table-container">
-                  <div class="data-table">
+                  <div class="kamp-mat-table">
                     <mat-table [dataSource]="dataSource">
                       <!-- Position Column -->
                       <ng-container matColumnDef="command">
-                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
-                          Command </mat-header-cell>
-                        <mat-cell *matCellDef="let element" class="mat-cs">
+                        <mat-header-cell *matHeaderCellDef>
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND' | translate}}</mat-header-cell>
+                        <mat-cell *matCellDef="let element">
                           {{element.commandName}} </mat-cell>
                       </ng-container>
                       <!-- Name Column -->
                       <ng-container matColumnDef="description">
-                        <mat-header-cell class="mat-cell-class" *matHeaderCellDef >
-                          Message </mat-header-cell>
-                        <mat-cell  class="mat-cs" *matCellDef="let element">
+                        <mat-header-cell *matHeaderCellDef >
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.MESSAGE' | translate}}</mat-header-cell>
+                        <mat-cell *matCellDef="let element">
                           {{element.description}} </mat-cell>
                       </ng-container>
                       <!-- Weight Column -->
                       <ng-container matColumnDef="action">
-                        <mat-header-cell *matHeaderCellDef class="mat-cell-class" >
-                          Action </mat-header-cell>
-                        <mat-cell *matCellDef="let element" class="mat-cs-1"
+                        <mat-header-cell *matHeaderCellDef>
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.ACTION' | translate}} </mat-header-cell>
+                        <mat-cell *matCellDef="let element"
                           (click)="executeCommand(element)">
-                          Execute {{element.commandName}}
+                          {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.EXECUTE' | translate}} {{element.commandName}}
                         </mat-cell>
                       </ng-container>
                       <ng-container matColumnDef="#">
@@ -686,10 +687,9 @@
                             src="assets/img/Send.png" alt="send-icon">
                         </mat-cell>
                       </ng-container>
-                      <mat-header-row *matHeaderRowDef="displayedColumns" class="row-mat-class"
-                      >
+                      <mat-header-row *matHeaderRowDef="displayedColumns">
                       </mat-header-row>
-                      <mat-row *matRowDef="let row; columns: displayedColumns;" class="row-cs"></mat-row>
+                      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
                     </mat-table>
                   </div>
                 </div>

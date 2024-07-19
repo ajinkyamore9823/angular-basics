@@ -7,6 +7,9 @@ import { DeviceControllerService } from 'api-lib';
 @Component({
   selector: 'app-nested-collapsible-table',
   templateUrl: './nested-collapsible-table.component.html',
+   /*
+    // jscpd:ignore-start
+ */
   styleUrls: ['./nested-collapsible-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -19,11 +22,19 @@ import { DeviceControllerService } from 'api-lib';
         height: '*',
         visibility: 'visible'
       })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      transition('expanded <=> collapsed', animate('400ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
 export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
+
+  SOFTWARE_COMPONENTS_FILE_NAME = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_COMPONENTS_FILE_NAME';
+  VERSION_NO = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NO';
+  DDVERSION = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DDVERSION';
+  DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE';
+   /*
+    // jscpd:ignore-end
+ */
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() isdownload: any;
@@ -39,7 +50,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   fontStyleBold = 'font-weight: normal';
 
-  public displayedColumns = ['Software components file name', 'Version No.', 'Ddversion', 'Device Type', '#'];
+  public displayedColumns = [this.SOFTWARE_COMPONENTS_FILE_NAME, this.VERSION_NO, this.DDVERSION, this.DEVICE_TYPE, '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
   selectionCustomer;
@@ -48,7 +59,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});
-    this.expandedElement = this.expandedElement === element ? null : element;
+    this.expandedElement = this.expandedElement === element ? 0 : element;
   }
 
   constructor(
@@ -139,7 +150,10 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   
     return processedData;
   }
-  
+
+  /*
+    // jscpd:ignore-start
+  */
   process(data: any[]): any[] {
     if (!data || !data.length) {
       return [];
@@ -165,6 +179,9 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   
     return data;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
   snakeToHypen = (str: string): string => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
     group

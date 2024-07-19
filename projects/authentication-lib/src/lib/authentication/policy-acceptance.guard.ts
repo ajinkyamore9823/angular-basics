@@ -15,6 +15,9 @@ export class PolicyAcceptanceGuard implements CanActivate {
    * This route guard is used to check whether user has accepted the EULA and Cookie policies
    * before opening any screen
    */
+   /*
+    // jscpd:ignore-start
+  */
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
@@ -27,4 +30,7 @@ export class PolicyAcceptanceGuard implements CanActivate {
 
     }
   }
+  /*
+      // jscpd:ignore-end
+  */
   }

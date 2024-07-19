@@ -7,6 +7,26 @@ import { PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
 import { ConfigTableDetailsComponent } from './config-table-details.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
+
+class MockTranslateService {
+  instant(key: string): string {
+    const translations = {
+      'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NAME': 'Name',
+      'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TARGET_DEVICE_TYPE': 'Target Device Type',
+      'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.EFFECTIVE_DATE': 'Effective Date',
+      'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CREATED_BY': 'Created By',
+    };
+    return translations[key] || key;
+  }
+}
 
 describe('ConfigTableDetailsComponent', () => {
   let component: ConfigTableDetailsComponent;
@@ -31,6 +51,16 @@ describe('ConfigTableDetailsComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ConfigTableDetailsComponent],
+      imports: [
+        HttpClientTestingModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient]
+          }
+        })
+      ],
       providers: [
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
@@ -46,7 +76,8 @@ describe('ConfigTableDetailsComponent', () => {
         {
           provide: ContentDataMappingResourceService,
           useFactory: contentDataMappingResourceServiceStub
-        }
+        },
+        { provide: TranslateService, useClass: MockTranslateService }
       ]
     });
     fixture = TestBed.createComponent(ConfigTableDetailsComponent);
@@ -65,11 +96,13 @@ describe('ConfigTableDetailsComponent', () => {
   });
 
   it(`displayedColumns has default value`, () => {
-    expect(component.displayedColumns).toEqual([
-      `Name`,
-      `Target Device Type`,
-      `Effective Date`,
-      `Created By`
+    const translateService: TranslateService = TestBed.inject(TranslateService);
+    const translatedColumns = component.displayedColumns.map(key => translateService.instant(key));
+    expect(translatedColumns).toEqual([
+      'Name',
+      'Target Device Type',
+      'Effective Date',
+      'Created By'
     ]);
   });
 

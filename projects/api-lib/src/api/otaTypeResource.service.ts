@@ -30,19 +30,17 @@ import { PageOfOtaTypeGetDTO } from '../model/pageOfOtaTypeGetDTO';
 @Injectable()
 export class OtaTypeResourceService {
 
-    protected basePath = 'https://20.219.139.161:10091';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
     }
 
     /**

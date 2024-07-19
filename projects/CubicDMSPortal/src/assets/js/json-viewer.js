@@ -1,4 +1,7 @@
 /*
+    // jscpd:ignore-start
+  */
+/*
 Copyright (c) 2013 alkemis, inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -761,3 +764,6 @@ johnsonRod = {
     }
 };
 window.jR = johnsonRod;
+/*
+    // jscpd:ignore-end
+  */

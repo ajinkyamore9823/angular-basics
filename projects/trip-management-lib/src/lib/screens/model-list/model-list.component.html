@@ -1,6 +1,6 @@
 <div class="custom-container">
     <div class="custom-dropdown">
-        <div>Vehicle</div>
+        <div>{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE'|translate}}</div>
         <app-dropdown id="selectedBattery" #selectedBattery class="battery-dropdown" [options]="dataSetList"
             [key]="'title'" [value]="selectedBatteryTitle" (afterSelected)="onDatasetChange($event)">
         </app-dropdown>
@@ -8,7 +8,7 @@
     </div>
 
     <div class="custom-dropdown">
-        <div>Trained Model</div>
+        <div>{{'DATA_SCIENCE.LI_ION_BATTERY.TRAINED_MODEL'|translate}}</div>
         <app-dropdown id="trainedModel" #trainedModel class="battery-dropdown" [options]="rows" [key]="'dateCreated'"
             [value]="selectedDate" (afterSelected)="getGraphData($event)">
         </app-dropdown>

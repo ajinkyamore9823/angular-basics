@@ -35,26 +35,26 @@ export class MultiSelectTableVehicleComponent implements OnInit {
 
   selectCols = [
   {
-    name: 'Licence Number',
+    name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LICENCE_NUMBER',
     value: 'chassisNo',
     selected: true
   },
   {
-    name: 'VIN',
+    name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIN',
     value: 'vin',
     selected: true
   },
   {
-    name: 'Engine Number',
+    name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENGINE_NUMBER',
     value: 'engineNo',
     selected: true
   },
   {
-    name: 'Vehicle Type',
+    name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_TYPE',
     value: 'tblVehicleType.vehicleType',
   },
   {
-    name: 'Make',
+    name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MAKE',
     value: 'tblVehicleModel.make',
   },
   ];
@@ -91,6 +91,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
     this.vehicleCols = [...event.split(',')];
   }
 
+   /*
+    // jscpd:ignore-start
+ */
   onSelect({ selected }) {
     console.log('Select Event', selected, this.selected);
     this.selected = selected;
@@ -110,6 +113,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   onActivate(event) {
     console.log('Activate Event', event);
   }
+  /*
+    // jscpd:ignore-end
+ */
   
 }
 

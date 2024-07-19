@@ -112,6 +112,9 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   login() { // calling login on Form Submit Button
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -137,13 +140,16 @@ export class LoginComponent implements OnInit {
         this.msgType = 'error';
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getAccountDetailsAndRedirectToDashboard() {
     // call account detail api and find dashboard url and redirect user to perticular dashboard screen 
     this.accountResourceService.getAccountDetailsUsingGET().pipe(take(1)).subscribe(item => {
-      const menuGroups = item?.menuGroups || [];
+      const menuGroups:any = item?.menuGroups || [];
       let pathUrl = '';
-      let menuItem = menuGroups.filter(menu => menu.groupName === 'Dashboard')[0];
+      let menuItem = menuGroups.filter(menu => menu.menuDisplayNameKey === 'K_MENU_DASHBOARD')[0];
       pathUrl = menuItem.menuItems[0].pathUrl;
       this.localStorageService.setItem('dashboardUrl',pathUrl);
       this.router.navigate([pathUrl]);

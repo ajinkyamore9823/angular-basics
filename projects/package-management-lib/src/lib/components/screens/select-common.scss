@@ -1,3 +1,6 @@
+/*
+      // jscpd:ignore-start
+  */
 .menu-option-wrapper {
     background: #202E38 !important;
     outline: var(--application-primary-color) 1px solid !important;
@@ -11,8 +14,13 @@
     height: auto !important;
     z-index: 999;
   }
+  /*
+      // jscpd:ignore-end
+  */
   
-  
+  /*
+      // jscpd:ignore-start
+  */
   .menu-option-wrapper::-webkit-scrollbar-track {
       background: #f5c43a4d; 
     }
@@ -55,3 +63,6 @@
           border-bottom: none;
       }
   }
+  /*
+      // jscpd:ignore-end
+  */

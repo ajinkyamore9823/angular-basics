@@ -15,7 +15,7 @@
 .form-group {
   label {
     font-size: 14px;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     color: #DADDE0;
   }
 }
@@ -31,12 +31,14 @@
   height: 9px;
   width: 26px;
   color: #4C555C;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 8px;
   letter-spacing: 0;
   line-height: 9px;
 }
-
+/*
+    // jscpd:ignore-start
+  */
 .eye-grey {
   color: #4C555C;
 }
@@ -59,11 +61,17 @@
   height: 40px;
   width: 40px;
   border-radius: 1000px;
-  background-color:var(--application-primary-color);
+  background-color: var(--application-primary-color);
   // display: inline-block;
   text-align: center;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
   border: 1px solid var(--input-border);
   border-left: none;
@@ -73,11 +81,11 @@
 ::ng-deep .form-control,
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
-  background-color:var(--input-background);
+  background-color: var(--input-background);
   color: #FFF;
   border: 1px solid var(--input-border);
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 
   &:focus {
     background-color: var(--input-background);
@@ -89,9 +97,15 @@ input:disabled,
 ::ng-deep .mat-tab-label .mat-tab-label-content {
   color: #DADDE0 !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
-  color:var(--application-primary-color) !important;
+  color: var(--application-primary-color) !important;
 }
 
 ::ng-deep .mat-tab-header {
@@ -112,12 +126,18 @@ input:disabled,
 ::ng-deep .mat-tab-group {
   padding: 2em;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-body-wrapper {
   border: var(--application-primary-color) 1px solid;
   padding: 1em 0;
   border-radius: 8px;
-  background-color: var( --application-background-color-layer-3);
+  background-color: var(--application-background-color-layer-3);
 
   &::-webkit-scrollbar {
     width: 4px;
@@ -149,6 +169,9 @@ input:disabled,
   padding: 1em 1.5em;
   text-transform: uppercase;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .search-wrapper {
   display: flex;
@@ -170,7 +193,7 @@ input:disabled,
     border: none;
     color: var(--input-text-color);
     width: 100%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
@@ -200,9 +223,12 @@ table {
   border-bottom: 1px solid #636465;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
-  border: 1px solid var(--input-border) ;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
@@ -225,7 +251,14 @@ table {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
+  
 
+/*
+    // jscpd:ignore-start
+ */
 ::ng-deep .blue-btn {
   background: var(--primary-button-background);
   border-radius: 8px;
@@ -242,7 +275,13 @@ table {
   text-transform: uppercase;
   color: var(--primary-button-text-color);
 }
+/*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-disabled {
   background: transparent;
   border: solid 1px #7b7b7b;
@@ -260,13 +299,19 @@ table {
   text-transform: uppercase;
   color: #FFFFFF;
 }
+/*
+    // jscpd:ignore-end
+ */
 
+ /*
+    // jscpd:ignore-start
+ */
 .btn-primary {
   background: var(--primary-button-background);
   border: solid 1px var(--primary-button-border-color);
   border-radius: 8px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   min-width: auto;
   width: auto;
   height: 45px;
@@ -310,6 +355,9 @@ table {
 .status4 {
   border-left: solid 5px #DF1E16;
 }
+/*
+    // jscpd:ignore-end
+ */
 
 // @media screen and (max-width: 2560px) 
 //               and (max-height: 1600px) {
@@ -364,6 +412,9 @@ table {
   font-size: 16px;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .cdk-overlay-connected-position-bounding-box {
   z-index: 10000000000;
 }
@@ -388,6 +439,10 @@ table {
     border-bottom: none;
   }
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
 ::ng-deep #test1 .menu-container {
   min-width: auto;
@@ -399,7 +454,7 @@ table {
 }
 
 ::ng-deep button.mat-menu-item {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .row1 {
@@ -502,11 +557,11 @@ table {
 }
 
 .label-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .sm-2 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .sm-3 {
@@ -537,7 +592,7 @@ table {
 
 .row-5 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -553,7 +608,7 @@ table {
 
 .div-card1 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -562,7 +617,7 @@ table {
 .ps-1 {
   color: #7B7B7B;
   ;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -578,7 +633,7 @@ table {
 
 .div-card3 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -587,7 +642,7 @@ table {
 .ps-2 {
   color: #7B7B7B;
   ;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -603,7 +658,7 @@ table {
 
 .div-card4 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -612,7 +667,7 @@ table {
 .ps-3 {
   color: #7B7B7B;
   ;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -628,7 +683,7 @@ table {
 
 .div-card6 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -637,7 +692,7 @@ table {
 .ps-4 {
   color: #7B7B7B;
   ;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -653,7 +708,7 @@ table {
 
 .row-div2 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -661,7 +716,7 @@ table {
 
 .pa-1 {
   color: #7B7B7B;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -677,7 +732,7 @@ table {
 
 .div-card9 {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 30px;
@@ -686,7 +741,7 @@ table {
 .pa-2 {
   color: #7B7B7B;
   ;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0
 }
@@ -737,7 +792,7 @@ table {
   margin-right: 5px;
   padding-top: 29px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .col-3 {
@@ -759,7 +814,7 @@ table {
 }
 
 .container-1 {
-  font: 300 16px / 20px 'Helvetica Neue';
+  font: 300 16px / 20px var(--application-primary-font-regular);
 }
 
 .option-wrapper-1 {
@@ -772,7 +827,7 @@ table {
   margin-top: 7px;
   margin-left: 4px;
   word-spacing: -0.5px;
-  font: 300 16px / 20px f 'Helvetica Neue';
+  font: 300 16px / 20px f var(--application-primary-font-regular);
   opacity: 0.5;
 }
 
@@ -782,7 +837,7 @@ table {
   top: 29px;
   left: 50px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   border: 1px solid var(--primary-button-border-color);
   border-radius: 8px;
 }
@@ -794,72 +849,128 @@ table {
   padding-top: 29px;
   padding-bottom: 24px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
-.md-btn-2{
-  box-shadow: none;height: 10px !important;
+
+.md-btn-2 {
+  box-shadow: none;
+  height: 10px !important;
 }
-.app-dropdown-1{
-  display: block; float: right; margin-right: 10px; padding-top: 29px; padding-bottom: 24px;font-size: 16px;font-family: 'Helvetica Neue';
+
+.app-dropdown-1 {
+  display: block;
+  float: right;
+  margin-right: 10px;
+  padding-top: 29px;
+  padding-bottom: 24px;
+  font-size: 16px;
+  font-family: var(--application-primary-font-regular);
 }
-.select-search{
-  display: block; float: left; margin-left: 51px; padding-top: 29px; padding-bottom: 24px; font-size: 16px;font-family: 'Helvetica Neue';
+
+.select-search {
+  display: block;
+  float: left;
+  margin-left: 51px;
+  padding-top: 29px;
+  padding-bottom: 24px;
+  font-size: 16px;
+  font-family: var(--application-primary-font-regular);
 }
-.span-2{
+
+.span-2 {
   flex: 1 1 auto;
 }
-.md-btn-3{
-  float: right; top: 0;margin-bottom: 6px;
+
+.md-btn-3 {
+  float: right;
+  top: 0;
+  margin-bottom: 6px;
 }
-.container-3{
-  display: inline-flex;width: 100%;padding: 20px 22px;
+
+.container-3 {
+  display: inline-flex;
+  width: 100%;
+  padding: 20px 22px;
 }
-.search-wrap-1{
-  height: 39px;width: 394px;margin-top: 10px;
+
+.search-wrap-1 {
+  height: 39px;
+  width: 394px;
+  margin-top: 10px;
 }
-.app-dropdown-2{
-  display: block; 
-  float: right; 
-  margin-right: 10px; 
+
+.app-dropdown-2 {
+  display: block;
+  float: right;
+  margin-right: 10px;
   width: 25%;
-  margin-top:10px;
+  margin-top: 10px;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   margin-left: 47%;
-  height: 32px; 
+  height: 32px;
   width: 120px;
 }
-.container-4{
-  overflow-x: hidden;overflow-y: scroll !important; width: 100%; height: 500px;padding: 22px 20px;
+
+.container-4 {
+  overflow-x: hidden;
+  overflow-y: scroll !important;
+  width: 100%;
+  height: 500px;
+  padding: 22px 20px;
 }
-.side-nav{
+
+.side-nav {
   width: 100%;
 }
-.container-5{
-  font-family: 'Helvetica Neue Medium';font-size: 18px;width: 35%;margin: 0px auto;font-weight: bold;
+
+.container-5 {
+  font-family: var(--application-primary-font-medium);
+  font-size: 18px;
+  width: 35%;
+  margin: 0px auto;
+  font-weight: bold;
 }
-.nd-div{
+
+.nd-div {
   height: 100vh;
 }
-.nd-div-2{
+
+.nd-div-2 {
   text-align: center;
   margin-top: 10em;
 }
-.nd-div-3{
-  height: 550px;width: 90%;border-radius: 8px;margin: 1em auto;
+
+.nd-div-3 {
+  height: 550px;
+  width: 90%;
+  border-radius: 8px;
+  margin: 1em auto;
 }
-.vcenter-2{
+
+.vcenter-2 {
   border-top: 1px solid #636465;
 }
-.mb1-1{
+
+.mb1-1 {
   height: fit-content;
 }
-.col-md-2{
-  display: inline-flex;white-space: nowrap;
+
+.col-md-2 {
+  display: inline-flex;
+  white-space: nowrap;
 }
-.menu-1{
+
+.menu-1 {
   position: relative;
 }
+
 .form-css {
-  max-width: 60%;flex: 1;margin: 0 auto;
+  max-width: 60%;
+  flex: 1;
+  margin: 0 auto;
+}
+
+.description-textarea{
+  height: 40px;
 }

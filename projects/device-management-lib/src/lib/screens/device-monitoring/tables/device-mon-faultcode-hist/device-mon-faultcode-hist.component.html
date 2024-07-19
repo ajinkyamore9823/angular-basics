@@ -1,39 +1,40 @@
 <div>
+  <div class="kamp-mat-table">
   <mat-table [dataSource]="dataSource">
 
     <ng-container matColumnDef="dateTime">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+      <mat-header-cell *matHeaderCellDef>
         DATE & TIME </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+      <mat-cell *matCellDef="let element">
         {{element.dateTime}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="faultsType">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+      <mat-header-cell *matHeaderCellDef>
         FAULTS TYPE </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+      <mat-cell *matCellDef="let element">
         {{element.faultsType}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="description">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
+      <mat-header-cell *matHeaderCellDef>
         FAULTS DESCRIPTION </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+      <mat-cell *matCellDef="let element">
         {{element.data}} </mat-cell>
 
     </ng-container>
 
     <ng-container matColumnDef="reasonCode">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell1">
+      <mat-header-cell *matHeaderCellDef>
         REASON CODE </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+      <mat-cell *matCellDef="let element">
         {{element.reasonCode}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="hardwareId">
-      <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell1">
+      <mat-header-cell *matHeaderCellDef>
         HARDWARE ID </mat-header-cell>
-      <mat-cell *matCellDef="let element" class="nd-mat-cell">
+      <mat-cell *matCellDef="let element">
         {{element.hardwareId}} </mat-cell>
     </ng-container>
 
@@ -45,10 +46,11 @@
           {{element.hardwarePosition}} </mat-cell>
       </ng-container> -->
 
-    <mat-header-row *matHeaderRowDef="displayedColumns" class="nd-mat-header-row">
+    <mat-header-row *matHeaderRowDef="displayedColumns">
     </mat-header-row>
-    <mat-row *matRowDef="let row; columns: displayedColumns;" class="nd-mat-row"></mat-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
   </mat-table>
+</div>
 
   <h3 class="p-1 px-5" *ngIf="dataSource.data.length === 0" class="nd-h3">No records found</h3>
 

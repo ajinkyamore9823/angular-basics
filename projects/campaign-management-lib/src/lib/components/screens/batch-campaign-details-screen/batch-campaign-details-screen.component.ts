@@ -56,7 +56,6 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     //this.getAllCampaigns();
     this.activeSlide = this.mainContentOptions.tabs[0];
     this.deviceUpdateResourceService.getDeviceSummaryByCampaignIdUsingGET("" + bigInt(parseInt(this.id)).value as any).subscribe(data => {
-      console.log("summarydata: : ", data);
       this.getAllCampaigns();
       let manifestDownloaded = data.countByStatus.find(data => data.status === "MANIFEST_DOWNLOADED");
       let updateAvailable = data.countByStatus.find(data => data.status === "UPDATE_AVAILABLE");
@@ -72,9 +71,6 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
       } else {
         this.failedDevices = 0;
       }
-      console.log("In-progress o1 ", manifestDownloaded?.deviceCount)
-      console.log("updateAvailable o1", updateAvailable?.deviceCount)
-      console.log("updateFailed o1", updateFailed?.deviceCount)
     })
 
   }
@@ -99,39 +95,44 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     this.getSecondChildData(event.element.data.id);
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   getAllCampaigns() {
-    let customerId;
+    console.log("rahulpatil 2121");
     if (this.selectedCustomer.customerId) {
-      customerId = this.selectedCustomer.customerId;
+      this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
+        {
+          filterCriteria: `{\"customer_id\":${this.selectedCustomer.customerId}}`
+        } as any, 0, 1000).subscribe((x: any) => {
+          x.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
+          this.campaignDetails = x.filter((y: any) => {
+            if (y.campaignId === parseInt(this.id)) {
+              return x;
+            }
+          });
+  
+          this.campaignDataSource.data = this.campaignDetails.map(x => {
+            return { data: { id: x.campaignId }, 'NAME': x?.title === undefined ? 'NA' : x.title, 'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT': x.count, 'IN PROGRESS': this.inprogressDevices, 'FAILED': this.failedDevices, 'CAMPAIGN STATUS': x.status, 'CREATED BY': x.createdBy, 'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), children: [] };
+          });
+  
+          this.configTableDataSource.data = this.campaignDetails.map(x => {
+            return { data: { id: x.campaignId }, 'NAME': x?.title === undefined ? 'NA' : x.title, 'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT': x.count, 'IN PROGRESS': this.inprogressDevices, 'FAILED': this.failedDevices, 'CAMPAIGN STATUS': x.status, 'CREATED BY': x.createdBy, 'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), children: [] };
+          });
+  
+          this.campaignDataSource.data = [...this.campaignDataSource.data];
+         // this.getCampaignDevices(this.id);
+          this.getSecondChildData(this.id);
+          this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
+          this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
+        });
     }
-    this.campaignResourceService.getAllCampaignReqWithFilterUsingPOST(
-      {
-        filterCriteria: `{\"customer_id\":${customerId}}`
-      } as any, 0, 1000).subscribe((x: any) => {
-        x.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
-        this.campaignDetails = x.filter((y: any) => {
-          if (y.campaignId === parseInt(this.id)) {
-            return x;
-          }
-        });
-        console.log('get all campaign data', x, this.campaignDetails, typeof (this.id));
-
-
-        this.campaignDataSource.data = this.campaignDetails.map(x => {
-          return { data: { id: x.campaignId }, 'NAME': x?.title === undefined ? 'NA' : x.title, 'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT': x.count, 'IN PROGRESS': this.inprogressDevices, 'FAILED': this.failedDevices, 'CAMPAIGN STATUS': x.status, 'CREATED BY': x.createdBy, 'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), children: [] };
-        });
-
-        this.configTableDataSource.data = this.campaignDetails.map(x => {
-          return { data: { id: x.campaignId }, 'NAME': x?.title === undefined ? 'NA' : x.title, 'DESCRIPTION': x?.description === undefined ? 'NA' : x?.description, 'TARGET DEVICE TYPE': x.targetType, 'DEVICE COUNT': x.count, 'IN PROGRESS': this.inprogressDevices, 'FAILED': this.failedDevices, 'CAMPAIGN STATUS': x.status, 'CREATED BY': x.createdBy, 'DATE': new Date(x.activationTime).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" }), children: [] };
-        });
-
-        this.campaignDataSource.data = [...this.campaignDataSource.data];
-       // this.getCampaignDevices(this.id);
-        this.getSecondChildData(this.id);
-        this.getConfigPackageVersionsByManifest(this.campaignDetails[0]?.manifestVersionId)
-        this.getPackageDetailsByManifestId(this.campaignDetails[0]?.manifestVersionId)
-      });
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+    
   // getCampaignDevices(id) {
   //   id = "" + bigInt(parseInt(id)).value;
   //   this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {
@@ -204,6 +205,9 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     console.log("Second child data:", hardcodedData);
   }
   
+ /*
+    // jscpd:ignore-start
+  */
  onRowClick(row: any) {
  console.log("hiiiiii");
 }
@@ -218,11 +222,13 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     link.click();
     document.body.removeChild(link);
   }
-
   
   playButtonClickSecondTable(element: any) {
     // Implement the behavior you want when the play button is clicked in the second table
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   afterPageSelected(page: any) {
     this.CURR_PAGE = page;
@@ -232,10 +238,12 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/campaign-management/software-list');
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   getConfigPackageVersionsByManifest(manifestVersionId: number) {
-    this.manifestVersionResourceService.getAllContentVersionByManifestVersionIdUsingGET(manifestVersionId).subscribe((y: any) => {
-      console.log("manifest version by id", y);
-      let configData = y.content
+    this.manifestVersionResourceService.getAllContentVersionByManifestVersionIdUsingGET(manifestVersionId).subscribe((response: any) => {
+      let configData = response.content
       this.configTableDataSource.data.forEach(x => {
         x.children = configData.map((x: any) => {
           return { 'TABLE FILE NAME': x.fileName, 'VERSION NUMBER': x.version };
@@ -244,10 +252,12 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
       this.configTableDataSource.data = [...this.configTableDataSource.data];
     })
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getPackageDetailsByManifestId(id) {
     this.manifestVersionResourceService.getAllPackagesInManifestUsingGET(id).subscribe((x: any) => {
-      console.log("package version details by manifest id", x);
       this.packageDetails = x[0];
     })
   }

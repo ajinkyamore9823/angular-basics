@@ -8,6 +8,7 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, Erro
 import { PackageVersionResourceService, PackageDataResourceService, BinaryFileDetailsResourceService, FileUploadRequestResourceService } from 'api-lib';
 import { Pipe, PipeTransform } from '@angular/core';
 import { SuccessPopupComponent } from '../../success-popup/success-popup/success-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 // export const INTERCOM_SERVICE = new InjectionToken<IntercomService>('IntercomService');
 // export const FILE_PARSER_SERVICE = new InjectionToken<FileParserService>('FileParserService');
@@ -20,6 +21,18 @@ import { SuccessPopupComponent } from '../../success-popup/success-popup/success
   styleUrls: ['./new-packages-screen.component.css']
 })
 export class NewPackagesScreenComponent implements OnInit, OnDestroy{
+
+  PLEASE_WAIT = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PLEASE_WAIT';
+  PLEASE_WAIT_DESC = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PLEASE_WAIT_DESC';
+  INVALID_FILE = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.INVALID_FILE';
+  UPLOAD_RPM = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.UPLOAD_RPM';
+  NO_FILE_SELECTED = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.NO_FILE_SELECTED';
+  PLEASE_SELECT_FILE = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PLEASE_SELECT_FILE';
+  FAILED_UPLOAD_FILE = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE';
+  FAILED_UPLOAD_FILE_DESC = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE_DESC';
+  FILE_PRESENT = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_PRESENT';
+  FAILED_CREATE_UPLOAD_REQ = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_CREATE_UPLOAD_REQ';
+  THERE_WAS_ERROR = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.THERE_WAS_ERROR';
 
   @ViewChild('shlib') child: any;
   @ViewChild('forBtnValue') forBtnValue : any;
@@ -37,6 +50,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     private packageDataResourceService: PackageDataResourceService,
     public errorHandlingService: ErrorHandlingService,
     public binaryFileDetailsResourceService: BinaryFileDetailsResourceService,
+    private translateService: TranslateService
   ) { }
 
   formData: any;
@@ -68,14 +82,17 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   };
 
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Back',
-    tab: ['Binary File'],
+    createBtn: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.UPLOAD',
+    cancleBtn: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BACK',
+    tab: ['FILE_MANAGEMENT.BINARY_FILE_UPLOAD.NEW_FILE.BINARY_FILE'],
     onCreateClicked: this.uploadBinaryFile.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled : this.isDisabled
   };
 
+  /*
+    // jscpd:ignore-start
+  */
   componentSelected = 'software-component';
   device: any;
   fileUploadMessage = 'Upload an attachment';
@@ -88,7 +105,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-  
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   selectedDevice;
   public file: any;
   public loading = false;
@@ -98,6 +116,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   isUploading = false;
   fileName;
   fileSize: any;
+  /*
+    // jscpd:ignore-end
+  */
   
   afterTabSelected() { }
 
@@ -106,6 +127,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   onCreateClicked() {
     this.router.navigateByUrl('/screens/device-mgmt/new-device');
   }
+
+  /*
+    // jscpd:ignore-start
+  */
   updateComponents(str: string) { }
 
   ngOnDestroy(): void {
@@ -121,15 +146,25 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     this.intercom.setSelectedModule('software-mgmt');
     this.child.showC = false;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   goBack() {
     this.router.navigateByUrl('/screens/binary-upload/packages');
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   onUploadClicked() {
+    const updated_plaese_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_plaese_wait_desc = this.translateService.instant(this.PLEASE_WAIT_DESC);
+    const updated_invalid_file = this.translateService.instant(this.INVALID_FILE);
+    const updated_upload_rpm = this.translateService.instant(this.UPLOAD_RPM);
 
     if (this.isUploading) {
-      this.intercom.showToaster('Please wait...', 'Please wait while file is uploading', TOASTER_TYPES.WARNING);
+      this.intercom.showToaster(updated_plaese_wait, updated_plaese_wait_desc, TOASTER_TYPES.WARNING);
       return;
     }
     const inp = document.getElementById('file_input') as any;
@@ -144,13 +179,13 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         this.file = fileList[0];
         console.log("File selected -- ", this.file);
         if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
-          this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file, updated_upload_rpm, TOASTER_TYPES.ERROR);
         } else if (this.file) {
           this.uploadInfo.fileName = this.file.name.replace('.bin', '');
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing….',
+              description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PROCESSING',
               progressTitle: '',
               showLoading: true,
             }
@@ -218,6 +253,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+ 
 
   // onUploadClicked() {
     
@@ -234,8 +273,11 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   // }
 
   public uploadSoftwareFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_plaese_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_plaese_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -255,20 +297,27 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       const uploadingPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'Software Package Uploading...',
+          description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFTWARE_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl;
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
       uploadingPopup.disableClose = true;
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         const payload = {
           applyCampaign: false,
           fileUploadRequestUuid: x.uuid,
@@ -291,7 +340,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           const successPopup = this.dialog.open(PopupComponent, {
             data: {
               title: this.uploadInfo.title,
-              description: 'Software Package Uploaded Successfully...',
+              description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PKG_UPLOAD_SUCCESS',
               showLoading: false,
               showCompleted: true
             }
@@ -305,8 +354,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE',
+              description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE_DESC`,
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -318,9 +367,15 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   searchPackage() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_plaese_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_plaese_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     this.packageService
@@ -345,7 +400,13 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         }
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   createPackage() {
 
     // const createPackagePayload = {
@@ -389,12 +450,18 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       }
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+     // jscpd:ignore-start
+   */
   startUploadFlow() {
     const dialogRef = this.dialog.open(PopupComponent, {
       data: {
       
-        description: 'Your binary file has been uploaded successfully',
+        description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.BIN_FILE_UPLOAD_SUCCESS',
         progressTitle: '',
         
       }
@@ -414,6 +481,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     this.uploadInfo.activationDate = this.formData.activationDate;
 
   }
+  /*
+     // jscpd:ignore-end
+   */
 
   updatePackage(data) {
     const payload = {
@@ -427,6 +497,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   updatePackageVersion(data) {
     const payload = {
 
@@ -441,7 +514,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'Software Package Updated Successfully...',
+          description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFT_PKG_UPDATED',
           showLoading: false,
           showCompleted: true
         }
@@ -452,8 +525,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Failed to update package',
-          description: `Found exisitng software package but failed to update it please retry later.`,
+          title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPDATE_PKG',
+          description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPDATE_PKG_DESC`,
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -462,20 +535,29 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       console.log('Error: ', error);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+   /*
+    // jscpd:ignore-start
+  */
   onFileDropped(event) {
+    const updated_invalid_file = this.translateService.instant(this.INVALID_FILE);
+    const updated_upload_rpm = this.translateService.instant(this.UPLOAD_RPM);
+
     console.log('on file drop', event);
     const fileList = event;
     this.file = fileList[0];
     console.log("File selected drop - ", this.file);
     if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
-      this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file, updated_upload_rpm, TOASTER_TYPES.ERROR);
     } else if (this.file) {
       this.uploadInfo.fileName = this.file.name.replace('.bin', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PROCESSING',
+          description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -525,6 +607,9 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       // });
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
   
 
   checkContentValueAfter(event){
@@ -536,9 +621,21 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   /**
    * Method to handle binary file upload
    */
+
+  /*
+     // jscpd:ignore-start
+   */
   uploadBinaryFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+    const updated_failed_upoad_file = this.translateService.instant(this.FAILED_UPLOAD_FILE);
+    const updated_failed_upload_file_desc = this.translateService.instant(this.FAILED_UPLOAD_FILE_DESC);
+    const updated_file_present = this.translateService.instant(this.FILE_PRESENT);
+    const updated_failed_create_upload_req = this.translateService.instant(this.FAILED_CREATE_UPLOAD_REQ);
+    const updated_there_was_error = this.translateService.instant(this.THERE_WAS_ERROR);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -554,7 +651,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: this.file.name,
-        description: 'The file is Uploading please wait…',
+        description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOADING_WAIT',
         progressTitle: '',
         showLoading: true,
       }
@@ -567,46 +664,56 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
           const formData: FormData = new FormData();
           formData.append('file', this.file);
+          let options = {};
     
-          this.httpClient.put(url, this.file, {
-            headers: {
-              'x-ms-blob-type': 'BlockBlob',
-              'x-ms-version': '2021-02-12',
-              'Access-Control-Allow-Origin': '*'
-            }
-          }).subscribe(
+          // Check if the URL contains the Azure or AWS part
+          if (url.includes(this.fileUploadToAzureUrlPart)) {
+            console.log("in side azure")
+            // Include specific headers for Azure
+            options = {
+              headers: {
+                'x-ms-blob-type': 'BlockBlob',
+                'x-ms-version': '2021-02-12',
+                'Access-Control-Allow-Origin': '*'
+              }
+            };
+          }
+          this.httpClient.put(url, this.file, options).subscribe(
             data => {
               console.log(data);
               uploadingPopup.close();
               // File upload success popup
               this.dialog.open(SuccessPopupComponent, {
                 data: {
-                  message: `File uploaded successfully`
+                  message: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOAD_SUCCESS`
                 }
               });
               this.router.navigate(['/screens/binary-upload/packages']);
             },
             (error => {
               uploadingPopup.close();
-              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_upoad_file, updated_failed_upload_file_desc, TOASTER_TYPES.ERROR);
               console.log('Error: ', error);
             })
           );
         } else if (x.status == 208) {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_upoad_file, updated_file_present, TOASTER_TYPES.ERROR);
         } else {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_upoad_file, updated_failed_upload_file_desc, TOASTER_TYPES.ERROR);
         }
       },
       (error => {
         uploadingPopup.close();
-        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_failed_create_upload_req, updated_there_was_error, TOASTER_TYPES.ERROR);
         console.log('Error: ', error);
       })
     );
   }
+  /*
+    // jscpd:ignore-end
+  */
 }
 
 

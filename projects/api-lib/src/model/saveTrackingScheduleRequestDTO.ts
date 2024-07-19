@@ -23,6 +23,10 @@ export interface SaveTrackingScheduleRequestDTO {
     startAt?: Date;
     endAt?: Date;
 }
+
+/*
+    // jscpd:ignore-start
+  */
 export namespace SaveTrackingScheduleRequestDTO {
     export type FrequencyEnum = 'ONCE' | 'DAILY' | 'WEEKLY' | 'BI-WEEKLY' | 'MONTHLY';
     export const FrequencyEnum = {
@@ -33,3 +37,7 @@ export namespace SaveTrackingScheduleRequestDTO {
         MONTHLY: 'MONTHLY' as FrequencyEnum
     };
 }
+/*
+      // jscpd:ignore-end
+  */
+

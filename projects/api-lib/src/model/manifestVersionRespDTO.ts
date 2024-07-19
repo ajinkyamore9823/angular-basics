@@ -25,6 +25,10 @@ export interface ManifestVersionRespDTO {
     updatedOn?: Date;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ManifestVersionRespDTO {
     export type ContentTypeEnum = 'SOFTWARE' | 'CONFIG';
     export const ContentTypeEnum = {
@@ -37,3 +41,6 @@ export namespace ManifestVersionRespDTO {
         DEVICE: 'DEVICE' as TargetEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

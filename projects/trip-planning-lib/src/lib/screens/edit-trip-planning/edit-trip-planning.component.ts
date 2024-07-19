@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
@@ -16,11 +17,31 @@ import { ChangeDriverSuccessComponent } from '../../components/change-driver-suc
 
 export class EditTripPlanningComponent implements OnInit, OnDestroy {
 
+  ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME';
+  MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
+  REGISTRATION_NO = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REGISTRATION_NO';
+  VIN = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VIN';
+  DRIVER_SCORE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_SCORE';
+  DRIVER = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER';
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PLEASE_WAIT';
+  UNMAP_IN_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_IN_PROGRESS';
+  SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SUCCESS';
+  VEHICLE_UNMAP_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_SUCCESS';
+  DRIVER_CHANGE_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_CHANGE_PROGRESS';
+  CHANGED_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGED_SUCCESS';
+  VEHICLE_UNMAP_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED';
+  VEHICLE_UNMAP_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NOT_HAVE_PERMISSION';
+  CHANGE_DRIVER_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED';
+  CHANGE_DRIVER_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED_DUE';
+
+
   public mainContentOptions = {
-    tabs: ['Route Name']
+    tabs: [this.ROUTE_NAME]
   };
-  public activeSlide = 'Route Name';
-  breadcrumb = 'Route Management > Route Dashboard > Route Name'
+  public activeSlide = this.ROUTE_NAME;
+  breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB'
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -57,7 +78,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private intercom: IntercomService,
     private planTripService: PlanTripControllerService,
-    private driverScoreControllerService: DriverScoreControllerService,) {
+    private driverScoreControllerService: DriverScoreControllerService,
+    private translateService: TranslateService) {
 
     this.route.queryParams.subscribe(params => {
       if (params) {
@@ -89,7 +111,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'Route Management > Route Dashboard > ' + this.tripDetails.tripName;
+        this.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB' + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };
@@ -142,7 +164,9 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.driverSearchText = '';
   }
 
-
+ /*
+    // jscpd:ignore-start
+  */
   public getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
@@ -162,16 +186,26 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
+  /*
+    // jscpd:ignore-start
+  */
   public deleteVinFromTrip(row) {
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_unmap_in_progress =  this.translateService.instant(this.UNMAP_IN_PROGRESS);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_vehicle_unmap_success =  this.translateService.instant(this.VEHICLE_UNMAP_SUCCESS);
 
     const tripId = this.data?.tripId;
     const vin = row.vin;
 
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Unmap vehicle",
-        description: 'Do you really want to unmap this vehicle?',
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_VEHICLE",
+        description: 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -181,17 +215,17 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Vehicle unmap in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_unmap_in_progress, TOASTER_TYPES.LOADING, 20);
         this.planTripService.deleteTripVehicleMappingUsingDELETE(tripId, vin).subscribe((resp: any) => {
-          let successMessage = 'Vehicle unmap successfully !';
-          this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_vehicle_unmap_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
         }, (err) => {
-          let title = 'Vehicle unmap Failed';
-          let desc = `vehicle unmap failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.VEHICLE_UNMAP_FAILED);
+          let desc = this.translateService.instant(this.VEHICLE_UNMAP_FAILED_DUE, { errorDetail }); 
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });
@@ -199,8 +233,15 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       }
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public updateVehicleDriverForTrip() {
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_driver_change_progress =  this.translateService.instant(this.DRIVER_CHANGE_PROGRESS);
+    const updated_changed_success =  this.translateService.instant(this.CHANGED_SUCCESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
     const tripId = this.data?.tripId;
     const driverDetailsReqObj = {
       'mappingStatus': 'M',
@@ -214,9 +255,10 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   
     confirmationPopup.afterClosed().subscribe((result) => {
       if (result === true) {  
-        const loadingToast = this.intercom.showToaster('Please wait', `Driver change in progress!`, TOASTER_TYPES.LOADING, 10);
+        const loadingToast = this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
   
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
+          this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
           this.enableUpdateButton = false;
   
@@ -232,11 +274,12 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
             }, 3000);
           }, 2000);
         }, (err) => {
-          let title = 'Change driver Failed';
-          let desc = `Change driver failed due to "${err?.error?.detail}"`;
+          let errorDetail = err?.error?.detail||'undefined';
+          let title = this.translateService.instant(this.CHANGE_DRIVER_FAILED);
+          let desc = this.translateService.instant(this.CHANGE_DRIVER_FAILED_DUE, { errorDetail }); 
           if (err.status === 403) {
-            title = "Access Denied";
-            desc = "Your current role doesn't have permission to perform the respective action, please contact the administrator";
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
         });

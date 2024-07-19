@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'Route Management'" [breadcrumb]="breadcrumb">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="breadcrumb |translate">
 
   <div class="outermost-container">
     <!-- <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -16,31 +16,31 @@
       <div class="buttons-box">
       <div *ngIf="selectedStep !== 0" class="back-btn">
         <button class="kamp-secondary-button-with-border" (click)="onBackClick()">
-          Back
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.BACK'|translate}}
         </button>
       </div>
 
       <div *ngIf="selectedStep === 0" class="cancel-btn">
         <button class="cancel-button" (click)="onCancelClick()">
-          cancel
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CANCEL'|translate}}
         </button>
       </div>
 
       <div *ngIf="selectedStep === 0" class="next-btn">
         <button class="kamp-primary-button" [disabled]="!vehicleForm.valid" (click)="onFindCarBtnClick()">
-          Next
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NEXT'|translate}}
         </button>
       </div>
 
       <div *ngIf="selectedStep === 1" class="next-btn">
         <button class="kamp-primary-button" [disabled]="!assignedVehicles.length" (click)="showSummaryScreen()">
-          Next
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NEXT'|translate}}
         </button>
       </div>
 
       <div *ngIf="selectedStep === 2" class="submit-btn">
         <button [disabled]="!selectedVins.length" class="kamp-primary-button" (click)="onSubmitClick()">
-          Submit
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SUBMIT'|translate}}
         </button>
       </div>
     </div>
@@ -55,26 +55,26 @@
 
       <mat-horizontal-stepper [linear]="false" #stepper labelPosition="bottom" class="kamp-stepper-section">
         <mat-step [stepControl]="vehicleForm">
-          <ng-template matStepLabel>Route Details</ng-template>
+          <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_DETAILS'|translate}}</ng-template>
           <div>
             <form [formGroup]="vehicleForm">
               <div class="form-wrapper form-section">
                 <div class="button-div">
                   <div class="kamp-input-box">
-                    <label class="kamp-input-label" for="trip_name">Route Name <span class="required-fields">*</span></label>
-                    <input placeholder="Enter Route Name" id="trip_name" formControlName="tripName" class="form-control shadow-none kamp-input" type="text"
+                    <label class="kamp-input-label" for="trip_name">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME'|translate}} <span class="required-fields">*</span></label>
+                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME_PLACEHOLDER'|translate}}" id="trip_name" formControlName="tripName" class="form-control shadow-none kamp-input" type="text"
                       autocomplete="off"
                       [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
                     <small class="input-error-msg"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).hasError">
                       {{
-                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg}}
+                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('tripName')).getErrorMsg | translate}}
                     </small>
                   </div>  
 
                   <div class="date-div">
                     <div class="kamp-input-box">
-                      <label class="kamp-input-label">Start Route Date & Time <span class="required-fields">*</span></label>
+                      <label class="kamp-input-label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
                       <div class="shadow-none kamp-input date-input" (click)="showFromCalendar()">
                         <div>
@@ -84,7 +84,7 @@
                           </span>
 
                           <span *ngIf="!fromDate" class="date-placeholder">
-                            Add trip date & time
+                            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_TRIP_DATE_TIME'|translate}}
                           </span>
 
                         </div>
@@ -93,14 +93,14 @@
 
                       <calender class="calender-box" #fromDateTime [inputDateFromComponent]="fromDate" [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)"
                         [isCompValid]="isCompValid"
-                        description="Are you sure for selecting the trip date & time for trip?">
+                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}">
                       </calender>
                     </div>
                   </div>
 
                   <div class="date-div">
                     <div class="kamp-input-box">
-                      <label class="kamp-input-label">End Route Date & Time <span class="required-fields">*</span></label>
+                      <label class="kamp-input-label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.END_ROUTE_DATE_TIME'|translate}} <span class="required-fields">*</span></label>
 
                       <div class="shadow-none kamp-input date-input" (click)="showFromCalendarForReturn()">
                         <div>
@@ -110,7 +110,7 @@
                           </span>
 
                           <span *ngIf="!tripEndDate" class="date-placeholder">
-                            Add trip end date & time
+                            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_TRIP_END_DATE_TIME'|translate}}
                           </span>
 
                         </div>
@@ -119,7 +119,7 @@
 
                       <calender class="calender-box" #tripEndDateTime [inputDateFromComponent]="tripEndDate" [(show)]="showCalForEndDate"
                         (afterDateSelected)="afterDateSelectedForEnd($event)" [isCompValid]="isCompValidReturn"
-                        description="Are you sure for selecting the trip date & time for trip?">
+                        description="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CALENDER_DESCRIPTION'|translate}}">
                       </calender>
                     </div>
                   </div>
@@ -128,10 +128,10 @@
                 <div class="trip-inp-div-no-center">
 
                   <div class="map-search-input col-3">
-                    <label for="mapSearchInputPickUp">Start Location <span class="required-fields">*</span></label>
+                    <label for="mapSearchInputPickUp">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_LOCATION'|translate}} <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input placeholder="Select Location" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
+                      <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_LOCATION'|translate}}" type="text" (input)="mapSearchPickUp()" formControlName="pickUpName" #mapSearchInputPickUp
                         class="location-input-container" />
                         <span class="clear-field-icon" (click)="clearInputField('pickUpName')">
                           <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
@@ -141,7 +141,7 @@
                     <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).hasError">
                       {{
-                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg }}
+                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('pickUpName')).getErrorMsg | translate}}
                     </small>
                     <div #resultList class="location-list-box" *ngIf="mapSearchResultsPickUp?.length">
                       <div *ngFor="let item of mapSearchResultsPickUp" (click)="onPickUpSelect(item)"
@@ -155,10 +155,10 @@
                   </div>
 
                   <div class="map-search-input col-3" *ngFor="let item of stopsArr; let ind = index">
-                    <label for="mapSearchInput-{{ind}}">Stop {{ind+1}} <span class="required-fields">*</span></label>
+                    <label for="mapSearchInput-{{ind}}">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.STOP'|translate}} {{ind+1}} <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input placeholder="Select Stop" [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
+                      <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_STOP'|translate}}" [value]="item.name" type="text" (input)="mapSearchForStop(ind)" id="mapSearchInput-{{ind}}"
                         class="location-input-container" />
                     </div>
 
@@ -173,10 +173,10 @@
                   </div>
 
                   <div class="map-search-input col-3">
-                    <label for="mapSearchInputDrop">Destination <span class="required-fields">*</span></label>
+                    <label for="mapSearchInputDrop">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DESTINATION'|translate}} <span class="required-fields">*</span></label>
                     <div>
                       <img class="loc-pin" src="/assets/img/trip-location-pin.png" alt="">
-                      <input placeholder="Select Destination" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
+                      <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_DESTINATION'|translate}}" type="text" (input)="mapSearchDrop()" formControlName="dropName" #mapSearchInputDrop
                         class="location-input-container" />
                         <span class="clear-field-icon" (click)="clearInputField('dropName')">
                           <img src="/assets/img/trip-planning-cancel-icon.png" alt="">
@@ -185,7 +185,7 @@
                     <small class="form-text text-danger invalid-input"
                       *ngIf="errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).hasError">
                       {{
-                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg
+                      errorHandlingService.getErrorMsgsForFields(vehicleForm.get('dropName')).getErrorMsg | translate
                       }}
                     </small>
                     <div #resultList class="location-list-box" *ngIf="mapSearchResultsDrop?.length">
@@ -204,14 +204,14 @@
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/Add.svg" alt="">
-                      Add stop
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_STOP'|translate}}
                     </button>
 
                     <button class="kamp-secondary-button-with-border h-45 pd-0"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/Vector.svg" alt="">
-                      Map view
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.MAP_VIEW'|translate}}
                     </button> 
                     
                   </div>
@@ -229,7 +229,7 @@
         </mat-step>
 
         <mat-step>
-          <ng-template matStepLabel>Vehicle & Drivers</ng-template>
+          <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VEHICLE_DRIVERS'|translate}}</ng-template>
           <div>
             <div class="body-wrap">
 
@@ -240,21 +240,21 @@
                       <img src="assets/img/trip_planning_filter.png" alt="">
                     </span>
                     <span>
-                      FILTERS
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.FILTERS'|translate}}
                     </span>
                   </div>
                   <div class="filter-search">
                     <img src="assets/img/search-icon.svg" alt="search-icon" class="search-icon">
-                    <input placeholder="SEARCH" type="search" class="search-input">
+                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH'|translate}}" type="search" class="search-input">
                   </div>
                 </div>
                 <div class="filter-select">
-                  <span class="filter-select-head">Select a Vehicle Type*</span>
-                  <span class="filter-select-text">User can select the device type multiple times without being limited
-                    to a single selection
+                  <span class="filter-select-head">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VEHICLE_TYPE'|translate}}</span>
+                  <span class="filter-select-text">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.USER_CAN_SELECT'|translate}}
+                   
                   </span>
                     <mat-form-field class="filter-dropdown-form-field">
-                      <mat-select panelClass="dropdown-with-search" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
+                      <mat-select panelClass="dropdown-with-search driver-dropdown-for-route" (selectionChange)="onFilterSelection(singleSelect.value)" [value]="selectedFilterOption" #singleSelect>
 
                         <mat-option [selected]=" filter == filterOptions[0] " *ngFor="let filter of filterOptions" [value]="filter">
                           <div class="filter-dropdown-options">
@@ -262,7 +262,7 @@
                               <span>
                                 <img src="assets/img/trip_selected_driver.png" alt="">
                               </span>
-                              {{filter}}
+                              {{filter | translate}}
                             </div>
                           </div>
                         </mat-option>
@@ -315,10 +315,10 @@
 
                 <div class="filter-btn-div">
                   <button (click)="onRestClick()" class="kamp-secondary-button-with-border">
-                    RESET
+                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.RESET'|translate}}
                   </button>
                   <button (click)="onApplyFilterClick()" class="kamp-primary-button">
-                    APPLY
+                    {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.APPLY'|translate}}
                   </button>
                 </div>
 
@@ -329,7 +329,7 @@
                 <div class="option-container">
 
                   <div class="col search-wrapper">
-                    <input class="search-input" placeholder="Search registration number .." type="search"
+                    <input class="search-input" placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH_PACEHOLDER'|translate}}" type="search"
                       (keydown.enter)="searchBtnClick()" (ngModelChange)="onInputChange($event)"
                       [(ngModel)]="searchText">
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -337,7 +337,7 @@
 
                   <div>
                     <button (click)="searchBtnClick()" class="kamp-primary-button search-btn">
-                      SEARCH
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH'|translate}}
                     </button>
                   </div>
 
@@ -347,19 +347,19 @@
                 <div class="selected-text-div">
                   <div *ngIf="selectedVins.length && totalDataSize">
                     <span class="selected-span-text">
-                      Selected Vehicles ({{selectedVins.length}}/{{totalDataSize}})
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECTED_VEHICLES'|translate}} ({{selectedVins.length}}/{{totalDataSize}})
                     </span>
                   </div>
 
                   <div *ngIf="!selectedVins.length">
                     <span class=" Choose-text">
-                      Choose vehicles to plan the journey.
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CHOOSE_VEHICLES'|translate}}
                     </span>
                   </div>
 
                   <div class="assign-btn">
                     <button class="kamp-primary-button" (click)="onAssignClick()" [disabled]="isAssignBtnDisabled()" >
-                      ASSIGN
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ASSIGN'|translate}}
                     </button>
                   </div>
 
@@ -372,7 +372,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
+                    <ngx-datatable-column [width]="50" [name]="MAKE_MODEL | translate" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
@@ -387,27 +387,27 @@
                       </ng-template>
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="registrationNumber" name="registration Number" [draggable]="false"
+                    <ngx-datatable-column prop="registrationNumber" [name]="REGISTRATION_NO | translate"  [draggable]="false"
                       [resizeable]="false" [sortable]="false">
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="vin" name="vin" [draggable]="false" [resizeable]="false"
+                    <ngx-datatable-column prop="vin" [name]="VIN | translate" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="driverId" name="Driver Name" [draggable]="false" [resizeable]="false"
+                    <ngx-datatable-column prop="driverId" [name]="DRIVER_NAME | translate" [draggable]="false" [resizeable]="false"
                       [sortable]="false">
 
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-form-field class="driver-dropdown-form-field">
                           <mat-select [disabled]="!selectedVins.includes(row.vin) || assignedVins.includes(row.vin)"
-                            (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search"
+                            (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search driver-dropdown-for-route"
                             #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()">
 
                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                             <div class="col search-wrapper">
-                              <input class="search-input" placeholder="Search" type="search"
+                              <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                                 [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                                 (keydown)="$event.stopPropagation()">
                               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -415,14 +415,14 @@
 
                             <div class="options-heading-div" *ngIf="driverList.length">
                               <div>
-                                Driver name
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_NAME'|translate}}
                               </div>
                               <div>
-                                Driver Rating
+                                {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_RATING'|translate}}
                               </div>
                             </div>
 
-                            <mat-option *ngIf="!driverList.length" [disabled]="true"> No Driver Found </mat-option>
+                            <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
 
                             <mat-option *ngFor="let driver of driverList" [value]="driver">
                               <div class="driver-dropdown-options">
@@ -480,7 +480,7 @@
                     <div class="card-second-row">
                       <div class="card-vertical-div">
                         <span class="label-class">
-                          Registration Number :
+                          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.REGISTRATION'|translate}}
                         </span>
                         <span class="value-class">
                           {{item.registrationNumber}}
@@ -488,7 +488,7 @@
                       </div>
                       <div class="card-vertical-div">
                         <span class="label-class">
-                          Driver :
+                          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER'|translate}}
                         </span>
                         <span class="value-class">
                           {{item.driverName}}
@@ -510,7 +510,7 @@
 
                 <div class="row-sb p-3 mt-3 vcenter mb-30 table-border">
                   <div class="page-size-container">
-                    <span class="page-size-title">Row per page</span>
+                    <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROW_PER_PAGE'|translate}}</span>
                     <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="paging-dropdown"
                       [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
                       [value]="selectedPageSize">
@@ -530,30 +530,30 @@
         </mat-step>
 
           <mat-step>
-            <ng-template matStepLabel>Summary</ng-template>
+            <ng-template matStepLabel>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SUMMARY'|translate}}</ng-template>
             <div class="summary-container">
               <div class="summary-details">
                 <div>
-                  <span class="label">Route Name</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
+                  <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_NAME'|translate}}</span><br> <b> {{ vehicleForm.controls.tripName.value }} </b>
                   <div class="date-time-row">
                     <div class="start-date-div">
-                      <span class="label">Start Route Date & Time</span><br>
+                      <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_ROUTE'|translate}}</span><br>
                       <span>  <b> {{ fromDate | date : "medium" }} </b> </span><br>
                     </div>
                     <div class="end-date-div">
-                      <span class="label">End Route Date & Time</span><br>
+                      <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.END_ROUTE'|translate}}</span><br>
                       <span> <b> {{ tripEndDate | date : "medium" }} </b> </span><br>
                     </div>
                   </div>
                   <div class="location-row">
                     <div class="location-item">
-                      <span class="label">Start Location</span><br>
+                      <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_LOCATION'|translate}}</span><br>
                       <b>{{ selectedPickupData?.name }}</b>
                     </div>
           
                   
                     <div *ngFor="let stop of stopsArr; let ind = index" class="location-item">
-                      <span class="label">Stop {{ ind + 1 }}</span><br>
+                      <span class="label">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.STOP'|translate}} {{ ind + 1 }}</span><br>
                       <b>{{ stop.name }}</b><br>
                     </div>
           
@@ -580,7 +580,7 @@
               <div class="vehicle-info-div">
                 <div class="vehicles-header">
                   <img src="assets/img/Car.png" class="car-icon" alt="" />
-                  {{assignedVehicles.length}} Cars</div>
+                  {{assignedVehicles.length}} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CARS'|translate}}</div>
 
                 <div class="selected-vehicles" *ngIf="assignedVehicles.length > 0">
                   <table>

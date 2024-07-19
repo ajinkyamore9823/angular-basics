@@ -11,6 +11,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription } from 'rxjs';
 import { of } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('UserDetailsScreenComponent', () => {
   let component: UserDetailsScreenComponent;
@@ -38,7 +39,7 @@ describe('UserDetailsScreenComponent', () => {
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
-      imports: [HttpClientModule, HttpClientTestingModule],
+      imports: [HttpClientModule, HttpClientTestingModule,TranslateModule.forRoot()],
       declarations: [UserDetailsScreenComponent],
       providers: [
         { provide: ActivatedRoute, useFactory: activatedRouteStub },

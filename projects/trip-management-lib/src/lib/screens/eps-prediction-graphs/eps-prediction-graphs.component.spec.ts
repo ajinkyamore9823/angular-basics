@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EpsPredictionGraphsComponent } from './eps-prediction-graphs.component';
 import { EpsDataService } from '../../service/eps-data.service';
 import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('EpsPredictionGraphsComponent', () => {
   let component: EpsPredictionGraphsComponent;
@@ -11,8 +12,8 @@ describe('EpsPredictionGraphsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsPredictionGraphsComponent ],
-      providers: [EpsDataService],
-      imports:[HttpClientModule]
+      providers: [EpsDataService, TranslateService],
+      imports:[HttpClientModule, TranslateModule.forRoot()]
     })
     .compileComponents();
   });

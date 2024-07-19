@@ -1,56 +1,54 @@
 <div>
+  <div class="kamp-mat-table">
     <mat-table [dataSource]="dataSource">
   
       <ng-container matColumnDef="reportedOn">
-        <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell"
-          (click)="sort(displayedColumns[0])">
-          DATE & TIME &nbsp; <img class="image" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element" class="nd-mat-cell">
-          <div class="reported-on"  title="{{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}}"> <span> {{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}} </span></div> </mat-cell>
+        <mat-header-cell *matHeaderCellDef 
+        (click)="sort(displayedColumns[0])">
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_TIME' | translate}} &nbsp; <img class="image" (click)="sort(displayedColumns[0])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2"  title="{{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}}"> <span> {{element.reportedOn | date : 'MMM d, y, h:mm:ss a'}} </span></div> </mat-cell>
       </ng-container> 
   
       <ng-container matColumnDef="description">
-        <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell"
+        <mat-header-cell *matHeaderCellDef
          (click)="sort(displayedColumns[1])">
-          FAULT DESCRIPTION  &nbsp;  <img class="image" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
-        <mat-cell *matCellDef="let element" class="nd-mat-cell">
+         {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FAULT_DESCRIPTION' | translate}}  &nbsp;  <img class="image" (click)="sort(displayedColumns[1])" src="assets/img/sort.svg" /></mat-header-cell>
+        <mat-cell *matCellDef="let element">
         <div  title="{{element.description}}"> <span>{{element.description}}</span></div></mat-cell>  
       </ng-container>
   
       <ng-container matColumnDef="reasonCode">
-        <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell"
+        <mat-header-cell *matHeaderCellDef
          (click)="sort(displayedColumns[2])">
-          REASON CODE  &nbsp;  <img class="image" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element" class="nd-mat-cell">
-          <div class="reported-on" title="{{element.reasonCode}}"> <span>{{element.reasonCode}}</span></div></mat-cell>
+         {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.REASON_CODE' | translate}}  &nbsp;  <img class="image" (click)="sort(displayedColumns[2])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2" title="{{element.reasonCode}}"> <span>{{element.reasonCode}}</span></div></mat-cell>
       </ng-container>
   
       <ng-container matColumnDef="hardwareId">
         <mat-header-cell *matHeaderCellDef
-        class="nd-mat-header-cell" (click)="sort(displayedColumns[3])">
-          HARDWARE ID  &nbsp; <img class="image" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-        class="nd-mat-cell">
-          <div class="reported-on" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>
+        (click)="sort(displayedColumns[3])">
+        {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.HARDWARE_ID' | translate}}  &nbsp; <img class="image" (click)="sort(displayedColumns[3])" src="assets/img/sort.svg" /> </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2" title="{{element.hardwareId}}"> <span>{{element.hardwareId}}</span></div> </mat-cell>
       </ng-container>
 
       <ng-container matColumnDef="actionCol">
-        <mat-header-cell *matHeaderCellDef class="nd-mat-header-cell">
-          Action &nbsp; </mat-header-cell>
-        <mat-cell *matCellDef="let element"
-        class="nd-mat-cell">
-          <div class="reported-on">
+        <mat-header-cell *matHeaderCellDef>
+          {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ACTION' | translate}} &nbsp; </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <div class="row-container-2">
             <span><button class="table-primary-btn" (click)="onViewClick(element)"> View Resolution</button></span></div>
         </mat-cell>
       </ng-container>
   
 
-      <mat-header-row *matHeaderRowDef="displayedColumns" class="nd-mat-header-row">
-      </mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;" class="nd-mat-row"></mat-row>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
-  
-    <h3 class="p-1 px-5" *ngIf="dataSource?.data?.length === 0" class="nd-h3" >No records found</h3>
+  </div>
+    <h3 class="p-1 px-5" *ngIf="dataSource?.data?.length === 0" class="nd-h3" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.NO_RECORDS_FOUND' | translate}}</h3>
   
   </div>
   

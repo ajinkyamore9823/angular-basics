@@ -2,17 +2,16 @@
 <div class="outer-popup-container">
     <div class="container mb-4 inner-popup-container">
         <h2 class="popup-header">
-            Terms and Conditions
+            {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.TERMS_AND_CONDITIONS' | translate}}
         </h2>
 
         <mat-divider class="divider"></mat-divider>
 
         <div class="mt-4">
             <div class="terms-conditions-div">
-                <p class="terms-conditions-text">In order to use this Services, You must first accept this Agreement.If You do not or cannot accept this Agreement, You are not permitted to use the Services.<br>
-                    You accept and agree to the terms of this Agreement on Your own behalf and/or on behalf of Your company, organization, educational institution, or agency, instrumentality as its authorized legal representative, by doing either of the following:<br>
-                    Checking the box displayed at the end of this Agreement if You are reading this on an website url or
-                        clicking an “Agree” or similar button, where this option is provided.                    
+                <p class="terms-conditions-text">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.IN_ORDER_TO_USE' | translate}}<br>
+                    {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.YOU_ACCEPT_AND_AGREE' | translate}}:<br>
+                    {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CHECKING_THE_BOX' | translate}}                    
                 </p>
             </div>
         </div>
@@ -20,8 +19,8 @@
 
     <div class="buttons-container">
         <div class="buttons-inner-container">
-            <app-button color="secondary" mat-button (click)="onDecline()" class="declineBtn">Decline</app-button>
-            <app-button mat-button (click)="onAccept()" class="acceptBtn">Accept</app-button>
+            <app-button color="secondary" mat-button (click)="onDecline()" class="declineBtn">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DECLINE' | translate}}</app-button>
+            <app-button mat-button (click)="onAccept()" class="acceptBtn">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.ACCEPT' | translate}}</app-button>
         </div>
     </div>
 </div>

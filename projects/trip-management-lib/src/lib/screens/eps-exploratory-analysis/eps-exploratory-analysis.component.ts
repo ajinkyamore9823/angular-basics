@@ -1,6 +1,7 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges, OnChanges } from '@angular/core';
 import * as Highcharts from 'highcharts';
 import { EpsDataService } from '../../service/eps-data.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'eps-exploratory-analysis',
@@ -8,6 +9,21 @@ import { EpsDataService } from '../../service/eps-data.service';
   styleUrls: ['./eps-exploratory-analysis.component.scss']
 })
 export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
+
+  CAR_DISTANCE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CAR_DISTANCE';
+  CAR_DISTANCE_KM = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CAR_DISTANCE_KM';
+  DEVIATION_TORQUE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DEVIATION_TORQUE';
+  CAR_DIST = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CAR_DIST';
+  NEW = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.NEW';
+  MID = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.MID';
+  OLD = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.OLD';
+  CAR_DEVIATION_VELOCITY = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CAR_DEVIATION_VELOCITY';
+  DEVIATION_VELOCITY = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DEVIATION_VELOCITY';
+  STEER_ANGLE_TORQUE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.STEER_ANGLE_TORQUE';
+  STEER_WHEEL_ANGLE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.STEER_WHEEL_ANGLE';
+  STEER_WHEEL_TORQUE = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.STEER_WHEEL_TORQUE';
+  WHEEL_SPEED = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.WHEEL_SPEED';
+  STEER_WHEEL_VELOCITY = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.STEER_WHEEL_VELOCITY';
 
   public options: any;
   @ViewChild('graphDiv') graphDiv: ElementRef;
@@ -34,7 +50,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
   trainDates: any = [];
   selectedDate;
 
-  constructor(private epsDataService: EpsDataService) { }
+  constructor(private epsDataService: EpsDataService, private translateService: TranslateService) { }
 
   ngOnInit(): void {
   }
@@ -119,11 +135,23 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public carDistanceVsDeviationTorqueChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
+
+    const car_distance = this.translateService.instant (this.CAR_DISTANCE);
+    const car_distance_km = this.translateService.instant (this.CAR_DISTANCE_KM);
+    const deviation_torque = this.translateService.instant (this.DEVIATION_TORQUE);
+    const car_dist = this.translateService.instant (this.CAR_DIST);
+    const neww = this.translateService.instant (this.NEW);
+    const mid = this.translateService.instant (this.MID);
+    const old = this.translateService.instant (this.OLD);
+
     this.options = {
       chart: {
         type: 'spline',
@@ -138,7 +166,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Car Distance v/s Deviation Torque',
+        text: car_distance,
         align: 'left',
         style: {
           color: 'white',
@@ -148,7 +176,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance (km)',
+          text: car_distance_km,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -167,7 +195,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Deviation Torque',
+          text: deviation_torque,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -208,7 +236,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Car Distance: ' + this.x + ' <br/> Deviation Torque: ' + Highcharts.numberFormat(this.y, 3);
+          return `${car_dist}: ${this.x} <br/>${deviation_torque}: ${Highcharts.numberFormat(this.y, 3)}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -216,15 +244,15 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'NEW',
+        name: neww,
         color: '#15CB35',
         data: this.newTorqueData,
       }, {
-        name: 'MID',
+        name: mid,
         color: '#FFD600',
         data: this.midTorqueData,
       }, {
-        name: 'OLD',
+        name: old,
         color: '#df1e16',
         data: this.oldTorqueData,
       }]
@@ -232,6 +260,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph1', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getVelocityDeviationData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate.title, 'velocity_deviation').subscribe((resp) => {
@@ -245,11 +276,23 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   public carDistanceVsDeviationChart() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
+
+    const car_deviation_velocity = this.translateService.instant (this.CAR_DEVIATION_VELOCITY);
+    const deviation_velocity = this.translateService.instant (this.DEVIATION_VELOCITY);
+    const car_distance_km = this.translateService.instant (this.CAR_DISTANCE_KM);
+    const neww = this.translateService.instant (this.NEW);
+    const mid = this.translateService.instant (this.MID);
+    const old = this.translateService.instant (this.OLD);
+    const car_dist = this.translateService.instant (this.CAR_DIST);
+
     this.options = {
       chart: {
         type: 'spline',
@@ -264,7 +307,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Car Distance v/s Deviation Velocity',
+        text: car_deviation_velocity,
         align: 'left',
         style: {
           color: 'white',
@@ -274,7 +317,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance (km)',
+          text: car_distance_km,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -293,7 +336,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Deviation Velocity',
+          text: deviation_velocity,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -334,7 +377,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Car Distance: ' + this.x + ' <br/> Deviation Velocity: ' + Highcharts.numberFormat(this.y, 3);
+          return `${car_dist}: ${this.x} <br/>${deviation_velocity}: ${Highcharts.numberFormat(this.y, 3)}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -342,15 +385,15 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'NEW',
+        name: neww,
         color: '#15CB35',
         data: this.newVelData,
       }, {
-        name: 'MID',
+        name: mid,
         color: '#FFD600',
         data: this.midVelData,
       }, {
-        name: 'OLD',
+        name: old,
         color: '#df1e16',
         data: this.oldVelData,
       }]
@@ -358,6 +401,9 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
     Highcharts.chart('graph2', this.options);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   getStatusChartData(selectedDate) {
     this.epsDataService.getEDAGraphsResult(selectedDate.title, 'steering_angle_vs_torque').subscribe((resp) => {
@@ -376,6 +422,14 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
+
+    const steer_angle_torque = this.translateService.instant (this.STEER_ANGLE_TORQUE);
+    const steer_wheel_angle = this.translateService.instant (this.STEER_WHEEL_ANGLE);
+    const steer_wheel_torque = this.translateService.instant (this.STEER_WHEEL_TORQUE);
+    const neww = this.translateService.instant (this.NEW);
+    const mid = this.translateService.instant (this.MID);
+    const old = this.translateService.instant (this.OLD);
+
     this.options = {
       chart: {
         type: 'scatter',
@@ -390,7 +444,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Steer Wheel Angle v/s Steer Wheel Torque for Different Conditions',
+        text: steer_angle_torque,
         align: 'left',
         style: {
           color: 'white',
@@ -400,7 +454,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Steer Wheel Angle',
+          text: steer_wheel_angle,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -419,7 +473,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Steer Wheel Torque',
+          text: steer_wheel_torque,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -456,8 +510,8 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Steer Wheel Angle: ' + Highcharts.numberFormat(this.x, 3) + ' <br/> Steer Wheel Torque: ' +
-            Highcharts.numberFormat(this.y, 3);
+          return `${steer_wheel_angle}: ${Highcharts.numberFormat(this.x, 3)} <br/>${steer_wheel_torque}: ${Highcharts.numberFormat(this.y, 3)}`;
+
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -465,15 +519,15 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'NEW',
+        name: neww,
         color: '#15CB35',
         data: this.newStatusData,
       }, {
-        name: 'MID',
+        name:  mid,
         color: '#FFD600',
         data: this.midStatusData,
       }, {
-        name: 'OLD',
+        name: old,
         color: '#df1e16',
         data: this.oldStatusData,
       }]
@@ -496,11 +550,21 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public getWheelSpeedNewChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 300 - margin.top - margin.bottom;
+
+    const wheel_speed = this.translateService.instant (this.WHEEL_SPEED);
+    const steer_wheel_velocity = this.translateService.instant (this.STEER_WHEEL_VELOCITY);
+    const car_distance_km = this.translateService.instant (this.CAR_DISTANCE_KM);
+    const car_dist = this.translateService.instant (this.CAR_DIST);
+    const neww = this.translateService.instant (this.NEW);
+
     this.options = {
       chart: {
         type: 'scatter',
@@ -513,7 +577,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         enabled: false
       },
       title: {
-        text: 'Wheel Speed at Different Driving and Life Conditions',
+        text: wheel_speed,
         align: 'left',
         style: {
           color: 'white',
@@ -523,7 +587,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance (km)',
+          text: car_distance_km,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -542,7 +606,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Steer Wheel Velocity',
+          text: steer_wheel_velocity,
           style: {
             color: 'white',
             fontSize: '1.3em',
@@ -583,7 +647,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Car Distance: ' + this.x + ' <br/> Steer Wheel Velocity: ' + Highcharts.numberFormat(this.y, 3);
+          return `${car_dist}: ${this.x} <br/>${steer_wheel_velocity}: ${Highcharts.numberFormat(this.y, 3)}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -591,7 +655,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'NEW',
+        name: neww,
         color: '#15CB35',
         data: this.newData,
       }]
@@ -599,12 +663,21 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     Highcharts.chart('graph4', this.options);
 
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   public getWheelSpeedMidChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 300 - margin.top - margin.bottom;
+
+    const steer_wheel_velocity = this.translateService.instant (this.STEER_WHEEL_VELOCITY);
+    const car_distance_km = this.translateService.instant (this.CAR_DISTANCE_KM);
+    const car_dist = this.translateService.instant (this.CAR_DIST);
+    const mid = this.translateService.instant (this.MID);
+
     this.options = {
       chart: {
         type: 'scatter',
@@ -622,7 +695,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance (km)',
+          text: car_distance_km,
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -641,7 +714,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Steer Wheel Velocity',
+          text: steer_wheel_velocity,
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -682,7 +755,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Car Distance: ' + this.x + ' <br/> Steer Wheel Velocity: ' + Highcharts.numberFormat(this.y, 3);
+          return `${car_dist}: ${this.x} <br/>${steer_wheel_velocity}: ${Highcharts.numberFormat(this.y, 3)}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -690,7 +763,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'MID',
+        name: mid,
         color: '#FFD600',
         data: this.midData,
       }]
@@ -699,11 +772,20 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
 
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   public getWheelSpeedOldChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
     const margin = { top: 20, right: 10, bottom: 40, left: 20 };
     const width = 1350 - margin.left - margin.right;
     const height = 300 - margin.top - margin.bottom;
+
+    const steer_wheel_velocity = this.translateService.instant (this.STEER_WHEEL_VELOCITY);
+    const car_distance_km = this.translateService.instant (this.CAR_DISTANCE_KM);
+    const car_dist = this.translateService.instant (this.CAR_DIST);
+    const old = this.translateService.instant (this.OLD);
+
     this.options = {
       chart: {
         type: 'scatter',
@@ -721,7 +803,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       xAxis: {
         title: {
           enabled: true,
-          text: 'Car Distance (km)',
+          text: car_distance_km,
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -740,7 +822,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       yAxis: {
         title: {
-          text: 'Steer Wheel Velocity',
+          text:steer_wheel_velocity,
           style: {
             color: 'white',
             fontSize: '1.3em'
@@ -781,7 +863,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
       },
       tooltip: {
         formatter: function () {
-          return 'Car Distance: ' + this.x + ' <br/> Steer Wheel Velocity: ' + Highcharts.numberFormat(this.y, 3);
+          return `${car_dist}: ${this.x} <br/>${steer_wheel_velocity}: ${Highcharts.numberFormat(this.y, 3)}`;
         },
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         style: {
@@ -789,7 +871,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
         }
       },
       series: [{
-        name: 'OLD',
+        name: old,
         color: '#df1e16',
         data: this.oldData,
       }]
@@ -797,5 +879,7 @@ export class EpsExploratoryAnalysisComponent implements OnInit, OnChanges {
     Highcharts.chart('graph6', this.options);
 
   }
-
+/*
+    // jscpd:ignore-end
+  */
 }

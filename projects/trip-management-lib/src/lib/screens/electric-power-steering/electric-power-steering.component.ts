@@ -17,18 +17,18 @@ export class ElectricPowerSteeringComponent implements OnInit {
   selectedBatteryTitle: any;
   selectedVehicleTitle: any;
 
-  tabDataManagement = 'Data Management';
-  tabExploratoryAnalysis = 'Exploratory Analysis'
-  tabModelTraining = 'Model Training';
-  tabPrediction = 'Predictions';
-  tabStatus = 'Status';
+  tabDataManagement = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.DATA_MANAGEMENT';
+  tabExploratoryAnalysis = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.EXPLORATORY_DATA_ANALYSIS'
+  tabModelTraining = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.MODEL_TRAINING';
+  tabPrediction = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PREDICTIONS';
+  tabStatus = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.STATUS';
 
   mainContentOptions = {
     tabs: [this.tabDataManagement, this.tabExploratoryAnalysis, this.tabModelTraining, this.tabPrediction, this.tabStatus]
   };
-  activeSlide = 'Data Management';
+  activeSlide = this.tabDataManagement;
   breadcrumb = 'Data Science > Electric Power Steering > Data Management';
-  pageTitle = 'Electric Power Steering';
+  pageTitle = 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.ELECTRIC_POWER_STEERING';
   routeSubscribe: Subscription;
 
   constructor(
@@ -45,11 +45,34 @@ export class ElectricPowerSteeringComponent implements OnInit {
       const selectedTab = params.get('tab');
       if (selectedTab) {
         this.activeSlide = selectedTab;
-        this.breadcrumb = 'Data Science > Electric Power Steering > ' + this.activeSlide;
-        // this.pageTitle = this.activeSlide;
+        this.setBreadCrumb(selectedTab);
       }
     })
   }
+
+  setBreadCrumb(selectedTab){
+    switch (selectedTab) {
+      case this.tabDataManagement:
+        this.breadcrumb = 'Data Science > Electric Power Steering > Data Management';
+        return;
+
+      case this.tabExploratoryAnalysis:
+        this.breadcrumb = 'Data Science > Electric Power Steering > Exploratory Data Analysis';
+        return;
+
+      case this.tabModelTraining:
+        this.breadcrumb = 'Data Science > Electric Power Steering > Model Training';
+        return;
+
+      case this.tabPrediction:
+        this.breadcrumb = 'Data Science > Electric Power Steering > Predictions';
+        return;
+        
+      case this.tabStatus:
+        this.breadcrumb = 'Data Science > Electric Power Steering > Status';
+        return;
+    }
+}
 
   afterTabSelected(event) {
     this.router.navigate([`/screens/data-science/electric-power-steering/${event}`]);

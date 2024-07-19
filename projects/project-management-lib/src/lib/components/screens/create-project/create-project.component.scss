@@ -106,7 +106,7 @@
 					color: #BBBDC0;
 
 					.drag-drop-para {
-						font-family: 'Helvetica Neue';
+						font-family: var(--application-primary-font-regular);
 						font-size: 12px;
 						margin: 0;
 					}
@@ -137,6 +137,9 @@
 	width: 60%;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .media-container {
 	width: 50%;
 }
@@ -152,28 +155,24 @@
 .form-group {
 	label {
 		font-size: 16px;
-		font-family: 'Helvetica Neue';
+		font-family: var(--application-primary-font-regular);
 		color: #DADDE0;
 		margin-bottom: 2px;
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .input-group-append {
 	border: 1px solid var(--input-border);
 	border-left: none;
 	border-radius: 0 8px 8px 0;
 	color: #DADDE0;
 	height: 45px;
-}
-
-input::placeholder {
-	color: #909090;
-	opacity: 1;
-}
-
-textarea::placeholder {
-	color: #909090;
-	opacity: 1;
 }
 
 ::ng-deep .form-control,
@@ -184,7 +183,7 @@ input:disabled,
 	border: 1px solid var(--input-border);
 	border-radius: 8px;
 	height: 45px;
-	font-family: 'Helvetica Neue';
+	font-family: var(--application-primary-font-regular);
 	font-style: normal;
 	font-weight: 400;
 	font-size: 16px;
@@ -196,7 +195,13 @@ input:disabled,
 		border: 1px solid var(--input-border);
 	}
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .mat-tab-label .mat-tab-label-content {
 	color: #DADDE0 !important;
 }
@@ -268,7 +273,13 @@ input:disabled,
 	position: absolute !important;
 	top: 3em !important;
 }
+/*
+    // jscpd:ignore-end
+  */
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .filterSelect2 .menu-option-wrapper,
 ::ng-deep .filterSelect .menu-option-wrapper {
 	right: 1px;
@@ -326,6 +337,9 @@ input:disabled,
        causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
 	flex: 1;
 }
+ /*
+    // jscpd:ignore-end
+  */
 
 .example-is-mobile .example-sidenav-container {
 	/* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the

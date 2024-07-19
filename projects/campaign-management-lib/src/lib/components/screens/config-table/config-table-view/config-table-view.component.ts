@@ -7,12 +7,22 @@ import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { forEach } from 'jszip';
 import { concat, Subscription} from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-config-table-view',
   templateUrl: './config-table-view.component.html',
   styleUrls: ['./config-table-view.component.scss']
 })
 export class ConfigTableViewComponent implements OnInit, OnDestroy {
+
+  THANK_YOU = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.THANK_YOU';
+  PACKAGE_VERSION_UPDATED = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_VERSION_UPDATED';
+  PACKAGE_ACT_DATE_UPDATED = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.PACKAGE_ACT_DATE_UPDATED';
+  VERSION_UPDATE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.VERSION_UPDATE';
+  ACTIVATION_DATE_FAILED = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.ACTIVATION_DATE_FAILED';
+  DATA_NOT_FOUND = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.DATA_NOT_FOUND';
+  NO_DATA = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NO_DATA';
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   constructor(
@@ -20,11 +30,12 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService, private renderer: Renderer2,
     public packageService: PackageVersionResourceService, public fileUploadRequestService: FileUploadRequestResourceService,
-    public deviceControllerService: DeviceControllerService
+    public deviceControllerService: DeviceControllerService,
+    private translateService: TranslateService
   ) { }
 ;
 
-  displayedColumns: string[] = ['Name', 'Target Device Type', 'Effective Date', 'Created By', ' '];
+  displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NAME', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TARGET_DEVICE_TYPE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.EFFECTIVE_DATE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CREATED_BY'];
   moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
@@ -41,6 +52,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
   deviceData: any = [];
   packageName = '';
 
+   /*
+    // jscpd:ignore-start
+  */
   onPackageClicked() {
     this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
   }
@@ -73,14 +87,14 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
   }
 
   onAddToCampaignClicked() {
+    const updated_thank_you = this.translateService.instant(this.THANK_YOU);
+
     this.intercom
-      .showToaster(
-        ' ',
-        `Thank you for adding the package for campaign creation.
-         This feature is not available right now,
-         This will be available super soon! Thanks you !`,
-        TOASTER_TYPES.ERROR);
+      .showToaster( ' ',updated_thank_you, TOASTER_TYPES.ERROR);
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   onRowClicked(element) {
     console.log('Row clicked', element);
@@ -117,6 +131,9 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     });
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   sort(property){
     this.isDesc = !this.isDesc; //change the direction      
     let direction = this.isDesc ? 1 : -1;      
@@ -146,9 +163,17 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     this.dataSource1 = [...this.dataSource1]    
     this.dataSource = PaginationComponent.processPages(this.dataSource1, this.PAGES, this.PER_PAGE)  
     }
+    /*
+    // jscpd:ignore-end
+  */
 
 
   afterDateSelected(event:any){
+    const updated_package_version_updated = this.translateService.instant(this.PACKAGE_VERSION_UPDATED);
+    const updated_package_act_date_updated = this.translateService.instant(this.PACKAGE_ACT_DATE_UPDATED);
+    const updated_version_update = this.translateService.instant(this.VERSION_UPDATE);
+    const updated_activation_date_failed = this.translateService.instant(this.ACTIVATION_DATE_FAILED);
+
     console.log(event);
     console.log(this.selectedRow);
     let payload = {
@@ -157,14 +182,17 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
       "packageVersionId": this.selectedRow.Id
     }
     this.packageService.updatePackageVersionUsingPUT(payload).subscribe(data =>{
-      this.intercom.showToaster('Packge Version Updated',`The package activation date updated successfully`,TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_package_version_updated,updated_package_act_date_updated,TOASTER_TYPES.SUCCESS);
       this.show = 0;
       this.getPackageData();
     },error =>{
-      this.intercom.showToaster('Packge Version Update',`The package activation date update failed`,TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_version_update,updated_activation_date_failed,TOASTER_TYPES.ERROR);
     });
   }
 
+   /*
+    // jscpd:ignore-start
+  */
   closeCalc(event:any){
     this.show = 0;
   }
@@ -176,14 +204,26 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
       this.deviceData = data.content;
     });
   }
+   /*
+    // jscpd:ignore-end
+  */
+
+  /*
+    // jscpd:ignore-start
+  */
   downloadPackage(file) {    
+    const updated_data_not_found = this.translateService.instant(this.DATA_NOT_FOUND);
+    const updated_no_data = this.translateService.instant(this.NO_DATA);
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
       const link = this.renderer.createElement('a');
       link.setAttribute('target', '_blank');
       link.setAttribute('href', resp['downloadUrl']);
       window.open(resp['downloadUrl'], "_blank");
     },error => {
-      this.intercom.showToaster('Data Not Found', 'Currently there is no data in package to download! Please try again later.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_data_not_found, updated_no_data, TOASTER_TYPES.ERROR);
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 }

@@ -3,10 +3,10 @@
     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="18" [selected]="selected"
     [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)"
     [rowClass]="getRowClass">
-    <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col]" [prop]="col" 
+    <ngx-datatable-column *ngFor="let col of cols" [name]="(keyCol[col] | translate)" [prop]="col" 
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
-        <span class="table-span">{{((row[col] == undefined || row[col] == null || row[col] == "") && col != 'download') ? '-' : row[col] }}</span>
+        <span class="table-span">{{((row[col] == undefined || row[col] == null || row[col] == "") && col != 'download') ? '-' : row[col] |translate }}</span>
         <mat-icon *ngIf="col == 'download'" (click)="sendRowDetails(row)" class="white-icon">download</mat-icon>
       </ng-template>
     </ngx-datatable-column>

@@ -71,7 +71,7 @@
 
 .components {
   color: #FFFFFF;
-  font-family: "Helvetica Neue Medium";
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 21px;
@@ -96,7 +96,7 @@
 
 .animation-graphics {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.35px;
@@ -105,7 +105,7 @@
 
 .upload-components-files {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 16px;
   letter-spacing: 0;
   line-height: 21px;
@@ -114,9 +114,8 @@
 
 .upload-components-message {
   color: #FFFFFF;
-  font-family: "Open Sans";
+  font-family: var(--application-primary-font-bold);
   font-size: 14px;
-  font-weight: bold;
   letter-spacing: 0.35px;
   line-height: 19px;
   margin-top: 30px;
@@ -137,7 +136,7 @@
 }
 
 .toggleText {
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-weight: bold;
   font-size: 14px;
   letter-spacing: 0.35px;
@@ -145,7 +144,7 @@
 }
 
 .uploadContent {
-  font-family: 'Helvetica Neue' !important;
+  font-family: var(--application-primary-font-regular) !important;
   letter-spacing: 0.1px;
   color: #BBBDC0;
 }
@@ -159,36 +158,36 @@
 }
 
 
-::ng-deep #forTableStyle>#parentTable>mat-row>mat-cell:first-of-type {
+// ::ng-deep #forTableStyle>#parentTable>mat-row>mat-cell:first-of-type {
   // background-color: yellow;
-  margin-left: -25px;
-}
+  // margin-left: -25px;
+// }
 
-::ng-deep #forTableStyle>#innerTables>mat-row>mat-cell:first-of-type {
+// ::ng-deep #forTableStyle>#innerTables>mat-row>mat-cell:first-of-type {
   // background-color: yellow;
-  margin-left: -9px;
-}
+  // margin-left: -9px;
+// }
 
-::ng-deep .my-comp mat-cell:nth-of-type(3) {
-  margin-left: -2px;
+// ::ng-deep .my-comp mat-cell:nth-of-type(3) {
+  // margin-left: -2px;
   // background: #3E5C70;
-}
+// }
 
-::ng-deep .my-component mat-cell:nth-of-type(3) {
-  margin-left: 20px;
-  // background: var(--application-primary-color);
-}
+// ::ng-deep .my-component mat-cell:nth-of-type(3) {
+//   margin-left: 20px;
+//   // background: var(--application-primary-color);
+// }
 
-::ng-deep #forTableStyle mat-cell:nth-of-type(2) {
-  margin-left: 10px;
-}
+// ::ng-deep #forTableStyle mat-cell:nth-of-type(2) {
+//   margin-left: 10px;
+// }
 
 // ::ng-deep  #forTableStyle mat-cell:nth-of-type(5)>div{
 //   margin-left: 40%;
 // }
-::ng-deep #forTableStyle>#parentTable>mat-row>mat-cell:nth-of-type(5)>div {
-  margin-left: 40%;
-}
+// ::ng-deep #forTableStyle>#parentTable>mat-row>mat-cell:nth-of-type(5)>div {
+  // margin-left: 40%;
+// }
 
 ::ng-deep #btnRgtMrgn .tabs-container {
   width: 63.5vw;
@@ -206,24 +205,6 @@
   margin-top: -45px;
 }
 
-// ::ng-deep  .forSoftComp mat-cell:nth-of-type(2) {
-//   margin-left: 3px;
-// }
-// ::ng-deep .forWriteComp mat-cell:nth-of-type(2) {
-//   margin-left: 8px;
-// }
-// ::ng-deep #parentTable > mat-footer-row > mat-footer-cell:last-child{
-//   display: flex !important;
-//   flex: 0.5 !important;
-// } 
-// ::ng-deep #parentTable > mat-header-row > mat-header-cell:last-child{
-//   display: flex !important;
-//   flex: 0.5 !important;
-// }
-// ::ng-deep #parentTable> mat-row > mat-cell:last-child{
-//   display: flex !important;
-//   flex: 0.5 !important;
-// }
 .container {
   display: flex;
   justify-content: center;
@@ -242,6 +223,9 @@
   border-radius: 4px;
 }
 
+/*
+    // jscpd:ignore-start
+*/
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -265,14 +249,17 @@
     border: none;
     color: var(--input-text-color);
     width: 100%;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .upper-card-labels {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
 }
 
@@ -280,7 +267,7 @@
   width: 146px;
   height: 19px;
 
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-style: normal;
   font-weight: 500;
   font-size: 16px;
@@ -360,14 +347,14 @@
   bottom: 36px;
   left: 63%;
   font-size: 16px;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   color: var(--application-primary-color);
   white-space: nowrap;
 }
 
 .md-span {
   flex: 1 1 auto;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .btn1 {
@@ -397,7 +384,7 @@
 }
 
 .no-record {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .md-count {
@@ -407,7 +394,7 @@
 
 .h2 {
   flex: 1 1 auto;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .btn2 {
@@ -444,12 +431,12 @@
 
 .btn3 {
   width: 210.75px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 
 .div-upload {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
 

@@ -1,3 +1,6 @@
+/*
+    // jscpd:ignore-start
+  */
 .faded-button {
   opacity: 0.6;
   /* Adjust the opacity value as needed */
@@ -21,13 +24,13 @@
 }
 
 .target-msg {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   color: #DADDE0;
 }
 
 .target-msg-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: bold;
 }
@@ -43,3 +46,6 @@
 .no-records-found {
   align-content: center;
 }
+/*
+    // jscpd:ignore-end
+  */

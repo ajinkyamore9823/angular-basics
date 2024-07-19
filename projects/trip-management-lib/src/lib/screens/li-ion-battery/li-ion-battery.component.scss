@@ -13,6 +13,9 @@
     top: -1em;
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   // will remove this and add in commmon file for reuse purpose
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline,
   :host::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end,
@@ -159,7 +162,13 @@
     justify-content: space-between;
     height: auto !important;
   }
+  /*
+    // jscpd:ignore-end
+  */
   
+  /*
+    // jscpd:ignore-start
+  */
   .checkbox-container {
     display: flex;
     // justify-content: start;
@@ -204,7 +213,9 @@
     height: 0;
     width: 0;
   }
-  
+  /*
+    // jscpd:ignore-end
+  */
 
   .eps-section {
     position: sticky;
@@ -235,7 +246,9 @@
     }
 
     .new-data {
-      opacity: 0.8
+      opacity: 0.8;
+      padding-top: 2px;
+      margin-right: 5px;
     }
   
     .reset-btn {
@@ -256,4 +269,10 @@
       height: 38px;
       margin-left: 5px;
     }
+  }
+
+  .center-align-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }

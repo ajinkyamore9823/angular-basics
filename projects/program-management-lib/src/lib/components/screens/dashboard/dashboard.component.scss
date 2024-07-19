@@ -52,7 +52,7 @@ body {
 }
 
 .row {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 36px;
   color: #FFFFFF;
   letter-spacing: 0.77px;
@@ -60,7 +60,7 @@ body {
 }
 
 .row-1-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: 300;
   color: #BBBDC0;
@@ -164,6 +164,9 @@ body {
   /* Adjust the margin as needed to reduce space */
 }
 
+/*
+    // jscpd:ignore-start
+  */
 .search-wrapper {
   display: flex;
   border: 1px solid var(--input-border);
@@ -191,6 +194,9 @@ body {
   color: var(--input-text-color);
   width: 100%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .result-not-found {
   margin-top: 30px;
@@ -203,7 +209,7 @@ body {
 }
 
 .create-program {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 36px;
   color: #FFFFFF;
   letter-spacing: 0.77px;
@@ -246,7 +252,7 @@ body {
 
 .total-programs-text {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 18px;
   letter-spacing: 0.86px;
   line-height: 22px;

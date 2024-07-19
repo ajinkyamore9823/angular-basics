@@ -1,5 +1,5 @@
-<base-layout pageTitle="Device Type Management" breadcrumb="Device Type Management > Software Component List">
-  <div class="container-fluid py-4 px-5 outer-container-div">
+<base-layout pageTitle="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE' | translate}}" breadcrumb="{{'COMMON.DEVICE_TYPE_MANAGEMENT_TITLE' | translate}} > {{'COMMON.SOFTWARE_COMPONENT_LIST' | translate}}">
+  <div class="container-fluid px-5 outer-container-div">
     <creation-content-area [contentOptions]="contentOptions">
 
       <form class="needs-validation upload-form">
@@ -19,7 +19,7 @@
               <img src="assets/img/header.svg" />
             </div>
             <div class="upload-text">
-              Upload an attachment
+              {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOAD_ATTACHMENT' | translate }}
             </div>
           </div>
           <div class="file-drop-div">
@@ -28,10 +28,10 @@
                 <img src="assets/img/upload-doc.svg">
               </div>
               <div>
-                <h3 class="mb-1 uploadContent">Upload the Components</h3>
+                <h3 class="mb-1 uploadContent">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOAD_COMPONENTS' | translate }}</h3>
                 <p class="dragDropcontent">
-                  Drag and drop or <a (click)="onUploadClicked()" class="browse-link">browse</a>
-                  your package here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" class="browse-link">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.PACKAGE_HERE' | translate }}
                 </p>
               </div>
             </div>
@@ -57,11 +57,11 @@
               </div>
               <div class="select-writeback-div">
                 <div class="mb-2 select-header-text">
-                  SELECT SOFTWARE BUNDLE
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.SELET_SOFTWARE_BUNDLE' | translate }}
                 </div>
                 <p class="drag-drop-span">
-                  Drag & drop or <a (click)="onUploadClicked()" class="browse-link">browse</a> your
-                  file here
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.DRAG_AND_DROP' | translate }} <a (click)="onUploadClicked()" class="browse-link">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.BROWSE' | translate }}</a>
+                  {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.FILE_HERE' | translate }}
                 </p>
               </div>
             </div>

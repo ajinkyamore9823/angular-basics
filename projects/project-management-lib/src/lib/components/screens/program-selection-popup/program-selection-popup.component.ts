@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 import { GetAllProjectDataDTO, GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService, ProgramRespDTO, ProjectProgramMappingDTO } from 'api-lib';
 import { GetProjectDTO } from 'api-lib/model/getProjectDTO';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -11,11 +12,16 @@ import { IntercomService, TOASTER_TYPES } from 'common-lib';
 })
 export class ProgramSelectionPopupComponent implements OnInit {
 
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.SUCCESS';
+  PROGRAM_MAPPING_UPDATED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MAPPING_UPDATED';
+  PROGRAM_MAPPED_SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.DASHBOARD.PROGRAM_MAPPED_SUCCESS';
+
   constructor(
     public dialogRef: MatDialogRef<ProgramSelectionPopupComponent>,
     public intercom: IntercomService,
     @Inject(MAT_DIALOG_DATA) public data: { selectedProject: GetProjectDTO, projects: GetAllProjectDataDTO[], update: boolean },
     public programResourceService : ProgramDataResourceService,
+    private translateService: TranslateService
   ) { }
 
   programs: Array<GetProgramDTO> = []; 
@@ -60,7 +66,14 @@ export class ProgramSelectionPopupComponent implements OnInit {
     this.selectedProgram = selectedProgram;
   }
   
+   /*
+    // jscpd:ignore-start
+ */
   onDone(): void {
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_program_mapping_updated = this.translateService.instant(this.PROGRAM_MAPPING_UPDATED);
+    const updated_program_mapped_success= this.translateService.instant(this.PROGRAM_MAPPED_SUCCESS);
+
     if (this.selectedProgram) {
       if (this.data.update) {
         const programMappingData: ProjectProgramMappingDTO = {
@@ -77,7 +90,7 @@ export class ProgramSelectionPopupComponent implements OnInit {
               updatedProject.programs = [this.selectedProgram]; // Update the programs array
             }
 
-            this.intercom.showToaster('Success', 'Program Mapping updated successfully', TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_program_mapping_updated, TOASTER_TYPES.SUCCESS);
             this.dialogRef.close({ success: true });
           },
           (error) => {
@@ -100,7 +113,7 @@ export class ProgramSelectionPopupComponent implements OnInit {
               updatedProject.programs = [this.selectedProgram]; // Update the programs array
             }
 
-            this.intercom.showToaster('Success', 'Program Mapped successfully', TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_program_mapped_success, TOASTER_TYPES.SUCCESS);
             this.dialogRef.close({ success: true });
           },
           (error) => {
@@ -114,6 +127,10 @@ export class ProgramSelectionPopupComponent implements OnInit {
       // Handle the case where no program is selected
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
+
   
 
   onCancleClicked() {

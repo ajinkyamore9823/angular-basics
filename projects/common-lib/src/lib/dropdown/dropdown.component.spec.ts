@@ -72,13 +72,13 @@ describe('DropdownComponent', () => {
   it('should set label to "Select" if value is not defined', () => {
     component.value = null;
     component.ngOnInit();
-    expect(component.label).toBe('Select');
+    expect(component.label).toBe('COMMON.SELECT');
   });
 
   it('should set label to "Select" if value is undefined', () => {
     component.value = undefined;
     component.ngOnInit();
-    expect(component.label).toBe('Select');
+    expect(component.label).toBe('COMMON.SELECT');
   });
 
   it('should update the value and label properties when options are objects', () => {

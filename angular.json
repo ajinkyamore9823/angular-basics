@@ -270,6 +270,40 @@
               ]
             },
             "development": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.dev.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "aws-dev": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.aws-dev.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "azure-dev": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/CubicDMSPortal/src/environments/environment.ts",
+                  "with": "projects/CubicDMSPortal/src/environments/environment.az-dev.ts"
+                }
+              ],
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
@@ -287,6 +321,12 @@
             },
             "development": {
               "browserTarget": "CubicDMSPortal:build:development"
+            },
+            "aws": {
+              "browserTarget": "CubicDMSPortal:build:aws-dev"
+            },
+            "azure": {
+              "browserTarget": "CubicDMSPortal:build:azure-dev"
             }
           },
           "defaultConfiguration": "development"
@@ -917,6 +957,37 @@
             "main": "projects/charging-sessions-lib/src/test.ts",
             "tsConfig": "projects/charging-sessions-lib/tsconfig.spec.json",
             "karmaConfig": "projects/charging-sessions-lib/karma.conf.js"
+          }
+        }
+      }
+    },
+    "certificate-management-lib": {
+      "projectType": "library",
+      "root": "projects/certificate-management-lib",
+      "sourceRoot": "projects/certificate-management-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/certificate-management-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/certificate-management-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/certificate-management-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/certificate-management-lib/src/test.ts",
+            "tsConfig": "projects/certificate-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/certificate-management-lib/karma.conf.js"
           }
         }
       }

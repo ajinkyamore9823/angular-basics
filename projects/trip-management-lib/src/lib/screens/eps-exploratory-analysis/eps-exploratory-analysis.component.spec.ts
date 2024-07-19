@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EpsExploratoryAnalysisComponent } from './eps-exploratory-analysis.component';
 import { HttpClientModule } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('EpsExploratoryAnalysisComponent', () => {
   let component: EpsExploratoryAnalysisComponent;
@@ -10,7 +11,8 @@ describe('EpsExploratoryAnalysisComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsExploratoryAnalysisComponent ],
-      imports: [HttpClientModule]
+      imports: [HttpClientModule,TranslateModule.forRoot()],
+      providers:  [TranslateService],
     })
     .compileComponents();
   });

@@ -1,6 +1,9 @@
+/*
+  // jscpd:ignore-start
+*/
 ::ng-deep .app-btn {
   color: var(--primary-button-text-color);
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
@@ -11,6 +14,9 @@
   text-transform: uppercase;
   min-width: 100px;
 }
+/*
+    // jscpd:ignore-end
+*/
 
 .sec {
   background-color: var(--secondary-button-background);

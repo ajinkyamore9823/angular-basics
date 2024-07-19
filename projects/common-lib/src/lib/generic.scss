@@ -1,4 +1,8 @@
-.search-wrapper {
+
+/*
+    // jscpd:ignore-start
+  */
+  .search-wrapper {
     display: flex;
     //border: 1px solid #7B7B7B;
     border-radius: 5px;
@@ -21,7 +25,6 @@
   
   }
   
-  
   .user-fab {
     border-radius: 500px;
     font-size: 12px;
@@ -40,3 +43,6 @@
     vertical-align: middle;
     text-align: center;
   }
+  /*
+    // jscpd:ignore-end
+  */

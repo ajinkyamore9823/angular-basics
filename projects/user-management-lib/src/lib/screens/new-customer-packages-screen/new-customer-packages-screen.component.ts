@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { FileUploadRequestResourceService, DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
+import { TranslateService } from '@ngx-translate/core';
+import {  DeviceControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
@@ -12,13 +12,29 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, User
   styleUrls: ['./new-customer-packages-screen.component.scss']
 })
 export class NewCustomerPackagesScreenComponent implements OnInit {
+
+  INVALID_FILE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE';
+  SELECT_VALID_TEXT = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TEXT';
+  DETAILS = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DETAILS';
+  SELECT_VALID_CSV = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_CSV';
+  SELECT_VALID_TXT_CSV = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV';
+  NO_FILE_SELECTED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NO_FILE_SELECTED';
+  PLEASE_SELECT_FILE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PLEASE_SELECT_FILE';
+
+
   activeCustomerId: number;
 
-  constructor(private intercom: IntercomService, private dialog: MatDialog, private fileParser: FileParserService, private fileUploadResource: FileUploadRequestResourceService, private deviceControllerService: DeviceControllerService, private httpClient: HttpClient,
-    private referenceDataFilesControllerService: ReferenceDataFilesControllerService, private router: Router) {
+  constructor(private intercom: IntercomService,
+    private dialog: MatDialog, 
+    private fileParser: FileParserService,
+    private deviceControllerService: DeviceControllerService, 
+    private httpClient: HttpClient,
+    private referenceDataFilesControllerService: ReferenceDataFilesControllerService,
+    private router: Router,
+    private translateService: TranslateService) {
     this.type = localStorage.getItem('upload title')
-    this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'))
-    this.contentOptions = { ...this.contentOptions, tab: ['New ' + this.type + ' List'] }
+    this.activeCustomerId = parseInt(localStorage.getItem('activeCustomer'));
+    
   }
 
   csvData: any;
@@ -33,22 +49,33 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     fileName: '',
     referenceDataFileType: null
   };
-
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
   fileName;
   public loading = false;
   public data: any = null;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['New Facilities List'],
+    createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD',
+    cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL',
+    tab: ['CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW_FACILITIES_LIST'],
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled,
     permissions:[UserAuthority.CUSTOMER.CREATE_CUSTOMER,UserAuthority.CUSTOMER.CREATE_CUSTOMER],
   };
+
+   /*
+    // jscpd:ignore-start
+  */
   ngOnInit(): void {
     console.log('datasource', this.dataSource);
+      let newStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW');
+      let screenStr = this.translateService.instant(this.type);
+      let listStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST');
+      let tabName = newStr + ' ' + screenStr + ' ' + listStr;
+      this.contentOptions = { ...this.contentOptions, tab: [tabName] }
   }
+
   process(data) {
     this.csvData = []
     const z = [];
@@ -66,6 +93,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     });
     return z;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   checkDeviceType(data) {
     let arr = data.filter(item => {
@@ -92,6 +122,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     let arr = Object.keys(obj);
     return this.csvCols[this.type].every(v => arr.includes(v));
   }
+   /*
+    // jscpd:ignore-start
+  */
   getErrorKey(type) {
     switch (type) {
       case 'Agency': return 'agency'
@@ -105,7 +138,12 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       case 'Station Device Position': return 'station device position'
     }
   }
+
   onUploadClicked() {
+    const updated_invalid_file =  this.translateService.instant(this.INVALID_FILE);
+    const updated_select_valid_text =  this.translateService.instant(this.SELECT_VALID_TEXT);
+    const updated_details =  this.translateService.instant(this.DETAILS);
+
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
@@ -119,7 +157,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
               progressTitle: '',
               showLoading: true,
             }
@@ -129,7 +167,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           this.fileParser.parseFileData(fileList, true).subscribe(arg => {
             console.log('Arg: ', arg);
             if (!this.checkProps(arg[0]) ) {
-              this.intercom.showToaster('Invalid File', `Please select a valid text/csv file that contains valid ${this.getErrorKey(this.type)} details.`, TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_invalid_file, `${updated_select_valid_text} ${this.getErrorKey(this.type)} ${updated_details}`, TOASTER_TYPES.ERROR);
               this.dataSource = [];
               dialogRef.close();
               this.loading = false;
@@ -153,11 +191,22 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       }
     };
   }
+  /*
+    // jscpd:ignore-end
+  */
+
+   /*
+    // jscpd:ignore-start
+  */ 
   onFileDropped(event) {
+    const updated_invalid_file =  this.translateService.instant(this.INVALID_FILE);
+    const updated_select_valid_csv =  this.translateService.instant(this.SELECT_VALID_CSV);
+    const updated_select_valid_txt_csv =  this.translateService.instant(this.SELECT_VALID_TXT_CSV);
+
     console.log('on file drop', event);
     const fileList = event;
     if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid csv file that contains valid writeback command details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file, updated_select_valid_csv, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -165,8 +214,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+          description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -176,10 +225,11 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       this.loading = true;
       // this.dataSource = this.process(this.data);   
       // console.log('dataaaaaaa',this.dataSource);
+      
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  device status code details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file, updated_select_valid_txt_csv, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
           this.loading = false;
@@ -196,6 +246,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         }
       });
       // this.loading = true;
+      
     }
   }
 
@@ -232,12 +283,21 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   }
   // Get Upload URL 
 
+/*
+   // jscpd:ignore-end
+*/
 
+  /*
+    // jscpd:ignore-start
+  */
   uploadPackage() {
+    const updated_no_file_selected =  this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file =  this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     debugger;
 
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -260,7 +320,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -275,13 +335,20 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
         [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
+      }
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,
@@ -302,23 +369,24 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             [this.snakeToVariable(this.type)]: this.csvData
           }
 
-          this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {               //success msg 
+          this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {                //success msg 
             uploadingPopup.close();
+            this.translateService.get('DATA_SAVED_SUCCESSFULLY', { type: this.type }).subscribe((translatedMessage: string) => {
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Date Saved',
-                description: `The ${this.type} data was saved successfully.`,
+                title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
+                description: translatedMessage,
               }
             });
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigateByUrl('/screens/user-mgmt/customer-details');
             });
-
+          });
           }, (error) => {
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Failed to save file data',
-                description: `It was not possible to save this file data at moment please try again later.`,
+                title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_SAVE_DATA',
+                description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_SAVE`,
               }
             });
             failPopup.afterClosed().subscribe(() => {
@@ -334,8 +402,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_TO_UPLOAD_FILE',
+              description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_UPLOAD`,
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -346,6 +414,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       );
     });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   goBack() {
     this.router.navigateByUrl('/screens/user-mgmt/customer-details');

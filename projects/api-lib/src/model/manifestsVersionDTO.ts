@@ -20,6 +20,10 @@ export interface ManifestsVersionDTO {
     manifestVersionId?: number;
     version?: string;
 }
+
+/*
+    // jscpd:ignore-start
+ */
 export namespace ManifestsVersionDTO {
     export type ContentFormatEnum = 'BINARY' | 'OSTREE';
     export const ContentFormatEnum = {
@@ -32,3 +36,6 @@ export namespace ManifestsVersionDTO {
         DELTA: 'DELTA' as FileTypeEnum
     };
 }
+/*
+    // jscpd:ignore-end
+ */

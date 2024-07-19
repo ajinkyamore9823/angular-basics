@@ -79,11 +79,11 @@ describe('SharedTableComponent', () => {
   });
 
   it(`tabs has default value`, () => {
-    expect(component.tabs).toEqual([`Package Components`, `Upload File`]);
+    expect(component.tabs).toEqual([`SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PACKAGE_COMPONENTS`, `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_FILE`]);
   });
 
   it(`activeTab has default value`, () => {
-    expect(component.activeTab).toEqual(`Package Components`);
+    expect(component.activeTab).toEqual(`SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PACKAGE_COMPONENTS`);
   });
 
   it(`isCompValid has default value`, () => {

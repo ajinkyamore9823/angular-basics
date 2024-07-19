@@ -78,7 +78,7 @@ font-size: small;
 }
 
 button > span{
-  font-family: 'Helvetica Neue Medium' !important;
+  font-family: var(--application-primary-font-medium) !important;
 }
 
 .h-1 {
@@ -164,5 +164,5 @@ button > span{
 }
 
 .font-name {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
 }

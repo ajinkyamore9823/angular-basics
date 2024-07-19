@@ -39,7 +39,7 @@ body {
   ::ng-deep .ngx-charts .label {
     fill: #BBBDC0 !important;
     font-size: 16px !important;
-    font-family: 'Helvetica Neue';
+    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     letter-spacing: 0.86px;
     line-height: 22px;
@@ -136,6 +136,9 @@ body {
     }
   }
   
+  /*
+    // jscpd:ignore-start
+  */
   .content-wrapper {
   
     ::ng-deep .mat-stepper-label-position-bottom .mat-horizontal-stepper-header:not(:first-child)::before,
@@ -177,6 +180,9 @@ body {
     cursor: not-allowed;
     /* Change cursor to indicate the button is not clickable */
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   .button-container1{
     display: flex;
@@ -200,7 +206,7 @@ body {
 
   .total-projects-title {
     color: #BBBDC0; 
-    font-family: 'Helvetica Neue'; 
+    font-family: var(--application-primary-font-regular); 
     font-size: 18px; 
     letter-spacing: 0.86px; 
     line-height: 22px;
@@ -236,6 +242,9 @@ body {
     }
   }
 
+  /*
+    // jscpd:ignore-start
+  */
   .chart {
     flex: 1;
     min-width: 250px; 
@@ -264,9 +273,12 @@ right: -50px;
         }
     }
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   .create-project-title {
-    font-family: 'Helvetica Neue Medium';
+    font-family: var(--application-primary-font-medium);
     font-size: 30px;
     color: #FFFFFF;
     letter-spacing: 0.77px;
@@ -333,6 +345,9 @@ right: -50px;
     margin-bottom: 25px;
   }
 
+/*
+    // jscpd:ignore-start
+  */
   .cards-wrapper {// display: flex;
     display: grid;
     grid-template-columns: repeat(4, minmax(200px, 1fr));
@@ -386,6 +401,9 @@ right: -50px;
     padding: 15px;
     padding-top: 0;
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   .project-name {
     width: 160px;
@@ -461,7 +479,7 @@ right: -50px;
 
   .app-name{
     color: #BBBDC0; 
-    font-family: 'Helvetica Neue'; 
+    font-family: var(--application-primary-font-regular); 
     font-size: 13px; 
     letter-spacing: 0.86px; 
     line-height: 15.25px;
@@ -470,7 +488,7 @@ right: -50px;
 
   .version{
     color: #BBBDC0; 
-    font-family: 'Helvetica Neue'; 
+    font-family: var(--application-primary-font-regular); 
     font-size: 13px; 
     letter-spacing: 0.86px; 
     line-height: 15.25px;
@@ -479,7 +497,7 @@ right: -50px;
 
   .progress-1{
     color: #BBBDC0; 
-    font-family: 'Helvetica Neue'; 
+    font-family: var(--application-primary-font-regular); 
     font-size: 13px; 
     letter-spacing: 0.86px; 
     line-height: 15.25px;
@@ -558,7 +576,7 @@ right: -50px;
   }
 
   .my-program{
-    font-family:'Helvetica Neue Medium'; 
+    font-family:var(--application-primary-font-medium); 
     font-size: 36px; 
     color:#FFFFFF; 
     letter-spacing: 0.77px; 

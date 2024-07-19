@@ -1,4 +1,4 @@
-<base-layout pageTitle="User Management" breadcrumb="User Management > Edit User">
+<base-layout pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}" breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.EDIT_USER' | translate}}">
   <div class="container-fluid px-5 pd-r">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" class="form-css">
@@ -7,22 +7,22 @@
           <img src="assets/img/user-icon.svg" alt="user-icon" class="user-img">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">First Name <span class="astriks-color">*</span></label>
+            <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.FIRST_NAME' | translate}} <span class="astriks-color">*</span></label>
             <input placeholder="John" id="first_name" formControlName="firstName"
               class="form-control" autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('firstName')).getErrorMsg | translate}}
             </small>
           </div>
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="last_name">Last Name <span class="astriks-color">*</span></label>
+            <label for="last_name">{{ 'USER_MANAGEMENT.EDIT_USER.LAST_NAME' | translate}} <span class="astriks-color">*</span></label>
             <input placeholder="Doe" formControlName="lastName" id="last_name" class="form-control" type="text"
               autocomplete="off" (change)="checkMultipleSpace($event.target)">
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('lastName')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -31,12 +31,12 @@
           <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="email">Email ID <span class="astriks-color">*</span></label>
+            <label for="email">{{ 'USER_MANAGEMENT.EDIT_USER.EMAIL_ID' | translate}} <span class="astriks-color">*</span></label>
             <input placeholder="xyz@abcd.com" formControlName="email" id="email" class="form-control" type="text"
               autocomplete="off">
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('email')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -45,7 +45,7 @@
           <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="phone">Phone</label>
+            <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.PHONE' | translate}}</label>
             <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text"
               autocomplete="off">
             &nbsp;<small class="form-text text-danger font-12"
@@ -59,12 +59,12 @@
           <img src="assets/img/phone-icon.svg" alt="user-icon" >
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="userDetails">User Details <span class="astriks-color">*</span></label>
+            <label for="userDetails">{{ 'USER_MANAGEMENT.EDIT_USER.USER_DETAILS' | translate}} <span class="astriks-color">*</span></label>
             <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
               type="text">
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -74,10 +74,10 @@
           <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="first_name">Role <span class="astriks-color">*</span></label>
+            <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.ROLE' | translate}} <span class="astriks-color">*</span></label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input disabled="true" id="roles" formControlName="roles" class="form-control border-none"
-                type="text" placeholder="Select User Role" autocomplete="off">
+                type="text" placeholder="{{'USER_MANAGEMENT.NEW_USER.SELECT_USER_ROLE'|translate}}" autocomplete="off">
               <div class="input-group-append" >
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -85,7 +85,7 @@
               </div>
               &nbsp;<small class="form-text text-danger font-12"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg | translate}}
               </small>
             </div>
           </div>
@@ -94,10 +94,10 @@
           <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="customers">Customers <span class="astriks-color">*</span></label>
+            <label for="customers">{{ 'USER_MANAGEMENT.EDIT_USER.CUSTOMERS' | translate}}<span class="astriks-color">*</span></label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input disabled="true" id="customers" formControlName="customers"
-                class="form-control border-none" type="text" placeholder="Select Customers" autocomplete="off">
+                class="form-control border-none" type="text" placeholder="{{'USER_MANAGEMENT.NEW_USER.SELECT_CUSTOMERS'|translate}}" autocomplete="off">
               <div class="input-group-append" >
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>
@@ -106,8 +106,7 @@
             </div>
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg
-              }}
+              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('customers')).getErrorMsg | translate}}
             </small>
           </div>
         </div>
@@ -121,7 +120,7 @@
             <img src="assets/img/setting-icon.svg" alt="user-icon" class="user-img">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Account Status:</label>
+              <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.ACCOUNT_STATUS' | translate}}:</label>
               <div class="label-font-16">{{userModel?.active ? "Active" : "Inactive"}}</div>
 
 
@@ -134,7 +133,7 @@
             <img src="assets/img/date-of-creation-icon.svg" alt="user-icon" class="user-img">
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="phone">Date of Creation:</label>
+              <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.DATE_OF_CREATION' | translate}}:</label>
               <div class="label-font-16">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' ||
                 "NA"}}
               </div>

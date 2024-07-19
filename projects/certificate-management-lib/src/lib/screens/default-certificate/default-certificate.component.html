@@ -1,0 +1,49 @@
+
+<div class="outer-container">
+    <form [formGroup]="defaultCertForm" (ngSubmit)="saveCertificate()" class="upload-form">
+                <div class="kamp-input-box m-24">
+                  <label class="kamp-input-label">Select Root Certificate </label>
+                      <app-dropdown #elRootDrop id="protocolId" class="protocol-dropdown"
+                      [options]="rootCertificateOption" [key]=""
+                      (afterSelected)="afterSelectingRootCert($event)"
+                      [value]="selectedCertId">
+                    </app-dropdown>
+               
+                </div>
+                  <div class="kamp-input-box m-24">
+                    <label class="kamp-input-label">Select Intermediate Certificate </label>
+                        <app-dropdown #elInterDrop id="protocolId" class="protocol-dropdown"
+                        [options]="intermediateCertificateOption" [key]=""
+                        (afterSelected)="afterSelectingIntrCert($event)" [label]="intermediateValue"
+                        [value]="selectedInterCertId">
+                      </app-dropdown>
+                  </div>
+
+                <div class="kamp-input-box m-24">
+                  <label class="kamp-input-label">Leaf Certificate Name </label>
+                  <input placeholder="Enter Leaf Certificate Name" class="form-control shadow-none kamp-input" formControlName="defaultCertificateName"
+                  type="text" autocomplete="off"
+                  [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
+                  <small class="input-error-msg"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).hasError">
+                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCertificateName')).getErrorMsg}}
+                  </small>
+            </div>
+                <div class="kamp-input-box m-24">
+                  <label class="kamp-input-label">Leaf CA Prefix </label>
+                  <input placeholder="Enter Leaf CA Prefix" class="form-control shadow-none kamp-input" formControlName="defaultCA"
+                  type="text" autocomplete="off"
+                  [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
+                  <small class="input-error-msg"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).hasError">
+                    {{errorHandlingService.getErrorMsgsForFields(defaultCertForm.get('defaultCA')).getErrorMsg}}
+                  </small>
+                </div>
+
+         
+              <button class="kamp-primary-button" [disabled]="!defaultCertForm.valid">
+                  Generate
+              </button>
+    </form>
+  </div>
+  

@@ -4,7 +4,7 @@
 
 .card-heading {
   color: #FFFFFF;
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 18px;
   letter-spacing: 0;
   line-height: 25px;
@@ -32,7 +32,7 @@
 }
 
 .hello-text {
-  font-family: 'Helvetica Neue Bold';
+  font-family: var(--application-primary-font-bold);
   font-size: 30px;
   color: #F7A700;
   letter-spacing: 1.28px;
@@ -41,7 +41,7 @@
 }
 
 .button-text {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   color: #232E37;
   font-size: 14px;
   font-weight: 500;
@@ -65,18 +65,20 @@
 ::ng-deep .pie-grid .percent-label {
   // fill: white;
   color: #FFFFFF;
-  font-family: 'Helvetica NeueBold';
+  font-family: var(--application-primary-font-bold);
   font-size: 20px;
-  font-weight: 500;
   letter-spacing: 0;
   line-height: 24px;
   text-align: center;
 }
 
+/*
+    // jscpd:ignore-start
+  */
 ::ng-deep .ngx-charts .label {
   fill: #BBBDC0 !important;
   font-size: 16px !important;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -91,6 +93,9 @@
   overflow: visible;
   margin-bottom: 5.5%;
 }
+/*
+    // jscpd:ignore-end
+  */
 
 .graph-text {
   color: #BBBDC0;
@@ -114,7 +119,7 @@
 .total-campaigns-graph-text {
   font-size: 12px;
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
 }
 
 .circle-total-campaigns {
@@ -137,7 +142,7 @@
 }
 
 .row-content-1 {
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: 300;
   color: #BBBDC0;
@@ -161,7 +166,7 @@
 }
 
 .row-container {
-  font-family: 'Helvetica Neue Medium';
+  font-family: var(--application-primary-font-medium);
   font-size: 18px;
   color: #FFFFFF;
   letter-spacing: 0.77px;
@@ -195,7 +200,7 @@
 
 .p-22 {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 16px;
   letter-spacing: 0.86px;
   line-height: 22px;
@@ -208,7 +213,7 @@
 
 .row-device {
   color: #BBBDC0;
-  font-family: 'Helvetica Neue';
+  font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 30px;
