@@ -507,7 +507,7 @@ export class CampaignDashboardComponent implements OnInit {
     });
     this.approveConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
-      {
+      { 
         this.confirmApprove();
       }
     });
@@ -531,8 +531,8 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmApprove() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
+    if (this.selectedAlert && this.selectedAlert.id) {
+      const campaignId = [this.selectedAlert.id];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
         campaignIds: campaignId,
       };
@@ -553,8 +553,8 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmReject() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
+    if (this.selectedAlert && this.selectedAlert.id) {
+      const campaignId = [this.selectedAlert.id];
       const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
         campaignIds: campaignId,
       };
