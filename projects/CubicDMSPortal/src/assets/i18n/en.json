@@ -84,7 +84,8 @@
       "USER_CREATION_FAILED": "User creation failed",
       "ATTACHING_CUSTOMERS": "Attaching customers...",
       "SELECT_USER_ROLE": "Select User Role",
-      "SELECT_CUSTOMERS": "Select Customers"
+      "SELECT_CUSTOMERS": "Select Customers",
+      "ONLY_ACCEPT_NUMERIC":"Only accept '+' and 13 numeric characters"
     },
     "EDIT_USER": {
       "FIRST_NAME": "First Name",
@@ -161,7 +162,9 @@
       "ACCESS_DENIED": "Access Denied",
       "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
       "ROLE_EXIST": "Role Name Already Exists",
-      "ROLE_EXIST_DESC": "Current Role Name Already Exists"
+      "ROLE_EXIST_DESC": "Current Role Name Already Exists",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"There is an error while creating role, please try again later.",
+      "FAILED_TO_CREATE_ROLE":"Failed to create Role"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Role Management",
@@ -181,7 +184,8 @@
       "SUCCESS": "Success",
       "ROLE_UPDATED_SUCCESS": "Role updated successfully !",
       "FAILED_TO_UPDATE": "Failed to update role.",
-      "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later."
+      "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later.",
+      "SELECT_DASHBOARD":"Select Dashboard"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -622,7 +626,8 @@
         "REVISION_NUMBER": "REVISION NUMBER",
         "SOFTWARE_COMPONENTS_FILE_NAME": "SOFTWARE COMPONENTS FILE NAME",
         "VERSION_NO": "VERSION NO.",
-        "DDVERSION": "DDVERSION"
+        "DDVERSION": "DDVERSION",
+        "COMPONENT_FILE_NAME":"COMPONENT FILE NAME"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualization of the hierarchy of the device",
@@ -800,7 +805,16 @@
         "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
         "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at the moment. Please try again later.",
         "MULTIPLE_SELECT_NOT_AVAILABLE": "Multiple selection not available",
-        "FEATURE_COMING_SOON": "Multiple package selection feature is coming soon.."
+        "FEATURE_COMING_SOON": "Multiple package selection feature is coming soon..",
+        "ENTER_DEVICE_COUNT":"Enter Device Count",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Please enter Device Count Per Batch.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"Device count per batch must be less than or equal to selected device count.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Enter Batch Execution Percentage",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Enter Campaign Description",
+        "ENTER_NUMBER_OF_RETRIES":"Enter Number of Retries",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Please wait, currently fetching software batch details from server.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Please wait, currently fetching software campaign devices details from the server.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Please wait, currently fetching software campaign batches details from the server. "
       },
       "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Configuration Tables Management",
@@ -2564,7 +2578,11 @@
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No Active Campaign data available",
     "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available",
-    "NO_LINKS_AVAILABLE" : "No Links Available"
+    "NO_QUICK_LINKS":"No Quick Links Available",
+    "NO_ALERTS":"No Alerts & Notifications Available",
+    "VIEW_ALL":"View All",
+    "RESET":"Reset",
+    "SEARCH":"Search"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
@@ -2814,7 +2832,7 @@
     "ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED": "Alphanumeric and Special characters (Dot, Hyfen) and Underscore are allowed",
     "MUST_START_END_WITH_ALPHANUMERIC_NUMBERS": "Must starts & ends with Alphanumeric contains numbers",
     "MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH": "Must starts & ends with Alphanumeric. Contains space, dot, dash and ampersand",
-    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Alphanumeric, space, dot, dash, underscore and ampersand are allowed",
+    "ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED": "Alphanumeric, space, dot, dash, underscore and ampersand are not allowed",
     "ONLY_LETTERS_ARE_ALLOWED": "only letters are allowed",
     "MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED": "Must starts & ends with Alphabets,Space are allowed",
     "MUST_BE_BETWEEN": "Must be between ",
@@ -2825,6 +2843,7 @@
     "CHARACTERS_REQUIRED": "characters required",
     "MAXIMUM": "Maximum",
     "NUMBERS_ALLOWED": "numbers allowed",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Maximum 30  characters allowed",
     "CHARACTERS_ALLOWED": "characters allowed",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Minimum 3 characters required",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Minimum 3 numbers required",

@@ -84,7 +84,9 @@
       "USER_CREATION_FAILED": "Error al crear usuario",
       "ATTACHING_CUSTOMERS": "Adjuntando clientes...",
       "SELECT_USER_ROLE": "Seleccionar rol de usuario",
-      "SELECT_CUSTOMERS": "Seleccionar clientes"
+      "SELECT_CUSTOMERS": "Seleccionar clientes",
+      "CREATING_NEW_USER":"Création d'un nouvel utilisateur !",
+      "ONLY_ACCEPT_NUMERIC":"Sólo acepte '+' y 13 caracteres numéricos"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Nombre",
@@ -161,7 +163,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "ROLE_EXIST": "El nombre del rol ya existe",
-      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe"
+      "ROLE_EXIST_DESC": "El nombre del rol actual ya existe",
+      "THERE_IS_AN_ERROR_WHILE_CREATING":"Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
+      "FAILED_TO_CREATE_ROLE":"No se pudo crear el rol"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -181,7 +185,8 @@
       "SUCCESS": "Éxito",
       "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
       "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
-      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde."
+      "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
+      "SELECT_DASHBOARD":"Seleccionar panel"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -567,7 +572,6 @@
         "DATE_DESCRIPTION": "¿Está seguro de que desea agregar la fecha efectiva del paquete?",
         "TO_DATE": "Hasta Fecha:",
         "MESSAGE_TYPE": "Tipo de Mensaje:",
-        "FETCH": "OBTENER",
         "CANCEL": "CANCELAR",
         "SAVE": "GUARDAR",
         "APPLICATION_LOGS": "Registros de Aplicación",
@@ -589,7 +593,8 @@
         "COMMAND_SENT_SUCCESS": "Comando enviado exitosamente",
         "DEVICE_ACCEPTED_COMMAND": "El dispositivo ha aceptado el comando para",
         "COMMAND_FAILED": "Error al enviar comando",
-        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para"
+        "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para",
+        "FETCH":"BUSCAR"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propiedades del Dispositivo",
@@ -621,7 +626,8 @@
         "REVISION_NUMBER": "NÚMERO DE REVISIÓN",
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DE SOFTWARE",
         "VERSION_NO": "NÚMERO DE VERSIÓN",
-        "DDVERSION": "DDVERSION"
+        "DDVERSION": "DDVERSION",
+        "COMPONENT_FILE_NAME":"NOMBRE DEL ARCHIVO DEL COMPONENTE"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualización de la jerarquía del dispositivo.",
@@ -747,7 +753,16 @@
         "CONFIGURATION_TABLES": "Tablas de Configuración",
         "CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS": "Detalles de los Componentes del Paquete de Tablas de Configuración",
         "PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER": "Espere. Actualmente se están Obteniendo los Detalles de la Campaña de Configuración del Servidor.",
-        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco"
+        "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco",
+        "ENTER_DEVICE_COUNT":"Ingrese el recuento de dispositivos",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Ingrese el número de dispositivos por lote.",
+        "DEVICE_COUNT_PER_BATCH_MUST":"El recuento de dispositivos por lote debe ser menor o igual al recuento de dispositivos seleccionados.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Ingrese el porcentaje de ejecución del lote",
+        "ENTER_CAMPAIGN_DESCRIPTION":"Ingrese la descripción de la campaña",
+        "ENTER_NUMBER_OF_RETRIES":"Ingrese el número de reintentos",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Espere, actualmente se están obteniendo detalles del lote de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Espere, actualmente se están obteniendo detalles de los dispositivos de la campaña de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Espere, actualmente se están obteniendo detalles de los lotes de campañas de software del servidor. "
       },
       "CONFIG_TABLE_DETAILS": {
         "VALIDATION_ERROR": "Error de validacion",
@@ -2695,7 +2710,11 @@
     "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
     "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles",
-    "NO_LINKS_AVAILABLE" : "No hay enlaces disponibles"
+    "NO_QUICK_LINKS":"No hay enlaces rápidos disponibles",
+    "NO_ALERTS":"No hay alertas ni notificaciones disponibles",
+    "VIEW_ALL":"Ver todo",
+    "RESET":"Reiniciar",
+    "SEARCH":"Buscar"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
@@ -2955,6 +2974,7 @@
     "CHARACTERS_REQUIRED": "caracteres requeridos",
     "MAXIMUM": "Máximo",
     "NUMBERS_ALLOWED": "números permitidos",
+    "MAXIMUM_CHARACTERS_ALLOWED":"Máximo de 30 caracteres permitidos",
     "CHARACTERS_ALLOWED": "caracteres permitidos",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Se requieren al menos 3 caracteres",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Se requieren al menos 3 números",

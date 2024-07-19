@@ -55,7 +55,7 @@
         <div class="device-type col-md-3 nd-device-type">
           <h5 class="mb-1 content-heading nd-h5">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NEIGHBOURING_DEVICES' | translate }}</h5>
           <ng-container *hasPermission="viewPermission"> 
-            <h3 class="view-devices"  mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">View Devices
+            <h3 class="view-devices"  mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_DEVICES' | translate }}
           </h3>
         </ng-container>
         </div>

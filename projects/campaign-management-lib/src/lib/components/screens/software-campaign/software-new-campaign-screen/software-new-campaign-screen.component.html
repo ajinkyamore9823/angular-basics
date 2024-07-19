@@ -345,7 +345,7 @@
                   <div class="py-2 device-tab-right-colmn-inner">
                     <!-- Search Bar -->
                     <div class="search-wrapper">
-                      <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                      <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                         (ngModelChange)="updateSearchModel($event)" />
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                     </div>
@@ -450,7 +450,7 @@
                         </div>
                         <app-dropdown
                           [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)"
-                          [value]="'Sort by'" class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
+                          [value]="'COMMON.SORT_BY'" class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'"
                           [dropdownName]="'Data View'"
@@ -477,7 +477,7 @@
                               <mat-divider></mat-divider>
                               <div class="search-wrapper-outer">
                                 <div class="search-wrapper search-wrapper-inner">
-                                  <input class="search-input" placeholder="Search" type="search"
+                                  <input class="search-input" placeholder="{{'COMMON.SEARCH' | translate}}" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="
                                       updateSelectedSearchModel($event)
                                     " />
@@ -487,8 +487,8 @@
                                      [options]="sortOptions" 
                                      [key]="'key'" 
                                      (afterSelected)="afterSortTypeSelected($event)" 
-                                     [value]="'Sort by'">
-                                     {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SORT_BY' | translate}}
+                                     [value]="'COMMON.SORT_BY'">
+                                     {{'COMMON.SORT_BY' | translate}}
                                 </app-dropdown>
                               </div>
                             </div>
