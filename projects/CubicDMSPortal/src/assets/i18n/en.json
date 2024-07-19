@@ -1651,6 +1651,29 @@
         "ACCESS_DENIED": "Access Denied",
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
         "UPDATE_VEHICLE_FAILED_DUE_TO": "Update vehicle failed due to \"{{errorDetail}} \""
+      },
+      "VEHICLE_COMPONENT_LIST": {
+        "VEHICLE_MONITORING": "Vehicle Monitoring",
+        "BREADCRUMB": "Dashboard >> Status >> Components List",
+        "COMPONENTS_LIST": "Components List",
+        "DOWNLOAD": "Download",
+        "SORT_BY": "Sort by",
+        "CRITICAL": "Critical",
+        "BELOW": "Below",
+        "BAD": "Bad",
+        "OK": "OK",
+        "GOOD": "Good",
+        "ABOVE": "Above",
+        "ALPHABETICAL_ORDER": "Alphabetical Order",
+        "RUL_LOW": "RUL % Low to High",
+        "RUL_HIGH": "RUL % High to Low",
+        "VERSION_LOW": "Version Low to High",
+        "VERSION_HIGH": "Version High to Low",
+        "CLEAR_FILTER": "Clear Filter",
+        "YOU_ARE_ABOUT": "You are about to download the Component RUL list for",
+        "FORMAT": "Format: Excel",
+        "CANCEL_BUTTON": "CANCEL",
+        "DOWNLOAD_BUTTON": "DOWNLOAD"
       }
     },
     "VEHICLE_GEOFENCE": {

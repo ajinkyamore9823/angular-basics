@@ -61,7 +61,9 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { MatMenuModule } from '@angular/material/menu';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-
+import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -99,7 +101,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     EpsPredictionGraphsComponent,
     EpsModelTrainingComponent,
     EpsStatusComponent,
-    HideExtensionPipe
+    HideExtensionPipe,
+    VehicleComponentListComponent,
+    DownloadPopupComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -134,6 +138,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatRadioModule,
     MatMenuModule,
     NgbModule,
+    MatProgressBarModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values

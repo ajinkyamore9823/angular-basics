@@ -1,0 +1,341 @@
+.vehicle-components-list {
+  .row-container {
+    position: sticky;
+    top: 0px;
+    right: 0px;
+    background-color: var(--application-background-color-layer-2);
+    z-index: 10000;
+  }
+
+  .filter-button {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    margin-right: 37px;
+    margin-left: 40px;
+  }
+
+  .trip-filter-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .vin-wrapper {
+    height: 106px;
+    background-color: #164661;
+    padding: 10px 20px 10px 30px;
+    margin-top: 40px;
+    margin-left: 125px;
+    margin-right: 20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    gap: 44px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vin-label {
+    margin-top: 10px;
+    height: 30px;
+  }
+
+  .vin {
+    font-family: 'Work Sans';
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .kamp-secondary-button-with-border {
+    color: var(--secondary-button-with-border-text-color);
+    background-color: var(--secondary-button-with-border-background);
+    border: 1px solid var(--secondary-button-with-border-border-color);
+    letter-spacing: 1px;
+    height: 34px;
+    width: 128px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 5px;
+  }
+
+  .kamp-secondary-button-with-border1 {
+    color: var(--secondary-button-with-border-text-color);
+    background-color: var(--secondary-button-with-border-background);
+    border: 1px solid var(--secondary-button-with-border-border-color);
+    letter-spacing: 1px;
+    height: 34px;
+    width: 120px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 5px;
+  }
+
+  .button-text {
+    text-transform: none;
+    font-variant: normal;
+    margin: 0;
+  }
+
+  .kamp-secondary-button-with-border img,
+  .kamp-secondary-button-with-border1 img {
+    height: 26px;
+    width: auto;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .progress-container {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    width: 660px;
+    gap: 20px;
+    flex-wrap: nowrap;
+    margin-right: 92px;
+  }
+
+  .progress-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .label-top,
+  .label-bottom {
+    color: white;
+    font-family: 'Work Sans', sans-serif;
+    text-align: center;
+  }
+
+  .label-top {
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  .label-bottom {
+    margin-top: 8px;
+  }
+
+  .progress {
+    width: 100%;
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 8px;
+    border-radius: 5px;
+  }
+
+  .critical {
+    background-color: #C01109;
+    width: 100%;
+  }
+
+  .bad {
+    background-color: #F77C00;
+    width: 100%;
+  }
+
+  .ok {
+    background-color: #FFD600;
+    width: 100%;
+  }
+
+  .good {
+    background-color: #6FD207;
+    width: 100%;
+  }
+
+  .components-list {
+    margin-left: 20px;
+    margin-right: 122px;
+  }
+
+  .component-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+    margin-left: 102px;
+    height: 69px;
+    background-color: #212C38;
+  }
+
+  .component-row:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  .component-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: 26px;
+  }
+
+  .component-info1 {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .health {
+    align-items: end;
+    margin-right: 20px;
+  }
+
+  .component-name,
+  .component-version,
+  .component-remaining {
+    color: white;
+    font-family: 'Work Sans';
+  }
+
+  .component-name {
+    font-weight: 400;
+    font-size: 16px;
+  }
+
+  .component-version {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .component-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    position: relative;
+  }
+
+  .component-progress1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    position: relative;
+  }
+
+  .progress1 {
+    width: 660px;
+    height: 8px;
+    background-color: rgba(97, 151, 187, 0.5);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar1 {
+    height: 8px;
+    border-radius: 5px;
+  }
+
+  .component-remaining {
+    color: white;
+    font-family: 'Work Sans';
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .component-percentage {
+    color: white;
+    font-family: 'Work Sans';
+    align-self: flex-end;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .progress-percentage-container {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    text-align: end;
+  }
+
+  .next-icon {
+    margin-left: 21px;
+    width: 40px;
+    height: 40px;
+    margin-right: 20px;
+  }
+
+  .clear-text {
+    color: rgba(193, 216, 47, 1);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+}
+
+::ng-deep .vehicle-filter-box-menu {
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 8px !important;
+  position: relative;
+
+  .mat-menu-content:not(:empty) {
+    border: 0;
+    padding: 0;
+  }
+
+  .mat-menu-item:last-child {
+    border-bottom: 1px solid #6D6E7066;
+    border-radius: 0;
+  }
+
+  .selected-item {
+    background-color: #2F404C !important;
+  }
+
+  .text-span {
+    font-family: var(--application-primary-font-regular);
+    font-size: 16px;
+  }
+
+  .select-icon-span {
+    width: 20px;
+  }
+
+  .filter-menu-item {
+    display: flex;
+    column-gap: 10px;
+    background-color: #202E38 !important;
+    color: #fff !important;
+  }
+}
+
+.disp-none {
+  display: none;
+}
+
+.selection-check {
+  display: inline-block !important;
+}
+
+.panel-checkbox {
+  width: 18px;
+  height: 12px;
+}
+
+.selected-row {
+  background-color: #2F404C !important;
+}
