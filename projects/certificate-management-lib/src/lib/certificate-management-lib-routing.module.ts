@@ -7,6 +7,7 @@ const routes: Routes = [
 	{ path: 'generate-certificate', component: GenerateCertificateComponent },
   { path: 'generate-certificate/:tab', component: GenerateCertificateComponent},
   { path: 'download-certificate', component: DownloadCertificateComponent},
+  { path: '' , component:GenerateCertificateComponent }
 ];
 
 @NgModule({

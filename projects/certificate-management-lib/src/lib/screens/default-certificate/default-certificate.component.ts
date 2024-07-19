@@ -7,6 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-default-certificate',
@@ -33,6 +34,7 @@ export class DefaultCertificateComponent implements OnInit {
     private certificateService: CertificateControllerService,
     private dialog: MatDialog,
     private spinnerService: NgxSpinnerService,
+    private translateService:TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -81,9 +83,10 @@ export class DefaultCertificateComponent implements OnInit {
       }
     }, (err) => {
       this.spinnerService.hide();
+      const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
       const dialogRef = this.dialog.open(ErrorPopupComponent, {
         data: {
-          title: "Failed to generate certificate",
+          title: errorMsg,
           desc : err.error.detail
         },
         backdropClass: "blur-background"

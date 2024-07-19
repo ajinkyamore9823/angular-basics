@@ -10,7 +10,7 @@
         [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).hasError">
-        {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg |translate}}
+        {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('rootName')).getErrorMsg | translate}}
       </small>
     </div>
     <div class="row-div m-24">

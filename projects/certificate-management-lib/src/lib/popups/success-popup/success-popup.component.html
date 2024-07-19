@@ -11,15 +11,23 @@
                 <img src="assets/img/new-trip-success.png" alt="">
             </div>
             <div class="trip-heading mt-30">
-                Success
+                {{'COMMON.SUCCESS' | translate}}
             </div>
             <div class="trip-text">
                 {{data.name}}
-                {{ data?.action === 'root' ? 'Root Certificate generated' :
-                data?.action === 'intermediate' ? 'Intermediate Certificate generated' :
-                data?.action === 'leaf' ? 'Leaf Certificate generated' :
-                data?.action === 'download' ? 'Certificate Downloaded':
-                '' }}
+                
+                <div *ngIf="data?.action === 'root'">
+                    {{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE_GENERATED' | translate }}
+                </div>
+                <div *ngIf="data?.action === 'intermediate'">
+                    {{'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE_GENERATED' | translate }}
+                </div>
+                <div *ngIf="data?.action === 'leaf'">
+                    {{'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE_GENERATED' | translate }}
+                </div>
+                <div *ngIf="data?.action === 'download'">
+                    {{'CERTIFICATE_MANAGEMENT.CERTIFICATE_DOWNLOADED' | translate }}
+                </div>
             </div>
         </div>
     </div>
