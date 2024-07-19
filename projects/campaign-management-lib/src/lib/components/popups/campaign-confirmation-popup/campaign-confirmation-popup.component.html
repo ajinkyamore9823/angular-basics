@@ -1,22 +1,24 @@
 <div class="dialog-container">
     <div mat-dialog-content class="resolution-class">
-        <div class="popup-heading">
-            {{data?.isApprovalRequest ? "Approval Request":"Reject Campaign"}}
+        <div class="popup-heading" *ngIf="data?.isApprovalRequest">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVAL_REQUEST' | translate}}
+        </div>
+        <div class="popup-heading" *ngIf="!data?.isApprovalRequest">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT_CAMPAIGN' | translate}}
         </div>
         <div class="bottom-line"></div>
         <div class="content-text">
-            <p *ngIf="data?.isApprovalRequest" class="popup-content">You are approving the
-                '{{data?.alert.displayMessage}}', Upon approval it
-                will be
-                added in Active Campaigns List.</p>
-            <p *ngIf="!data?.isApprovalRequest" class="popup-content">You are rejecting
-                '{{data?.alert.displayMessage}}', upon rejecting it will
-                be
-                removed from Alerts & Notifications.</p>
+            <p *ngIf="data?.isApprovalRequest" class="popup-content">
+                {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_APPROVE_MSG' | translate:{displayMessage:data?.alert.displayMessage} }}
+            </p>
+
+            <p *ngIf="!data?.isApprovalRequest" class="popup-content">
+                {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECT_MSG' | translate:{displayMessage:data?.alert.displayMessage} }}
+            </p>
         </div>
     </div>
     <div class="position">
-        <button class="kamp-secondary-button-with-border mr-15" [mat-dialog-close]="false">CANCEL</button>
-        <button class="kamp-primary-button" [mat-dialog-close]="true">YES</button>
+        <button class="kamp-secondary-button-with-border mr-15" [mat-dialog-close]="false">{{'COMMON.CANCEL' | translate}}</button>
+        <button class="kamp-primary-button" [mat-dialog-close]="true">{{'COMMON.YES' | translate}}</button>
     </div>
 </div>

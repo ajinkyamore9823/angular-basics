@@ -8,10 +8,10 @@
           </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
-            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL' | translate}}   
             </div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <div>
@@ -36,7 +36,7 @@
                     class="kamp-primary-button"
                     (click)="resetFilter('active')" 
                     [disabled]="!isResetActiveForActive">
-                      Reset
+                      {{'COMMON.RESET_BUTTON' | translate}}
                   </button>
                   </div>
                 </div>
@@ -89,7 +89,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
-                    container="campaign-container" [placement]="['bottom']" (mouseenter)="tooltip(row)">
+                    container="body" [placement]="['bottom']" (mouseenter)="tooltip(row)">
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
                     <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
                     <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
@@ -174,9 +174,9 @@
           </button>
           <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
-            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL' | translate}}</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
@@ -200,7 +200,7 @@
                     class="kamp-primary-button"
                     (click)="resetFilter('paused')" 
                     [disabled]="!isResetActiveForPaused">
-                      Reset
+                    {{'COMMON.RESET_BUTTON' | translate}}
                   </button>
                 </div>
               </div>
@@ -258,7 +258,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
-                    tooltipClass="my-custom-tooltip paused-tooltip" container="campaign-container" placement="bottom"
+                    tooltipClass="my-custom-tooltip paused-tooltip" container="body" placement="bottom"
                     (mouseenter)="tooltip(row)">
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>

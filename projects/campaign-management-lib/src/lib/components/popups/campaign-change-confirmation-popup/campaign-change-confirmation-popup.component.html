@@ -1,17 +1,21 @@
 <div class="dialog-container">
     <div mat-dialog-content class="resolution-class">
-        <div class="popup-heading">
-            {{data?.resuming ? "Resume" : "Pause"}} Campaign
+        <div class="popup-heading" *ngIf="data?.resuming">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.RESUME_CAMPAIGN' | translate}}
+        </div>
+        <div class="popup-heading" *ngIf="!data?.resuming">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.PAUSE_CAMPAIGN' | translate}}
         </div>
         <div class="bottom-line"></div>
-        <div class="content-text">
-            You are {{data?.resuming ? "resuming" : "pausing"}} '{{data?.campaign}}', upon {{data?.resuming ? "resuming"
-            : "pausing"}} it will be added to the
-            {{data?.resuming ? "Active" : "Paused"}} Campaigns list.
+        <div class="content-text" *ngIf="data?.resuming">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_RESUME_MSG' | translate:{'campaign' : data?.campaign} }}
+        </div>
+        <div class="content-text" *ngIf="!data?.resuming">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSE_MSG' | translate:{'campaign' : data?.campaign} }}
         </div>
     </div>
     <div class="position">
-        <button class="kamp-secondary-button-with-border mr-15" [mat-dialog-close]="false">CANCEL</button>
-        <button class="kamp-primary-button" [mat-dialog-close]="true">YES</button>
+        <button class="kamp-secondary-button-with-border mr-15" [mat-dialog-close]="false">{{'COMMON.CANCEL' | translate}}</button>
+        <button class="kamp-primary-button" [mat-dialog-close]="true">{{'COMMON.YES' | translate}}</button>
     </div>
 </div>

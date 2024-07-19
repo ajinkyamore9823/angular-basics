@@ -21,6 +21,11 @@
       color: var(--application-table-header-text-color) !important;
       width: 80% !important;
 
+      .datatable-header-cell-template-wrap{
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
       //   text-transform: initial !important;
         line-height: 24px !important;
@@ -263,7 +268,7 @@
   font-size: 18px;
   line-height: 24px;
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-  padding: 10px 20px;
+  padding: 10px 25px;
 }
 .alerts-container:last-child{
   .card-border{

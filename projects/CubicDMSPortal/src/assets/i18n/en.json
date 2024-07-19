@@ -1,4 +1,8 @@
 {
+  "HEADER": {
+    "USERS": "Users",
+    "DEVICE": "Device"
+  },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
       "FLEET_OVERVIEW": "Fleet Overview",
@@ -47,7 +51,7 @@
       "PARAMS": "params",
       "RAMAINING_LIFE": "remaining life %",
       "VEHICLE_COUNT": "vehicle count",
-      "NO_LINKS_AVAILABLE" : "No Links Available"
+      "NO_LINKS_AVAILABLE": "No Links Available"
     }
   },
   "USER_MANAGEMENT": {
@@ -2499,6 +2503,7 @@
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
+    "VIEW_ALL": "View All",
     "CAMPAIGN_MANAGER": "Campaign Manager",
     "BREADCRUMB": "Dashboard",
     "ACTIVE_CAMPAIGN_MANAGER": {
@@ -2534,37 +2539,28 @@
     "APPROVE": "Approve",
     "VIEW": "View",
     "RESUME_CAMPAIGN": "Resume Campaign",
-    "YOU_ARE_RESUMING": "You are resuming",
-    "ACTIVE_CAMPAIGN_LIST": "upon resuming it will be added to the Active Campaigns list.",
+    "CAMPAIGN_RESUME_MSG": "You are resuming '{{campaign}}', upon resuming it will be added to the Active Campaigns list.",
+    "CAMPAIGN_PAUSE_MSG": "You are pausing '{{campaign}}', upon pausing it will be added to the Paused Campaigns list.",
     "CANCEL": "CANCEL",
     "YES": "YES",
-    "CAMPAIGN_RESUMED": "Campaign Resumed",
-    "ADDED_SUCCESS": "has been successfully added in the Active Campaigns list.",
     "PAUSE_CAMPAIGN": "Pause Campaign",
-    "YOU_ARE_PAUSING": "You are pausing",
-    "PAUSED_CAMPAIGN_LIST": "Upon pausing it will be added to the Paused Campaigns list.",
-    "CAMPAIGN_PAUSED": "Campaign Paused",
-    "ADDED_IN_PAUSED_LIST": "has been successfully added in the Paused Campaigns list.",
-    "REJECT_CAMPAIGN": "Reject Campaign",
-    "YOU_ARE_REJECTING": "You are rejecting",
-    "REMOVED_ALERTS": "upon rejecting it will be removed from Alerts & Notifications.",
-    "APPROVAL_REQUEST": "Approval Request",
-    "YOU_ARE_APPROVING": "You are approving the",
-    "ADDED_IN_ACTIVE_LIST": "Upon approval it will be added in Active Campaigns List.",
-    "CAMPAIGN_ADDED": "Campaign Added",
-    "SUCCESS_ADDED_ACTIVE": "has been successfully added in Active Campaigns list..",
-    "CAMPAIGN_REJECTED": "Campaign Rejected",
-    "REJECTED_SUCCESS": "has been successfully rejected from Alerts & Notifications.",
-    "ERROR": "Error",
-    "ERROR_OCCURED": "An error occurred while trying to",
-    "THE": "the",
-    "TRY_AGAIN": "Please try again later.",
-    "COULD_NOT_BE": "could not be",
     "SORT_BY_DATE": "Sort by Date",
-    "D": "d",
     "NO_ACTIVE_CAMPAIGNS": "No Active Campaign data available",
     "NO_PAUSED_CAMPAIGN": "No Paused Campaign data available",
-    "NO_LINKS_AVAILABLE" : "No Links Available"
+    "NO_LINKS_AVAILABLE": "No Links Available",
+    "CAMPAIGN_ADDED": "Campaign Added",
+    "CAMPAIGN_REJECTED": "Campaign Rejected",
+    "CAMPAIGN_REJECTED_SUCCESS_ALERTS": "{{campaign}} has been successfully rejected from Alerts & Notifications",
+    "CAMPAIGN_PAUSED": "Campaign Paused",
+    "CAMPAIGN_PAUSED_SUCCESS": "{{campaign}} has been successfully added in the Paused Campaigns list.",
+    "CAMPAIGN_RESUMED": "Campaign Resumed",
+    "CAMPAIGN_ADDED_SUCCESS": "{{campaign}} has been successfully added in the Active Campaigns list.",
+    "RESUME_ERROR_MSG": "An error occurred while trying to resume the {{campaign{}, Please try again later.",
+    "PAUSE_ERROR_MSG": "An error occurred while trying to pause the {{campaign}}, Please try again later.",
+    "REJECT_CAMPAIGN": "Reject Campaign",
+    "APPROVAL_REQUEST": "Approval Request",
+    "CAMPAIGN_APPROVE_MSG": "You are approving the '{{displayMessage}}', Upon approval it will be added in Active Campaigns List.",
+    "CAMPAIGN_REJECT_MSG": "You are rejecting '{{displayMessage}}', upon rejecting it will be removed from Alerts & Notifications."
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
@@ -2615,12 +2611,11 @@
       "CERTIFICATE_NAME": "Certificate Name",
       "DOWNLOAD": "Download"
     },
-    "FAILED_TO_GENERATE_CERTIFICATE":"Failed to generate certificate",
-    "ROOT_CERTIFICATE_GENERATED":"Root Certificate generated",
-    "INTERMEDIATE_CERTIFICATE_GENERATED":"Intermediate Certificate generated",
-    "LEAF_CERTIFICATE_GENERATED":"Leaf Certificate generated",
-    "CERTIFICATE_DOWNLOADED":"Certificate Downloaded",
-
+    "FAILED_TO_GENERATE_CERTIFICATE": "Failed to generate certificate",
+    "ROOT_CERTIFICATE_GENERATED": "Root Certificate generated",
+    "INTERMEDIATE_CERTIFICATE_GENERATED": "Intermediate Certificate generated",
+    "LEAF_CERTIFICATE_GENERATED": "Leaf Certificate generated",
+    "CERTIFICATE_DOWNLOADED": "Certificate Downloaded",
     "GENERATE_CERTIFICATE": "Generate Certificate",
     "CERTIFICATE_INFO_MSG_1": "The Value Must Not Be Empty.",
     "CERTIFICATE_INFO_MSG_2": "The Value Must Be Between 3 to 64 Characters Long.",
@@ -2843,16 +2838,15 @@
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
     "SELECT_ALL_VEHICLES": "Select all vehicles",
-    "SUCCESS":"Success",
-    "MUST_BE_BETWEEN_TWO_NUMBERS":"Must be between {{minlength}} and {{maxlength}} characters",
-    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numbers required",
-    "MINIMUM_CHAR_REQUIRED":"Minimum {{ minlength }} characters required",
-    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} numbers allowed",
-    "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} characters allowed",
-    "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
-    "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot"
-
+    "SUCCESS": "Success",
+    "MUST_BE_BETWEEN_TWO_NUMBERS": "Must be between {{minlength}} and {{maxlength}} characters",
+    "MINIMUM_NUMBER_REQUIRED": "Minimum {{minlength}} numbers required",
+    "MINIMUM_CHAR_REQUIRED": "Minimum {{ minlength }} characters required",
+    "MAXIMUM_NUMBERS_ALLOWED": "Maximum {{ maxlength }} numbers allowed",
+    "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} characters allowed",
+    "NO_LEADING_TRAILING_SPACES.": "Please ensure there are no leading or trailing spaces.",
+    "INSTRUCTIONS_PROVIDED": "Please follow naming rules as per instructions provided in (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Must contain alphanumeric characters, dash and dot"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
