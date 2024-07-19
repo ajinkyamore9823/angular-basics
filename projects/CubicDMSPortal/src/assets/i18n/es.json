@@ -2746,6 +2746,11 @@
       "CERTIFICATE_NAME": "Nombre del Certificado",
       "DOWNLOAD": "Descargar"
     },
+    "FAILED_TO_GENERATE_CERTIFICATE":"Failed to generate certificate",
+    "ROOT_CERTIFICATE_GENERATED":"Root Certificate generated",
+    "INTERMEDIATE_CERTIFICATE_GENERATED":"Intermediate Certificate generated",
+    "LEAF_CERTIFICATE_GENERATED":"Leaf Certificate generated",
+    "CERTIFICATE_DOWNLOADED":"Certificate Downloaded",
     "GENERATE_CERTIFICATE": "Generar Certificado",
     "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",
     "CERTIFICATE_INFO_MSG_2": "El valor debe tener entre 3 y 64 caracteres de longitud.",
@@ -2967,7 +2972,17 @@
     "SELECT_COMMAND": "Seleccionar comando",
     "HARDWARE_COMPONENT": "Componente de hardware",
     "COMMAND_ID": "ID de comando",
-    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos"
+    "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos",
+    "SUCCESS": "Éxito",
+    "MUST_BE_BETWEEN_TWO_NUMBERS":"Doit contenir entre {{minlength}} et {{maxlength}} caractèresers",
+    "MINIMUM_CHAR_REQUIRED":"Se requieren mínimo {{minlength}} caracteres",
+    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numéros requis",
+    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{maxlength}} numéros autorisés",
+    "MAXIMUM_CHARS_ALLOWED":"Maximum {{maxlength}} caractères autorisés",
+    "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point"
+
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",

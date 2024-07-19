@@ -2615,6 +2615,12 @@
       "CERTIFICATE_NAME": "Certificate Name",
       "DOWNLOAD": "Download"
     },
+    "FAILED_TO_GENERATE_CERTIFICATE":"Failed to generate certificate",
+    "ROOT_CERTIFICATE_GENERATED":"Root Certificate generated",
+    "INTERMEDIATE_CERTIFICATE_GENERATED":"Intermediate Certificate generated",
+    "LEAF_CERTIFICATE_GENERATED":"Leaf Certificate generated",
+    "CERTIFICATE_DOWNLOADED":"Certificate Downloaded",
+
     "GENERATE_CERTIFICATE": "Generate Certificate",
     "CERTIFICATE_INFO_MSG_1": "The Value Must Not Be Empty.",
     "CERTIFICATE_INFO_MSG_2": "The Value Must Be Between 3 to 64 Characters Long.",
@@ -2836,7 +2842,17 @@
     "SELECT_COMMAND": "Select Command",
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
-    "SELECT_ALL_VEHICLES": "Select all vehicles"
+    "SELECT_ALL_VEHICLES": "Select all vehicles",
+    "SUCCESS":"Success",
+    "MUST_BE_BETWEEN_TWO_NUMBERS":"Must be between {{minlength}} and {{maxlength}} characters",
+    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numbers required",
+    "MINIMUM_CHAR_REQUIRED":"Minimum {{ minlength }} characters required",
+    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} numbers allowed",
+    "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} characters allowed",
+    "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
+    "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot"
+
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
