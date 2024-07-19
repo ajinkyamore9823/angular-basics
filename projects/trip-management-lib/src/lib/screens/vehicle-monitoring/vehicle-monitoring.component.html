@@ -1,7 +1,103 @@
-<listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate}}"
+<!-- <listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate}}"
   id="setPgeWdt" breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}} > {{activeSlide | translate}}"
-  [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin">
+  [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin"> -->
+  <base-layout [pageTitle] = "'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate" breadcrumb = "{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}}">
 
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-3 p-0">
+        <div class="listing-sidebar-wrapper">
+          <div>
+            <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="SearchTextVin"
+              (afterSearch)="afterSearch($event)" class="list-search-div">
+            </searchbar>
+          </div>
+
+          <div class="sort-wrapper">
+            <div class="title">
+              <div class="card-text-heading">
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TOTAL'|translate}}
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{vehicleList.length}} </div>
+            </div>
+            <div class="grouping">
+              <button class="btn-class mr-8" [matMenuTriggerFor]="filterMenu">
+                <img class="icon-class" src="assets/img/Sorting.png" alt="Filter">
+              </button>
+              <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="before">
+                <div *ngFor="let item of sortFilterArray">
+                  <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
+                    [ngClass]="activeSortBy.value === item.value ? 'selected-item' : ''">
+                    <span [class]="activeSortBy.value === item.value ? 'select-icon-span' : ''">
+                      <img class="wd" src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy.value === item.value">
+                    </span>
+                    <span class="text-span line-ht">
+                      {{item.key}}
+                    </span>
+                  </div>
+                </div>
+              </mat-menu>
+      
+              <button class="btn-class">
+                <img class="icon-class" src="assets/img/Download.png" alt="Filter">
+              </button>
+            </div>
+          </div>
+
+
+          <div class="card-container">
+            <mat-card class="vehicle-card" *ngFor="let item of vehicleList" (click)="onSelectItem(item)" [ngClass]="[getConnectionColor(item)]"
+             [ngStyle]="{'border-left':getBorderColor(item)}">
+              <mat-card-header class="mat-card-header">
+                <mat-card-title class="mat-card-header-span">
+                  {{item.chassisNo || "NA" }}
+                </mat-card-title>
+              </mat-card-header>
+              <mat-divider class="mat-divider-color"></mat-divider>
+              <mat-card-content>
+                <div class="div-vin">
+                  <div class="flex-2">
+                    <div class="vin-label-div">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VIN'|translate}} :</div>
+                    <div class="vin-value-div">
+                      {{item.vin || "NA"}}</div>
+                  </div>
+                    <button type="button" class="info-btn" [ngbPopover]="infoIcon"
+                      popoverClass="my-info-class" container="body">
+                      <mat-icon >info_outlined</mat-icon>
+                    </button>
+                </div>
+              </mat-card-content>
+
+              <ng-template #infoIcon>
+                <div class="popover-content">
+                  <label class="card-infoicon-div">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.MODEL'|translate}}</label><br />
+                  <span class="card-infoicon-span">{{item.tblVehicleModel ?
+                    item.tblVehicleModel.model : ('COMMON.NO_DATA_AVAILABLE' | translate)}}
+                    <br /></span>
+                  <mat-divider class="pt-7px"></mat-divider>
+                  <label class="card-infoicon-div">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.CHASSIS_NO'|translate}}</label><br />
+                  <span class="card-infoicon-span">{{item.chassisNo || "NA"}}
+                    <br /></span>
+                  <mat-divider class="pt-7px"></mat-divider>
+                  <label class="card-infoicon-div">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VIN_NO'|translate}}</label><br />
+                  <span class="card-infoicon-span">{{item.vin || "NA"}}
+                    <br /></span>
+                  <mat-divider class="pt-7px"></mat-divider>
+    
+                </div>
+              </ng-template>
+            </mat-card>
+            
+          </div>
+          
+
+
+  
+        </div>
+      </div>
+
+
+  <div class="col-md-9 pd-24">
   <div class="sticky-container">
 <!-- 
     <div class="sticky-inner-container">
@@ -57,7 +153,7 @@
             <div class="field-container h-auto">
               <div class="content-1 col-md-12">
                 <div class="frame  col-md-4">
-                  <img class="img-resize friendly-name-img" src="assets\img\icon\Vehicle_Maintainance.svg" alt="">
+                  <img class="img-resize friendly-name-img" src="assets/img/vehicle_car.png" alt="">
                   <div class="friendly-name">
                     {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}
                   </div>
@@ -91,7 +187,7 @@
                     </div>
 
 
-                    <div class="col-md-4 card1">
+                    <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL_TRIPS'|translate}}</span>
                         <div class="card-value-div"> {{ selectedVehicle? content.length : 0 }} </div>
@@ -102,12 +198,12 @@
                     </div>
 
 
-                    <div class="col-md-4 card1">
+                    <!-- <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICEL_TYPE'|translate}}</span>
                         <div class="card-value-div"> {{getVehicleType(selectedVehicle?.vin) }} </div>
                       </div>
-                    </div>
+                    </div> -->
 
                   </div>
 
@@ -130,7 +226,7 @@
                       </div>
                     </div>
 
-                    <div class="col-md-4 card1">
+                    <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}}
                           {{ 'Km' }} </span>
@@ -139,12 +235,12 @@
                       </div>
                     </div>
 
-                    <div class="col-md-4 card1">
+                    <!-- <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
                         <span class="card-span">{{getVehicleType(selectedVehicle?.vin)}}</span>
                         <div class="card-value-div"> {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
                       </div>
-                    </div>
+                    </div> -->
 
                   </div>
 
@@ -155,228 +251,231 @@
           </div>
         </div>
 
-        <div class="py-3 vm-health-card-container">
-          <div class="upper-container row inner-container-div">
-            <div class="inner-container-div-2">
-              <div class="field-container h-full">
-                <div class="content-1 col-md-12">
-                  <div class="emailDiv col-md-4 vehicle-data-card">
+        <div class="container">
+        <div class="row">
+          <div class="col-sm vehicle-data-card mr-24">
 
-                    <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
-
-                      <div class="card-header-left left-10">
-                        <span class="text-span">
-                          {{faultArray.length}}
-                        </span>
-                        <span class="sub-text-span">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ACTIVE_FAULTS'|translate}}
-                        </span>
-                      </div>
-
-                      <div class="card-header-right">
-                        <img src="assets\img\icon\Vehicle_fault.svg" alt="" class="header-img">
-                      </div>
-                    </div>
-
-                    <div class="w-100 scroll-div">
-                      <ng-container *ngIf="faultArray.length > 0">
-                        <div *ngFor="let item of faultArray" class="w-100">
-                          <div class="card-data-div">
-
-                            <div class="card-header-left left-10">
-                              <span class="text-span text-uppercase">
-                                {{item.severity || 'HIGH'}} - {{item.reasonCode}}
-                              </span>
-                              <span class="sub-text-span">
-                                {{item.description}}
-                              </span>
-                            </div>
-
-                            <div class="card-header-right">
-                              <mat-icon class="mx-1">
-                                chevron_right</mat-icon>
-                            </div>
-                          </div>
-                        </div>
-                      </ng-container>
-
-                      <div class="w-100" *ngIf="faultArray.length === 0">
-                        <div class="card-data-div">
-                          <div class="card-header-left left-10">
-                            <span class="text-span text-uppercase">
-                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_ACTIVE_FAULTS'|translate}}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-
-                  <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div"
-                      [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
-
-                      <div class="card-header-left">
-                        <span class="text-span">
-                          {{vehicleHealthStatus || 'GOOD'}}
-                        </span>
-                        <span class="sub-text-span">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_COMPONENT_HEALTH'|translate}}
-                        </span>
-                      </div>
-
-                      <div class="card-header-right">
-                        <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">
-                      </div>
-                    </div>
-
-                    <div class="w-100 scroll-div">
-                      <ng-container *ngIf="vehicleHealthArray.length > 0">
-                        <div *ngFor="let item of vehicleHealthArray" class="w-100">
-                          <div class="card-data-div">
-
-                            <div class="card-header-left">
-                              <span class="text-span text-uppercase">
-                                {{item.type}}
-                              </span>
-                              <span class="sub-text-span">
-                                {{item.km}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.KM_REMAINING'|translate}}
-                              </span>
-                            </div>
-
-                            <div class="card-header-right">
-                              {{item.percentage}} %
-                            </div>
-                          </div>
-                        </div>
-                      </ng-container>
-
-                      <div class="w-100" *ngIf="vehicleHealthArray.length === 0">
-                        <div class="card-data-div">
-                          <div class="card-header-left left-10">
-                            <span class="text-span text-uppercase">
-                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_HEALTH_NOT_FOUND'|translate}}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-
-                    </div>
-
-                  </div>
-
-                  <div class="emailDiv col-md-4 vehicle-data-card">
-                    <div class="card-header-div orange-border">
-
-                      <div class="card-header-left">
-                        <span class="text-span">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RESOLUTION'|translate}}
-                        </span>
-                        <span class="sub-text-span">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_MAINTAINANCE'|translate}}
-                        </span>
-                      </div>
-
-                      <div class="card-header-right">
-                        <img src="assets\img\icon\Vehicle_Maintainance.svg" alt="" class="header-img">
-                      </div>
-                    </div>
-
-                    <div class="w-100 scroll-div">
-                      <ng-container *ngIf="resolutionArray.length > 0">
-                        <div *ngFor="let item of resolutionArray" class="w-100">
-                          <div class="card-data-div custom-padding">
-
-                            <div class="card-header-left">
-                              <div>
-                                <span class="text-span text-uppercase">
-                                  {{item.reasonCode}}
-                                </span>
-                                -
-                                <span *ngIf="item.resolution[0]" class="text-span">
-                                  {{item.resolution[0]}}
-                                </span>
-
-                                <span *ngIf="!item.resolution[0]" class="text-span">
-                                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VISIT_SERVICE_STATION'|translate}}
-                                </span>
-                              </div>
-
-                              <div>
-                                <span class="schedule-now-span" (click)="openDialog()">
-                                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}
-                                </span>
-                              </div>
-
-                            </div>
-
-                            <div class="card-header-right">
-                              <!-- {{item.percentage}} % -->
-                            </div>
-                          </div>
-                        </div>
-                      </ng-container>
-
-                      <div class="w-100" *ngIf="resolutionArray.length === 0">
-                        <div class="card-data-div">
-                          <div class="card-header-left left-10">
-                            <span class="text-span text-uppercase">
-                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_DATA_FOUND'|translate}}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </div>
+            <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
+              <div class="card-header-left left-10">
+                <span class="text-span">
+                  {{faultArray.length}}
+                </span>
+                <span class="sub-text-span">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ACTIVE_FAULTS'|translate}}
+                </span>
+              </div>
+              <div class="card-header-right">
+                <img src="assets\img\icon\Vehicle_fault.svg" alt="" class="header-img">
               </div>
             </div>
 
-            <div class="div-map-container">
+            <div class="w-100 scroll-div">
+              <ng-container *ngIf="faultArray.length > 0">
+                <div *ngFor="let item of faultArray" class="w-100">
+                  <div class="card-data-div">
 
-              <div class="py-3 div-map-container-2">
-                <div class="map-box-div">
-                  <div class="map-heading-div">
-                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_ON_MAP'|translate}}
-                  </div>
-                  <div class="map-container-ota-group padding-r-45">
-                    <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
-                  </div>
-                </div>
-              </div>
+                    <div class="card-header-left left-10">
+                      <span class="text-span text-uppercase">
+                        {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                      </span>
+                      <span class="sub-text-span">
+                        {{item.description}}
+                      </span>
+                    </div>
 
-              <div class="py-3 ota-div-container">
-                <div class="ota-div-container-inner">
-                  <div class="ota-div-heading">
-                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_OTA_UPDATES'|translate}}
-                  </div>
-
-                  <div class="ota-data-div">
-                    <div class="row ota-inner-div">
-                      <div class="col-md-11 padding-left-0">
-                        <div class="ota-data-label">
-                          C1046-92
-                        </div>
-                        <div class="ota-due-label">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_IN'|translate}}: 4500 {{'km'}}
-                        </div>
-                        <div class="ota-due-label">
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_ON'|translate}}: Aug 25, 2023
-                        </div>
-                      </div>
-                      <span class="schedule-now-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}</span>
+                    <div class="card-header-right">
+                      <mat-icon class="mx-1">
+                        chevron_right</mat-icon>
                     </div>
                   </div>
                 </div>
+              </ng-container>
+
+              <div class="w-100" *ngIf="faultArray.length === 0">
+                <div class="card-data-div">
+                  <div class="card-header-left left-10">
+                    <span class="text-span text-uppercase">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_ACTIVE_FAULTS'|translate}}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div> 
+
+          </div>
+
+          <div class="col-sm vehicle-data-card mr-24">
+            <div class="card-header-div"
+              [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
+
+              <div class="card-header-left">
+                <span class="text-span">
+                  {{vehicleHealthArray.length}}
+                </span>
+                <span class="sub-text-span">
+                  <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_COMPONENT_HEALTH'|translate}} -->
+                   Components
+                </span>
+              </div>
+              <span>
+                <button class="view-btn">View </button>
+              </span>
+              <div class="card-header-right">
+                <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">
               </div>
             </div>
+
+            <div class="w-100 scroll-div">
+              <ng-container *ngIf="vehicleHealthArray.length > 0">
+                <div *ngFor="let item of vehicleHealthArray" class="w-100">
+                  <div class="card-data-div">
+
+                    <div class="card-header-left">
+                      <span class="text-span text-uppercase">
+                        {{item.type}}
+                      </span>
+                      <span class="sub-text-span">
+                        {{item.km}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.KM_REMAINING'|translate}}
+                      </span>
+                    </div>
+
+                    <div class="card-header-right">
+                      {{item.percentage}} %
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <div class="w-100" *ngIf="vehicleHealthArray.length === 0">
+                <div class="card-data-div">
+                  <div class="card-header-left left-10">
+                    <span class="text-span text-uppercase">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_HEALTH_NOT_FOUND'|translate}}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+
+          </div>
+
+          <div class="col-sm vehicle-data-card">
+            <div class="card-header-div orange-border">
+
+              <div class="card-header-left">
+                <span class="text-span">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.OVERDUE'|translate}}
+                </span>
+                <span class="sub-text-span">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_MAINTAINANCE'|translate}}
+                </span>
+              </div>
+
+              <div class="card-header-right">
+                <img src="assets\img\icon\Vehicle_Maintainance.svg" alt="" class="header-img">
+              </div>
+            </div>
+
+             <div class="w-100 scroll-div">
+              <ng-container *ngIf="resolutionArray.length > 0">
+                <div *ngFor="let item of resolutionArray" class="w-100">
+                  <div class="card-data-div custom-padding">
+
+                    <div class="card-header-left">
+                      <div>
+                        <span class="text-span text-uppercase">
+                          {{item.reasonCode}}
+                        </span>
+                        -
+                        <span *ngIf="item.resolution[0]" class="text-span">
+                          {{item.resolution[0]}}
+                        </span>
+
+                        <span *ngIf="!item.resolution[0]" class="text-span">
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VISIT_SERVICE_STATION'|translate}}
+                        </span>
+                      </div>
+
+                      <div>
+                        <span class="schedule-now-span" (click)="openDialog()">
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}
+                        </span>
+                      </div>
+
+                    </div>
+
+                    <div class="card-header-right">
+                      <!-- {{item.percentage}} % -->
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <div class="w-100" *ngIf="resolutionArray.length === 0">
+                <div class="card-data-div">
+                  <div class="card-header-left left-10">
+                    <span class="text-span text-uppercase">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_DATA_FOUND'|translate}}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
           </div>
         </div>
+        </div>
+
+        <div class="container">
+        <div class="row">
+
+          <div class="col-sm-8 mr-24 map-div">
+            <div class="map-text">
+            <div class="map-heading-div">
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_ON_MAP'|translate}}
+            </div>
+            <div class="map-heading-div op-50">
+              Last Updated On 5 April 2023, 12:30:00
+            </div>
+          </div>
+            <div class="map-id-container">
+              <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
+            </div>
+          </div>
+
+          <div class="col ota-div">
+
+              <div class="ota-div-heading">
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_OTA_UPDATES'|translate}}
+              </div>
+
+              <div class="ota-inner-div">
+                Last OTA Campaign
+              </div>
+              <div class="inner-text br-bt">
+                Done on: 26/09/2022 <br>
+                status : Success
+              </div>
+              <div class="ota-inner-div">
+                Active OTA Campaign
+              </div>
+              <div class="inner-text">
+                No Active OTA Campaign
+              </div>
+
+              <span class="schedule-now-span pl-16">
+                <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}} -->
+                 Create Campaign
+              </span>
+
+          </div>
+        </div>
+      </div>
+
+
       </div>
     </ng-container>
 
@@ -912,4 +1011,10 @@
     </div>
   
   </div>
-</listing-content-area>
+<!-- </listing-content-area> -->
+
+</div>
+
+</div>
+</div>
+</base-layout>

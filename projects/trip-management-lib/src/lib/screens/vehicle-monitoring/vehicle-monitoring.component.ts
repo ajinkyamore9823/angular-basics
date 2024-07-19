@@ -75,297 +75,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     paginationEnabled: true
   };
   private topicSubscription: Subscription;
-  vehicles = [
-    {
-      "deviceId": 110001,
-      "vin": "ZDMGAHRWXKB000301",
-      "createdAt": "2022-01-19T11:48:16.000+0000",
-      "dateAdded": "2021-12-10T10:40:24.000+0000",
-      "serialNo": "Device110001",
-      "title": "Device110001",
-      "logicalDeviceId": "assanqnycncs110001",
-      "customerId": 1,
-      "operationalStatus": "active",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Degraded",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 37.127617,
-      "longitude": -121.647249,
-      "id": 110001,
-      "deleted": false
-    },
-    {
-      "deviceId": 110002,
-      "vin": "ZDMGAHRWXKB000309",
-      "createdAt": "2022-01-23T18:21:42.000+0000",
-      "dateAdded": "2021-10-25T05:25:28.000+0000",
-      "serialNo": "Device110002",
-      "title": "Device110002",
-      "logicalDeviceId": "assanqnycncs110002",
-      "customerId": 1,
-      "operationalStatus": "active",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Out of Service",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 37.130887,
-      "longitude": -121.647992,
-      "id": 110002,
-      "deleted": false
-    },
-    {
-      "deviceId": 110003,
-      "vin": "MAT907086JNL00219",
-      "createdAt": "2022-02-07T05:37:14.000+0000",
-      "dateAdded": "2021-10-29T06:19:04.000+0000",
-      "serialNo": "Device110003",
-      "title": "Device110003",
-      "logicalDeviceId": "assanqnycncs110003",
-      "customerId": 1,
-      "operationalStatus": "active",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Degraded",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 37.131173,
-      "longitude": -121.650778,
-      "id": 110003,
-      "deleted": false
-    },
-    {
-      "deviceId": 110004,
-      "vin": "ZDMGAHRWXKB000123",
-      "createdAt": "2022-03-19T21:17:18.000+0000",
-      "dateAdded": "2022-01-02T05:21:13.000+0000",
-      "serialNo": "Device110004",
-      "title": "Device110004",
-      "logicalDeviceId": "assanqnycncs110004",
-      "customerId": 1,
-      "operationalStatus": "active",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Out of Service",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.58592,
-      "longitude": 73.7918,
-      "id": 110004,
-      "deleted": false
-    },
-    {
-      "deviceId": 110005,
-      "vin": "ZDMGAHRWXKB000310",
-      "createdAt": "2022-03-04T23:34:08.000+0000",
-      "dateAdded": "2021-12-13T21:59:51.000+0000",
-      "serialNo": "Device110005",
-      "title": "Device110005",
-      "logicalDeviceId": "assanqnycncs110005",
-      "customerId": 1,
-      "operationalStatus": "active",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "None",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.59761,
-      "longitude": 73.78166,
-      "id": 110005,
-      "deleted": false
-    },
-    {
-      "deviceId": 110006,
-      "vin": "MAT904086JNL10301",
-      "createdAt": "2022-02-20T04:53:35.000+0000",
-      "dateAdded": "2021-11-18T16:13:24.000+0000",
-      "serialNo": "Device110006",
-      "title": "Device110006",
-      "logicalDeviceId": "assanqnycncs110006",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Degraded",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.6084,
-      "longitude": 73.77112,
-      "id": 110006,
-      "deleted": false
-    },
-    {
-      "deviceId": 110007,
-      "vin": "4AAVZ23S9A5903460",
-      "createdAt": "2022-03-23T22:55:17.000+0000",
-      "dateAdded": "2022-01-08T03:45:12.000+0000",
-      "serialNo": "Device110007",
-      "title": "Device110007",
-      "logicalDeviceId": "assanqnycncs110007",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Out of Service",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.61976,
-      "longitude": 73.76157,
-      "id": 110007,
-      "deleted": false
-    },
-    {
-      "deviceId": 110008,
-      "vin": "ZDMGAHRWXKB000311",
-      "createdAt": "2022-03-16T15:15:33.000+0000",
-      "dateAdded": "2021-10-02T19:41:52.000+0000",
-      "serialNo": "Device110008",
-      "title": "Device110008",
-      "logicalDeviceId": "assanqnycncs110008",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Degraded",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.63473,
-      "longitude": 73.75068,
-      "id": 110008,
-      "deleted": false
-    },
-    {
-      "deviceId": 110009,
-      "vin": "ZDMGAHRWXKB000312",
-      "createdAt": "2022-01-29T01:06:30.000+0000",
-      "dateAdded": "2021-10-19T08:04:07.000+0000",
-      "serialNo": "Device110009",
-      "title": "Device110009",
-      "logicalDeviceId": "assanqnycncs110009",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Out of Service",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.64428,
-      "longitude": 73.74453,
-      "id": 110009,
-      "deleted": false
-    },
-    {
-      "deviceId": 110010,
-      "vin": "ZDMGAHRWXKB000313",
-      "createdAt": "2022-03-02T06:35:47.000+0000",
-      "dateAdded": "2021-10-31T06:45:40.000+0000",
-      "serialNo": "Device110010",
-      "title": "Device110010",
-      "logicalDeviceId": "assanqnycncs110010",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Degraded",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.66184,
-      "longitude": 73.72861,
-      "id": 110010,
-      "deleted": false
-    },
-    {
-      "deviceId": 110011,
-      "vin": "ZDMGAHRWXKB000122",
-      "createdAt": "2022-04-07T12:31:07.000+0000",
-      "dateAdded": "2021-10-24T21:12:53.000+0000",
-      "serialNo": "Device110011",
-      "title": "Device110011",
-      "logicalDeviceId": "assanqnycncs110011",
-      "customerId": 1,
-      "operationalStatus": "available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "Out of Service",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Offline",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.68277,
-      "longitude": 73.69322,
-      "id": 110011,
-      "deleted": false
-    },
-    {
-      "deviceId": 110012,
-      "vin": "SB1AAVZ23S9A5903",
-      "createdAt": "2022-02-22T11:01:08.000+0000",
-      "dateAdded": "2021-11-13T19:52:38.000+0000",
-      "serialNo": "Device110012",
-      "title": "Device110012",
-      "logicalDeviceId": "assanqnycncs110012",
-      "customerId": 1,
-      "operationalStatus": "not available",
-      "operationalStatusAt": "2022-04-17T09:33:45.598+0000",
-      "faultStatus": "None",
-      "faultStatusAt": "2022-04-17T09:33:45.598+0000",
-      "deviceTypeId": null,
-      "deviceType": null,
-      "deviceTypeName": null,
-      "connectionState": "Connected",
-      "connectionStateAt": "2022-04-17T09:33:45.598+0000",
-      "locationAt": "2022-04-17T09:33:45.598+0000",
-      "latitude": 18.71094,
-      "longitude": 73.65234,
-      "id": 110012,
-      "deleted": false
-    }]
-
-
+ 
   showMenu = false;
   dataSource = [];
   faultdisplayedColumns: string[] = ['faults', 'vehicle Registration', 'date Time', 'information', ' '];
@@ -400,6 +110,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     onSelectItem: this.onSelectItem.bind(this),
     paginationEnabled: true
   };
+  vehicleList = [];
   activeSlide: string;
   editBtnColor = 'bg-dark';
   // selectedDevice: any;
@@ -577,7 +288,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
-
+    this.sortedItems = this.vehicleList; // Show all vehicles initially
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
       // this.changeDetectorRef.detectChanges();
@@ -597,28 +308,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
       });
 
-
-      // this.vehicleResourceService.getVehicleUsingGET(undefined, this.selectedCustomerId , fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
-      //   let vehicle = resp.filter(item => item.vin === vin)
-      //   this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-      //   this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-
-
-      //   this.listOptions = {
-      //     ...this.listOptions,
-      //     list: resp
-      //   }
-      //   setTimeout(() => {
-      //     this.SearchTextVin = vin;        
-      //   }, 1000);
-
-      //   this.subscribeToVehicleLocation()
-
-      //   setTimeout(() => {
-      //     this.loadVehicleLocationMap();
-      //   }, 3000);
-      // });
-
     });
   }
 
@@ -627,6 +316,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       let vehicle = resp.filter(item => item.vin === vin)
       this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
       this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+      this.vehicleList = resp;
+      console.log('vehicles', this.vehicleList);
       this.listOptions = {
         ...this.listOptions,
         list: resp
@@ -1984,22 +1675,72 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   getBorderColorForFault() {
     if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
-      return '4px solid #df1e16'
+      return '4px solid #F67570'
     } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
       return '4px solid #ffa400'
     } else {
-      return '4px solid #239237'
+      return '4px solid #00B918'
     }
   }
 
   getBorderColorForHealth(item) {
     if (item?.toLowerCase() === 'LOW'.toLocaleLowerCase()) {
-      return '4px solid #df1e16'
+      return '4px solid #F67570'
     } else if (item?.toLowerCase() === 'AVERAGE'.toLocaleLowerCase()) {
       return '4px solid #ffa400'
     } else {
-      return '4px solid #239237'
+      return '4px solid #00B918'
     }
   }
+
+  getConnectionColor(item) {
+    if (this.selectedVehicle && item?.vehicleId === this.selectedVehicle['vehicleId']) {
+      return 'selected-card';
+  } else {
+      return '';
+  }
+}
+
+  getBorderColor(item) {    
+    if (item?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '5px solid #df1e16'
+    } else if (item?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '5px solid #ffa400'
+    } else {
+      return '5px solid #239237'
+    }
+  }
+
+  sortFilterArray = [
+    {
+      key: 'All',
+      value: 'All'
+    },
+    {
+      key: 'Electric',
+      value: 'Electric'
+    },
+    {
+      key: 'Diesel',
+      value: 'Diesel'
+    },
+    {
+      key: 'Hybrid',
+      value: 'Hybrid'
+    }
+  ];
+  activeSortBy = this.sortFilterArray[0];
+  sortedItems = [];
+
+  filterClickHandle(e) {
+    this.activeSortBy = e;
+    
+    if (this.activeSortBy.value === 'All') {
+      this.sortedItems = this.vehicleList;
+    } else {
+      this.sortedItems = this.vehicleList.filter(item => item.type === this.activeSortBy.value);
+    }
+  }
+
 }
 

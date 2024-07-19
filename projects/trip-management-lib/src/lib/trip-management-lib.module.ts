@@ -59,6 +59,9 @@ import { HideExtensionPipe } from './pipes/hide-extension.pipe';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { MatMenuModule } from '@angular/material/menu';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -129,6 +132,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatSlideToggleModule,
     MatButtonToggleModule,
     MatRadioModule,
+    MatMenuModule,
+    NgbModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
