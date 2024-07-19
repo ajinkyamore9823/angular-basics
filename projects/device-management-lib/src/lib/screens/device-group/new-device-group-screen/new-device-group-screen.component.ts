@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationPopupComponent } from '../../../components/confirmation-popup/confirmation-popup.component';
 import { style } from '@angular/animations';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 // import { ScrollabelTabsComponent } from '';
 
 
@@ -27,33 +28,61 @@ const ELEMENT_DATA: any[] = [];
 })
 export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   // @Input() public options: string[] | object[];
+
+  NEW_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_GROUP';
+  CANCEL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.CANCEL';
+  DEVICE_DETAILS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_DETAILS';
+  SELECT_DEVICES = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
+  FILL_MISSING_DETAILS = 'COMMON.FILL_MISSING_DETAILS';
+  FILL_INFO_FOR = 'COMMON.FILL_INFO_FOR';
+  FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'COMMON.ENTER_VALID_DATA';
+  NO_DEVICES_SELECTED = 'COMMON.NO_DEVICES_SELECTED';
+  SELECT_DEVICES_MESSAGE = 'COMMON.SELECT_DEVICES_MESSAGE';
+  SELECT_DEVICE_TYPE_ERROR = 'COMMON.SELECT_DEVICE_TYPE_ERROR';
+  SELECT_DEVICE_TYPE_MESSAGE = 'COMMON.SELECT_DEVICE_TYPE_MESSAGE';
+  DEVICE_GROUP_NAME_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR';
+  DEVICE_GROUP_DESCRIPTION_ERROR = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR';
+  DEVICE_GROUP_CREATED_TITLE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED_TITLE';
+  DEVICE_GROUP_CREATED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED_MESSAGE';
+  DEVICE_GROUP_CREATION_FAILED_TITLE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATION_FAILED_TITLE';
+  DEVICE_GROUP_CREATION_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATION_FAILED_MESSAGE';
+  ACCESS_DENIED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED';
+  ACCESS_DENIED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. ACCESS_DENIED_MESSAGE';
+  CREATE_NEW_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. CREATE_NEW_GROUP'
+  DEVICE_GROUP_CREATED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_GROUP_CREATED'
+  NEW_GROUP_CREATED_SUCCESS = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. NEW_GROUP_CREATED_SUCCESS'
+  FAILED_CREATE_DEVICE_GROUP = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. FAILED_CREATE_DEVICE_GROUP'
+  DEVICE_CREATION_FAILED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP. DEVICE_CREATION_FAILED'
+
+
   isHierarchyDisabled = true;
   isDevicePosition = true;
   shouldRun = true;
-  deviceTypeLabel = "Select Device Type";
-  connectionLabel = "Select Connection State";
+  deviceTypeLabel = "COMMON.SELECT_DEVICE_TYPE";
+  connectionLabel = "COMMON.SELECT_CONNECTION_STATE";
   faultLabel = "Select Fault Tyoe";
   operationalLabel = "Select Select Operational State";
   conectionStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: "Connected"
+      status: "COMMON.CONNECTED"
     },
     {
-      status: "Disconnected"
+      status: "COMMON.DISCONNECTED"
     }
   ];
   operationalStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: 'In Operation'
+      status: 'COMMON.IN_OPERATION'
     },
     {
-      status: 'Not In Operation'
+      status: 'COMMON.NOT_IN_OPERATION'
     }
   ]
   faults = [
@@ -70,20 +99,20 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   faultsList: any = [];
   faultSelectionArr = [
     {
-      type: 'Any Fault'
+      type: 'COMMON.ANY_FAULT'
     },
     {
-      type: 'Select Fault Code'
+      type: 'COMMON.SELECT_FAULT_CODE'
     },
     {
-      type: 'No Faults'
+      type: 'COMMON.NO_FAULTS'
     },
     {
-      type: 'Unfiltered'
+      type: 'COMMON.UNFILTERED'
     }
   ];
 
-  faultSelectionType = 'Unfiltered';
+  faultSelectionType = 'COMMON.UNFILTERED';
   agencies = []
   selectedAgency: any;
   selectedOperator: any
@@ -94,183 +123,183 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   selectedFacility: any;
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
   sortOptionsForBusValidator = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
 
   sortOptionsForTVM = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Station Name',
+      key: 'COMMON.SORT_BY_STATION_NAME',
       value: 'stationName'
     },
     {
-      key: 'Sort by Substation Name',
+      key: 'COMMON.SORT_BY_SUBSTATION_NAME',
       value: 'substationName'
     },
     {
-      key: 'Sort by Station Device Position',
+      key: 'COMMON.SORT_BY_STATION_DEVICE_POSITION',
       value: 'stationDevicePosiition'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
 
   sortOptionsForGATE = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Station Name',
+      key: 'COMMON.SORT_BY_STATION_NAME',
       value: 'stationName'
     },
     {
-      key: 'Sort by Substation Name',
+      key: 'COMMON.SORT_BY_SUBSTATION_NAME',
       value: 'substationName'
     },
     {
-      key: 'Sort by Station Device Position',
+      key: 'COMMON.SORT_BY_STATION_DEVICE_POSITION',
       value: 'stationDevicePosiition'
     },
     {
-      key: 'Sort by Gate Array',
+      key: 'COMMON.SORT_BY_GATE_ARRAY',
       value: 'arrayName'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING',
       value: 'title'
     }
   ];
   // showMenu = false;
   selectOptions = [
     {
-      key: 'Select all shown on page'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE'
     },
     {
-      key: 'Select all devices'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES'
     },
     {
-      key: 'Clear page selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION'
     },
     {
-      key: 'Clear all selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION'
     }
   ];
   dataViewOptions = [
     {
-      key: 'Operational Status'
+      key: 'COMMON.OPERATIONAL_STATUS'
     },
     {
-      key: 'Fault Status'
+      key: 'COMMON.FAULT_STATUS'
     }
   ];
   sortType = [];
@@ -293,49 +322,49 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   showView = 'grid';
   selectCols = [
     {
-      name: 'Operational Status',
+      name: 'COMMON.OPERATIONAL_STATUS',
       value: 'operationalStatus',
       selected: true
     },
     {
-      name: 'Fault Codes',
+      name: 'COMMON.FAULT_CODES',
       value: 'activeFaults',
       selected: true
     },
     {
-      name: 'Agency Name',
+      name: 'COMMON.AGENCY_NAME',
       value: 'agencyName'
     },
     {
-      name: 'Operator Name',
+      name: 'COMMON.OPERATIOR_NAME',
       value: 'operatorName'
     },
     {
-      name: 'Facility Name',
+      name: 'COMMON.FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      name: 'Bus ID',
+      name: 'COMMON.BUS_ID',
       value: 'vehicleId'
     },
     {
-      name: 'Device Position',
+      name: 'COMMON.DEVICE_POSITION',
       value: 'position'
     },
     {
-      name: 'Station Name',
+      name: 'COMMON.STATION_NAME',
       value: 'stationName'
     },
     {
-      name: 'Sub Station Name',
+      name: 'COMMON.SUB_STATION_NAME',
       value: 'subStationName'
     },
     {
-      name: 'Station Device Position',
+      name: 'COMMON.STATION_DEVICE_POSITION',
       value: 'stationDevicePosition'
     },
     {
-      name: 'Gate Array Name',
+      name: 'COMMON.GATE_ARRAY_NAME',
       value: 'arrayName'
     }
   ];
@@ -360,7 +389,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     private deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
     private deviceTypeControllerService: DeviceTypeControllerService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private translateService : TranslateService
   ) {
     this.cols = ['operationalStatus', 'activeFaults'];
   }
@@ -369,8 +399,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   createDBtn = ''
   contentOptions = {
     createBtn: this.createDBtn,
-    cancleBtn: 'Cancel',
-    tab: ['New Group'],
+    cancleBtn: this.CANCEL,
+    tab: [this.NEW_GROUP],
     onCreateClicked: this.saveDevice.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     isDisabled: this.isDisabled,
@@ -396,9 +426,9 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   mapEnabled = false;
   showTable = false;
 
-  selectedConnectionStatus = 'Any Status';
+  selectedConnectionStatus = 'COMMON.ANY_STATUS';
   selectedFaultsStatus: any;
-  selectedOperationalStatus = 'Any Status';
+  selectedOperationalStatus = 'COMMON.ANY_STATUS';
 
   displayedColumns: string[] = ['deviceId', 'logicalDeviceId', 'serialNo', 'connectionState', 'faultStatus', 'operationalStatus'];
   dataSource = new MatTableDataSource<any>(ELEMENT_DATA);
@@ -470,8 +500,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   PER_PAGE = 18;
   PAGES = 0;
   CURRENT_PAGE = 0;
-  tabs = ['Device Details', 'Select Devices'];
-  activeTab = 'Device Details';
+  tabs = [this.DEVICE_DETAILS, this.SELECT_DEVICES];
+  activeTab = this.DEVICE_DETAILS;
   deviceSelectCheck: boolean = false;
   @Input() selectedIndex: any;
   filteredSelectedDevices: any;
@@ -562,13 +592,34 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     console.log('tabsss', this.contentOptions);
   }
   saveDevice() {
-    if (this.activeTab === 'Device Details') {
+    let updated_fill_missing_details;
+    let updated_fill_info_for;
+    let updated_form_validation_failed;
+    let updated_enter_valid_data;
+    let updated_no_device_selected;
+    let updated_select_devices_message   
+    updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    updated_fill_info_for = this.translateService.instant(this.FILL_INFO_FOR);
+    updated_form_validation_failed = this.translateService.instant(this.FORM_VALIDATION_FAILED);
+    updated_enter_valid_data = this.translateService.instant(this.ENTER_VALID_DATA);
+    updated_no_device_selected = this.translateService.instant(this.NO_DEVICES_SELECTED);
+    updated_select_devices_message = this.translateService.instant(this.SELECT_DEVICES_MESSAGE);
+    const updated_device_group_name = this.translateService.instant(this.DEVICE_GROUP_NAME_ERROR);
+    const updated_device_group_description = this.translateService.instant(this.DEVICE_GROUP_DESCRIPTION_ERROR);
+    const updated_device_group_created = this.translateService.instant(this.DEVICE_GROUP_CREATED);
+    const updated_new_group_created_success = this.translateService.instant(this.NEW_GROUP_CREATED_SUCCESS);
+    const updated_failed_create_device_group = this.translateService.instant(this.FAILED_CREATE_DEVICE_GROUP);
+    const updated_device_creation_failed = this.translateService.instant(this.DEVICE_CREATION_FAILED);
+
+
+
+    if (this.activeTab === this.DEVICE_DETAILS) {
       this.saveData.deviceDescription = this.getformControls().deviceGroupDescription.value;
       this.saveData.deviceGroupName = this.getformControls().deviceTypeName.value;
       if (!this.validate()) {
         console.log(this.newDeviceForm.hasError);
-        let errorField1 = "device group name"
-        let errorField2 = "device group description"
+        let errorField1 = updated_device_group_name
+        let errorField2 = updated_device_group_description
         let errText = ""
         this.missedFields.forEach(el => {
           if (el === "deviceGroupDescription") {
@@ -579,14 +630,14 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
           }
         });
 
-        this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${errText} `, TOASTER_TYPES.ERROR);
         return;
       }
       if (this.newDeviceForm.invalid) {
-        this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
         return;
       }
-      this.contentOptions.createBtn = 'Create New Group';
+      this.contentOptions.createBtn = this.CREATE_NEW_GROUP;
       this.child.selectTab(1);
       this.forBtnValue.changeTab();
       this.checkPageValidation();
@@ -606,8 +657,8 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
         if (!this.validate()) {
           console.log(this.newDeviceForm.hasError);
-          let errorField1 = "device group name"
-          let errorField2 = "device group description"
+          let errorField1 = updated_device_group_name
+          let errorField2 = updated_device_group_description
           let errText = ""
           this.missedFields.forEach(el => {
             if (el === "deviceGroupDescription") {
@@ -618,15 +669,15 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             }
           });
 
-          this.intercom.showToaster('Please fill missing details', `Please fill information for ${errText} `, TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for} ${errText} `, TOASTER_TYPES.ERROR);
           return;
         }
         if (this.newDeviceForm.invalid) {
-          this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
           return;
         }
         if (!this.selectedDevices.length) {
-          this.intercom.showToaster('No devices selected', 'Please select devices', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_no_device_selected, updated_select_devices_message, TOASTER_TYPES.ERROR);
           return;
         }
 
@@ -655,22 +706,20 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
             this.intercom.setPersist('selectedDevice', resp);
             // this.intercom.selectedDeviceGroup.next(resp);
             this.intercom.publish('selectedDeviceGroup', resp);
-            let title = "Device Group Created";
-            let desc = `New Device Group created successfully`;
 
-            this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_device_group_created, updated_new_group_created_success, TOASTER_TYPES.SUCCESS);
             this.onCancel();
           }, (err) => {
-            let title = "Failed to create Device Group";
-            let desc = `Device creation failed due to`;
+            let title = this.translateService.instant(this.FAILED_CREATE_DEVICE_GROUP);
+            let desc = this.translateService.instant(this.DEVICE_CREATION_FAILED);
             if (err?.error.detail) {
               desc = desc + `: "${err?.error?.detail}"`
             } else {
               desc = desc + `: "${err?.error?.message}"`
             }
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+              desc = this.translateService.instant(this.ACCESS_DENIED_MESSAGE);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });
@@ -772,9 +821,14 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterSelectingConnection(event) {
     this.selectedConnectionStatus = event.status;
     this.currentSelectedFilter = 'connection';
-    if (event.status === 'Disconnected') {
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
+    if (event.status === 'COMMON.DISCONNECTED') {
       this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
-    } else {
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteriaForDevices.selectedConnectionStatus = 'Connected';
+    }
+    else {
       this.filterCriteriaForDevices.selectedConnectionStatus = event.status;
     }
     this.searchDevices();
@@ -784,31 +838,31 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     previousSortKey = [...this.sortType]
     this.sortType = [];
     const isSortViewClicked = true;
-    if (event.key === 'Sort by Operational Status') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS') {
       this.sortType.push('operational_status:asc');
-    } else if (event.key === 'Sort by Fault Status') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS') {
       this.sortType.push('fault_status:asc');
-    } else if (event.key === 'Sort by Ascending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
       this.sortType.push('title:asc');
-    } else if (event.key === 'Sort by Descending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.sortType.push('title:desc');
-    } else if (event.key === 'Sort by Agency Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME') {
       this.sortType.push('agency_name:asc');
-    } else if (event.key === 'Sort by Operator Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME') {
       this.sortType.push('operator_name:asc');
-    } else if (event.key === 'Sort by Facility Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME') {
       this.sortType.push('facility_name:asc');
-    } else if (event.key === 'Sort by Bus ID') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID') {
       this.sortType.push('vehicle_id:asc');
-    } else if (event.key === 'Sort by Device Position') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION') {
       this.sortType.push('position:asc');
-    } else if (event.key === 'Sort by Station Name') {
+    } else if (event.key === 'COMMON.SORT_BY_STATION_NAME') {
       this.sortType.push('station_name:asc');
-    } else if (event.key === 'Sort by Substation Name') {
+    } else if (event.key === 'COMMON.SORT_BY_SUBSTATION_NAME') {
       this.sortType.push('sub_station_name:asc');
-    } else if (event.key === 'Sort by Station Device Position') {
+    } else if (event.key === 'COMMON.SORT_BY_STATION_DEVICE_POSITION') {
       this.sortType.push('position_name:asc');
-    } else if (event.key === 'Sort by Gate Array') {
+    } else if (event.key === 'COMMON.SORT_BY_GATE_ARRAY') {
       this.sortType.push('array_name:asc');
     }
     if (this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]) {
@@ -817,7 +871,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.searchDevices(isSortViewClicked);
   }
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -828,7 +882,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterFaultSelection(event) {
     this.currentSelectedFilter = 'fault';
     this.faultSelectionType = event.type;
-    if (this.faultSelectionType === "Select Fault Code") {
+    if (this.faultSelectionType === "COMMON.SELECT_FAULT_CODE") {
       this.getActiveFaults();
     } else {
       this.filterCriteriaForDevices.selectedFaultsStatus = event.type;
@@ -847,10 +901,24 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   afterSelectingDataView(event) {
   }
   afterSelectingOperationalStatus(event) {
-    event.status = event.status.replace("Not In Operation", "Not in operation");
-    this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+    // event.status = event.status.replace("COMMON.NOT_IN_OPERATION", "Not in operation");
+    // this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
+    // this.selectedOperationalStatus = event.status;
     this.currentSelectedFilter = 'operation';
+
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteriaForDevices.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
 
@@ -1033,12 +1101,12 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         if (device.faultStatus != 'None') {
           iconName = 'orange-vehicle-icon';
           description = 'Faulty';
-        } else if (device.operationalStatus != 'In Operation') {
+        } else if (device.operationalStatus != 'COMMON.IN_OPERATION') {
           iconName = 'red-vehicle-icon';
-          description = 'Not In Operation';
-        } else if (device.connectionState != 'Connected') {
+          description = 'COMMON.NOT_IN_OPERATION';
+        } else if (device.connectionState != 'COMMON.CONNECTED') {
           iconName = 'grey-vehicle-icon';
-          description = 'Disconnected';
+          description = 'COMMON.DISCONNECTED';
         } else {
           iconName = 'green-vehicle-icon';
           description = 'Healthy';
@@ -1228,7 +1296,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
   selectedTab(tab) {
     this.activeTab = tab;
-    if (this.activeTab == 'Select Devices') {
+    if (this.activeTab == this.SELECT_DEVICES) {
       setTimeout(() => {
         this.checkPageValidation();
       }, 500);
@@ -1293,7 +1361,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   changeRadioButton(val, type) {
     if (type === 'selectedConnectionStatus') {
       console.log("selectedConnectionStatus changed", val)
-      if (val === "Disconnected") {
+      if (val === "COMMON.DISCONNECTED") {
         this.filterCriteriaForDevices.selectedConnectionStatus = 'Offline';
       } else {
         this.filterCriteriaForDevices.selectedConnectionStatus = val;
@@ -1927,6 +1995,11 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   }
 
   searchDevices(isSortViewClicked?: boolean) {
+    let updated_select_device_type_error;
+    let updated_select_device_type_message;
+    updated_select_device_type_error = this.translateService.instant(this.SELECT_DEVICE_TYPE_ERROR); 
+    updated_select_device_type_message = this.translateService.instant(this.SELECT_DEVICE_TYPE_MESSAGE);    
+   
     this.mapEnabled = false;
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`;
@@ -1947,19 +2020,19 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.selectedDevices = [];
     for (const property in this.filterCriteriaForDevices) {
       if (typeof (this.filterCriteriaForDevices[property]) !== 'object' && this.filterCriteriaForDevices[property] !== '') {
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Select Fault Code") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.SELECT_FAULT_CODE") {
           queryArr.push(selectedFaultsStatus)
         }
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "No Faults") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.NO_FAULTS") {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Any Fault") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.ANY_FAULT") {
           queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
-        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
+        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedOperationalStatus)
         }
-        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'Any Status') {
+        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedConnectionStatus)
         }
         if (property === 'deviceTypeId') {
@@ -2047,34 +2120,34 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         }, 500);
       }
     } else {
-      this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_select_device_type_error, updated_select_device_type_message, TOASTER_TYPES.ERROR);
       this.devices = []
     }
 
   }
   selectedViewOptions(event, option) {
-    if (option.key === 'Select all shown on page') {
+    if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Select all devices') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES') {
       this.devicesForFilter.forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Clear page selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = false;
       });
-    } else if (option.key === 'Clear all selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION') {
       this.devicesForFilter.forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);

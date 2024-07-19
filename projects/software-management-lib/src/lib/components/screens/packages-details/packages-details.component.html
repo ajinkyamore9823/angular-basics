@@ -1,10 +1,10 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Details">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.BREADCRUMB' | translate}}">
   <div class="container-fluid py-4 px-5">
     <div class="pr-1">
 
       <div class="container-0" [ngStyle]="">
         <div class="container-1">
-          <app-button class="button-class"  (click)="onPackageClicked()">New Package</app-button>
+          <app-button class="button-class"  (click)="onPackageClicked()">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NEW_PKG' | translate}}</app-button>
         </div>
 
         <tabs [tabs]='["Packages Details"]' class="xm-tab"></tabs>
@@ -15,8 +15,9 @@
         <div class="py-0-1">
           <app-nested-collapsible-table [dataSource]="dataSource.data" [forSoftware]='false' [openedElement]='0' >
           </app-nested-collapsible-table>
-          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 py-0-2">No records
-            found</h3>
+          <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5 py-0-2">
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NO_RECORDS_FOUND' | translate}}  
+          </h3>
         </div>
       </div>
     </div>

@@ -203,7 +203,6 @@ export class AuthenticationService  {
         this.localStorageService.setItem('authTokens', JSON.stringify(tokens));
         this.getAccountDetails(resolve, reject);
       }, (error: HttpErrorResponse) => {
-        console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
         if (error.error.errorDescription) {
@@ -297,7 +296,9 @@ export class AuthenticationService  {
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
         this.keyclockService.getKeycloakInstance().clearToken();
-        this.router.navigate(['auth/login']);
+        this.router.navigate(['auth/login']).then(() => {
+          window.location.reload();
+        });
         resolve(true);
       }, error => {
         console.log(error);
@@ -315,7 +316,9 @@ export class AuthenticationService  {
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
         this.keyclockService.getKeycloakInstance().clearToken();
-        this.router.navigate(['auth/login']);
+        this.router.navigate(['auth/login']).then(() => {
+          window.location.reload();
+        });
         resolve(true);
       });
     });
@@ -375,7 +378,6 @@ export class AuthenticationService  {
       this.accountResourceService.updatePasswordUsingPOST(userPasswordResetDto).subscribe(resp => {
         resolve(resp);
       }, (error: HttpErrorResponse) => {
-        console.log(error);
         this.authTokens = {};
         // TODO: error handing of 400 error. send proper message not whole error object
         if (error.error.errorDescription) {

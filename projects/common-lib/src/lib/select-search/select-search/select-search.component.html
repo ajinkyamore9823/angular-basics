@@ -1,62 +1,62 @@
 <div #menu  class="menu-container-class">
   <div class="menu-container" (click)="showMenu = !showMenu" [ngStyle]="{opacity: disabled ? 0.5 : 1}">
-    <div class="dropdownLabel">{{ dropdownName === 'Data View' || dropdownName === 'Column View'|| dropdownName == 'Select Properties' ? dropdownName : selectedLabel }}</div>
+    <div class="dropdownLabel">{{ (dropdownName | translate) === ('DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW' | translate) || (dropdownName | translate) === ('COMMON.COLUMN_VIEW' | translate)|| (dropdownName | translate) == 'Select Properties' ? (dropdownName | translate) : (selectedLabel | translate) }}</div>
     <mat-icon [ngStyle]="{'color': '#7b7b7b', 'font-weight': '600'}">expand_more</mat-icon>
   </div>
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch &&isCheckbox" >
-    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
+    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder | translate}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
     <div *ngIf="!dataFound">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options&&options[0] && (options[0][key]||options[0][key]=== null);else showSimpleOptions">
       <button mat-menu-item (click)="onSelectAll($event)" *ngIf="dataFound && showSelectAll">
         <mat-checkbox [checked]="isSelectAll" [disabled]="true">
-          Select All
+         {{'COMMON.SELECT_ALL' | translate}}
         </mat-checkbox>
       </button>
       <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onClick(option, $event)">
         <mat-checkbox  [checked]="option.selected" [disabled]="true">
-          {{ option[key] }}</mat-checkbox>
+          {{ option[key] | translate }}</mat-checkbox>
       </button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option }}</button>
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate }}</button>
     </ng-template>
   </div>
 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key != 'description' && isSearch && !isCheckbox" >
-    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
+    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder | translate}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
     <div *ngIf="!dataFound">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options&&options[0] && (options[0][key]||options[0][key]=== null);else showSimpleOptions">
       <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onSingleClick(option)">
-          {{ option[key] }}
+          {{ option[key] | translate }}
       </button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item *ngFor="let option of options" (click)="onSingleClick(option)">{{ option }}</button>
+      <button mat-menu-item *ngFor="let option of options" (click)="onSingleClick(option)">{{ option | translate }}</button>
     </ng-template>
   </div>
 
   <div class="menu-option-wrapper" *ngIf="showMenu && !disabled && key == 'description'" >
-    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
+    <input type="text" *ngIf="options&&options.length>0" mat-menu-item class="w-100"  placeholder="{{searchPlaceholder | translate}}" (keyup)="onSearch($event.target.value, key)" (keydown)="onSearch($event.target.value, key)">
     <div *ngIf="!dataFound">
-      <button mat-menu-item >No data found</button>
+      <button mat-menu-item >{{'COMMON.NO_DATA_FOUND'|translate}}</button>
     </div>
     <div *ngIf="options&&options[0] && (options[0][key]||options[0][key]=== null);else showSimpleOptions">
     <button mat-menu-item (click)="onSelectAll($event)" *ngIf="dataFound && showSelectAll">
       <mat-checkbox [checked]="isSelectAll" [disabled]="true">
-        Select All
+        {{'COMMON.SELECT_ALL' | translate}}
       </mat-checkbox>
     </button>
     <button mat-menu-item *ngFor="let option of optionCheckArr" (click)="onClick(option, $event)">
-      <mat-checkbox  [checked]="option.selected" [disabled]="true">{{ option['reasonCode']}} - {{ option['description'] }}
+      <mat-checkbox  [checked]="option.selected" [disabled]="true">{{ option['reasonCode'] | translate}} - {{ option['description']| translate }}
       </mat-checkbox>
       </button>
     </div>
     <ng-template #showSimpleOptions>
-      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option }}</button>
+      <button mat-menu-item *ngFor="let option of options" (click)="onClick(option, $event)">{{ option | translate}}</button>
     </ng-template>
   </div>
 

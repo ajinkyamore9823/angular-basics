@@ -10,6 +10,7 @@ import { AllProjectDataDTO, BinaryFileReqDTO, BinaryFileUpdateRequestDTO, Create
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ScreenshotDetailsDTO } from 'api-lib/model/screenshotDetailsDTO';
 import { TermsConditionPopupComponent } from '../terms-condition-popup/terms-condition-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 @Component({
@@ -24,6 +25,40 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
   ],
 })
 export class CreateProjectComponent implements OnInit {
+
+  PLEASE_FILL_DETAILS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS';
+  PLEASE_FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR';
+  UPLOAD_DOC_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.UPLOAD_DOC_FILE';
+  FAILED_TO_UPLOAD_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FAILED_TO_UPLOAD_FILE';
+  NOT_POSSIBLE_TO_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.NOT_POSSIBLE_TO_UPLOAD';
+  FILE_PRESENT = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FILE_PRESENT';
+  FAILED_FILE_UPLOAD = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.FAILED_FILE_UPLOAD';
+  THERE_WAS_ERROR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.THERE_WAS_ERROR';
+  SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.SUCCESS';
+  ACCESS_DENIED = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.NOT_HAVE_PERMISSION';
+  NO_FILE_SELECTED = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NO_FILE_SELECTED';
+  SELECT_FILE = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SELECT_FILE';
+  UPLOAD_HERO_IMG = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPLOAD_HERO_IMG';
+  UPLOAD_BINARY_FILE = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPLOAD_BINARY_FILE';
+  CHANGE_VERSION = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CHANGE_VERSION';
+  VERSION_PRESENT = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.VERSION_PRESENT';
+  INVALID_FILE_FORMAT = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.INVALID_FILE_FORMAT';
+  UPLOAD_RPM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPLOAD_RPM';
+  PROJECT_CREATED_SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROJECT_CREATED_SUCCESS';
+  PROJECT_CREATION_FAILED = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROJECT_CREATION_FAILED';
+  FAILED_DUE_TO = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FAILED_DUE_TO';
+  PROJECT_UPDATED_SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROJECT_UPDATED_SUCCESS';
+  PROJECT_UPDATION_FAILED = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROJECT_UPDATION_FAILED';
+  UPDATION_FAILED_DUE_TO = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPDATION_FAILED_DUE_TO';
+  SUPPORT_EMAIL_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SUPPORT_EMAIL_FORM';
+  APPLICATION_NAME_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.APPLICATION_NAME_FORM';
+  DESCRIPTION_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.DESCRIPTION_FORM';
+  LOCALS_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.LOCALS_FORM';
+  VERSION_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.VERSION_FORM';
+  PACKAGE_DESCRIPTION_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PACKAGE_DESCRIPTION_FORM';
+  NEW_VERSION = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_VERSION';
+
   @Output() fileDropped = new EventEmitter<any>();
 
   @ViewChild('stepper') public myStepper: MatStepper;
@@ -40,7 +75,7 @@ export class CreateProjectComponent implements OnInit {
   screenshotMetadata = [];
   editPageOpen: boolean = false;
   newVersionPageOpen: boolean = false;
-  breadcrumb: any = 'New Project';
+  breadcrumb: any = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_PROJECT';
   termsConditionsFlag;
   currentProject: any;
   uploadedFileName:any = null;
@@ -54,7 +89,7 @@ export class CreateProjectComponent implements OnInit {
   addMoreButtonClicked:any = false;
   screenshots: any[] = [null, null, null];
   screenshotUrls: SafeUrl[] = [null, null, null];
-  tab: any = this.editPageOpen ? 'Edit Project' : 'Create Project';
+  tab: any = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT' : 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CREATE_PROJECT';
   contentOptions = {
     createBtn: 'Next',
     cancleBtn: 'Cancel',
@@ -73,6 +108,7 @@ export class CreateProjectComponent implements OnInit {
     public projectDataResourceService: ProjectDataResourceService,
     public sanitizer: DomSanitizer,
     private route: ActivatedRoute,
+    private translateService:TranslateService
   ) {
     // check query param
     this.route.queryParams
@@ -105,23 +141,23 @@ export class CreateProjectComponent implements OnInit {
     this.projectId = this.data.id ? this.data.id : this.data.pid;
     this.editPageOpen = this.checkEditPageOpen();
     // change tab name based on current route
-    this.tab = this.editPageOpen ? 'Edit Project' : 'Create Project';
+    this.tab = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT' : 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CREATE_PROJECT';
     this.contentOptions = {
-      createBtn: 'Next',
-      cancleBtn: 'Cancel',
+      createBtn: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEXT',
+      cancleBtn: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CANCEL',
       tab: [this.tab],
       onCreateClicked: this.saveProject.bind(this),
       onCancleClicked: this.cancelClicked.bind(this)
     };
     
     if (this.editPageOpen) {
-      this.breadcrumb = 'Edit Project';
+      this.breadcrumb = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.EDIT_PROJECT';
       this.setEditProjectDetails(this.projectId);
     }
 
     this.newVersionPageOpen = this.checkNewVersionPageOpen();
     if (this.newVersionPageOpen) {
-      this.breadcrumb = 'New Version';
+      this.breadcrumb = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_VERSION';
       this.setNewVersionDetails(this.projectId);
     }
   }
@@ -253,14 +289,14 @@ export class CreateProjectComponent implements OnInit {
 
   selectionChange(event) {
     if(event.selectedIndex == 2) {
-      this.contentOptions.createBtn = this.editPageOpen ? 'Update': 'Submit';
+      this.contentOptions.createBtn = this.editPageOpen ? 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPDATE': 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SUBMIT';
     } else {
-      this.contentOptions.createBtn = 'Next';
+      this.contentOptions.createBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEXT';
     }
     if(event.selectedIndex == 1 || event.selectedIndex == 2) {
-      this.contentOptions.cancleBtn = 'Back';
+      this.contentOptions.cancleBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BACK';
     } else {
-      this.contentOptions.cancleBtn = 'Cancel';
+      this.contentOptions.cancleBtn = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CANCEL';
     }
   }
 
@@ -286,8 +322,8 @@ export class CreateProjectComponent implements OnInit {
   saveNewProject() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm New Project Creation",
-        description: 'Do you want to proceed with Project Creation ?',
+        title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION",
+        description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -314,8 +350,16 @@ export class CreateProjectComponent implements OnInit {
      // jscpd:ignore-start
    */
   uplaodHeroImageFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_select_file = this.translateService.instant(this.SELECT_FILE);
+    const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
+    const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
+    const updated_file_present = this.translateService.instant(this.FILE_PRESENT);
+    const updated_failed_file_upload= this.translateService.instant(this.FAILED_FILE_UPLOAD);
+    const updated_there_was_error = this.translateService.instant(this.THERE_WAS_ERROR);
+
     if (!this.heroImage) {
-      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const fileType:any = "HERO_IMG_FILE";
@@ -328,7 +372,7 @@ export class CreateProjectComponent implements OnInit {
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: this.heroImage.name,
-        description: 'The file is Uploading please wait…',
+        description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
       }
@@ -362,20 +406,20 @@ export class CreateProjectComponent implements OnInit {
             },
             (error => {
               uploadingPopup.close();
-              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
             })
           );
         } else if (x.status == 208) {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_file_present, TOASTER_TYPES.ERROR);
         } else {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
         }
       },
       (error => {
         uploadingPopup.close();
-        this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading store hero image request.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_failed_file_upload, updated_there_was_error, TOASTER_TYPES.ERROR);
       })
     );
   }
@@ -388,6 +432,12 @@ export class CreateProjectComponent implements OnInit {
     // jscpd:ignore-start
   */
   uploadScreenshots() {
+    const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
+    const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
+    const updated_file_present = this.translateService.instant(this.FILE_PRESENT);
+    const updated_failed_file_upload= this.translateService.instant(this.FAILED_FILE_UPLOAD);
+    const updated_there_was_error = this.translateService.instant(this.THERE_WAS_ERROR);
+
     this.screenshots.forEach((screenshot, index) => {
       if (!screenshot) {
         return;
@@ -402,7 +452,7 @@ export class CreateProjectComponent implements OnInit {
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: screenshot.name,
-        description: 'The file is Uploading please wait…',
+        description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
       }
@@ -436,20 +486,20 @@ export class CreateProjectComponent implements OnInit {
             },
             (error => {
               uploadingPopup.close();
-              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
             })
           );
         } else if (x.status == 208) {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_file_present, TOASTER_TYPES.ERROR);
         } else {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
         }
       },
       (error => {
         uploadingPopup.close();
-        this.intercom.showToaster('Failed to create file upload request', 'There was an error uploading screenshot request.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_failed_file_upload, updated_there_was_error, TOASTER_TYPES.ERROR);
       })
     );
     });
@@ -459,8 +509,11 @@ export class CreateProjectComponent implements OnInit {
   */
 
   projectMediavalidation() {
+    const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_upload_hero_img = this.translateService.instant(this.UPLOAD_HERO_IMG);
+
     if (!this.heroImage) {
-      this.intercom.showToaster('Please fill missing details', `Please uplaod hero image`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_upload_hero_img, TOASTER_TYPES.ERROR);
       return;
     } else if (!this.editPageOpen) {
       if (!this.termsConditionsFlag) {
@@ -515,19 +568,22 @@ export class CreateProjectComponent implements OnInit {
      // jscpd:ignore-start
    */
   projectDetailsFormValidation() {
+    const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_fill_info_for = this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+
     if(this.firstFormGroup.invalid) {
       this.firstFormGroup.markAllAsTouched();
-      let invalidField = 'support email';
+      let invalidField = this.translateService.instant(this.SUPPORT_EMAIL_FORM);
       if(!this.firstFormGroup.controls['applicationName'].value) {
-        invalidField = 'application name'
+        invalidField = this.translateService.instant(this.APPLICATION_NAME_FORM);
       } else if(!this.firstFormGroup.controls['supportEmail'].value) {
-        invalidField = 'support email'
+        invalidField = this.translateService.instant(this.SUPPORT_EMAIL_FORM);
       } else if(!this.firstFormGroup.controls['description'].value) {
-        invalidField = 'description'
+        invalidField = this.translateService.instant(this.DESCRIPTION_FORM);
       } else if(!this.firstFormGroup.controls['locals'].value) {
-        invalidField = 'locals'
+        invalidField = this.translateService.instant(this.LOCALS_FORM);
       }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_fill_info_for} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
       this.myStepper.next();
@@ -538,18 +594,24 @@ export class CreateProjectComponent implements OnInit {
   */
 
   projectBinariesValidation() {
+    const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_fill_info_for = this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
+    const updated_upload_binary_file = this.translateService.instant(this.UPLOAD_BINARY_FILE);
+    const updated_change_version = this.translateService.instant(this.CHANGE_VERSION);
+    const updated_version_present = this.translateService.instant(this.VERSION_PRESENT);
+
     if(this.thirdFormGroup.invalid) {
       this.thirdFormGroup.markAllAsTouched;
       let invalidField = '';
       if(!this.thirdFormGroup.controls['version'].value) {
-        invalidField = 'version';
+        invalidField = this.translateService.instant(this.VERSION_FORM);
       } else if(!this.thirdFormGroup.controls['package_description'].value) {
-        invalidField = 'package description'
+        invalidField = this.translateService.instant(this.PACKAGE_DESCRIPTION_FORM);
       }
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, `${updated_fill_info_for} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else if(!this.uploadedFileName) {
-      this.intercom.showToaster('Please fill missing details', `Please upload binary file`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_upload_binary_file, TOASTER_TYPES.ERROR);
       return;
     } else {
       if (this.editPageOpen) {
@@ -566,7 +628,7 @@ export class CreateProjectComponent implements OnInit {
               }
             });
             if(this.isVersionMatch) {
-              this.intercom.showToaster('Please change the version', `This version already present with same project name.`, TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_change_version, updated_version_present, TOASTER_TYPES.ERROR);
             } else {
               this.saveNewProject();
             }
@@ -581,8 +643,8 @@ export class CreateProjectComponent implements OnInit {
   updateProject(){
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Project Updation",
-        description: 'Do you want to proceed with Project Updation ?',
+        title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION",
+        description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -619,14 +681,17 @@ export class CreateProjectComponent implements OnInit {
   }
 
   handleFileSelect(event: any) {
+    const updated_invalid_file_format = this.translateService.instant(this.INVALID_FILE_FORMAT);
+    const updated_upload_rpm = this.translateService.instant(this.UPLOAD_RPM);
+
     this.file = event.target.files[0];
     if(this.file.type.includes('zip') || this.file.name.includes('.zip')) {
-      this.intercom.showToaster('Invalid File Format', 'Please upload RPM file.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_format, updated_upload_rpm, TOASTER_TYPES.ERROR);
     } else if (this.file) {
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_TITLE',
+          description: `INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -642,8 +707,16 @@ export class CreateProjectComponent implements OnInit {
     // jscpd:ignore-start
  */
   uploadBinaryFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_select_file = this.translateService.instant(this.SELECT_FILE);
+    const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
+    const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
+    const updated_file_present = this.translateService.instant(this.FILE_PRESENT);
+    const updated_failed_file_upload= this.translateService.instant(this.FAILED_FILE_UPLOAD);
+    const updated_there_was_error = this.translateService.instant(this.THERE_WAS_ERROR);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select a file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const fileType: any = 'BINARY_FILE'
@@ -656,7 +729,7 @@ export class CreateProjectComponent implements OnInit {
     const uploadingPopup = this.dialog.open(PopupComponent, {
       data: {
         title: this.file.name,
-        description: 'The file is Uploading please wait…',
+        description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
       }
@@ -715,20 +788,20 @@ export class CreateProjectComponent implements OnInit {
             },
             (error => {
               uploadingPopup.close();
-              this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+              this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
             })
           );
         } else if (x.status == 208) {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'File is already present. Try some another file to upload.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_file_present, TOASTER_TYPES.ERROR);
         } else {
           uploadingPopup.close();
-          this.intercom.showToaster('Failed to upload file', 'It was not possible to upload this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_failed_to_upload_file, updated_not_possible_to_upload, TOASTER_TYPES.ERROR);
         }
       },
       (error => {
         uploadingPopup.close();
-        this.intercom.showToaster('Failed to create file upload request', 'There was an error creating a file upload request.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_failed_file_upload, updated_there_was_error, TOASTER_TYPES.ERROR);
       })
     );
   }
@@ -741,6 +814,9 @@ export class CreateProjectComponent implements OnInit {
     // jscpd:ignore-start
  */
   createNewProject(binaryFileDetails){
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_project_created_success = this.translateService.instant(this.PROJECT_CREATED_SUCCESS);
+    
     let uploadReq: CreateProjectDTO | any;
     uploadReq = {
       name: this.firstFormGroup.controls['applicationName'].value,
@@ -755,8 +831,7 @@ export class CreateProjectComponent implements OnInit {
     }
 
     this.projectDataResourceService.createProjectDataUsingPOST(uploadReq).subscribe((resp) => {
-      let successMessage = 'Project created successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_success, updated_project_created_success, TOASTER_TYPES.SUCCESS);
       if (this.data.pid && this.data.previousUrl === 'program') {
         const reqData = { programId: this.data.programId, programName: this.data.programName };
         this.router.navigate(['/screens/program-management/projects'], { queryParams: reqData });
@@ -764,11 +839,12 @@ export class CreateProjectComponent implements OnInit {
         this.router.navigate(['/screens/project-management/projects']);
       }
     }, (err) => {
-      let title = 'Project Creation Failed';
-      let desc = `Project creation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.PROJECT_CREATION_FAILED);
+      let desc = this.translateService.instant(this.FAILED_DUE_TO, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
@@ -779,6 +855,9 @@ export class CreateProjectComponent implements OnInit {
 
 
   updateProjectDetails(binaryFileDetails) {
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_project_updated_success = this.translateService.instant(this.PROJECT_UPDATED_SUCCESS);
+
     let uploadReq: ProjectUpdateDTO | any;
     uploadReq = {
       id: this.currentProject.id,
@@ -795,8 +874,7 @@ export class CreateProjectComponent implements OnInit {
       screenshotDetails: this.screenshotMetadata
     }
     this.projectDataResourceService.updateProjectDataUsingPUT(uploadReq).subscribe((resp) => {
-      let successMessage = 'Project Updated successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      this.intercom.showToaster(updated_success, updated_project_updated_success, TOASTER_TYPES.SUCCESS);
 
       // if user is coming from program flow - 
       if (this.data.id && this.data.previousUrl === 'program') {
@@ -807,11 +885,12 @@ export class CreateProjectComponent implements OnInit {
       }
 
     }, (err) => {
-      let title = 'Project Updation Failed';
-      let desc = `Project Updation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.PROJECT_UPDATION_FAILED);
+      let desc = this.translateService.instant(this.UPDATION_FAILED_DUE_TO, { errorDetail });
       if (err.status === 403) {
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });

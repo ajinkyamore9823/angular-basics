@@ -6,12 +6,25 @@ import { PopupComponent } from 'common-lib';
 import { Router } from '@angular/router';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-popup-screen',
   templateUrl: './popup-screen.component.html',
   styleUrls: ['./popup-screen.component.css']
 })
 export class PopupScreenComponent implements OnInit {
+
+  SUCCESS = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.SUCCESS';
+  PACKAGE_ENABLED = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.PACKAGE_ENABLED';
+  ERROR = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ERROR';
+  PACKAGE_EXIST = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.PACKAGE_EXIST';
+  PACKAGE_CREATED_SUCCESS = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.PACKAGE_CREATED_SUCCESS';
+  NEW_CREATED = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED';
+  NEW_CREATED_DESC = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED_DESC';
+  FAILED_TO_CREATE = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.FAILED_TO_CREATE';
+  FAILED_DESC = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.FAILED_DESC';
+  ACCESS_DENIED = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ACCESS_DENIED';
+  ROLE_NOT_MATCH = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ROLE_NOT_MATCH';
 
   createCampaignPayload = {
     activationTime: "2022-03-28T05:22:56.506Z",
@@ -41,6 +54,7 @@ export class PopupScreenComponent implements OnInit {
     public commonPopup: MatDialogRef<PopupComponent>,
     private dialogRef: MatDialogRef<PopupScreenComponent>,
     public menuService: MenuService,
+    private translateService: TranslateService,
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
   ngOnInit(): void {
@@ -89,39 +103,56 @@ export class PopupScreenComponent implements OnInit {
     }
   }
 
-  /*
-    // jscpd:ignore-start
-  */
-  createCampaignUsingDevices(payload) {
-    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((x: any) => {
-      console.log("campaign created using devices", x)
-
-      const successDiaglo = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
+  successCampaign(response: any) {
+    const successDiaglo = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED',
+          description: `FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED_DESC`,
           type: "SUCCESS"
-        }
       }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-        if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
-        } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
+    }
+    );
+    setTimeout(() => {
+      localStorage.removeItem('selectedPackageVersionId');
+      successDiaglo.close();
+      if (this.createCampaignPayload.contentType === "CONFIG") {
+        this.router.navigateByUrl("screens/campaign-management/list")
+      } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
+        this.router.navigateByUrl("screens/campaign-management/software-list")
 
-        }
-      }, 600);
+      }
+    }, 600);
+  }
+
+  errorCampaign(err: any) {
+    let title = "Failed To Create Campaign";
+    let desc = "It was not possible to create campaign at moment please try again later.";
+    if (err.status === 403) {
+      title = "Access Denied"
+      desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+    }
+    // this.dialogRef.close();
+    const errDialog = this.dialog.open(PopupComponent, {
+      data: {
+        title: title,
+        description: desc,
+        type: "ERROR"
+      }
+    }
+    );
+  }
+
+  createCampaignUsingDevices(payload) {
+    this.campaignResourceService.createCampaignRequestDevicesUsingPOST(payload).subscribe((response: any) => {
+      this.successCampaign(response);
     }, (err: any) => {
       if (err) {
         console.log("err2", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
+        let title = this.translateService.instant(this.FAILED_TO_CREATE);
+        let desc = this.translateService.instant(this.FAILED_DESC);
         if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
+          title = this.translateService.instant(this.ACCESS_DENIED);
+          desc = this.translateService.instant(this.ROLE_NOT_MATCH);
         }
         // this.dialogRef.close();
         const errDialog = this.dialog.open(PopupComponent, {
@@ -133,6 +164,7 @@ export class PopupScreenComponent implements OnInit {
           }
         }
         );
+        this.errorCampaign(err);
       }
     })
   }
@@ -145,45 +177,11 @@ export class PopupScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   createCampaignUsingGroup(id, payload) {
-    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((x: any) => {
-      console.log("campaign created using group", x)
-      const successDiaglo = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'New Campaign Created',
-          description: `New campaign has been created`,
-          type: "SUCCESS"
-        }
-      }
-      );
-      setTimeout(() => {
-        localStorage.removeItem('selectedPackageVersionId');
-        successDiaglo.close();
-        if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
-        } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
-
-        }
-      }, 600);
-
+    this.campaignResourceService.createCampaignRequestGroupUsingPOST(id, payload).subscribe((response: any) => {
+      this.successCampaign(response);
     }, (err: any) => {
       if (err) {
-        console.log("err1", err)
-        let title = "Failed To Create Campaign";
-        let desc = "It was not possible to create campaign at moment please try again later.";
-        if (err.status === 403) {
-          title = "Access Denied"
-          desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
-        }
-        // this.dialogRef.close();
-        const errDialog = this.dialog.open(PopupComponent, {
-          data: {
-            title: title,
-            description: desc,
-            type: "ERROR"
-          }
-        }
-        );
+        this.errorCampaign(err);
       }
     })
   }
@@ -212,6 +210,12 @@ export class PopupScreenComponent implements OnInit {
   }
 
   confirmCreateSWVersion() {
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_package_enabled =  this.translateService.instant(this.PACKAGE_ENABLED);
+    const updated_error =  this.translateService.instant(this.ERROR);
+    const updated_package_exist =  this.translateService.instant(this.PACKAGE_EXIST);
+    const updated_package_created_success =  this.translateService.instant(this.PACKAGE_CREATED_SUCCESS);
+
     if (this.validate()) {
       let data = this.newSWVersionForm.value;
       let requestJSON = {
@@ -223,8 +227,8 @@ export class PopupScreenComponent implements OnInit {
         if(resp.status === 208 && resp.title === 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_DISABLED') {
           const successPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: "Enable Package Version",
-              description: 'Package version already exist. Do you want to enable it?',
+              title: "FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ENABLE_VERSION",
+              description: 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.VERSION_EXIST',
               progressTitle: '',
               showLoading: false,
               showCompleted: false,
@@ -235,16 +239,16 @@ export class PopupScreenComponent implements OnInit {
           successPopup.afterClosed().subscribe((d) => {
             if (d?.data === "success") {
               this.softwareVersionResourceService.enableSoftwareVersionUsingPUT(requestJSON.name).subscribe((resp: any) => {
-                this.intercom.showToaster('Success', 'Package version enabled successfully !', TOASTER_TYPES.SUCCESS);
+                this.intercom.showToaster(updated_success, updated_package_enabled, TOASTER_TYPES.SUCCESS);
                 this.dialogRef.close('SUCCESS');
               });
             }
           });
         } else if(resp.status === 208 && resp.title === 'ERROR_SOFTWARE_VERSION_NAME_ALREADY_EXISTS_AND_ENABLED') {
           this.dialogRef.close(null);
-          this.intercom.showToaster('Error', 'Package version already exist !', TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_error, updated_package_exist, TOASTER_TYPES.SUCCESS);
         } else {
-          this.intercom.showToaster('Success', 'Package version created successfully !', TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_package_created_success, TOASTER_TYPES.SUCCESS);
           this.dialogRef.close('SUCCESS');
         }
       });

@@ -1,4 +1,4 @@
-<base-layout pageTitle="Dashboard" breadcrumb="Project Management  >  Dashboard">
+<base-layout pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.DASHBOARD' | translate}}" breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.PROJECT_MANAGEMENT' | translate}}  >  {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.DASHBOARD' | translate}}">
 	<div class="container-fluid py-4 outermost-container">
 		<div class="outer-container">
 
@@ -34,12 +34,12 @@
 				<div class="row-vc create-project-outer-div">
 					<div class="create-project-inner-div">
 						<div class="create-project-title">
-							Create Project
+							{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.CREATE_PROJECT' | translate}}
 						</div>
 						<div class="button-container">
 							<button mat-raised-button (click)="createProject()"
 								class="new-application-button">
-								NEW APPLICATION
+								{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_APPLICATION' | translate}}
 							</button>
 						</div>
 					</div>
@@ -47,7 +47,7 @@
 			</div>
 			<!-- </div> -->
 			<div>
-				<p class="overall-status">OVERALL STATUS</p>
+				<p class="overall-status">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.OVERALL_STATUS' | translate}}</p>
 				<div class="status-container">
 					<div class="row-vc status-row">
 						<div class="status-block">
@@ -55,7 +55,7 @@
 								<div class="status-inner-row">
 									<div class="total-projects-div">
 										<div class="total-projects">
-											<p class="total-projects-title">Total Projects</p>
+											<p class="total-projects-title">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.TOTAL_PROJECTS' | translate}}</p>
 											<div class="total-projects-value">{{ totalProjects }}</div>
 										</div>
 									</div>
@@ -63,28 +63,28 @@
 									<div class="charts-container">
 										<div class="chart submitted">
 											<a>
-												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Opelabel"
+												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Opelabel | translate"
 													[designatedTotal]="designatedTotal" [scheme]="colorScheme3" [results]="single3">
 												</ngx-charts-pie-grid>
-												<div class="chart-label">Submitted</div>
+												<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.SUBMITTED' | translate}}</div>
 											</a>
 										</div>
 										<hr class="divider">
 										<div class="chart approved">
 											<a>
-												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Connlabel"
+												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Connlabel | translate"
 													[designatedTotal]="designatedTotal" [scheme]="colorScheme1" [results]="single1">
 												</ngx-charts-pie-grid>
-												<div class="chart-label">Approved</div>
+												<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.APPROVED' | translate}}</div>
 											</a>
 										</div>
 										<hr class="divider">
 										<div class="chart rejected">
 											<a>
-												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel"
+												<ngx-charts-pie-grid class="pie-charts" [view]="view" [label]="Faultlabel | translate"
 													[designatedTotal]="designatedTotal" [scheme]="colorScheme2" [results]="single2">
 												</ngx-charts-pie-grid>
-												<div class="chart-label">Rejected</div>
+												<div class="chart-label">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.REJECTED' | translate}}</div>
 											</a>
 										</div>
 						
@@ -97,17 +97,17 @@
 				</div>
 			</div>
 			<div *ngIf="projects.length > 0" class="my-projects-header">
-				<p class="my-project-title">MY PROJECTS</p>
+				<p class="my-project-title">{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.MY_PROJECTS' | translate}}</p>
 				<div class="row-sb p-3 vcenter projects-div">
 					<div class="text-container">
 						<p class="app-name-para">
-							APP NAME
+							{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.APP_NAME' | translate}}
 						</p>
 						<p class="version-para">
-							VERSION
+							{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.VERSION' | translate}}
 						</p>
 						<p class="progress-para">
-							PROGRESS
+							{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.PROGRESS' | translate}}
 						</p>
 					</div>
 				</div>
@@ -130,13 +130,13 @@
 											<mat-horizontal-stepper class="stepper-section" [linear]="true" #stepper
 												[selectedIndex]="project.selectedTabIndex" labelPosition="bottom">
 												<!-- <mat-step label="Submitted"></mat-step> -->
-												<mat-step label="Submitted"
+												<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMITTED' | translate}}"
 													[state]="project.status === 'SUBMITTED' ||
                                              project.status === 'REVIEWED' || project.status === 'Published' ? 'done' : 'number' ">
 												</mat-step>
-												<mat-step label="Reviewed"
+												<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.REVIEWED' | translate}}"
 													[state]="project.status === 'REVIEWED' || project.status === 'Published' ? 'done' : 'number' "></mat-step>
-												<mat-step label="Published"
+												<mat-step label="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PUBLISHED' | translate}}"
 													[state]="project.status === 'Published' ? 'done' : 'number' "></mat-step>
 
 												<ng-template matStepperIcon="edit" let-index="index">
@@ -167,27 +167,27 @@
 																								
 												<button mat-raised-button *ngIf="!hasPrograms(project)" class="add-program-button"
 													(click)="onAddProgramClick(project)">
-													{{ mappedProgramName || 'ADD TO PROGRAM' }}
+													{{ mappedProgramName || 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.ADD_TO_PROGRAM' | translate}}
 												</button>
 												<button class="create-new-version-button" (click)="onCreateNewVersionClicked(project.id)">
-													CREATE NEW VERSION
+													{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.CREATE_NEW_VERSION' | translate}}
 												</button>
 											</div>
 											<div class="button-container">
 												<button mat-raised-button
 													class="delete-button"
 													(click)="onDeleteClick(project)">
-													<img src="/assets/img/Delete1.svg">&nbsp;&nbsp; DELETE
+													<img src="/assets/img/Delete1.svg">&nbsp;&nbsp; {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.DELETE' | translate}}
 												</button>
 												<button mat-raised-button
 													class="edit-button"
 													(click)="redirectToEditProject(project.id)">
-													<img src="/assets/img/Edit.svg">&nbsp;&nbsp; EDIT
+													<img src="/assets/img/Edit.svg">&nbsp;&nbsp;  {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.EDIT' | translate}}
 												</button>
 												<button mat-raised-button class="submit-btn" [disabled]="project.status === 'SUBMITTED'"
 													[ngClass]="{'disabled-button':project.status === 'SUBMITTED'}"
 													(click)="submitProject(project)">
-													SUBMIT
+													{{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.SUBMIT' | translate}}
 												</button>
 											</div>
 										</div>
@@ -200,7 +200,7 @@
 				</div>
 			</div>
 
-			<div *ngIf="rows1.length == 0"> No data available.</div>
+			<div *ngIf="rows1.length == 0"> {{'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</div>
 			<div class="row-sb p-3 mt-3 vcenter no-projects-div">
 				<div>
 				</div>

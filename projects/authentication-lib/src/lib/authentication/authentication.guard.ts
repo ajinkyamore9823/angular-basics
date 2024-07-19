@@ -18,7 +18,9 @@ export class AuthenticationGuard  {
    */
   authenticationGuard(): boolean {
     if (!this.authService.currentAuthState.isLoggedIn) {
-      this.router.navigate(['auth/login']);
+      this.router.navigate(['auth/login']).then(() => {
+        window.location.reload();
+      });
     }
     return this.authService.currentAuthState.isLoggedIn;
   }

@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { NewUserScreenComponent } from './new-user-screen.component';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subscription, of, throwError } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewUserScreenComponent', () => {
   let component: NewUserScreenComponent;
@@ -56,6 +57,7 @@ describe('NewUserScreenComponent', () => {
     dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [NewUserScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },

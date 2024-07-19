@@ -26,7 +26,13 @@ import { FaultsDetailsComponent } from './screens/faults-details/faults-details.
 import { AlertDetailsScreenComponent } from './screens/alert-details-screen/alert-details-screen.component';
 import { VehiclesUsedScreenComponent } from './screens/vehicles-used-screen/vehicles-used-screen.component';
 import { TripsDetailsScreenComponent } from './screens/trips-details-screen/trips-details-screen.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 
 @NgModule({
@@ -42,6 +48,13 @@ import { TripsDetailsScreenComponent } from './screens/trips-details-screen/trip
 
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     CommonModule,
     DriverManagementRoutingModule,
     MatTabsModule,

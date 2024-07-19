@@ -7,6 +7,7 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } f
 import { Subscription } from 'rxjs';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-edit-role-screen',
@@ -14,6 +15,19 @@ import { RolesSelectionPopupComponent } from '../../components/roles-selection-p
   styleUrls: ['./edit-role-screen.component.scss']
 })
 export class EditRoleScreenComponent implements OnInit, OnDestroy {
+  ERROR_IN_ROLE_UPDATE = 'ROLE_MANAGEMENT.EDIT_ROLE.ERROR_IN_ROLE_UPDATE';
+  NO_PERMISSION = 'ROLE_MANAGEMENT.EDIT_ROLE.NO_PERMISSION';
+  ROLE_UPDATED = 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_UPDATED';
+  ROLE_UPDATED_DESC = 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_UPDATED_DESC';
+  SUCCESS = 'ROLE_MANAGEMENT.EDIT_ROLE.SUCCESS';
+  ROLE_UPDATED_SUCCESS = 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_UPDATED_SUCCESS';
+  FAILED_TO_UPDATE = 'ROLE_MANAGEMENT.EDIT_ROLE.FAILED_TO_UPDATE';
+  FAILED_TO_UPDATE_DESC = 'ROLE_MANAGEMENT.EDIT_ROLE.FAILED_TO_UPDATE_DESC';
+  ACCESS_DENIED = 'ROLE_MANAGEMENT.CREATE_ROLE.ACCESS_DENIED';
+  DOSENT_HAVE_PERMISSION = 'ROLE_MANAGEMENT.CREATE_ROLE.DOSENT_HAVE_PERMISSION';
+  ROLE_EXIST = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST';
+  ROLE_EXIST_DESC = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST_DESC';
+  
   public tabs = [];
   public tab = null;
   public newRoleForm: UntypedFormGroup;
@@ -38,9 +52,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
   selectedCustomerId;
 
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit Role'],
+    createBtn: 'ROLE_MANAGEMENT.EDIT_ROLE.SAVE',
+    cancleBtn: 'ROLE_MANAGEMENT.EDIT_ROLE.CANCEL',
+    tab: ['ROLE_MANAGEMENT.EDIT_ROLE.EDIT_ROLE'],
     onCreateClicked: this.createRole.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions: [UserAuthority.ROLE.UPDATE_ROLE, UserAuthority.ROLE.UPDATE_ROLE],
@@ -59,7 +73,8 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     public errorHandlingService: ErrorHandlingService,
     private userService: UserResourceService,
     private accountService: AccountResourceService,
-    private router: Router) {
+    private router: Router,
+    private translateService: TranslateService) {
 
     this.newRoleForm = new UntypedFormGroup({
       roleInput: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^\S(.*\S)?$/)), Validators.maxLength(50), Validators.minLength(3)]),
@@ -86,6 +101,19 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
   */
   createRole() {
 
+    const updated_error_in_role_update =  this.translateService.instant(this.ERROR_IN_ROLE_UPDATE);
+    const updated_no_permission =  this.translateService.instant(this.NO_PERMISSION);
+    const updated_role_updated =  this.translateService.instant(this.ROLE_UPDATED);
+    const updated_role_updated_desc =  this.translateService.instant(this.ROLE_UPDATED_DESC);
+    const updated_success =  this.translateService.instant(this.SUCCESS);
+    const updated_role_updated_success =  this.translateService.instant(this.ROLE_UPDATED_SUCCESS);
+    const updated_failed_to_update =  this.translateService.instant(this.FAILED_TO_UPDATE);
+    const updated_failed_to_update_desc =  this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
+    const updated_access_denied =  this.translateService.instant(this.ACCESS_DENIED);
+    const updated_dosent_have_permission =  this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+    const updated_role_exist=  this.translateService.instant(this.ROLE_EXIST);
+    const updated_role_exist_desc =  this.translateService.instant(this.ROLE_EXIST_DESC);
+
     if (!this.validate()) {
       this.intercom.showToaster('Please fill missing details', `Please fill all required information `, TOASTER_TYPES.ERROR);
       return;
@@ -93,15 +121,15 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
     let acceptedAuthorities = [];
     Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
-      const l = [];
+      const list = [];
       privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
-        l.push(privilege.authorityName);
+        list.push(privilege.authorityName);
       });
-      acceptedAuthorities = acceptedAuthorities.concat(l);
+      acceptedAuthorities = acceptedAuthorities.concat(list);
     });
 
     if (acceptedAuthorities.length == 0) {
-      this.intercom.showToaster("Error in role update", "No permission selected for updating a role.", TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error_in_role_update, updated_no_permission, TOASTER_TYPES.ERROR);
       return false;
     }
     // Api Request Object (~ do not know what to pass inside desceiption)
@@ -116,24 +144,24 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
       this.accountService.updateRoleUsingPUT(newRole).subscribe(
         (resp) => {
-          this.intercom.showToaster('Role updated', 'Role has been updated', TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_role_updated, updated_role_updated_desc, TOASTER_TYPES.SUCCESS);
           this.intercom.setPersist('selectedRole', resp);
-          this.intercom.showToaster('Success', 'Role updated successfully !', TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_role_updated_success, TOASTER_TYPES.SUCCESS);
           this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
           console.log('Edited: ', resp);
 
           return resp;
         },
         (err) => {
-          let title = 'Failed to update role.';
-          let desc = 'There is an error while updating role, please try again later.';
+          let title = this.translateService.instant(this.FAILED_TO_UPDATE);
+          let desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
           if (err.status === 403) {
-            title = "Access Denied"
-            desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
           }
           else if (err.status === 409) {
-            title = "Role Name Already Exists"
-            desc = "Current Role Name Already Exists"
+            title = this.translateService.instant(this.ROLE_EXIST);
+            desc = this.translateService.instant(this.ROLE_EXIST_DESC);
           }
           this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           this.newRoleError = true;
@@ -156,11 +184,11 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
 
       if (this.selectedCustomerId) {
 
-        this.selectedRole = this.intercom.getPersist('selectedRole');
+    this.selectedRole = this.intercom.getPersist('selectedRole');
         this.newRoleForm.controls['roleInput'].setValue(this.selectedRole.name)
-        if (!this.selectedRole.name) {
-          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
-        }
+    if (!this.selectedRole.name) {
+      this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    }
 
 
         this.userService.getAllRolesUsingGET(this.selectedCustomerId).subscribe((userRoles) => {

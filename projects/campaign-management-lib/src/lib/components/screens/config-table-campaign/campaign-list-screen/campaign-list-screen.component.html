@@ -1,4 +1,4 @@
-<base-layout pageTitle="Configuration Tables Campaign Management" [breadcrumb]="breadcrumb">
+<base-layout pageTitle="SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_CAMPAIGN_MANAGEMENT" [breadcrumb]="breadcrumb">
   <div class="container-fluid py-4 px-4 container-fluid-wrapper">
     <tabs-content-area [mainContentOptions]="mainContentOptions" id="setMrgnForBtn">
       <div *ngIf="activeSlide == 'Campaign'">
@@ -15,9 +15,9 @@
                   [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
                   [forSoftware]='false'>
                 </lib-config-table>
-                <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5 no-records-found">No
-                  records
-                  found</h3>
+                <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5 no-records-found">
+                  {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NO_RECORDS_FOUND' | translate}}
+                </h3>
                 <div class="row-sb p-3 vcenter">
                   <div>
                     <div class="page-item act-btn">

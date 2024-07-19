@@ -1,24 +1,24 @@
-<base-layout pageTitle="Role Management" breadcrumb="Role Management > New Role">
+<base-layout pageTitle="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT' |translate}}" breadcrumb="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT > NEW_ROLE' |translate}}">
   <div class="container-fluid px-5 pr-24">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
         <div class="form-group form-flat error-block">
           <div class="col-md-6 form-padding">
-            <label for="role_name" class="new-role-text role-name-label">Role Name <span
+            <label for="role_name" class="new-role-text role-name-label">{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_NAME' | translate}} <span
                 class="astriks-color">*</span></label>
             <input
               [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError}"
-              formControlName="roleInput" placeholder="Enter New Role Name" id="role_name" class="form-control"
+              formControlName="roleInput" placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.ENTER_NEW_ROLE' | translate }}" id="role_name" class="form-control"
               type="text" autocomplete="off">
             <small class="form-text text-danger font-12" *ngIf="newRoleError">
-              Unable to create new role
+              {{ 'ROLE_MANAGEMENT.EDIT_ROLE.UNABLE_TO_CREATE_NEW_ROLE' | translate }}
             </small>
             <small class="form-text text-danger font-12" *ngIf="roleExistsError">
-              Role Name Already exists !!
+              {{ 'ROLE_MANAGEMENT.EDIT_ROLE.ROLE_NAME_EXISTS' | translate }}
             </small>
             &nbsp;<small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg }}
+              {{ errorHandlingService.getErrorMsgsForFields(newRoleForm.get('roleInput')).getErrorMsg | translate}}
             </small>
           </div>
 
@@ -50,7 +50,7 @@
             <small class="form-text text-danger font-12"
               *ngIf="errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).hasError">
               {{
-              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg}}
+              errorHandlingService.getErrorMsgsForFields(newRoleForm.get('selectedDashboardForm')).getErrorMsg | translate}}
             </small>
             &nbsp;
           </div>
@@ -58,16 +58,16 @@
         </div>
         <div class="ribbon-wrapper my-4">
           <div class="assign-pri">
-            Assign Privileges
+            {{'ROLE_MANAGEMENT.CREATE_ROLE.ASSIGN_PRIVILAGES' | translate}}
           </div>
         </div>
         <div class="form-group form-flat duplicate-block">
           <div class="w-100">
-            <label for="first_name" class="new-role-text role-name-label">Duplicate privileges from existing roles
+            <label for="first_name" class="new-role-text role-name-label">{{'ROLE_MANAGEMENT.CREATE_ROLE.DUPLICATE_PRIVILAGES_FROM_EXISTING_ROLES' | translate}}
             </label>
             <div class="input-group mb-2" (click)="onRolesClicked()">
               <input formControlName="selectedRoleInput" id="password_input" class="form-control br-none" type="text"
-                placeholder="Existing Roles" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
+                placeholder="{{ 'ROLE_MANAGEMENT.CREATE_ROLE.EXISTING_ROLES' | translate }}" autocomplete="off" [value]="selectedRole ? selectedRole.name : ''">
               <div class="input-group-append">
                 <button class="mr-2" type="button" mat-icon-button matSuffix>
                   <mat-icon class="eye-grey">menu</mat-icon>

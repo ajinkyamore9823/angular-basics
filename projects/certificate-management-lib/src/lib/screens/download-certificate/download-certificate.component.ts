@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService } from 'common-lib';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -11,11 +14,12 @@ import { Subscription } from 'rxjs';
 export class DownloadCertificateComponent implements OnInit {
   @ViewChild('elCertType') elCertType: any
   @ViewChild('elCertName') elCertName: any
+  getTab = 'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.GET_CERTIFICATE';
   mainContentOptions = {
-    tabs: ['Get Certificate']
+    tabs: [this.getTab]
   };
-  activeSlide = 'Get Certificate';
-  certificateOption = ['Root', 'Intermediate', 'Default'];
+  activeSlide = this.getTab;
+  certificateOption = ['Root', 'Intermediate', 'Leaf'];
   selectedCertType: any;
   selectedCerName: any;
   isDisabled = true
@@ -28,7 +32,9 @@ export class DownloadCertificateComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   constructor(
     private intercom: IntercomService,
-    private certificateService: CertificateControllerService) { }
+    private certificateService: CertificateControllerService,
+    private dialog: MatDialog,
+  ) { }
 
   ngOnInit(): void {
     this.downloadCertificateForm = new UntypedFormGroup({})
@@ -41,14 +47,16 @@ export class DownloadCertificateComponent implements OnInit {
     this.certificateService.fetchCertificateNamesUsingGET(this.selectedCertType, selectedCustomer.customerId).subscribe((res) => {
       res.certificateNames.forEach((cert) => {
         this.certificateNameOption.push(cert)
-      })
+      },(err)=>{
+        this.certificateNameOption=[];
+      });
     });
   }
 
   afterSelectingCertificate(event) {
     this.isDisabled = true;
     this.selectedCerName = '';
-    this.certName = '';
+    this.certName = 'COMMON.SELECT';
     this.selectedCertType = event;
     this.getCertificateName();
   }
@@ -66,12 +74,24 @@ export class DownloadCertificateComponent implements OnInit {
         downloadLink.href = URL.createObjectURL(res);
         downloadLink.download = `${this.selectedCerName}.pem`; // Specify a filename for the downloaded file
         downloadLink.click();
-        this.intercom.showToaster('Success', `Certificate downloaded successfully`, TOASTER_TYPES.SUCCESS);
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            name: this.selectedCerName,
+            action: 'download'
+          },
+          backdropClass: "blur-background"
+        });
         this.elCertType.resetLabel();
         this.elCertName.resetLabel();
       }
     }, (err: any) => {
-      this.intercom.showToaster('Failed to download file', 'It was not possible to download this file at the moment. Please try again later.', TOASTER_TYPES.ERROR);
+      const dialogRef = this.dialog.open(ErrorPopupComponent, {
+        data: {
+          title: "Failed to download certificate",
+          desc : err.error.detail
+        },
+        backdropClass: "blur-background"
+      });
     })
   }
 

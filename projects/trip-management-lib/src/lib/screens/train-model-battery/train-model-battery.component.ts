@@ -9,6 +9,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import * as utils from './../../utility'
 import { DataTransferService } from '../../service/data-transfer.service';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -17,6 +18,12 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./train-model-battery.component.scss']
 })
 export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
+
+  SUCCESS = 'DATA_SCIENCE.LI_ION_BATTERY.SUCCESS';
+  MODEL_SUBMIT_SUCCESS = 'DATA_SCIENCE.LI_ION_BATTERY.MODEL_SUBMIT_SUCCESS';
+  IN_PROGRESS = 'DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS';
+  IN_PROGRESS_DESC = 'DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS_DESC';
+  ERROR = 'DATA_SCIENCE.LI_ION_BATTERY.ERROR';
 
   @Input() dataSetList: any = [];
   @Input() datasetId: any;
@@ -60,7 +67,8 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     public dialog: MatDialog,
     private batteryRangeControllerService: BatteryRangeControllerService,
     private snackBar: MatSnackBar,
-    private dataTransferService : DataTransferService) { }
+    private dataTransferService : DataTransferService,
+    private translateService: TranslateService) { }
 
   ngOnDestroy(): void {
     this.submitButtonSubscription.unsubscribe();
@@ -203,6 +211,11 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
   */
 
   submit() {
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_model_submit_success = this.translateService.instant(this.MODEL_SUBMIT_SUCCESS);
+    const updated_in_progress = this.translateService.instant(this.IN_PROGRESS);
+    const updated_in_progress_desc = this.translateService.instant(this.IN_PROGRESS_DESC);
+    const updated_error = this.translateService.instant(this.ERROR);
 
     if (!this.datasetId) {
 
@@ -241,17 +254,13 @@ export class TrainModelBatteryComponent implements OnInit,OnChanges,OnDestroy {
     this.batteryRangeControllerService.createTrainingDataSetUsingPOST(this.datasetId, this.selectedAlgorithm, trainingDataRequest)
       .subscribe((response) => {
 
-        let successMessage = 'Success';
-        let desc = 'Model is successfully submitted and model training initiated. It may take a while..'
-        this.intercom.showToaster(successMessage, desc, TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster(updated_success, updated_model_submit_success, TOASTER_TYPES.SUCCESS);
 
       }, error => {
         if (error.status === 400 && error.error.title === 'ALREADY_IN_PROGRESS') {
-          let title = "Already In Progress"
-          let desc = 'Model training is already in progress for the same dataset.';
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_in_progress, updated_in_progress_desc, TOASTER_TYPES.ERROR);
         } else if (error.error && error.error.message) {
-          this.intercom.showToaster('Error', error.error.message, TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_error, error.error.message, TOASTER_TYPES.ERROR);
         }
       });
   }

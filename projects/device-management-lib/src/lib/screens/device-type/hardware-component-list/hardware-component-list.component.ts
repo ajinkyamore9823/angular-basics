@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { DeviceControllerService, DeviceTypeControllerService, ReferenceDataFilesControllerService, ReferenceFileRequestDTO } from 'api-lib';
 import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
+import * as StringUtils from '../../stringUtils';
 
 
 @Component({
@@ -12,6 +14,12 @@ import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, User
   styleUrls: ['../../device-type.scss']
 })
 export class HardwareComponentListComponent implements OnInit {
+
+  INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
+  PLEASE_SELECT_VALID_CSV_TEXT = 'COMMON.PLEASE_SELECT_VALID_CSV_TEXT';
+  NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
+
   public file: any;
   public loading = false;
   public displayedColumns = ['logicalComponentId', 'Description', 'deviceType'];
@@ -20,9 +28,9 @@ export class HardwareComponentListComponent implements OnInit {
   public device: any = null;
   public selectedDevice;
   contentOptions = {
-    createBtn: 'Upload',
-    cancleBtn: 'Cancel',
-    tab: ['Hardware Components'],
+    createBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.UPLOAD',
+    cancleBtn: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.CANCLE',
+    tab: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.HARDWARE_COMPONENTS.HARDWARE_COMPONENTS'],
     onCreateClicked: this.uploadHWFile.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION,UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION],
@@ -45,6 +53,8 @@ export class HardwareComponentListComponent implements OnInit {
   logicalComponent: any;
   description: string = "";
   referenceDataFileType: string = "device-logical-component"
+  fileUploadToAzureUrlPart = 'blob.core.windows.net';
+  fileUploadToAWSUrlPart = 'kamp-ota-bucket';
 
   constructor(
     private intercom: IntercomService,
@@ -55,6 +65,7 @@ export class HardwareComponentListComponent implements OnInit {
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
+    private translateService: TranslateService
   ) {
     this.type = localStorage.getItem('upload title')
     this.activeCustomerId = parseInt(JSON.parse(localStorage.getItem('selectedCustomer'))['customerId'])
@@ -78,40 +89,16 @@ export class HardwareComponentListComponent implements OnInit {
     // jscpd:ignore-end
   */
 
-  snakeToCamel = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '')
-  )
-
-  snakeToColumn = str => str.toLowerCase().replace(/([-_][a-z])/g, group =>
-    group.toUpperCase().replace('-', ' ').replace('_', ' ')
-  )
-
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace(' ', '-')
-  )
-
-  snakeToVariable = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group.toUpperCase().replace('-', '').replace('_', '').replace(' ', '')
-  )
-
-  /*
-    // jscpd:ignore-start
-  */
-  capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
-  }
-
   process(data) {
     this.csvData = []
     const z = [];
     data.forEach(d => {
-
       let x = {};
       let y = {};
       Object.keys(d).forEach(element => {
         if(element.toLowerCase() !== 'device_type'){
-        x[this.snakeToColumn(element)] = d[element]
-        y[this.snakeToCamel(element)] = d[element]
+        x[StringUtils.snakeToColumn(element)] = d[element]
+        y[StringUtils.snakeToCamel(element)] = d[element]
         }
       });
       this.csvData.push(y)
@@ -150,9 +137,11 @@ export class HardwareComponentListComponent implements OnInit {
     // jscpd:ignore-start
   */
   onFileDropped(event) {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_valid_CSV_text= this.translateService.instant(this.PLEASE_SELECT_VALID_CSV_TEXT);
     const fileList = event;
     if (fileList !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valid_CSV_text, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -160,8 +149,8 @@ export class HardwareComponentListComponent implements OnInit {
       // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
       const dialogRef = this.dialog.open(PopupComponent, {
         data: {
-          title: 'Processing…',
-          description: `The file is extracting please wait Do not cancel the action.`,
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
         }
@@ -170,9 +159,8 @@ export class HardwareComponentListComponent implements OnInit {
       // this.fileName = this.file.name;
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
-          this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid  hardware component list details.', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valid_CSV_text, TOASTER_TYPES.ERROR);
           this.dataSource = [];
           dialogRef.close();
           this.loading = false;
@@ -181,7 +169,6 @@ export class HardwareComponentListComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
           setTimeout(() => {
             this.loading = false;
             dialogRef.close();
@@ -199,10 +186,11 @@ export class HardwareComponentListComponent implements OnInit {
     // jscpd:ignore-start
   */
   onUploadClicked() {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_valid_CSV_text= this.translateService.instant(this.PLEASE_SELECT_VALID_CSV_TEXT);
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
         this.file = null;
         const fileList = inp.files;
@@ -211,7 +199,7 @@ export class HardwareComponentListComponent implements OnInit {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
               title: this.file.name,
-              description: 'Processing…',
+              description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
             }
@@ -221,9 +209,8 @@ export class HardwareComponentListComponent implements OnInit {
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {
-              console.log('Arg: ', arg);
               if (!this.checkProps(arg[0]) ) {
-                this.intercom.showToaster('Invalid File', 'Please select a valid text/csv file that contains valid hardware component list details.', TOASTER_TYPES.ERROR);
+                this.intercom.showToaster(updated_invalid_file_title, updated_please_select_valid_CSV_text, TOASTER_TYPES.ERROR);
                 this.dataSource = [];
                 dialogRef.close();
                 this.loading = false;
@@ -233,7 +220,6 @@ export class HardwareComponentListComponent implements OnInit {
               } else {
                 this.data = arg;
                 this.dataSource = this.process(arg);
-                console.log('s: ', this.dataSource);
                 setTimeout(() => {
                   this.loading = false;
                   dialogRef.close();
@@ -252,8 +238,11 @@ export class HardwareComponentListComponent implements OnInit {
     // jscpd:ignore-start
   */
   public uploadHWFile() {
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_no_file_selected_message = this.translateService.instant(this.NO_FILE_SELECTED_MESSAGE);
+
     if (!this.file) {
-      this.intercom.showToaster('No file selected', 'Please select file', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_no_file_selected, updated_no_file_selected_message, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
@@ -280,7 +269,7 @@ export class HardwareComponentListComponent implements OnInit {
         data: {
 
           title: uploadReq.filename,
-          description: 'Ref Data file Uploading...',
+          description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
         }
@@ -288,23 +277,21 @@ export class HardwareComponentListComponent implements OnInit {
       let fileUrl = x.fileStorageUrl;
       uploadingPopup.disableClose = true;
       // API Call to uplaod CSV File 
-      let dumpDataPaylod = {
-        customerId: this.activeCustomerId,
-        deviceType: this.selectedDevice.deviceType,
-        logicalComponent: this.csvData,
-        description: this.description,
-        filename: this.file.name,
-        fileId: fileId,
-        fileType: ReferenceFileRequestDTO.FileTypeEnum.TYPE,
-        referenceDataType: this.referenceDataFileType
+      
+      let options = {};
+
+      // Check if the URL contains the Azure or AWS part
+      if (url.includes(this.fileUploadToAzureUrlPart)) {
+        // Include specific headers for Azure
+        options = {
+          headers: {
+            'x-ms-blob-type': 'BlockBlob',
+            'x-ms-version': '2021-02-12',
+            'Access-Control-Allow-Origin': '*'
+          }
+        };
       }
-      this.httpClient.put(url, this.file, {
-        headers: {
-          'x-ms-blob-type': 'BlockBlob',
-          'x-ms-version': '2021-02-12',
-          'Access-Control-Allow-Origin': '*'
-        }
-      }).subscribe(data => {
+      this.httpClient.put(url, this.file, options).subscribe(data => {
         // Create new payload for 3rd API ie To register the uploaded file to db 
         const payload = {
           customerId: this.activeCustomerId,
@@ -331,12 +318,11 @@ export class HardwareComponentListComponent implements OnInit {
 
           this.referencedatafilecontrollerservice.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod as any).subscribe(data => {
             //success msg 
-            console.log(dumpDataPaylod)
             uploadingPopup.close();
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
-                title: 'Data Saved',
-                description: `The ${this.file.name} data was saved sccessfully.`,
+                title: 'COMMON.DATA_SAVED',
+                description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true
@@ -345,7 +331,6 @@ export class HardwareComponentListComponent implements OnInit {
             successPopUp.afterClosed().subscribe(() => {
               this.router.navigate(['/screens/device-mgmt/device-type']);
             });
-            console.log(data);
           })
         })
 
@@ -354,14 +339,13 @@ export class HardwareComponentListComponent implements OnInit {
           uploadingPopup.close();
           const failPopup = this.dialog.open(PopupComponent, {
             data: {
-              title: 'Failed to upload file',
-              description: `It was not possible to upload this file at moment please try again later.`,
+              title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+              description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
             }
           });
           failPopup.afterClosed().subscribe(() => {
             this.file = null;
           });
-          console.log('Error: ', error);
         }
       );
     });

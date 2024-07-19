@@ -11,7 +11,7 @@
         <form class="needs-validation" [formGroup]="newConfigTblPkgForm">
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="first_name">Configuration Tables Package name:</label>
+              <label for="first_name">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_NAME' | translate}}:</label>
               <input formControlName="swName" placeholder="Enter Package Name" name="swName"
                 [(ngModel)]="formData.title" id="first_name" class="form-control" type="hidden" autocomplete="off">
               <div class="vc-3"
@@ -23,7 +23,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name" class="labl-1">Configuration Tables Package description:</label>
+              <label for="last_name" class="labl-1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIGURATION_TABLES_PACKAGE_DESCRIPTION' | translate}}:</label>
               <input formControlName="description" placeholder="Enter Configuration Tables Package description:"
                 name="description" [(ngModel)]="formData.description" class="form-control" type="text"
                 autocomplete="off" (change)="checkPageValidation({createBtn: 'Upload'})">
@@ -36,7 +36,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name">Package Version #</label>
+              <label for="last_name">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_VERSION' | translate}} #</label>
               <div class="vc-4">
                 {{versionNumber || "NA"}}
               </div>
@@ -45,7 +45,7 @@
 
           <div class="form-group form-flat">
             <div class="w-100">
-              <label for="last_name labl-1">Target Device Types:</label>
+              <label for="last_name labl-1">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPES' | translate}}:</label>
               <app-dropdown [key]="'deviceType'" class="w-24" [value]="deviceType" [label]="deviceTypeId"
                 [options]="deviceTypeOptions" (afterSelected)="afterSelectingDeviceType($event)" (change)="checkPageValidation({createBtn: 'Upload'})"></app-dropdown>
             </div>
@@ -54,7 +54,7 @@
           <div class="form-group form-flat mt-4 ms-0">
             <div class="w-100">
               <label for="first_name labl-1">
-                Effective Date:
+                {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.EFFECTIVE_DATE' | translate}}:
               </label>
               <div class="input-group mb-2 mn-3" (click)="showCalender()" >
                 <div>

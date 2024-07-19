@@ -33,47 +33,60 @@ import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { NewCustomerPackagesScreenComponent } from './screens/new-customer-packages-screen/new-customer-packages-screen.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import {MatSidenavModule} from '@angular/material/sidenav';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
-    declarations: [
-        UserManagementLibComponent,
-        CustomerSelectionPopupComponent,
-        RolesSelectionPopupComponent,
-        CustomerSelectionScreenComponent,
-        UserDetailsScreenComponent,
-        NewUserScreenComponent,
-        EditUserScreenComponent,
-        CustomerDetailsScreenComponent,
-        NewCustomerScreenComponent,
-        OrganizationComponent,
-        CustomerAccountComponent,
-        CustomerDetailsHierarchyScreenComponent,
-        NewCustomerPackagesScreenComponent,
-    ],
-    imports: [
-        CommonModule,
-        UserManagementRoutingModule,
-        MatTabsModule,
-        MatButtonModule,
-        MatIconModule,
-        MatFormFieldModule,
-        FormsModule,
-        ReactiveFormsModule,
-        // NgxOrgChartModule,
-        MatDialogModule,
-        MatCheckboxModule,
-        MatRadioModule,
-        MatMenuModule,
-        CommonLibModule,
-        MatDividerModule,
-        NgbModule,
-        NgxDatatableModule,
-        MatSidenavModule
-    ],
-    exports: [
-        UserManagementLibComponent,
-    ],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  declarations: [
+    UserManagementLibComponent,
+    CustomerSelectionPopupComponent,
+    RolesSelectionPopupComponent,
+    CustomerSelectionScreenComponent,
+    UserDetailsScreenComponent,
+    NewUserScreenComponent,
+    EditUserScreenComponent,
+    CustomerDetailsScreenComponent,
+    NewCustomerScreenComponent,
+    OrganizationComponent,
+    CustomerAccountComponent,
+    CustomerDetailsHierarchyScreenComponent,
+    NewCustomerPackagesScreenComponent, 
+  ],
+  imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
+    CommonModule,
+    UserManagementRoutingModule,
+    MatTabsModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    FormsModule,
+    ReactiveFormsModule,
+    // NgxOrgChartModule,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatMenuModule,
+    CommonLibModule,
+    MatDividerModule,
+    NgbModule,
+    NgxDatatableModule ,
+    MatSidenavModule
+  ],
+  exports: [
+    UserManagementLibComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }

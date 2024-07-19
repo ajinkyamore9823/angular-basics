@@ -1,6 +1,6 @@
 <base-layout
-  pageTitle="Documents and Tools"
-  breadcrumb="Documents >> Add Document"
+  pageTitle="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOCUMENTS_AND_TOOLS' | translate}}"
+  breadcrumb="{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOCUMENTS' | translate}}>> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.ADD_DOCUMENT' | translate}}"
 >
   <div
     class="container-fluid document-create-section py-4 px-5 content-wrapper" >
@@ -18,7 +18,7 @@
           <div class="details-container">
             <div class="form-group form-flat">
               <div class="w-100">
-                <label for="geofence_name">Document Name: </label>
+                <label for="geofence_name">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOCUMENT_NAME' | translate}}: </label>
                 <input
                   placeholder="API Document"
                   id="application_name"
@@ -30,13 +30,13 @@
                 />
                 <mat-error
                   *ngIf="firstFormGroup.controls['documentName'].hasError('minlength') || firstFormGroup.controls['documentName'].hasError('maxlength')">
-                  Document Name must be between 3 and 250 characters.
+                {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOCUMENT_NAME_MUST_BE_BETWEEN' | translate}}
                 </mat-error>
               </div>
             </div>
             <div class="form-group form-flat">
               <div class="w-100">
-                <label for="version">Document Version: </label>
+                <label for="version">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DOCUMENT_VERSION' | translate}}: </label>
                 <input
                   placeholder="V2.13"
                   id="document_version"
@@ -50,7 +50,7 @@
             </div>
             <div class="form-group form-flat">
               <div class="w-100">
-                <label for="description"> Breif Description: </label>
+                <label for="description">  {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.BRIEF_DESCRIPTION' | translate}}: </label>
                 <textarea
                   placeholder="Add Description"
                   id="description"
@@ -63,13 +63,13 @@
                 </textarea>
                 <mat-error
                 *ngIf="firstFormGroup.controls['description'].hasError('minlength') || firstFormGroup.controls['description'].hasError('maxlength')">
-                Description must be between 3 and 500 characters.
+                {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DESCRIPTION_MUST_BE_BETWEEN' | translate}}
               </mat-error>
               </div>
             </div>
             <div class="form-group form-flat">
               <div class="w-100">
-                <label for="author">Author: </label>
+                <label for="author"> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.AUTHOR' | translate}}: </label>
                 <input
                   placeholder="John Smith"
                   id="author"
@@ -85,14 +85,14 @@
             <div class="media-container">
               <div class="media-controls">
 
-                    <label for="fileInput">Select Document: </label>
+                    <label for="fileInput">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SELECT_DOCUMENT' | translate}}: </label>
                     <div class="text-center drag-area select-document">
                       <div class="d-flex align-items-center justify-content-center document-center">
                         <img src="assets/img/upload-doc.svg" alt="Upload Icon" class="upload-img">
                         <div class="drag-drop-area">
                           <p class="drag-drop">
-                            Drag and drop or
-                            <a (click)="fileInput.click()" class="browse">browse</a> your file here
+                            {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DRAG_AND_DROP_OR' | translate}}
+                            <a (click)="fileInput.click()" class="browse">{{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.BROWSE' | translate}}</a> {{'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.YOUR_FILE_HERE' | translate}}
                           </p>
                           <span *ngIf="uploadedFileName" class="upload-file-name">{{ uploadedFileName }}</span>
                         </div>

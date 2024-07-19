@@ -21,6 +21,7 @@ import { Message } from '@stomp/stompjs';
 import { MatTableDataSource } from '@angular/material/table';
 import { HttpClient } from '@angular/common/http';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -28,6 +29,23 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
   styleUrls: ['./vehicle-monitoring.component.scss']
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
+
+  STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
+  TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
+  DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
+  ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
+  IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
+  VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
+  OTHERS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.OTHERS';
+  INVALID_DATE = 'COMMON.INVALID_DATE';
+  SELECT_FUTURE_DATE = 'COMMON.SELECT_FUTURE_DATE';
+  DOWNLOAD_COMPLETE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DOWNLOAD_COMPLETE';
+  CSV_DOWNLOAD_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.CSV_DOWNLOAD_SUCCESS';
+  DATA_NOT_FOUND = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DATA_NOT_FOUND';
+  NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA';
+  ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
+  START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
+  DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -48,10 +66,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   showContents = false;
   loading: boolean = false;
   isDownloading: boolean = false;
-  filesTypes = ['ALL', 'Images', 'Videos', 'Others'];
+  filesTypes = [this.ALL, this.IMAGES, this.VIDEOS, this.OTHERS];
   listOptionsForFiles = {
     sortKeys: ['extractedFileName'],
-    sortLabels: ['Files'],
+    sortLabels: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.FILES'],
     list: [{}],
     onSelectItem: this.onSelectFileItem.bind(this),
     paginationEnabled: true
@@ -386,8 +404,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   editBtnColor = 'bg-dark';
   // selectedDevice: any;
   mainContentOptions = {
-    createBtn: 'Enable Tracking',
-    tabs: ['Status', 'Trips', 'Data'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
+    tabs: [this.STATUS, this.TRIPS, this.DATA],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -419,52 +437,52 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   @ViewChild('tabsComp') tabsComp: any
   deviceTypeOptions = [
     {
-      key: 'Trip Name',
-      value: 'Trip Name',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
       selected: true
     },
     {
-      key: 'Distance in Km',
-      value: 'Distance in Km',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
       selected: true
     },
     {
-      key: 'Duration in Hrs',
-      value: 'Duration in Hrs',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
       selected: true
     },
     {
-      key: 'Avg Speed kph',
-      value: 'Avg Speed kph',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
       selected: true
     },
     {
-      key: 'Status',
-      value: 'Status',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
       selected: true
     },
     {
-      key: 'Start Time',
-      value: 'Start Time',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
       selected: false
     },
     {
-      key: 'End Time',
-      value: 'End Time',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
       selected: false
     },
   ];
   fromDateOptions = [
     {
-      keys: 'This week',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_WEEK',
       values: 'week'
     },
     {
-      keys: 'This month',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_MONTH',
       values: 'month'
     },
     {
-      keys: 'Today',
+      keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TODAY',
       values: 'today'
     }
   ];
@@ -530,7 +548,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private fleetResourceService: FleetResourceService,
-    private http: HttpClient) {
+    private http: HttpClient,
+    private translateService: TranslateService) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -563,7 +582,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       const vin = params.get('vin');
       // this.changeDetectorRef.detectChanges();
       this.intercom.setPersist('selectedVIN', vin)
-      this.activeSlide = 'Status';
+      this.activeSlide = this.STATUS;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
@@ -633,7 +652,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   }
   loadVehicleLocationMap(fromPaccarCard = false) {
-    let mapCenter = [73.52747, 18.74951];
+    this.vehicleMap?.dispose();
+    let mapCenter = [this.selectedVehicle.longitude || 73.52747, this.selectedVehicle.latitude || 18.74951];
     let mapId = fromPaccarCard ? 'geoFenceMap' : 'vehicleLocationMap';
     this.vehicleMap = new Atlas.Map(mapId, {
       center: mapCenter,
@@ -654,54 +674,107 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.vehicleMap.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.vehicleMap.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
       this.vehicleMap.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
+      this.vehicleMap.imageSprite.add('vehicle-monitoring-pin', 'assets/img/vehicle_monitoring_pin.png', { pixelRatio: .6 })
 
+      let vaControls = this.vehicleMap.controls.getControls();
+      this.vehicleMap.controls.remove(vaControls);
+      this.vehicleMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.vehicleMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
 
-      setTimeout(() => {
-        let vaControls = this.vehicleMap.controls.getControls();
-        this.vehicleMap.controls.remove(vaControls);
-        setTimeout(() => {
-          this.vehicleMap.controls.add(new Atlas.control.ZoomControl(), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-          this.vehicleMap.controls.add(new FullscreenControl({
-            style: 'auto'
-          }), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-        }, 50)
-      }, 50);
-      this.rows = [{
-        ...this.selectedVehicle
-      }];
-      let filteredVeh = this.vehicles.filter(veh => veh.vin == this.selectedVehicle.vin)
-      if (filteredVeh.length > 0) {
-        this.addMarker(filteredVeh[0].vin, filteredVeh[0].longitude, filteredVeh[0].latitude)
-        this.vehicleMap.setCamera({ zoom: 15, center: [filteredVeh[0].longitude, filteredVeh[0].latitude] });
-      }
-      //this.addMarker(this.selectedVehicle.vin,this.recentLat, this.recentLong);
     });
 
     this.vehicleMap.events.add('ready', () => {
-      // if (this.isPaccarCard) {
-      //   //Create an HTML marker and add it to the map.
-      //   this.paccarVehicleMarker = new Atlas.HtmlMarker({
-      //     color: 'DarkBlue',
-      //     text: '',
-      //     position: [-81.449168, 35.1665817],
-      //     popup: new Atlas.Popup({
-      //       content: '<div st="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
-      //       pixelOffset: [0, -30]
-      //     })
-      //   });
+      this.rows = [{
+        ...this.selectedVehicle
+      }];
 
-      //   this.vehicleMap.markers.add(this.paccarVehicleMarker);
+      if (this.selectedVehicle.latitude && this.selectedVehicle.longitude) {
+        this.AddMarkerToTheMap(this.selectedVehicle)
+      }
 
-      //   //Add a click event to toggle the popup.
-      //   this.vehicleMap.events.add('click', this.paccarVehicleMarker, () => {
-      //     this.paccarVehicleMarker.togglePopup();
-      //   });
-      // }
     });
+  }
+
+
+  AddMarkerToTheMap(selectedVehicle) {
+
+    const dataSource = new Atlas.source.DataSource(null, {
+      cluster: false,
+    });
+    this.vehicleMap.sources.add(dataSource);
+    let iconName = 'vehicle-monitoring-pin';
+
+    const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([selectedVehicle.longitude, selectedVehicle.latitude]), {
+      id: selectedVehicle.vin,
+      icon: iconName,
+      description: selectedVehicle.vin,
+      deviceDetails: selectedVehicle.vin
+    }));
+    dataSource.add([point]);
+
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        anchor: 'center',
+        ignorePlacement: true,
+        allowOverlap: true,
+        size: 1
+      },
+      textOptions: {
+        ignorePlacement: true,
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+    });
+
+    this.vehicleMap.layers.add([
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none' // Hide the icon image.
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0],
+          color: 'white'
+        }
+      }),
+      symbolLayer
+    ]);
+
+    const popup = new Atlas.Popup({
+      pixelOffset: [0, 0],
+      fillColor: '#172A3F',
+      closeButton: false,
+    })
+    this.popupRef = popup;
+    const map2 = this.vehicleMap;
+    const popupTemp = this.popupTempRef.nativeElement;
+
+    this.vehicleMap.events.add('mouseover', symbolLayer, function (e: any) {
+      popup.close();
+      let coordinate = e.shapes[0].getCoordinates();
+      popup.setOptions({
+        content: popupTemp,
+        position: coordinate
+      });
+
+      popup.open(map2);
+      popupTemp.style.visibility = 'visible';
+    });
+
+    this.vehicleMap.events.add('mouseleave', symbolLayer, function (e: any) {
+      popup.close();
+      popupTemp.style.visibility = 'hidden';
+    });
+
+
   }
 
   loadMap(event, currentRow) {
@@ -896,6 +969,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
+        
+        if (this.activeSlide === this.STATUS) {
+          this.getVehicleCardsData(event);
+            this.loadVehicleLocationMap();
+        }
+        
         //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
         //   this.PAGES = this.paginatedContent.length;
         this.getTripSessions();
@@ -906,19 +985,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.selectedVehicle.licenceNo = respd.licenceNo
 
         });
-        if (this.activeSlide === 'Trips') {
+        if (this.activeSlide === this.TRIPS) {
           this.PAGES = 0;
           this.CURR_PAGE = 1;
-          this.afterTabSelected('Trips');
+          this.afterTabSelected(this.TRIPS);
         }
       });
 
-      if (this.activeSlide === 'Status') {
-        this.getVehicleCardsData(event);
-        setTimeout(() => {
-          this.loadVehicleLocationMap();
-        }, 3000);
-      }
     }
   }
 
@@ -985,14 +1058,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
       this.content = response.content.map(x => {
         return {
-          'Trip Name': `Trip_${x.trackingSessionId}`,
-          'Distance in Km': this.uptoTwoDecimalData(x.distance),
-          'Duration in Hrs': x.durationHours,
-          'Avg Speed kph': x.avgSpeed,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME': `Trip_${x.trackingSessionId}`,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM': this.uptoTwoDecimalData(x.distance),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS': x.durationHours,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH': x.avgSpeed,
           'trackingSessionId': x.trackingSessionId,
-          'Status': x.sessionStatus,
-          'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
-          'End Time': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS': x.sessionStatus,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
           'FuelConsumption': x.fuelConsumption,
           'Alerts': x.alerts,
           'Driver Name': x.driverName,
@@ -1017,13 +1090,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   showTripsTab() {
-    this.tabsComp.onClick('Trips');
+    this.tabsComp.onClick(this.TRIPS);
   }
 
   afterTabSelected(tab) {
     this.refreshCal();
     this.activeSlide = tab;
-    if (tab === 'Trips') {
+    if (tab === this.TRIPS) {
       this.getTripSessions();
       // this.getFaultCount();
       if (this.topicSubscription) {
@@ -1031,7 +1104,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }
       this.getTripSessions();
     }
-    else if (tab === 'Status') {
+    else if (tab === this.STATUS) {
       this.subscribeToVehicleLocation();
       this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {
@@ -1039,7 +1112,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
       }, 2000);
     }
-    else if (tab === 'Data') {
+    else if (tab === this.DATA) {
       this.getBlobFilesOfVehicle();
     }
   }
@@ -1071,7 +1144,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onFileTypeFilter(event) {
     let files = [];
     switch (event) {
-      case 'Images': {
+      case this.IMAGES: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1080,7 +1153,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'Videos': {
+      case this.VIDEOS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1089,7 +1162,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'ALL': {
+      case this.ALL: {
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
           list: this.blobFilesOfVehicle
@@ -1097,7 +1170,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         break;
       }
 
-      case 'Others': {
+      case this.OTHERS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
         this.listOptionsForFiles = {
           ...this.listOptionsForFiles,
@@ -1193,11 +1266,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadFile(fileUrl: string, fileName: string): void {
+    const updated_error = this.translateService.instant(this.ERROR);
+    const updated_start_end_date = this.translateService.instant(this.START_END_DATE);
 
     if (moment(this.filesFromDate).isAfter(this.filesToDate)) {
-      const errorMessage = 'Error!';
-      const desc = 'start date & time should occur before end date & time.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_start_end_date, TOASTER_TYPES.ERROR);
       return;
     }
 
@@ -1229,11 +1302,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterFromDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_future_date = this.translateService.instant(this.SELECT_FUTURE_DATE);
+
     this.filesFromDate = date;
     if (this.filesFromDate > new Date()) {
       this.intercom.showToaster(
-        "Invalid date",
-        "Future date/time selected!\n Please select a valid start date!",
+        updated_invalid_date,
+        updated_select_future_date,
         TOASTER_TYPES.ERROR
       );
       this.filesFromDate = null;
@@ -1242,12 +1318,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterToDateSelected(date) {
-    
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_future_date = this.translateService.instant(this.SELECT_FUTURE_DATE);
     this.filesToDate = date;
     if (this.filesToDate > new Date()) {
       this.intercom.showToaster(
-        "Invalid date",
-        "Future date/time selected!\n Please select a valid end date!",
+        updated_invalid_date,
+        updated_select_future_date,
         TOASTER_TYPES.ERROR
       );
       this.filesToDate = null;
@@ -1299,7 +1376,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   afterSelectingTimePeriod(event) {
     this.getToFromDates(event);
-    this.afterTabSelected('Trips');
+    this.afterTabSelected(this.TRIPS);
 
   }
 
@@ -1340,6 +1417,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   downloadTripDetails() {
+    const updated_download_complete = this.translateService.instant(this.DOWNLOAD_COMPLETE);
+    const updated_csv_download_success = this.translateService.instant(this.CSV_DOWNLOAD_SUCCESS);
+    const data_not_found = this.translateService.instant(this.DATA_NOT_FOUND);
+    const no_data = this.translateService.instant(this.NO_DATA);
+
     this.selectionCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(this.selectedVehicle.vehicleId).subscribe((resp: any) => {
       const headers = Object.keys(resp.content[0]).toString();
@@ -1351,14 +1433,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.startCSVDownload(csv); // Pass the csv data to the startCSVDownload function
       this.intercom
         .showToaster(
-          'Download Complete',
-          `The Trip Details of CSV file Download Successfully`,
+          updated_download_complete,
+          updated_csv_download_success,
           TOASTER_TYPES.SUCCESS);
     },
 
       (error: any) => {
-        this.intercom.showToaster('Data Not Found',
-          'Currently there is no data in Trip Details to download! Please try again later.', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(data_not_found,
+          no_data, TOASTER_TYPES.ERROR);
       });
   }
 
@@ -1484,8 +1566,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   openConfirmPopup() {
     this.startDialogRef = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'Enable Tracking',
-        message: 'Do you want to track the selected device? Please click yes to proceed.',
+        title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
+        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_MESSAGE',
         subText: '',
         popupType: 'start'
       }
@@ -1504,8 +1586,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   openStopConfirmPopup() {
     this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
       data: {
-        title: 'Disable Tracking',
-        message: 'Do you want to stop the tracking? Please click yes to proceed.',
+        title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING',
+        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_MESSAGE',
         popupType: 'stop'
       }
     });
@@ -1541,7 +1623,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.dialog.open(SuccessPopupComponent, {
           data: {
             isError: true,
-            message: 'Vehicle active track session already exist.'
+            message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VEHICLE_ACTIVE'
           }
         });
       }

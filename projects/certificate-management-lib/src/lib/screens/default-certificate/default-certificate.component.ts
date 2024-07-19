@@ -1,8 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-default-certificate',
@@ -26,7 +31,10 @@ export class DefaultCertificateComponent implements OnInit {
   constructor(
     public errorHandlingService: ErrorHandlingService,
     private intercom: IntercomService,
-    private certificateService: CertificateControllerService
+    private certificateService: CertificateControllerService,
+    private dialog: MatDialog,
+    private spinnerService: NgxSpinnerService,
+    private translateService:TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -46,52 +54,58 @@ export class DefaultCertificateComponent implements OnInit {
     this.selectedRootName = ''
     this.selectedRootName = event;
 
-    this.intermediateValue=''
+    this.intermediateValue='Select'
     this.getInterMCertificate( this.selectedRootName);
-  
   }
-  download() {
 
-  }
   saveCertificate() {
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let payload = {
-      customerId: selectedCustomer.customerId,
-      defaultCaPrefix: this.defaultCertForm.value.defaultCA,
-      defaultCnName: this.defaultCertForm.value.defaultCertificateName,
+      customerId: selectedCustomer?.customerId,
+      leafCaPrefix: this.defaultCertForm.value.defaultCA,
+      leafCnName: this.defaultCertForm.value.defaultCertificateName,
       intermediateCnName: this.selectInterCnName,
       rootCnName: this.selectedRootName
     }
-    this.certificateService.defaultCertificateUsingPOST(payload).subscribe((res) => {
+    this.spinnerService.show();
+    this.certificateService.generateLeafCertificateUsingPOST(payload).subscribe((res) => {
       if (res) {
-        this.intercom.showToaster('Generated Successfully', `Default certificate generated successfully`, TOASTER_TYPES.SUCCESS);
+        this.spinnerService.hide();
+        const dialogRef = this.dialog.open(SuccessPopupComponent, {
+          data: {
+            action: 'leaf'
+          },
+          backdropClass: "blur-background"
+        });
         this.defaultCertForm.reset();
         this.elRootDrop.resetLabel();
         this.elInterDrop.resetLabel();
       }
     }, (err) => {
-      let title = "Certificate Name Already In Use"
-      let desc = "Certificate with below Name or CA Prefix already in use."
-      if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-      } else {
-        this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-      }
-    }
-    )
+      this.spinnerService.hide();
+      const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
+      const dialogRef = this.dialog.open(ErrorPopupComponent, {
+        data: {
+          title: errorMsg,
+          desc : err.error.detail
+        },
+        backdropClass: "blur-background"
+      });
+    })
 
   }
   afterSelectingIntrCert(event) {
     this.selectInterCnName = ''
-    this.selectInterCnName = event
+    this.selectInterCnName = event;
+    this.intermediateValue = event;
 
   }
   getRootCertificate() {
     this.rootCertificateOption = []
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate = 'root';
-    this.certificateService.fetchCertificateNamesUsingGET(certificate, selectedCustomer.customerId).subscribe((res) => {
-      res.certificateNames.forEach((cert) => {
+    this.certificateService.fetchCertificateNamesUsingGET(certificate, selectedCustomer?.customerId).subscribe((res) => {
+      res.certificateNames?.forEach((cert) => {
         this.rootCertificateOption.push(cert)
       })
     });
@@ -101,9 +115,8 @@ export class DefaultCertificateComponent implements OnInit {
     this.intermediateCertificateOption=[];
     let selectedCustomer = JSON.parse(localStorage.getItem('selectedCustomer'));
     let certificate='intermediate'
-    this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer.customerId,selectedRootName).subscribe((res)=>{
-      console.log('response of default=>',res);
-      res.certificateNames.forEach((cert)=>{
+    this.certificateService.fetchCertificateNamesUsingGET(certificate,selectedCustomer?.customerId,selectedRootName).subscribe((res)=>{
+      res.certificateNames?.forEach((cert)=>{
         this.intermediateCertificateOption.push(cert)
       })
     });

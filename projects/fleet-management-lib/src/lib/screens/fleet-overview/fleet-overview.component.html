@@ -1,9 +1,9 @@
-<base-layout [pageTitle]="'Fleet Overview'" [breadcrumb]="'Fleet Overview'">
+<base-layout [pageTitle]="FLEET_OVERVIEW" [breadcrumb]="FLEET_OVERVIEW">
   <div class="container m-0">
     <div class="component-1">
       <div class="main">
         <div class="header-top">
-          <div class="header-text">Total Fleets </div>
+          <div class="header-text">{{ 'FLEET_MANAGEMENT.DASHBOARD.TOTAL_FLEET' | translate }} </div>
           <span class="header-span">{{fleetList?.length}}</span>
           <div class="header-dropdown">
             <app-dropdown class="dropdown-width" #trainedModel [options]="fleetList" [key]="'fleetName'"
@@ -13,16 +13,16 @@
         </div>
 
         <div class="submain-1">
-          <div class="top">{{fleetList?.length ? 'Overview' : 'No fleet data available.'}}</div>
+          <div class="top">{{fleetList?.length ? ('FLEET_MANAGEMENT.DASHBOARD.OVERVIEW' | translate) : ('FLEET_MANAGEMENT.DASHBOARD.NO_FLEET_DATA' | translate)}}</div>
           <div class="map">
-            <div class="map-text">Check vehicles on map</div>
+            <div class="map-text">{{'FLEET_MANAGEMENT.DASHBOARD.CHECK_VEHICLES_ON_MAP' | translate}}</div>
             <div class="map-container-ota-group">
               <div id="geoFenceMap"></div>
             </div>
           </div>
           <div class="total">
             <div class="total-inner">
-              <div class="vehicles-text">Total Vehicles</div>
+              <div class="vehicles-text">{{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_VEHICLES' | translate}}</div>
               <div class="vehicles-count" [routerLink]="selectedFleet?.vins?.length  ? ['/screens/trip-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null ">
                 {{fleetList?.length ? selectedFleet?.vins?.length : 0}}
               </div>
@@ -33,7 +33,7 @@
           </div>
           <div class="progressbar">
             <div class="progressbar-inner">
-              <span class="progressbar-title">Vehicle Status</span>
+              <span class="progressbar-title">{{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_STATUS' | translate}}</span>
               <div class="progress">
                 <div class="progress-bar progress-bar-active" role="progressbar"
                   [ngStyle]="{'width': getPercent(vehicleStatusActive,'per')}"
@@ -57,7 +57,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(19, 86, 134)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Active Duty
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.ACTIVE_DUTY' | translate}}
                     </div>
                   </div>
                 </div>
@@ -68,7 +68,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(35, 146, 55)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Available for Duty
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.AVAILABLE_FOR_DUTY' | translate}}
                     </div>
                   </div>
                 </div>
@@ -79,7 +79,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#546271"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Not Available for Duty
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.NOT_AVAILABLE_FOR_DUTY' | translate}}
                     </div>
                   </div>
                 </div>
@@ -87,7 +87,7 @@
             </div>
 
             <div class="maintenance-status">
-              <span class="maintenance-title">Maintenance Status</span>
+              <span class="maintenance-title">{{'FLEET_MANAGEMENT.DASHBOARD.MAINTENANCE_STATUS' | translate}}</span>
               <div class="progress">
                 <div class="progress-bar progress-bar-up-to-date" role="progressbar"
                   [ngStyle]="{'width': getPercent(maintenanceUpToDate,'per')}"
@@ -113,7 +113,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(35, 146, 55)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Up to Date
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.UP_TO_DATE' | translate}}
                     </div>
                   </div>
                 </div>
@@ -124,7 +124,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(0, 150, 229)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Scheduled
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.SCHEDULED' | translate}}
                     </div>
                   </div>
                 </div>
@@ -135,7 +135,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(255, 164, 0)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16" >
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Maintenance Due
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.MAINTENANCE_DUE' | translate}}
                     </div>
                   </div>
                 </div>
@@ -146,7 +146,7 @@
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(223, 30, 22)"
                         class="bi bi-circle-fill mr-2" viewBox="0 0 16 16" >
                         <circle cx="6" cy="6" r="6" />
-                      </svg>Over Due
+                      </svg>{{'FLEET_MANAGEMENT.DASHBOARD.OVER_DUE' | translate}}
                     </div>
                   </div>
                 </div>
@@ -158,21 +158,21 @@
 
         <div class="sub-main-2">
           <div #fuelChart class="chart-1">
-            <div class="top">Fuel Costs</div>
+            <div class="top">{{'FLEET_MANAGEMENT.DASHBOARD.FUEL_COSTS' | translate}}</div>
             <div>
               <ngx-charts-bar-vertical [view]="[fuelChart.offsetWidth,210]" [scheme]="colorScheme1" [results]="multi2"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1" [showXAxisLabel]="showXAxisLabel"
+                [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
               </ngx-charts-bar-vertical>
             </div>
           </div>
           <div #costChart class="chart-2">
-            <div class="top">Service Costs</div>
+            <div class="top">{{'FLEET_MANAGEMENT.DASHBOARD.SERVICE_COSTS' | translate}}</div>
             <div>
               <ngx-charts-bar-vertical [view]="[costChart.offsetWidth,210]" [scheme]="colorScheme2" [results]="multi3"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
-                [xAxisLabel]="xAxisLabel1" [yAxisLabel]="yAxisLabel1" [showXAxisLabel]="showXAxisLabel"
+                [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
               </ngx-charts-bar-vertical>
 
@@ -180,7 +180,7 @@
           </div>
           <div class="chart-3">
             <div class="top">
-              Vehicle Performance</div>
+              {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_PERFORMANCE' | translate}}</div>
             <div class="table-css">
               <app-nested-collapsible-table [forSoftware]="false" [dataSource]='commandList' id="tabl1">
               </app-nested-collapsible-table>
@@ -188,14 +188,14 @@
           </div>
           <div class="chart-4">
             <div class="top">
-              Predictive Fleet Analytics</div>
+              {{'FLEET_MANAGEMENT.DASHBOARD.PREDICTIVE_FLEET_ANALYTCIS' | translate}}</div>
             <div class="table-css">
               <app-nested-collapsible-table [forSoftware]="false" [dataSource]='fleetAnalytics' id="tabl1">
               </app-nested-collapsible-table>
             </div>
           </div>
           <div class="chart-5">
-            <div class="top">Distance and Trips</div>
+            <div class="top">{{'FLEET_MANAGEMENT.DASHBOARD.DISTANCE_AND_TRIPS' | translate}}</div>
             <div class="distance-trips-container">
               <div class="chart-item">
                 <div class="chart-item-inner">
@@ -203,7 +203,7 @@
                     {{currentDistance | number : '1.2-2'}}</div>
                   <div class="chart-item-text">
 
-                    Total Miles
+                    {{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_MILES' | translate}}
                   </div>
                 </div>
               </div>
@@ -212,7 +212,7 @@
                   <div class="chart-item-count">
                     {{currentTrips}}</div>
                   <div class="chart-item-text">
-                    Total Trips
+                    {{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_TRIPS' | translate}}
                   </div>
                 </div>
               </div>
@@ -222,13 +222,13 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#F7B500"
                       class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                       <circle cx="5" cy="5" r="5" />
-                    </svg> Trips Count
+                    </svg> {{'FLEET_MANAGEMENT.DASHBOARD.TRIPS_COUNT' | translate}}
                   </div>
                   <div class="chart-item-trips">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#546271"
                       class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                       <circle cx="5" cy="5" r="5" />
-                    </svg>Distance Covered
+                    </svg>{{'FLEET_MANAGEMENT.DASHBOARD.DISTANCE_COVERED' | translate}}
                   </div>
                 </div>
               </div>
@@ -238,10 +238,10 @@
               <ngx-charts-bar-horizontal-2d [view]="[distanceCoveredChart.offsetWidth, 210]" [scheme]="colorScheme"
                 [results]="multi" [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis"
                 [animations]="animations" [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel"
-                [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
+                [xAxisLabel]="(xAxisLabel | translate)" [yAxisLabel]="(yAxisLabel | translate)">
                 <ng-template #tooltipTemplate let-model="model">
                   <div class="pd-10" *ngIf="model.name === 'Distance'">
-                    <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}} miles</h3>
+                    <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}}  {{'FLEET_MANAGEMENT.DASHBOARD.MILES' | translate}}</h3>
                   </div>
                   <div class="pd-10" *ngIf="model.name === 'Trip Count'">
                     <h3>{{model?.name}} - {{model?.value}}</h3>
@@ -254,7 +254,7 @@
           </div>
           <div class="chart-6">
             <div class="top">
-              Predictive Fleet Analytics</div>
+              {{'FLEET_MANAGEMENT.DASHBOARD.PREDICTIVE_FLEET_ANALYTCIS' | translate}}</div>
             <div class="dropdown-container">
               <app-dropdown class="dropdown-inner" [options]="deviceTypeOptions" [key]="'deviceType'"
                 [label]="" (afterSelected)="afterSelectingDeviceType($event)" [(showMenu)]="showMenu"
@@ -273,35 +273,26 @@
 
 
     <div class="sub-1">
-      <div class="top"> Quick Links </div>
+      <div class="top"> {{'FLEET_MANAGEMENT.DASHBOARD.QUICK_LINKS' | translate}} </div>
       <div class="container1">
         <div class="list-item">
-          <div class="row links-container">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']">
-              Vehicle Monitoring</div>
-              <div class="link-position" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring']">
-              <img class="link-icon" src="../../../assets/img/icon/logout.svg"
-                mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
+          <ng-container *ngIf="quickLinks.length > 0">
+            <div *ngFor="let link of quickLinks" class="row links-container">
+              <div class="col-md-8 list-heading" [routerLink]="[link.pathUrl]">
+                {{link.displayName | translate}}
               </div>
-          </div>
-          <div class="row links-container">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']">
-              Vehicle Geofence</div>
               <div class="link-position" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']">
               <img class="link-icon"
                 src="../../../assets/img/icon/logout.svg"
                 mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200">
               </div>
-          </div>
-          <div class="row links-container br-b">
-            <div class="col-md-8 list-heading" [routerLink]="['/screens/driver-mgmt/driver-details']">
-              Driver Management</div>
-              <div class="link-position" [routerLink]="['/screens/driver-mgmt/driver-details']"><img class="link-icon"
-                src="../../../assets/img/icon/logout.svg"
-                mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
-              </div>
-          </div>
-    
+            </div>
+          </ng-container>
+          <ng-container *ngIf="quickLinks.length === 0">
+            <span class="no_links_status">
+              {{'FLEET_MANAGEMENT.DASHBOARD.NO_LINKS_AVAILABLE' | translate}}
+            </span>
+          </ng-container>
         </div>
       </div>
     
@@ -309,7 +300,7 @@
 
 
     <div class="rightCompo alert-box">
-      <div class="top alert-box-heading">Alerts and Notifications</div>
+      <div class="top alert-box-heading">{{'FLEET_MANAGEMENT.DASHBOARD.ALERTS_AND_NOTIFICATIONS' | translate}}</div>
       <div *ngIf="isAlertsAvailable">
         <div *ngFor="let item of faultDataList">
           
@@ -324,7 +315,7 @@
                     {{item?.severity || 'HIGH'}} - {{item?.reasonCode}} - {{item?.description}}
                   </div>
                   <div class="vin-fault">
-                    Vehicle vin #{{item?.vin}}
+                    {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_VIN' | translate}} #{{item?.vin}}
                   </div>
                 </div>
                 <mat-icon class="mx-1 custom-arrow"> chevron_right</mat-icon>
@@ -339,7 +330,7 @@
         <div class="row" [ngClass]="'border-red'">
           <div class="col-md-11">
             <div class="fault-description p-top-15">
-              No alerts and notifications found
+              {{'FLEET_MANAGEMENT.DASHBOARD.NO_ALERTS_AND_NOTIFICATIONS_FOUND' | translate}}
             </div>
 
           </div>
@@ -355,24 +346,24 @@
 
   <div #popupTemp class="hidden-container">
     <div class="custom-info-box">
-      <div class="name">Vin: {{selectedVehicleLocation?.vin}}</div>
+      <div class="name">{{'FLEET_MANAGEMENT.DASHBOARD.VIN' | translate}}: {{selectedVehicleLocation?.vin}}</div>
       <!-- <div>Location: Hamilton</div> -->
-      <div>Latitude: {{selectedVehicleLocation?.lattitude}}</div>
-      <div class="longitude">Longitude: {{selectedVehicleLocation?.longitude}}</div>
-      <div>Last updated on {{selectedVehicleLocation?.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
+      <div>{{'FLEET_MANAGEMENT.DASHBOARD.LATITUDE' | translate}}: {{selectedVehicleLocation?.lattitude}}</div>
+      <div class="longitude">{{'FLEET_MANAGEMENT.DASHBOARD.LONGITUDE' | translate}}: {{selectedVehicleLocation?.longitude}}</div>
+      <div>{{'FLEET_MANAGEMENT.DASHBOARD.LAST_UPDATED_ON' | translate}} {{selectedVehicleLocation?.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
       <div *ngIf="!trackingStarted" class="tracking-btn">
         <button mat-flat-button class="newBtn monitor-btn" id="startTrackingBtn"
           [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',selectedVehicleLocation.vin, selectedFleet?.fleetId]">
-          Monitor
+          {{'FLEET_MANAGEMENT.DASHBOARD.MONITOR' | translate}}
         </button>
       </div>
       <div *ngIf="trackingStarted" class="tracking-btn">
         <button mat-flat-button class="newBtn view-tracking-btn" id="startTrackingBtn" (click)="startTracking($event, 'view')">
-          View Tracking
+          {{'FLEET_MANAGEMENT.DASHBOARD.VIEW_TRACKING' | translate}}
         </button>
         <button mat-flat-button class="newBtn stop-btn" id="startTrackingBtn"
           (click)="startTracking($event, 'stop')">
-          Stop
+          {{'FLEET_MANAGEMENT.DASHBOARD.STOP' | translate}}
         </button>
       </div>
     </div>

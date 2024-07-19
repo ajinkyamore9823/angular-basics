@@ -8,16 +8,29 @@ import { Observable, Subscription } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
 import { SnackBarService } from 'common-lib';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-add-data-sets',
   templateUrl: './add-data-sets.component.html',
   styleUrls: ['./add-data-sets.component.scss']
 })
 export class AddDataSetsComponent implements OnInit, OnDestroy {
+
+  EDIT_DATA = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EDIT_DATA';
+  CHANGES_UPDATED_SUCCESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.CHANGES_UPDATED_SUCCESS';
+  UPLOADING_NEW_DATASET = 'DATA_SCIENCE.EV_RANGE_PREDECTION.UPLOADING_NEW_DATASET';
+  DATASET_EXIST = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_EXIST';
+  DATASET_EXIST_DESC = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_EXIST_DESC';
+  FILE_NOT_SELECTED = 'DATA_SCIENCE.EV_RANGE_PREDECTION.FILE_NOT_SELECTED';
+  PLEASE_SELECT_FILE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.PLEASE_SELECT_FILE';
+  DATASET_UPLOADED_SUCCESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_UPLOADED_SUCCESS';
+  PLEASE_WAIT = 'DATA_SCIENCE.EV_RANGE_PREDECTION.PLEASE_WAIT';
+  SUCCESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.SUCCESS';
+
   @ViewChild('upload', { static: false }) upload: ElementRef<HTMLElement>;
-  activeSlide = 'Add Data';
+  activeSlide = 'DATA_SCIENCE.LI_ION_BATTERY.ADD_DATA';
   mainContentOptions = {
-    tabs: ['Add Data']
+    tabs: ['DATA_SCIENCE.LI_ION_BATTERY.ADD_DATA']
   };
   pageTitle = '';
   breadCrumb = '';
@@ -52,7 +65,8 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     public dialog: MatDialog,
     public errorHandlingService: ErrorHandlingService,
     private route: ActivatedRoute,
-    private snackBar: MatSnackBar) { }
+    private snackBar: MatSnackBar,
+    private translateService: TranslateService) { }
   ngOnDestroy(): void {
     this.routeSubscribe.unsubscribe();
   }
@@ -84,7 +98,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
         this.vin = params.vin;
 
         this.mainContentOptions = {
-          tabs: ['Edit Data']
+          tabs: [this.EDIT_DATA]
         };
       }
     });
@@ -100,12 +114,19 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
   onCancelClick() {
     if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
       //navigate to data management tab of ev range
-      this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+      this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
     } else {
-      this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+      this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
     }
   }
   submitCall() {
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_changes_updated_success = this.translateService.instant(this.CHANGES_UPDATED_SUCCESS);
+    const updated_uploading_new_dataset = this.translateService.instant(this.UPLOADING_NEW_DATASET);
+    const updated_file_not_selected = this.translateService.instant(this.FILE_NOT_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
+
     if (this.dataUploadForm.invalid) {
       this.snackBar.open('Form fields are not valid', '', {
         duration: 3000,
@@ -122,11 +143,10 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
       if (this.editMode) {
         this.updateForm();
         // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
-        let successMessage = 'The changes updated successfully for ' + formValues.dataSetTitle + '!';
-        this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+        this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
       } else {
         if (this.totalFiles) {
-          this.intercom.showToaster('Please wait', `Uploading new dataset !`, TOASTER_TYPES.LOADING, 20);
+          this.intercom.showToaster(updated_please_wait, updated_uploading_new_dataset, TOASTER_TYPES.LOADING, 20);
           this.batteryRangeControllerService.createDataSetEntryUsingPOST(dataSetRequest, formValues.algorithm).subscribe((response: any) => {
             this.selectedDataSetId = response.id;
             this.setDataMapping(response.id).subscribe((mappingResponse) => {
@@ -134,15 +154,15 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
             });
 
           },(err) => {
-            let title = "Dataset Already Exist"
-            let desc = "Dataset with below title or vehicle Id already exist."
+            let title = this.translateService.instant(this.DATASET_EXIST);
+            let desc = this.translateService.instant(this.DATASET_EXIST_DESC);
             if(err.status === 400 && err.error.title === 'TITTLE_OR_VEHICLE_ID_ALREADY_PRESENT'){             
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
             }
           }
           )
         } else {
-          this.intercom.showToaster('File Not Selected', 'Please select files to upload', TOASTER_TYPES.ERROR);
+          this.intercom.showToaster(updated_file_not_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
         }
       }
     }
@@ -158,9 +178,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     })
   }
@@ -220,8 +240,10 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
   }
 
   fileSubmittedSuccessfully(event) {
-    let successMessage = 'Dataset uploaded successfully !';
-    this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_dataset_uploaded_success = this.translateService.instant(this.DATASET_UPLOADED_SUCCESS);
+
+    this.intercom.showToaster(updated_success, updated_dataset_uploaded_success, TOASTER_TYPES.SUCCESS);
     this.fileUploadCount++;
     if (this.fileUploadCount === this.totalFiles) {
       this.processFiles();
@@ -229,9 +251,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
 
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     }
 
@@ -243,9 +265,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     if (this.fileUploadCount === this.totalFiles) {
       if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
         //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
       } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery/Data Management`);
+        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
       }
     }
     this.uploadInProgress = false;

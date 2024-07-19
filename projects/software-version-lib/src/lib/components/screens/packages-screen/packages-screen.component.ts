@@ -11,6 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { UserResourceService,AccountResourceService, SoftwareVersionResourceService } from 'api-lib';
 import {  COMPONENT_STATE, PopupComponent } from 'common-lib';
 import { ButtonPopupComponent } from '../../button-popup/button-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 
  
@@ -21,6 +22,16 @@ import { ButtonPopupComponent } from '../../button-popup/button-popup.component'
 })
 
 export class PackagesScreenComponent implements OnInit {
+
+  THANK_YOU = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.THANK_YOU';
+  PLEASE_WAIT = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.PLEASE_WAIT';
+  PACKAGE_DISABLED_PROGRESS = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.PACKAGE_DISABLED_PROGRESS';
+  SUCCESS = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.SUCCESS';
+  PACKAGE_DISABLED_SUCCESS = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.DASHBOARD.PACKAGE_DISABLED_SUCCESS';
+  CONFIRM_DELETION = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.CONFIRM_DELETION';
+  DO_YOU_WANT = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.DO_YOU_WANT';
+  DISABLE_VERSION = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.DISABLE_VERSION';
+  ARE_YOU_SURE = 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ARE_YOU_SURE';
 
   constructor(
     private router: Router,
@@ -44,14 +55,14 @@ export class PackagesScreenComponent implements OnInit {
     private cdRef: ChangeDetectorRef,
     private dialog: MatDialog,
     private accountResourceService: AccountResourceService,
-    public menuService: MenuService
-
+    public menuService: MenuService,
+    private translateService: TranslateService
 
   ) { }
 
  
   @ViewChild('dgnPagination') elPagination: any
-  displayedColumns: string[] = ['Package Versions', 'Description','Created By','Action'];
+  displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS', 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION'];
 
   moment: any = moment_;
 
@@ -161,6 +172,7 @@ export class PackagesScreenComponent implements OnInit {
   }
  
   ngOnInit(): void {
+    this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.intercom.setSelectedModule('binary-mgmt');
     this.getVersionData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
@@ -172,11 +184,9 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onAddToCampaignClicked() {
-    this.intercom.showToaster(' ',
-        `Thank you for adding the package for campaign creation.
-         This feature is not available right now,
-         This will be available super soon! Thanks you !`,
-        TOASTER_TYPES.ERROR);
+    const updated_thank_you =  this.translateService.instant(this.THANK_YOU);
+
+    this.intercom.showToaster(' ', updated_thank_you,TOASTER_TYPES.ERROR);
   }
 
   onExternalLinkClicked(element) {
@@ -196,10 +206,10 @@ export class PackagesScreenComponent implements OnInit {
     this.softwareVersionResourceService.getAllSoftwareVersionUsingGET().subscribe((data: any) => {
       this.content = data.map(x => {
         return {
-          'Package Versions': x.name,
-          'Description': x.description,
-          'Created By': x.createdBy,
-          'Action': 'ACTION',
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS': x.name,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION': x.description,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY': x.createdBy,
+          'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION': 'ACTION',
           data: x
         };
       });
@@ -256,11 +266,15 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   onRoleDelete(item:any){
+    const roleName = item.name;
+  const translatedDescription = this.translateService.instant(
+    'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.DO_YOU_WANT',
+    { roleName }
+  );
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Role Deletion",
-        description: 'Do you want to proceed with deletion of role: '+item.name+' ?',
-        progressTitle: '',
+        title: "FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.CONFIRM_DELETION",
+        description: translatedDescription,
         showLoading: false,
         showCompleted: false,
         showConfirm: true
@@ -315,10 +329,18 @@ export class PackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   disableVersion(row) {
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_package_disabled_progress =  this.translateService.instant(this.PACKAGE_DISABLED_PROGRESS);
+    const updated_success=  this.translateService.instant(this.SUCCESS);
+    const updated_package_disabled_success =  this.translateService.instant(this.PACKAGE_DISABLED_SUCCESS);
+
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Disable Version Confirm",
-        description: `Are you sure you want to disable this package version: ${row.data.name} ?`,
+        title: "FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.DISABLE_VERSION",
+        description: this.translateService.instant(
+          'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ARE_YOU_SURE',
+          { versionName: row.data.name }
+        ),        
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -328,9 +350,9 @@ export class PackagesScreenComponent implements OnInit {
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
-        this.intercom.showToaster('Please wait', `Package version disable in progress !`, TOASTER_TYPES.LOADING, 20);
+        this.intercom.showToaster(updated_please_wait, updated_package_disabled_progress, TOASTER_TYPES.LOADING, 20);
         this.softwareVersionResourceService.disableSoftwareVersionUsingPUT(row.data.id).subscribe((resp: any) => {
-          this.intercom.showToaster('Success', 'Package version disabled successfully !', TOASTER_TYPES.SUCCESS);
+          this.intercom.showToaster(updated_success, updated_package_disabled_success, TOASTER_TYPES.SUCCESS);
           this.getVersionData();
         });
       }

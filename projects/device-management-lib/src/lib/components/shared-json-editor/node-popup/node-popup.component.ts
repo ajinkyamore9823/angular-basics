@@ -70,12 +70,12 @@ export class NodePopupComponent implements OnInit, OnChanges {
       // data: {Name: this.isTop ? 'propertyName':this.name, Description: this.description, Component: 'Add', nodeType: nodeType, isTop: this.isTop}
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result && result.nodeName) {
+    dialogRef.afterClosed().subscribe(response => {
+      if (response && response.nodeName) {
         const node: TreeData = {
           Id: null,
-          Name: result.nodeName,
-          Description: result.nodeDescription,
+          Name: response.nodeName,
+          Description: response.nodeDescription,
           Children: [],
           isObject: nodeType === 'Add Key Value' ? false : true,
           nodeType: nodeType,

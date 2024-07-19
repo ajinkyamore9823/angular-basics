@@ -1,4 +1,4 @@
-<base-layout pageTitle="Software Package Management" breadcrumb="Software Package Management > Package ">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} >{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGE' | translate}} ">
   <div class="container-fluid py-4 package-screen-comp">
     <div class="content relative-div">
 
@@ -8,28 +8,29 @@
         <div class="kamp-tab-inner-area">
           <div class="main-container">
             <div class="radio-group">
-              <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">All
-                Packages</mat-radio-button>
-              <mat-radio-button *ngIf="showPackageButton" (click)="onMypkgclicked()" class="ml-20">My
-                Packages</mat-radio-button>
+              <mat-radio-button *ngIf="showRadioButton" (click)="onRadioPackageclick()" checked="true">
+                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ALL_PACKAGES' | translate}}</mat-radio-button>
+              <mat-radio-button *ngIf="showPackageButton" (click)="onMypkgclicked()" class="ml-20">
+                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.MY_PACKAGES' | translate}}  
+              </mat-radio-button>
             </div>
 
             <div class="button-container package-search-btn-div">
               <div class="package-search-btn-div-1">
-                <app-select-search [dropdownName]="'Data View'" [options]="packageOptions" [key]="'key'"
+                <app-select-search [dropdownName]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS'" [options]="packageOptions" [key]="'key'"
                   [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                   (afterSelected)="afterSelectingDropdown($event)" [value]="selectedtableColumns" [isSearch]="true"
                   [isCheckbox]="true" class="filterSelect2 col-md-6" [maxSelection]="8" [showSelectAll]="false"
-                  [searchPlaceholder]="'Select max 8 properties'">Data View>
+                  [searchPlaceholder]="'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SELECT_MAX_8_PROPERTIES'">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_VIEWS' | translate}}>
                 </app-select-search>
               </div>
               <ng-container *hasPermission="createPermission">
-                <app-button *ngIf="showCreateButton" class="rm-10" (click)="onCreateBundleClicked()"> + Create Bundle
-                  Package</app-button>
+                <app-button *ngIf="showCreateButton" class="rm-10" (click)="onCreateBundleClicked()"> {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_CREATE_BUNDLE_PACAKGE' | translate}}</app-button>
               </ng-container>
               <ng-container *hasPermission="uploadPermission">
-                <app-button *ngIf="showUploadButton" class="rm-10" (click)="onUploadFileClicked()">+ Upload Bundle
-                  Package</app-button>
+                <app-button *ngIf="showUploadButton" class="rm-10" (click)="onUploadFileClicked()">
+                  {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.+_UPLOAD_BUNDLE_PACAKGE' | translate}}
+                </app-button>
               </ng-container>
             </div>
           </div>
@@ -45,11 +46,11 @@
           <div class="row-sb p-3  vcenter">
 
             <div class="total-packages">
-              Total {{totalPackage}} Packages
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGES' | translate}}
             </div>
 
             <div class="search-wrapper mt-3">
-              <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchQuery"
+              <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
@@ -66,7 +67,7 @@
 
                 <ng-container [matColumnDef]="'Action'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Action' | uppercase }}&nbsp;
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION' | translate | uppercase }}&nbsp;
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)"
@@ -80,7 +81,7 @@
 
                 <ng-container [matColumnDef]="'Name'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Name' | uppercase}} &nbsp;
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp;
                     <img (click)="sort('Name')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -92,7 +93,7 @@
 
                 <ng-container [matColumnDef]="'Description'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Description' | uppercase}} &nbsp; <img (click)="sort('Description')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -103,7 +104,7 @@
 
                 <ng-container [matColumnDef]="'Target Device'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Target Device' | uppercase}}&nbsp; <img (click)="sort('Target Device')"
+                    {{  'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -113,7 +114,7 @@
 
                 <ng-container [matColumnDef]="'Status'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Status' | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div *ngIf="element['Status']" [style]="getCircleStyles(element['Status'])"></div>
@@ -123,7 +124,7 @@
 
                 <ng-container [matColumnDef]="'Effective Date'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Effective Date' | uppercase }}&nbsp;
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate | uppercase }}&nbsp;
                     <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -147,7 +148,7 @@
 
                 <ng-container [matColumnDef]="'Upload Information'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Upload Information' | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -171,7 +172,7 @@
 
                 <ng-container [matColumnDef]="'Created By'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Created By' | uppercase}}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase }}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div class="package-mat-created-by" title="{{element[displayedColumns[5]]}}">
@@ -182,7 +183,7 @@
 
                 <ng-container [matColumnDef]="'Action Taken By'">
                   <mat-header-cell *matHeaderCellDef>
-                    {{ 'Action Taken By' | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -208,7 +209,7 @@
 
 
           <h3 *ngIf="!dataSource[0]" class="p-1 px-5 package-no-record">
-            No records found
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate}}
           </h3>
 
 
@@ -217,7 +218,7 @@
 
 
             <div class="page-size-container">
-              <span class="page-size-title">Row per page</span>
+              <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ROW_PER_PAGE' | translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="package-page-per-row" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
@@ -225,9 +226,9 @@
             <!-- </div> -->
             <div class="row-sb p-3 mt-3 vcenter" *ngIf="selectedItems.length > 0">
               <button *ngIf="showMenuButtons" mat-raised-button class="package-approve-btn"
-                (click)="onApproveClicked(selectedItems)">APPROVE</button>
+                (click)="onApproveClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.APPROVE' | translate}}</button>
               <button mat-raised-button class="package-reject-btn"
-                (click)="onRejectClicked(selectedItems)">REJECT</button>
+                (click)="onRejectClicked(selectedItems)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.REJECT' | translate}}</button>
             </div>
             <div class="px-3" *ngIf="PAGES > 1">
               <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">

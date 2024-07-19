@@ -73,6 +73,12 @@ import { AddPopupComponent } from './components/shared-json-editor/add-popup/add
 import { Configuration, OtaTypeResourceService, ProtocolResourceService } from 'api-lib';
 import { DeviceManagementLibService } from './device-management-lib.service';
 import { FaultResolutionPopupComponent } from './components/fault-resolution-popup/fault-resolution-popup.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 @NgModule({
   declarations: [
     DeviceManagementLibComponent,
@@ -120,6 +126,13 @@ import { FaultResolutionPopupComponent } from './components/fault-resolution-pop
         emptyMessage: 'No data to display', // Message to show when array is presented, but contains no values
         totalMessage: 'total', // Footer total message
         selectedMessage: 'selected' // Footer selected message
+      }
+    }),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
       }
     }),
     CommonModule,

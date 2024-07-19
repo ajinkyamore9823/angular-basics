@@ -1,0 +1,22 @@
+<div class="dialog-container">
+    <div mat-dialog-content class="resolution-class">
+        <div class="popup-heading">
+            {{data?.isApprovalRequest ? "Approval Request":"Reject Campaign"}}
+        </div>
+        <div class="bottom-line"></div>
+        <div class="content-text">
+            <p *ngIf="data?.isApprovalRequest" class="popup-content">You are approving the
+                '{{data?.alert.displayMessage}}', Upon approval it
+                will be
+                added in Active Campaigns List.</p>
+            <p *ngIf="!data?.isApprovalRequest" class="popup-content">You are rejecting
+                '{{data?.alert.displayMessage}}', upon rejecting it will
+                be
+                removed from Alerts & Notifications.</p>
+        </div>
+    </div>
+    <div class="position">
+        <button class="kamp-secondary-button-with-border mr-15" [mat-dialog-close]="false">CANCEL</button>
+        <button class="kamp-primary-button" [mat-dialog-close]="true">YES</button>
+    </div>
+</div>

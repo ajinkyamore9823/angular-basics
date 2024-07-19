@@ -12,6 +12,7 @@ import * as moment_ from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 
 const moment = moment_;
 
@@ -44,6 +45,61 @@ declare let FullscreenControl;
   changeDetection: ChangeDetectionStrategy.Default
 })
 export class GeofenceCreateComponent implements OnInit, OnDestroy {
+
+  GEO_ASSET_MAP_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ASSET_MAP_FAILED';
+  GEO_ASSET_MAP_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ASSET_MAP_FAILED_DUE';
+  SELECT_DEVICE_TYPE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_DEVICE_TYPE';
+  SELECT_DEVICE_TYPE_FILTER = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_DEVICE_TYPE_FILTER';
+  DEVICES_LOAD_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_LOAD_FAILED';
+  DEVICES_LOAD_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_LOAD_FAILED_DUE';
+  VEHICLE_LOADING_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED';
+  VEHICLE_LOADING_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED_DUE';
+  INVALID_SEARCH = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.INVALID_SEARCH';
+  NO_SEARCH_FOUND = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NO_SEARCH_FOUND';
+  INVALID_GEOFENCE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.INVALID_GEOFENCE';
+  PLS_DRAW_SHAPE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PLS_DRAW_SHAPE';
+  GEO_NAME = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_NAME';
+  GEO_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_DESC';
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PLEASE_WAIT';
+  CREATING_NEW_GEO = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CREATING_NEW_GEO';
+  SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SUCCESS';
+  GEO_CREATED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_CREATED_SUCCESS';
+  GEO_CREATION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_CREATION_FAILED';
+  GEO_CREATION_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_CREATION_FAILED_DUE';
+  UPDATING_GEO_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.UPDATING_GEO_DETAILS';
+  GEO_UPDATED_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UPDATED_SUCCESS';
+  GEO_UPDATION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UPDATION_FAILED';
+  GEO_UPDATION_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_UPDATION_FAILED_DUE';
+  PLEASE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PLEASE';
+  SELECT_START_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_START_DATE';
+  DRAW_SHAPE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DRAW_SHAPE';
+  SELECT_CORRECT_SHAPE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_CORRECT_SHAPE';
+  SELECT_VIOLATION_REPORT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_VIOLATION_REPORT';
+  SELECT_ALERT_TYPE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ALERT_TYPE';
+  GEO_ID_MISSING_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ID_MISSING_DESC';
+  SELECT_ASSET_VEHICLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ASSET_VEHICLE';
+  INVALID_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.INVALID_DATE';
+  SELECT_VALID_END = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_VALID_END';
+  PAST_START_SELECTED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PAST_START_SELECTED';
+  PAST_END_SELECTED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PAST_END_SELECTED';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NOT_HAVE_PERMISSION';
+  FILL_MISSING_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS';
+  FILL_INFO_FOR_FORM = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR_FORM';
+  MAP_ASSET_TO_GEOFENCE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MAP_ASSET_TO_GEOFENCE';
+  ASSET_MAPPED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ASSET_MAPPED';
+  VEHICLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE';
+  CONFIRM_ASSET_RESET = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_RESET';
+  CONFIRM_ASSET_RESET_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_RESET_DESC';
+  DEVICE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE';
+  DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES';
+  DEVICE_GROUPS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICE_GROUPS';
+  CIRCLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CIRCLE';
+  RECTANGLE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RECTANGLE';
+  POLYGON = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.POLYGON';
+  CONFIRM_RESET = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET';
+  CONFIRM_RESET_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET_DESC';
+
   @ViewChild('stepper') private myStepper: MatStepper;
   @ViewChild('dgnShape') elShape: any;
   @ViewChild('dgnViolation') elViolation: any;
@@ -86,9 +142,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   secondFormGroup: UntypedFormGroup;
   thirdFormGroup: UntypedFormGroup;
   contentOptions = {
-    createBtn: 'Next',
-    cancleBtn: 'Cancel',
-    tab: ['Create GeoFence'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT',
+    cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL',
+    tab: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CREATE_GEOFENCE'],
     onCreateClicked: this.saveGeoFence.bind(this),
     onCancleClicked: this.cancelClicked.bind(this),
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG,UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
@@ -138,19 +194,19 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   selectedAlertTypeOption = this.alertTypeOptions[0].alertType;
   assetTypeOptions = [
     {
-      assetType: 'Vehicle'
+      assetType: this.VEHICLE
     },
     {
-      assetType: 'Device'
+      assetType: this.DEVICE
     }
   ];
   selectedAssetTypeOption: string;
   filterTypeOptions = [
     {
-      filterType: 'Devices'
+      filterType: this.DEVICES
     },
     {
-      filterType: 'Device Groups'
+      filterType: this.DEVICE_GROUPS
     },
     // {
     //   filterType: 'Assigned Drivers'
@@ -162,15 +218,15 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   deviceType: any = false;
   connectionStatusOptions = [
     {
-      key: 'Any Status',
+      key: 'COMMON.ANY_STATUS',
       value: ''
     },
     {
-      key: 'Connected',
+      key: 'COMMON.CONNECTED',
       value:'Connected'
     },
     {
-      key: 'Disconnected',
+      key: 'COMMON.DISCONNECTED',
       value:'Offline'
     },
   ];
@@ -189,21 +245,21 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   faultsList: any = [];
   faultCodeOptions = [
     {
-      type: 'Any Fault'
+      type: 'COMMON.ANY_FAULT'
     },
     {
-      type: 'Select Fault Code'
+      type: 'COMMON.SELECT_FAULT_CODE'
     },
     {
-      type: 'No Faults'
+      type: 'COMMON.NO_FAULTS'
     },
     {
-      type: 'Unfiltered'
+      type: 'COMMON.UNFILTERED'
     },
   ];
   operationalStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
       status: 'In Operation'
@@ -257,30 +313,30 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   ];
   selectOptions = [
     {
-      key: 'Select all shown on page'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE'
     },
     {
-      key: 'Select all devices'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES'
     },
     {
-      key: 'Clear page selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION'
     },
     {
-      key: 'Clear all selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION'
     }
   ];
   selectVehicleOptions = [
     {
-      key: 'Select all shown on page'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE'
     },
     {
-      key: 'Select all vehicles'
+      key: 'COMMON.SELECT_ALL_VEHICLES'
     },
     {
-      key: 'Clear page selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION'
     },
     {
-      key: 'Clear all selection'
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION'
     }
   ];
   vehicles: any = [];
@@ -307,49 +363,49 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   selectedVehicleView: any;
   vehicleSortOptions = [
     {
-      key: 'Sort by Ascending',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_ASCENDING',
       value: 'chassisNo'
     },
     {
-      key: 'Sort by Descending',
+      key: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_DESCENDING',
       value: 'chassisNo'
     }
   ];
   sortOptions = [
     {
-      key: 'Sort by Operational Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS',
       value: 'operationalStatus'
     },
     {
-      key: 'Sort by Fault Status',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS',
       value: 'faultStatus'
     },
     {
-      key: 'Sort by Agency Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAMESort by Agency Name',
       value: 'agencyName'
     },
     {
-      key: 'Sort by Operator Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME',
       value: 'operatorName'
     },
     {
-      key: 'Sort by Facility Name',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME',
       value: 'facilityName'
     },
     {
-      key: 'Sort by Bus ID',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID',
       value: 'vehicleId'
     },
     {
-      key: 'Sort by Device Position',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION',
       value: 'position'
     },
     {
-      key: 'Sort by Ascending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING',
       value: 'title'
     },
     {
-      key: 'Sort by Descending',
+      key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDINGSort by Descending',
       value: 'title'
     }
   ];
@@ -447,7 +503,8 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     public vehicleResourceService: VehicleResourceService,
     private geofenceConfigControllerService: GeofenceConfigControllerService,
     private geofenceAssetMappingControllerService: GeofenceAssetMappingControllerService,
-    private deviceTypeControllerService: DeviceTypeControllerService,) { 
+    private deviceTypeControllerService: DeviceTypeControllerService,
+    private translateService :TranslateService) { 
 
       this.firstFormGroup = this._formBuilder.group({
         geoFenceName: ['', Validators.required],
@@ -533,11 +590,14 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   getDeviceList() {
+    const updated_select_device_type = this.translateService.instant(this.SELECT_DEVICE_TYPE);
+    const updated_select_device_type_filter = this.translateService.instant(this.SELECT_DEVICE_TYPE_FILTER);
+
     if(!this.filterCriteriaForDevices.deviceTypeId) {
       this.elConnection.resetLabel();
       this.elFaultCode.resetLabel();
       this.elOperationalState.resetLabel();
-      this.intercom.showToaster('Please select Device Type', `Please select Device Type for filtering`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_select_device_type, updated_select_device_type_filter, TOASTER_TYPES.ERROR);
       return;
     }
     this.getFilterCriteriaDevices();
@@ -552,11 +612,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.resetPagination();
     }, (err) => {
       //Error Message
-      let title = 'Devices Loading Failed';
-      let desc = `Devices loading failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.DEVICES_LOAD_FAILED);
+      let desc = this.translateService.instant(this.DEVICES_LOAD_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
@@ -572,11 +633,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.resetPagination();
     }, (err) => {
     //Error Message
-    let title = 'Vehicles Loading Failed';
-      let desc = `Vehicles loading failed due to "${err?.error?.detail}"`;
+    let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.VEHICLE_LOADING_FAILED);
+      let desc = this.translateService.instant(this.VEHICLE_LOADING_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
@@ -649,7 +711,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     this.selectedConnectionStatusOption = '';
     this.clearAllSelectedDevices();
     this.clearAllSelectedVehicles();
-    if(this.selectedAssetTypeOption === 'Vehicle'){
+    if(this.selectedAssetTypeOption === this.VEHICLE){
       this.getVehicleList();
     }
   }
@@ -682,7 +744,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   afterSelectingConnectionStatus(event) {
     if(this.filterCriteriaForDevices.deviceTypeId) {
       this.selectedConnectionStatusOption = event.value;
-      if(event.key !== 'Any Status'){
+      if(event.key !== 'COMMON.ANY_STATUS'){
         this.filterCriteriaForDevices.selectedConnectionStatus =  event.value;
       }else{
         this.filterCriteriaForDevices.selectedConnectionStatus =  '';
@@ -712,7 +774,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     if(this.filterCriteriaForDevices.deviceTypeId) {
       this.selectedOperationalStatus = event.status;
       event.status = event.status.replace("Not In Operation", "Not in operation");
-      if(event.status !== 'Any Status'){
+      if(event.status !== 'COMMON.ANY_STATUS'){
         this.filterCriteriaForDevices.selectedOperationalStatus = event.status;
       }else{
         this.filterCriteriaForDevices.selectedOperationalStatus =  '';
@@ -756,7 +818,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
 
   afterResetAssetMapping() {
     this.elAssetType.resetLabel();
-    if(this.selectedAssetTypeOption == 'Device') {
+    if(this.selectedAssetTypeOption == this.DEVICE) {
       this.elFilter.resetLabel();
     }
     this.selectedAssetTypeOption = '';
@@ -788,11 +850,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   resetAssetMappingFilters() {
+    const updated_confirm_asset_reset = this.translateService.instant(this.CONFIRM_ASSET_RESET);
+    const updated_confirm_asset_reset_desc = this.translateService.instant(this.CONFIRM_ASSET_RESET_DESC);
+
     if(this.selectedAssetTypeOption) {
-      const title = 'Confirm Asset Mapping Reset';
-      const desc = 'Are you sure want to reset asset mapping details ?';
       const type = 'ASSET_MAPPING';
-      this.openConfirmationPopup(type, title, desc);
+      this.openConfirmationPopup(type, updated_confirm_asset_reset, updated_confirm_asset_reset_desc);
     }
   }
 
@@ -991,6 +1054,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
 
   /**Method to fetch map search data  */
   mapSearch() {
+    const updated_invalid_search = this.translateService.instant(this.INVALID_SEARCH);
+    const updated_no_search_found = this.translateService.instant(this.NO_SEARCH_FOUND);
+
     //Remove any previous results from the map.
     this.resetShapeDetails(true);
 
@@ -1048,7 +1114,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       } else {
         //Hide the loading icon.
         this.loadingIcon.nativeElement.style.display = 'none';
-        this.intercom.showToaster('Invalid Search', `No search result found for text - ${query}`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_invalid_search, `${updated_no_search_found} ${query}`, TOASTER_TYPES.ERROR);
       }
     })
   }
@@ -1206,10 +1272,13 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   setLocationDetails(location) {
+    const updated_invalid_geofence = this.translateService.instant(this.INVALID_GEOFENCE);
+    const updated_pls_draw_shape = this.translateService.instant(this.PLS_DRAW_SHAPE);
+
     if(location) {
       this.secondFormGroup.controls['location'].setValue(location ? location : '');
     } else {
-      this.intercom.showToaster('Invalid Geofence', `Please draw shape on the land.`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_geofence, updated_pls_draw_shape, TOASTER_TYPES.ERROR);
       this.resetShapeDetails();
     }
   }
@@ -1220,7 +1289,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
 
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
-    if(this.selectedAssetTypeOption === 'Device'){
+    if(this.selectedAssetTypeOption === this.DEVICE){
       if (text) {
         this.searchDevices = this.filteredDevices.filter((x: any) => x.serialNo.toLowerCase().includes(text));
         this.devices = PaginationComponent.processPages(this.searchDevices, 0, this.selectedPageSize)
@@ -1284,7 +1353,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   afterSortTypeSelected(event) {
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['operationalStatus', 'faultStatus', 'title'].includes(event.value)) {
       this.selectedDevicesView = this.selectedDevicesView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -1294,7 +1363,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   afterVehicleSortTypeSelected(event){
-    if (event.key === 'Sort by Descending') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
     } else if (['chassisNo'].includes(event.value)) {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
@@ -1327,21 +1396,27 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   resetMapSetting() {
+    const updated_confirm_reset = this.translateService.instant(this.CONFIRM_RESET);
+    const updated_confirm_reset_desc = this.translateService.instant(this.CONFIRM_RESET_DESC);
+
     if(this.fromDate || this.toDate || this.secondFormGroup.valid || this.selectedViolationTypeOption
       || this.selectedAlertTypeOption ) {
-        const title = 'Confirm Geofence Reset';
-        const desc = 'Are you sure want to reset geofence details ?';
         const type = 'GEOFENCE_DETAILS';
-        this.openConfirmationPopup(type, title, desc);
+        this.openConfirmationPopup(type, updated_confirm_reset, updated_confirm_reset_desc);
     }
   }
 
   geoFenceDetailsFormValidation() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_fill_info_for_form = this.translateService.instant(this.FILL_INFO_FOR_FORM);
+    const updated_geo_name = this.translateService.instant(this.GEO_NAME);
+    const updated_geo_desc = this.translateService.instant(this.GEO_DESC);
+
     if(!this.firstFormGroup.valid) {
       this.firstFormGroup.markAllAsTouched();
       const geoFenceName = this.firstFormGroup.controls['geoFenceName'].value;
-      const invalidField = !geoFenceName ? 'GeoFence Name' : 'GeoFence Description';
-      this.intercom.showToaster('Please fill missing details', `Please fill information for ${invalidField}`, TOASTER_TYPES.ERROR);
+      const invalidField = !geoFenceName ? updated_geo_name : updated_geo_desc;
+      this.intercom.showToaster(updated_fill_missing_details, `${updated_fill_info_for_form} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
       this.myStepper.next();
@@ -1364,44 +1439,59 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   saveGeoFenceConfigDetails(requestBody) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_creating_new_geo = this.translateService.instant(this.CREATING_NEW_GEO);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_created_success = this.translateService.instant(this.GEO_CREATED_SUCCESS);
+
     console.log('Selected Map Style:', requestBody);
-    this.intercom.showToaster('Please wait', `Creating new geofence !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_creating_new_geo, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
-      let successMessage = resp.message ? resp.message : 'GeoFence created successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.message ? resp.message : updated_geo_created_success;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       this.myStepper.next();
     }, (err) => {
-      let title = 'GeoFence Creation Failed';
-      let desc = `GeoFence creation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.GEO_CREATION_FAILED);
+      let desc = this.translateService.instant(this.GEO_CREATION_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
   }
 
   updateGeoFenceConfigDetails(requestBody) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_updating_geo_details = this.translateService.instant(this.UPDATING_GEO_DETAILS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_updated_success = this.translateService.instant(this.GEO_UPDATED_SUCCESS);
+
     console.log('Selected Map Style:1', requestBody);
-    this.intercom.showToaster('Please wait', `Updating geofence details !`, TOASTER_TYPES.LOADING, 20);
+    this.intercom.showToaster(updated_please_wait, updated_updating_geo_details, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.updateGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
-      let successMessage = resp.message ? resp.message : 'GeoFence updated successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.message ? resp.message : updated_geo_updated_success;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       this.router.navigate(['screens/trip-mgmt/vehicle-geofence']);
     }, (err) => {
-      let title = 'GeoFence Updation Failed';
-      let desc = `GeoFence updation failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.translateService.instant(this.GEO_UPDATION_FAILED);
+      let desc = this.translateService.instant(this.GEO_UPDATION_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
   }
 
   geoFenceMapSettingFormValidation() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_please = this.translateService.instant(this.PLEASE);
+
     const location = this.secondFormGroup.value.location;
 
     if(!this.secondFormGroup.valid 
@@ -1409,17 +1499,17 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       || !this.selectedAlertTypeOption) {
       let invalidField = '';
       if(!this.fromDate) {
-        invalidField = 'select Start Date';
+        invalidField = this.translateService.instant(this.SELECT_START_DATE);
       } else if(!this.selectedShapeOption || !location) {
-        invalidField = 'draw shape'
+        invalidField = this.translateService.instant(this.DRAW_SHAPE);
       } else if(this.selectedShapeOption !== this.mapShapeJSON.properties.subType) {
-        invalidField = 'select correct shape'
+        invalidField = this.translateService.instant(this.SELECT_CORRECT_SHAPE);
       } else if(!this.selectedViolationTypeOption) {
-        invalidField = 'select violation type'
+        invalidField = this.translateService.instant(this.SELECT_VIOLATION_REPORT);
       } else if(!this.selectedAlertTypeOption) {
-        invalidField = 'select alert type'
+        invalidField = this.translateService.instant(this.SELECT_ALERT_TYPE);
       }
-      this.intercom.showToaster('Please fill missing details', `Please ${invalidField}`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, `${updated_please} ${invalidField}`, TOASTER_TYPES.ERROR);
       return;
     } else {
       const startDate = moment(this.fromDate).format('YYYY-MM-DD HH:mm:ss');
@@ -1468,45 +1558,55 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   saveAssetMappingDetails(requestBody) {
-    this.intercom.showToaster('Please wait', `Mapping asset to geofence !`, TOASTER_TYPES.LOADING, 20);
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_map_asset_to_geofence = this.translateService.instant(this.MAP_ASSET_TO_GEOFENCE);
+    const updated_asset_mapped = this.translateService.instant(this.ASSET_MAPPED);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+
+    this.intercom.showToaster(updated_please_wait, updated_map_asset_to_geofence, TOASTER_TYPES.LOADING, 20);
     this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(requestBody).subscribe((resp) => {
-      let successMessage = resp.msg ? resp.msg : 'Assets are mapped to respective geofence. !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       this.router.navigate(['screens/trip-mgmt/vehicle-geofence']);
     }, (err) => {
-      let title = 'GeoFence asset mapping failed';
-      let desc = `GeoFence asset mapping failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+        let title = this.translateService.instant(this.GEO_ASSET_MAP_FAILED);
+        let desc = this.translateService.instant(this.GEO_ASSET_MAP_FAILED_DUE, { errorDetail });
       if(err.status === 403){
-        title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        title = this.translateService.instant(this.ACCESS_DENIED);
+        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
   }
 
   geoFenceAssetMappingValidation() {
+    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_geo_id_missing_desc = this.translateService.instant(this.GEO_ID_MISSING_DESC);
+    const updated_select_asset_vehicle = this.translateService.instant(this.SELECT_ASSET_VEHICLE);
+
     if(!this.geoFenceId) {
-      this.intercom.showToaster('Please fill missing details', `GeoFence Id missing ! Please submit GeoFence details and map setting first.`, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, updated_geo_id_missing_desc, TOASTER_TYPES.ERROR);
       return;
-    } else if(this.selectedFilterTypeOption == 'Devices' && this.selectedDevices.length === 0) {
-      this.intercom.showToaster('Please fill missing details', `Please select asset - Vehicle OR Device for geoFence`, TOASTER_TYPES.ERROR);
+    } else if(this.selectedFilterTypeOption == this.DEVICES && this.selectedDevices.length === 0) {
+      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset_vehicle, TOASTER_TYPES.ERROR);
       return;
-    } else if(this.selectedAssetTypeOption == 'Vehicle' && this.selectedVehicles.length === 0) {
-      this.intercom.showToaster('Please fill missing details', `Please select asset - Vehicle OR Device for geoFence`, TOASTER_TYPES.ERROR);
+    } else if(this.selectedAssetTypeOption == this.VEHICLE && this.selectedVehicles.length === 0) {
+      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset_vehicle, TOASTER_TYPES.ERROR);
       return;
     } else {
       let requestJSON = {
         assetTypeName: this.selectedAssetTypeOption.toUpperCase(),
         geofenceId: this.geoFenceId
       };
-      if(this.selectedFilterTypeOption == 'Devices') {
+      if(this.selectedFilterTypeOption == this.DEVICES) {
         let deviceIds = this.selectedDevices.map(device => device.deviceId);
         //Remove duplicate device Ids
         deviceIds = deviceIds.filter((item, index) => deviceIds.indexOf(item) === index);
         requestJSON['assetIds'] = deviceIds;
         requestJSON['deviceTypeId'] = parseInt(this.filterCriteriaForDevices.deviceTypeId);
       }
-      if(this.selectedAssetTypeOption == 'Vehicle') {
+      if(this.selectedAssetTypeOption == this.VEHICLE) {
         let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
         requestJSON['assetIds'] = vehicleIds;
       }
@@ -1533,28 +1633,28 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   selectedViewOptions(event, option) {
-    if (option.key === 'Select all shown on page') {
+    if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Select all devices') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES') {
       this.filteredDevices.forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Clear page selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION') {
       this.devices[this.CURR_PAGE - 1].forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
         }
         x.isChecked = false;
       });
-    } else if (option.key === 'Clear all selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION') {
       this.filteredDevices.forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectDevice(x);
@@ -1566,28 +1666,28 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   selectedVehicleViewOptions(event, option) {
-    if (option.key === 'Select all shown on page') {
+    if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE') {
       this.vehicles[this.CURR_PAGE - 1].forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectVehicle(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Select all vehicles') {
+    } else if (option.key === 'COMMON.SELECT_ALL_VEHICLES') {
       this.filteredVehicles.forEach((x: any) => {
         if (!x.isChecked) {
           this.onSelectVehicle(x);
         }
         x.isChecked = true;
       });
-    } else if (option.key === 'Clear page selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION') {
       this.vehicles[this.CURR_PAGE - 1].forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectVehicle(x);
         }
         x.isChecked = false;
       });
-    } else if (option.key === 'Clear all selection') {
+    } else if (option.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION') {
       this.filteredVehicles.forEach((x: any) => {
         if (x.isChecked) {
           this.onSelectVehicle(x);
@@ -1631,8 +1731,11 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   checkDateRange(){
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_select_valid_end = this.translateService.instant(this.SELECT_VALID_END);
+
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
-      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_select_valid_end, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;     
@@ -1647,9 +1750,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   afterDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_start_selected = this.translateService.instant(this.PAST_START_SELECTED);
+
     this.fromDate = date;
     if(this.fromDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date/Time Selected!\n Please select a valid start date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_start_selected, TOASTER_TYPES.ERROR);
       this.fromDate = null;
       this.fromDateTimeEl.clearDateTime();
       return;  
@@ -1663,9 +1769,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   afterToDateSelected(date) {
+    const updated_invalid_date = this.translateService.instant(this.INVALID_DATE);
+    const updated_past_end_selected = this.translateService.instant(this.PAST_END_SELECTED);
+
     this.toDate = date;
     if(this.toDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date/Time Selected!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_end_selected, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;  
@@ -1680,10 +1789,10 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.contentOptions.createBtn = 'Next';
     }
     if(event.selectedIndex == 1) {
-      this.contentOptions.cancleBtn = 'Back';
-      this.contentOptions.createBtn = this.editPageOpen ? 'Submit' : 'Next';
+      this.contentOptions.cancleBtn = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.BACK';
+      this.contentOptions.createBtn = this.editPageOpen ? 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SUBMIT' : 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT';
     } else {
-      this.contentOptions.cancleBtn = 'Cancel';
+      this.contentOptions.cancleBtn = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL';
     }
   }
   
@@ -1753,19 +1862,19 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
           `{\"connection_state\":\"${this.filterCriteriaForDevices.selectedConnectionStatus}\"}`
         )   
       }
-      if(this.faultSelectionType === 'Select Fault Code'){
+      if(this.faultSelectionType === 'COMMON.SELECT_FAULT_CODE'){
         if(this.filterCriteriaForDevices.selectedFaultsStatus) {
           queryParms.push(
             `{\"reason_code\":{\"$in\":${this.filterCriteriaForDevices.selectedFaultsStatus}}}`
           )  
         } 
       }
-      if(this.faultSelectionType === 'No Faults'){
+      if(this.faultSelectionType === 'COMMON.NO_FAULTS'){
         queryParms.push(
           `{\"fault_status\":\"None\"}`
         )   
       }
-      if(this.faultSelectionType === 'Any Fault'){
+      if(this.faultSelectionType === 'COMMON.ANY_FAULT'){
         queryParms.push(
           `{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`
         )   
@@ -1810,23 +1919,23 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     previousSortKey = [...this.sortType]
     this.sortType = [];
     // const isSortViewClicked = true;
-    if (event.key === 'Sort by Operational Status') {
+    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS') {
       this.sortType.push('operational_status:asc');
-    } else if (event.key === 'Sort by Fault Status') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS') {
       this.sortType.push('fault_status:asc');
-    } else if (event.key === 'Sort by Ascending') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
       this.sortType.push('title:asc');
-    } else if (event.key === 'Sort by Descending') {
+    } else if (event.key === 'Sort by DescendingDEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
       this.sortType.push('title:desc');
-    } else if (event.key === 'Sort by Agency Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME') {
       this.sortType.push('agency_name:asc');
-    } else if (event.key === 'Sort by Operator Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME') {
       this.sortType.push('operator_name:asc');
-    } else if (event.key === 'Sort by Facility Name') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME') {
       this.sortType.push('facility_name:asc');
-    } else if (event.key === 'Sort by Bus ID') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID') {
       this.sortType.push('vehicle_id:asc');
-    } else if (event.key === 'Sort by Device Position') {
+    } else if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION') {
       this.sortType.push('position:asc');
     } else if (event.key === 'Sort by Station Name') {
       this.sortType.push('station_name:asc');
@@ -1837,7 +1946,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     } else if (event.key === 'Sort by Gate Array') {
       this.sortType.push('array_name:asc');
     }
-    if(event.key !== 'Sort by Ascending' && event.key !== 'Sort by Descending'){
+    if(event.key !== 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING' && event.key !== 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING'){
       if (this.sortType.length > 0 && previousSortKey[0] === this.sortType[0]) {
         this.sortType[0] = this.sortType[0].replace(":asc", ":desc");
       }
@@ -1852,7 +1961,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
 
   showSelectAssetTypeMessage(){
     let show = true;
-    if(this.selectedAssetTypeOption === 'Device'){
+    if(this.selectedAssetTypeOption === this.DEVICE){
       if(this.selectedDeviceTypeOption){
         show = false;
       }
@@ -1860,7 +1969,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         show = false;
       }
     }
-    if(this.selectedAssetTypeOption === 'Vehicle'){
+    if(this.selectedAssetTypeOption === this.VEHICLE){
       show = false;
     }
     return show;
@@ -1872,7 +1981,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   resetPagination() {
-    if(this.selectedAssetTypeOption === 'Vehicle') {
+    if(this.selectedAssetTypeOption === this.VEHICLE) {
       this.vehicles = PaginationComponent.processPages(this.filteredVehicles, this.PAGES, this.selectedPageSize)
       this.PAGES = this.vehicles.length;
     } else {
@@ -1888,7 +1997,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   pageSizeOptionsSelection(){
     this.pageSizeOptions = [];
     let count = 0;
-    if(this.selectedAssetTypeOption === 'Device' ){
+    if(this.selectedAssetTypeOption === this.DEVICE ){
     count = this.filteredDevices.length;
     } else {
     count = this.filteredVehicles.length;

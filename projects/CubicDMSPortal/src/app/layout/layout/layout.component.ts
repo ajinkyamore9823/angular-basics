@@ -102,7 +102,9 @@ export class LayoutComponent implements OnInit {
     this.authService.signOut().then((success) => {
       this.router.navigate(['auth/login']);
     }, (error) => {
-      this.router.navigate(['auth/login']);
+      this.router.navigate(['auth/login']).then(() => {
+        window.location.reload();
+      });
     });
   }
 

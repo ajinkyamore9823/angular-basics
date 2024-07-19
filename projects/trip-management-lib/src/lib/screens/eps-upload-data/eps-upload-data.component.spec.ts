@@ -7,6 +7,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 class MockRouter {}
 
@@ -17,9 +18,9 @@ describe('EpsUploadDataComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ EpsUploadDataComponent ],
-      imports: [RouterTestingModule,MatDialogModule,HttpClientModule,ReactiveFormsModule],
+      imports: [RouterTestingModule,MatDialogModule,HttpClientModule,ReactiveFormsModule,TranslateModule.forRoot()],
       providers: [
-        MatSnackBar 
+        MatSnackBar ,TranslateService
       ]
     })
     .compileComponents();

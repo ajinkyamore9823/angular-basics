@@ -18,6 +18,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
 import { Subscription, of } from 'rxjs';
 import * as service from 'azure-maps-rest';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
@@ -93,7 +94,7 @@ describe('NewPackagesScreenComponent', () => {
       updatePackageDataUsingPUT: arg => ({ subscribe: f => f({}) })
     });
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule , MatDialogModule],
+      imports: [HttpClientTestingModule , MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewPackagesScreenComponent],
       providers: [{ provide: MatDialogRef, useFactory: matDialogRefStub },MatSnackBarModule,

@@ -6,6 +6,7 @@ import { IntercomService } from '../services/intercom.service';
 import * as Atlas from 'azure-maps-control';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'listing-sidebar',
   templateUrl: './listing-sidebar.component.html',
@@ -14,24 +15,24 @@ import { Subscription } from 'rxjs';
 export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   conectionStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: "Connected"
+      status: 'COMMON.CONNECTED'
     },
     {
-      status: "Disconnected"
+      status: 'COMMON.DISCONNECTED'
     }
   ];
   operationalStatuses = [
     {
-      status: 'Any Status'
+      status: 'COMMON.ANY_STATUS'
     },
     {
-      status: 'In Operation'
+      status: 'COMMON.IN_OPERATION'
     },
     {
-      status: 'Not In Operation'
+      status: 'COMMON.NOT_IN_OPERATION'
     }
   ]
   faults = [
@@ -48,22 +49,22 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   faultsList: [];
   faultSelectionArr = [
     {
-      type: 'Any Fault'
+      type: 'COMMON.ANY_FAULT'
     },
     // {
     //   type: 'Specific Fault Code'
     // },
     {
-      type: 'Select Fault Code'
+      type: 'COMMON.SELECT_FAULT_CODE'
     },
     {
-      type: 'No Faults'
+      type: 'COMMON.NO_FAULTS'
     },
     {
-      type: 'Unfiltered'
+      type: 'COMMON.UNFILTERED'
     }];
 
-  faultSelectionType = 'Unfiltered';
+  faultSelectionType = 'COMMON.UNFILTERED';
 
   @ViewChild('lsDeviceType') elDeviceType: any;
   @ViewChild('lsConnectionState') elConnectionState: any
@@ -81,7 +82,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   arrayPositions = [];
   selectedArrayPosition: any;
   isdisabled:boolean=true
-  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService,) { }
+  constructor(private deviceTypeControllerService: DeviceTypeControllerService, private intercom: IntercomService, private deviceController: DeviceControllerService, private deviceGroupControllerService: DeviceGroupControllerService,public translateService: TranslateService) { }
 
   sideListOptions = {
     sortKeys: ['groupName', 'deviceCount'],
@@ -136,7 +137,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   selectedModule;
   selectedCustomer: any;
   selectedUser: any;
-  selectedDevice = 'Devices';
+  selectedDevice = 'COMMON.DEVICE';
   sItem = {
     'user-mgmt': 'selectedUser',
     'role-mgmt': 'selectedRole',
@@ -148,10 +149,10 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   @Output() viewDevicesSelect = new EventEmitter<any>();
   deviceOptions = [
     {
-      device: "Devices"
+      device: "COMMON.DEVICE"
     },
     {
-      device: "Device Groups"
+      device: "COMMON.DEVICE_GROUPS"
     }
   ];
 
@@ -177,9 +178,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     selectedGateArray: "",
     selectedArrayPosition: ""
   };
-  selectedConnectionStatus = 'Any Status';
+  selectedConnectionStatus = 'COMMON.ANY_STATUS';
   selectedFaultsStatus: any;
-  selectedOperationalStatus = 'Any Status';
+  selectedOperationalStatus = 'COMMON.ANY_STATUS';
   sortType = [];
   selectedBusIds = [];
   agencies = []
@@ -313,7 +314,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
   onSideSelectItem(item) {
     this.selectedDeviceGroup = item;
-    if (this.selectedDevice === 'Device Groups') {
+    if (this.selectedDevice === 'COMMON.DEVICE_GROUPS') {
       // console.log('selected device group', item);
       this.getDeviceByGroupId(item.deviceGroupId);
     } else {
@@ -383,9 +384,9 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
         }
         if (this.listOptions.sortLabels[this.sortIndex] == 'Connection State') {
           if (this.sortOrder === true) {
-            sortOrder = ['Offline', 'Connected'];
+            sortOrder = ['Offline', 'COMMON.CONNECTED'];
           } else {
-            sortOrder = ['Connected', 'Offline'];
+            sortOrder = ['COMMON.CONNECTED', 'Offline'];
           }
           for (let i = 0; i < sortOrder.length; i++)
             ordering[sortOrder[i]] = i;
@@ -525,7 +526,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
   afterSelectingDevice(event) {
     this.selectedDevice = event.device;
-    if (event.device !== 'Device Groups') {
+    if (event.device !== 'COMMON.DEVICE_GROUPS') {
       this.selectedDeviceOption = event.device;
       this.filterCriteria = {
         deviceTypeId: "",
@@ -573,10 +574,15 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
 
   afterSelectingConnection(event) {
+    
     this.currentSelectedFilter = '';
+    const updatedEventStatus = this.translateService.instant(event.status);
+    let connectedStatus = this.translateService.instant('COMMON.CONNECTED');
     this.selectedConnectionStatus = event.status;
-    if (event.status === "Disconnected") {
+    if (event.status === "COMMON.DISCONNECTED") {
       this.filterCriteria.selectedConnectionStatus = 'Offline';
+    } else if (connectedStatus === updatedEventStatus) {
+      this.filterCriteria.selectedConnectionStatus = 'Connected';
     } else {
       this.filterCriteria.selectedConnectionStatus = event.status;
     }
@@ -586,7 +592,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   afterFaultSelection(event) {
     this.currentSelectedFilter = '';
     this.faultSelectionType = event.type;
-    if (this.faultSelectionType === "Select Fault Code") {
+    if (this.faultSelectionType === "COMMON.SELECT_FAULT_CODE") {
       this.getActiveFaults();
     } else {
       this.filterCriteria.selectedFaultsStatus = event.type;
@@ -604,9 +610,20 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
   afterSelectingOperationalStatus(event) {
     this.currentSelectedFilter = '';
-    event.status = event.status.replace("Not In Operation", "Not in operation");
-    this.filterCriteria.selectedOperationalStatus = event.status;
-    this.selectedOperationalStatus = event.status;
+
+    let updatedStatus = this.translateService.instant(event.status);
+    let notInOperation = this.translateService.instant('COMMON.NOT_IN_OPERATION');
+    let InOperation = this.translateService.instant('COMMON.IN_OPERATION');
+    let anyStatus = this.translateService.instant('COMMON.ANY_STATUS');
+    if (updatedStatus === notInOperation) {
+      updatedStatus = 'Not in operation';
+    } else if (updatedStatus === InOperation) {
+      updatedStatus = 'In Operation';
+    } else if (updatedStatus === anyStatus) {
+      updatedStatus = 'Any Status';
+    }
+    this.filterCriteria.selectedOperationalStatus = updatedStatus;
+    this.selectedOperationalStatus = updatedStatus;
     this.searchDevices();
   }
 
@@ -645,7 +662,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     this.filterCriteria.selectedConnectionStatus = "";
     this.filterCriteria.selectedFaultsStatus = "";
     this.filterCriteria.selectedOperationalStatus = "";
-    this.faultSelectionType = 'Unfiltered';
+    this.faultSelectionType = 'COMMON.UNFILTERED';
     this.faultsList = [];
     this.selectedFaultsStatus = undefined;
     this.selectedConnectionStatus
@@ -1090,6 +1107,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   searchDevices() {
+    console.log('search devices');
+    
     var filter: any
     let selectedFaultsStatus = `{\"reason_code\":{\"$in\":${this.filterCriteria.selectedFaultsStatus}}}`;
     let selectedOperationalStatus = `{\"operational_status\":\"${this.filterCriteria.selectedOperationalStatus}\"}`;
@@ -1109,19 +1128,19 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
     for (const property in this.filterCriteria) {
       if (typeof (this.filterCriteria[property]) !== 'object' && this.filterCriteria[property] !== '') {
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Select Fault Code") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.SELECT_FAULT_CODE") {
           queryArr.push(selectedFaultsStatus)
         }
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "No Faults") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.NO_FAULTS") {
           queryArr.push(`{\"fault_status\":\"None\"}`)
         }
-        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "Any Fault") {
+        if (property === 'selectedFaultsStatus' && this.faultSelectionType == "COMMON.ANY_FAULT") {
           queryArr.push(`{\"fault_status\":{\"$in\":[\"Out of Service\",\"degraded\"]}}`)
         }
-        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'Any Status') {
+        if (property === 'selectedOperationalStatus' && this.selectedOperationalStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedOperationalStatus)
         }
-        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'Any Status') {
+        if (property === 'selectedConnectionStatus' && this.selectedConnectionStatus !== 'COMMON.ANY_STATUS') {
           queryArr.push(selectedConnectionStatus)
         }
         if (property === 'deviceTypeId') {
@@ -1285,7 +1304,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
 
   changeRadioButton(val, type) {
     if (type === 'selectedConnectionStatus') {
-      if (val === "Disconnected") {
+      if (val === "COMMON.DISCONNECTED") {
         this.filterCriteria.selectedConnectionStatus = 'Offline';
       } else {
         this.filterCriteria.selectedConnectionStatus = val;
@@ -1347,7 +1366,7 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
     if (item.deviceId === this.selectedItem['deviceId']) {
       return 'selected-card'
     } else {
-      return item.connectionState === 'Connected' ? 'connected-card' : 'offline-card';
+      return item.connectionState === 'COMMON.CONNECTED' ? 'connected-card' : 'offline-card';
     }
 
   }

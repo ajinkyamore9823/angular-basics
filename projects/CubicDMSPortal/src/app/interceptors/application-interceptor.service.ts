@@ -5,7 +5,7 @@ import { map, mergeMap, catchError, timeout } from 'rxjs/operators';
 import { CognitoUserSession } from 'amazon-cognito-identity-js';
 import Auth from '@aws-amplify/auth';
 import { environment } from '../../environments/environment';
-import { ErrorHandlingService, ErrorType, LocalStorageService } from 'common-lib';
+import { ErrorHandlingService, ErrorType, LocalStorageService, IntercomService } from 'common-lib';
 import { AuthenticationService } from 'authentication-lib';
 import { Router } from '@angular/router';
 
@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
 export class ApplicationInterceptor implements HttpInterceptor {
 
   constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
-    private router: Router, private localStorageService: LocalStorageService) { }
+    private router: Router, private localStorageService: LocalStorageService, private intercom: IntercomService) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -24,9 +24,10 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const verifyOtpUrlPart = 'profile/verify-otp';
     const updatePasswordUrlPart = 'profile/update-password';
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
+    const fileUploadToAWSUrlPart = 'kamp-ota-bucket';
     const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
-    const fileUploadPart = 'amazonaws.com';
-
+    const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
+    const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -36,17 +37,27 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.errorHandlingService.goToErrorPage(ErrorType.UNABLE_TO_CONNECT);
       return throwError(new HttpErrorResponse({ error: 'Internet is required.', status: 523 }));
     } else {
+
+      let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
+
+      if (userSelectedLanguage === null || userSelectedLanguage === undefined) {
+        userSelectedLanguage = [];
+        userSelectedLanguage['code'] = 'en';
+      }
+
+
       const request = req.clone({
         headers: req.headers. /*  append('Content-Type', 'application/json').*/
           append('Cache-control', 'no-cache').
           append('Cache-control', 'no-store').
           append('Expires', '0').
           append('Pragma', 'no-cache').
+          append('Accept-Language', userSelectedLanguage.code).
           delete('Authorization')
       });
       // set authorization (id-token) in header only for urls pointing to aws domain.
       // if (req.url.includes(environment.baseUrl) && !req.url.includes(loginUrlPart) && !req.url.includes(forgetUrlPart)) {
-      if (!req.url.includes(fileUploadPart) && !req.url.includes(deviceEventDataAzureUrlPart) &&!req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
+      if (!req.url.includes(fileUploadToEVRangePredictionPart) && !req.url.includes(fileUploadToLiIonBatteryPart) && !req.url.includes(deviceEventDataAzureUrlPart) && !req.url.includes(fileUploadToAzureUrlPart) && !req.url.includes(fileUploadToAWSUrlPart) && !req.url.includes(loginUrlPart) && !req.url.includes(verifyOtpUrlPart) && !req.url.includes(forgetUrlPart) && !req.url.includes(updatePasswordUrlPart)) {
         
         const accessToken = this.authService.authTokens.accessToken;
         return next.handle(request.clone(

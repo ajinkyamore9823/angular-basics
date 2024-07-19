@@ -1,4 +1,4 @@
-<base-layout pageTitle="Software Management" breadcrumb="Software Management > Create Bundled Package">
+<base-layout pageTitle="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}}" breadcrumb="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFTWARE_MANAGEMENT' | translate}} > {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE_BUNDLED_PACKAGE' | translate}}">
   <div class="container-fluid px-5">
     <div class="binary-screen-page">
       <div class="tab-div">
@@ -32,14 +32,14 @@
                     <div class="binary-left-data">
                       <div class="form-group form-flat display-inline-block rm-100-px">
                         <div class="w-100">
-                          <label for="first_name" class="padding-b-9px">Package name
+                          <label for="first_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_NAME'| translate}}
                             <span class="color-red">*</span>
                           </label>
-                          <input class="input-field" placeholder="Enter Package Name" formControlName="swName"
+                          <input class="input-field" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_PACKAGE_NAME' | translate}}" formControlName="swName"
                             name="swName" id="first_name" class="form-control" type="text" autocomplete="off">
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('swName')).hasError">
-                            Package name is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_NAME_IS_REQUIRED'| translate}}
                           </small>
                         </div>
                       </div>
@@ -47,20 +47,20 @@
 
                       <div class="form-group form-flat display-inline-block rm-100-px">
                         <div class="w-100 pt-10-px">
-                          <label for="last_name" class="padding-b-9px">Package description <span class="color-red">*</span></label>
-                          <textarea placeholder="Enter Package Description" name="decs" id="desc" formControlName="description"
+                          <label for="last_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_DESCRIPTION'| translate}} <span class="color-red">*</span></label>
+                          <textarea placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_PACKAGE_DESCRIPTION' | translate}}" name="decs" id="desc" formControlName="description"
                             class="form-control binary-textarea" type="text" autocomplete="off">       
                           </textarea>
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('description')).hasError">
-                            Package description is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_DESCRIPTION_IS_REQUIRED'| translate}}
                           </small>
                         </div>
                       </div>
 
                       <div class="form-group form-flat display-inline-block rm-100-px">
                         <div class="w-100 pt-12-px">
-                          <label for="last_name" class="padding-b-9px w-200px">Target Device Types <span
+                          <label for="last_name" class="padding-b-9px w-200px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.TARGET_DEVICE_TYPES'| translate}} <span
                               class="color-red">*</span></label>
                           <div class="w-400px">
                             <app-dropdown [key]="'deviceOptions'" [value]="selectedDeviceTypeOption"
@@ -70,7 +70,7 @@
                           </div>
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="binaryFileFormSubmit && !selectedDeviceTypeOption">
-                            Device type is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DEVICE_TYPE_IS_REQUIRED'| translate}}
                           </small>
                         </div>
                       </div>
@@ -78,19 +78,19 @@
                       <div class="form-group form-flat display-inline-block rm-120-px">
                         <div class="w-100 pt-10-px">
                           <label for="first_name" class="padding-b-9px">
-                            Effective Date <span class="color-red">*</span>
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.EFFECTIVE_DATE'| translate}} <span class="color-red">*</span>
                           </label>
                           <div class="input-group calender-e-date-div" (click)="showCalender()">
                             <div>
                               <span *ngIf="selectedDate" class="calender-date-format-span">{{
                                 selectedDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-                              <span *ngIf="!selectedDate" class="calender-date-format-span-2">Add
-                                Effective Date</span>
+                              <span *ngIf="!selectedDate" class="calender-date-format-span-2">
+                                {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ADD_EFFECTIVE_DATE'| translate}}</span>
                             </div>
                             <img src="assets/img/calender.svg" alt="">
                           </div>
                           &nbsp;<small class="form-text text-danger" *ngIf="binaryFileFormSubmit && !selectedDate">
-                            Date is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DATE_IS_REQUIRED'| translate}}
                           </small>
                           <calender #fromDateTime [(show)]="showC" (afterDateSelected)="afterDateSelected($event)"
                             [isCompValid]="isCompValid" description="Please select date and time" class="cal-block">
@@ -109,7 +109,7 @@
                     <div class="right-data-div">
                       <div class="form-group form-flat display-inline-block rm-70-px">
                         <div class="w-100">
-                          <label for="last_name" class="padding-b-9px">Package Version <span
+                          <label for="last_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSION'| translate}} <span
                               class="color-red">*</span></label>
                           <div class="w-400px">
                             <app-select-search [key]="'name'" class="w-240px" [value]="selectedPackageVersion"
@@ -120,17 +120,18 @@
                           </div>
                           &nbsp;
                           <small class="form-text text-danger" *ngIf="binaryFileFormSubmit && !selectedPackageVersion">
-                            Package version is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSION_IS_REQUIRED'| translate}}
                           </small>
-                          <a (click)="onPackageClicked()" class="add-new-page-a"> add new package
-                            version </a>
+                          <a (click)="onPackageClicked()" class="add-new-page-a"> 
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ADD_NEW_PACKAGE_VERSION'| translate}}
+                          </a>
                         </div>
                       </div>
 
                       <!-- Below the Right Column -->
                       <div class="form-group form-flat display-inline-block rm-70-px">
                         <div class="w-100 pt-10-px ml-auto">
-                          <label for="last_name" class="padding-b-9px">Binary File <span
+                          <label for="last_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.BINARY_FILE'| translate}} <span
                               class="color-red">*</span></label>
                           <div class="w-400px">
                             <app-select-search [key]="'binaryFileName'" class="w-240px"
@@ -142,16 +143,17 @@
                           &nbsp;
                           <small class="form-text text-danger"
                             *ngIf="binaryFileFormSubmit && !selectedBinaryFileOption">
-                            Binary file is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.BINARY_FILE_REQUIRED'| translate}}
                           </small>
-                          <a (click)="onBinaryClicked()" class="add-new-page-a"> upload new binary file
+                          <a (click)="onBinaryClicked()" class="add-new-page-a"> 
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.UPLOAD_NEW_BINARY_FILE'| translate}}
                           </a>
                         </div>
                       </div>
 
                       <div class="form-group form-flat display-inline-block rm-70-px">
                         <div class="w-100 pt-10-px">
-                          <label for="last_name" class="padding-b-9px">Digest Data <span
+                          <label for="last_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DIGEST_DATA'| translate}} <span
                               class="color-red">*</span></label>
                           <div class="w-400px">
                             <app-dropdown [key]="'key'" class="w-240px" [value]="selectedDigestData"
@@ -160,14 +162,14 @@
                           </div>
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="binaryFileFormSubmit && !selectedDigestData">
-                            Digest data is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DIGEST_DATA_IS_REQUIRED'| translate}}
                           </small>
                         </div>
                       </div>
 
                       <div class="form-group form-flat display-inline-block rm-70-px">
                         <div class="w-100 pt-10-px">
-                          <label for="last_name" class="padding-b-9px">Digest Method <span
+                          <label for="last_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DIGEST_METHOD'| translate}} <span
                               class="color-red">*</span></label>
                           <div class="w-400px">
                             <app-dropdown [key]="'key'" class="w-240px" [value]="selectedDigestMethod"
@@ -176,21 +178,21 @@
                           </div>
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="binaryFileFormSubmit && !selectedDigestMethod">
-                            Digest method is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DIGEST_METHOD_IS_REQUIRED'| translate}}
                           </small>
                         </div>
                       </div>
 
                       <div class="form-group form-flat display-inline-block rm-70-px">
                         <div class="w-100 pt-10-px">
-                          <label for="second_name" class="padding-b-9px">Estimate Time (in Minutes) <span
+                          <label for="second_name" class="padding-b-9px">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ESTIMATED_TIME_IN_MINUTES'| translate}} <span
                               class="color-red">*</span></label>
-                          <input placeholder="Enter Estimate Time:" formControlName="esTime" name="esTime"
+                          <input placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_ESTIMATE_TIME' | translate}}:" formControlName="esTime" name="esTime"
                             id="second_name" class="form-control" type="text" autocomplete="off"
                             (keypress)="($event.charCode >= 48 && $event.charCode < 58)">
                           &nbsp;<small class="form-text text-danger"
                             *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('esTime')).hasError">
-                            Estimate Time is required
+                            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ESTIMATED_TIME_IS_REQUIERD'| translate}}
                           </small>
                         </div>
                       </div>

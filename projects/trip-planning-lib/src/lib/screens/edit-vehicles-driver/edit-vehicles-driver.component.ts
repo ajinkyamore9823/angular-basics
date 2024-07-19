@@ -9,6 +9,7 @@ import { TripSuccessPopupComponent } from '../../components/trip-success-popup/t
 import { MatDialog } from '@angular/material/dialog';
 import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { Subscription } from "rxjs";
+import { TranslateService } from '@ngx-translate/core';
 
 const moment = moment_;
 
@@ -19,12 +20,20 @@ const moment = moment_;
 })
 export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
 
+  VEHICLE_EDIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_EDIT';
+  MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
+  REG_NUMBER = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REG_NUMBER';
+  VIN = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VIN';
+  DRIVER_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME';
+  ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ERROR_TITLE';
+  DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+
   public isFilterParamsOpen: boolean[] = new Array().fill(false);
 
   public mainContentOptions = {
-    tabs: ['Vehicles & Drivers: Edit Route']
+    tabs: [this.VEHICLE_EDIT]
   };
-  public activeSlide = 'Vehicles & Drivers: Edit Route';
+  public activeSlide = this.VEHICLE_EDIT;
   public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Vehicles & Drivers';
 
   selectedStep = 0;
@@ -107,6 +116,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     private driverScoreControllerService: DriverScoreControllerService,
     private changeDetectorRef: ChangeDetectorRef,
     private router: ActivatedRoute,
+    private translateService: TranslateService
   ) {
     this.router.queryParams.subscribe(params => {
       if (params) {
@@ -327,9 +337,11 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   */
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
-        const errorMessage = 'Error !';
-        const desc = error.error.detail;
-        this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        this.translateService.get('ERROR').subscribe((translatedError: string) => {
+          const errorMessage = translatedError;
+          const desc = error.error.detail;
+          this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+        });
       }
     });
 
@@ -506,6 +518,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   }
 
   onDriverSelect(event, row) {
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_driver_already_assigned =  this.translateService.instant(this.DRIVER_ALREADY_ASSIGNED);
+
     const selectedDriverId = event.value.driverId;
   
     const isDriverAlreadyAssigned = this.selectedVinsAndDriver.some(
@@ -513,9 +528,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     );
   
     if (isDriverAlreadyAssigned) {
-      const errorMessage = 'Error!';
-      const desc = 'This driver is already assigned to another vehicle in this trip.';
-      this.intercom.showToaster(errorMessage, desc, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_error, updated_driver_already_assigned, TOASTER_TYPES.ERROR);
     } else {
       let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
       this.selectedVinsAndDriver[index].driverId = selectedDriverId;

@@ -3,6 +3,11 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -29,12 +34,17 @@ export class RootCertificateComponent implements OnInit {
   selectedStateCode: any;
   public selectedCustomerId;
   public selectedCustomerSubscription: Subscription;
-
+  showIcon: boolean=false;
+  showMinusIcon:boolean=false
+  currValue: number;
   constructor(
     private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,
+    private dialog: MatDialog,
+    private spinnerService: NgxSpinnerService,
+    private translateService : TranslateService
 
   ) { }
 
@@ -42,6 +52,7 @@ export class RootCertificateComponent implements OnInit {
     this.getCountries();
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
+      this.currValue=value
       this.updateDays(value);
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -52,13 +63,16 @@ export class RootCertificateComponent implements OnInit {
   }
 
   createForm() {
+
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+
     this.dataUploadForm = this.formBuilder.group({
       rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       year: [1],
-      days: ['365 days'],
+      days: [`365 ${daysStr}`],
       countryName: ['', [Validators.required]],
       stateName: [''],
       cityName: [''],
@@ -70,6 +84,12 @@ export class RootCertificateComponent implements OnInit {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear < 10) {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
+      this.showMinusIcon=true;
+    }
+    if(this.currValue ==10){
+      this.showIcon=true
+    } else{
+      this.showIcon=false
     }
   }
 
@@ -78,11 +98,20 @@ export class RootCertificateComponent implements OnInit {
     if (currentYear > 1) {
       this.dataUploadForm.get('year').setValue(currentYear - 1);
     }
+    if(this.currValue < 10){
+      this.showIcon=false;
+    } else{
+      this.showIcon=true;
+    }
+    if(currentYear ==2 ){
+      this.showMinusIcon=false;
+    }
   }
 
   updateDays(years: number) {
     const days = years * 365;
-    this.dataUploadForm.get('days').setValue(`${days} days`);
+    const daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+    this.dataUploadForm.get('days').setValue(`${days} ${daysStr}`);
   }
 
   getCountries() {
@@ -93,21 +122,39 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getStatesOfSelectedCountry() {
+    this.selectedStateCode = '';
+    this.selectedStateName = '';
+    this.dataUploadForm.get('stateName').reset();
     this.certificateService.getAllStatesInCountryUsingGET(this.selectedCountryName).subscribe((resp) => {
       this.states = resp;
       this.filterStates = resp;
+    //   this.filterStates.sort(function(a, b){
+    //     if(a.stateName < b.stateName) { return -1; }
+    //     if(a.stateName > b.stateName) { return 1; }
+    //     return 0;
+    // })
     });
   }
 
   getCitiesOfSelectedState() {
+    this.selectedCityName = '';
+    this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
-      this.cities = resp;
-      this.filterCities = resp;
+      if(resp){
+        this.cities = resp;
+        this.filterCities = resp;
+      } else {
+        this.cities = [];
+        this.filterCities = [];
+      }
+    
+      
     });
+    
   }
 
   filterAllCountries(event) {
-    this.countries = this.filterCountries.filter((ele: any) => ele.countryName.toLowerCase().includes(event.toLowerCase()));
+    this.countries = this.filterCountries.filter((ele: any) => ele?.countryName.toLowerCase().includes(event.toLowerCase()));
   }
 
   filterAllStates(event) {
@@ -131,7 +178,13 @@ export class RootCertificateComponent implements OnInit {
     const selectedCountry = this.countries.find(ct => ct.countryName === event.value);
     this.selectedCountryName = selectedCountry.countryName;
     this.selectedCountryCode = selectedCountry.iso2Code;
+    this.states = [];
+    this.filterStates = [];
     this.getStatesOfSelectedCountry();
+    this.selectedCityName = '';
+    this.selectedStateName = '';
+    this.cities = [];
+    this.filterCities = [];
   }
 
   afterSelectingState(event) {
@@ -152,36 +205,46 @@ export class RootCertificateComponent implements OnInit {
         rootCnName: formValues.rootName,
         country: this.selectedCountryCode,
         state: this.selectedStateCode,
-        locality: formValues.cityName,
+        locality: this.selectedCityName,
         orgName: formValues.organizationName,
         daysTillExpire: formValues.days.slice(0, -5),
         rootCaPrefix: formValues.prefixName,
         customerId: this.selectedCustomerId,
       };
+      this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          this.intercom.showToaster('Generated Successfully', `Root certificate generated successfully!`, TOASTER_TYPES.SUCCESS);
+          const dialogRef = this.dialog.open(SuccessPopupComponent, {
+            data: {
+              action: 'root'
+            },
+            backdropClass: "blur-background"
+          });
           this.resetFormValues();
+          this.spinnerService.hide();
         }
       }, (err) => {
-        let title = "Certificate Name Already In Use"
-        let desc = "Certificate with below Name or CA Prefix already in use."
-        if (err.status === 400 && err.error.title === 'Certificate Name Already In Use') {
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-        } else {
-          this.intercom.showToaster('Failed to generate Certificate', 'It was not possible at the moment. Please try again later.', TOASTER_TYPES.ERROR);
-        }
-      }
-      );
+        this.spinnerService.hide();
+        const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
+        const dialogRef = this.dialog.open(ErrorPopupComponent, {
+          data: {
+            title: errorMsg,
+            desc : err.error.detail
+          },
+          backdropClass: "blur-background"
+        });
+      });
     }
   }
 
   resetFormValues(){
+    
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: '365 days',
+      days: `365 ${daysStr}`,
       prefixName:''
     });
     this.states = [];

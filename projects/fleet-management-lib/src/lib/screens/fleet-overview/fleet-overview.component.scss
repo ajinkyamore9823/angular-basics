@@ -428,7 +428,7 @@
 
 .header-text {
   text-align: center;
-  width: 115px;
+  width: 130px;
   height: 29px;
   font-family: var(--application-primary-font-medium);
   font-style: normal;
@@ -509,7 +509,7 @@
 .progressbar-title {
   margin-top: 10px;
   padding-left: 30px;
-  width: 160px;
+  width: 185px;
   height: 22px;
   font-family: var(--application-primary-font-bold);
   font-style: normal;
@@ -583,7 +583,7 @@
 .maintenance-title {
   margin-top: 10px;
   padding-left: 30px;
-  width: 200px;
+  width: 230px;
   height: 22px;
   font-family: var(--application-primary-font-bold);
   font-style: normal;
@@ -678,6 +678,14 @@
   padding:10px 0px;
   border-bottom:1px solid rgba(109,110,112,0.4);
   text-align:left;
+}
+.no_links_status {
+  padding: 15px 30px;
+  display: inline-block;
+}
+
+.links-container:last-child {
+  border-bottom: none;
 }
 .br-b {
   border-bottom: none;

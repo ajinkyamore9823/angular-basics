@@ -20,7 +20,7 @@ import { Observable } from 'rxjs';
 
 import { ByteArrayResource } from '../model/byteArrayResource';
 import { CertificateNamesResponseDTO } from '../model/certificateNamesResponseDTO';
-import { DefaultRequestDTO } from '../model/defaultRequestDTO';
+import { LeafRequestDTO } from '../model/leafRequestDTO';
 import { IntermediateRequestDTO } from '../model/intermediateRequestDTO';
 import { RootRequestDTO } from '../model/rootRequestDTO';
 
@@ -33,19 +33,17 @@ import { StateDTO } from '../model/stateDTO';
 @Injectable()
 export class CertificateControllerService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/device-management';
     }
 
     /**
@@ -70,13 +68,13 @@ export class CertificateControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public defaultCertificateUsingPOST(dto: DefaultRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<string>;
-    public defaultCertificateUsingPOST(dto: DefaultRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
-    public defaultCertificateUsingPOST(dto: DefaultRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
-    public defaultCertificateUsingPOST(dto: DefaultRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public generateLeafCertificateUsingPOST(dto: LeafRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<string>;
+    public generateLeafCertificateUsingPOST(dto: LeafRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<string>>;
+    public generateLeafCertificateUsingPOST(dto: LeafRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<string>>;
+    public generateLeafCertificateUsingPOST(dto: LeafRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (dto === null || dto === undefined) {
-            throw new Error('Required parameter dto was null or undefined when calling defaultCertificateUsingPOST.');
+            throw new Error('Required parameter dto was null or undefined when calling generateLeafCertificateUsingPOST.');
         }
 
         let headers = this.defaultHeaders;
@@ -99,7 +97,7 @@ export class CertificateControllerService {
             headers = headers.set('Content-Type', httpContentTypeSelected);
         }
 
-        return this.httpClient.post<string>(`${this.basePath}/api/v1/certificate/default`,
+        return this.httpClient.post<string>(`${this.basePath}/api/v1/certificate/leaf`,
             dto,
             {
                 withCredentials: this.configuration.withCredentials,

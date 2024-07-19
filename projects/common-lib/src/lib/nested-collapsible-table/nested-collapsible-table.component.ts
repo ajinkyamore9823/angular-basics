@@ -27,6 +27,11 @@ import { DeviceControllerService } from 'api-lib';
   ],
 })
 export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
+
+  SOFTWARE_COMPONENTS_FILE_NAME = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.SOFTWARE_COMPONENTS_FILE_NAME';
+  VERSION_NO = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NO';
+  DDVERSION = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DDVERSION';
+  DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE';
    /*
     // jscpd:ignore-end
  */
@@ -45,7 +50,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   fontStyleBold = 'font-weight: normal';
 
-  public displayedColumns = ['Software components file name', 'Version No.', 'Ddversion', 'Device Type', '#'];
+  public displayedColumns = [this.SOFTWARE_COMPONENTS_FILE_NAME, this.VERSION_NO, this.DDVERSION, this.DEVICE_TYPE, '#'];
   public innerDisplayedColumns = ['Component File Name', 'Version No.', 'Activation Time'];
   public expandedElement: any;
   selectionCustomer;

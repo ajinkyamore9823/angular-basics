@@ -45,19 +45,17 @@ import { Configuration }                                     from '../configurat
 @Injectable()
 export class AccountResourceService {
 
-    protected basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
+    protected basePath;
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
 
     constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
-        }
+            this.basePath = basePath + 'profileservice';
+                    }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
-        this.basePath = 'https://kamp-backend-demo.azurefd.net/services/profileservice';
     }
 
     /**
@@ -502,6 +500,48 @@ export class AccountResourceService {
             }
         );
     }
+
+
+        /**
+     * To check user access to dashboard
+     * This API endpoint will check requested dashboard access to loggedin user.
+     * @param dashboard dashboard
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+        public isValidDashboardUsingGET(dashboard: string, observe?: 'body', reportProgress?: boolean): Observable<any>;
+        public isValidDashboardUsingGET(dashboard: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+        public isValidDashboardUsingGET(dashboard: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+        public isValidDashboardUsingGET(dashboard: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    
+            if (dashboard === null || dashboard === undefined) {
+                throw new Error('Required parameter dashboard was null or undefined when calling isValidDashboardUsingGET.');
+            }
+    
+            let headers = this.defaultHeaders;
+    
+            // to determine the Accept header
+            let httpHeaderAccepts: string[] = [
+                '*/*'
+            ];
+            const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+            if (httpHeaderAcceptSelected != undefined) {
+                headers = headers.set('Accept', httpHeaderAcceptSelected);
+            }
+    
+            // to determine the Content-Type header
+            const consumes: string[] = [
+            ];
+    
+            return this.httpClient.get<any>(`${this.basePath}/api/v1/profile/dashboard/${encodeURIComponent(String(dashboard))}/valid`,
+                {
+                    withCredentials: this.configuration.withCredentials,
+                    headers: headers,
+                    observe: observe,
+                    reportProgress: reportProgress
+                }
+            );
+        }
 
     /**
      * To partially update Logged In user Profile Details

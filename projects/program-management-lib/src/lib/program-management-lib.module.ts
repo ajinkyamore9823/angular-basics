@@ -34,7 +34,13 @@ import { CreateProgramToolComponent } from './components/screens/create-program-
 import { NewProgramDocumentationComponent } from './components/screens/new-program-documentation/new-program-documentation.component';
 import { UploadPopupComponent } from './components/popups/upload-popup/upload-popup.component';
 import { UploadSuccessComponent } from './components/popups/upload-success/upload-success.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
 
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 
 
@@ -56,6 +62,13 @@ import { UploadSuccessComponent } from './components/popups/upload-success/uploa
     UploadSuccessComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     ProgramManagementRoutingModule,
     FormsModule,
     ReactiveFormsModule,

@@ -6,6 +6,7 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as utils from './../../utility'
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-data-management',
@@ -16,6 +17,16 @@ import * as utils from './../../utility'
     // jscpd:ignore-start
 */
 export class DataManagementComponent implements OnInit {
+
+  PLEASE_WAIT = 'DATA_SCIENCE.EV_RANGE_PREDECTION.PLEASE_WAIT';
+  DATASET_DELETION_PROGRESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_DELETION_PROGRESS';
+  DATASET_DELETED_SUCCESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_DELETED_SUCCESS';
+  SUCCESS = 'DATA_SCIENCE.EV_RANGE_PREDECTION.SUCCESS';
+  DATASET_DELETE_FAILED = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_DELETE_FAILED';
+  DATASET_DELETE_FAILED_DUE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DATASET_DELETE_FAILED_DUE';
+  ACCESS_DENIED = 'DATA_SCIENCE.EV_RANGE_PREDECTION.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'DATA_SCIENCE.EV_RANGE_PREDECTION.NOT_HAVE_PERMISSION';
+
   searchSelectedModel: any;
   rows = [];
   rows1 = [];
@@ -40,7 +51,8 @@ export class DataManagementComponent implements OnInit {
   constructor(private router: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private batteryRangeControllerService: BatteryRangeControllerService,) { }
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private translateService: TranslateService) { }
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt")
@@ -102,11 +114,16 @@ export class DataManagementComponent implements OnInit {
     // jscpd:ignore-start
   */
   deleteDataSetRow(row:any) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_dataset_deletion_progress = this.translateService.instant(this.DATASET_DELETION_PROGRESS);
+    const updated_dataset_deleted_success = this.translateService.instant(this.DATASET_DELETED_SUCCESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+
     this.selectedDataSetId = row.dataSetId;
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Dataset Deletion",
-        description: 'Are you sure to delete this data set?',
+        title: "DATA_SCIENCE.EV_RANGE_PREDECTION.CONFIRM_DATASET_DELETION",
+        description: 'DATA_SCIENCE.EV_RANGE_PREDECTION.CONFIRM_DATASET_DELETION_DESC',
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
@@ -116,17 +133,17 @@ export class DataManagementComponent implements OnInit {
     });
       successPopup.afterClosed().subscribe((d) => {
         if (d?.data === "success") {
-          this.intercom.showToaster('Please wait', `Dataset deletion in progress !`, TOASTER_TYPES.LOADING,20);
+          this.intercom.showToaster(updated_please_wait, updated_dataset_deletion_progress, TOASTER_TYPES.LOADING,20);
           this.batteryRangeControllerService.deleteDataSetUsingDELETE(this.selectedDataSetId,'EV_RANGE_PREDICTION').subscribe((resp: any) => {
-              let successMessage = 'Dataset deleted successfully !';
-              this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+              this.intercom.showToaster(updated_success, updated_dataset_deleted_success, TOASTER_TYPES.SUCCESS);
               this.getEVDataSets();
           }, (err) => {
-            let title = 'Dataset Deletion Failed';
-            let desc = `Dataset deletion failed due to "${err?.error?.detail}"`;
+            let errorDetail = err?.error?.detail||'undefined';
+            let title = this.translateService.instant(this.DATASET_DELETE_FAILED);
+            let desc = this.translateService.instant(this.DATASET_DELETE_FAILED_DUE, { errorDetail });
             if (err.status === 403) {
-              title = "Access Denied"
-              desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+              title = this.translateService.instant(this.ACCESS_DENIED);
+              desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
             }
             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
           });

@@ -1,11 +1,19 @@
-<base-layout [pageTitle]="'Campaign Manager'" [breadcrumb]="'Dashboard'">
+<base-layout [pageTitle]="'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_MANAGER'" [breadcrumb]="breadCrumb">
   <div class="main-container campaign-dashboard">
     <div class="campaign-table-wrapper">
-      <div class="active-campaigns">
+            <div class="active-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showActiveCampaign">
         <div class="campaign-container">
-          <div class="title">Active Campaign ({{activeCampaigns.length}})</div>
+          <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
+            <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
+          </button>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.ACTIVE_CAMPAIGN_MANAGER.ACTIVE_CAMPAIGN'|translate}} ({{activeCampaigns.length}})</div>
           <div class="right-section">
-            <!-- <div class="view-all"> View All</div> -->
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> View All   
+            </div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <div>
               <button class="progress-filter-button" [matMenuTriggerFor]="filterMenu">
                 <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
@@ -18,8 +26,18 @@
                       <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
                     </span>
                     <span class="text-span">
-                      {{item}}
+                      {{item |translate}}
                     </span>
+                  </div>
+                </div>
+                <div class="container-reset">
+                  <div class="reset-button-container">
+                  <button  
+                    class="kamp-primary-button"
+                    (click)="resetFilter('active')" 
+                    [disabled]="!isResetActiveForActive">
+                      Reset
+                  </button>
                   </div>
                 </div>
               </mat-menu>
@@ -27,11 +45,11 @@
           </div>
         </div>
 
-        <div class="table-container-top">
+        <div class="table-container-top" #tableContainer>
           <ngx-datatable class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]" [columnMode]="ColumnMode.force"
             [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
-            [messages]="{emptyMessage: 'No Active Campaign data available'}">
-            <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name"
+            [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_ACTIVE_CAMPAIGNS' | translate)}">
+            <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_NAME'|translate}}"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template class="p-20" let-value="value" ngx-datatable-cell-template>
                 <div [title]="value">
@@ -40,18 +58,18 @@
               </ng-template>
             </ngx-datatable-column>
             <ngx-datatable-column [width]="85"
-              name="Batch Count" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
+              name="{{'CAMPAIGN_MANAGER_DASHBOARD.BATCH_COUNT'|translate}}" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false" >
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column name="Device Group" prop="deviceGroup" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}" prop="deviceGroup" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
-            <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.START_DATE'|translate}}" prop="startOn" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value | date : "mediumDate"}}
@@ -71,49 +89,42 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="tooltipTemplate" tooltipClass="my-custom-tooltip"
-                    container="body" placement="bottom" (mouseenter)="tooltip(row)">
-                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
-                    <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
-                    <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
+                    container="campaign-container" [placement]="['bottom']" (mouseenter)="tooltip(row)">
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
+                    <div class="progress-section in-progress" [style.width.%]="row.status.inProgress"></div>
+                    <div class="progress-section pending" [style.width.%]="row.status.pending"></div>
+                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                   </div>
                 </div>
               </ng-template>
 
             </ngx-datatable-column>
-            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false"
+            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="{{'CAMPAIGN_MANAGER_DASHBOARD.ACTION'|translate}}" [draggable]="false"
               [resizeable]="false" [sortable]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
-                <button class="kamp-secondary-button-with-border" (click)="onPauseClick(row)">Pause</button>
+                <button class="kamp-secondary-button-with-border" (click)="onPauseClick(row)">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSE'|translate}}</button>
               </ng-template>
             </ngx-datatable-column>
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container campaign-page-size-container">
-              <span class="page-size-title">Rows per page</span>
+            <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="filteredActiveCampaigns.length > 5" >
+              <span class="page-size-title">{{'CAMPAIGN_MANAGER_DASHBOARD.ROWS_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingActivePageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
             </div>
+            </div>
             <div class="legend-class">
               <div class="mr-25">
                 <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
               </span>
-                Failed
-              </div>
-              <div class="mr-25">
-                <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill"
-                  viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg>
-              </span>
-                Pending
+              {{'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'|translate}}
               </div>
               <div class="mr-25">
                 <span class="color-dots">
@@ -122,36 +133,52 @@
                   <circle cx="8" cy="8" r="8" />
                 </svg>
               </span>
-                In-Progress
+              {{'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS'|translate}}
               </div>
-              <div>
+              <div class="mr-25">
                 <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#FFBF00" class="bi bi-circle-fill"
                   viewBox="0 0 16 16">
                   <circle cx="8" cy="8" r="8" />
                 </svg>
               </span>
-                Complete
+              {{'CAMPAIGN_MANAGER_DASHBOARD.PENDING'|translate}}
+              </div>
+              <div class="mr-25">
+                <span class="color-dots">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
+                  viewBox="0 0 16 16">
+                  <circle cx="8" cy="8" r="8" />
+                </svg>
+              </span>
+              {{'CAMPAIGN_MANAGER_DASHBOARD.FAILED'|translate}}
               </div>
             </div>
-            <div class="pagination-bar-div">
+            <div *ngIf="viewAllbtn" class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="PAGES > 1">
               <pagination id="pagination-bar" #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterActivePageSelected($event)" [currentPage]="CURR_PAGE">
               </pagination>
-            </div>
           </div>
           </div>
         </div>
+      </div>
 
 
       </div>
       <!-- paused campaign table -->
-      <div class="paused-campaigns">
+      <div class="paused-campaigns" [class.all-campaigns-table]="!viewAllbtn" *ngIf="showPausedCampaign">
         <div class="campaign-container">
-          <div class="title">Paused Campaign ({{pausedCampaigns.length}})</div>
+          <button class="page-back-btn" *ngIf="!viewAllbtn" (click)="showBothTables()">
+            <img class="" src="assets/img/icon/back-arrow.svg" alt="back" height="24">
+          </button>
+          <div class="title">{{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED_CAMPAIGN_MANAGER.PAUSED_CAMPAIGN'|translate}} ({{pausedCampaigns.length}})</div>
           <div class="right-section">
-            <!-- <div class="view-all"> View All</div> -->
+            <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> View All</div>
+            <div *ngIf="!viewAllbtn" class="search-wrapper">
+              <input class="search-input" placeholder="Search" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">
               <img class="progress-filter-icon" src="assets/img/Sorting.png" alt="Filter">
             </button>
@@ -163,8 +190,18 @@
                     <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="pausedSortBy === item">
                   </span>
                   <span class="text-span">
-                    {{item}}
+                    {{item |translate}}
                   </span>
+                </div>
+              </div>
+              <div class="container-reset">
+                <div class="reset-button-container">
+                  <button  
+                    class="kamp-primary-button"
+                    (click)="resetFilter('paused')" 
+                    [disabled]="!isResetActiveForPaused">
+                      Reset
+                  </button>
                 </div>
               </div>
             </mat-menu>
@@ -174,9 +211,9 @@
         <div class="table-container-top">
           <ngx-datatable class="bootstrap" [rows]="pausedPaginatedRows[P_CURR_PAGE - 1]"
             [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="44"
-            [messages]="{emptyMessage: 'No Paused Campaign data available'}">
+            [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_PAUSED_CAMPAIGN' | translate)}">
 
-            <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="Campaign Name"
+            <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_NAME'|translate}}"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value"  ngx-datatable-cell-template>
                 <div [title]="value">
@@ -186,20 +223,20 @@
             </ngx-datatable-column>
 
             <ngx-datatable-column  [width]="85"
-              name="Batch Count" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
+              name="{{'CAMPAIGN_MANAGER_DASHBOARD.BATCH_COUNT'|translate}}" prop="batchCount" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Device Group"  prop="deviceGroup" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.DEVICE_GROUP'|translate}}"  prop="deviceGroup" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column name="Start Date" prop="startOn" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column name="{{'CAMPAIGN_MANAGER_DASHBOARD.START_DATE'|translate}}" prop="startOn" [draggable]="false" [resizeable]="false"
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value | date : "mediumDate"}}
@@ -221,34 +258,54 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <div class="progress-bar">
                   <div class="progress-container" [ngbTooltip]="pausedtooltipTemplate"
-                    tooltipClass="my-custom-tooltip paused-tooltip" container="body" placement="bottom"
+                    tooltipClass="my-custom-tooltip paused-tooltip" container="campaign-container" placement="bottom"
                     (mouseenter)="tooltip(row)">
-                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                     <!-- <div class="progress-section pending" [style.width.%]="row.status.pending"></div> -->
-                    <div class="progress-section paused" [style.width.%]="row.status.paused"></div>
                     <div class="progress-section complete" [style.width.%]="row.status.complete"></div>
+                    <div class="progress-section paused" [style.width.%]="row.status.paused"></div>
+                    <div class="progress-section failed" [style.width.%]="row.status.failed"></div>
                   </div>
                 </div>
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="Action" [draggable]="false"
+            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="{{'CAMPAIGN_MANAGER_DASHBOARD.ACTION'|translate}}" [draggable]="false"
               [resizeable]="false" [sortable]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
-                <button class="kamp-secondary-button-with-border" (click)="onResumeClick(row)">Resume</button>
+                <button class="kamp-secondary-button-with-border" (click)="onResumeClick(row)">{{'CAMPAIGN_MANAGER_DASHBOARD.RESUME'|translate}}</button>
               </ng-template>
             </ngx-datatable-column>
 
           </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top">
-            <div class="page-size-container campaign-page-size-container">
-              <span class="page-size-title">Rows per page</span>
+            <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
+              <div class="page-size-container" *ngIf="filteredPausedCampaigns.length > 5">
+              <span class="page-size-title">{{'CAMPAIGN_MANAGER_DASHBOARD.ROWS_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptionsPaused"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="pausedSelectedPageSize">
               </app-dropdown>
             </div>
+            </div>
             <div class="legend-class">
+              <div class="mr-25">
+                <span class="color-dots">
+                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
+                  viewBox="0 0 16 16">
+                  <circle cx="8" cy="8" r="8" />
+                </svg>
+              </span>
+              {{'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'|translate}}
+              </div>
+              <div class="mr-25">
+                <span class="color-dots">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
+                    viewBox="0 0 16 16">
+                    <circle cx="8" cy="8" r="8" />
+                  </svg>
+                </span>
+                {{'CAMPAIGN_MANAGER_DASHBOARD.PAUSED'|translate}}
+              </div>
               <div class="mr-25">
                 <span class="color-dots">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#DF1E16" class="bi bi-circle-fill"
@@ -256,28 +313,10 @@
                   <circle cx="8" cy="8" r="8" />
                 </svg>
               </span>
-                Failed
-              </div>
-              <div class="mr-25">
-                <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#B0C4DE" class="bi bi-circle-fill"
-                  viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg>
-              </span>
-                Paused
-              </div>
-              <div>
-                <span class="color-dots">
-                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" fill="#15CB35" class="bi bi-circle-fill"
-                  viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg>
-              </span>
-                Complete
+              {{'CAMPAIGN_MANAGER_DASHBOARD.FAILED'|translate}}
               </div>
             </div>
-            <div class="pagination-bar-div">
+            <div *ngIf="viewAllbtn" class="pagination-bar-div">
             <div class="px-3 right-padding-4" *ngIf="P_PAGES > 1">
               <pagination id="pagination-bar" #ndgFPg [pageCount]="P_PAGES" [visiblePages]="pausedSelectedPageSize"
                 (afterPageSelected)="afterPageSelected($event)" [currentPage]="P_CURR_PAGE">
@@ -295,20 +334,28 @@
 
     <div class="side-section">
       <div class="links-container">
-        <div class="quick-label"> <img src="assets/img/link-icon.png" alt=""> Quick Links</div>
-        <div class="link-color" [routerLink]="['/screens/campaign-management/software-list']"> Manage Campaigns</div>
-        <div class="link-color" [routerLink]="['/screens/package-management/packages']"> Manage Packages</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-monitoring']"> Device Monitoring</div>
-        <!-- <div class="link-color" [routerLink]="['']"> Config Tables Management</div> -->
-        <div class="link-color" [routerLink]="['/screens/user-mgmt/user-details']"> Manage Users</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/device-type']"> Manage Device Type</div>
-        <div class="link-color" [routerLink]="['/screens/device-mgmt/view-device-group']"> Manage Device Groups
+        <div class="quick-label">
+          <img src="assets/img/link-icon.png" />
+          {{'CAMPAIGN_MANAGER_DASHBOARD.QUICK_LINKS' | translate}}
         </div>
+        
+        <ng-container  *ngIf="quickLinks?.length > 0">
+          <ng-container *ngFor="let link of quickLinks; let last = last">
+            <div [class]="'link-color' + (last ? ' last-quick-link' : '')" [routerLink]="[link.pathUrl]">
+              {{link.displayName | translate}}
+            </div>
+          </ng-container>
+        </ng-container>
+        <ng-container  *ngIf="quickLinks?.length === 0">
+          <span class="no_links_status">
+            {{'CAMPAIGN_MANAGER_DASHBOARD.NO_LINKS_AVAILABLE' | translate}}
+          </span>
+        </ng-container>
       </div>
 
       <div class="links-container mt-30 alert-box">
-        <div class="quick-label">Alerts & Notifications</div>
-        <div *ngFor="let item of alertsData">
+        <div class="quick-label">{{'CAMPAIGN_MANAGER_DASHBOARD.ALERTS_NOTIFICATIONS'|translate}}</div>
+        <div class="alerts-container" *ngFor="let item of alertsData">
 
           <div class="card-border">
             <div class="row"
@@ -318,11 +365,11 @@
                 <div class="btn-container">
                   <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
                   <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
-                    <div class="view-all mr-0" (click)="onRejectClick(item)"> Reject </div>
-                    <button class="approve" (click)="onApproveClick(item)">Approve</button>
+                    <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
+                    <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
                   </div>
                   <div *ngIf="item.severity === 'HIGH'" class="action-btns">
-                    <button class="approve" (click)="onViewClick(item)">View</button>
+                    <button class="approve" (click)="onViewClick(item)">{{'CAMPAIGN_MANAGER_DASHBOARD.VIEW'|translate}}</button>
                   </div>
 
                 </div>
@@ -333,197 +380,45 @@
         </div>
       </div>
 
-
     </div>
-
-
 
   </div>
-  <!-- Resume Confirmation Popup -->
-  <ng-template #resumeConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">Resume Campaign</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">You are resuming '{{rowData.campaignName}}', upon resuming it will be added to the
-          Active Campaigns list.</p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="onCancelResume()">CANCEL</button>
-          <button class="popup-button popup-button-confirm" (click)="onConfirmResume()">YES</button>
-        </div>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Resume Success Popup -->
-  <ng-template #successPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">Campaign Resumed</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{rowData.campaignName}} has been successfully added in the Active Campaigns list.</p>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Pause Confirmation Popup -->
-  <ng-template #pauseConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">Pause Campaign</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">You are pausing '{{rowData.campaignName}}'. Upon pausing it will be added to the Paused
-          Campaigns list.</p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="onCancelPause()">CANCEL</button>
-          <button class="popup-button popup-button-confirm" (click)="onConfirmPause()">YES</button>
-        </div>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Pause Success Popup -->
-  <ng-template #pausedsuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup" (click)="$event.stopPropagation">
-        <h2 class="popup-title">Campaign Paused</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{rowData.campaignName}} has been successfully added in the Paused Campaigns list.</p>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Reject Confirmation Popup -->
-  <ng-template #rejectConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">Reject Campaign</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">You are rejecting '{{selectedAlert?.displayMessage}}', upon rejecting it will be
-          removed from Alerts & Notifications.</p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="cancelReject()">CANCEL</button>
-          <button class="popup-button popup-button-confirm" (click)="confirmReject()">YES</button>
-        </div>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Approve Confirmation Popup -->
-  <ng-template #approveConfirmationTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container">
-        <h2 class="popup-title">Approval Request</h2>
-        <div class="popup-divider"></div>
-        <p class="popup-content">You are approving the '{{selectedAlert?.displayMessage}}', Upon approval it will be
-          added in Active Campaigns List.</p>
-        <div class="popup-actions">
-          <button class="popup-button popup-button-cancel" (click)="cancelApprove()">CANCEL</button>
-          <button class="popup-button popup-button-confirm" (click)="confirmApprove()">YES</button>
-        </div>
-      </div>
-    </div>
-  </ng-template>
-  <!-- Approve Success Popup -->
-  <ng-template #approveSuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">Campaign Added</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{selectedAlert?.displayMessage}} has been successfully added in Active Campaigns list..
-        </p>
-      </div>
-    </div>
-  </ng-template>
-
-  <!-- Reject Success Popup -->
-  <ng-template #rejectSuccessPopupTemplate>
-    <div class="popup-overlay">
-      <div class="popup-container success-popup">
-        <h2 class="popup-title">Campaign Rejected</h2>
-        <div class="success-icon-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="48" stroke="#6FD207" stroke-width="4" />
-            <path d="M30 52.5L42.5 65L67.5 40" stroke="#6FD207" stroke-width="4" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-        <p class="popup-text">{{selectedAlert?.displayMessage}} has been successfully rejected from Alerts &
-          Notifications.</p>
-      </div>
-    </div>
-  </ng-template>
-  <!-- API Error Popup -->
-  <!-- Error Dialog Template -->
-  <ng-template #errorDialog let-data>
-    <div class="popup-container-error">
-      <h2 mat-dialog-title class="popup-title-error">Error</h2>
-      <div class="popup-divider"></div>
-      <mat-dialog-content class="popup-text-error">
-        <p *ngIf="data.isApiError">
-          An error occurred while trying to {{data.action.toLowerCase()}} the {{rowData.campaignName}}, Please try again later.
-        </p>
-        <p *ngIf="!data.isApiError">
-          {{rowData.campaignName}} could not be {{data.action.toLowerCase()}}d. Please try again later.
-        </p>
-      </mat-dialog-content>
-    </div>
-  </ng-template>
-
 
 </base-layout>
 
 <ng-template #tooltipTemplate>
   <div class="tooltip-active">
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#15CB35" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.failed | number:'1.0-1'}}%
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#FFBF00" class="bi bi-circle-fill ml-15"
-      viewBox="0 0 16 16">
-      <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.pending | number:'1.0-1'}}%
+    </svg> {{rowData.status.complete | number:'1.0-1'}}%
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#0676ED" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
     </svg> {{rowData.status.inProgress | number:'1.0-1'}}%
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#15CB35" class="bi bi-circle-fill ml-15"
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#FFBF00" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.complete | number:'1.0-1'}}%
+    </svg> {{rowData.status.pending | number:'1.0-1'}}%
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill ml-15"
+      viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" />
+    </svg> {{rowData.status.failed | number:'1.0-1'}}%
   </div>
 </ng-template>
 <ng-template #pausedtooltipTemplate>
   <div class="tooltip-paused">
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill"
-      viewBox="0 0 16 16">
-      <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.failed | number:'1.0-1'}}%
-    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
-      viewBox="0 0 16 16">
-      <circle cx="8" cy="8" r="8" />
-    </svg> {{rowData.status.paused | number:'1.0-1'}}%
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#15CB35" class="bi bi-circle-fill ml-15"
       viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" />
     </svg> {{rowData.status.complete | number:'1.0-1'}}%
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#B0C4DE" class="bi bi-circle-fill ml-15"
+      viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" />
+    </svg> {{rowData.status.paused | number:'1.0-1'}}%
+    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#DF1E16" class="bi bi-circle-fill ml-15"
+      viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" />
+    </svg> {{rowData.status.failed | number:'1.0-1'}}%
   </div>
 </ng-template>

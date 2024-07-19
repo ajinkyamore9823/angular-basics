@@ -56,10 +56,9 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   */
  
   mainContentOptions = {
-    createBtn: 'New Campaign',
+    createBtn: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN',
     tabs: ['Campaign'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
-    //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
     permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
@@ -166,17 +165,17 @@ export class CampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   updateSearchModel($event: string, type) {
-    const text = $event.toLowerCase();
-    if (text) {
+    const searchText = $event.toLowerCase();
+    if (searchText) {
       if (type === 'campaign') {
         this.filteredCampaignDataSource = this.campaignDetails.filter((x: any) => {
-          if (x["NAME"].toLowerCase().includes(text)) {
+          if (x["NAME"].toLowerCase().includes(searchText)) {
             return x;
           }
         })
       } else if (type === 'package') {
         this.filteredPackageDataSource = this.packageDetails.filter((x: any) => {
-          if (x["NAME"].toLowerCase().includes(text)) {
+          if (x["NAME"].toLowerCase().includes(searchText)) {
             return x;
           }
         })

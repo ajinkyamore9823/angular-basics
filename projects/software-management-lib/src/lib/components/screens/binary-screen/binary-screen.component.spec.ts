@@ -14,6 +14,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import * as moment from 'moment';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('BinaryScreenComponent', () => {
   let component: BinaryScreenComponent;
@@ -51,7 +52,7 @@ describe('BinaryScreenComponent', () => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ BinaryScreenComponent ],
-      imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule, BrowserAnimationsModule],
+      imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule, BrowserAnimationsModule,TranslateModule.forRoot()],
       providers: [
         UntypedFormBuilder,
         DeviceTypeControllerService,
@@ -232,10 +233,10 @@ describe('BinaryScreenComponent', () => {
     const createDBtnUpload = { createBtn: 'Upload', isDisabled: false };
     component.checkTabAfterValue(createDBtnNext);
     expect(component.isDisabled).toBe(true);
-    expect(component.contentOptions.createBtn).toBe('Create');
+    expect(component.contentOptions.createBtn).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE');
     component.checkTabAfterValue(createDBtnUpload);
     expect(component.isDisabled).toBe(true);
-    expect(component.contentOptions.createBtn).toBe('Create');
+    expect(component.contentOptions.createBtn).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE');
   });
  
   it('should call selectTab and changeTab methods', () => {
@@ -260,7 +261,7 @@ describe('BinaryScreenComponent', () => {
     };
     component.newSWPkgForm.setValue(formValues);
     const result = component.binaryMappingFormValidate();
-    expect(result).toBe('enter package name');
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_PKG_NAME');
   });
 
   it('should set invalidField to "enter package description" when description is missing', () => {
@@ -271,7 +272,7 @@ describe('BinaryScreenComponent', () => {
     };
     component.newSWPkgForm.setValue(formValues);
     const result = component.binaryMappingFormValidate();
-    expect(result).toBe('enter package description');
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_PKG_DESC');
   });
 
   it('should set invalidField to "select device type" when selectedDeviceTypeOption is missing', () => {
@@ -283,7 +284,7 @@ describe('BinaryScreenComponent', () => {
     component.newSWPkgForm.setValue(formValues);
     component.selectedDeviceTypeOption = null; 
     const result = component.binaryMappingFormValidate();
-    expect(result).toBe('select device type');
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_DEVICE_TYPE');
   });
 
   // it('should call the necessary methods when saving binary mapping details', () => {

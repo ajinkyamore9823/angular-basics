@@ -13,7 +13,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { MatIconModule } from '@angular/material/icon'
+import { MatIconModule } from '@angular/material/icon';
+import { SuccessPopupComponent } from './popups/success-popup/success-popup.component';
+import { ErrorPopupComponent } from './popups/error-popup/error-popup.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 @NgModule({
@@ -24,6 +27,8 @@ import { MatIconModule } from '@angular/material/icon'
     IntermediateCertificateComponent,
     DefaultCertificateComponent,
     DownloadCertificateComponent,
+    SuccessPopupComponent,
+    ErrorPopupComponent,
   ],
   imports: [
     CertificateManagementLibRoutingModule,
@@ -36,6 +41,7 @@ import { MatIconModule } from '@angular/material/icon'
     MatInputModule,
     NgbModule,
     MatIconModule,
+    MatDialogModule,
   ],
   exports: [
     CertificateManagementLibComponent

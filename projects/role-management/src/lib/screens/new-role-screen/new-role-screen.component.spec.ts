@@ -11,6 +11,7 @@ import { UntypedFormControl, UntypedFormGroup, FormsModule, ReactiveFormsModule,
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription, of } from 'rxjs';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
@@ -46,9 +47,9 @@ describe('NewRoleScreenComponent', () => {
       setSelectedModule: string => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , ReactiveFormsModule, HttpClientTestingModule],
+      imports: [ FormsModule, ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot() ],
       schemas: [NO_ERRORS_SCHEMA],
-      declarations: [EditRoleScreenComponent],
+      declarations: [NewRoleScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useFactory: routerStub },
@@ -59,7 +60,7 @@ describe('NewRoleScreenComponent', () => {
         { provide: UserResourceService, useFactory: userResourceServiceStub },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        // { provide: UserResourceService, useFactory: userResourceServiceStub }
+
       ]
     });
     fixture = TestBed.createComponent(NewRoleScreenComponent);

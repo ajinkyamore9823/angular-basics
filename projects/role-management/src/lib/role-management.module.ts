@@ -22,6 +22,13 @@ import { MatMenuModule } from '@angular/material/menu';
 import { RolesSelectionPopupComponent } from './components/roles-selection-popup/roles-selection-popup.component';
 import { MatSelectModule } from '@angular/material/select';
 import { HttpClientModule } from '@angular/common/http';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 /*
     // jscpd:ignore-end
   */
@@ -35,6 +42,13 @@ import { HttpClientModule } from '@angular/common/http';
     RolesSelectionPopupComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     RoleManagementRoutingModule,
     CommonLibModule,
     FormsModule,

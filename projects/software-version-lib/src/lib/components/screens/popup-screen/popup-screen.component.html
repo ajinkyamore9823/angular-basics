@@ -5,34 +5,34 @@
     </div> -->
     <form [formGroup]="newSWVersionForm">
         <div class="container px-5 mb-4 py-2">
-            <h2 class="h2-l8">{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'Create New Package Version'}}</h2>
+            <h2 class="h2-l8">{{data?.contentType == 'SOFTWARE'?'Create Software Campaign':'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.CREATE_NEW_PACKAGE_VERSION' | translate}}</h2>
 
             <div>
-                <div  class="row-sm">Version Name <span class="red-cl" >*</span></div>
-                <input placeholder="Enter Version Name" formControlName="versionName" id="versionName"
+                <div  class="row-sm">{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.VERSION_NAME' | translate}} <span class="red-cl" >*</span></div>
+                <input placeholder="{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ENTER_VERSION_NAME' | translate}}" formControlName="versionName" id="versionName"
                     name="versionName" [(ngModel)]="createCampaignPayload.title" class="form-control popup-input"
                     type="text" autocomplete="off">
                 &nbsp;<small  class="form-text text-danger form-txt-12"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).hasError">
-                    {{ errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).getErrorMsg }}
+                    {{ errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionName')).getErrorMsg | translate}}
                 </small>
             </div>
 
             <div class="mt-2">
-                <div class="form-txt-12" >Version Description <span class="red-cl">*</span></div>
+                <div class="form-txt-12" >{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.VERSION_DESCRIPTION' | translate}} <span class="red-cl">*</span></div>
                 <input formControlName="versionDescription" id="campaignDesc" name="campaignDesc"
-                    placeholder="Enter Version Description" [(ngModel)]="data.versionDescription"
+                    placeholder="{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ENTER_VERSION_DESCRIPTION' | translate}}" [(ngModel)]="data.versionDescription"
                     class="form-control popup-input" type="text" autocomplete="off">
                 &nbsp;<small  class="form-text text-danger form-txt-12"
                     *ngIf="errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).hasError">
                     {{
-                    errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).getErrorMsg
+                    errorHandlingService.getErrorMsgsForFields(newSWVersionForm.get('versionDescription')).getErrorMsg | translate
                     }}
                 </small>
             </div>
 
             <div class="mt-2">
-                <div class="div-mt" >Do you want to create this package version?
+                <div class="div-mt" >{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.DO_YOU_WANT_TO_CREATE' | translate}}
                 </div>
 
             </div>
@@ -42,8 +42,8 @@
 
         <div class="align">
             <div class="mt-m">
-                <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-                <app-button class="save-btn" (click)="confirmCreateSWVersion()">Save</app-button>
+                <app-button color="secondary" (click)="onCancleClicked()">{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.CANCEL' | translate}}</app-button>
+                <app-button class="save-btn" (click)="confirmCreateSWVersion()">{{'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.SAVE' | translate}}</app-button>
             </div>
         </div>
     </form>
