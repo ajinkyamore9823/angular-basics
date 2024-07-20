@@ -40,13 +40,24 @@
 
   
       </div>
-      <div class="col md-col">
-        <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels lb">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.PROTOCOL' | translate }}</label></p>
-        <p class="upper-card-text2 bindWord" title="{{selectedDevice?.deviceType}}">{{selectedDevice?.protocolSupport?.protocolName}}</p>
-       <ng-container *hasPermission="viewPermission">
-        <h3 class="col-md-2 h3" mat-stroked-button color="primary" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_DEVICES' | translate }}</h3>
-       </ng-container>
-     
+      <div class="col md-col view-btn-div">
+        <div>
+          <p class="m-0 pt-1"><label for="inputPassword5" class="form-label upper-card-labels lb">{{
+              'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.PROTOCOL' | translate }}</label></p>
+        </div>
+        <div class="view-btn-div-inside">
+          <div>
+            <span title="{{selectedDevice?.deviceType}}">
+              {{selectedDevice?.protocolSupport?.protocolName}}</span>
+          </div>
+          <div>
+            <ng-container *hasPermission="viewPermission">
+              <span class="green-btn" (click)="snav.toggle();getDevicesForDeviceType(); searchInput.value=''">{{
+                'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_DEVICES' | translate }}</span>
+            </ng-container>
+          </div>
+      
+        </div>
       </div>
       <!-- <div class="col-xs-12 col" st="height: 64px;">
         <p class="m-0 pt-1"><label st="padding-top: 4px;" for="inputPassword5" class="form-label upper-card-labels">OTA Type</label></p>

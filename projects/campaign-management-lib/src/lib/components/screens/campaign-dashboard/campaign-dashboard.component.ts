@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
-import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService } from 'api-lib';
+import { CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
@@ -10,6 +10,7 @@ import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
 import { MatSelect } from '@angular/material/select';
 import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -107,7 +108,8 @@ export class CampaignDashboardComponent implements OnInit {
     private dialog: MatDialog,
     private userResourceService: UserResourceService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private translateService:TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -398,11 +400,13 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmResume() {
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
+        const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_RESUMED');
+        const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS', {campaign:this.rowData.campaignName});
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
             closable:true,
-            title:`Campaign Resumed`,
-            message:`${this.rowData.campaignName} has been successfully added in the Active Campaigns list.`
+            title: titleStr,
+            message:messageStr
           },
           backdropClass: "blur-background"
         });
@@ -416,11 +420,18 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openErrorDialog(action: string, isApiError: boolean): void {
-    const errorMessage = isApiError ? `An error occurred while trying to ${action.toLowerCase()} the ${this.rowData.campaignName}, Please try again later.`:`${this.rowData.campaignName} could not be ${action.toLowerCase()}d. Please try again later.`;
+    let errorMessage='';
+    if(action === 'Resume'){
+      errorMessage = this.translateService.instant('RESUME_ERROR_MSG',{campaign:this.rowData.campaignName})
+    }else{
+      errorMessage = this.translateService.instant('PAUSE_ERROR_MSG',{campaign:this.rowData.campaignName})
+    }
+    const errorStr = this.translateService.instant('COMMON.ERROR_TITLE');
+
     this.errorDialogRef = this.dialog.open(ErrorPopup, {
       data:{
         closable:true,
-        title:`Error`,
+        title:errorStr,
         message:errorMessage
       },
       backdropClass: "blur-background"
@@ -449,11 +460,14 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmPause() {
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
+        const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSED');
+        const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSED_SUCCESS', {campaign:this.rowData.campaignName});
+
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
             closable:true,
-            title:`Campaign Paused`,
-            message:`${this.rowData.campaignName} has been successfully added in the Paused Campaigns list.`
+            title:titleStr,
+            message:messageStr
           },
           backdropClass: "blur-background"
         });
@@ -490,7 +504,6 @@ export class CampaignDashboardComponent implements OnInit {
         }));
       },
       (error) => {
-        console.error("Error fetching alerts:", error);
         this.alertsData = [];
       }
     );
@@ -581,11 +594,14 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openApproveSuccessPopup(alert): void {
+    const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED');
+    const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS',{campaign:alert?.displayMessage});
+
     this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
         closable:true,
-        title:`Campaign Added`,
-        message:`${alert?.displayMessage} has been successfully added in Active Campaigns list..`
+        title:titleStr,
+        message:messageStr
       },
       backdropClass: "blur-background"
     });
@@ -593,11 +609,14 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openRejectSuccessPopup(alert): void {
+    const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED');
+    const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED_SUCCESS_ALERTS',{campaign:alert?.displayMessage});
+
     this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
         closable:true,
-        title:`Campaign Rejected`,
-        message:`${alert?.displayMessage} has been successfully rejected from Alerts & Notifications.`
+        title:titleStr,
+        message:messageStr
       },
       backdropClass: "blur-background"
     });
