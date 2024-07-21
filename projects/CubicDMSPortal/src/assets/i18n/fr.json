@@ -2578,7 +2578,11 @@
     "NO_QUICK_LINKS": "Aucun lien rapide disponible",
     "NO_ALERTS": "Aucune alerte et notification disponible",
     "RESET": "Réinitialiser",
-    "SEARCH": "Rechercher"
+    "SEARCH": "Rechercher",
+    "PACKAGE_ADDED": "Colis Ajouté",
+    "PACKAGE_ADDED_SUCCESS": "{{package}} a été ajouté avec succès à la liste des colis.",
+    "PACKAGE_REJECTED": "Colis Rejeté",
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} a été rejeté avec succès des Alertes et Notifications"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {

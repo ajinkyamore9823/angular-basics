@@ -2578,7 +2578,11 @@
     "NO_QUICK_LINKS":"No Quick Links Available",
     "NO_ALERTS":"No Alerts & Notifications Available",
     "RESET":"Reset",
-    "SEARCH":"Search"
+    "SEARCH": "Search",
+    "PACKAGE_ADDED": "Package Added",
+    "PACKAGE_ADDED_SUCCESS": "{{package}} has been successfully added in the Package list.",
+    "PACKAGE_REJECTED": "Package Rejected",
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} has been successfully rejected from Alerts & Notifications"
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
