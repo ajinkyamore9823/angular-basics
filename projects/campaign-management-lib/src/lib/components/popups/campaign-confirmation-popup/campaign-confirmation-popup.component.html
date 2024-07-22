@@ -9,7 +9,12 @@
         <div class="bottom-line"></div>
         <div class="content-text">
             <p *ngIf="data?.isApprovalRequest" class="popup-content">
-                {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_APPROVE_MSG' | translate:{displayMessage:data?.alert.displayMessage} }}
+                <span *ngIf="data.alert?.type === 'campaign' ">
+                    {{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_APPROVE_MSG' | translate:{displayMessage:data?.alert.displayMessage} }}
+                </span>
+                <span *ngIf="data.alert?.type === 'package'">
+                    {{'CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_APPROVE_MSG' | translate:{displayMessage:data?.alert.displayMessage} }}
+                </span>
             </p>
 
             <p *ngIf="!data?.isApprovalRequest" class="popup-content">

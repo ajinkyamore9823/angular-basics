@@ -2693,7 +2693,12 @@
     "NO_QUICK_LINKS": "No hay Enlaces Rápidos Disponibles",
     "NO_ALERTS": "No hay Alertas y Notificaciones Disponibles",
     "RESET": "Reiniciar",
-    "SEARCH": "Buscar"
+    "SEARCH": "Buscar",
+    "PACKAGE_ADDED": "Paquete Añadido",
+    "PACKAGE_ADDED_SUCCESS": "{{package}} ha sido añadido con éxito a la lista de paquetes.",
+    "PACKAGE_REJECTED": "Paquete Rechazado",
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} ha sido rechazado con éxito de Alertas y Notificaciones",
+    "PACKAGE_APPROVE_MSG": "Estás aprobando el '{{displayMessage}}', Al ser aprobado será añadido en la Lista de Paquetes."
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
