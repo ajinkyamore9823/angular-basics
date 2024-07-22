@@ -46,11 +46,27 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
   START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
   DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
+  ALL_VEHICLES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ALL_VEHICLES';
+  ELECTRIC = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ELECTRIC';
+  DIESEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DIESEL';
+  HYBRID = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.HYBRID';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
   resolutionArray = [];
   faultArray = [];
+
+  sortFilterArray = [this.ALL_VEHICLES, this.ELECTRIC, this.DIESEL, this.HYBRID];
+  activeSortBy = this.sortFilterArray[0];
+  sortedItems = [];
+  filteredComponents = [
+    { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K', status: 'critical', progress: 9 },
+    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K', status: 'bad', progress: 15 },
+    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K', status: 'bad', progress: 19 },
+    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K', status: 'bad', progress: 20 },
+    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
+    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
+  ]
 
   chasis_no: any
   showCal = false;
@@ -1711,35 +1727,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
   }
 
-  sortFilterArray = [
-    {
-      key: 'All',
-      value: 'All'
-    },
-    {
-      key: 'Electric',
-      value: 'Electric'
-    },
-    {
-      key: 'Diesel',
-      value: 'Diesel'
-    },
-    {
-      key: 'Hybrid',
-      value: 'Hybrid'
-    }
-  ];
-  activeSortBy = this.sortFilterArray[0];
-  sortedItems = [];
-
   filterClickHandle(e) {
     this.activeSortBy = e;
-    
-    if (this.activeSortBy.value === 'All') {
-      this.sortedItems = this.vehicleList;
-    } else {
-      this.sortedItems = this.vehicleList.filter(item => item.type === this.activeSortBy.value);
-    }
+
+  }
+
+  onViewClick(){
+    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring/vehicle-component-list']);
   }
 
 }

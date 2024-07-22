@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-vehicle-component-list',
@@ -17,6 +18,7 @@ export class VehicleComponentListComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
+    private router: Router,
   ) { }
 
   mainContentOptions = {
@@ -114,4 +116,7 @@ export class VehicleComponentListComponent implements OnInit {
     dialogRef.afterClosed().subscribe(result => { });
   }
 
+  onBackClick() {
+    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+  }
 }

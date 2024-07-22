@@ -258,10 +258,6 @@ img {
   align-items: flex-start;
   padding: 0px;
 
-  width: 760px;
-  height: 128px;
-
-
   /* Inside auto layout */
 
   flex: none;
@@ -957,25 +953,17 @@ button>span {
   fill: #fff;
 }
 
-
-// ::ng-deep .custom-wrapper.select-disable{
-// overflow-y: hidden;
-// }
-
-
-
 .vehicle-data-card {
   padding: 0;
   background: var(--application-background-color-layer-3);
   border-radius: 8px;
   overflow: hidden;
-  height: 556px;
+  height: 535px;
 }
 
 .card-header-div {
   border-bottom: 4px solid #00B918;
   width: 100%;
-  // height: 86px;
   padding: 10px 20px;
   display: flex;
   justify-content: space-between;
@@ -985,9 +973,7 @@ button>span {
 
 .card-data-div {
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-  width: 100%;
-  height: 86px;
-  padding: 10px 20px;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1025,9 +1011,8 @@ button>span {
   border-radius: 20px;
   padding: 0px 10px;
   margin-top: 20px;
+  cursor: pointer;
 }
-
-.card-header-right {}
 
 .scroll-div {
   overflow-y: auto;
@@ -1063,8 +1048,8 @@ button>span {
   width: auto;
 }
 
-.orange-border {
-  border-bottom: 4px solid #ffa400;
+.bt-border {
+  border-bottom: 4px solid #F67570;
 }
 
 .trip-overview-card {
@@ -1247,40 +1232,6 @@ button>span {
   margin-top: 2px;
 }
 
-// .div-map-container {
-//   height: 365px;
-//   display: -webkit-inline-flex;
-
-//   .div-map-container-2 {
-//     overflow-x: hidden;
-//     overflow-x: hidden;
-//     width: 70%;
-//     height: 100%;
-//   }
-
-//   .map-box-div {
-//     border-radius: 8px;
-//     background: #293746;
-//     height: 100%;
-//   }
-
-//   .map-heading-div {
-//     padding: 10px;
-//     font-family: var(--application-primary-font-regular);
-//     font-style: normal;
-//     font-size: 16px;
-//     line-height: 22px;
-//     align-items: center;
-//     text-align: center;
-//     letter-spacing: 0.861588px;
-//     cursor: pointer;
-//   }
-
-//   .padding-r-45 {
-//     padding-right: 45px;
-//   }
-// }
-
 .map-div {
   margin-top: 14px;
   width: 66%;
@@ -1347,72 +1298,6 @@ button>span {
  
 }
 
-// .ota-div-container {
-//   height: 100%;
-//   margin-left: 10px;
-//   width: 30%;
-
-//   .ota-div-container-inner {
-//     border-radius: 8px;
-//     background: #293746;
-//     height: 100%;
-//     background: #293746;
-//     height: 100%;
-//     border-radius: 8px;
-//   }
-
-//   .ota-div-heading {
-//     padding: 10px;
-//     font-family: var(--application-primary-font-regular);
-//     font-style: normal;
-//     font-size: 16px;
-//     line-height: 22px;
-//     align-items: center;
-//     text-align: center;
-//     letter-spacing: 0.861588px;
-//   }
-
-//   .ota-data-div {
-//     border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-//   }
-
-//   .ota-inner-div {
-//     margin: 10px;
-//     text-align: left;
-//   }
-
-//   .padding-left-0 {
-//     padding-left: 0px
-//   }
-
-//   .ota-data-label {
-//     height: 14px;
-//     font-family: var(--application-primary-font-regular);
-//     font-style: normal;
-//     font-size: 16px;
-//     line-height: 24px;
-//     color: #FFFFFF;
-//     text-transform: uppercase;
-//     flex: none;
-//     order: 0;
-//     flex-grow: 0;
-//   }
-
-//   .ota-due-label {
-//     margin-top: 15px;
-//     width: 244px;
-//     font-family: var(--application-primary-font-regular);
-//     font-style: normal;
-//     font-size: 13px;
-//     line-height: 15px;
-//     color: #FFFFFF;
-//     opacity: 0.5;
-//     flex: none;
-//     order: 2;
-//     align-self: stretch;
-//     flex-grow: 0;
-//   }
-// }
 
 .full-div {
   width: 100%;
@@ -2009,7 +1894,6 @@ button>span {
 
 ::ng-deep .popover-body {
   background-color: #202e38;
-  ;
   padding: 10px;
   border-radius: 8px;
   width: fit-content;
@@ -2041,4 +1925,78 @@ button>span {
 .wd {
   width: auto;
   height: auto;
+}
+
+.disp-none {
+  display: none !important;
+}
+
+.selection-check {
+  display: inline-block !important;
+}
+
+.panel-checkbox {
+  width: 18px;
+  height: 12px;
+}
+
+.components-card {
+
+  .component-row {
+    padding: 16px;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+  }
+
+  .component-info {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .component-remaining {
+    color: white;
+    opacity: 0.5;
+    font-size: 13px;
+  }
+
+  .font-16 {
+    font-size: 16px;
+  }
+
+  .component-version {
+    font-size: 13px;
+  }
+
+  .progress {
+    height: 8px;
+    background-color: rgba(97, 151, 187, 0.5);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    margin: 5px 0px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    border-radius: 5px;
+  }
+
+  .critical {
+    background-color: #C01109;
+    width: 100%;
+  }
+
+  .bad {
+    background-color: #F77C00;
+    width: 100%;
+  }
+
+  .ok {
+    background-color: #FFD600;
+    width: 100%;
+  }
+
+  .good {
+    background-color: #6FD207;
+    width: 100%;
+  }
 }
