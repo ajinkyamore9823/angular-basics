@@ -1,5 +1,5 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'"
-  [breadcrumb]="breadcrumb |translate">
+  [breadcrumb]="breadcrumb">
   <section class="assign-trip">
 
     <div class="kamp-tab-outer-area">
@@ -149,14 +149,14 @@
               </div>
             </div>
             <div class="trip-inp-div-no-center">
-              <div class="col-3 add-stop-button-div">
-                <button class="kamp-secondary-button-with-border h-45 pd-0" 
+              <div class="col add-stop-button-div">
+                <button class="kamp-secondary-button-with-border h-45 " 
                 [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                 (click)="onAddStopsBtnClick()">
                   <img class="" src="/assets/img/icon/Add-icon.png" alt="">
                   {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ADD_STOP'|translate}}
                 </button>
-                <button class="kamp-secondary-button-with-border h-45 pd-0" (click)="openMapView()">
+                <button class="kamp-secondary-button-with-border h-45 " (click)="openMapView()">
                   <img class="" src="/assets/img/icon/Vector.png" alt="">
                   {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAP_VIEW'|translate}}
                 </button>

@@ -160,9 +160,9 @@
 .add-stop-button-div {
   // align-self: flex-end;
   display: flex;
-  justify-content: space-between;
   padding-top: 20px;
   margin-bottom: 20px;
+  column-gap: 20px;
 }
 
 .border-div {
@@ -279,7 +279,7 @@
 
 .h-45 {
   height: 45px;
-  width: 45%;
+  width: fit-content;
 }
 
 .filter-heading {

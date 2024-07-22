@@ -1450,8 +1450,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Route Management",
-        "ROUTE_NAME_BREADCRUMB": "Route Management > Route Dashboard > Route Name",
+        "ROUTE_NAME_BREADCRUMB": "Route Management > Route Dashboard > Route Name > ",
         "ROUTE_DASH_BREADCRUMB": "Route Management > Route Dashboard > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Edit Route: Vehicles & Drivers",
         "BACK": "Back",
         "UPDATE": "Update",
         "ROUTE_NAME": "Route Name",
@@ -1533,7 +1534,8 @@
         "BROKEN_WITH_NEW": "You are replacing broken car with new car.",
         "ARE_YOU_SURE_SELECTED_CAR": "Are you sure, you have selected an extra car for the trip.",
         "CLICK_YES": "Please click \"Yes\" to proceed.",
-        "YES": "Yes"
+        "YES": "Yes",
+        "NO_VEHICLE_DATA_AVAILABLE":"No vehicle data available"
       }
     },
     "VEHICLE_MONITORING": {
