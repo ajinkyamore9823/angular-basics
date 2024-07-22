@@ -1459,6 +1459,7 @@
         "START_LOCATION": "Lieu de départ",
         "DESTINATION": "Destination",
         "ROUTE_STATUS": "Statut de l'itinéraire",
+        "MAKE_AND_MODEL":"MARQUE ET MODÈLE",
         "ROUTE_START_DATE": "Date de début de l'itinéraire",
         "ROUTE_END_DATE": "Date de fin de l'itinéraire",
         "TOTAL_VEHICLE": "Nombre total de véhicules",
