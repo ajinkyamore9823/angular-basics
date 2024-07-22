@@ -1461,6 +1461,7 @@
         "VEHICLES_DRIVERS": "Vehicles & Drivers",
         "MAKE_MODEL": "Make & Model",
         "REGISTRATION_NO": "Registration No",
+        "MAKE_AND_MODEL":"Make & Model",
         "VIN": "Vin",
         "DRIVER_SCORE": "Driver Score",
         "DRIVER": "Driver",
@@ -2870,7 +2871,8 @@
     "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} characters allowed",
     "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
     "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot"
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
+    "NO_DATA_TO_DISPLAY":"No data to display"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",

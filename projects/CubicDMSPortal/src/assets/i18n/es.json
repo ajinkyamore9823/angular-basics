@@ -1597,6 +1597,7 @@
         "VEHICLES_DRIVERS": "Vehículos y conductores",
         "MAKE_MODEL": "Haz un modelo",
         "REGISTRATION_NO": "Número de registro",
+        "MAKE_AND_MODEL":"HAZ UN MODELO",
         "VIN": "vino",
         "DRIVER_SCORE": "Puntuación del conductor",
         "DRIVER": "Conductora",
@@ -3001,7 +3002,8 @@
     "MAXIMUM_CHARS_ALLOWED":"Maximum {{maxlength}} caractères autorisés",
     "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point"
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point",
+    "NO_DATA_TO_DISPLAY":"no hay información para mostrar"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
