@@ -1465,6 +1465,7 @@
         "VEHICLES_DRIVERS": "Vehicles & Drivers",
         "MAKE_MODEL": "Make & Model",
         "REGISTRATION_NO": "Registration No",
+        "MAKE_AND_MODEL":"Make & Model",
         "VIN": "Vin",
         "DRIVER_SCORE": "Driver Score",
         "DRIVER": "Driver",
@@ -2572,6 +2573,7 @@
     "RESUME_ERROR_MSG": "An error occurred while trying to resume the {{campaign{}, Please try again later.",
     "PAUSE_ERROR_MSG": "An error occurred while trying to pause the {{campaign}}, Please try again later.",
     "REJECT_CAMPAIGN": "Reject Campaign",
+    "REJECT_PACKAGE": "Reject Package",
     "APPROVAL_REQUEST": "Approval Request",
     "CAMPAIGN_APPROVE_MSG": "You are approving the '{{displayMessage}}', Upon approval it will be added in Active Campaigns List.",
     "CAMPAIGN_REJECT_MSG": "You are rejecting '{{displayMessage}}', upon rejecting it will be removed from Alerts & Notifications.",
@@ -2862,15 +2864,17 @@
     "HARDWARE_COMPONENT": "Hardware Component",
     "COMMAND_ID": "Command ID",
     "SELECT_ALL_VEHICLES": "Select all vehicles",
-    "SUCCESS": "Success",
-    "MUST_BE_BETWEEN_TWO_NUMBERS": "Must be between {{minlength}} and {{maxlength}} characters",
-    "MINIMUM_NUMBER_REQUIRED": "Minimum {{minlength}} numbers required",
-    "MINIMUM_CHAR_REQUIRED": "Minimum {{ minlength }} characters required",
-    "MAXIMUM_NUMBERS_ALLOWED": "Maximum {{ maxlength }} numbers allowed",
-    "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} characters allowed",
-    "NO_LEADING_TRAILING_SPACES.": "Please ensure there are no leading or trailing spaces.",
-    "INSTRUCTIONS_PROVIDED": "Please follow naming rules as per instructions provided in (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Must contain alphanumeric characters, dash and dot"
+    "SUCCESS":"Success",
+    "MUST_BE_BETWEEN_TWO_NUMBERS":"Must be between {{minlength}} and {{maxlength}} characters",
+    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numbers required",
+    "MINIMUM_CHAR_REQUIRED":"Minimum {{ minlength }} characters required",
+    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} numbers allowed",
+    "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} characters allowed",
+    "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
+    "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
+    "NO_DATA_TO_DISPLAY":"No data to display"
+
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
@@ -2920,5 +2924,7 @@
   "Data Science > Electric Power Steering > Predictions": "Data Science > Electric Power Steering > Predictions",
   "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
-  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data"
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
+  "REGULAR":"REGULAR",
+  "CRITICAL":"CRITICAL"
 }

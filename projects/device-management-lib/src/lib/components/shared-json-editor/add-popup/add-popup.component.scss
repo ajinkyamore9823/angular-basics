@@ -1,6 +1,6 @@
-@import "../../popup.scss" ;
+@import "../../popup.scss";
 
-@import "../../popup2.scss" ;
+@import "../../popup2.scss";
 
 // ::ng-deep mat-tree .menu-container {
 //   padding: 0 15px !important;
@@ -30,7 +30,7 @@
 //     max-width: 100%;
 //     max-height: 100%;
 //   }
-  
+
 //   .x-icon-wrapper {
 //     display: flex;
 //     align-items: center;
@@ -40,7 +40,7 @@
 //     border-radius: 1000px;
 //     background-color: #3F6179;
 //     text-align: center;
-  
+
 //     mat-icon {
 //       font-size: 20px;
 //       display: flex;
@@ -48,17 +48,17 @@
 //       justify-content: center;
 //     }
 //   }
-  
+
 //   .done-icon {
 //     color: #000;
 //   }
-  
+
 //   /* Note: If you're using an SVG icon, you should make the class target the `<svg>` element */
 //   .done-icon svg {
 //     fill: #000;
 //   }
-  
-  
+
+
 //   .y-icon-wrapper {
 //     display: flex;
 //     align-items: center;
@@ -68,7 +68,7 @@
 //     border-radius: 1000px;
 //     background-color: var(--yellow);
 //     text-align: center;
-  
+
 //     mat-icon {
 //       font-size: 20px;
 //       display: flex;
@@ -76,98 +76,98 @@
 //       justify-content: center;
 //     }
 //   }
-  
-  // .roles-select-wrapper {
-  //   border: 1px solid #2695DF;
-  //   box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
-  //   border-radius: 8px;
-  //   display: block;
-  //   border-radius: 8px;
-  //   width: 330px;
-  //   position: absolute;
-  //   top: 30%;
-  //   left: 40%;
-  //   background-color: #202E38;
-  //   z-index: 1000;
-  
-  //   .roles-select-header {
-  //     display: flex;
-  //     align-items: center;
-  //     padding: 1em;
-  //     justify-content: space-between;
-  //   }
-  
-  //   .roles-select-body {
-  //     padding: 1.5em;
-  //     display: flex;
-  //     flex-direction: column;
-  //     height: 20vh;
-  //     width: 330px;
-  
-  //     &::-webkit-scrollbar {
-  //       width: 8px;
-  //     }
-  
-  //     &::-webkit-scrollbar-track {
-  //       background-color: #293645;
-  //     }
-  
-  //     &::-webkit-scrollbar-thumb {
-  //       background-color: #3F6179;
-  //       border: 0.2px solid #293645;
-  //       border-radius: 4px;
-  //     }
-  
-  //     mat-radio-button {
-  //       display: block;
-  //       width: 100%;
-  //       padding: 0.5em;
-  //     }
-  //   }
-  // }
-  
-  
-  // .roles-select-footer {
-  //   padding: 1em;
-  //   display: flex;
-  //   overflow: auto;
-  //   width: auto;
-  //   margin-left: 127px;
-  // }
-  
-  // ::ng-deep app-button .app-btn {
-  //   font-family: var(--application-primary-font-medium) !important;
-  //   width: 66px;
-  //   padding: 10px;
-  //   background: var(--secondary-button-background);
-  //   border-radius: 4px;
-  // }
-  
-  ::ng-deep .mat-dialog-content {
-    overflow: hidden !important;
-    margin: 0px;
-    padding: 0px;
-    max-height: 75vh;
-  }
-  
-  ::ng-deep .mat-dialog-container {
-    transform: none;
-    background: #202E38;
-    border: 1px solid var(--application-primary-color);
-    box-shadow: 0 0 30px 0 #c1d82F33;
-    border-radius: 8px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0px !important;
-      width: 100% !important;
-      height: 100%  !important;
-      left: 561px;
-  }
-  
-  .dialog-container{
-    .roles-select-header{
+
+// .roles-select-wrapper {
+//   border: 1px solid #2695DF;
+//   box-shadow: 0px 0px 50px rgba(0, 151, 255, 0.5);
+//   border-radius: 8px;
+//   display: block;
+//   border-radius: 8px;
+//   width: 330px;
+//   position: absolute;
+//   top: 30%;
+//   left: 40%;
+//   background-color: #202E38;
+//   z-index: 1000;
+
+//   .roles-select-header {
+//     display: flex;
+//     align-items: center;
+//     padding: 1em;
+//     justify-content: space-between;
+//   }
+
+//   .roles-select-body {
+//     padding: 1.5em;
+//     display: flex;
+//     flex-direction: column;
+//     height: 20vh;
+//     width: 330px;
+
+//     &::-webkit-scrollbar {
+//       width: 8px;
+//     }
+
+//     &::-webkit-scrollbar-track {
+//       background-color: #293645;
+//     }
+
+//     &::-webkit-scrollbar-thumb {
+//       background-color: #3F6179;
+//       border: 0.2px solid #293645;
+//       border-radius: 4px;
+//     }
+
+//     mat-radio-button {
+//       display: block;
+//       width: 100%;
+//       padding: 0.5em;
+//     }
+//   }
+// }
+
+
+// .roles-select-footer {
+//   padding: 1em;
+//   display: flex;
+//   overflow: auto;
+//   width: auto;
+//   margin-left: 127px;
+// }
+
+// ::ng-deep app-button .app-btn {
+//   font-family: var(--application-primary-font-medium) !important;
+//   width: 66px;
+//   padding: 10px;
+//   background: var(--secondary-button-background);
+//   border-radius: 4px;
+// }
+
+::ng-deep .mat-dialog-content {
+  overflow: hidden !important;
+  margin: 0px;
+  padding: 0px;
+  max-height: 75vh;
+}
+
+::ng-deep .mat-dialog-container {
+  transform: none;
+  background: #202E38;
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px !important;
+  width: 100% !important;
+  height: 100% !important;
+  left: 561px;
+}
+
+.dialog-container {
+  .roles-select-header {
     display: flex;
     align-items: center;
     padding: 1em;
@@ -182,12 +182,15 @@
     border-bottom: 1px solid #7b7b7b;
     padding: 20px;
     width: 100%;
-    }
-    .roles-select-body{
-      padding: 20px;
-    .roles-select-radio{
+  }
+
+  .roles-select-body {
+    padding: 20px;
+
+    .roles-select-radio {
       height: 70px;
-      .radio-label{
+
+      .radio-label {
         width: 100%;
         font-family: var(--application-primary-font-regular);
         font-style: normal;
@@ -196,47 +199,55 @@
         color: #FFFFFF;
         padding-bottom: 5px;
       }
-      .radio-key-button{
+
+      .radio-key-button {
         padding-right: 20px;
-      padding-top: 7px;
+        padding-top: 7px;
       }
-      .radio-object-button{
+
+      .radio-object-button {
         padding: 0px !important;
-      padding-right: 10px;
+        padding-right: 10px;
       }
     }
-    .inputs-div{
-      .key-input-div{
+
+    .inputs-div {
+      .key-input-div {
         margin-bottom: 15px;
-        .key-label{
-          font-family: var(--application-primary-font-regular);
-        font-style: normal;font-size: 16px;
-        line-height: 24px;
-        color: #FFFFFF;    padding-bottom: 5px;
-        }
-        .key-input{
-          padding: 8px 12px;
-        border-radius: 8px;
-        background: #202E38;
-        border: 1px solid var(--input-border);
-        color: #fff;
-        padding: 19px;
-        max-height: 15px;
-        width: 100%;
-        }
-      }
-      .value-input-div{
-        .value-label
-        {
+
+        .key-label {
           font-family: var(--application-primary-font-regular);
           font-style: normal;
           font-size: 16px;
           line-height: 24px;
           color: #FFFFFF;
           padding-bottom: 5px;
-          }
-        .value-input{
-            padding: 8px 12px;
+        }
+
+        .key-input {
+          padding: 8px 12px;
+          border-radius: 8px;
+          background: #202E38;
+          border: 1px solid var(--input-border);
+          color: #fff;
+          padding: 19px;
+          max-height: 15px;
+          width: 100%;
+        }
+      }
+
+      .value-input-div {
+        .value-label {
+          font-family: var(--application-primary-font-regular);
+          font-style: normal;
+          font-size: 16px;
+          line-height: 24px;
+          color: #FFFFFF;
+          padding-bottom: 5px;
+        }
+
+        .value-input {
+          padding: 8px 12px;
           border-radius: 8px;
           background: #202E38;
           border: 1px solid var(--input-border);
@@ -248,9 +259,16 @@
       }
     }
   }
-  .buttons-container{
-    margin-top: 15px;padding: 20px;border-top: 1px solid #7b7b7b;padding-left: 88px;
-    .key-value-addbtn, .object-addbtn{
+
+  .buttons-container {
+    margin-top: 15px;
+    padding: 20px 0;
+    border-top: 1px solid #7b7b7b;
+    display: flex;
+    justify-content: center;
+
+    .key-value-addbtn,
+    .object-addbtn {
       background-color: var(--primary-button-background);
     }
   }

@@ -510,7 +510,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmApprove', () => {
     it('should approve campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert', type:'campaign' };
       const response = {} as any;
       campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -525,7 +525,7 @@ describe('CampaignDashboardComponent', () => {
 
       expect(campaignDataResourceService.approvePendingCampaignsUsingPOST).toHaveBeenCalled();
       expect(dialogRefMock.close).toHaveBeenCalled();
-      expect(component.openApproveSuccessPopup).toHaveBeenCalledWith(component.selectedAlert);
+      expect(component.openApproveSuccessPopup).toHaveBeenCalledWith(component.selectedAlert,component.selectedAlert.type);
       expect(component.getTableData).toHaveBeenCalled();
       expect(component.getAlertData).toHaveBeenCalled();
     }));
@@ -533,12 +533,11 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmReject', () => {
     it('should reject campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert', type:'campaign' };
       const response = {} as any;
       campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
       component.rejectConfirmationDialogRef = dialogRefMock;
-
       spyOn(component, 'openRejectSuccessPopup');
       spyOn(component, 'getAlertData');
       spyOn(component, 'getTableData');
@@ -548,7 +547,7 @@ describe('CampaignDashboardComponent', () => {
 
       expect(campaignDataResourceService.rejectPendingCampaignsUsingPOST).toHaveBeenCalled();
       expect(dialogRefMock.close).toHaveBeenCalled();
-      expect(component.openRejectSuccessPopup).toHaveBeenCalledWith(component.selectedAlert);
+      expect(component.openRejectSuccessPopup).toHaveBeenCalledWith(component.selectedAlert,component.selectedAlert.type);
       expect(component.getAlertData).toHaveBeenCalled();
       expect(component.getTableData).toHaveBeenCalled();
     }));

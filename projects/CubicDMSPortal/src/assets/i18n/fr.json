@@ -1459,6 +1459,7 @@
         "START_LOCATION": "Lieu de départ",
         "DESTINATION": "Destination",
         "ROUTE_STATUS": "Statut de l'itinéraire",
+        "MAKE_AND_MODEL":"MARQUE ET MODÈLE",
         "ROUTE_START_DATE": "Date de début de l'itinéraire",
         "ROUTE_END_DATE": "Date de fin de l'itinéraire",
         "TOTAL_VEHICLE": "Nombre total de véhicules",
@@ -2572,6 +2573,7 @@
     "RESUME_ERROR_MSG": "Une erreur s'est produite lors de la reprise de la {{campaign}}, Veuillez réessayer plus tard.",
     "PAUSE_ERROR_MSG": "Une erreur s'est produite lors de la mise en pause de la {{campaign}}, Veuillez réessayer plus tard.",
     "REJECT_CAMPAIGN": "Rejeter la Campagne",
+    "REJECT_PACKAGE": "Rejeter le paquet",
     "APPROVAL_REQUEST": "Demande d'Approbation",
     "CAMPAIGN_APPROVE_MSG": "Vous approuvez '{{displayMessage}}', lors de l'approbation, elle sera ajoutée à la Liste des Campagnes Actives.",
     "CAMPAIGN_REJECT_MSG": "Vous rejetez '{{displayMessage}}', lors du rejet, elle sera supprimée des Alertes et Notifications.",
@@ -2920,5 +2922,7 @@
   "Data Science > Electric Power Steering > Predictions": "Science des données > Direction assistée électrique > Prédictions",
   "Data Science > Electric Power Steering > Status": "Science des données > Direction assistée électrique > Statut",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Science des données > Direction assistée électrique > Gestion des données > Téléchargement des données",
-  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données"
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
+  "REGULAR":"REGULIER",
+  "CRITICAL":"CRITIQUE"
 }
