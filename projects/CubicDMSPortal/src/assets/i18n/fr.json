@@ -2915,5 +2915,7 @@
   "Data Science > Electric Power Steering > Predictions": "Science des données > Direction assistée électrique > Prédictions",
   "Data Science > Electric Power Steering > Status": "Science des données > Direction assistée électrique > Statut",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Science des données > Direction assistée électrique > Gestion des données > Téléchargement des données",
-  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données"
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
+  "REGULAR":"REGULIER",
+  "CRITICAL":"CRITIQUE"
 }

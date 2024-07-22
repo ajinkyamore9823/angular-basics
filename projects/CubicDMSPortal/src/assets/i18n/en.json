@@ -2915,5 +2915,7 @@
   "Data Science > Electric Power Steering > Predictions": "Data Science > Electric Power Steering > Predictions",
   "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
-  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data"
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
+  "REGULAR":"REGULAR",
+  "CRITICAL":"CRITICAL"
 }
