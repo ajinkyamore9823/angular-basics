@@ -4,33 +4,13 @@ import { waitForAsync } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ChangeDetectorRef, Renderer2 } from '@angular/core';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 //import { PackagesScreenComponent } from './packages-screen.component';
 import { IntercomService, ErrorHandlingService, MenuService, TOASTER_TYPES } from 'common-lib';
 import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService, PackageDataResourceService, SoftwareVersionResourceService, AccountResourceService } from 'api-lib';
-
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PackagesScreenComponent } from './packages-screen.component';
 
-describe('PackagesScreenComponent', () => {
-  let component: PackagesScreenComponent;
-  let fixture: ComponentFixture<PackagesScreenComponent>;
-  
-  beforeEach(async () => {
-    
-    await TestBed.configureTestingModule({
-      declarations: [ PackagesScreenComponent ]
-    })
-    .compileComponents();
-  });
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(PackagesScreenComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  
-});
 
 describe('PackagesScreenComponent', () => {
   let component: PackagesScreenComponent;
@@ -38,12 +18,14 @@ describe('PackagesScreenComponent', () => {
   let router: jasmine.SpyObj<Router>;
   let dialog: jasmine.SpyObj<MatDialog>;
   let intercom: jasmine.SpyObj<IntercomService>;
+  let translate: jasmine.SpyObj<TranslateService>;
   let deviceControllerService: jasmine.SpyObj<DeviceControllerService>;
 
   beforeEach(waitForAsync(() => {
     const routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
-    const intercomSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule', 'getPersist', 'showToaster', 'setPersist']);
+    const intercomSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule', 'getPersist', 'showToaster', 'setPersist', 'setComponentState']);
+    const translateSpy = jasmine.createSpyObj('TranslateService',['onTranslationChange','setDefaultLang'])
     const errorHandlingServiceSpy = jasmine.createSpyObj('ErrorHandlingService', ['handle']);
     const packageServiceSpy = jasmine.createSpyObj('PackageVersionResourceService', ['']);
     const packageDataServiceSpy = jasmine.createSpyObj('PackageDataResourceService', ['']);
@@ -55,10 +37,12 @@ describe('PackagesScreenComponent', () => {
 
     TestBed.configureTestingModule({
       declarations: [PackagesScreenComponent],
+      imports: [TranslateModule.forRoot()],
       providers: [
         { provide: Router, useValue: routerSpy },
         { provide: MatDialog, useValue: dialogSpy },
         { provide: IntercomService, useValue: intercomSpy },
+        { provide: TranslateService, useValue: translateSpy},
         { provide: ErrorHandlingService, useValue: errorHandlingServiceSpy },
         { provide: PackageVersionResourceService, useValue: packageServiceSpy },
         { provide: PackageDataResourceService, useValue: packageDataServiceSpy },
@@ -77,6 +61,7 @@ describe('PackagesScreenComponent', () => {
     router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
     intercom = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    translate = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
     deviceControllerService = TestBed.inject(DeviceControllerService) as jasmine.SpyObj<DeviceControllerService>;
   }));
 
@@ -95,5 +80,3 @@ describe('PackagesScreenComponent', () => {
     expect(component.breadHeight).toBe(100);
   });
 });
-
-
