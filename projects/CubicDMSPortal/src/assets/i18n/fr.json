@@ -1,4 +1,8 @@
 {
+  "HEADER": {
+    "USERS": "Utilisateurs",
+    "DEVICE": "Appareil"
+  },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
       "FLEET_OVERVIEW": "Aperçu de la flotte",
@@ -47,7 +51,7 @@
       "PARAMS": "paramètres",
       "RAMAINING_LIFE": "vie restante %",
       "VEHICLE_COUNT": "nombre de véhicules",
-      "NO_LINKS_AVAILABLE" : "Aucun lien disponible"
+      "NO_LINKS_AVAILABLE": "Aucun lien disponible"
     }
   },
   "USER_MANAGEMENT": {
@@ -85,7 +89,7 @@
       "ATTACHING_CUSTOMERS": "Attachement des clients...",
       "SELECT_USER_ROLE": "Sélectionnez le rôle de l'utilisateur",
       "SELECT_CUSTOMERS": "Sélectionner des clients",
-      "ONLY_ACCEPT_NUMERIC":"N'acceptez que le '+' et 13 caractères numériques"
+      "ONLY_ACCEPT_NUMERIC": "N'acceptez que le '+' et 13 caractères numériques"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Prénom",
@@ -163,8 +167,8 @@
       "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n’a pas la permission d’effectuer l’action respective, veuillez contacter l’administrateur",
       "ROLE_EXIST": "Le nom du rôle existe déjà",
       "ROLE_EXIST_DESC": "Le nom du rôle actuel existe déjà",
-      "THERE_IS_AN_ERROR_WHILE_CREATING":"Une erreur s'est produite lors de la création du rôle, veuillez réessayer plus tard.",
-      "FAILED_TO_CREATE_ROLE":"Échec de la création du rôle"
+      "THERE_IS_AN_ERROR_WHILE_CREATING": "Une erreur s'est produite lors de la création du rôle, veuillez réessayer plus tard.",
+      "FAILED_TO_CREATE_ROLE": "Échec de la création du rôle"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestion des rôles",
@@ -185,7 +189,7 @@
       "ROLE_UPDATED_SUCCESS": "Rôle mis à jour avec succès !",
       "FAILED_TO_UPDATE": "Échec de la mise à jour du rôle.",
       "FAILED_TO_UPDATE_DESC": "Il y a une erreur lors de la mise à jour du rôle, veuillez réessayer plus tard.",
-      "SELECT_DASHBOARD":"Sélectionnez le tableau de bord"
+      "SELECT_DASHBOARD": "Sélectionnez le tableau de bord"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -594,7 +598,7 @@
         "DEVICE_ACCEPTED_COMMAND": "L'appareil a accepté la commande pour",
         "COMMAND_FAILED": "Échec de l'envoi de la commande",
         "DEVICE_FAILED_COMMAND": "L'appareil n'a pas réussi à envoyer la commande pour",
-        "FETCH":"ALLER CHERCHER"
+        "FETCH": "ALLER CHERCHER"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propriétés de l'appareil",
@@ -627,7 +631,7 @@
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOM DU FICHIER DES COMPOSANTS LOGICIELS",
         "VERSION_NO": "NUMÉRO DE VERSION",
         "DDVERSION": "VERSION DD",
-        "COMPONENT_FILE_NAME":"NOM DU FICHIER DU COMPOSANT"
+        "COMPONENT_FILE_NAME": "NOM DU FICHIER DU COMPOSANT"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualisation de la hiérarchie de l'appareil",
@@ -806,15 +810,15 @@
         "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment. Veuillez réessayer plus tard.",
         "MULTIPLE_SELECT_NOT_AVAILABLE": "Sélection multiple non disponible",
         "FEATURE_COMING_SOON": "La fonctionnalité de sélection de plusieurs packages arrive bientôt.",
-        "ENTER_DEVICE_COUNT":"Entrez le nombre de périphériques",
-        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Veuillez saisir le nombre d'appareils par lot.",
-        "DEVICE_COUNT_PER_BATCH_MUST":"Le nombre d'appareils par lot doit être inférieur ou égal au nombre d'appareils sélectionné.",
-        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Saisir le pourcentage d'exécution par lots",
-        "ENTER_CAMPAIGN_DESCRIPTION":"Entrez la description de la campagne",
-        "ENTER_NUMBER_OF_RETRIES":"Entrez le nombre de tentatives",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Veuillez patienter, nous récupérons actuellement les détails du lot de logiciels à partir du serveur.",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Veuillez patienter, nous récupérons actuellement les détails des appareils de la campagne logicielle sur le serveur.",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Veuillez patienter, nous récupérons actuellement les détails des lots de campagnes logicielles sur le serveur. "
+        "ENTER_DEVICE_COUNT": "Entrez le nombre de périphériques",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH": "Veuillez saisir le nombre d'appareils par lot.",
+        "DEVICE_COUNT_PER_BATCH_MUST": "Le nombre d'appareils par lot doit être inférieur ou égal au nombre d'appareils sélectionné.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE": "Saisir le pourcentage d'exécution par lots",
+        "ENTER_CAMPAIGN_DESCRIPTION": "Entrez la description de la campagne",
+        "ENTER_NUMBER_OF_RETRIES": "Entrez le nombre de tentatives",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS": "Veuillez patienter, nous récupérons actuellement les détails du lot de logiciels à partir du serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES": "Veuillez patienter, nous récupérons actuellement les détails des appareils de la campagne logicielle sur le serveur.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES": "Veuillez patienter, nous récupérons actuellement les détails des lots de campagnes logicielles sur le serveur. "
       },
       "CONFIG_TABLE_DETAILS": {
         "CONFIGURATION_TABLES_MANAGEMENT": "Gestion des tables de configuration",
@@ -2514,76 +2518,73 @@
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
-    "CAMPAIGN_MANAGER": "Gestionnaire de campagnes",
+    "VIEW_ALL": "Voir tout",
+    "CAMPAIGN_MANAGER": "Gestionnaire de Campagnes",
     "BREADCRUMB": "Tableau de bord",
     "ACTIVE_CAMPAIGN_MANAGER": {
-      "ACTIVE_CAMPAIGN": "Campagne active",
-      "BREADCRUMB": "Tableau de bord >> Campagne active"
+      "ACTIVE_CAMPAIGN": "Campagne Active",
+      "BREADCRUMB": "Tableau de bord >> Campagne Active"
     },
-    "CAMPAIGN_NAME": "Nom de la campagne",
-    "BATCH_COUNT": "Nombre de lots",
-    "DEVICE_GROUP": "Groupe de périphériques",
-    "START_DATE": "Date de début",
+    "CAMPAIGN_NAME": "Nom de la Campagne",
+    "BATCH_COUNT": "Nombre de Lots",
+    "DEVICE_GROUP": "Groupe de Dispositifs",
+    "START_DATE": "Date de Début",
     "ACTION": "Action",
     "PAUSE": "Pause",
     "ROWS_PER_PAGE": "Lignes par page",
     "FAILED": "Échoué",
-    "PENDING": "En attente",
-    "IN_PROGRESS": "En cours",
-    "COMPLETE": "Complet",
+    "PENDING": "En Attente",
+    "IN_PROGRESS": "En Cours",
+    "COMPLETE": "Terminé",
     "PAUSED_CAMPAIGN_MANAGER": {
-      "PAUSED_CAMPAIGN": "Campagne en pause",
-      "BREADCRUMB": "Tableau de bord >> Campagne en pause"
+      "PAUSED_CAMPAIGN": "Campagne en Pause",
+      "BREADCRUMB": "Tableau de bord >> Campagne en Pause"
     },
     "RESUME": "Reprendre",
-    "PAUSED": "En pause",
-    "QUICK_LINKS": "Liens rapides",
-    "MANAGE_CAMPAIGNS": "Gérer les campagnes",
-    "MANAGE_PACKAGES": "Gérer les packages",
-    "DEVICE_MONITORING": "Surveillance des périphériques",
-    "MANAGE_USERS": "Gérer les utilisateurs",
-    "MANAGE_DEVICE_TYPE": "Gérer le type de périphérique",
-    "MANAGE_DEVICE_GROUPS": "Gérer les groupes de périphériques",
-    "ALERTS_NOTIFICATIONS": "Alertes et notifications",
+    "PAUSED": "En Pause",
+    "QUICK_LINKS": "Liens Rapides",
+    "MANAGE_CAMPAIGNS": "Gérer les Campagnes",
+    "MANAGE_PACKAGES": "Gérer les Packages",
+    "DEVICE_MONITORING": "Surveillance des Dispositifs",
+    "MANAGE_USERS": "Gérer les Utilisateurs",
+    "MANAGE_DEVICE_TYPE": "Gérer le Type de Dispositif",
+    "MANAGE_DEVICE_GROUPS": "Gérer les Groupes de Dispositifs",
+    "ALERTS_NOTIFICATIONS": "Alertes et Notifications",
     "REJECT": "Rejeter",
     "APPROVE": "Approuver",
     "VIEW": "Voir",
-    "RESUME_CAMPAIGN": "Reprendre la campagne",
-    "YOU_ARE_RESUMING": "Vous êtes en train de reprendre",
-    "ACTIVE_CAMPAIGN_LIST": "elle sera ajoutée à la liste des campagnes actives lors de la reprise.",
+    "RESUME_CAMPAIGN": "Reprendre la Campagne",
+    "CAMPAIGN_RESUME_MSG": "Vous reprenez '{{campaign}}', elle sera ajoutée à la liste des Campagnes Actives.",
+    "CAMPAIGN_PAUSE_MSG": "Vous mettez en pause '{{campaign}}', elle sera ajoutée à la liste des Campagnes en Pause.",
     "CANCEL": "ANNULER",
     "YES": "OUI",
-    "CAMPAIGN_RESUMED": "Campagne reprise",
-    "ADDED_SUCCESS": "a été ajoutée avec succès à la liste des campagnes actives.",
-    "PAUSE_CAMPAIGN": "Mettre en pause la campagne",
-    "YOU_ARE_PAUSING": "Vous êtes en train de mettre en pause",
-    "PAUSED_CAMPAIGN_LIST": "elle sera ajoutée à la liste des campagnes en pause lors de la pause.",
-    "CAMPAIGN_PAUSED": "Campagne en pause",
-    "ADDED_IN_PAUSED_LIST": "a été ajoutée avec succès à la liste des campagnes en pause.",
-    "REJECT_CAMPAIGN": "Rejeter la campagne",
-    "YOU_ARE_REJECTING": "Vous êtes en train de rejeter",
-    "REMOVED_ALERTS": "elle sera supprimée des alertes et notifications lors du rejet.",
-    "APPROVAL_REQUEST": "Demande d'approbation",
-    "YOU_ARE_APPROVING": "Vous êtes en train d'approuver",
-    "ADDED_IN_ACTIVE_LIST": "elle sera ajoutée à la liste des campagnes actives lors de l'approbation.",
-    "CAMPAIGN_ADDED": "Campagne ajoutée",
-    "SUCCESS_ADDED_ACTIVE": "a été ajoutée avec succès à la liste des campagnes actives.",
-    "CAMPAIGN_REJECTED": "Campagne rejetée",
-    "REJECTED_SUCCESS": "a été rejetée avec succès des alertes et notifications.",
-    "ERROR": "Erreur",
-    "ERROR_OCCURED": "Une erreur s'est produite lors de la tentative de",
-    "THE": "la",
-    "TRY_AGAIN": "Veuillez réessayer plus tard.",
-    "COULD_NOT_BE": "n'a pas pu être",
-    "SORT_BY_DATE": "Trier par date",
-    "D": "d",
-    "NO_ACTIVE_CAMPAIGNS": "Aucune donnée de campagne active disponible",
-    "NO_PAUSED_CAMPAIGN": "Aucune donnée de campagne en pause disponible",
-    "NO_QUICK_LINKS":"Aucun lien rapide disponible",
-    "NO_ALERTS":"Aucune alerte ni notification disponible",
-    "VIEW_ALL":"Voir tout",
-    "RESET":"Réinitialiser",
-    "SEARCH":"Rechercher"
+    "PAUSE_CAMPAIGN": "Mettre en Pause la Campagne",
+    "SORT_BY_DATE": "Trier par Date",
+    "NO_ACTIVE_CAMPAIGNS": "Aucune donnée disponible pour les Campagnes Actives",
+    "NO_PAUSED_CAMPAIGN": "Aucune donnée disponible pour les Campagnes en Pause",
+    "NO_LINKS_AVAILABLE": "Aucun lien disponible",
+    "CAMPAIGN_ADDED": "Campagne Ajoutée",
+    "CAMPAIGN_REJECTED": "Campagne Rejetée",
+    "CAMPAIGN_REJECTED_SUCCESS_ALERTS": "{{campaign}} a été rejetée avec succès des Alertes et Notifications",
+    "CAMPAIGN_PAUSED": "Campagne en Pause",
+    "CAMPAIGN_PAUSED_SUCCESS": "{{campaign}} a été ajoutée avec succès dans la liste des Campagnes en Pause.",
+    "CAMPAIGN_RESUMED": "Campagne Reprise",
+    "CAMPAIGN_ADDED_SUCCESS": "{{campaign}} a été ajoutée avec succès dans la liste des Campagnes Actives.",
+    "RESUME_ERROR_MSG": "Une erreur s'est produite lors de la reprise de la {{campaign}}, Veuillez réessayer plus tard.",
+    "PAUSE_ERROR_MSG": "Une erreur s'est produite lors de la mise en pause de la {{campaign}}, Veuillez réessayer plus tard.",
+    "REJECT_CAMPAIGN": "Rejeter la Campagne",
+    "APPROVAL_REQUEST": "Demande d'Approbation",
+    "CAMPAIGN_APPROVE_MSG": "Vous approuvez '{{displayMessage}}', lors de l'approbation, elle sera ajoutée à la Liste des Campagnes Actives.",
+    "CAMPAIGN_REJECT_MSG": "Vous rejetez '{{displayMessage}}', lors du rejet, elle sera supprimée des Alertes et Notifications.",
+    "NO_QUICK_LINKS": "Aucun lien rapide disponible",
+    "NO_ALERTS": "Aucune alerte et notification disponible",
+    "RESET": "Réinitialiser",
+    "SEARCH": "Rechercher",
+    "PACKAGE_ADDED": "Colis Ajouté",
+    "PACKAGE_ADDED_SUCCESS": "{{package}} a été ajouté avec succès à la liste des colis.",
+    "PACKAGE_REJECTED": "Colis Rejeté",
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} a été rejeté avec succès des Alertes et Notifications",
+    "PACKAGE_APPROVE_MSG": "Vous approuvez '{{displayMessage}}'. Une fois approuvé, il sera ajouté à la liste des paquets."
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
@@ -2839,7 +2840,7 @@
     "AND": "et",
     "CHARACTERS": "caractères",
     "MINIMUM": "Minimum",
-    "MAXIMUM_CHARACTERS_ALLOWED":"Nombre maximum 30 de caractères autorisés",
+    "MAXIMUM_CHARACTERS_ALLOWED": "Nombre maximum 30 de caractères autorisés",
     "NUMBERS_REQUIRED": "chiffres requis",
     "CHARACTERS_REQUIRED": "caractères requis",
     "MAXIMUM": "Maximum",
@@ -2863,14 +2864,14 @@
     "COMMAND_ID": "Identifiant de commande",
     "SELECT_ALL_VEHICLES": "Sélectionner tous les véhicules",
     "SUCCESS": "Succès",
-    "MUST_BE_BETWEEN_TWO_NUMBERS":"Doit contenir entre {{minlength}} et {{maxlength}} caractères",
-    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numbers required",
-    "MINIMUM_CHAR_REQUIRED":"Minimum {{minlength}} numéros requis",
-    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} numéros autorisés",
-    "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} caractères autorisés",
-    "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
-    "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point"
+    "MUST_BE_BETWEEN_TWO_NUMBERS": "Doit contenir entre {{minlength}} et {{maxlength}} caractères",
+    "MINIMUM_NUMBER_REQUIRED": "Minimum {{minlength}} numbers required",
+    "MINIMUM_CHAR_REQUIRED": "Minimum {{minlength}} numéros requis",
+    "MAXIMUM_NUMBERS_ALLOWED": "Maximum {{ maxlength }} numéros autorisés",
+    "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} caractères autorisés",
+    "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
@@ -2920,5 +2921,7 @@
   "Data Science > Electric Power Steering > Predictions": "Science des données > Direction assistée électrique > Prédictions",
   "Data Science > Electric Power Steering > Status": "Science des données > Direction assistée électrique > Statut",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Science des données > Direction assistée électrique > Gestion des données > Téléchargement des données",
-  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données"
+  "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
+  "REGULAR":"REGULIER",
+  "CRITICAL":"CRITIQUE"
 }

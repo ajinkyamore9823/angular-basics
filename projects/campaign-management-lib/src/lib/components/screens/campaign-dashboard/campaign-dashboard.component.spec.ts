@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { CampaignDashboardComponent } from './campaign-dashboard.component';
 import { IntercomService, PaginationComponent } from 'common-lib';
-import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService, UserResourceService } from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, PackageDataResourceService, PauseCampaignRequestResourceService, UserResourceService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
 import { of, BehaviorSubject, throwError } from 'rxjs';
@@ -16,6 +16,7 @@ import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confir
 import { ActiveCampaignRespDTO } from 'api-lib/model/activeCampaignRespDTO';
 import { AlertsCampaignRespDTO } from 'api-lib/model/alertsCampaignRespDTO';
 import { StatusStat } from 'api-lib/model/statusStat';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 describe('CampaignDashboardComponent', () => {
   let component: CampaignDashboardComponent;
   let fixture: ComponentFixture<CampaignDashboardComponent>;
@@ -26,6 +27,7 @@ describe('CampaignDashboardComponent', () => {
   let dialog: jasmine.SpyObj<MatDialog>;
   let router: jasmine.SpyObj<Router>;
   let route: ActivatedRoute;
+  let httpMock: HttpTestingController;
 
   beforeEach(async () => {
     const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getISub']);
@@ -55,7 +57,8 @@ describe('CampaignDashboardComponent', () => {
         FormsModule,
         TranslateModule.forRoot(),
         NgxDatatableModule,
-        MatMenuModule
+        MatMenuModule,
+        HttpClientTestingModule
       ],
       providers: [
         { provide: IntercomService, useValue: intercomServiceSpy },
@@ -70,7 +73,8 @@ describe('CampaignDashboardComponent', () => {
             queryParams: new BehaviorSubject({})
           } 
         },
-        TranslateService
+        TranslateService,
+        PackageDataResourceService
       ]
     }).compileComponents();
   });
@@ -506,7 +510,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmApprove', () => {
     it('should approve campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -529,7 +533,7 @@ describe('CampaignDashboardComponent', () => {
 
   describe('confirmReject', () => {
     it('should reject campaign and show success popup', fakeAsync(() => {
-      component.selectedAlert = { campaignId: 1, displayMessage: 'Test Alert' };
+      component.selectedAlert = { id: 1, displayMessage: 'Test Alert' };
       const response = {} as any;
       campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
@@ -552,11 +556,11 @@ describe('CampaignDashboardComponent', () => {
 
   describe('onViewClick', () => {
     it('should navigate to software details if severity is HIGH', () => {
-      const mockItem = { severity: 'HIGH', campaignId: 1 };
+      const mockItem = { severity: 'HIGH', id: 1 };
 
       component.onViewClick(mockItem);
 
-      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.campaignId]);
+      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.id]);
     });
 
     it('should not navigate if severity is not HIGH', () => {
@@ -575,8 +579,8 @@ describe('CampaignDashboardComponent', () => {
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
       dialogRefMock.afterClosed.and.returnValue(of(null));
       dialog.open.and.returnValue(dialogRefMock);
-
-      component.openApproveSuccessPopup(mockAlert);
+      const type = 'campaign';
+      component.openApproveSuccessPopup(mockAlert, type);
 
       // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
       //   data: { alert: mockAlert, isApprovalPopup: true },
@@ -593,8 +597,8 @@ describe('CampaignDashboardComponent', () => {
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
       dialogRefMock.afterClosed.and.returnValue(of(null));
       dialog.open.and.returnValue(dialogRefMock);
-
-      component.openRejectSuccessPopup(mockAlert);
+      const type = 'campaign';
+      component.openRejectSuccessPopup(mockAlert, type);
 
       // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
       //   data: { alert: mockAlert, isApprovalPopup: false },
