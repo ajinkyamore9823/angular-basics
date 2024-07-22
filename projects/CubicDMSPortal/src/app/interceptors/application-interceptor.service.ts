@@ -86,6 +86,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
 
   error401Handler(Error401Count: number, next: HttpHandler, request: HttpRequest<any>, error: HttpErrorResponse):
     Observable<HttpEvent<any>> {
+    let conf = this.localStorageService.getItem('config');
     if (Error401Count <= 1) {
       return this.authService.getAccessTokenByRefreshToken(this.authService.authTokens.refreshToken).pipe(catchError((err) => {
         // this.authService.signOut().then(() => {
@@ -104,6 +105,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.localStorageService.removeItem('authTokens');
         this.localStorageService.removeItem('userData');
         this.localStorageService.clearStorage();
+        this.localStorageService.setItem('config',conf);
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -131,6 +133,8 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.localStorageService.removeItem('authTokens');
       this.localStorageService.removeItem('userData');
       this.localStorageService.clearStorage();
+      this.localStorageService.setItem('config',conf);
+
       return throwError(error);
     }
   }
