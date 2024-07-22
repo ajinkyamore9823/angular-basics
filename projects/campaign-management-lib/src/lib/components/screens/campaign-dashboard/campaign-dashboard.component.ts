@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
-import { CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService } from 'api-lib';
+import { CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService, PackageDataResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
@@ -11,6 +11,7 @@ import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confir
 import { MatSelect } from '@angular/material/select';
 import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 import { TranslateService } from '@ngx-translate/core';
+import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -109,7 +110,8 @@ export class CampaignDashboardComponent implements OnInit {
     private userResourceService: UserResourceService,
     private router: Router,
     private route: ActivatedRoute,
-    private translateService:TranslateService
+    private translateService:TranslateService,
+    private packageDataService: PackageDataResourceService
   ) { }
 
   ngOnInit(): void {
@@ -544,46 +546,96 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmApprove() {
-    if (this.selectedAlert && this.selectedAlert.id) {
-      const campaignId = [this.selectedAlert.id];
-      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-        campaignIds: campaignId,
-      };
-      this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
-        .subscribe(
-          (response) => {
-            this.approveConfirmationDialogRef.close();
-            this.openApproveSuccessPopup(this.selectedAlert);
-            setTimeout(() => {
-              this.getTableData(); 
-              this.getAlertData(); 
-            }, 1500);
-          }
-        );
-    } else {
-      this.approveConfirmationDialogRef.close();
+    if (this.selectedAlert?.type === 'campaign') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const campaignId = [this.selectedAlert.id];
+        const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+          campaignIds: campaignId,
+        };
+        this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.approveConfirmationDialogRef.close();
+              this.openApproveSuccessPopup(this.selectedAlert,'campaign');
+              setTimeout(() => {
+                this.getTableData(); 
+                this.getAlertData(); 
+              }, 1500);
+            }
+          );
+      } else {
+        this.approveConfirmationDialogRef.close();
+      }
+    } else if (this.selectedAlert?.type === 'package') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const packageIds = [this.selectedAlert.id];
+        const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+          packageDataIds: packageIds,
+          packageStatus: 'approved',
+        };
+
+        this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.approveConfirmationDialogRef.close();
+              this.openApproveSuccessPopup(this.selectedAlert,'package');
+              setTimeout(() => {
+                this.getTableData();
+                this.getAlertData();
+              }, 1500);
+            }
+          );
+      } else {
+        this.approveConfirmationDialogRef.close();
+      } 
     }
   }
 
   confirmReject() {
-    if (this.selectedAlert && this.selectedAlert.id) {
-      const campaignId = [this.selectedAlert.id];
-      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-        campaignIds: campaignId,
-      };
-      this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
-        .subscribe(
-          (response) => {
-            this.rejectConfirmationDialogRef.close();
-            this.openRejectSuccessPopup(this.selectedAlert);
-            setTimeout(() => {
-              this.getAlertData();
-              this.getTableData();
-            },1500)
-          }
-        );
-    } else {
-      this.rejectConfirmationDialogRef.close();
+    if (this.selectedAlert?.type === 'campaign') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const campaignId = [this.selectedAlert.id];
+        const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+          campaignIds: campaignId,
+        };
+        this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.rejectConfirmationDialogRef.close();
+              this.openRejectSuccessPopup(this.selectedAlert, 'campaign');
+              setTimeout(() => {
+                this.getAlertData();
+                this.getTableData();
+              }, 1500)
+            }
+          );
+      } else {
+        this.rejectConfirmationDialogRef.close();
+      }
+    } else if (this.selectedAlert?.type === 'package') {
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const packageIds = [this.selectedAlert.id];
+        const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+          packageDataIds: packageIds,
+          packageStatus: 'approved',
+        };
+        this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.rejectConfirmationDialogRef.close();
+              this.openRejectSuccessPopup(this.selectedAlert, 'package');
+              setTimeout(() => {
+                this.getAlertData();
+                this.getTableData();
+              }, 1500)
+            }
+          );
+      } else {
+        this.rejectConfirmationDialogRef.close();
+      }
     }
   }
 
@@ -593,9 +645,13 @@ export class CampaignDashboardComponent implements OnInit {
     }
   }
 
-  openApproveSuccessPopup(alert): void {
-    const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED');
-    const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS',{campaign:alert?.displayMessage});
+  openApproveSuccessPopup(alert, type): void {
+
+    const titleStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED') :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_ADDED');;
+
+    const messageStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS', { campaign: alert?.displayMessage }) :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_ADDED_SUCCESS', { package: alert?.displayMessage })
 
     this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
@@ -608,9 +664,11 @@ export class CampaignDashboardComponent implements OnInit {
     this.closePopup(this.approveSuccessPopupDialogRef);
   }
 
-  openRejectSuccessPopup(alert): void {
-    const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED');
-    const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED_SUCCESS_ALERTS',{campaign:alert?.displayMessage});
+  openRejectSuccessPopup(alert, type): void {
+    const titleStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED') :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_REJECTED');
+    const messageStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED_SUCCESS_ALERTS', { campaign: alert?.displayMessage }) :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_REJECTED_SUCCESS_ALERTS', { package: alert?.displayMessage });
 
     this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
