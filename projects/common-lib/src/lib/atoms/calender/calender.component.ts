@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 
-const moment = moment_;
+// const moment:any = moment_;
 
 @Component({
   selector: 'calender',

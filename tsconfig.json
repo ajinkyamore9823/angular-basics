@@ -13,6 +13,7 @@
     "target": "es2020",
     "skipLibCheck": true,
     "emitDecoratorMetadata": false,
+    "allowSyntheticDefaultImports": true,
     "typeRoots": [
       "node_modules/@types"
     ],
