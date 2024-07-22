@@ -1,4 +1,8 @@
 {
+  "HEADER": {
+    "USERS": "Usuarios",
+    "DEVICE": "Dispositivo"
+  },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
       "FLEET_OVERVIEW": "Resumen de Flota",
@@ -47,7 +51,7 @@
       "PARAMS": "parámetros",
       "RAMAINING_LIFE": "vida restante %",
       "VEHICLE_COUNT": "cantidad de vehículos",
-      "NO_LINKS_AVAILABLE" : "No hay enlaces disponibles"
+      "NO_LINKS_AVAILABLE": "No hay enlaces disponibles"
     }
   },
   "USER_MANAGEMENT": {
@@ -85,8 +89,8 @@
       "ATTACHING_CUSTOMERS": "Adjuntando clientes...",
       "SELECT_USER_ROLE": "Seleccionar rol de usuario",
       "SELECT_CUSTOMERS": "Seleccionar clientes",
-      "CREATING_NEW_USER":"Création d'un nouvel utilisateur !",
-      "ONLY_ACCEPT_NUMERIC":"Sólo acepte '+' y 13 caracteres numéricos"
+      "CREATING_NEW_USER": "Création d'un nouvel utilisateur !",
+      "ONLY_ACCEPT_NUMERIC": "Sólo acepte '+' y 13 caracteres numéricos"
     },
     "EDIT_USER": {
       "FIRST_NAME": "Nombre",
@@ -164,8 +168,8 @@
       "DOSENT_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "ROLE_EXIST": "El nombre del rol ya existe",
       "ROLE_EXIST_DESC": "El nombre del rol actual ya existe",
-      "THERE_IS_AN_ERROR_WHILE_CREATING":"Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
-      "FAILED_TO_CREATE_ROLE":"No se pudo crear el rol"
+      "THERE_IS_AN_ERROR_WHILE_CREATING": "Se produjo un error al crear el rol, inténtelo nuevamente más tarde.",
+      "FAILED_TO_CREATE_ROLE": "No se pudo crear el rol"
     },
     "EDIT_ROLE": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
@@ -186,7 +190,7 @@
       "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
       "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
       "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
-      "SELECT_DASHBOARD":"Seleccionar panel"
+      "SELECT_DASHBOARD": "Seleccionar panel"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -594,7 +598,7 @@
         "DEVICE_ACCEPTED_COMMAND": "El dispositivo ha aceptado el comando para",
         "COMMAND_FAILED": "Error al enviar comando",
         "DEVICE_FAILED_COMMAND": "El dispositivo ha fallado al enviar el comando para",
-        "FETCH":"BUSCAR"
+        "FETCH": "BUSCAR"
       },
       "DEVICE_PROPERTIES": {
         "DEVICE_PROPERTIES": "Propiedades del Dispositivo",
@@ -627,7 +631,7 @@
         "SOFTWARE_COMPONENTS_FILE_NAME": "NOMBRE DEL ARCHIVO DE COMPONENTES DE SOFTWARE",
         "VERSION_NO": "NÚMERO DE VERSIÓN",
         "DDVERSION": "DDVERSION",
-        "COMPONENT_FILE_NAME":"NOMBRE DEL ARCHIVO DEL COMPONENTE"
+        "COMPONENT_FILE_NAME": "NOMBRE DEL ARCHIVO DEL COMPONENTE"
       },
       "DEVICE_HIERARCHY": {
         "VISUALIZATION": "Visualización de la jerarquía del dispositivo.",
@@ -754,15 +758,15 @@
         "CONFIGURATION_TABLES_PACKAGE_COMPONENT_DETAILS": "Detalles de los Componentes del Paquete de Tablas de Configuración",
         "PLEASE_WAIT, CURRENTLY_FETCHING_CONFIGURATION_CAMPAIGN_DETAILS_FROM_SERVER": "Espere. Actualmente se están Obteniendo los Detalles de la Campaña de Configuración del Servidor.",
         "CANNOT_BE_LEFT_BLANK": "No se puede dejar en blanco",
-        "ENTER_DEVICE_COUNT":"Ingrese el recuento de dispositivos",
-        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH":"Ingrese el número de dispositivos por lote.",
-        "DEVICE_COUNT_PER_BATCH_MUST":"El recuento de dispositivos por lote debe ser menor o igual al recuento de dispositivos seleccionados.",
-        "ENTER_BATCH_EXCECUTION_PERCENTAGE":"Ingrese el porcentaje de ejecución del lote",
-        "ENTER_CAMPAIGN_DESCRIPTION":"Ingrese la descripción de la campaña",
-        "ENTER_NUMBER_OF_RETRIES":"Ingrese el número de reintentos",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS":"Espere, actualmente se están obteniendo detalles del lote de software del servidor.",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES":"Espere, actualmente se están obteniendo detalles de los dispositivos de la campaña de software del servidor.",
-        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES":"Espere, actualmente se están obteniendo detalles de los lotes de campañas de software del servidor. "
+        "ENTER_DEVICE_COUNT": "Ingrese el recuento de dispositivos",
+        "PLEASE_ENTER_DEVICE_COUNT_PER_BATCH": "Ingrese el número de dispositivos por lote.",
+        "DEVICE_COUNT_PER_BATCH_MUST": "El recuento de dispositivos por lote debe ser menor o igual al recuento de dispositivos seleccionados.",
+        "ENTER_BATCH_EXCECUTION_PERCENTAGE": "Ingrese el porcentaje de ejecución del lote",
+        "ENTER_CAMPAIGN_DESCRIPTION": "Ingrese la descripción de la campaña",
+        "ENTER_NUMBER_OF_RETRIES": "Ingrese el número de reintentos",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCH_DETAILS": "Espere, actualmente se están obteniendo detalles del lote de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_DEVICES": "Espere, actualmente se están obteniendo detalles de los dispositivos de la campaña de software del servidor.",
+        "PLEASE_WAIT_CURRENTLY_FETCHING_BATCHES": "Espere, actualmente se están obteniendo detalles de los lotes de campañas de software del servidor. "
       },
       "CONFIG_TABLE_DETAILS": {
         "VALIDATION_ERROR": "Error de validacion",
@@ -2645,76 +2649,73 @@
     }
   },
   "CAMPAIGN_MANAGER_DASHBOARD": {
-    "CAMPAIGN_MANAGER": "Director de campaña",
-    "BREADCRUMB": "Panel",
+    "VIEW_ALL": "Ver todo",
+    "CAMPAIGN_MANAGER": "Gestor de Campañas",
+    "BREADCRUMB": "Panel de Control",
     "ACTIVE_CAMPAIGN_MANAGER": {
-      "ACTIVE_CAMPAIGN": "Campaña activa",
-      "BREADCRUMB": "Panel >> Campaña activa"
+      "ACTIVE_CAMPAIGN": "Campaña Activa",
+      "BREADCRUMB": "Panel de Control >> Campaña Activa"
     },
-    "CAMPAIGN_NAME": "Nombre de campaña",
-    "BATCH_COUNT": "Recuento de lotes",
-    "DEVICE_GROUP": "Grupo de dispositivos",
-    "START_DATE": "Fecha de inicio",
+    "CAMPAIGN_NAME": "Nombre de la Campaña",
+    "BATCH_COUNT": "Cantidad de Lotes",
+    "DEVICE_GROUP": "Grupo de Dispositivos",
+    "START_DATE": "Fecha de Inicio",
     "ACTION": "Acción",
-    "PAUSE": "Pausa",
+    "PAUSE": "Pausar",
     "ROWS_PER_PAGE": "Filas por página",
-    "FAILED": "Fallida",
+    "FAILED": "Fallido",
     "PENDING": "Pendiente",
-    "IN_PROGRESS": "En curso",
-    "COMPLETE": "Completa",
+    "IN_PROGRESS": "En Progreso",
+    "COMPLETE": "Completo",
     "PAUSED_CAMPAIGN_MANAGER": {
-      "PAUSED_CAMPAIGN": "Campaña pausada",
-      "BREADCRUMB": "Panel >> Campaña pausada"
+      "PAUSED_CAMPAIGN": "Campaña Pausada",
+      "BREADCRUMB": "Panel de Control >> Campaña Pausada"
     },
     "RESUME": "Reanudar",
-    "PAUSED": "En pausa",
-    "QUICK_LINKS": "enlaces rápidos",
-    "MANAGE_CAMPAIGNS": "Administrar campañas",
-    "MANAGE_PACKAGES": "Administrar paquetes",
-    "DEVICE_MONITORING": "Monitoreo de dispositivos",
-    "MANAGE_USERS": "Administrar usuarias",
-    "MANAGE_DEVICE_TYPE": "Administrar tipo de dispositivo",
-    "MANAGE_DEVICE_GROUPS": "Administrar grupos de dispositivos",
-    "ALERTS_NOTIFICATIONS": "Alertas y notificaciones",
+    "PAUSED": "Pausada",
+    "QUICK_LINKS": "Enlaces Rápidos",
+    "MANAGE_CAMPAIGNS": "Gestionar Campañas",
+    "MANAGE_PACKAGES": "Gestionar Paquetes",
+    "DEVICE_MONITORING": "Monitoreo de Dispositivos",
+    "MANAGE_USERS": "Gestionar Usuarios",
+    "MANAGE_DEVICE_TYPE": "Gestionar Tipo de Dispositivo",
+    "MANAGE_DEVICE_GROUPS": "Gestionar Grupos de Dispositivos",
+    "ALERTS_NOTIFICATIONS": "Alertas y Notificaciones",
     "REJECT": "Rechazar",
     "APPROVE": "Aprobar",
-    "VIEW": "Vista",
-    "RESUME_CAMPAIGN": "Reanudar campaña",
-    "YOU_ARE_RESUMING": "estas reanudando",
-    "ACTIVE_CAMPAIGN_LIST": "al reanudarse se agregará a la lista de Campañas Activas.",
+    "VIEW": "Ver",
+    "RESUME_CAMPAIGN": "Reanudar Campaña",
+    "CAMPAIGN_RESUME_MSG": "Está reanudando '{{campaign}}', al reanudarla se añadirá a la lista de Campañas Activas.",
+    "CAMPAIGN_PAUSE_MSG": "Está pausando '{{campaign}}', al pausarla se añadirá a la lista de Campañas Pausadas.",
     "CANCEL": "CANCELAR",
     "YES": "SÍ",
-    "CAMPAIGN_RESUMED": "Campaña reanudada",
-    "ADDED_SUCCESS": "se ha agregado correctamente a la lista de Campañas activas.",
-    "PAUSE_CAMPAIGN": "Pausar campaña",
-    "YOU_ARE_PAUSING": "estas haciendo una pausa",
-    "PAUSED_CAMPAIGN_LIST": "Al pausarlo, se agregará a la lista de Campañas en pausa.",
-    "CAMPAIGN_PAUSED": "Campaña en pausa",
-    "ADDED_IN_PAUSED_LIST": "se ha agregado correctamente a la lista de Campañas en pausa.",
-    "REJECT_CAMPAIGN": "Rechazar campaña",
-    "YOU_ARE_REJECTING": "tu estas rechazando",
-    "REMOVED_ALERTS": "al rechazarlo, se eliminará de Alertas y notificaciones.",
-    "APPROVAL_REQUEST": "Solicitud de aprobación",
-    "YOU_ARE_APPROVING": "Estas aprobando la",
-    "ADDED_IN_ACTIVE_LIST": "Tras la aprobación, se agregará a la lista de campañas activas.",
-    "CAMPAIGN_ADDED": "Campaña agregada",
-    "SUCCESS_ADDED_ACTIVE": "se ha agregado correctamente a la lista de Campañas activas. .",
-    "CAMPAIGN_REJECTED": "Campaña rechazada",
-    "REJECTED_SUCCESS": "ha sido rechazado exitosamente de Alertas y Notificaciones.",
-    "ERROR": "Error",
-    "ERROR_OCCURED": "Se produjo un error al intentar",
-    "THE": "la",
-    "TRY_AGAIN": "Por favor, inténtelo de nuevo más tarde.",
-    "COULD_NOT_BE": "no pudo ser",
-    "SORT_BY_DATE": "Ordenar por fecha",
-    "D": "d",
-    "NO_ACTIVE_CAMPAIGNS": "No hay datos de campaña activa disponibles",
-    "NO_PAUSED_CAMPAIGN": "No hay datos de campaña en pausa disponibles",
-    "NO_QUICK_LINKS":"No hay enlaces rápidos disponibles",
-    "NO_ALERTS":"No hay alertas ni notificaciones disponibles",
-    "VIEW_ALL":"Ver todo",
-    "RESET":"Reiniciar",
-    "SEARCH":"Buscar"
+    "PAUSE_CAMPAIGN": "Pausar Campaña",
+    "SORT_BY_DATE": "Ordenar por Fecha",
+    "NO_ACTIVE_CAMPAIGNS": "No hay datos disponibles de Campañas Activas",
+    "NO_PAUSED_CAMPAIGN": "No hay datos disponibles de Campañas Pausadas",
+    "NO_LINKS_AVAILABLE": "No hay Enlaces Disponibles",
+    "CAMPAIGN_ADDED": "Campaña Agregada",
+    "CAMPAIGN_REJECTED": "Campaña Rechazada",
+    "CAMPAIGN_REJECTED_SUCCESS_ALERTS": "{{campaign}} ha sido rechazada exitosamente de Alertas y Notificaciones",
+    "CAMPAIGN_PAUSED": "Campaña Pausada",
+    "CAMPAIGN_PAUSED_SUCCESS": "{{campaign}} ha sido agregada exitosamente en la lista de Campañas Pausadas.",
+    "CAMPAIGN_RESUMED": "Campaña Reanudada",
+    "CAMPAIGN_ADDED_SUCCESS": "{{campaign}} ha sido agregada exitosamente en la lista de Campañas Activas.",
+    "RESUME_ERROR_MSG": "Se produjo un error al intentar reanudar la {{campaign}}, Por favor, inténtelo de nuevo más tarde.",
+    "PAUSE_ERROR_MSG": "Se produjo un error al intentar pausar la {{campaign}}, Por favor, inténtelo de nuevo más tarde.",
+    "REJECT_CAMPAIGN": "Rechazar Campaña",
+    "APPROVAL_REQUEST": "Solicitud de Aprobación",
+    "CAMPAIGN_APPROVE_MSG": "Está aprobando '{{displayMessage}}', Al aprobarlo se añadirá a la Lista de Campañas Activas.",
+    "CAMPAIGN_REJECT_MSG": "Está rechazando '{{displayMessage}}', al rechazarlo se eliminará de Alertas y Notificaciones.",
+    "NO_QUICK_LINKS": "No hay Enlaces Rápidos Disponibles",
+    "NO_ALERTS": "No hay Alertas y Notificaciones Disponibles",
+    "RESET": "Reiniciar",
+    "SEARCH": "Buscar",
+    "PACKAGE_ADDED": "Paquete Añadido",
+    "PACKAGE_ADDED_SUCCESS": "{{package}} ha sido añadido con éxito a la lista de paquetes.",
+    "PACKAGE_REJECTED": "Paquete Rechazado",
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} ha sido rechazado con éxito de Alertas y Notificaciones",
+    "PACKAGE_APPROVE_MSG": "Estás aprobando el '{{displayMessage}}', Al ser aprobado será añadido en la Lista de Paquetes."
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
@@ -2765,11 +2766,11 @@
       "CERTIFICATE_NAME": "Nombre del Certificado",
       "DOWNLOAD": "Descargar"
     },
-    "FAILED_TO_GENERATE_CERTIFICATE":"Failed to generate certificate",
-    "ROOT_CERTIFICATE_GENERATED":"Root Certificate generated",
-    "INTERMEDIATE_CERTIFICATE_GENERATED":"Intermediate Certificate generated",
-    "LEAF_CERTIFICATE_GENERATED":"Leaf Certificate generated",
-    "CERTIFICATE_DOWNLOADED":"Certificate Downloaded",
+    "FAILED_TO_GENERATE_CERTIFICATE": "Failed to generate certificate",
+    "ROOT_CERTIFICATE_GENERATED": "Root Certificate generated",
+    "INTERMEDIATE_CERTIFICATE_GENERATED": "Intermediate Certificate generated",
+    "LEAF_CERTIFICATE_GENERATED": "Leaf Certificate generated",
+    "CERTIFICATE_DOWNLOADED": "Certificate Downloaded",
     "GENERATE_CERTIFICATE": "Generar Certificado",
     "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",
     "CERTIFICATE_INFO_MSG_2": "El valor debe tener entre 3 y 64 caracteres de longitud.",
@@ -2974,7 +2975,7 @@
     "CHARACTERS_REQUIRED": "caracteres requeridos",
     "MAXIMUM": "Máximo",
     "NUMBERS_ALLOWED": "números permitidos",
-    "MAXIMUM_CHARACTERS_ALLOWED":"Máximo de 30 caracteres permitidos",
+    "MAXIMUM_CHARACTERS_ALLOWED": "Máximo de 30 caracteres permitidos",
     "CHARACTERS_ALLOWED": "caracteres permitidos",
     "MINIMUM_THREE_CHARACTERS_REQUIRED": "Se requieren al menos 3 caracteres",
     "MINIMUM_THREE_NUMBERS_REQUIRED": "Se requieren al menos 3 números",
@@ -2994,15 +2995,14 @@
     "COMMAND_ID": "ID de comando",
     "SELECT_ALL_VEHICLES": "Seleccionar todos los vehículos",
     "SUCCESS": "Éxito",
-    "MUST_BE_BETWEEN_TWO_NUMBERS":"Doit contenir entre {{minlength}} et {{maxlength}} caractèresers",
-    "MINIMUM_CHAR_REQUIRED":"Se requieren mínimo {{minlength}} caracteres",
-    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numéros requis",
-    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{maxlength}} numéros autorisés",
-    "MAXIMUM_CHARS_ALLOWED":"Maximum {{maxlength}} caractères autorisés",
-    "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
-    "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point"
-
+    "MUST_BE_BETWEEN_TWO_NUMBERS": "Doit contenir entre {{minlength}} et {{maxlength}} caractèresers",
+    "MINIMUM_CHAR_REQUIRED": "Se requieren mínimo {{minlength}} caracteres",
+    "MINIMUM_NUMBER_REQUIRED": "Minimum {{minlength}} numéros requis",
+    "MAXIMUM_NUMBERS_ALLOWED": "Maximum {{maxlength}} numéros autorisés",
+    "MAXIMUM_CHARS_ALLOWED": "Maximum {{maxlength}} caractères autorisés",
+    "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point"
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",
