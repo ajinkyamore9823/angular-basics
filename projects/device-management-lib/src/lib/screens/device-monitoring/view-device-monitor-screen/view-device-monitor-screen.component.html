@@ -39,7 +39,7 @@
             <h3 title="{{selectedDeviceDetails?.deviceTypeName}}">{{selectedDeviceDetails?.deviceTypeName}} </h3>
         </div>
         </div>
-      <div class="content-1 col-md-12 nd-content2">         
+      <div class="content-1 col-md-12">         
           <div class="device-name col-md-3"  >
             <h5 class="mb-1 content-heading">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DEVICE_STATUS' | translate }}</h5>
             <h3 title="{{selectedDeviceDetails?.connectionState}}">{{selectedDeviceDetails?.connectionState}} </h3>
@@ -55,7 +55,7 @@
         <div class="device-type col-md-3 nd-device-type">
           <h5 class="mb-1 content-heading nd-h5">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NEIGHBOURING_DEVICES' | translate }}</h5>
           <ng-container *hasPermission="viewPermission"> 
-            <h3 class="view-devices"  mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">View Devices
+            <h3 class="view-devices"  mat-stroked-button color="primary" (click)="snav.toggle();getNeighbouringDevices();searchInput.value=''">{{'COMMON.VIEW_DEVICES' | translate}}
           </h3>
         </ng-container>
         </div>

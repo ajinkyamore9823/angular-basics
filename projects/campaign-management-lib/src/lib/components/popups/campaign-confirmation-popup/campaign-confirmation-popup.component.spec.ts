@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CampaignConfirmationPopupComponent } from './campaign-confirmation-popup.component';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CampaignConfirmationPopupComponent', () => {
   let component: CampaignConfirmationPopupComponent;
@@ -10,7 +11,10 @@ describe('CampaignConfirmationPopupComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ CampaignConfirmationPopupComponent ],
-      imports: [ MatDialogModule ],
+      imports: [ 
+        MatDialogModule,
+        TranslateModule.forRoot() 
+      ],
       providers: [
         {
           provide: MAT_DIALOG_DATA, 

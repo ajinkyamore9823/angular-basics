@@ -89,8 +89,8 @@ export class ErrorHandlingService {
 
     returnValue.hasError = true;
     const pattern = formControl.getError('pattern');
-    if (formControl.hasError('required')) {
-      returnValue.getErrorMsg = 'COMMON.CANNOT_BE_LEFT_BLANK';
+      if (formControl.hasError('required')) {
+      returnValue.getErrorMsg = this.translateService.instant('COMMON.CANNOT_BE_LEFT_BLANK');
     } else if (formControl.hasError('maxlength') && formControl.hasError('minlength')) {
       const errorStr = this.translateService.instant('COMMON.MUST_BE_BETWEEN_TWO_NUMBERS', { minlength: formControl.getError('minlength').requiredLength, maxlength: formControl.getError('maxlength').requiredLength });
       returnValue.getErrorMsg = errorStr;

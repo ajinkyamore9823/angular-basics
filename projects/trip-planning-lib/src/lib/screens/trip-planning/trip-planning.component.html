@@ -200,14 +200,14 @@
                 <div class="trip-inp-div-no-center">
                   <div class="col-3 add-stop-button-div">
 
-                    <button class="kamp-secondary-button-with-border h-45 pd-0" 
+                    <button class="kamp-secondary-button-with-border h-45" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
                       (keydown)="preventKeyEvents($event)" (click)="onAddStopsBtnClick()">
                       <img class="" src="/assets/img/Add.svg" alt="">
                       {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ADD_STOP'|translate}}
                     </button>
 
-                    <button class="kamp-secondary-button-with-border h-45 pd-0"
+                    <button class="kamp-secondary-button-with-border h-45"
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat" 
                       (click)="openMapView()">
                       <img class="" src="/assets/img/Vector.svg" alt="">
@@ -372,7 +372,7 @@
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
                     columnWidth="30px" [rowClass]="getRowClass">
 
-                    <ngx-datatable-column [width]="50" [name]="MAKE_MODEL | translate" [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
+                    <ngx-datatable-column  [width]="50"  [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         <mat-checkbox class="" (change)="onRowCheckboxClick(row)"
                           [checked]="selectedVins.includes(row.vin)">
@@ -381,7 +381,7 @@
                       </ng-template>
                     </ngx-datatable-column>
 
-                    <ngx-datatable-column prop="model" name="Make & Model" [draggable]="false" [resizeable]="false" [sortable]="false">
+                    <ngx-datatable-column prop="model" [name]="MAKE_AND_MODEL | translate" [draggable]="false" [resizeable]="false" [sortable]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                         {{row.make}} {{value}}
                       </ng-template>

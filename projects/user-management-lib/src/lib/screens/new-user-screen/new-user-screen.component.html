@@ -55,7 +55,7 @@
        *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('phoneNumber')).hasError && 
               (newUserForm.get('phoneNumber').errors?.pattern || 
                newUserForm.get('phoneNumber').value?.length > 13)">
-    Only accept '+' and 13 numeric characters
+    {{ 'USER_MANAGEMENT.NEW_USER.ONLY_ACCEPT_NUMERIC' | translate}}
         </small>
         
         

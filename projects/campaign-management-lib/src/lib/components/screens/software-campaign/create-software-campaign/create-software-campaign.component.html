@@ -114,14 +114,14 @@
                   <div class="p-2"></div>
                   <div class="w-100">
                     <label for="deviceCount">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT_PER_BATCH' | translate}}:</label>
-                    <input type="number" placeholder="Enter Device Count" formControlName="deviceCount"
+                    <input type="number" placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ENTER_DEVICE_COUNT' | translate}}" formControlName="deviceCount"
                     [disabled]="newCampaignForm.get('selectedOrchestrationType').value" min="0" class="form-control">
                     <small class="form-text text-danger error-msg"
                     *ngIf="newCampaignForm.get('deviceCount').hasError('required') && newCampaignForm.get('deviceCount').touched && !newCampaignForm.get('deviceCount').value">
-                    Please enter Device Count Per Batch.
+                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_ENTER_DEVICE_COUNT_PER_BATCH' | translate}}
                   </small>
                   <small class="form-text text-danger  error-msg" *ngIf="newCampaignForm.get('deviceCount').hasError('deviceCountInvalid')">
-                    Device count per batch must be less than or equal to selected device count.
+                    {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT_PER_BATCH_MUST' | translate}}
                   </small>
                   </div>
     
@@ -133,7 +133,7 @@
                  <div class="p-2"></div>
                   <div class="w-100">
                     <label for="batchExecutionPercentage">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.BATCH_EXECUTION_PERCENTAGE' | translate}}:</label>
-                    <input type="number" placeholder="Enter Batch Execution Percentage"
+                    <input type="number" placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ENTER_BATCH_EXCECUTION_PERCENTAGE' | translate}}"
                       formControlName="batchExecutionPercentage" [disabled]="!isBatchOrchestration" min="0" max="100"
                       class="form-control">
                       <small class="form-text text-danger error-msg"
@@ -195,7 +195,7 @@
           <div class="w-100">
             <label for="email">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_DESCRIPTION' | translate}} <span class="astriks-color">*</span></label>
             <textarea formControlName="campaignDescription" maxlength=100 id="campaignDesc" name="campaignDesc" 
-            placeholder="Enter Campaign Description" class="form-control textarea-width" type="text" autocomplete="off">
+            placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ENTER_CAMPAIGN_DESCRIPTION' | translate }}" class="form-control textarea-width" type="text" autocomplete="off">
           </textarea>
       &nbsp;<small class="form-text text-danger error-msg" *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).hasError">
         {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg |translate }}
@@ -244,10 +244,10 @@
               <div class="w-100">
                 <label for="numberOfRetries">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NUMBER_OF_RE-TRIES' | translate}}:</label><br>
                 <input type="number" formControlName ="numberOfRetries" id="numberOfRetries"
-                 name="numberOfRetries" class="form-control input-width-425" placeholder="Enter Number of Retries">
+                 name="numberOfRetries" class="form-control input-width-425" placeholder="{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.ENTER_NUMBER_OF_RETRIES' | translate}}">
                 &nbsp;<small class="form-text text-danger error-msg"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).hasError">
-                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).getErrorMsg }}
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('numberOfRetries')).getErrorMsg | translate }}
               </small>
               </div>
             </div>
