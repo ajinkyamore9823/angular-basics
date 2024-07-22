@@ -2582,7 +2582,8 @@
     "PACKAGE_ADDED": "Colis Ajouté",
     "PACKAGE_ADDED_SUCCESS": "{{package}} a été ajouté avec succès à la liste des colis.",
     "PACKAGE_REJECTED": "Colis Rejeté",
-    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} a été rejeté avec succès des Alertes et Notifications"
+    "PACKAGE_REJECTED_SUCCESS_ALERTS": "{{package}} a été rejeté avec succès des Alertes et Notifications",
+    "PACKAGE_APPROVE_MSG": "Vous approuvez '{{displayMessage}}'. Une fois approuvé, il sera ajouté à la liste des paquets."
   },
   "CERTIFICATE_MANAGEMENT": {
     "ROOT_CERTIFICATE": {
