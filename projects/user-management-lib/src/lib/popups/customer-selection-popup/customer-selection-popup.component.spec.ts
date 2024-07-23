@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { CustomerSelectionPopupComponent } from './customer-selection-popup.component';
 import { of } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { TranslateLoader, TranslateFakeLoader } from '@ngx-translate/core';
 
 describe('CustomerSelectionPopupComponent', () => {
   let component: CustomerSelectionPopupComponent;
@@ -129,6 +130,7 @@ describe('CustomerSelectionPopupComponent', () => {
   });
 });
 
+
 /*
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -136,6 +138,8 @@ import { of } from 'rxjs';
 import { CustomerSelectionPopupComponent } from './customer-selection-popup.component';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib'; */
+
+/*
 describe('CustomerSelectionPopupComponent', () => {
 
 
@@ -174,20 +178,20 @@ describe('CustomerSelectionPopupComponent', () => {
     ]));
     fixture.detectChanges();
   });
-  /*
+  
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-  */
+  
 
-  /*
+  
   it('should initialize with selected customers', () => {
     expect(component.selectedCustomers.length).toBe(1);
     expect(component.selectedCustomers[0].name).toBe('Test Customer');
   });
-  */
+  
 
-  /*
+  
   it('should set selected and backup customers correctly in ngOnInit', () => {
     component.ngOnInit();
     expect(component.selectedCustomers.length).toBe(1);
@@ -195,9 +199,9 @@ describe('CustomerSelectionPopupComponent', () => {
     expect(component.selectionList.length).toBe(2);
     expect(component.backupCustomers.length).toBe(1);
   });
-*/
 
-  /*
+
+  
   it('should initialize backupCustomers from localStorage if no selected customers', () => {
     mockUserResourceService.getCustomersUsingGET.and.returnValue(of([
       { customerId: 3, name: 'Local Customer' },
@@ -210,8 +214,8 @@ describe('CustomerSelectionPopupComponent', () => {
     expect(component.backupCustomers.length).toBe(1);
     expect(component.backupCustomers[0].name).toBe('Local Customer');
   });
-  */
-  /*
+  
+  
   it('should update selectedCustomers on selection change', () => {
     const item = { customerId: 2, name: 'Another Customer' };
     component.onSelectionRight(item, true);
@@ -219,9 +223,9 @@ describe('CustomerSelectionPopupComponent', () => {
     component.onSelectionLeft(item, true);
     expect(component.selectedCustomers.length).toBe(1);
   });
-  */
   
-  /*
+  
+  
   it('should close the dialog with selected customers on done', () => {
     component.onDone();
     expect(localStorage.getItem('backupCustomers')).toBe(JSON.stringify(component.selectedCustomers));
@@ -231,6 +235,113 @@ describe('CustomerSelectionPopupComponent', () => {
     component.onClose();
     expect(dialogMock.close).toHaveBeenCalledWith(component.backupCustomers);
   });
-  */
-  });
   
+  });
+  */
+
+ 
+  
+import { ReactiveFormsModule } from '@angular/forms';
+
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+
+describe('CustomerSelectionPopupComponent', () => {
+  let component: CustomerSelectionPopupComponent;
+  let fixture: ComponentFixture<CustomerSelectionPopupComponent>;
+  let mockUserResourceService;
+  let mockIntercomService;
+  let dialogMock;
+
+  beforeEach(async () => {
+    mockUserResourceService = jasmine.createSpyObj(['getCustomersUsingGET']);
+    mockIntercomService = jasmine.createSpyObj(['getPersist']);
+    dialogMock = jasmine.createSpyObj(['close']);
+
+    await TestBed.configureTestingModule({
+      declarations: [CustomerSelectionPopupComponent],
+      imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        MatDialogModule,
+        MatCheckboxModule,
+        MatIconModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader
+          }
+        })
+      ],
+      providers: [
+        { provide: UserResourceService, useValue: mockUserResourceService },
+        { provide: IntercomService, useValue: mockIntercomService },
+        { provide: MatDialogRef, useValue: dialogMock },
+        { provide: MAT_DIALOG_DATA, useValue: { customers: [{ name: 'Test Customer' }] } }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CustomerSelectionPopupComponent);
+    component = fixture.componentInstance;
+    // Mock the getPersist method
+    mockIntercomService.getPersist.and.returnValue([{ customerId: 1, name: 'Persisted Customer' }]);
+    // Mock the getCustomersUsingGET method
+    mockUserResourceService.getCustomersUsingGET.and.returnValue(of([
+      { customerId: 1, name: 'Test Customer' },
+      { customerId: 2, name: 'Another Customer' }
+    ]));
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should initialize with selected customers', () => {
+    expect(component.selectedCustomers.length).toBe(1);
+    expect(component.selectedCustomers[0].name).toBe('Test Customer');
+  });
+
+  it('should set selected and backup customers correctly in ngOnInit', () => {
+    component.ngOnInit();
+    expect(component.selectedCustomers.length).toBe(1);
+    expect(component.selectedCustomers[0].name).toBe('Test Customer');
+    expect(component.selectionList.length).toBe(2);
+    expect(component.backupCustomers.length).toBe(1);
+  });
+
+  it('should initialize backupCustomers from localStorage if no selected customers', () => {
+    mockUserResourceService.getCustomersUsingGET.and.returnValue(of([
+      { customerId: 3, name: 'Local Customer' },
+    ]));
+    localStorage.setItem('backupCustomers', JSON.stringify([{ customerId: 3, name: 'Local Customer' }]));
+    component.data.customers = [];
+    component.ngOnInit();
+    expect(component.selectedCustomers.length).toBe(0);
+    expect(component.selectionList.length).toBe(1);
+    expect(component.backupCustomers.length).toBe(1);
+    expect(component.backupCustomers[0].name).toBe('Local Customer');
+  });
+
+  it('should update selectedCustomers on selection change', () => {
+    const item = { customerId: 2, name: 'Another Customer' };
+    component.onSelectionRight(item, true);
+    expect(component.selectedCustomers.length).toBe(2);
+    component.onSelectionLeft(item, true);
+    expect(component.selectedCustomers.length).toBe(1);
+  });
+
+  it('should close the dialog with selected customers on done', () => {
+    component.onDone();
+    expect(localStorage.getItem('backupCustomers')).toBe(JSON.stringify(component.selectedCustomers));
+    expect(dialogMock.close).toHaveBeenCalledWith(component.selectedCustomers);
+  });
+
+  it('should close the dialog with backup customers on close', () => {
+    component.onClose();
+    expect(dialogMock.close).toHaveBeenCalledWith(component.backupCustomers);
+  });
+});
