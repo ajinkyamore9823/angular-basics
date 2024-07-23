@@ -42,7 +42,6 @@
   }
 
   .vin {
-    font-family: 'Work Sans';
     font-weight: 500;
     font-size: 16px;
   }
@@ -104,7 +103,7 @@
     width: 660px;
     gap: 20px;
     flex-wrap: nowrap;
-    margin-right: 92px;
+    margin-right: 61px;
   }
 
   .progress-item {
@@ -112,12 +111,12 @@
     flex-direction: column;
     align-items: center;
     flex: 1;
+    cursor: pointer;
   }
 
   .label-top,
   .label-bottom {
     color: white;
-    font-family: 'Work Sans', sans-serif;
     text-align: center;
   }
 
@@ -177,6 +176,7 @@
     margin-left: 102px;
     height: 69px;
     background-color: #212C38;
+    gap: 230px;
   }
 
   .component-row:last-child {
@@ -199,15 +199,14 @@
   }
 
   .health {
-    align-items: end;
-    margin-right: 20px;
+    display: flex;
+    align-items: center;
   }
 
   .component-name,
   .component-version,
   .component-remaining {
     color: white;
-    font-family: 'Work Sans';
   }
 
   .component-name {
@@ -226,6 +225,7 @@
     gap: 10px;
     margin-top: 10px;
     position: relative;
+    flex: 1;
   }
 
   .component-progress1 {
@@ -234,6 +234,7 @@
     gap: 10px;
     margin-top: 10px;
     position: relative;
+    flex: 1;
   }
 
   .progress1 {
@@ -252,14 +253,12 @@
 
   .component-remaining {
     color: white;
-    font-family: 'Work Sans';
     font-size: 13px;
     font-weight: 400;
   }
 
   .component-percentage {
     color: white;
-    font-family: 'Work Sans';
     align-self: flex-end;
     font-size: 13px;
     font-weight: 400;
@@ -273,10 +272,11 @@
   }
 
   .next-icon {
-    margin-left: 21px;
+    margin-left: 20px;
     width: 40px;
     height: 40px;
-    margin-right: 20px;
+    margin-right: 10px;
+    cursor: pointer;
   }
 
   .clear-text {
