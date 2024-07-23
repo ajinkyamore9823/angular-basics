@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "select binary file",
         "SELECT_DIGEST_DATA": "select digest data",
         "SELECT_DIGEST_METHOD": "select digest method",
-        "ENTER_ESTIMATE_TIME_FORM": "enter estimate time"
+        "ENTER_ESTIMATE_TIME_FORM": "enter estimate time",
+        "PLEASE_SELECT_DATE_AND_TIME":"Please select Date and Time"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Upload an attachment",
@@ -2872,7 +2873,8 @@
     "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
     "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
-    "NO_DATA_TO_DISPLAY":"No data to display"
+    "NO_DATA_TO_DISPLAY":"No data to display",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",

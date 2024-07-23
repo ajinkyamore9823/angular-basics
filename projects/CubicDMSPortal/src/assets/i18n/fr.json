@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "sélectionner le fichier binaire",
         "SELECT_DIGEST_DATA": "sélectionner les données digest",
         "SELECT_DIGEST_METHOD": "sélectionner la méthode digest",
-        "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé"
+        "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé",
+        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Télécharger une pièce jointe",
@@ -2871,7 +2872,9 @@
     "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} caractères autorisés",
     "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point"
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
+    "NO_DATA_TO_DISPLAY":"no hay información para mostrar",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

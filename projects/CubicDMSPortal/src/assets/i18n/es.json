@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "Seleccione el archivo binario",
         "SELECT_DIGEST_DATA": "Seleccione los datos digest",
         "SELECT_DIGEST_METHOD": "Seleccione el método digest",
-        "ENTER_ESTIMATE_TIME_FORM": "Ingrese el tiempo estimado"
+        "ENTER_ESTIMATE_TIME_FORM": "Ingrese el tiempo estimado",
+        "PLEASE_SELECT_DATE_AND_TIME":"Por favor seleccione Fecha y Hora"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Subir un adjunto",
@@ -2987,7 +2988,8 @@
     "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point",
-    "NO_DATA_TO_DISPLAY":"no hay información para mostrar"
+    "NO_DATA_TO_DISPLAY":"no hay información para mostrar",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"¡Seleccione hoy o la fecha futura como fecha de activación!"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
