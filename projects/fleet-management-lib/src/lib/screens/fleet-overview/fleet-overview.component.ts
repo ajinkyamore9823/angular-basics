@@ -1,11 +1,12 @@
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { CampaignDataResourceService, DeviceControllerService, FleetResourceService } from 'api-lib';
+import { CampaignDataResourceService, DeviceControllerService, FleetResourceService, UserResourceService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import { IntercomService } from 'common-lib';
 import { Subject, Subscription } from 'rxjs';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
+import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 
 declare let FullscreenControl;
 @Component({
@@ -85,13 +86,15 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   currentTrips = 0;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-
+  quickLinks: IQuickLinksData[] = [];
+  
   constructor(private campaignDataResourceService: CampaignDataResourceService,
     private deviceController: DeviceControllerService,
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fleetResourceService: FleetResourceService,
-    private changeDetectorRef:ChangeDetectorRef) {
+    private changeDetectorRef:ChangeDetectorRef,
+    private userResourceService: UserResourceService) {
 
   }
 
@@ -125,6 +128,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data) {
         this.selectedCustomerId = data.customerId;
+        this.getQuickLinks();
       }
       if (data && this.fleetResponse.length) {
         this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
@@ -145,6 +149,14 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
     this.getFleetList();
 
+  }
+
+  getQuickLinks() {
+    this.userResourceService.getQuickLinksUsingGET().subscribe(
+      response => {
+        this.quickLinks=response;
+      }
+    );
   }
 
   getFleetList() {

@@ -1,13 +1,17 @@
-import { Component, OnInit, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { ErrorPopup, IntercomService, PaginationComponent, SuccessPopup } from 'common-lib';
-import { BatchDetailResourceService, CampaignDataResourceService, PauseCampaignRequestResourceService } from 'api-lib';
+import { CampaignDataResourceService, PauseCampaignRequestResourceService,UserResourceService, PackageDataResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { CampaignChangeConfirmationPopupComponent } from '../../popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
 import { CampaignConfirmationPopupComponent } from '../../popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
+import { MatSelect } from '@angular/material/select';
+import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
+import { TranslateService } from '@ngx-translate/core';
+import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 
 @Component({
   selector: 'lib-campaign-dashboard',
@@ -28,20 +32,26 @@ export class CampaignDashboardComponent implements OnInit {
   ColumnMode = ColumnMode;
   @ViewChild('dgnRowPerPage') elPagePer: any;
   @ViewChild('ndgFPg') elPagination: any;
+  @ViewChild('activeSelect') activeSelect: MatSelect;
+  @ViewChild('pausedSelect') pausedSelect: MatSelect;
+
   resumeConfirmationDialogRef: MatDialogRef<any>;
   errorDialogRef: MatDialogRef<any>;
   approveSuccessPopupDialogRef: MatDialogRef<any>;
   rejectSuccessPopupDialogRef: MatDialogRef<any>;
   pauseConfirmationDialogRef: MatDialogRef<any>;
-  sortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PENDING', 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
-  pausedsortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE'];
+  sortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PENDING', 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE','CAMPAIGN_MANAGER_DASHBOARD.FAILED'];
+  pausedsortFilterArray = ['CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE', 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED', 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE','CAMPAIGN_MANAGER_DASHBOARD.FAILED'];
   activeSortBy: string | null = null;
   pausedSortBy: string | null = null;
+  quickLinks: IQuickLinksData[] = [];
   rowData;
   selectedItem: any;
   successMessage: string;
   resumedCampaignName: string;
   successPopupDialogRef: MatDialogRef<any>;
+  originalActiveCampaigns: any[] = [];
+  originalPausedCampaigns: any[] = [];
   pausedCampaignName: string;
   pausedsuccessPopupDialogRef: MatDialogRef<any>;
   approveConfirmationDialogRef: MatDialogRef<any>;
@@ -50,7 +60,8 @@ export class CampaignDashboardComponent implements OnInit {
   viewAllbtn=true;
   showActiveCampaign=true;
   showPausedCampaign=true;
-  isResetActive = true;
+  isResetActiveForActive = false;
+  isResetActiveForPaused = false;
   isViewAll: boolean = true;
   currentView: 'dashboard' | 'active' | 'paused' = 'dashboard';
   activeCampaigns = [];
@@ -96,8 +107,11 @@ export class CampaignDashboardComponent implements OnInit {
     private campaignDataResourceService: CampaignDataResourceService,
     private pauseCampaignRequestResourceService: PauseCampaignRequestResourceService,
     private dialog: MatDialog,
+    private userResourceService: UserResourceService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private translateService:TranslateService,
+    private packageDataService: PackageDataResourceService
   ) { }
 
   ngOnInit(): void {
@@ -105,9 +119,17 @@ export class CampaignDashboardComponent implements OnInit {
       this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.initializeViewAndData();
+        this.getQuickLinks();
+        this.getAlertData();
       }
     });
-    this.getAlertData();
+    this.dialog.afterOpened.subscribe(() => {      
+      document.body.classList.add('popup-open');    
+    });     
+    this.dialog.afterAllClosed.subscribe(() => {       
+      document.body.classList.remove('popup-open');     
+    });
+    this.getTableData();
   }
 
   initializeViewAndData() {
@@ -130,6 +152,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.showActiveCampaign = campaign === 'active';
     this.showPausedCampaign = campaign === 'paused';
     this.activeSortBy=this.pausedSortBy=null;
+    this.isResetActiveForPaused = this.isResetActiveForActive = false;
 
     
     if (campaign === 'paused') {
@@ -150,6 +173,13 @@ export class CampaignDashboardComponent implements OnInit {
       });
     }
   }
+  getQuickLinks() {
+    this.userResourceService.getQuickLinksUsingGET().subscribe(
+      response => {
+        this.quickLinks=response;
+      }
+    );
+  }
   
   showBothTables(isInitialLoad: boolean = false) {
     this.viewAllbtn = true;
@@ -159,6 +189,8 @@ export class CampaignDashboardComponent implements OnInit {
     this.getTableData();
     this.searchTerm = "";
     this.activeSortBy=this.pausedSortBy=null;
+    this.isResetActiveForPaused = this.isResetActiveForActive = false;
+    
     this.breadCrumb='CAMPAIGN_MANAGER_DASHBOARD.BREADCRUMB';
     
     if (!isInitialLoad) {
@@ -181,6 +213,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.campaignDataResourceService.getCampaignManagerDataUsingGET(this.selectedCustomerId, this.status).subscribe(res => {
       this.activeCampaigns = [...res];
       this.filteredActiveCampaigns = this.activeCampaigns;
+      this.applyFilters('active');
       if (this.activeCampaigns) {
         this.selectedPageSize = this.viewAllbtn ? this.selectedPageSize:this.activeCampaigns.length;
         this.activePaginatedRows =  PaginationComponent.processPages(this.activeCampaigns, this.PAGES, this.selectedPageSize);
@@ -195,6 +228,7 @@ export class CampaignDashboardComponent implements OnInit {
     this.campaignDataResourceService.getPauseCampaignManagerDataUsingGET(this.selectedCustomerId, 'PAUSED').subscribe(res => {
       this.pausedCampaigns = [...res];
       this.filteredPausedCampaigns=this.pausedCampaigns;
+      this.applyFilters('paused');
       if (this.pausedCampaigns) {
         this.pausedSelectedPageSize = this.viewAllbtn ? this.pausedSelectedPageSize:this.pausedCampaigns.length;
         this.pausedPaginatedRows = PaginationComponent.processPages(this.pausedCampaigns, this.P_PAGES, this.pausedSelectedPageSize);
@@ -283,7 +317,7 @@ export class CampaignDashboardComponent implements OnInit {
         switch (sortBy) {
           case 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE': key = 'startOn'; break;
           case 'CAMPAIGN_MANAGER_DASHBOARD.PENDING': key = 'status.pending'; break;
-          // case 'Failed': key = 'status.failed'; break;
+          case 'CAMPAIGN_MANAGER_DASHBOARD.FAILED': key = 'status.failed'; break;
           case 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS': key = 'status.inProgress'; break;
           case 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE': key = 'status.complete'; break;
           case 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED': key = 'status.paused'; break;
@@ -292,11 +326,11 @@ export class CampaignDashboardComponent implements OnInit {
         campaigns.sort((a, b) => {
           let valueA = key === 'startOn' ? new Date(a[key]).getTime() : key.split('.').reduce((obj, prop) => obj[prop], a);
           let valueB = key === 'startOn' ? new Date(b[key]).getTime() : key.split('.').reduce((obj, prop) => obj[prop], b);
-          return valueA - valueB; // Ascending order
+          return valueB - valueA; // Descending order for all sort options
         });
-      } else if (this.isResetActive) {
-        // If reset is active, sort by date in descending order
-        campaigns.sort((a, b) => new Date(b.startOn).getTime() - new Date(a.startOn).getTime());
+      } else {
+        // Default sorting (ascending order by date) when no sort option is selected or after reset
+        campaigns.sort((a, b) => new Date(a.startOn).getTime() - new Date(b.startOn).getTime());
       }
   
       // Update paginated rows
@@ -317,25 +351,28 @@ export class CampaignDashboardComponent implements OnInit {
       if (type === 'active') {
         this.activeSortBy = null;
         this.filteredActiveCampaigns = [...this.activeCampaigns];
+        this.isResetActiveForActive = false;
       } else {
         this.pausedSortBy = null;
         this.filteredPausedCampaigns = [...this.pausedCampaigns];
+        this.isResetActiveForPaused = false;
       }
-      this.isResetActive = true;
-      this.applyFilters(type);
+      this.applyFilters(type); // This will apply the default ascending sort
     }
   
     filterClickHandle(e) {
       this.activeSortBy = e;
-      this.isResetActive = false;
+      this.isResetActiveForActive = true;
       this.applyFilters('active');
     }
   
     pausedFilterClickHandle(e) { 
       this.pausedSortBy = e;
-      this.isResetActive = false;
+      this.isResetActiveForPaused = true;
       this.applyFilters('paused');
     }
+  
+  
   afterActivePageSelected(page : any) {
     this.CURR_PAGE = page;
   }
@@ -365,11 +402,13 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmResume() {
     this.pauseCampaignRequestResourceService.resumeCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
+        const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_RESUMED');
+        const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS', {campaign:this.rowData.campaignName});
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
             closable:true,
-            title:`Campaign Resumed`,
-            message:`${this.rowData.campaignName} has been successfully added in the Active Campaigns list.`
+            title: titleStr,
+            message:messageStr
           },
           backdropClass: "blur-background"
         });
@@ -383,11 +422,18 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   openErrorDialog(action: string, isApiError: boolean): void {
-    const errorMessage = isApiError ? `An error occurred while trying to ${action.toLowerCase()} the ${this.rowData.campaignName}, Please try again later.`:`${this.rowData.campaignName} could not be ${action.toLowerCase()}d. Please try again later.`;
+    let errorMessage='';
+    if(action === 'Resume'){
+      errorMessage = this.translateService.instant('RESUME_ERROR_MSG',{campaign:this.rowData.campaignName})
+    }else{
+      errorMessage = this.translateService.instant('PAUSE_ERROR_MSG',{campaign:this.rowData.campaignName})
+    }
+    const errorStr = this.translateService.instant('COMMON.ERROR_TITLE');
+
     this.errorDialogRef = this.dialog.open(ErrorPopup, {
       data:{
         closable:true,
-        title:`Error`,
+        title:errorStr,
         message:errorMessage
       },
       backdropClass: "blur-background"
@@ -416,11 +462,14 @@ export class CampaignDashboardComponent implements OnInit {
   onConfirmPause() {
     this.pauseCampaignRequestResourceService.pauseCampaignUsingPOST(this.rowData.campaignId).subscribe(
       resp => {
+        const titleStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSED');
+        const messageStr = this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_PAUSED_SUCCESS', {campaign:this.rowData.campaignName});
+
         this.successPopupDialogRef = this.dialog.open(SuccessPopup, {
           data:{
             closable:true,
-            title:`Campaign Paused`,
-            message:`${this.rowData.campaignName} has been successfully added in the Paused Campaigns list.`
+            title:titleStr,
+            message:messageStr
           },
           backdropClass: "blur-background"
         });
@@ -434,9 +483,9 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   closePopup(popupRef){
-    setTimeout(() => {
-      popupRef.close();
-    }, 3000);
+    // setTimeout(() => {
+    //   popupRef.close();
+    // }, 3000);
   }
 
 
@@ -450,14 +499,13 @@ export class CampaignDashboardComponent implements OnInit {
   
 
   getAlertData() {
-    this.campaignDataResourceService.getCampaignalertsUsingGET().subscribe(
+    this.campaignDataResourceService.getCampaignalertsUsingGET(this.selectedCustomerId).subscribe(
       (resp) => {
         this.alertsData = resp.map(alert => ({
           ...alert,
         }));
       },
       (error) => {
-        console.error("Error fetching alerts:", error);
         this.alertsData = [];
       }
     );
@@ -474,7 +522,7 @@ export class CampaignDashboardComponent implements OnInit {
     });
     this.approveConfirmationDialogRef.afterClosed().subscribe(result=>{
       if(result)
-      {
+      { 
         this.confirmApprove();
       }
     });
@@ -498,73 +546,133 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
   confirmApprove() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
-      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-        campaignIds: campaignId,
-      };
-      this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
-        .subscribe(
-          (response) => {
-            this.approveConfirmationDialogRef.close();
-            this.openApproveSuccessPopup(this.selectedAlert);
-            setTimeout(() => {
-              this.getTableData(); 
-              this.getAlertData(); 
-            }, 1500);
-          }
-        );
-    } else {
-      this.approveConfirmationDialogRef.close();
+    if (this.selectedAlert?.type === 'campaign') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const campaignId = [this.selectedAlert.id];
+        const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+          campaignIds: campaignId,
+        };
+        this.campaignDataResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.approveConfirmationDialogRef.close();
+              this.openApproveSuccessPopup(this.selectedAlert,'campaign');
+              setTimeout(() => {
+                this.getTableData(); 
+                this.getAlertData(); 
+              }, 1500);
+            }
+          );
+      } else {
+        this.approveConfirmationDialogRef.close();
+      }
+    } else if (this.selectedAlert?.type === 'package') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const packageIds = [this.selectedAlert.id];
+        const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+          packageDataIds: packageIds,
+          packageStatus: 'approved',
+        };
+
+        this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.approveConfirmationDialogRef.close();
+              this.openApproveSuccessPopup(this.selectedAlert,'package');
+              setTimeout(() => {
+                this.getAlertData();
+              }, 1500);
+            }
+          );
+      } else {
+        this.approveConfirmationDialogRef.close();
+      } 
     }
   }
 
   confirmReject() {
-    if (this.selectedAlert && this.selectedAlert.campaignId) {
-      const campaignId = [this.selectedAlert.campaignId];
-      const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-        campaignIds: campaignId,
-      };
-      this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
-        .subscribe(
-          (response) => {
-            this.rejectConfirmationDialogRef.close();
-            this.openRejectSuccessPopup(this.selectedAlert);
-            setTimeout(() => {
-              this.getAlertData();
-              this.getTableData();
-            },1500)
-          }
-        );
-    } else {
-      this.rejectConfirmationDialogRef.close();
+    if (this.selectedAlert?.type === 'campaign') {
+      // if type is campaign
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const campaignId = [this.selectedAlert.id];
+        const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
+          campaignIds: campaignId,
+        };
+        this.campaignDataResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.rejectConfirmationDialogRef.close();
+              this.openRejectSuccessPopup(this.selectedAlert, 'campaign');
+              setTimeout(() => {
+                this.getAlertData();
+                this.getTableData();
+              }, 1500)
+            }
+          );
+      } else {
+        this.rejectConfirmationDialogRef.close();
+      }
+    } else if (this.selectedAlert?.type === 'package') {
+      if (this.selectedAlert && this.selectedAlert.id) {
+        const packageIds = [this.selectedAlert.id];
+        const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+          packageDataIds: packageIds,
+          packageStatus: 'rejected',
+        };
+        this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body')
+          .subscribe(
+            (response) => {
+              this.rejectConfirmationDialogRef.close();
+              this.openRejectSuccessPopup(this.selectedAlert, 'package');
+              setTimeout(() => {
+                this.getAlertData();
+              }, 1500)
+            }
+          );
+      } else {
+        this.rejectConfirmationDialogRef.close();
+      }
     }
   }
 
   onViewClick(item: any) {
     if (item.severity === 'HIGH') {
-      this.router.navigate(['/screens/campaign-management/software-details', item.campaignId]);
+      this.router.navigate(['/screens/campaign-management/software-details', item.id]);
     }
   }
 
-  openApproveSuccessPopup(alert): void {
+  openApproveSuccessPopup(alert, type): void {
+
+    const titleStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED') :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_ADDED');;
+
+    const messageStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_ADDED_SUCCESS', { campaign: alert?.displayMessage }) :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_ADDED_SUCCESS', { package: alert?.displayMessage })
+
     this.approveSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
         closable:true,
-        title:`Campaign Added`,
-        message:`${alert?.displayMessage} has been successfully added in Active Campaigns list..`
+        title:titleStr,
+        message:messageStr
       },
       backdropClass: "blur-background"
     });
     this.closePopup(this.approveSuccessPopupDialogRef);
   }
 
-  openRejectSuccessPopup(alert): void {
+  openRejectSuccessPopup(alert, type): void {
+    const titleStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED') :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_REJECTED');
+    const messageStr = type === 'campaign' ? this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_REJECTED_SUCCESS_ALERTS', { campaign: alert?.displayMessage }) :
+      this.translateService.instant('CAMPAIGN_MANAGER_DASHBOARD.PACKAGE_REJECTED_SUCCESS_ALERTS', { package: alert?.displayMessage });
+
     this.rejectSuccessPopupDialogRef = this.dialog.open(SuccessPopup, {
       data:{
         closable:true,
-        title:`Campaign Rejected`,
-        message:`${alert?.displayMessage} has been successfully rejected from Alerts & Notifications.`
+        title:titleStr,
+        message:messageStr
       },
       backdropClass: "blur-background"
     });

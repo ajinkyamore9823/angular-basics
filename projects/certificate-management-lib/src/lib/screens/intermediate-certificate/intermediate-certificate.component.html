@@ -1,35 +1,41 @@
 <div>
   <form [formGroup]="intermediateCertForm" class="upload-form">
     <div class="kamp-input-box m-24">
-      <label class="kamp-input-label">Select Root Certificate </label>
+      <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.SELECT_ROOT_CERTIFICATE' |
+        translate}} </label>
       <app-dropdown #elRootDrop id="protocolId" [options]="certificateOption" [key]=""
         (afterSelected)="afterSelectingCertificate($event)" [value]="selectedCertName">
       </app-dropdown>
     </div>
 
     <div class="kamp-input-box m-24">
-      <label class="kamp-input-label">Intermediate Certificate Name </label>
-      <input placeholder="Enter Intermediate Certificate Name" class="form-control shadow-none kamp-input"
-        formControlName="certificateName" type="text" autocomplete="off"
+      <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.INTERMEDIATE_CERTIFICATE_NAME'
+        | translate}} </label>
+      <input
+        [placeholder]="'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.ENTER_INTERMEDIATE_CERTIFICATE_NAME' | translate"
+        class="form-control shadow-none kamp-input" formControlName="certificateName" type="text" autocomplete="off"
         [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).hasError">
-        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg}}
+        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('certificateName')).getErrorMsg
+        |translate}}
       </small>
     </div>
     <div class="kamp-input-box m-24">
-      <label class="kamp-input-label">Intermediate CA Prefix </label>
-      <input placeholder="Enter Intermediate CA Prefix" class="form-control shadow-none kamp-input"
-        formControlName="intermediateCA" type="text" autocomplete="off"
+      <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.INTERMEDIATE_CA_PREFIX' |
+        translate}} </label>
+      <input [placeholder]="'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.ENTER_INTERMEDIATE_CA_PREFIX' | translate"
+        class="form-control shadow-none kamp-input" formControlName="intermediateCA" type="text" autocomplete="off"
         [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
       <small class="input-error-msg"
         *ngIf="errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).hasError">
-        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg}}
+        {{errorHandlingService.getErrorMsgsForFields(intermediateCertForm.get('intermediateCA')).getErrorMsg
+        |translate}}
       </small>
     </div>
 
     <button class="kamp-primary-button" [disabled]="!intermediateCertForm.valid" (click)="download()">
-      Generate
+      {{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.GENERATE' | translate}}
     </button>
   </form>
 </div>

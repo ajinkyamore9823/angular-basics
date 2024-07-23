@@ -29,3 +29,11 @@
     margin-bottom: 16px;
     font-weight: 500;
 }
+
+::ng-deep .menu-option-wrapper {
+    top: 3.1em !important;
+  }
+
+::ng-deep .menu-option-wrapper::-webkit-scrollbar-track {
+    background: #293645 !important; 
+  }

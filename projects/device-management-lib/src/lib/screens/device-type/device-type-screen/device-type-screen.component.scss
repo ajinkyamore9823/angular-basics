@@ -215,12 +215,13 @@
 .button {
   background: var(--secondary-button-with-border-background);
   color: var(--secondary-button-with-border-text-color);
-  width: 210.75px !important;
+  width: auto !important;
   height: 50px;
   // margin-right: 16px;
   /* Theme/Text color - FFFFFF */
   border: 1px solid var(--secondary-button-with-border-border-color);
   border-radius: 4px;
+  padding: 0 10px;
 }
 
 /*
@@ -341,17 +342,6 @@
   height: 64px;
 }
 
-.h3 {
-  height: 32px;
-  position: relative;
-  bottom: 36px;
-  left: 63%;
-  font-size: 16px;
-  font-family: var(--application-primary-font-regular);
-  color: var(--application-primary-color);
-  white-space: nowrap;
-}
-
 .md-span {
   flex: 1 1 auto;
   font-family: var(--application-primary-font-regular);
@@ -430,9 +420,10 @@
 }
 
 .btn3 {
-  width: 210.75px !important;
+  width: auto !important;
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
+  padding: 0 10px;
 }
 
 .div-upload {
@@ -460,4 +451,22 @@
 
 .mb-0 {
   height: fit-content;
+}
+
+.view-btn-div{
+  display: flex;
+  flex-direction: column;
+
+  .view-btn-div-inside{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 5px;
+    font-size: 16px;
+  }
+}
+
+.green-btn{
+  color: var(--application-primary-color);
+  cursor: pointer;
 }

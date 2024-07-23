@@ -1,5 +1,5 @@
 
-<base-layout [pageTitle]="'Generate Certificate'" [breadcrumb]="'Download Certificate'">
+<base-layout [pageTitle]="'CERTIFICATE_MANAGEMENT.GENERATE_CERTIFICATE'" [breadcrumb]="'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.DOWNLOAD_CERTIFICATE'">
 <div class="kamp-tabs custom-tabs">
   <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" [activeSlide]="activeSlide">
   </tabs>
@@ -7,7 +7,7 @@
 <div class="outer-section">
   <form [formGroup]="downloadCertificateForm" class="upload-form">
               <div class="kamp-input-box m-24">
-                <label class="kamp-input-label">Certificate Type </label>
+                <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.CERTIFICATE_TYPE' | translate}} </label>
                     <app-dropdown #elCertType id="protocolId" class="protocol-dropdown"
                     [options]="certificateOption" [key]=""
                     (afterSelected)="afterSelectingCertificate($event)"
@@ -17,7 +17,7 @@
               </div>
 
               <div class="kamp-input-box m-24">
-                <label class="kamp-input-label">Certificate Name </label>
+                <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.CERTIFICATE_NAME' | translate}} </label>
                     <app-dropdown #elCertName id="protocolId" class="protocol-dropdown"
                     [options]="certificateNameOption" [key]="" [label]="certName"
                     (afterSelected)="afterSelectingCertificateName($event)"
@@ -26,7 +26,7 @@
           </div>
 
           <button class="kamp-primary-button" [disabled]="isDisabled" (click)="download()">
-            Download
+            {{'CERTIFICATE_MANAGEMENT.DOWNLOAD_CERTIFICATE.DOWNLOAD' | translate}}
           </button>
   </form>
 </div>

@@ -68,8 +68,9 @@ breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | tran
     </div>
     <div class="col-md-6 action-buttons-container">
       <button class="button upload-button mr-0" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD_NEW_FILE_+' | translate}} </button>
-      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}
-        FILES</button>
+      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">
+        {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}
+      </button>
     </div>
 
     <app-dropdown class="sort-dropdown" [options]="sortOptions2" [key]="'key'"
@@ -147,14 +148,14 @@ breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | tran
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler">{{showHierarchy ? totalHierarchy : totalFiles}} Files Found</h2>
+              <h2 class="toolbar-filler">{{showHierarchy ? totalHierarchy : totalFiles}} {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FILES_FOUND' | translate}}</h2>
               <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close</mat-icon>
               </button>
             </div>
             <div class="padding-lr-15" >
               <div class="search-wrapper">
-                <input class="search-input" placeholder="'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_FILE' | translate" type="search" [(ngModel)]="searchFile" (ngModelChange)="updateSelectedSearchModel($event)" />
+                <input class="search-input" placeholder="{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_FILE' | translate}}" type="search" [(ngModel)]="searchFile" (ngModelChange)="updateSelectedSearchModel($event)" />
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
               </div>
               <div class="file-table" *ngIf="showPrevious">

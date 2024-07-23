@@ -1,5 +1,10 @@
 @import "../select-common.scss" ;
 
+.menu-option-wrapper {
+    position: absolute;
+    top: 2.35em;
+}
+
 .dropdownLabel{
     white-space: nowrap;
     overflow: hidden;

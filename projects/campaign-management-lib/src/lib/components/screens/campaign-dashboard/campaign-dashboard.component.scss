@@ -21,6 +21,11 @@
       color: var(--application-table-header-text-color) !important;
       width: 80% !important;
 
+      .datatable-header-cell-template-wrap{
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
       //   text-transform: initial !important;
         line-height: 24px !important;
@@ -96,10 +101,10 @@
         position: relative;
       }
 
-      // .progress-section.failed {
-      //   background-color: #DF1E16;
-      //   border-radius: 10px;
-      // }
+      .progress-section.failed {
+        background-color: #DF1E16;
+        border-radius: 10px;
+      }
 
       .progress-section.pending {
         background-color: #FFBF00;
@@ -216,6 +221,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 44px !important;
 }
 
 .title {
@@ -223,6 +229,7 @@
   font-family: var(--application-primary-font-bold);
   font-size: 18px;
   line-height: 24px;
+  margin-left: 5px;
 }
 
 .right-section {
@@ -252,15 +259,29 @@
 }
 
 .links-container {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
 }
+
 
 .quick-label {
   font-family: var(--application-primary-font-bold);
   font-size: 18px;
   line-height: 24px;
   border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+  padding: 10px 25px;
+}
+.quick-msg{
+  font-family: var(--application-primary-font-regular);
+  font-size: 16px;
+  border-bottom: none;
   padding: 10px 20px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.alerts-container:last-child{
+  .card-border{
+  border-bottom: none !important;
+  }
 }
 
 .mr-10 {
@@ -331,28 +352,24 @@
   background-color: #04304C !important;
   border: 1px solid var(--application-primary-color);
   font-size: 16px;
-  min-width: 265px;
+  min-width: 314px;
   font-weight: 400;
   padding: 10px;
   padding-top: 0;
+  padding-left: 0;
   position: relative;
   opacity: 1 !important;
-  justify-content: left;
+  transition: none !important;
+  align-items: center !important;
+  z-index: 10;
+
+  .tooltip-active, .tooltip-paused{
+    position: relative;
+    top: -2px;
+    left: -2px;
+  }
 }
-// ::ng-deep .table-container-top{
-//   position: relative;
-// }
-// // ::ng-deep .my-custom-tooltip {
-//   // position:absolute;
-//   z-index: 1000;
-//   max-width: 300px;
-// }
-//  ::ng-deep .tooltip.bs-tooltip-top{
-//   transform: translate(0, -100%) !important;
-//  }
-//  ::ng-deep .tooltip.bs-tooltip-bottom{
-//   transform: translate(0, -100%) !important;
-//  }
+
 
  ::ng-deep .my-custom-tooltip .tooltip-inner::before {
   content: "";
@@ -373,16 +390,17 @@
 }
 
  ::ng-deep .paused-tooltip .tooltip-inner {
-  min-width: 193px;
-  max-width: 193px;
+  min-width: 250px;
+  max-width: 250px;
 }
 ::ng-deep .tooltip.show{
   opacity: 1 !important;
 }
 
-:host ::ng-deep #pagination-bar .pagination-wrapper{
-  border-radius: 4px !important;
-}
+// :host ::ng-deep #pagination-bar .pagination-wrapper{
+//   border-radius: 4px !important;
+//   // background: transparent !important;
+// }
 .pagination-bar-div{
   min-width: 300px;
 }
@@ -468,9 +486,11 @@
   padding-right: 4px !important;
 }
 
-// ::ng-deep .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell.batch-class {
-//   text-wrap: wrap;
-// }
+.no_links_status {
+  padding: 20px;
+  display: inline-block;
+}
+
 
 .search-wrapper {
   display: flex;
@@ -514,24 +534,14 @@
   justify-content: center;
   align-items: center;
 }
-.kamp-primary-button-reset {
-  color: var(--primary-button-text-color);
-  background-color: var(--primary-button-background);
-  border: 1px solid var(--primary-button-border-color);
+.kamp-primary-button {
   height: 30px !important;
   min-width: 84px !important;
   border-radius: 20px;
-  padding:3px, 20px, 3px, 20px;
   text-transform: initial;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  cursor: pointer;
-  font-family: 'Work Sans';
   font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  display: flex;
 
+}
+.last-quick-link{
+  border-bottom: none !important;
 }

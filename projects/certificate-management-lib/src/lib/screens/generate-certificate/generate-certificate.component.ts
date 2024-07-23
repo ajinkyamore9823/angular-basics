@@ -8,15 +8,15 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./generate-certificate.component.scss']
 })
 export class GenerateCertificateComponent implements OnInit {
-  
-  tabRoot = 'Root Certificate';
-  tabIntermediate = 'Intermediate Certificate';
-  tabDefault = 'Leaf Certificate';
+
+  tabRoot = 'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.ROOT_CERTIFICATE';
+  tabIntermediate = 'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.INTERMEDIATE_CERTIFICATE';
+  tabLeaf = 'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.LEAF_CERTIFICATE';
   mainContentOptions = {
-    tabs: [this.tabRoot, this.tabIntermediate, this.tabDefault]
+    tabs: [this.tabRoot, this.tabIntermediate, this.tabLeaf]
   };
-  activeSlide = 'Root Certificate';
-  breadcrumb = 'Generate Certificate > Root Certificate';
+  activeSlide = this.tabRoot;
+  breadcrumb = 'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.ROOT_CERTIFICATE_BREADCRUMB';
   routeSubscribe: Subscription;
 
   constructor(
@@ -24,21 +24,57 @@ export class GenerateCertificateComponent implements OnInit {
     public router: Router,
   ) { }
 
+  ngOnDestroy() {
+    this.routeSubscribe.unsubscribe();
+  }
+
   ngOnInit(): void {
 
     this.routeSubscribe = this.route.paramMap.subscribe((params: any) => {
       const selectedTab = params.get('tab');
       if (selectedTab) {
-        this.activeSlide = selectedTab;
-        this.breadcrumb = 'Generate Certificate > ' + this.activeSlide;
+        this.manageBreadCrumb(selectedTab);
       }
     });
   }
 
-  afterTabSelected(event) {
-    this.router.navigate([`/screens/certificate-management/generate-certificate/${event}`]);
+  manageBreadCrumb(selectedTab) {
+    switch (selectedTab) {
+      case 'root-certificate':
+        this.activeSlide = this.tabRoot;
+        this.breadcrumb = 'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.ROOT_CERTIFICATE_BREADCRUMB';
+        return;
+
+      case 'intermediate-certificate':
+        this.activeSlide = this.tabIntermediate;
+        this.breadcrumb = 'CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE.INTERMEDIATE_CERTIFICATE_BREADCRUMB';
+        return;
+
+      case 'leaf-certificate':
+        this.activeSlide = this.tabLeaf;
+        this.breadcrumb = 'CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE.LEAF_CERTIFICATE_BREADCRUMB';
+        return;
+    }
   }
-  ngOnDestroy() {
-    this.routeSubscribe.unsubscribe();
-     }
+
+  getUrlName(event) {
+    switch (event) {
+      case this.tabRoot:
+        return 'root-certificate';
+
+      case this.tabIntermediate:
+        return 'intermediate-certificate';
+
+      case this.tabLeaf:
+        return 'leaf-certificate';
+    }
+  }
+
+  afterTabSelected(event) {
+    const urlPart = this.getUrlName(event);
+    this.router.navigate([`/screens/certificate-management/generate-certificate/${urlPart}`]);
+  }
+
+
+
 }

@@ -45,6 +45,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   NO_DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_DATA';
   ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
   START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
+  DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -437,37 +438,37 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   deviceTypeOptions = [
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
-      value: 'Trip Name',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
-      value: 'Distance in Km',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
-      value: 'Duration in Hrs',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
-      value: 'Avg Speed kph',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
-      value: 'Status',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
       selected: true
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
-      value: 'Start Time',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
       selected: false
     },
     {
       key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
-      value: 'End Time',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
       selected: false
     },
   ];
@@ -651,7 +652,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   }
   loadVehicleLocationMap(fromPaccarCard = false) {
-    let mapCenter = [73.52747, 18.74951];
+    this.vehicleMap?.dispose();
+    let mapCenter = [this.selectedVehicle.longitude || 73.52747, this.selectedVehicle.latitude || 18.74951];
     let mapId = fromPaccarCard ? 'geoFenceMap' : 'vehicleLocationMap';
     this.vehicleMap = new Atlas.Map(mapId, {
       center: mapCenter,
@@ -672,54 +674,107 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.vehicleMap.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
       this.vehicleMap.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
       this.vehicleMap.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
+      this.vehicleMap.imageSprite.add('vehicle-monitoring-pin', 'assets/img/vehicle_monitoring_pin.png', { pixelRatio: .6 })
 
+      let vaControls = this.vehicleMap.controls.getControls();
+      this.vehicleMap.controls.remove(vaControls);
+      this.vehicleMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.vehicleMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
 
-      setTimeout(() => {
-        let vaControls = this.vehicleMap.controls.getControls();
-        this.vehicleMap.controls.remove(vaControls);
-        setTimeout(() => {
-          this.vehicleMap.controls.add(new Atlas.control.ZoomControl(), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-          this.vehicleMap.controls.add(new FullscreenControl({
-            style: 'auto'
-          }), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-        }, 50)
-      }, 50);
-      this.rows = [{
-        ...this.selectedVehicle
-      }];
-      let filteredVeh = this.vehicles.filter(veh => veh.vin == this.selectedVehicle.vin)
-      if (filteredVeh.length > 0) {
-        this.addMarker(filteredVeh[0].vin, filteredVeh[0].longitude, filteredVeh[0].latitude)
-        this.vehicleMap.setCamera({ zoom: 15, center: [filteredVeh[0].longitude, filteredVeh[0].latitude] });
-      }
-      //this.addMarker(this.selectedVehicle.vin,this.recentLat, this.recentLong);
     });
 
     this.vehicleMap.events.add('ready', () => {
-      // if (this.isPaccarCard) {
-      //   //Create an HTML marker and add it to the map.
-      //   this.paccarVehicleMarker = new Atlas.HtmlMarker({
-      //     color: 'DarkBlue',
-      //     text: '',
-      //     position: [-81.449168, 35.1665817],
-      //     popup: new Atlas.Popup({
-      //       content: '<div st="padding:10px;background:black;color:white;border-radius:5px">Latitude: 35.1665817 <br />Longitude: -81.449168</div>',
-      //       pixelOffset: [0, -30]
-      //     })
-      //   });
+      this.rows = [{
+        ...this.selectedVehicle
+      }];
 
-      //   this.vehicleMap.markers.add(this.paccarVehicleMarker);
+      if (this.selectedVehicle.latitude && this.selectedVehicle.longitude) {
+        this.AddMarkerToTheMap(this.selectedVehicle)
+      }
 
-      //   //Add a click event to toggle the popup.
-      //   this.vehicleMap.events.add('click', this.paccarVehicleMarker, () => {
-      //     this.paccarVehicleMarker.togglePopup();
-      //   });
-      // }
     });
+  }
+
+
+  AddMarkerToTheMap(selectedVehicle) {
+
+    const dataSource = new Atlas.source.DataSource(null, {
+      cluster: false,
+    });
+    this.vehicleMap.sources.add(dataSource);
+    let iconName = 'vehicle-monitoring-pin';
+
+    const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([selectedVehicle.longitude, selectedVehicle.latitude]), {
+      id: selectedVehicle.vin,
+      icon: iconName,
+      description: selectedVehicle.vin,
+      deviceDetails: selectedVehicle.vin
+    }));
+    dataSource.add([point]);
+
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        anchor: 'center',
+        ignorePlacement: true,
+        allowOverlap: true,
+        size: 1
+      },
+      textOptions: {
+        ignorePlacement: true,
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+    });
+
+    this.vehicleMap.layers.add([
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none' // Hide the icon image.
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0],
+          color: 'white'
+        }
+      }),
+      symbolLayer
+    ]);
+
+    const popup = new Atlas.Popup({
+      pixelOffset: [0, 0],
+      fillColor: '#172A3F',
+      closeButton: false,
+    })
+    this.popupRef = popup;
+    const map2 = this.vehicleMap;
+    const popupTemp = this.popupTempRef.nativeElement;
+
+    this.vehicleMap.events.add('mouseover', symbolLayer, function (e: any) {
+      popup.close();
+      let coordinate = e.shapes[0].getCoordinates();
+      popup.setOptions({
+        content: popupTemp,
+        position: coordinate
+      });
+
+      popup.open(map2);
+      popupTemp.style.visibility = 'visible';
+    });
+
+    this.vehicleMap.events.add('mouseleave', symbolLayer, function (e: any) {
+      popup.close();
+      popupTemp.style.visibility = 'hidden';
+    });
+
+
   }
 
   loadMap(event, currentRow) {
@@ -914,6 +969,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
+        
+        if (this.activeSlide === this.STATUS) {
+          this.getVehicleCardsData(event);
+            this.loadVehicleLocationMap();
+        }
+        
         //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
         //   this.PAGES = this.paginatedContent.length;
         this.getTripSessions();
@@ -931,12 +992,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
       });
 
-      if (this.activeSlide === this.STATUS) {
-        this.getVehicleCardsData(event);
-        setTimeout(() => {
-          this.loadVehicleLocationMap();
-        }, 3000);
-      }
     }
   }
 
@@ -1003,14 +1058,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
       this.content = response.content.map(x => {
         return {
-          'Trip Name': `Trip_${x.trackingSessionId}`,
-          'Distance in Km': this.uptoTwoDecimalData(x.distance),
-          'Duration in Hrs': x.durationHours,
-          'Avg Speed kph': x.avgSpeed,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME': `Trip_${x.trackingSessionId}`,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM': this.uptoTwoDecimalData(x.distance),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS': x.durationHours,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH': x.avgSpeed,
           'trackingSessionId': x.trackingSessionId,
-          'Status': x.sessionStatus,
-          'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
-          'End Time': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS': x.sessionStatus,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
+          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
           'FuelConsumption': x.fuelConsumption,
           'Alerts': x.alerts,
           'Driver Name': x.driverName,

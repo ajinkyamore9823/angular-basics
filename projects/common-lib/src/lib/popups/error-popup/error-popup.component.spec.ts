@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ErrorPopup } from './error-popup.component';
 
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorHandlingService, IntercomService, SnackBarService, TOASTER_TYPES } from 'common-lib';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -12,9 +12,8 @@ import { InjectionToken } from '@angular/core';
 describe('ErrorPopupComponent', () => {
   let component: ErrorPopup;
   let fixture: ComponentFixture<ErrorPopup>;
-  let dialogRef: MatDialogRef<any>;
-  const dialogSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
-  const MAT_DIALOG_DATA = new InjectionToken<any>('MAT_DIALOG_DATA');
+  let dialogRef: MatDialogRef<ErrorPopup>;
+  let dialog: MatDialog;
 
   beforeEach(async () => {
     const errorHandlingServiceStub = () => ({
@@ -24,20 +23,24 @@ describe('ErrorPopupComponent', () => {
       declarations: [ ErrorPopup ],
       providers: [
         MatSnackBar,SnackBarService,OverlayModule,
-        { provide: MatDialogRef, useValue: {} },
-        { provide: MAT_DIALOG_DATA, useValue: {  } },
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        {
-        provide: MatDialog, useValue: dialogRef 
-      }
+        { provide: MatDialogRef, useValue: {} },
+        { provide: MatDialog, useValue: {} }, 
+        { provide: MAT_DIALOG_DATA, useValue: {
+          closable : true,
+          title:'abc',
+          message:'abc'
+        } }
+
     ]
     })
     .compileComponents();
-    dialogRef = TestBed.inject(MatDialogRef);
   });
 
   beforeEach(() => {
+    dialogRef = TestBed.inject(MatDialogRef);
+    dialog = TestBed.inject(MatDialog);
     fixture = TestBed.createComponent(ErrorPopup);
     component = fixture.componentInstance;
     fixture.detectChanges();

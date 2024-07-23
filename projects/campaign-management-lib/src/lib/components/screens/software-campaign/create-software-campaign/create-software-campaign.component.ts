@@ -128,7 +128,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     this.createForm();
     if (this.data) {
-      this.onCreateCampaignClicked();
+      // this.onCreateCampaignClicked();
     } else {
     }
   }

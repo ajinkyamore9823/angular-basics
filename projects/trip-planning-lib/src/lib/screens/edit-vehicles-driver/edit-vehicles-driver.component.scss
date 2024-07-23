@@ -43,7 +43,7 @@
     .mat-buttons-group {
         height: 44px;
         margin-bottom: 20px;
-        width: 290px;
+        width: min-content;
         border-radius: 25px;
 
         .left-btn {

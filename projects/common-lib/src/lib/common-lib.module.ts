@@ -101,6 +101,7 @@ import { ErrorPopup } from './popups/error-popup/error-popup.component';
 import { TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { ErrorHandlingService } from './services/error-handling.service';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -300,6 +301,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup
   ],
   providers: [
+    ErrorHandlingService,
     BsModalRef,
     { provide: MatDialogRef, useValue: {} },
     { provide: MAT_DIALOG_DATA, useValue: {} },

@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-root-certificate',
@@ -33,7 +34,9 @@ export class RootCertificateComponent implements OnInit {
   selectedStateCode: any;
   public selectedCustomerId;
   public selectedCustomerSubscription: Subscription;
-
+  showIcon: boolean=false;
+  showMinusIcon:boolean=false
+  currValue: number;
   constructor(
     private formBuilder: FormBuilder,
     public errorHandlingService: ErrorHandlingService,
@@ -41,6 +44,7 @@ export class RootCertificateComponent implements OnInit {
     private intercom: IntercomService,
     private dialog: MatDialog,
     private spinnerService: NgxSpinnerService,
+    private translateService : TranslateService
 
   ) { }
 
@@ -48,6 +52,7 @@ export class RootCertificateComponent implements OnInit {
     this.getCountries();
     this.createForm();
     this.dataUploadForm.get('year').valueChanges.subscribe(value => {
+      this.currValue=value
       this.updateDays(value);
     })
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -58,13 +63,16 @@ export class RootCertificateComponent implements OnInit {
   }
 
   createForm() {
+
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+
     this.dataUploadForm = this.formBuilder.group({
       rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       year: [1],
-      days: ['365 days'],
+      days: [`365 ${daysStr}`],
       countryName: ['', [Validators.required]],
       stateName: [''],
       cityName: [''],
@@ -76,6 +84,12 @@ export class RootCertificateComponent implements OnInit {
     let currentYear = this.dataUploadForm.get('year').value;
     if (currentYear < 10) {
       this.dataUploadForm.get('year').setValue(currentYear + 1);
+      this.showMinusIcon=true;
+    }
+    if(this.currValue ==10){
+      this.showIcon=true
+    } else{
+      this.showIcon=false
     }
   }
 
@@ -84,11 +98,20 @@ export class RootCertificateComponent implements OnInit {
     if (currentYear > 1) {
       this.dataUploadForm.get('year').setValue(currentYear - 1);
     }
+    if(this.currValue < 10){
+      this.showIcon=false;
+    } else{
+      this.showIcon=true;
+    }
+    if(currentYear ==2 ){
+      this.showMinusIcon=false;
+    }
   }
 
   updateDays(years: number) {
     const days = years * 365;
-    this.dataUploadForm.get('days').setValue(`${days} days`);
+    const daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
+    this.dataUploadForm.get('days').setValue(`${days} ${daysStr}`);
   }
 
   getCountries() {
@@ -114,6 +137,7 @@ export class RootCertificateComponent implements OnInit {
   }
 
   getCitiesOfSelectedState() {
+    this.selectedCityName = '';
     this.dataUploadForm.get('cityName').reset();
     this.certificateService.getAllCitiesInStateUsingGET(this.selectedCountryName, this.selectedStateName).subscribe((resp) => {
       if(resp){
@@ -181,7 +205,7 @@ export class RootCertificateComponent implements OnInit {
         rootCnName: formValues.rootName,
         country: this.selectedCountryCode,
         state: this.selectedStateCode,
-        locality: formValues.cityName,
+        locality: this.selectedCityName,
         orgName: formValues.organizationName,
         daysTillExpire: formValues.days.slice(0, -5),
         rootCaPrefix: formValues.prefixName,
@@ -201,9 +225,10 @@ export class RootCertificateComponent implements OnInit {
         }
       }, (err) => {
         this.spinnerService.hide();
+        const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
         const dialogRef = this.dialog.open(ErrorPopupComponent, {
           data: {
-            title: "Failed to generate certificate",
+            title: errorMsg,
             desc : err.error.detail
           },
           backdropClass: "blur-background"
@@ -213,11 +238,13 @@ export class RootCertificateComponent implements OnInit {
   }
 
   resetFormValues(){
+    
+    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: '365 days',
+      days: `365 ${daysStr}`,
       prefixName:''
     });
     this.states = [];
