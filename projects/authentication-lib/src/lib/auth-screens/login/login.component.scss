@@ -363,7 +363,7 @@ input:-webkit-autofill:active {
 .login-comp-container {
     min-width: 30vw;
     margin: auto;
-
+}
     .kpit-green-logo {
         height: 95px;
         width: 329px
@@ -431,5 +431,11 @@ input:-webkit-autofill:active {
     .mr-9 {
         margin-top: -9px;
     }
-}
 
+    .login-content{
+        place-content: center;
+        align-items: center;
+        flex-direction: row;
+        box-sizing: border-box;
+        display: flex;
+    }
