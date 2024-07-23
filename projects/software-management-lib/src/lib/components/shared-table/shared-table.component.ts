@@ -32,13 +32,13 @@ import {
   ErrorHandlingService,
   IntercomService,
 } from "common-lib";
-import * as moment_ from "moment";
+import  moment from "moment";
 import { Subscription } from "rxjs";
 /*
     // jscpd:ignore-end
   */
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: "lib-shared-table",

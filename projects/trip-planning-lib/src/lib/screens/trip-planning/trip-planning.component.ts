@@ -5,7 +5,7 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
-import * as moment_ from "moment";
+import  moment from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
@@ -16,7 +16,7 @@ import { Subscription } from "rxjs";
 import { AssignVehiclesConfirmationComponent } from "../../components/assign-vehicles-confirmation/assign-vehicles-confirmation.component";
 import { TranslateService } from "@ngx-translate/core";
 
-const moment = moment_;
+// const moment = moment_;
 declare let FullscreenControl;
 
 @Component({

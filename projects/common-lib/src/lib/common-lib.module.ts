@@ -83,7 +83,7 @@ import { DndDirective } from './directives/dnd.directive';
 import { SelectSearchComponent } from './select-search/select-search/select-search.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
-// import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
+import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import { DeviceCardComponent } from './device-card/device-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -212,7 +212,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxChartsModule,
     MatSelectModule,
     MatCheckboxModule,
-    // NgxMaterialTimepickerModule,
+    NgxMaterialTimepickerModule,
     MatDividerModule,
     NgbModule,
     NgxDatatableModule,

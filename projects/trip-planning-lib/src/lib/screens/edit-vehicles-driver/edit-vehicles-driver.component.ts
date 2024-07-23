@@ -4,14 +4,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { IntercomService, TOASTER_TYPES } from "common-lib";
-import * as moment_ from "moment";
+import moment from "moment";
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-edit-vehicles-driver',

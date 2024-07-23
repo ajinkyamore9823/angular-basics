@@ -8,10 +8,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MatStepper } from '@angular/material/stepper';
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
-import * as moment_ from "moment";
+import  moment from "moment";
 import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-edit-trip-details',
