@@ -23,7 +23,7 @@ td {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  padding-left: 0.75rem !important;
+  // padding-left: 0.75rem !important;
 }
 .inactive-btn{
     cursor:pointer;
@@ -143,7 +143,10 @@ animation-duration: 1s;
   padding-top: 10px
 }
 
-mat-row,
-mat-header-row{
-  margin-left:10px;
+// mat-row {
+//   padding-right: 0 !important;
+// }
+
+.alert-row{
+  padding-right: 0 !important
 }

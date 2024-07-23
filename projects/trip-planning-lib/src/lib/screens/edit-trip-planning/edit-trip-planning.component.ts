@@ -41,7 +41,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     tabs: [this.ROUTE_NAME]
   };
   public activeSlide = this.ROUTE_NAME;
-  breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB'
+  breadcrumb = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -111,7 +111,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       });
 
       if (this.tripDetails.tripName) {
-        this.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB' + this.tripDetails.tripName;
+        let breadStr = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+        this.breadcrumb = breadStr + this.tripDetails.tripName;
         this.mainContentOptions = {
           tabs: [this.tripDetails.tripName]
         };

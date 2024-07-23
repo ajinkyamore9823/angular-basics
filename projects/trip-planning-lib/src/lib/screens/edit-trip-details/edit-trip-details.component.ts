@@ -84,7 +84,6 @@ export class EditTripDetailsComponent implements OnInit {
     private intercom: IntercomService,
     private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
-    private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
     private dialog: MatDialog,
     private route: Router,
@@ -109,7 +108,10 @@ export class EditTripDetailsComponent implements OnInit {
     this.planTripControllerService.getTripByTripIdUsingGET(tripId).subscribe(res => {
       this.tripDetails = res;
       this.setFormValues();
-      this.breadcrumb = `${this.TRIP_BREADCRUMB} ${this.tripDetails.tripName} ${this.TRIP_DETAILS_BREADCRUMB}`;
+      let str1 = this.translateService.instant(this.TRIP_BREADCRUMB);
+      let str2 = this.translateService.instant(this.TRIP_DETAILS_BREADCRUMB);
+
+      this.breadcrumb = `${str1} ${this.tripDetails.tripName} ${str2}`;
 
     })
   }

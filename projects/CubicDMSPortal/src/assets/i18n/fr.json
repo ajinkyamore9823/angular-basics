@@ -1450,8 +1450,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",
-        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire",
+        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire > ",
         "ROUTE_DASH_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
         "BACK": "Retour",
         "UPDATE": "Mettre à jour",
         "ROUTE_NAME": "Nom de l'itinéraire",
@@ -1533,7 +1534,9 @@
         "BROKEN_WITH_NEW": "Vous remplacez une voiture cassée par une nouvelle voiture.",
         "ARE_YOU_SURE_SELECTED_CAR": "Êtes-vous sûr d'avoir sélectionné une voiture supplémentaire pour le voyage.",
         "CLICK_YES": "Veuillez cliquer sur \"Oui\" pour continuer.",
-        "YES": "Oui"
+        "YES": "Oui",
+        "NO_VEHICLE_DATA_AVAILABLE":"Aucune donnée sur le véhicule disponible"
+
       }
     },
     "VEHICLE_MONITORING": {
@@ -2872,7 +2875,8 @@
     "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} caractères autorisés",
     "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point"
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
+    "NO_DATA_TO_DISPLAY":"aucune donnée à afficher"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
