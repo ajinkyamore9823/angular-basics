@@ -32,7 +32,15 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   COMMAND_SENT_SUCCESSFULL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_SUCCESSFULL';
   COMMAND_SENT_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_SENT_MESSAGE';
   COMMAND_FAILED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED';
-  COMMAND_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED_MESSAGE'
+  COMMAND_FAILED_MESSAGE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.COMMAND_FAILED_MESSAGE';
+  CONNECTED_LABEL ='DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.CONNECTED_LABEL';
+  OFFLINE_LABEL = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OFFLINE_LABEL';
+  IN_OPERATION = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.IN_OPERATION';
+  NOT_IN_OPERATION = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NOT_IN_OPERATION';
+  NONE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NONE';
+  OUT_OF_SERVICE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OUT_OF_SERVICE';
+  DEGRADED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEGRADED'
+
 
   constructor(
     private dialog: MatDialog,
@@ -403,10 +411,10 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             this.graphSummary.connected = this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount ? this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount : 0;
             this.graphSummary.notConnected = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByConnectionState[0]?.deviceCount;
             chartData.push({
-              name: 'Connected',
+              name: this.translateService.instant(this.CONNECTED_LABEL),
               value: this.graphSummary.connected
             }, {
-              name: 'Offline',
+              name: this.translateService.instant(this.OFFLINE_LABEL),
               value: this.graphSummary.notConnected
             });
           }
@@ -418,10 +426,10 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             this.graphSummary.operational = this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount ? this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount : 0;
             this.graphSummary.notOperational = this.selectedDeviceGroup.totalDeviceCount - this.selectedDeviceGroup.countByOpearationalStatus[0]?.deviceCount;
             chartData.push({
-              name: 'In Operational',
+              name: this.translateService.instant(this.IN_OPERATION),
               value: this.graphSummary.operational
             }, {
-              name: 'Not In Operation',
+              name: this.translateService.instant(this.NOT_IN_OPERATION),
               value: this.graphSummary.notOperational
             });
           } else {
@@ -444,15 +452,15 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
           this.graphSummary.faulty = this.selectedDeviceGroup.countByFaultStatus.find(ele => ele.faultStatus === 'Out of Service')?.deviceCount || 0;
           chartData.push(
             {
-              name: 'None',
+              name: this.translateService.instant(this.NONE),
               value: this.graphSummary.notFaulty
             },
             {
-              name: 'Out Of Service',
+              name: this.translateService.instant(this.OUT_OF_SERVICE),
               value: this.graphSummary.faulty
             },
             {
-              name: 'Degraded',
+              name: this.translateService.instant(this.DEGRADED),
               value: this.graphSummary.degraded
             }
           );
