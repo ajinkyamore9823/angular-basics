@@ -910,9 +910,9 @@ table{
 .add-stop-button-div {
   align-self: flex-end;
   display: flex;
-  justify-content: space-between;
   padding-top: 20px;
   margin-bottom: 25px;
+  column-gap: 20px;
 }
 
 .h-45 {

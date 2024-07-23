@@ -21,11 +21,11 @@
       </mat-header-cell>
       <mat-cell *matCellDef="let element">
 
-        <div *ngIf="col !== ' ' && col !== 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
+        <div *ngIf="col !== ' ' && col !== 'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME'" class="table-cell" title="{{ element[col] }}">
           {{ element[col] || "-" }}
         </div>
 
-        <div *ngIf="col === 'DATE TIME'" class="table-cell" title="{{ element[col] }}">
+        <div *ngIf="col === 'DRIVER_MANAGEMENT.DASHBOARD.DATE_TIME'" class="table-cell" title="{{ element[col] }}">
           {{ element[col] | date : "medium" || "-" }}
         </div>
 
@@ -34,7 +34,7 @@
     </ng-container>
     <mat-header-row *matHeaderRowDef="alertsDisplayedColumns">
     </mat-header-row>
-    <mat-row *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)">
+    <mat-row class="alert-row" *matRowDef="let row; columns: alertsDisplayedColumns.slice(0, -1)">
     </mat-row>
   </mat-table>
 </div>

@@ -68,8 +68,9 @@ breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | tran
     </div>
     <div class="col-md-6 action-buttons-container">
       <button class="button upload-button mr-0" (click)="onHumbergClick()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.UPLOAD_NEW_FILE_+' | translate}} </button>
-      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}
-        FILES</button>
+      <button class="button view-files-button" (click)="snav.toggle();onViewExistingFiles()">
+        {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VIEW_PREVIOUS_FILES' | translate}}
+      </button>
     </div>
 
     <app-dropdown class="sort-dropdown" [options]="sortOptions2" [key]="'key'"

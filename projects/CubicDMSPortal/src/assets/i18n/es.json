@@ -1570,8 +1570,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestión de rutas",
-        "ROUTE_NAME_BREADCRUMB": "Gestión de rutas > Panel de ruta > Nombre de la ruta",
+        "ROUTE_NAME_BREADCRUMB": "Gestión de rutas > Panel de ruta > Nombre de la ruta > ",
         "ROUTE_DASH_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Editar ruta: vehículos y conductores",
         "BACK": "Atrás",
         "UPDATE": "Actualizar",
         "ROUTE_NAME": "Nombre de la ruta",
@@ -1653,7 +1654,9 @@
         "BROKEN_WITH_NEW": "Estás reemplazando un auto averiado por un auto nuevo.",
         "ARE_YOU_SURE_SELECTED_CAR": "¿Estás seguro de que has seleccionado un coche adicional para el viaje?",
         "CLICK_YES": "Haga clic en \"Sí\" para continuar.",
-        "YES": "Sí"
+        "YES": "Sí",
+        "NO_VEHICLE_DATA_AVAILABLE":"No hay datos del vehículo disponibles"
+
       }
     },
     "VEHICLE_MONITORING": {

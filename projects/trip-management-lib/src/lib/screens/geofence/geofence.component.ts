@@ -274,7 +274,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     }]
   ];
 
-  activeSlide: string = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS';
+  activeSlide: string = this.GEOFENCE_DETAILS;
   activeScheduleSlide: string = this.SCHEDULE_REPORTS;
 
   tabs: string[] = [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT];
@@ -283,7 +283,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   mainContentOptions = {
     createBtn: 'New Geofence',
-    tabs: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_REPORT'],
+    tabs: [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT],
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   scheduleContentOptions = {
@@ -811,7 +811,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    if (tab === 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS') {
+    if (tab === this.GEOFENCE_DETAILS) {
       setTimeout(() => {
         this.loadVehicleLocationMap();
       }, 500);
