@@ -2689,6 +2689,7 @@
     "RESUME_ERROR_MSG": "Se produjo un error al intentar reanudar la {{campaign}}, Por favor, inténtelo de nuevo más tarde.",
     "PAUSE_ERROR_MSG": "Se produjo un error al intentar pausar la {{campaign}}, Por favor, inténtelo de nuevo más tarde.",
     "REJECT_CAMPAIGN": "Rechazar Campaña",
+    "REJECT_PACKAGE": "Rechazar paquete",
     "APPROVAL_REQUEST": "Solicitud de Aprobación",
     "CAMPAIGN_APPROVE_MSG": "Está aprobando '{{displayMessage}}', Al aprobarlo se añadirá a la Lista de Campañas Activas.",
     "CAMPAIGN_REJECT_MSG": "Está rechazando '{{displayMessage}}', al rechazarlo se eliminará de Alertas y Notificaciones.",

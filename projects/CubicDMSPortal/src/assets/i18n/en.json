@@ -2574,6 +2574,7 @@
     "RESUME_ERROR_MSG": "An error occurred while trying to resume the {{campaign{}, Please try again later.",
     "PAUSE_ERROR_MSG": "An error occurred while trying to pause the {{campaign}}, Please try again later.",
     "REJECT_CAMPAIGN": "Reject Campaign",
+    "REJECT_PACKAGE": "Reject Package",
     "APPROVAL_REQUEST": "Approval Request",
     "CAMPAIGN_APPROVE_MSG": "You are approving the '{{displayMessage}}', Upon approval it will be added in Active Campaigns List.",
     "CAMPAIGN_REJECT_MSG": "You are rejecting '{{displayMessage}}', upon rejecting it will be removed from Alerts & Notifications.",

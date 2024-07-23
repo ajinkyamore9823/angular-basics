@@ -2574,6 +2574,7 @@
     "RESUME_ERROR_MSG": "Une erreur s'est produite lors de la reprise de la {{campaign}}, Veuillez réessayer plus tard.",
     "PAUSE_ERROR_MSG": "Une erreur s'est produite lors de la mise en pause de la {{campaign}}, Veuillez réessayer plus tard.",
     "REJECT_CAMPAIGN": "Rejeter la Campagne",
+    "REJECT_PACKAGE": "Rejeter le paquet",
     "APPROVAL_REQUEST": "Demande d'Approbation",
     "CAMPAIGN_APPROVE_MSG": "Vous approuvez '{{displayMessage}}', lors de l'approbation, elle sera ajoutée à la Liste des Campagnes Actives.",
     "CAMPAIGN_REJECT_MSG": "Vous rejetez '{{displayMessage}}', lors du rejet, elle sera supprimée des Alertes et Notifications.",
