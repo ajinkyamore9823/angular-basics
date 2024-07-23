@@ -15,6 +15,7 @@ import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.c
 import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
+import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
@@ -39,7 +40,7 @@ const routes: Routes = [
   { path: 'electric-power-steering', component:ElectricPowerSteeringComponent},
   { path: 'electric-power-steering/:tab', component:ElectricPowerSteeringComponent},
   { path: 'eps-upload-data',component:EpsUploadDataComponent},
-
+  { path: 'vehicle-monitoring/comp-graph',component:VehicleComponentGraphComponent},
 ];
 
 @NgModule({

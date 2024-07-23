@@ -64,6 +64,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
+import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -103,7 +104,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     EpsStatusComponent,
     HideExtensionPipe,
     VehicleComponentListComponent,
-    DownloadPopupComponent
+    DownloadPopupComponent,
+    VehicleComponentGraphComponent
   ],
   imports: [
     TranslateModule.forRoot({
