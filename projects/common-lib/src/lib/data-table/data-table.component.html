@@ -2,7 +2,7 @@
   <ngx-datatable class="bootstrap w-full" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="18" [selected]="selected"
     [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)"
-    [rowClass]="getRowClass">
+    [rowClass]="getRowClass"[messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">>
     <ngx-datatable-column *ngFor="let col of cols" [name]="(keyCol[col] | translate)" [prop]="col" 
       [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>

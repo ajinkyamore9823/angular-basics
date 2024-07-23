@@ -159,7 +159,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
       this.assignedVins = this.selectedTableData.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-      this.breadcrumb = `Route Management > Route Dashboard > ${this.tripDetails.tripName} > Edit Route: Vehicles & Drivers`;
+      let str1 = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DASH_BREADCRUMB');
+      let str2 = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.EDIT_VEHICLE_BREADCRUMB');
+      this.breadcrumb = `${str1} ${this.tripDetails.tripName} ${str2}`;
 
     })
   }

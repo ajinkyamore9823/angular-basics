@@ -136,7 +136,7 @@ describe('IntermediateCertificateComponent', () => {
     });
     expect(dialog.open).toHaveBeenCalledWith(ErrorPopupComponent, {
       data: {
-        title: "Failed to generate certificate",
+        title: "CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE",
         desc: 'Error details'
       },
       backdropClass: "blur-background"
