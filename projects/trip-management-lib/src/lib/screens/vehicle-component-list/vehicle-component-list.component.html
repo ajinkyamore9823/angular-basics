@@ -30,7 +30,7 @@
               translate}}</span>
             <img src="assets/img/Sorting.png" alt="Filter">
           </button>
-          <mat-menu class="vehicle-filter-box-menu" #filterMenu="matMenu">
+          <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
             <div *ngFor="let item of sortFilterArray">
               <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
                 [class.selected-row]="activeSortBy == item">
@@ -119,7 +119,7 @@
       </div>
     </div>
     <div class="components-list">
-      <div class="component-row" *ngFor="let component of filteredComponents" [ngClass]="component.status">
+      <div class="component-row" *ngFor="let component of filteredComponents">
         <div class="component-info">
           <div class="component-name">{{ component.name }}</div>
           <div class="component-version">{{ component.version }}</div>

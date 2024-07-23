@@ -51,6 +51,7 @@
   position: relative;
   top: 12px;
   left: -10px;
+  background: var(--application-background-color-layer-3);
 
   .mat-menu-content:not(:empty) {
     border: 0;
@@ -69,6 +70,7 @@
   .text-span {
     font-family: var(--application-primary-font-regular);
     font-size: 16px;
+    color: #FFFFFF;
   }
 
   .select-icon-span {

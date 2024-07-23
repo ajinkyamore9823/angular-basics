@@ -163,20 +163,16 @@
   }
 
   .components-list {
-    margin-left: 20px;
-    margin-right: 122px;
+    margin: 0px 20px 0px 125px;
   }
 
   .component-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    padding: 12px 24px 12px 30px;
     border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-    margin-left: 102px;
-    height: 69px;
     background-color: #212C38;
-    gap: 230px;
   }
 
   .component-row:last-child {
@@ -189,7 +185,6 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    margin-left: 26px;
   }
 
   .component-info1 {
@@ -272,10 +267,9 @@
   }
 
   .next-icon {
-    margin-left: 20px;
-    width: 40px;
-    height: 40px;
-    margin-right: 10px;
+    margin-left: 33px;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
   }
 
@@ -285,42 +279,6 @@
     font-weight: 500;
   }
 
-}
-
-::ng-deep .vehicle-filter-box-menu {
-  border: var(--application-primary-color) 1px solid;
-  border-radius: 8px !important;
-  position: relative;
-
-  .mat-menu-content:not(:empty) {
-    border: 0;
-    padding: 0;
-  }
-
-  .mat-menu-item:last-child {
-    border-bottom: 1px solid #6D6E7066;
-    border-radius: 0;
-  }
-
-  .selected-item {
-    background-color: #2F404C !important;
-  }
-
-  .text-span {
-    font-family: var(--application-primary-font-regular);
-    font-size: 16px;
-  }
-
-  .select-icon-span {
-    width: 20px;
-  }
-
-  .filter-menu-item {
-    display: flex;
-    column-gap: 10px;
-    background-color: #202E38 !important;
-    color: #fff !important;
-  }
 }
 
 .disp-none {
