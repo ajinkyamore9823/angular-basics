@@ -1,0 +1,151 @@
+<base-layout pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VEHICLE_MONITORING' | translate}}"
+  breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BREADCRUMB' | translate}}">
+  <section class="vehicle-components-list">
+    <div class="row-container" [ngStyle]="">
+      <div class="page-with-tab-and-btns">
+
+        <div class="tab-and-back-btn">
+          <button class="filter-button" (click)="onBackClick()">
+            <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
+          </button>
+          <div class="kamp-tabs">
+            <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vin-wrapper">
+      <div class="buttons1">
+        <div class="vin-label">
+          <p class="vin">VIN: 1N4AL11D96C260042</p>
+        </div>
+        <div class="buttons">
+          <button class="kamp-secondary-button-with-border" (click)="onDownloadClick()">
+            <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD' |
+              translate}}</span>
+            <img src="/assets/img/Download.svg" alt="Download">
+          </button>
+          <button mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
+            <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
+              translate}}</span>
+            <img src="assets/img/Sorting.png" alt="Filter">
+          </button>
+          <mat-menu class="vehicle-filter-box-menu" #filterMenu="matMenu">
+            <div *ngFor="let item of sortFilterArray">
+              <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
+                [class.selected-row]="activeSortBy == item">
+                <span class="panel-checkbox">
+                  <img class="disp-none" [class.selection-check]="activeSortBy == item"
+                    src="assets/img/trip_selected_driver.png" alt="">
+                </span>
+                <span class="text-span">
+                  {{ item | translate }}
+                </span>
+              </div>
+            </div>
+            <!-- <div class="container-reset">
+                <div class="reset-button-container">
+                    <button class="kamp-primary-button" >
+                        Reset
+                    </button>
+                </div>
+            </div> -->
+          </mat-menu>
+        </div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-item">
+          <div class="label-top" (click)="filterByStatus('critical')">
+            <ng-container *ngIf="activeFilterStatus !== 'critical'; else clearFilterTemplate">
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CRITICAL' | translate}} (1)
+            </ng-container>
+            <ng-template #clearFilterTemplate>
+              <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
+                translate}} <img class="cross" src="assets/img/Cross.svg" alt="cross"></span>
+            </ng-template>
+          </div>
+          <div class="progress">
+            <div class="progress-bar critical" (click)="filterByStatus('critical')"></div>
+          </div>
+          <div class="label-bottom">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BELOW' | translate}}
+            10%</div>
+        </div>
+        <div class="progress-item">
+          <div class="label-top" (click)="filterByStatus('bad')">
+            <ng-container *ngIf="activeFilterStatus !== 'bad'; else clearFilterTemplateBad">
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BAD' | translate}} (3)
+            </ng-container>
+            <ng-template #clearFilterTemplateBad>
+              <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
+                translate}} <img class="cross" src="assets/img/Cross.svg" alt="cross"></span>
+            </ng-template>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bad" (click)="filterByStatus('bad')"></div>
+          </div>
+          <div class="label-bottom">10% - 20%</div>
+        </div>
+        <div class="progress-item">
+          <div class="label-top" (click)="filterByStatus('ok')">
+            <ng-container *ngIf="activeFilterStatus !== 'ok'; else clearFilterTemplateOk">
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.OK' | translate}} (4)
+            </ng-container>
+            <ng-template #clearFilterTemplateOk>
+              <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
+                translate}} <img class="cross" src="assets/img/Cross.svg" alt="cross"></span>
+            </ng-template>
+          </div>
+          <div class="progress">
+            <div class="progress-bar ok" (click)="filterByStatus('ok')"></div>
+          </div>
+          <div class="label-bottom">21% - 50%</div>
+        </div>
+        <div class="progress-item">
+          <div class="label-top" (click)="filterByStatus('good')">
+            <ng-container *ngIf="activeFilterStatus !== 'good'; else clearFilterTemplateGood">
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.GOOD' | translate}} (7)
+            </ng-container>
+            <ng-template #clearFilterTemplateGood>
+              <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
+                translate}} <img class="cross" src="assets/img/Cross.svg" alt="cross"></span>
+            </ng-template>
+          </div>
+          <div class="progress">
+            <div class="progress-bar good" (click)="filterByStatus('good')"></div>
+          </div>
+          <div class="label-bottom">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ABOVE' | translate}}
+            50%</div>
+        </div>
+      </div>
+    </div>
+    <div class="components-list">
+      <div class="component-row" *ngFor="let component of filteredComponents" [ngClass]="component.status">
+        <div class="component-info">
+          <div class="component-name">{{ component.name }}</div>
+          <div class="component-version">{{ component.version }}</div>
+        </div>
+        <div class="health">
+          <div class="component-info1">
+            <div class="component-progress">
+              <div class="progress1">
+                <div class="progress-bar1" [ngClass]="component.status" [style.width.%]="component.progress"></div>
+              </div>
+            </div>
+            <div class="component-progress1">
+              <div class="component-remaining">{{ component.remaining }}</div>
+              <div class="progress-percentage-container">
+                <div class="component-percentage">{{ component.progress }}%</div>
+              </div>
+            </div>
+          </div>
+          <img class="next-icon"
+          [src]="component.name === 'High Voltage Battery' ? 'assets/img/Right Arrow1.svg' : 'assets/img/Right Arrow.svg'"
+          alt="next">
+        </div>
+      </div>
+    </div>
+
+
+
+  </section>
+</base-layout>

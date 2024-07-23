@@ -14,11 +14,13 @@ import { EvBatteryComponent } from './screens/ev-battery/ev-battery.component';
 import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.component';
 import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
+import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring/:vin/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
+  { path: 'vehicle-monitoring/vehicle-component-list', component: VehicleComponentListComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
   { path: 'geofence-create', component: GeofenceCreateComponent},
