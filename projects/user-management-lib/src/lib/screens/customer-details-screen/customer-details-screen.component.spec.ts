@@ -1700,4 +1700,7 @@ describe('CustomerDetailsScreenComponent', () => {
     // Assert
     expect(result).toBe('CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION');
   });
+
 });
+
+
