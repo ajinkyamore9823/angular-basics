@@ -294,7 +294,7 @@
                     <lib-data-table id="file-table" [rows]="filteredScheduleReports" [reportView]="true" (rowsChange)="onRowsChange()"></lib-data-table>
                 </div>
 
-                <ng-container *ngIf="(activeScheduleSlide | translate) ==  ADD_NEW_SCHEDULE">
+                <ng-container *ngIf="activeScheduleSlide ==  ADD_NEW_SCHEDULE">
                     <form [formGroup]="scheduleFormGroup" class="add-schedule" >
                         <div class="schedule-container">
                           <div class="form-group form-flat">
@@ -575,7 +575,7 @@
                         <span *ngIf="selectedGeofence?.assetsCount == 0" class="select-font" >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
                 </ng-container>
-                <ng-container *ngIf="selectedGeofence?.assetsCount === 0 && activeTab=='Maped Vehicles'">
+                <ng-container *ngIf="selectedGeofence?.assetsCount === 0 && activeTab == MAPPED_DEVICES">
                     <div *ngIf=" selectedGeofence?.assetType != 'DEVICE'" class="row display-msg" id="test2_vehicles">
                         <div  *ngFor="let one of selectedVehicleView" class="col-4 mt-2 mb-2 view-content">
                           <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
