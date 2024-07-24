@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 
 @Component({
@@ -10,7 +10,9 @@ import { Router } from '@angular/router';
 export class DownloadPopupComponent implements OnInit {
 
   constructor(
-    private route: Router, public dialogRef: MatDialogRef<DownloadPopupComponent>
+    private route: Router, 
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    public dialogRef: MatDialogRef<DownloadPopupComponent>
   ) { }
 
   ngOnInit(): void {

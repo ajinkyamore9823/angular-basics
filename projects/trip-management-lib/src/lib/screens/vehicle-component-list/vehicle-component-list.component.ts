@@ -111,7 +111,12 @@ export class VehicleComponentListComponent implements OnInit {
 
   onDownloadClick() {
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
-      data: {}
+      data: {
+        action : 'compList',
+        msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
+        vinId : '1N4AL11D96C260042'
+      },
+      backdropClass: "blur-background"
     });
     dialogRef.afterClosed().subscribe(result => { });
   }

@@ -1561,7 +1561,8 @@
         "ALL_VEHICLES" : "All",
         "ELECTRIC" : "Electric",
         "DIESEL" : "Diesel",
-        "HYBRID" : "Hybrid"
+        "HYBRID" : "Hybrid",
+        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for"
       },
       "STATUS": {
         "MODEL": "Model",

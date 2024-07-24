@@ -1561,7 +1561,8 @@
         "ALL_VEHICLES" : "TOUT",
         "ELECTRIC" : "Électrique",
         "DIESEL" : "Diesel",
-        "HYBRID" : "Hybride"
+        "HYBRID" : "Hybride",
+        "DOWNLOAD_CONFIRMATION" : "Vous êtes sur le point de télécharger la liste RUL des composants disponible sous Surveillance des véhicules pour"
       },
       "STATUS": {
         "MODEL": "Modèle",

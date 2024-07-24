@@ -1,14 +1,14 @@
 <div class="block1">
-    <div class="box">
+    <div>
         <div class="download">
             {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD' | translate}}
         </div>
         <hr class="hr">
         <div class="download-text">
-            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT' | translate}}
+             {{data?.msg | translate}}
         </div>
         <div class="vehicles">
-            VIN: 1N4AL11D96C260042
+             {{data?.action === 'compList' ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN' |translate) + ': ' + data.vinId : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate) + ': ' + data.vehicleCount}}
         </div>
         <div class="format">
             {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.FORMAT' | translate}}
@@ -16,12 +16,11 @@
     </div>
 
     <div class="buttons">
-        <div class="display">
-            <button class="cancel" mat-raised-button
+        <div>
+            <button class="kamp-secondary-button-with-border cancel-btn"
                 (click)="onCancelClick()">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CANCEL_BUTTON' |
                 translate}}</button>
-            <button class="download-button"
-                mat-raised-button>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_BUTTON' |
+            <button class="kamp-primary-button">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_BUTTON' |
                 translate}}</button>
         </div>
     </div>

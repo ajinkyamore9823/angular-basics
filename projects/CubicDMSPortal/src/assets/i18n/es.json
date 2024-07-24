@@ -1680,7 +1680,8 @@
         "ALL_VEHICLES" : "TODO",
         "ELECTRIC" : "Eléctrica",
         "DIESEL" : "Diesel",
-        "HYBRID" : "Híbrida"
+        "HYBRID" : "Híbrida",
+        "DOWNLOAD_CONFIRMATION" : "Está a punto de descargar la lista RUL de componentes disponible en Monitoreo de vehículos para"
       },
       "STATUS": {
         "MODEL": "Modelo",

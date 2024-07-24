@@ -22,6 +22,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { HttpClient } from '@angular/common/http';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
 import { TranslateService } from '@ngx-translate/core';
+import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -1730,6 +1731,17 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   filterClickHandle(e) {
     this.activeSortBy = e;
 
+  }
+
+  onDownloadClick(){
+    const dialogRef = this.dialog.open(DownloadPopupComponent, {
+      data: {
+        msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
+        vehicleCount : this.vehicleList.length
+      },
+      backdropClass: "blur-background"
+    });
+    dialogRef.afterClosed().subscribe(result => { });
   }
 
   onViewClick(){
