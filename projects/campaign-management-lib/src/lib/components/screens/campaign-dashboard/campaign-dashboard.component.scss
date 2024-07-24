@@ -194,10 +194,12 @@
     }
   }
 }
-/* Apply to both active and paused campaign tables */
 ::ng-deep .active-campaigns .ngx-datatable .datatable-body-row,
 ::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row {
-  transition: background-color 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+  will-change: background-color, transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 .color-dots{
   position: relative;
