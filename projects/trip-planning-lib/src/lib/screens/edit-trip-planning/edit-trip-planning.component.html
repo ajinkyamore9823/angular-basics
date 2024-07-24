@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'" [breadcrumb]="(breadcrumb |translate)">
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_MANAGEMENT'" [breadcrumb]="breadcrumb">
 
   <section class="edit-trip-planning">
     <div class="tab-outer-div">
@@ -68,15 +68,9 @@
       <div class="table-container">
         <div class="table-wrapper-trip-dashboard" #wrapper>
 
-          <ngx-datatable #myTable 
-                         class="bootstrap" 
-                         [columnMode]="ColumnMode.force" 
-                         [headerHeight]="50" 
-                         [footerHeight]="50"
-                         [rows]="tripDetails?.vehicleDriverMappings" 
-                         rowHeight="auto" 
-                         columnWidth="30px"
-                         [messages]="{emptyMessage: 'No vehicle data available'}">
+          <ngx-datatable #myTable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50"
+            [rows]="tripDetails?.vehicleDriverMappings" rowHeight="auto" columnWidth="30px"
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_VEHICLE_DATA_AVAILABLE' | translate)}" >
 
             <ngx-datatable-column prop="make" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">

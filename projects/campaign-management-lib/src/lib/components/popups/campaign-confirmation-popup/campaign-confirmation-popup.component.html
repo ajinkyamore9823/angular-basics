@@ -4,7 +4,12 @@
             {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVAL_REQUEST' | translate}}
         </div>
         <div class="popup-heading" *ngIf="!data?.isApprovalRequest">
-            {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT_CAMPAIGN' | translate}}
+            <span *ngIf="data.alert?.type === 'campaign'">
+                {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT_CAMPAIGN' | translate}}
+            </span>
+            <span *ngIf="data.alert?.type === 'package'">
+                {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT_PACKAGE' | translate}}
+            </span>
         </div>
         <div class="bottom-line"></div>
         <div class="content-text">

@@ -259,7 +259,7 @@
 
   .kamp-secondary-button-with-border,
   .kamp-secondary-button-with-border {
-    width: 96px;
+    width: fit-content;
     height: 40px;
     padding: 8px 24px 8px 24px;
   }
@@ -910,14 +910,14 @@ table{
 .add-stop-button-div {
   align-self: flex-end;
   display: flex;
-  justify-content: space-between;
   padding-top: 20px;
   margin-bottom: 25px;
+  column-gap: 20px;
 }
 
 .h-45 {
   height: 45px;
-  width: 45%;
+  width: fit-content;
 }
 
 .pd-0 {

@@ -63,11 +63,11 @@
     </div>
    <div class="popup-percent popup-percent-cs" >{{percent}}
    </div>
-    <p class="popup-description">{{ description }}</p>
+    <p class="popup-description">{{ description | translate }}</p>
     <div class="txt" *ngIf="showConfirm">
       <div  class="menu-container-cs">
-          <app-button color="secondary" (click)="onCancleClicked()">Cancel</app-button>
-          <app-button class="app-btn"  (click)="onconfirmClicked()">Confirm</app-button>
+          <app-button color="secondary" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</app-button>
+          <app-button class="app-btn"  (click)="onconfirmClicked()">{{'COMMON.CONFIRM'|translate}}</app-button>
       </div>
   </div>
   </div>

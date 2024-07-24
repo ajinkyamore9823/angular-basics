@@ -582,7 +582,6 @@ export class CampaignDashboardComponent implements OnInit {
               this.approveConfirmationDialogRef.close();
               this.openApproveSuccessPopup(this.selectedAlert,'package');
               setTimeout(() => {
-                this.getTableData();
                 this.getAlertData();
               }, 1500);
             }
@@ -620,7 +619,7 @@ export class CampaignDashboardComponent implements OnInit {
         const packageIds = [this.selectedAlert.id];
         const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
           packageDataIds: packageIds,
-          packageStatus: 'approved',
+          packageStatus: 'rejected',
         };
         this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body')
           .subscribe(
@@ -629,7 +628,6 @@ export class CampaignDashboardComponent implements OnInit {
               this.openRejectSuccessPopup(this.selectedAlert, 'package');
               setTimeout(() => {
                 this.getAlertData();
-                this.getTableData();
               }, 1500)
             }
           );

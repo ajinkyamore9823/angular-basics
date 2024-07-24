@@ -27,6 +27,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   DRIVER_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME';
   ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ERROR_TITLE';
   DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+  MAKE_AND_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_AND_MODEL';
 
   public isFilterParamsOpen: boolean[] = new Array().fill(false);
 
@@ -158,7 +159,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
       this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
       this.assignedVins = this.selectedTableData.map(ele => ele.vin);
       this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
-      this.breadcrumb = `Route Management > Route Dashboard > ${this.tripDetails.tripName} > Edit Route: Vehicles & Drivers`;
+      let str1 = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DASH_BREADCRUMB');
+      let str2 = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.EDIT_VEHICLE_BREADCRUMB');
+      this.breadcrumb = `${str1} ${this.tripDetails.tripName} ${str2}`;
 
     })
   }

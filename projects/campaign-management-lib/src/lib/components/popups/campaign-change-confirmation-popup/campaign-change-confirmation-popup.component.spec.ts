@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CampaignChangeConfirmationPopupComponent } from './campaign-change-confirmation-popup.component';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CampaignChangeConfirmationPopupComponent', () => {
   let component: CampaignChangeConfirmationPopupComponent;
@@ -9,6 +10,9 @@ describe('CampaignChangeConfirmationPopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [
+        TranslateModule.forRoot(),
+      ],
       declarations: [ CampaignChangeConfirmationPopupComponent ],
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: {} }, // Provide an empty object or mock data
