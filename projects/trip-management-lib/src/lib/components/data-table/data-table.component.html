@@ -5,7 +5,8 @@
 <div class="row-xc">
   <ngx-datatable class="bootstrap w-100" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [selected]="selected"
-    [selectionType]="SelectionType.checkbox" [rowClass]="getRowClass">
+    [selectionType]="SelectionType.checkbox" [rowClass]="getRowClass"
+    [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}" >
     <ngx-datatable-column *ngFor="let col of cols" [name]="keyCol[col] | translate" [prop]="col" [sortable]="false">
       <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
          <!-- Action Column -->
