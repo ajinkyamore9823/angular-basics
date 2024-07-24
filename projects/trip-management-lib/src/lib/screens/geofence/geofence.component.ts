@@ -477,6 +477,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   ngOnInit(): void {
+    this.scheduleFormGroup = new FormGroup({
+      scheduleName: new FormControl(null, [Validators.required]),
+      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new FormControl(null, [Validators.required])
+    });
     // this.intercom.getPersist('selectedId');
     setTimeout(() => {
       this.loadAllGeofenceMap();
@@ -501,12 +507,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllTimezones();
     this.setAllGeofences();
 
-    this.scheduleFormGroup = new FormGroup({
-      scheduleName: new FormControl(null, [Validators.required]),
-      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
-      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
-      durationHours: new FormControl(null, [Validators.required])
-    });
+    
     this.vehicleCols = ['vin'];
     this.getAllUsers();
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)

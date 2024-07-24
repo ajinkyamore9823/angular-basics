@@ -26,8 +26,10 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
     const fileUploadToAWSUrlPart = 'kamp-ota-bucket';
     const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
-    const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
-    const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
+    // const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
+    // const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
+    const fileUploadToEVRangePredictionPart = 'pmp-dev-fileuploadbucket';
+    const fileUploadToLiIonBatteryPart = 'pmp-dev-backend.s3.ap-south-1.amazonaws.com';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
