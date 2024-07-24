@@ -40,7 +40,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   selectedCustomerId;
 
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
@@ -138,6 +138,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit(): void {
+    console.log('this.intercom.model',this.intercom.model)
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
     });

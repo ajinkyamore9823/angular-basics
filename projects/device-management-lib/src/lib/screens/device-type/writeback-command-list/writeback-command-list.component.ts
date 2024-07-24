@@ -47,7 +47,7 @@ export class WritebackCommandListComponent implements OnInit {
   constructor(
     private intercom: IntercomService,
     private dialog: MatDialog,
-    private fileParser: FileParserService,
+    public fileParser: FileParserService,
     private deviceTypeController: DeviceTypeControllerService,
     private router: Router,
     private cmdResourceService: CommandResourceService,
@@ -175,6 +175,7 @@ export class WritebackCommandListComponent implements OnInit {
           });
           dialogRef.disableClose = true;
           this.loading = true;
+          console.log(' this.fileParser', this.fileParser)
           this.fileParser
             .parseFileData(fileList)
             .subscribe(arg => {

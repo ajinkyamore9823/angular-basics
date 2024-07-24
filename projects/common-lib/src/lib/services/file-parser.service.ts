@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import * as JSZip from 'jszip';
-import * as X2JS from 'x2js';
-import * as CSVJSON from 'csvjson-csv2json';
+import  JSZip from 'jszip';
+import  X2JS from 'x2js';
+import  CSVJSON from 'csvjson-csv2json';
 import { Observable } from 'rxjs';
 import { IntercomService } from './intercom.service';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
@@ -13,7 +13,7 @@ export class FileParserService {
 
   files: any[];
 
-  constructor(private intercom: IntercomService) { }
+  constructor(public intercom: IntercomService) { }
 
   public parseFileData(inputFile: any[], skipFileCheck = false): any {
     this.files = [];
