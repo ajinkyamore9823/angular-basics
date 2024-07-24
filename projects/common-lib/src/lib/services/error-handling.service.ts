@@ -107,58 +107,58 @@ export class ErrorHandlingService {
       const errorStr = this.translateService.instant("COMMON.MAXIMUM_CHARS_ALLOWED",{'maxlength':formControl.getError('maxlength').requiredLength});
       returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('doesMatchPassword')) {
-      returnValue.getErrorMsg = 'COMMON.PASSWORD_MISMATCH';
+      returnValue.getErrorMsg = this.translateService.instant('COMMON.PASSWORD_MISMATCH');
     } else if (formControl.hasError('email') || formControl.hasError('invalidEmail')) {
-      returnValue.getErrorMsg = 'COMMON.INVALID_EMAIL';
+      returnValue.getErrorMsg = this.translateService.instant('COMMON.INVALID_EMAIL');
     } else if (formControl.hasError('Username') || formControl.hasError('Username')) {
-      returnValue.getErrorMsg = 'COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING';
+      returnValue.getErrorMsg = this.translateService.instant('COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING');
     } else if (formControl.hasError('pattern')) {
 
       console.log(alphaSpaceDotDashAmpersand, pattern)
       if (pattern.requiredPattern === passwordPattern) {
-        returnValue.getErrorMsg = 'COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING');
       } else if (pattern.requiredPattern === alphaNumericSpaceHyphenPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_NUMBERS_SAPCES_DASH';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_NUMBERS_SAPCES_DASH');
       } else if (pattern.requiredPattern === alphaNumericSpacePattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_NUMBERS_SAPCES';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_NUMBERS_SAPCES');
       } else if (pattern.requiredPattern === startAlphanumericSpace) {
-        returnValue.getErrorMsg = 'COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS');
       } else if (pattern.requiredPattern === contactNoPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_PLUS_NUMBERS_SPACES';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_PLUS_NUMBERS_SPACES');
       } else if (pattern.requiredPattern === alphaNumericHyphenSpecialLettersPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_SPECIAL_LETTERS_DASH';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_SPECIAL_LETTERS_DASH');
       } else if (pattern.requiredPattern === alphaNumericSpacesSpecialLettersPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_SPECIAL_LETTERS_SAPCES';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_SPECIAL_LETTERS_SAPCES');
       } else if (pattern.requiredPattern === numberDotsPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_NUMBERS_AND_DOT';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_NUMBERS_AND_DOT');
       } else if (pattern.requiredPattern === alphaNumericPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_AND_NUMBERS';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_AND_NUMBERS');
       } else if (pattern.requiredPattern === emailPattern) {
-        returnValue.getErrorMsg = 'COMMON.EMAIL_VALIDATION_FAILED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.EMAIL_VALIDATION_FAILED');
       } else if (pattern.requiredPattern === alphabetsSpaceOnly) {
-        returnValue.getErrorMsg = 'COMMON.MUST_START_END_WITH_ALPHABETS_AND_SAPCE_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MUST_START_END_WITH_ALPHABETS_AND_SAPCE_ARE_ALLOWED');
       } else if (pattern.requiredPattern === alphaNumericUnderscore) {
-        returnValue.getErrorMsg = 'COMMON.ALPHANUMERIC_AND_UNDERSCORE_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_AND_UNDERSCORE_ARE_ALLOWED');
       } else if (pattern.requiredPattern === alphaDotDashUnderscore) {
-        returnValue.getErrorMsg = 'COMMON.ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_AND_SPECIAL_CHARACTERS_UNDERSCORE_ARE_ALLOWED');
       } else if (pattern.requiredPattern === firstAlphanumericPattern) {
-        returnValue.getErrorMsg = 'COMMON.MUST_START_END_WITH_ALPHANUMERIC_NUMBERS';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MUST_START_END_WITH_ALPHANUMERIC_NUMBERS');
       } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersand) {
-        returnValue.getErrorMsg = 'COMMON.MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH');
       } else if (pattern.requiredPattern === alphaSpaceDotDashAmpersandUnderscore) {
-        returnValue.getErrorMsg = 'COMMON.ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED');
       } else if (pattern.requiredPattern === alphaPattern) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_ARE_ALLOWED');
       } else if (pattern.requiredPattern === alphaPattern2) {
-        returnValue.getErrorMsg = 'COMMON.ONLY_LETTERS_ARE_ALLOWED';;
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ONLY_LETTERS_ARE_ALLOWED');;
       } else if (pattern.requiredPattern === alphabetsSpaceHypenOnly) {
-        returnValue.getErrorMsg = 'COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED');
       } else if (pattern.requiredPattern === noSpaceAtStart) {
-        returnValue.getErrorMsg = 'COMMON.NO_LEADING_TRAILING_SPACES';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.NO_LEADING_TRAILING_SPACES');
       } else if (pattern.requiredPattern === alphaNumericHyphen) {
-        returnValue.getErrorMsg = 'COMMON.INSTRUCTIONS_PROVIDED';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.INSTRUCTIONS_PROVIDED');
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
-        returnValue.getErrorMsg = 'COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION';
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
       }
     } else {
       returnValue.getErrorMsg = '';

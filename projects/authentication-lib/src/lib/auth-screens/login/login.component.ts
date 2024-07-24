@@ -1,4 +1,4 @@
-import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService } from 'common-lib';
+import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService, IntercomService } from 'common-lib';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup , Validators, FormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/login-check-popup.component';
 import { AccountResourceService } from 'api-lib';
 import { take } from 'rxjs/operators';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
@@ -24,14 +25,17 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private authService: AuthenticationService,
-    public router: Router,  private dialog: MatDialog,
+    public router: Router,  
+    private dialog: MatDialog,
     public localStorageService: LocalStorageService,
     public errorHandlingService: ErrorHandlingService,
     private cryptoService: CryptoServiceService,
     private spinnerService: NgxSpinnerService,
     private loggingService: LoggingService,
-    private accountResourceService: AccountResourceService
+    private accountResourceService: AccountResourceService,
+    private translateService:TranslateService,
   ) {
+    this.translateService.use('en');
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
     this.initForm();
   }
