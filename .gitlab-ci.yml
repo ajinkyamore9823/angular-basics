@@ -10,9 +10,10 @@ stages:
 #Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
-# cache:
-#   paths:
-#     - node_modules
+cache:
+  paths:
+    - node_modules
+    - package-lock.json
 
 # Build stage
 build:
