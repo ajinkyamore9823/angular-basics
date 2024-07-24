@@ -3,14 +3,14 @@ import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 
 /*
     // jscpd:ignore-start
   */
-const moment = moment_;
+// const moment = moment_;
 
 
 @Component({

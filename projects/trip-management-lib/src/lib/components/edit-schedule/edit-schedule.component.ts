@@ -7,8 +7,7 @@ import { ScheduleDetailDTO, TblScheduleControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 // import moment from 'moment-timezone';
 
-declare var require: any
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
 
 
 @Component({

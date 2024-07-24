@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {  IntercomService, MenuService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
-import * as Atlas from 'azure-maps-control';
+import Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
 import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
@@ -13,8 +13,9 @@ import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqD
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-declare var require: any
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
+// declare var require: any
+// const moment = require('moment-timezone');
 
 export interface PeriodicElement {
   reportName: string;

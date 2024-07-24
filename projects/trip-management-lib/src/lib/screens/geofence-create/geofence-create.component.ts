@@ -8,13 +8,13 @@ import {DeviceControllerService, VehicleResourceService, GeofenceConfigControlle
 import { GeofenceConfigurationRequestDTO, GeofenceAssetMapppingReqDTO } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 export interface PeriodicElement {
   name: string;

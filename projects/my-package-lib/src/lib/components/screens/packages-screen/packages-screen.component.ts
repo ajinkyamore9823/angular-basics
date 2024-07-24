@@ -3,7 +3,7 @@
 // import { Router } from '@angular/router';
 // import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService } from 'api-lib';
 // import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
-// import * as moment_ from 'moment';
+// import  moment from 'moment';
 // import { TOASTER_TYPES } from 'common-lib';
 
 
@@ -22,7 +22,6 @@
 //     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService
 //   ) { }
 //   displayedColumns: string[] = ['Name', 'Target Device', 'Status', 'Created By', 'Approved By'];
-//   moment: any = moment_;
 //   dataSource = [];
 //   dataSource1 = [];
 //   selectedDevice;

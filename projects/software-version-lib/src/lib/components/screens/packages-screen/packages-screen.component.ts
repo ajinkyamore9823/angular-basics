@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PopupScreenComponent } from '../popup-screen/popup-screen.component';
@@ -64,7 +64,7 @@ export class PackagesScreenComponent implements OnInit {
   @ViewChild('dgnPagination') elPagination: any
   displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS', 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION'];
 
-  moment: any = moment_;
+  // moment: any = moment_;
 
   dataSource = [];
 

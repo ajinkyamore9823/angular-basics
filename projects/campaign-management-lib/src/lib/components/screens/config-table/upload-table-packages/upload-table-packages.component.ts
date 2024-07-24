@@ -7,11 +7,11 @@ import { Router } from '@angular/router';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-upload-table-packages',

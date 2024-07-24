@@ -1,21 +1,19 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
-import * as Atlas from 'azure-maps-control';
-import * as atlas from 'azure-maps-rest';
+import  Atlas from 'azure-maps-control';
+import atlas from 'azure-maps-rest';
 import { Map, AuthenticationType, HtmlMarker } from 'azure-maps-control';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';
 import { of } from 'rxjs';
-import * as Highcharts from 'highcharts';
-import * as moment_ from 'moment';
+import  Highcharts from 'highcharts';
+import  moment from 'moment';
 import { TranslateService } from '@ngx-translate/core';
-const moment = moment_;
+// const moment = moment_;
 
-declare var require: any;
-const More = require('highcharts/highcharts-more');
-More(Highcharts);
-
+import HighchartsMore from 'highcharts/highcharts-more';
+HighchartsMore(Highcharts);
 @Component({
   selector: 'lib-battery-range-predicition',
   templateUrl: './battery-range-predicition.component.html',

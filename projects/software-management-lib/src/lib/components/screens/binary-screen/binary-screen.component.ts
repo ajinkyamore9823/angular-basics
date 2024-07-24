@@ -3,7 +3,7 @@ import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService, PackageDataResourceService } from 'api-lib';
 import { emailValidator, ErrorHandlingService, PopupComponent, IntercomService, TOASTER_TYPES, MenuService, UserAuthority } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { BinaryPopupComponent } from '../binary-popup/binary-popup.component';
@@ -12,7 +12,7 @@ import { BinaryFileDetailsResourceService, SoftwareVersionResourceService } from
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-binary-screen',
