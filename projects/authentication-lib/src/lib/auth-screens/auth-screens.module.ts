@@ -12,10 +12,24 @@ import { SharedMaterialLibModule } from 'shared-material-lib';
 import { AuthScreensLayoutComponent } from './auth-screens-layout/auth-screens-layout.component';
 import { CommonLibModule } from 'common-lib';
 import { NgOtpInputModule } from 'ng-otp-input';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [LoginComponent, ResetPasswordComponent, ForgotPasswordComponent, AuthScreensLayoutComponent],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     CommonLibModule,
     CommonModule,
     AuthScreensRoutingModule,

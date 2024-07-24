@@ -159,8 +159,8 @@
         <div class="sub-main-2">
           <div #fuelChart class="chart-1">
             <div class="top">{{'FLEET_MANAGEMENT.DASHBOARD.FUEL_COSTS' | translate}}</div>
-            <div>
-              <ngx-charts-bar-vertical [view]="[fuelChart.offsetWidth,210]" [scheme]="colorScheme1" [results]="multi2"
+            <div class="overflow-class">
+              <ngx-charts-bar-vertical [view]="[900,210]" [scheme]="colorScheme1" [results]="multi2"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
                 [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
@@ -169,8 +169,8 @@
           </div>
           <div #costChart class="chart-2">
             <div class="top">{{'FLEET_MANAGEMENT.DASHBOARD.SERVICE_COSTS' | translate}}</div>
-            <div>
-              <ngx-charts-bar-vertical [view]="[costChart.offsetWidth,210]" [scheme]="colorScheme2" [results]="multi3"
+            <div class="overflow-class">
+              <ngx-charts-bar-vertical [view]="[900,210]" [scheme]="colorScheme2" [results]="multi3"
                 [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [animations]="animations"
                 [xAxisLabel]="(xAxisLabel1 | translate)" [yAxisLabel]="(yAxisLabel1 | translate)" [showXAxisLabel]="showXAxisLabel"
                 [showYAxisLabel]="showYAxisLabel">
