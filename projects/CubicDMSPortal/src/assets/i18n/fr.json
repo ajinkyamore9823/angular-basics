@@ -1572,7 +1572,7 @@
         "VEHICEL_TYPE": "Type de véhicule",
         "VIN": "NIV",
         "DRIVERS": "Conducteurs",
-        "TOTAL": "Total",
+        "TOTAL": "Km total",
         "ACTIVE_FAULTS": "Défauts actifs",
         "NO_ACTIVE_FAULTS": "Aucun défaut actif trouvé.",
         "VEHICLE_COMPONENT_HEALTH": "État des composants du véhicule",
@@ -1601,7 +1601,10 @@
         "REPAIR_CONFIRMED": "Ordre de réparation 1017 confirmé",
         "OKAY": "D'accord",
         "LATITUDE": "Latitude",
-        "LONGITUDE": "Longitude"
+        "LONGITUDE": "Longitude",
+        "GOOD":"BIEN",
+        "BATTERY":"Batterie",
+        "FUEL":"Carburant"
       },
       "TRIPS": {
         "MODEL": "Modèle",
@@ -1642,7 +1645,13 @@
         "NO_DATA": "Actuellement, il n'y a pas de données dans les détails du voyage à télécharger! Veuillez réessayer plus tard.",
         "TRACKING_STARTED": "Suivi démarré avec succès",
         "VEHICLE_ACTIVE": "Session de suivi actif du véhicule déjà existante.",
-        "TRACKING_STOPPED": "Suivi arrêté avec succès pour le voyage_"
+        "TRACKING_STOPPED": "Suivi arrêté avec succès pour le voyage_",
+        "TRIP_MANAGEMENT":"Gestion des voyages",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion du voyage >> Détails du voyage >> Itinéraire",
+        "VIEW_DRIVER_SCORE":"Afficher le score du conducteur",
+        "MAX_SPEED":"Vitesse maximale",
+        "LITTER_FUEL":"Combustible de litière",
+        "OVERVIEW":"Aperçu"
       },
       "DATA": {
         "START_DATE": "Date de début",
@@ -2878,7 +2887,9 @@
     "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
-    "NO_DATA_TO_DISPLAY":"no hay información para mostrar"
+    "NO_DATA_TO_DISPLAY":"aucune donnée à afficher",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _"
+
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

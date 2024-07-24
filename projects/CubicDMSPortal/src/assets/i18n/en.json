@@ -1571,7 +1571,7 @@
         "VEHICEL_TYPE": "Vehicle Type",
         "VIN": "VIN",
         "DRIVERS": "Drivers",
-        "TOTAL": "Total",
+        "TOTAL": "Total Km",
         "ACTIVE_FAULTS": "Active faults",
         "NO_ACTIVE_FAULTS": "No active fault found.",
         "VEHICLE_COMPONENT_HEALTH": "Vehicle Component Health",
@@ -1600,7 +1600,10 @@
         "REPAIR_CONFIRMED": "Repair Order 1017 Confirmed",
         "OKAY": "Okay",
         "LATITUDE": "Latitude",
-        "LONGITUDE": "Longitude"
+        "LONGITUDE": "Longitude",
+        "GOOD":"GOOD",
+        "BATTERY":"Battery",
+        "FUEL":"Fuel"
       },
       "TRIPS": {
         "MODEL": "Model",
@@ -1641,7 +1644,14 @@
         "NO_DATA": "Currently there is no data in Trip Details to download! Please try again later.",
         "TRACKING_STARTED": "Tracking started successfully",
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
-        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_"
+        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_",
+        "TRIP_MANAGEMENT":"Trip Management",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Trip Management >> Trip Details >> Route",
+        "VIEW_DRIVER_SCORE":"View Driver Score",
+        "MAX_SPEED":"Max Speed",
+        "LITTER_FUEL":"Litter fuel",
+        "OVERVIEW":"Overview"
+        
       },
       "DATA": {
         "START_DATE": "Start Date",
@@ -2877,7 +2887,8 @@
     "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
     "NO_DATA_TO_DISPLAY":"No data to display",
-    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!"
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",

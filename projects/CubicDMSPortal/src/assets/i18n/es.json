@@ -1691,7 +1691,7 @@
         "VEHICEL_TYPE": "tipo de vehiculo",
         "VIN": "Número de bastidor",
         "DRIVERS": "Conductoras",
-        "TOTAL": "Total",
+        "TOTAL": "Kilómetros totales",
         "ACTIVE_FAULTS": "Fallas activas",
         "NO_ACTIVE_FAULTS": "No se encontró ninguna falla activa.",
         "VEHICLE_COMPONENT_HEALTH": "Estado de los componentes del vehículo",
@@ -1720,7 +1720,10 @@
         "REPAIR_CONFIRMED": "Orden de reparación 1017 confirmada",
         "OKAY": "Bueno",
         "LATITUDE": "Latitud",
-        "LONGITUDE": "Longitud"
+        "LONGITUDE": "Longitud",
+        "GOOD":"Bueno",
+        "BATTERY":"Batería",
+        "FUEL":"Combustible"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -1734,8 +1737,10 @@
         "TRIP_DETAILS": "Detalles del viaje",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "DRIVER": "Conductora",
+        "CSV_DOWNLOAD_SUCCESS":"Les détails du voyage du fichier CSV téléchargé avec succès",
         "DISTANCE": "Distancia",
         "DURATION": "Duración",
+        "DOWNLOAD_COMPLETE":"Descargar completo",
         "TRIPPED_ON": "Tropezado",
         "STATUS": "Estado",
         "OVERALL_TRIP_SCORE": "Puntuación general del viaje",
@@ -1757,7 +1762,13 @@
         "TODAY": "Hoy",
         "TRACKING_STARTED": "El seguimiento se inició correctamente",
         "VEHICLE_ACTIVE": "La sesión de seguimiento activo del vehículo ya existe.",
-        "TRACKING_STOPPED": "El seguimiento del viaje se detuvo correctamente_"
+        "TRACKING_STOPPED": "El seguimiento del viaje se detuvo correctamente_",
+        "TRIP_MANAGEMENT":"Gestión de viajes",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestión de viaje >> Detalles del viaje >> Ruta",
+        "VIEW_DRIVER_SCORE":"Ver puntuación del conductor",
+        "MAX_SPEED":"Máxima velocidad",
+        "LITTER_FUEL":"Combustible de basura",
+        "OVERVIEW":"Descripción general"
       },
       "DATA": {
         "START_DATE": "Fecha de inicio",
@@ -2993,7 +3004,8 @@
     "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point",
     "NO_DATA_TO_DISPLAY":"no hay información para mostrar",
-    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"¡Seleccione hoy o la fecha futura como fecha de activación!"
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"¡Seleccione hoy o la fecha futura como fecha de activación!",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Debe contener caracteres alfanuméricos, - o _"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
