@@ -422,7 +422,7 @@
                               </div>
                             </div>
 
-                            <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
+                            <mat-option class="no-driver-text" *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
 
                             <mat-option *ngFor="let driver of driverList" [value]="driver">
                               <div class="driver-dropdown-options">

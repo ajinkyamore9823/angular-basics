@@ -43,7 +43,7 @@ export class TripDetailsComponent implements OnInit {
     private intercom: IntercomService,) { }
 
   mainContentOptions = {
-    tabs: ['Overview'],
+    tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.OVERVIEW'],
   };
 
   public view: any[] = [900, 400];

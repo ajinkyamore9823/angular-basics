@@ -80,6 +80,7 @@
 
 ::ng-deep .mat-menu-panel {
   box-shadow: none !important;
+  max-width: fit-content !important;
 }
 
 ::ng-deep .language-filter-box-menu{

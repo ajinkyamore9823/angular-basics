@@ -1596,7 +1596,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       return;
     } else {
       let requestJSON = {
-        assetTypeName: this.selectedAssetTypeOption.toUpperCase(),
+        assetTypeName: this.selectedAssetTypeOption=== this.VEHICLE ? 'VEHICLE' : 'DEVICE',
         geofenceId: this.geoFenceId
       };
       if(this.selectedFilterTypeOption == this.DEVICES) {
