@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-multi-select-table-vehicle',
@@ -14,6 +15,10 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   @Input() public showCheckbox: boolean = true;
   high: string[];
   medium: string[];
+  LICENCE_NUMBER = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LICENCE_NUMBER'
+  VIN = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIN'
+  ENGINE_NUMBER = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENGINE_NUMBER'
+
 
   @ViewChild('menu') menu;
   @Input() public showMenu = false;
@@ -26,9 +31,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   selectedTableColumn: any = "3 : Columns Selected";
 
   keyCol = {
-    chassisNo: "LICENCE NUMBER",
-    vin: "VIN",
-    engineNo: "ENGINE NUMBER",
+    chassisNo: this.translateService.instant(this.LICENCE_NUMBER),
+    vin: this.translateService.instant(this.VIN),
+    engineNo: this.translateService.instant(this.ENGINE_NUMBER),
     "tblVehicleType.vehicleType": "VEHICLE TYPE",
     "tblVehicleModel.make": "MAKE",
   }
@@ -59,7 +64,9 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   },
   ];
 
-  constructor() {
+  constructor(
+    private translateService :TranslateService,
+  ) {
     this.vehicleCols = ['chassisNo','vin','engineNo']
    }
 

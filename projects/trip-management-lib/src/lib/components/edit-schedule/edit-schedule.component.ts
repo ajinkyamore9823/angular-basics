@@ -37,9 +37,9 @@ export class EditScheduleComponent implements OnInit {
 
   }
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit Schedule'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.SAVE',
+    cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CANCEL',
+    tab: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.EDIT_SCHEDULE'],
     onCreateClicked: this.updateSchedule.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE,UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE],
@@ -60,16 +60,16 @@ export class EditScheduleComponent implements OnInit {
   showCal2 = false;
   frequencyOptions = [
     {
-      type: 'DAILY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.DAILY'
     },
     {
-      type: 'WEEKLY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.WEEKLY'
     },
     {
-      type: 'MONTHLY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.MONTHLY'
     },
     {
-      type: 'CUSTOM'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CUSTOM'
     }
   ];
   selectedGeofence: any = {};

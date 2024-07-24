@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "Seleccione el archivo binario",
         "SELECT_DIGEST_DATA": "Seleccione los datos digest",
         "SELECT_DIGEST_METHOD": "Seleccione el método digest",
-        "ENTER_ESTIMATE_TIME_FORM": "Ingrese el tiempo estimado"
+        "ENTER_ESTIMATE_TIME_FORM": "Ingrese el tiempo estimado",
+        "PLEASE_SELECT_DATE_AND_TIME":"Por favor seleccione Fecha y Hora"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Subir un adjunto",
@@ -1529,7 +1530,7 @@
         "VIN": "vino",
         "DRIVER_NAME": "Nombre del conductor",
         "DRIVER_RATING": "Calificación del conductor",
-        "NO_DRIVER_FOUND": "No se encontró ningún controlador",
+        "NO_DRIVER_FOUND": "No se encontró\n ningún controlador",
         "REGISTRATION": "Número de registro :",
         "DRIVER": "Conductora :",
         "ROW_PER_PAGE": "Fila por página",
@@ -1690,7 +1691,7 @@
         "VEHICEL_TYPE": "tipo de vehiculo",
         "VIN": "Número de bastidor",
         "DRIVERS": "Conductoras",
-        "TOTAL": "Total",
+        "TOTAL": "Kilómetros totales",
         "ACTIVE_FAULTS": "Fallas activas",
         "NO_ACTIVE_FAULTS": "No se encontró ninguna falla activa.",
         "VEHICLE_COMPONENT_HEALTH": "Estado de los componentes del vehículo",
@@ -1719,7 +1720,10 @@
         "REPAIR_CONFIRMED": "Orden de reparación 1017 confirmada",
         "OKAY": "Bueno",
         "LATITUDE": "Latitud",
-        "LONGITUDE": "Longitud"
+        "LONGITUDE": "Longitud",
+        "GOOD":"Bueno",
+        "BATTERY":"Batería",
+        "FUEL":"Combustible"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -1733,8 +1737,10 @@
         "TRIP_DETAILS": "Detalles del viaje",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "DRIVER": "Conductora",
+        "CSV_DOWNLOAD_SUCCESS":"Les détails du voyage du fichier CSV téléchargé avec succès",
         "DISTANCE": "Distancia",
         "DURATION": "Duración",
+        "DOWNLOAD_COMPLETE":"Descargar completo",
         "TRIPPED_ON": "Tropezado",
         "STATUS": "Estado",
         "OVERALL_TRIP_SCORE": "Puntuación general del viaje",
@@ -1756,7 +1762,13 @@
         "TODAY": "Hoy",
         "TRACKING_STARTED": "El seguimiento se inició correctamente",
         "VEHICLE_ACTIVE": "La sesión de seguimiento activo del vehículo ya existe.",
-        "TRACKING_STOPPED": "El seguimiento del viaje se detuvo correctamente_"
+        "TRACKING_STOPPED": "El seguimiento del viaje se detuvo correctamente_",
+        "TRIP_MANAGEMENT":"Gestión de viajes",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestión de viaje >> Detalles del viaje >> Ruta",
+        "VIEW_DRIVER_SCORE":"Ver puntuación del conductor",
+        "MAX_SPEED":"Máxima velocidad",
+        "LITTER_FUEL":"Combustible de basura",
+        "OVERVIEW":"Descripción general"
       },
       "DATA": {
         "START_DATE": "Fecha de inicio",
@@ -2085,7 +2097,29 @@
         "GEO_UPDATION_PROGRESS": "¡La actualización de la geocerca está en progreso!",
         "GEO_UPDATED_SUCCESS": "¡GeoFence se actualizó exitosamente!",
         "CONFIRM_GEO_UPDATION": "Confirmar actualización de geocerca",
-        "GEOFENCE_CONFIRMATION": "Quieres {{action}} Geocerca: {{geofenceName}}?"
+        "GEOFENCE_CONFIRMATION": "Quieres {{action}} Geocerca: {{geofenceName}}?",
+        "VEHICLE_GEOFENCE_VIOLATION_REPORT":"Geocerca del vehículo > Informe de infracción > Editar programa",
+        "SCHEDULE_NAME":"Nombre del horario",
+        "FREQUENCY":"Frecuencia",
+        "START_DATE":"Fecha de inicio",
+        "ARE_YOU_SURE_FOR_SELECTING_START_DATE":"¿Está seguro de seleccionar la fecha y hora de inicio para agregar un nuevo horario?",
+        "END_DATE":"Fecha final",
+        "ARE_YOU_SURE_FOR_SELECTING_END_DATE":"¿Está seguro de seleccionar la fecha y hora de finalización para agregar un nuevo horario?",
+        "DURATION_HOURS":"Duración Horas",
+        "VEHICLE_MANAGEMENT":"Gestión de vehículos",
+        "TIME_ZONE":"Zona horaria",
+        "RECIPIENTS":"Destinatarios",
+        "INVALID_EMAIL":"Email inválido",
+        "DO_YOU_WANT_TO_SETUP_SMS":"¿Quieres configurar SMS también?",
+        "MOBILE_NUMBER":"Número de teléfono móvil",
+        "INVALID_MOBILE_NUMBER":"Numero de celular invalido",
+        "SAVE":"AHORRAR",
+        "CANCEL":"CANCELAR",
+        "EDIT_SCHEDULE":"Editar horario",
+        "DAILY":"A DIARIO",
+        "WEEKLY":"SEMANALMENTE",
+        "MONTHLY":"MENSUAL",
+        "CUSTOM":"COSTUMBRE"
       }
     }
   },
@@ -2991,7 +3025,9 @@
     "NO_LEADING_TRAILING_SPACES.":"Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED":"Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point",
-    "NO_DATA_TO_DISPLAY":"no hay información para mostrar"
+    "NO_DATA_TO_DISPLAY":"no hay información para mostrar",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"¡Seleccione hoy o la fecha futura como fecha de activación!",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Debe contener caracteres alfanuméricos, - o _"
 
   },
   "COLLECTION NAME": "Nombre de la colección",

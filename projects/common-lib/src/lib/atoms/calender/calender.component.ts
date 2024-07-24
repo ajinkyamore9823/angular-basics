@@ -3,6 +3,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import  moment from 'moment';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
+import { TranslateService } from '@ngx-translate/core';
 
 // const moment:any = moment_;
 
@@ -20,10 +21,13 @@ export class CalenderComponent implements OnInit,OnChanges {
   daysInMonth: any = [];
   blanks: any = [];
   totalSlots: any = [];
+  PLEASE_SELECT_TODAY_OR_FUTURE_DATE = 'COMMON.PLEASE_SELECT_TODAY_OR_FUTURE_DATE';
+  INVALID_DATE = 'COMMON.INVALID_DATE'
   rows: any = [];
   cells: any = [];
   showMonthTable = false;
   selectedDay = new Date();
+  
   /*
     // jscpd:ignore-end
   */
@@ -65,7 +69,11 @@ export class CalenderComponent implements OnInit,OnChanges {
     this.initCalender();
   }
 
-  constructor(private intercom: IntercomService,) { }
+  constructor(private intercom: IntercomService,
+    private translateService: TranslateService,
+  ) { 
+    
+  }
   ngOnChanges(changes: SimpleChanges): void {
     if(this.inputDateFromComponent){
     this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
@@ -110,9 +118,11 @@ export class CalenderComponent implements OnInit,OnChanges {
 
   }
   checkPrevDisable() {
+    const please_select_today = this.translateService.instant(this.PLEASE_SELECT_TODAY_OR_FUTURE_DATE);
+    const invalid_date = this.translateService.instant(this.INVALID_DATE)
     if (this.isCompValid) {     
       if (new Date(this.selectedDay).setUTCHours(0,0,0,0) < new Date().setUTCHours(0,0,0,0)) {   
-        this.intercom.showToaster('Invalid Date', 'Please select today or future date as Activation Date!', TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(invalid_date, please_select_today, TOASTER_TYPES.ERROR);
         this.clearDateTime();
       }
     }

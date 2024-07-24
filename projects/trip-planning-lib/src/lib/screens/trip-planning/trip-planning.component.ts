@@ -51,6 +51,9 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION';
   INVALID_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.INVALID_DATE';
   PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PAST_DATE_SELECTED';
+  START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION';
+  DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION';
+  STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP'
 
   @ViewChild("mapSearchInputPickUp") public mapSearchInputPickUp: ElementRef;
   @ViewChild("mapSearchInputDrop") public mapSearchInputDrop: ElementRef;
@@ -863,8 +866,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
     });
     this.allGeofenceMap.events.add('ready', () => {
       this.allGeofenceMap.markers.clear();
-      this.AddMarkers(this.selectedPickupData, 'Start Location');
-      this.AddMarkers(this.selectedDropData, 'Destination');
+      this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION));
+      this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION));
       this.createRoute();
 
     });
@@ -916,22 +919,22 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
     let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
-      title: 'Start Location'
+      title: this.translateService.instant(this.START_LOCATION)
     });
     let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
-      title: 'Destination'
+      title: this.translateService.instant(this.DESTINATION)
     });
 
     // Add stops with labels
     let stops = [];
     this.stopsArr.forEach((stop, index) => {
         stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
-            title: `Stop${index + 1}`,
+            title: this.translateService.instant(this.STOP) + (index + 1),
             // icon: "pin-red"
         }));
 
         // Add markers with popups for stops
-        this.AddMarkers(stop, 'Stop');
+        this.AddMarkers(stop, this.translateService.instant(this.STOP));
     });
 
     // Add the data to the data source.
