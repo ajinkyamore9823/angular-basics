@@ -6,29 +6,22 @@ import { CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { LoginComponent } from './login.component';
-import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { By } from '@angular/platform-browser';
+import { FormControl, FormGroup, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Validators } from '@angular/forms';
-import { AbstractControl } from '@angular/forms';
-import { of, throwError } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
-  let debugEl: DebugElement;
   // let authService: AuthenticationService;
-  let authServiceSpy;
-  let routerSpy;
   let authService: jasmine.SpyObj<AuthenticationService>;
   let router: jasmine.SpyObj<Router>;
   const user = { username: 'sandeep', password: 'Qwert@1234' };
   let dialog: jasmine.SpyObj<MatDialog>;
 
   beforeEach(() => {
-    const authSpy = jasmine.createSpyObj('AuthenticationService', ['signIn']);
-    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     dialog = jasmine.createSpyObj('MatDialog', ['open']);
     const localStorageServiceStub = () => ({});
     const errorHandlingServiceStub = () => ({});
@@ -43,6 +36,7 @@ describe('LoginComponent', () => {
     const routerStub = () => ({ navigate: array => ({}) });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
       declarations: [LoginComponent],
       providers: [
         { provide: LocalStorageService, useFactory: localStorageServiceStub },

@@ -18,6 +18,7 @@
     "build-sw": "ng build SoftwareManagementLib --watch",
     "build-camp": "ng build CampaignManagementLib --watch",
     "build-cs": "ng build charging-sessions-lib",
+    "build-trip":"ng build TripManagementLib --watch",
     "build-certificate": "ng build certificate-management-lib --watch",
     "build-libs": "ng build SharedMaterialLib && ng build ApiLib  && ng build CommonLib && ng build AuthenticationLib && ng build AccessControlLib && ng build UserManagementLib && ng build RoleManagementLib && ng build DeviceManagementLib && ng build SoftwareManagementLib  &&  ng build software-packagenew-lib  && ng build software-version-lib  && ng build CampaignManagementLib &&  ng build my-package-lib && ng build binary-upload-lib && ng build package-management-lib && ng build DriverManagementLib && ng build TripManagementLib && ng build FleetManagementLib && ng build trip-planning-lib && ng build program-management-lib && ng build project-management-lib && ng build charging-sessions-lib && ng build certificate-management-lib",
     "b": "ng build CubicDMSPortal --configuration production --aot --build-optimizer",
