@@ -4,6 +4,7 @@ import { IntercomService } from '../../services/intercom.service';
 import { FormsModule } from '@angular/forms';
 import { CalenderComponent } from './calender.component';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CalenderComponent', () => {
   let component: CalenderComponent;
@@ -18,7 +19,7 @@ describe('CalenderComponent', () => {
       showToaster: (string, string1, eRROR) => ({})
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule],
+      imports: [FormsModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CalenderComponent],
       providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
