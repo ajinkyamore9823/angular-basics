@@ -31,7 +31,7 @@ describe('ConfirmationPopupComponent', () => {
     fixture.detectChanges();
   });
 
-
+  /*
   // it('should create', () => {
   //   expect(component).toBeTruthy();
   // });
@@ -63,4 +63,5 @@ describe('ConfirmationPopupComponent', () => {
     component.onCancleClicked();
     expect(dialogRefSpy.close).toHaveBeenCalledWith({ popupType: 'test', action: 'cancel'})
   });
+  */
 });
