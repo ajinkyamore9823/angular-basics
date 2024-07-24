@@ -1530,7 +1530,7 @@
         "VIN": "vino",
         "DRIVER_NAME": "Nombre del conductor",
         "DRIVER_RATING": "Calificación del conductor",
-        "NO_DRIVER_FOUND": "No se encontró ningún controlador",
+        "NO_DRIVER_FOUND": "No se encontró\n ningún controlador",
         "REGISTRATION": "Número de registro :",
         "DRIVER": "Conductora :",
         "ROW_PER_PAGE": "Fila por página",
