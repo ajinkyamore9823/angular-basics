@@ -12,7 +12,7 @@ stages:
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache:
-  - key: $CI_COMMIT_REF_SLUG
+  - key: &global_cache_node_mods
       files:
         - package-lock.json
     paths:
