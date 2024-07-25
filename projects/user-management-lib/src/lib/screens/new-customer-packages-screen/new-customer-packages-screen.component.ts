@@ -108,15 +108,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     }
   }
   csvCols = {
-    'Agency': ['agency_id', 'agency_name', 'geographical_area'],
-    'Operator': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area'],
-    'Facility': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude'],
-    'Station': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude'],
-    'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name'],
-    'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
-    'Vehicle': ['vehicle_id', 'operator_id', 'facility_id'],
-    'Vehicle Device Position': ['logical_device_id','device_type','operator_id','vehicle_id','position'],
-    'Station Device Position': ['logical_device_id','device_type','host_device','station_id','sub_station_id','array_id','position_name','host_device_id','array_position'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': ['agency_id', 'agency_name', 'geographical_area'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': ['sub_station_id', 'station_id', 'sub_station_name'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': ['vehicle_id', 'operator_id', 'facility_id'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': ['logical_device_id','device_type','operator_id','vehicle_id','position'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': ['logical_device_id','device_type','host_device','station_id','sub_station_id','array_id','position_name','host_device_id','array_position'],
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
@@ -127,15 +127,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   */
   getErrorKey(type) {
     switch (type) {
-      case 'Agency': return 'agency'
-      case 'Operator': return 'operator'
-      case 'Facility': return 'facility'
-      case 'Station': return 'station'
-      case 'Sub Station': return 'sub station'
-      case 'Vehicle': return 'vehicle'
-      case 'Vehicle Device Position': return 'vehicle device position'
-      case 'Gate Array': return 'gate array'
-      case 'Station Device Position': return 'station device position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'sub station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle device position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station device position'
     }
   }
 
