@@ -16,7 +16,7 @@ cache:
       files:
         - package-lock.json
     paths:
-      - node_modules/
+      - node_modules
     policy: pull  # prevent subsequent jobs from modifying cache
 
 before_script:
@@ -37,7 +37,7 @@ install:
         files:
           - package-lock.json
       paths:
-        - node_modules/
+        - node_modules
       when: on_success
       policy: pull-push
 
