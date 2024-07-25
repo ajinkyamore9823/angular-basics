@@ -3080,5 +3080,14 @@
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Subir Datos",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Editar Datos",
   "REGULAR": "REGULAR",
-  "CRITICAL": "CRITICAL"
+  "CRITICAL": "CRITICAL",
+  "new agency list": "Lista de nuevas agencias",
+  "new operator list": "Lista de nuevos operadores",
+  "new facility list": "Lista de nuevas instalaciones",
+  "new station list": "Lista de nuevas estaciones",
+  "new sub station list": "Lista de nuevas subestaciones",
+  "new vehicle list": "Lista de nuevos vehículos",
+  "new vehicle device position list": "Lista de posiciones de dispositivos de nuevos vehículos",
+  "new gate array list": "Lista de nuevos arrays de compuertas",
+  "new station device position list": "Lista de posiciones de dispositivos de nuevas estaciones"
 }

@@ -68,11 +68,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   ngOnInit(): void {
-    console.log('datasource', this.dataSource);
-      let newStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW');
-      let screenStr = this.translateService.instant(this.type);
-      let listStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST');
-      let tabName = newStr + ' ' + screenStr + ' ' + listStr;
+      // let newStr = 'New';
+      let screenStr = this.getErrorKey(this.type);
+      // let listStr = 'List';
+      let tabName = 'new' + ' ' + screenStr + ' ' + 'list';
       this.contentOptions = { ...this.contentOptions, tab: [tabName] }
   }
 
