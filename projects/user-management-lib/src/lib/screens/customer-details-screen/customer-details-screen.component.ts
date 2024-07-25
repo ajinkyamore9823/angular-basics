@@ -893,14 +893,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForAgency];
         this.refDataSet = this.agencyData;
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
         break;
       case 'Operator':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForOperator];
         this.refDataSet = this.operatorData;
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR');
         break;
       case 'Facility':
@@ -908,7 +908,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForFacility];
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY');
         break;
       case 'Station':
@@ -916,7 +916,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION');
         break;
       case 'Sub Station':
@@ -924,7 +924,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.subStationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION');
         break;
       case 'Vehicle':
@@ -932,7 +932,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForListOfVehicles];
         this.refDataSet = this.vehicleData;
         //this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE');
         break;
       case 'Vehicle Device Position':
@@ -940,7 +940,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION');
         break;
       case 'Gate Array':
@@ -948,16 +948,16 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForGateArrays];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
+        this.filteredRefData = [...this.refDataSet];
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY');
         break;
       case 'Station Device Position':
         //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForStationDevicePosition];
         this.refDataSet = this.stationPositionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
+        this.filteredRefData = [...this.refDataSet];
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION');
         break;
     }
   }
