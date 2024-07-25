@@ -1,5 +1,5 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="Trip Management" id="setPgeWdt"
-    breadcrumb="Trip Management >> Trip Details >> Route" [isCardSideBar]="true">
+<listing-content-area [listOptions]="listOptions" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_MANAGEMENT' | translate}}" id="setPgeWdt"
+    breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE' | translate}}" [isCardSideBar]="true">
     <div class="tab--div-td">
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)"></tabs>
@@ -7,12 +7,12 @@
     <tabs [tabs]="mainContentOptions.tabs" class="td-tabs-cls">
     </tabs>
     <div class="data-container td-data-container">
-        <ng-container *ngIf="activeSlide === 'Overview'">
+        <ng-container *ngIf="(activeSlide | translate) === ('Overview' | translate)">
             <div id="geofencedetails" class="td-overview-div">
                 <div class="row td-overview-div-1">
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading td-label-cls">Model
+                            <label for="inputPassword5" class="form-label content-heading td-label-cls">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL' | translate}}
                             </label>
                         </p>
                         <p class="content-desc td-label-cls">
@@ -20,14 +20,14 @@
                     </div>
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">Registration
-                                No</label>
+                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.REGISTRATION_NO' | translate}}
+                                </label>
                         </p>
                         <p class="content-desc bindWord td-margin-b-5">{{selectedTrip.chassisNo}}</p>
                     </div>
                     <div class="col-xs-12 col-md-4 td-p-20">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">VIN</label>
+                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIN' | translate}}</label>
                         </p>
                         <p class="content-desc td-margin-b-5">{{selectedTrip.vin}}</p>
                     </div>
@@ -35,22 +35,22 @@
                 <div class="row td-overview-driver-div">
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2 td-padding-l-20">
-                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5"> Driver</label>
+                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DRIVER' | translate}}</label>
                         </p>
                         <p class="content-desc td-margin-b-5 td-padding-l-20">
                             {{selectedTripDetails['Driver Name'] }}
-                            &nbsp;<span (click)="redirectToDriverscoreScreen();" class="view-driver-score-btn">View Driver Score</span>
+                            &nbsp;<span (click)="redirectToDriverscoreScreen();" class="view-driver-score-btn">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VIEW_DRIVER_SCORE' | translate}}</span>
                         </p>
                     </div>
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading td-margin-b-5">Distance</label></p>
+                                class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE' | translate}}</label></p>
                         <p class="content-desc td-margin-b-5">
                             {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</p>
                     </div>
                     <div class="col-xs-12 col-md-4 td-p-20">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading td-margin-b-5">Duration</label></p>
+                                class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION' | translate}}</label></p>
                         <p class="content-desc td-margin-b-5">
                             {{(selectedTripDetails['Duration in Hrs']) }} {{"hrs"}}</p>
                     </div>
@@ -58,20 +58,20 @@
                 <div class="row td-h-94">
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading td-label-cls">Tripped on</label></p>
+                                class="form-label content-heading td-label-cls">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIPPED_ON' | translate}}</label></p>
                         <p class="content-desc td-label-cls">
                             {{ selectedTripDetails['Start Time'] || '-' }}
                         </p>
                     </div>
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2">
-                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">Status</label>
+                            <label for="inputPassword5" class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS' | translate}}</label>
                         </p>
                         <p class="content-desc td-margin-b-5">{{selectedTripDetails.Status || '-' }}</p>
                     </div>
                     <div class="col-xs-12 col-md-4 td-p-20">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading td-margin-b-5">Overall Trip Score</label></p>
+                                class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.OVERALL_TRIP_SCORE' | translate}}</label></p>
 
                         <p class="content-desc td-margin-b-5">{{ selectedTripDetails['Overall trip score']
                             || '-' }} /10</p>
@@ -82,7 +82,7 @@
                 <div class="icon-container">
                     <div class="icon-content">
                         <span class="td-24-white">10</span>
-                        <span class="td-value-span">Stops</span>
+                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STOPS' | translate}}</span>
 
                     </div>
                     <div class="td-p-r-20">
@@ -92,7 +92,7 @@
                 <div class="icon-container">
                     <div class="icon-content">
                         <span class="td-24-white">{{selectedTripDetails['Alerts'] || '-' }}</span>
-                        <span class="td-value-span">Alerts</span>
+                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.ALERTS' | translate}}</span>
 
                     </div>
                     <div class="td-p-r-20">
@@ -103,7 +103,7 @@
                     <div class="icon-content">
                         <span class="td-24-white">{{selectedTripDetails['Avg Speed kph'] ||
                             '-'}}</span>
-                        <span class="td-value-span">Avg Speed</span>
+                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED' | translate}}</span>
 
                     </div>
                     <div class="td-p-r-20">
@@ -113,7 +113,7 @@
                 <div class="icon-container">
                     <div class="icon-content">
                         <span class="td-24-white">{{selectedTripDetails['MaxSpeed'] || '-'}}</span>
-                        <span class="td-value-span">Max speed</span>
+                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MAX_SPEED' | translate}}</span>
 
                     </div>
                     <div class="td-p-r-20">
@@ -125,7 +125,7 @@
                         <span class="td-24-white">
                             {{uptoTwoDecimalData(selectedTripDetails['FuelConsumption']) || '-' }}
                         </span>
-                        <span class="td-value-span">Litter fuel</span>
+                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.LITTER_FUEL' | translate}}</span>
 
                     </div>
                     <div class="td-p-r-20">
@@ -135,7 +135,7 @@
             </div>
             <div *ngIf="routeArr.length === 0" class="upper-container no-loc-top-div">
                 <div class="no-loc-inner-div">
-                    No location data found for this trip.
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.NO_LOCATION_DATA' | translate}}
                 </div>
             </div>
             <div *ngIf="routeArr.length > 0" class="second-container map-second-con">
@@ -144,7 +144,7 @@
 
             <div *ngIf="routeArr.length > 0" class="upper-container row chart-top-div">
                 <div class="speed-graph-div">
-                    Speed Graph and Events </div>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.SPEED_GRAPH_EVENTS' | translate}} </div>
                 <div>
                     <ngx-charts-area-chart #chart [view]="view" [scheme]="colorScheme" [results]="fSpeedArr"
                         [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"

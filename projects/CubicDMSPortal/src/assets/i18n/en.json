@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "select binary file",
         "SELECT_DIGEST_DATA": "select digest data",
         "SELECT_DIGEST_METHOD": "select digest method",
-        "ENTER_ESTIMATE_TIME_FORM": "enter estimate time"
+        "ENTER_ESTIMATE_TIME_FORM": "enter estimate time",
+        "PLEASE_SELECT_DATE_AND_TIME":"Please select Date and Time"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Upload an attachment",
@@ -1570,7 +1571,7 @@
         "VEHICEL_TYPE": "Vehicle Type",
         "VIN": "VIN",
         "DRIVERS": "Drivers",
-        "TOTAL": "Total",
+        "TOTAL": "Total Km",
         "ACTIVE_FAULTS": "Active faults",
         "NO_ACTIVE_FAULTS": "No active fault found.",
         "VEHICLE_COMPONENT_HEALTH": "Vehicle Component Health",
@@ -1599,7 +1600,10 @@
         "REPAIR_CONFIRMED": "Repair Order 1017 Confirmed",
         "OKAY": "Okay",
         "LATITUDE": "Latitude",
-        "LONGITUDE": "Longitude"
+        "LONGITUDE": "Longitude",
+        "GOOD":"GOOD",
+        "BATTERY":"Battery",
+        "FUEL":"Fuel"
       },
       "TRIPS": {
         "MODEL": "Model",
@@ -1640,7 +1644,14 @@
         "NO_DATA": "Currently there is no data in Trip Details to download! Please try again later.",
         "TRACKING_STARTED": "Tracking started successfully",
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
-        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_"
+        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_",
+        "TRIP_MANAGEMENT":"Trip Management",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Trip Management >> Trip Details >> Route",
+        "VIEW_DRIVER_SCORE":"View Driver Score",
+        "MAX_SPEED":"Max Speed",
+        "LITTER_FUEL":"Litter fuel",
+        "OVERVIEW":"Overview"
+        
       },
       "DATA": {
         "START_DATE": "Start Date",
@@ -1969,7 +1980,29 @@
         "GEO_UPDATION_PROGRESS": "Geofence updation is in progress !",
         "GEO_UPDATED_SUCCESS": "GeoFence updated successfully !",
         "CONFIRM_GEO_UPDATION": "Confirm Geofence Updation",
-        "GEOFENCE_CONFIRMATION": "Do you want to {{action}} Geofence: {{geofenceName}}?"
+        "GEOFENCE_CONFIRMATION": "Do you want to {{action}} Geofence: {{geofenceName}}?",
+        "VEHICLE_GEOFENCE_VIOLATION_REPORT":"Vehicle Geofence > Violation Report > Edit Schedule",
+        "SCHEDULE_NAME":"Schedule Name",
+        "FREQUENCY":"Frequency",
+        "START_DATE":"Start Date",
+        "ARE_YOU_SURE_FOR_SELECTING_START_DATE":"Are you sure for selecting the Start date & time to Add New Schedule?",
+        "END_DATE":"End Date",
+        "ARE_YOU_SURE_FOR_SELECTING_END_DATE":"Are you sure for selecting the End date & time to Add New Schedule?",
+        "DURATION_HOURS":"Duration Hours",
+        "VEHICLE_MANAGEMENT":"Vehicle Management",
+        "TIME_ZONE":"Time Zone",
+        "RECIPIENTS":"Recipients",
+        "INVALID_EMAIL":"Invalid email",
+        "DO_YOU_WANT_TO_SETUP_SMS":"Do you want to setup SMS as well?",
+        "MOBILE_NUMBER":"Mobile Number",
+        "INVALID_MOBILE_NUMBER":"Invalid mobile number",
+        "SAVE":"SAVE",
+        "CANCEL":"CANCEL",
+        "EDIT_SCHEDULE":"Edit Schedule",
+        "DAILY":"DAILY",
+        "WEEKLY":"WEEKLY",
+        "MONTHLY":"MONTHLY",
+        "CUSTOM":"CUSTOM"
       }
     }
   },
@@ -2875,7 +2908,9 @@
     "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
     "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
-    "NO_DATA_TO_DISPLAY":"No data to display"
+    "NO_DATA_TO_DISPLAY":"No data to display",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",

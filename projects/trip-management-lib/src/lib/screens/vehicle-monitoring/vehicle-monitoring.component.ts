@@ -46,6 +46,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
   START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
   DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
+  FUEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FUEL';
+  BATTERY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BATTERY';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -1956,9 +1958,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   getVehicleType(vin) {
     if (this.selectedVehicle) {
       if (this.high.includes(vin)) {
-        return 'Fuel'
+        return this.translateService.instant(this.FUEL)
       } else {
-        return 'Battery'
+        return this.translateService.instant(this.BATTERY)
       }
     } 
   }

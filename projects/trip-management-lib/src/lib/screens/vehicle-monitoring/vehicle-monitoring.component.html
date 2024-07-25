@@ -132,8 +132,7 @@
 
                     <div class="col-md-4 card1">
                       <div class="card-inner-div">
-                        <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}}
-                          {{ 'Km' }} </span>
+                        <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}} </span>
                         <div class="card-value-div">
                           {{selectedVehicle? content.length * 45.4 : 0}} </div>
                       </div>
@@ -219,7 +218,7 @@
 
                       <div class="card-header-left">
                         <span class="text-span">
-                          {{vehicleHealthStatus || 'GOOD'}}
+                          {{vehicleHealthStatus || ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.GOOD'|translate)}}
                         </span>
                         <span class="sub-text-span">
                           {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_COMPONENT_HEALTH'|translate}}
