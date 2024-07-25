@@ -70,7 +70,7 @@ export class EditableParameterComponent implements OnInit {
     // jscpd:ignore-start
   */
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     private dialog: MatDialog,
     private fileParser: FileParserService,
     private router: Router,
@@ -121,7 +121,7 @@ export class EditableParameterComponent implements OnInit {
   */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    customerId: this.intercom?.model && this.intercom?.model.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId,
     fileName: '',
     referenceDataFileType: "device-config-property",
     deviceType: "",

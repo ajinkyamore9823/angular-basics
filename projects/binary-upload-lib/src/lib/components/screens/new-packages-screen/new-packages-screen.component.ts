@@ -68,7 +68,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     activationDate: null, // from form
     title: '', // from form
     description: '', // from form
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    customerId: this.intercom?.model && this.intercom?.model.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId,
     blobPath: 'sw-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
@@ -138,7 +138,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   }
 
   ngOnInit(): void {
-    console.log('this.intercom.model',this.intercom.model)
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
     });

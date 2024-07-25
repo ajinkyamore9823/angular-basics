@@ -222,7 +222,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
             console.log('next', userDetails);
           });
         }
-        if (this.intercom.model.selectedModule === 'user-mgmt') {
+        if (this.intercom?.model?.selectedModule === 'user-mgmt') {
           this.goBack();
         }
 

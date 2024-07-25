@@ -123,7 +123,7 @@ export class DeviceStatusCodesComponent implements OnInit {
   */
   uploadInfo = {
     fileType: 'DEVICE_TYPE',
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    customerId: this.intercom?.model && this.intercom?.model?.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId,
     fileName: '',
     referenceDataFileType: "device-status-code",
     deviceType: "",

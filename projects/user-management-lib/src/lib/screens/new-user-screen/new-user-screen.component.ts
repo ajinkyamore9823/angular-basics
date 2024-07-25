@@ -117,7 +117,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         localStorage.removeItem('backupCustomers');
         localStorage.removeItem('backupRoles');
         this.intercom.publish('updateUserList', null);
-        if (this.intercom.model.selectedModule === 'user-mgmt') {
+        if (this.intercom?.model?.selectedModule === 'user-mgmt') {
           this.router.navigateByUrl('/screens/user-mgmt/user-details');
         }
       }, 1000);
