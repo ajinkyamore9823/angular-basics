@@ -28,7 +28,7 @@ before_script:
 install:
   stage: install
   cache:
-    - key: $CI_COMMIT_REF_SLUG
+    - key: ${CI_COMMIT_REF_SLUG}
       paths:
         - .npm/
       when: on_success
