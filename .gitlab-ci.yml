@@ -12,7 +12,7 @@ stages:
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache:
-  - key: ${CI_COMMIT_REF_NAME}
+  - key:
       files:
         - package-lock.json
     paths:
@@ -74,6 +74,10 @@ build:
 # Test job using karma framework
 test:karma:
   stage: test
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
   script:
     # - npm run build-libs
     - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
@@ -89,6 +93,10 @@ test:karma:
 
 deploy-az-dev:
   stage: deploy-az-dev
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
   dependencies:
     - build
   script:
@@ -107,6 +115,10 @@ deploy-az-dev:
 deploy-aws-dev:
   image: amazon/aws-cli
   stage: deploy-aws-dev
+  before_script:
+    - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
   dependencies:
     - build
   script:
