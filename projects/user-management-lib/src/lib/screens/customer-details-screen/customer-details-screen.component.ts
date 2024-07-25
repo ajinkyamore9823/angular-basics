@@ -1648,14 +1648,92 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   }
 
-  updateSelectedSearchModelForData(data: any) {
-    this.searchModel = data;
-    if (data == "") {
-      this.afterPageSelected(this.CURR_PAGE);
+  updateSelectedSearchModelForData(searchText: string) {
+    this.searchModel = searchText;
+    if (searchText === "") {
+      this.filteredRefData = [...this.refDataSet];
     } else {
-      this.filteredRefData = this.refDataSet.filter(file => (file?.[this.RefDataVieCols[this.activeSlide][0]]).toLowerCase().indexOf(data.toLowerCase()) >= 0);
+      const lowerCaseSearch = searchText.toLowerCase();
+      this.filteredRefData = this.refDataSet.filter(item => {
+        switch (this.activeSlide) {
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY':
+            return (
+              item.agencyName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.customerId.toString().includes(lowerCaseSearch) ||
+              item.agencyId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR':
+            return (
+              item.operatorName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.customerId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.operatorTypeStatus.toLowerCase().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY':
+            return (
+              item.facilityName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.facilityId.toString().includes(lowerCaseSearch) ||
+              item.latitude.toString().includes(lowerCaseSearch) ||
+              item.longitude.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION':
+            return (
+              item.stationName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.latitude.toString().includes(lowerCaseSearch) ||
+              item.longitude.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION':
+            return (
+              item.subStationName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE':
+            return (
+              item.vehicleId.toString().includes(lowerCaseSearch) ||
+              item.facilityId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION':
+            return (
+              item.position.toLowerCase().includes(lowerCaseSearch) ||
+              item.vehicleId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.logicalDeviceId.toLowerCase().includes(lowerCaseSearch) ||
+              item.deviceType.toLowerCase().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY':
+            return (
+              item.arrayName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch) ||
+              item.arrayId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION':
+            return (
+              item.positionName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.logicalDeviceId.toLowerCase().includes(lowerCaseSearch) ||
+              item.arrayPosition.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch) ||
+              item.hostDevice.toLowerCase().includes(lowerCaseSearch) ||
+              item.arrayId.toString().includes(lowerCaseSearch) ||
+              item.deviceType.toLowerCase().includes(lowerCaseSearch) ||
+              item.hostDeviceId.toLowerCase().includes(lowerCaseSearch)
+            );
+          default:
+            return false;
+        }
+      });
     }
-
+    this.totalItems = this.filteredRefData.length;
   }
 
   clearSearchText() {

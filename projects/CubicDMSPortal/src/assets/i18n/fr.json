@@ -1311,7 +1311,18 @@
       "ACCESS_DENIED_TITLE": "Accès Refusé",
       "ACCESS_DENIED_DESC": "Votre rôle actuel ne vous permet pas d'effectuer cette action. Veuillez contacter l'administrateur.",
       "DRIVER_LIST_FAILED": "Échec de la récupération de la liste des conducteurs",
-      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"Excès de vitesse",
+      "ROUTE_DEVIATION":"Déviation d'itinéraire",
+      "ENERGY_COST":"Coût énergétique",
+      "UNPLANNED_STOPS":"Arrêts imprévus",
+      "IN_CABIN_MONITORING":"Surveillance en cabine",
+      "DISTANCE_COVERED":"Distance parcourue",
+      "TRIPS_COUNT":"Nombre de déplacements",
+      "PUNCTUALITY":"Ponctualité",
+      "LOW_MILAGE":"Faible kilométrage",
+      "HARSH_CORNERING":"Virages difficiles",
+      "IDLING":"Au ralenti"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trajets",
@@ -1801,7 +1812,13 @@
         "MAP_MORE_DEVICES": "Cartographier Plus d'Appareils",
         "NAME": "Nom",
         "SEND_TO": "Envoyer à",
-        "ACTIONS": "Actions"
+        "ACTIONS": "Actions",
+        "ASSET_ID":"Identifiant de l'actif",
+        "VIN_DEVICE_ID":"NIV/identifiant de l'appareil",
+        "ASSET_TYPE":"Type d'actif",
+        "GEOFENCE_ID":"Identifiant de géolocalisation",
+        "ALERT":"Alerte",
+        "REPORTED_ON":"Signalé le"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -2684,6 +2701,7 @@
   },
   "COMMON": {
     "SELECTED": "Sélectionné",
+    "FILE_DATA":"Données du fichier",
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
     "DELETE": "Supprimer",

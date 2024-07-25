@@ -20,6 +20,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   SELECT_VALID_TXT_CSV = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV';
   NO_FILE_SELECTED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NO_FILE_SELECTED';
   PLEASE_SELECT_FILE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PLEASE_SELECT_FILE';
+  NEW = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW';
+  LIST = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST';
 
 
   activeCustomerId: number;
@@ -57,7 +59,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   contentOptions = {
     createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD',
     cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL',
-    tab: ['CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW_FACILITIES_LIST'],
+    tab: [''],
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled,
@@ -69,9 +71,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   */
   ngOnInit(): void {
     console.log('datasource', this.dataSource);
-      let newStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW');
+      let newStr = this.translateService.instant(this.NEW);
       let screenStr = this.translateService.instant(this.type);
-      let listStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST');
+      let listStr = this.translateService.instant(this.LIST);
       let tabName = newStr + ' ' + screenStr + ' ' + listStr;
       this.contentOptions = { ...this.contentOptions, tab: [tabName] }
   }
@@ -156,7 +158,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         if (this.file) {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: this.file.name,
+              title: this.translateService.instant(this.file.name),
               description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
               progressTitle: '',
               showLoading: true,

@@ -46,7 +46,7 @@
                         <img src="assets/img/header.svg" />
                       </div>
                       <div class="file-name-label">
-                        {{ file.name }}
+                        {{ file.name | translate}}
                       </div>
                     </div>
                     <div class="row-vc">
@@ -55,12 +55,11 @@
                       </div>
                       <div class="mr-2e">
                         <div class="mb-2 selected-data">
-                          Selected {{type}} File Data
+                          {{'COMMON.SELECTED' | translate}} {{type | translate}} {{'COMMON.FILE_DATA' | translate}}
                         </div>
                         <span class="content-css">
-                          Drag & drop or <span (click)="onUploadClicked()" class="link-css">browse</span>
-                          your
-                          file here
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DRAG_AND_DROP_OR' | translate}} <span (click)="onUploadClicked()" class="link-css">{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.BROWSE' | translate}}</span>
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.YOUR_PACKAGE_HERE' | translate}}
                         </span>
                       </div>
                     </div>
