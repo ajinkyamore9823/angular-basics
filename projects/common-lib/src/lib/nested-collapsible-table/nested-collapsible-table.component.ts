@@ -42,6 +42,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
   @Input() openedElement: any = false;
   @Output() rowClicked = new EventEmitter<any>();
   @Output() download = new EventEmitter<string>();
+  @Input() isTableCollapsable = true;
 
   callParent(data:any): void {
     this.download.next(data);

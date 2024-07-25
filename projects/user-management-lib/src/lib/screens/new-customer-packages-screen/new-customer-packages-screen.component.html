@@ -1,11 +1,11 @@
 <base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST' | translate}}">
     <div class="container-fluid py-4 px-5">
         <creation-content-area [contentOptions]="contentOptions">
-            <form class="needs-validation" class="bg-color">
+            <form class="bg-color br-10">
 
                 <div class="ribbon-wrapper file-div">
                   <div class="inner-div">
-                    <span class="p-2 span-class">
+                    <span class="span-class">
                       {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD' | translate}} {{type | translate}} {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE' | translate}}
                     </span>
                   </div>
@@ -55,17 +55,22 @@
                       </div>
                       <div class="mr-2e">
                         <div class="mb-2 selected-data">
-                          {{'COMMON.SELECTED' | translate}} {{type | translate}} {{'COMMON.FILE_DATA' | translate}}
+                          <!-- Selected {{type | translate}} File Data -->
+                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECTED_FIDE_DATA' | translate:{type: type | translate} }}
                         </div>
                         <span class="content-css">
-                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DRAG_AND_DROP_OR' | translate}} <span (click)="onUploadClicked()" class="link-css">{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.BROWSE' | translate}}</span>
-                          {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.YOUR_PACKAGE_HERE' | translate}}
+                          <span>{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DRAG_AND_DROP_OR' | translate}} </span>
+                          <span (click)="onUploadClicked()" class="link-css">{{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.BROWSE' | translate}}</span>
+                          <span>
+                            {{'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.YOUR_PACKAGE_HERE' | translate}}
+                          </span>
+                          
                         </span>
                       </div>
                     </div>
                   </div>
                   <div class="m-2e">
-                    <app-nested-collapsible-table [forSoftware]="false" [dataSource]='dataSource'>
+                    <app-nested-collapsible-table [isTableCollapsable]="false" [forSoftware]="false" [dataSource]='dataSource'>
                     </app-nested-collapsible-table>                    
                   </div>
                 </ng-template>
