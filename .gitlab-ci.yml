@@ -34,8 +34,8 @@ install:
       policy: pull-push
 
     - key:
-      files:
-        - package-lock.json
+        files:
+          - package-lock.json
       paths:
         - node_modules/
       when: on_success
