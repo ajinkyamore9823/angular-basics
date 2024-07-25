@@ -3,6 +3,9 @@
 .vscode/*
 vs.code-workspace
 
+.npm
+builds
+
 # compiled output
 /dist
 /tmp
@@ -54,5 +57,5 @@ yarn.lock
 .scannerwork
 
 #ignore package-lock.json for projects and libraries
-package-lock.json
+# package-lock.json
 *.zip
