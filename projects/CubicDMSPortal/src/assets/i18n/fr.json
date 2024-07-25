@@ -1221,7 +1221,9 @@
       "FILE_NAME": "Nom de Fichier",
       "UPLOADED_BY": "Téléchargé par",
       "UPLOADED_ON": "Téléchargé le",
-      "SERIAL_NO": "Numéro de Série"
+      "SERIAL_NO": "Numéro de Série",
+      "SUB_STATION_ID": "Identifiant de la sous-station",
+      "SUB_STATION_NAME": "Nom de la sous-station"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nom du Client",
@@ -1274,7 +1276,8 @@
       "FAILED_SAVE_DATA": "Échec de l'enregistrement des données du fichier",
       "NOT_POSSIBLE_TO_SAVE": "Il n'a pas été possible d'enregistrer les données de ce fichier pour le moment, veuillez réessayer plus tard.",
       "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
-      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard."
+      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard.",
+      "SELECTED_FIDE_DATA": "Données de fichier {{type}} sélectionnées"
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Sélectionnez un Client",

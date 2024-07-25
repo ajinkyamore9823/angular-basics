@@ -1340,7 +1340,9 @@
       "FILE_NAME": "Nombre del Archivo",
       "UPLOADED_BY": "Subido Por",
       "UPLOADED_ON": "Fecha de Subida",
-      "SERIAL_NO": "Número de Serie."
+      "SERIAL_NO": "Número de Serie.",
+      "SUB_STATION_ID": "ID de la subestación",
+      "SUB_STATION_NAME": "Nombre de la subestación"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nombre del Cliente",
@@ -1393,7 +1395,9 @@
       "FAILED_SAVE_DATA": "No se pudieron guardar los datos del archivo",
       "NOT_POSSIBLE_TO_SAVE": "No fue posible guardar los datos de este archivo en este momento. Vuelva a intentarlo más tarde.",
       "FAILED_TO_UPLOAD_FILE": "No se pudo cargar el archivo",
-      "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Vuelva a intentarlo más tarde."
+      "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Vuelva a intentarlo más tarde.",
+      "SELECTED_FIDE_DATA": "Datos seleccionados del archivo {{type}}"
+
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Seleccionar un Cliente",

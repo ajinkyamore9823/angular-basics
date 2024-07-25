@@ -1221,7 +1221,9 @@
       "FILE_NAME": "File Name",
       "UPLOADED_BY": "Uploaded By",
       "UPLOADED_ON": "Uploaded On",
-      "SERIAL_NO": "Serial No"
+      "SERIAL_NO": "Serial No",
+      "SUB_STATION_ID":"Sub-Station Id",
+      "SUB_STATION_NAME":"Sub-Station Name"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Customer Name",
@@ -1274,7 +1276,8 @@
       "FAILED_SAVE_DATA": "Failed to save file data",
       "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
       "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
-      "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at moment please try again later."
+      "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at moment please try again later.",
+      "SELECTED_FIDE_DATA":"Selected {{type}} File Data"
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Select a Customer",
