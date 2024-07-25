@@ -46,6 +46,8 @@ install:
   only:
     changes:
       - package-lock.json
+    refs:
+      - feat/pipeline-optimization
   tags:
     - shell_fmp_04
 
