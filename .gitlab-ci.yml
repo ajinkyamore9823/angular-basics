@@ -17,7 +17,7 @@ cache:
         - package-lock.json
     paths:
       - node_modules
-    policy: pull  # prevent subsequent jobs from modifying cache
+    policy: pull
 
 before_script:
   - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
@@ -43,7 +43,9 @@ install:
 
   script:
     - npm ci --cache .npm --prefer-offline
-  when: manual
+  only:
+    changes:
+      - package-lock.json
   tags:
     - shell_fmp_04
 
