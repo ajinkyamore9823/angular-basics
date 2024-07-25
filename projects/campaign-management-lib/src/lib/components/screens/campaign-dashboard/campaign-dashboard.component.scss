@@ -87,7 +87,8 @@
 
       .progress-bar {
         height: 16px;
-        margin-bottom: 5px; ;
+        margin-bottom: 5px;
+        position: relative;
       }
 
       .progress-container {
@@ -195,11 +196,7 @@
     }
   }
 }
-/* Apply to both active and paused campaign tables */
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row {
-  transition: background-color 0.2s ease-in-out;
-}
+
 .color-dots{
   position: relative;
   top: -1px;
