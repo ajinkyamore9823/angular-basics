@@ -1,7 +1,7 @@
 <!-- <listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate}}"
   id="setPgeWdt" breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}} > {{activeSlide | translate}}"
   [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin"> -->
-  <base-layout [pageTitle] = "'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate" breadcrumb = "{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}}">
+  <base-layout [pageTitle] = "'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate" breadcrumb = "{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}}" class="vehicle-monitoring-base-layout">
 
   <div class="container-fluid">
     <div class="row">
@@ -258,7 +258,7 @@
 
             <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
               <div class="card-header-left">
-                <span class="text-span">
+                <span class="text-span count-span">
                   {{faultArray.length}}
                 </span>
                 <span class="sub-text-span">
@@ -310,7 +310,7 @@
               [ngStyle]="{'border-bottom':getBorderColorForHealth(vehicleHealthStatus)}">
 
               <div class="card-header-left">
-                <span class="text-span">
+                <span class="text-span count-span">
                   {{filteredComponents.length}}
                 </span>
                 <span class="sub-text-span">
@@ -362,7 +362,7 @@
             <div class="card-header-div bt-border">
 
               <div class="card-header-left">
-                <span class="text-span">
+                <span class="text-span count-span">
                   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.OVERDUE'|translate}}
                 </span>
                 <span class="sub-text-span">

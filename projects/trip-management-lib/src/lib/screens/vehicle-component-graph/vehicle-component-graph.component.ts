@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-vehicle-component-graph',
@@ -7,14 +8,19 @@ import { Component, OnInit } from '@angular/core';
 })
 export class VehicleComponentGraphComponent implements OnInit {
 
+  compGraphInfo: any = {};
   mainContentOptions = {
-    tabs: ['Engine Oil']
+    tabs: [this.compGraphInfo.name]
   };
-  activeSlide: string = 'Engine Oil';
+  activeSlide: string = this.compGraphInfo.name;
 
-  constructor() { }
+  constructor(private router:Router, private activatedRoute:ActivatedRoute) { }
 
   ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe( resp => {
+      this.compGraphInfo=JSON.parse(resp.info);
+      this.activeSlide=this.compGraphInfo.name;
+    });
   }
 
 }

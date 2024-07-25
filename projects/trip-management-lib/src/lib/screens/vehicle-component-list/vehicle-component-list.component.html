@@ -2,18 +2,18 @@
   breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BREADCRUMB' | translate}}">
   <section class="vehicle-components-list">
     <div class="row-container" [ngStyle]="">
-      <div class="page-with-tab-and-btns">
-
-        <div class="tab-and-back-btn">
-          <button class="filter-button" (click)="onBackClick()">
-            <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
+      <div class="tab-and-btns-container">
+        <div>
+          <button class="tab-back-btn" (click)="onBackClick()">
+            <img class="" src="assets/img/back.svg" alt="back" height="41" width="41">
           </button>
-          <div class="kamp-tabs">
+        </div>
+        <div class="tab-box">
             <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
-          </div>
         </div>
       </div>
     </div>
+    <div class="components-list-container">
     <div class="vin-wrapper">
       <div class="buttons1">
         <div class="vin-label">
@@ -138,12 +138,14 @@
               </div>
             </div>
           </div>
-          <img class="next-icon"
-          [src]="component.name === 'High Voltage Battery' ? 'assets/img/Right Arrow1.svg' : 'assets/img/Right Arrow.svg'"
-          alt="next">
+          <button class="next-button" [disabled]="!component.isGraphAvailable">
+            <img class="" [src]="component.isGraphAvailable ? 'assets/img/Right Arrow1.svg' : 'assets/img/Right Arrow.svg'"
+              alt="next">
+          </button>
         </div>
       </div>
     </div>
+  </div>
 
 
 

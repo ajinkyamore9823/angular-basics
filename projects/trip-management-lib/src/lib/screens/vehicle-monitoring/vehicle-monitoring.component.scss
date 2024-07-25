@@ -9,6 +9,10 @@
   top: 8%;
 }
 
+::ng-deep .vehicle-monitoring-base-layout .h-100{
+  overflow: hidden !important;
+}
+
 .loader {
   display: block;
   position: fixed;
@@ -929,9 +933,10 @@ button>span {
   }
 
   .tab-container {
-    max-height: 70vh !important;
+    // max-height: 70vh !important;
     overflow-y: scroll !important;
     overflow-x: hidden !important;
+    height: 685px !important;
   }
 }
 
@@ -1880,7 +1885,7 @@ button>span {
   display: flex;
   flex-direction: column;
   padding: 0px 16px;
-  max-height: 700px;
+  max-height: 625px;
   overflow-x: auto;
 }
 
@@ -1998,5 +2003,14 @@ button>span {
   .good {
     background-color: #6FD207;
     width: 100%;
+  }
+}
+
+.container-fluid {
+
+  .count-span {
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    line-height: 34px !important;
   }
 }
