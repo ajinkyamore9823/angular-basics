@@ -67,7 +67,7 @@ build:
   artifacts:
     paths:
       - dist/
-    expires_in: 2 hrs
+    expire_in: 2 hrs
   tags:
     - shell_fmp_04
 
