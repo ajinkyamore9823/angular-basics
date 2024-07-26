@@ -92,7 +92,8 @@ test:karma:
     - shell_fmp_04
 
 JSCPD:
-  cache: []
+  stage: KATAPULT
+  dependencies: []
 
 deploy-az-dev:
   stage: deploy-az-dev
