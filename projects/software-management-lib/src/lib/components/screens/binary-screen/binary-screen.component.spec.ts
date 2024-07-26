@@ -1,10 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { BinaryScreenComponent } from './binary-screen.component';
-import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, AccountResourceService  } from 'api-lib';
+import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, AccountResourceService, BinaryFileDetails  } from 'api-lib';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { Router } from '@angular/router';
-import { Subscription, of, throwError } from 'rxjs';
+import { BehaviorSubject, Subscription, of, throwError } from 'rxjs';
 import { IntercomService, TOASTER_TYPES, SnackBarService } from 'common-lib';
 import { Renderer2 } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -15,12 +15,13 @@ import * as moment from 'moment';
 import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
+import { HttpHeaders, HttpResponse } from '@angular/common/http';
 
 describe('BinaryScreenComponent', () => {
   let component: BinaryScreenComponent;
   let fixture: ComponentFixture<BinaryScreenComponent>;
   let routerSpy: jasmine.SpyObj<Router>;
-  let deviceTypeControllerService: DeviceTypeControllerService;
+  let mockDeviceTypeControllerService: jasmine.SpyObj<DeviceTypeControllerService>;
   let binaryFileDetailsResourceService: BinaryFileDetailsResourceService;
   let softwareVersionResourceService: SoftwareVersionResourceService;
   let packageDataResourceService: PackageDataResourceService;
@@ -34,11 +35,11 @@ describe('BinaryScreenComponent', () => {
   let mockRouter: any;
   let intercomServiceMock: jasmine.SpyObj<IntercomService>;
   let packageDataResourceServiceMock: jasmine.SpyObj<PackageDataResourceService>;
-
+  let mockBinaryFileDetailsResourceService: any;
 
 
   beforeEach(() => {
-    const intercomServiceSpy = jasmine.createSpyObj<IntercomService>('IntercomService', ['showToaster']);
+    const intercomServiceSpy = jasmine.createSpyObj<IntercomService>('IntercomService', ['getISub', 'showToaster']);
     const renderer2SpyObj = jasmine.createSpyObj<Renderer2>('Renderer2', ['createElement']);
     mockSoftwareVersionResourceService = jasmine.createSpyObj('SoftwareVersionResourceService', ['getAllSoftwareVersionUsingGET']);
     mockRouter = {
@@ -47,6 +48,10 @@ describe('BinaryScreenComponent', () => {
     intercomServiceMock = jasmine.createSpyObj('IntercomService', ['showToaster']);
     packageDataResourceServiceMock = jasmine.createSpyObj('PackageDataResourceService', ['createFileDownloadReqUsingPOST']);
     routerMock = jasmine.createSpyObj('Router', ['navigate']);
+    const customerSubject = new BehaviorSubject({ customerId: 123 });
+    intercomServiceSpy.getISub.and.returnValue(customerSubject);
+    mockBinaryFileDetailsResourceService = jasmine.createSpyObj(['getAllBinaryFileDetailsByCustomerIdUsingGET']);
+    const deviceTypeControllerSpy = jasmine.createSpyObj('DeviceTypeControllerService', ['getDeviceTypesUsingGET']);
 
 
     TestBed.configureTestingModule({
@@ -55,11 +60,12 @@ describe('BinaryScreenComponent', () => {
       imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule, BrowserAnimationsModule,TranslateModule.forRoot()],
       providers: [
         FormBuilder,
-        DeviceTypeControllerService,
-        BinaryFileDetailsResourceService,
+        { provide: DeviceTypeControllerService, useValue: deviceTypeControllerSpy },
+        { provide: BinaryFileDetailsResourceService, useValue: mockBinaryFileDetailsResourceService },
         SoftwareVersionResourceService,
         PackageDataResourceService,
         AccountResourceService,
+        { provide: IntercomService, useValue: intercomServiceSpy },
       ]
     })
     fixture = TestBed.createComponent(BinaryScreenComponent);
@@ -69,6 +75,7 @@ describe('BinaryScreenComponent', () => {
     errorHandlingService = TestBed.inject(ErrorHandlingService);
     snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+    mockDeviceTypeControllerService = TestBed.inject(DeviceTypeControllerService) as jasmine.SpyObj<DeviceTypeControllerService>;
 
     component.newSWPkgForm = new FormGroup({
       swName: new FormControl(''), 
@@ -172,15 +179,6 @@ describe('BinaryScreenComponent', () => {
     expect(component.activeTab).toBe(tab);
     expect(formControl.markAsUntouched).toBeTruthy();
   });
-
-  // it('should populate packageVersionOptions with response data', () => {
-  //   const fakeResponse = [
-  //   ];
-  //   mockSoftwareVersionResourceService.getAllSoftwareVersionUsingGET.and.returnValue(of(fakeResponse));
-  //   component.getAllSoftwareVersions();
-  //   fixture.detectChanges();
-  //   expect(component.packageVersionOptions).toEqual(fakeResponse);
-  // });
 
   it('should log a message when createPackage is called', () => {
     spyOn(console, 'log');
@@ -287,19 +285,6 @@ describe('BinaryScreenComponent', () => {
     expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_DEVICE_TYPE');
   });
 
-  // it('should call the necessary methods when saving binary mapping details', () => {
-  //   // Arrange
-  //   const requestJSON = { /* provide request data here */ };
-   
-
-  //   // Act
-  //   component.saveBinaryMappingDetails(requestJSON);
-
-  //   // Assert
-  //   expect(packageDataResourceServiceMock.createFileDownloadReqUsingPOST).not.toHaveBeenCalledWith(requestJSON);
-  //   expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith('Success', 'Binary File mapped successfully !', /* add expected TOASTER_TYPES for success */);
-  // });
-
   it('should return null for an empty or undefined value', () => {
     // Arrange
     const control = new FormControl(null);
@@ -360,5 +345,65 @@ describe('BinaryScreenComponent', () => {
     fixture.destroy();
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
+
+  it('should initialize ngOnInit', fakeAsync(() => {
+    spyOn(component, 'getAllBinaryFiles');
+    spyOn(component, 'getAllSoftwareVersions');
+    spyOn(component, 'getAllDevices');
+
+    component.ngOnInit();
+    tick();
+
+    expect(component.selectedCustomerSubscription).toBeDefined();
+    expect(component.selectedCustomerId).toBeUndefined;
+    expect(component.getAllBinaryFiles).toHaveBeenCalled();
+
+    expect(component.newSWPkgForm).toBeDefined();
+    expect(component.newSWPkgForm.controls['swName'].validator).toBeTruthy();
+    expect(component.newSWPkgForm.controls['description'].validator).toBeTruthy();
+    expect(component.newSWPkgForm.controls['esTime'].validator).toBeTruthy();
+    expect(component.getAllSoftwareVersions).toHaveBeenCalled();
+    expect(component.getAllDevices).toHaveBeenCalled();
+    expect(component.showC).toBeFalsy();
+  }));
+
+  it('should fetch binary file details successfully', fakeAsync(() => {
+    const mockBinaryFileDetails: BinaryFileDetails[] = [
+      { 
+        id: 1, 
+        binaryFileName: 'File 1', 
+        createdBy: 'User1', 
+        createdOn: new Date('2023-01-01'), 
+        uuid: 'uuid1'
+      },
+      { 
+        id: 2, 
+        binaryFileName: 'File 2', 
+        createdBy: 'User2', 
+        createdOn: new Date('2023-02-01'), 
+        uuid: 'uuid2'
+      }
+    ];
   
+    mockBinaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET.and.returnValue(of(new HttpResponse({
+      body: mockBinaryFileDetails,
+      status: 200,
+      statusText: 'OK',
+      headers: new HttpHeaders(),
+      url: ''
+    })));
+  
+    component.getAllBinaryFiles();
+    tick();
+  
+    expect(mockBinaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET).toHaveBeenCalled();
+  }));
+  
+  it('should call updateUser method', () => {
+    component.updateUser();
+  });
+
+  it('should call onUploadClicked method', () => {
+    component.onUploadClicked();
+  });
 });
