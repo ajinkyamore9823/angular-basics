@@ -2934,8 +2934,11 @@
     "NO_DATA_TO_DISPLAY":"No data to display",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!",
     "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _",
-    "EDIT":"Edit"
-
+    "EDIT":"Edit",
+    "FORM_FIELDS_NOT_VALID":"Form fields are not valid",
+    "PLEASE_SELECT_DATASET":"Please select Dataset",
+    "TRAINING_DATASET_VALIDATION":"Push atleast one data cycle to Training Data Set",
+    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
