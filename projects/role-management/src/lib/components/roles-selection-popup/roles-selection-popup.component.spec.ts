@@ -34,6 +34,18 @@ describe('RolesSelectionPopupComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  // it('should set selectedRole to initialSelectedRole if it is defined', () => {
+  //   component.initialSelectedRole = 'admin';
+  //   component.ngOnInit();
+  //   expect(component.selectedRole).toBe('admin');
+  // });
+
+  it('should set selectedRole to null if initialSelectedRole is not defined', () => {
+    component.initialSelectedRole = null;
+    component.ngOnInit();
+    expect(component.selectedRole).toBeNull();
+  });
+
   it('ngOnInit', () => {
     spyOn(component, 'ngOnInit').and.callThrough();
     component.ngOnInit();
