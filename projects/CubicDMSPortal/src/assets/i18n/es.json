@@ -2112,7 +2112,9 @@
         "RECTANGLE": "Rectángulo",
         "POLYGON": "Polígono",
         "CONFIRM_RESET": "Confirmar reinicio de geocerca",
-        "CONFIRM_RESET_DESC": "¿Estás segura de que quieres restablecer los detalles de geocercas?"
+        "CONFIRM_RESET_DESC": "¿Estás segura de que quieres restablecer los detalles de geocercas?",
+        "LATITUDE":"Latitud",
+        "LONGITUDE":"Longitud"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "¡La actualización de la geocerca está en progreso!",
@@ -3049,7 +3051,9 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Doit contenir des caractères alphanumériques, un tiret et un point",
     "NO_DATA_TO_DISPLAY":"no hay información para mostrar",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"¡Seleccione hoy o la fecha futura como fecha de activación!",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Debe contener caracteres alfanuméricos, - o _"
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Debe contener caracteres alfanuméricos, - o _",
+    "EDIT":"Editar"
+    
 
   },
   "COLLECTION NAME": "Nombre de la colección",

@@ -1994,7 +1994,9 @@
         "RECTANGLE": "Rectangle",
         "POLYGON": "Polygone",
         "CONFIRM_RESET": "Confirmer la réinitialisation de la GeoFence",
-        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?"
+        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "La mise à jour de la GeoFence est en cours !",
@@ -2931,7 +2933,8 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
     "NO_DATA_TO_DISPLAY":"aucune donnée à afficher",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _"
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _",
+    "EDIT":"Modifier"
 
   },
   "COLLECTION NAME": "Nom de la collection",
