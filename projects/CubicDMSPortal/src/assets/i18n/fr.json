@@ -2931,8 +2931,11 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
     "NO_DATA_TO_DISPLAY":"aucune donnée à afficher",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _"
-
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _",
+    "FORM_FIELDS_NOT_VALID":"Les champs du formulaire ne sont pas valides",
+    "PLEASE_SELECT_DATASET": "Veuillez sélectionner un ensemble de données",
+    "TRAINING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données d'entraînement",
+    "TESTING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données de test"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
