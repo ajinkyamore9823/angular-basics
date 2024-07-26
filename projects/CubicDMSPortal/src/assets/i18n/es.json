@@ -1434,7 +1434,18 @@
       "ACCESS_DENIED_TITLE": "Acceso denegado",
       "ACCESS_DENIED_DESC": "Su función actual no tiene permiso para realizar la acción respectiva. Por favor contacte al administrador.",
       "DRIVER_LIST_FAILED": "Error en la búsqueda de la lista de controladores",
-      "DRIVERS_LIST_FAILED_DESC": "La búsqueda de la lista de controladores falló debido a \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "La búsqueda de la lista de controladores falló debido a \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"exceso de velocidad",
+      "ROUTE_DEVIATION":"Desviación del camino",
+      "ENERGY_COST":"Costo energético",
+      "UNPLANNED_STOPS":"Paradas no planificadas",
+      "IN_CABIN_MONITORING":"Monitoreo en cabina",
+      "DISTANCE_COVERED":"Distancia recorrida",
+      "TRIPS_COUNT":"Recuento de viajes",
+      "PUNCTUALITY":"Puntualidad",
+      "LOW_MILAGE":"Bajo kilometraje",
+      "HARSH_CORNERING":"Curvas duras",
+      "IDLING":"De marcha en vacío"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Viajes",
@@ -1922,7 +1933,13 @@
         "MAP_MORE_DEVICES": "Mapear más dispositivos",
         "NAME": "Nombre",
         "SEND_TO": "Enviar a",
-        "ACTIONS": "Comportamiento"
+        "ACTIONS": "Comportamiento",
+        "ASSET_ID":"ID de activo",
+        "VIN_DEVICE_ID":"VIN/Identificación del dispositivo",
+        "ASSET_TYPE":"Tipo de activo",
+        "GEOFENCE_ID":"Identificación de geocerca",
+        "ALERT":"Alerta",
+        "REPORTED_ON":"Reportado en"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -2805,6 +2822,7 @@
   },
   "COMMON": {
     "SELECTED": "Seleccionado",
+    "FILE_DATA":"Datos de archivo",
     "SAVE": "Guardar",
     "CANCEL": "Cancelar",
     "DELETE": "Eliminar",

@@ -123,12 +123,12 @@ export class DataTableComponent implements OnInit {
     else {
       // Violation Notifications table columns
       this.keyCol = {
-        'assetId': 'VIN / Device Id',
-        'assetType': 'Asset Type',
-        'geofenceId': 'Geofence Id',
-        'geofenceName': 'Geofence Name',
-        'violatedAREPORTED_TYPEt': 'Reported On',
-        'violationType': 'Alert'
+        'assetId': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ASSET_ID',
+        'assetType': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ASSET_TYPE',
+        'geofenceId': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_ID',
+        'geofenceName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_NAME',
+        'violatedAt': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.REPORTED_ON',
+        'violationType': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ALERT'
       }
       this.cols = ['assetId', 'assetType', 'geofenceId', 'geofenceName', 'violatedAt', 'violationType']
     }
