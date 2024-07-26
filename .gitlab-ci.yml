@@ -66,7 +66,8 @@ build:
     - bash build.sh build
   artifacts:
     paths:
-      - dist/CubicDMSPortal/
+      - dist/
+    expires_in: 2 hrs
   tags:
     - shell_fmp_04
 
