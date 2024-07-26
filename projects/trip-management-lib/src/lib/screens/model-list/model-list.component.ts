@@ -184,15 +184,15 @@ export class ModelListComponent implements OnInit, OnChanges {
     // jscpd:ignore-start
   */
   createChartForSOH() {
-    const soh_test_result = this.translateService.instant (this.SOH_TEST_RESULT);
-    const cell_capacity_estimate = this.translateService.instant (this.CELL_CAPACITY_ESTIMATE);
-    const cell_capacity_= this.translateService.instant (this.CELL_CAPACITY);
-    const change_cycle_number = this.translateService.instant (this.CHANGE_CYCLE_NUMBER);
-    const actual = this.translateService.instant (this.ACTUAL);
-    const prediction = this.translateService.instant (this.PREDICTIONN);
-    const actual_cell_capacity = this.translateService.instant (this.ACTUAL_CELL_CAPACITY);
-    const predicted_cell_capacity = this.translateService.instant (this.PREDICTED_CELL_CAPACITY);
-    const charge_cycle_number = this.translateService.instant (this.CHARGE_CYCLE_NUMBER);
+    const soh_test_result = this.translateService.instant(this.SOH_TEST_RESULT);
+    const cell_capacity_estimate = this.translateService.instant(this.CELL_CAPACITY_ESTIMATE);
+    const cell_capacity_ = this.translateService.instant(this.CELL_CAPACITY);
+    const change_cycle_number = this.translateService.instant(this.CHANGE_CYCLE_NUMBER);
+    const actual = this.translateService.instant(this.ACTUAL);
+    const prediction = this.translateService.instant(this.PREDICTIONN);
+    const actual_cell_capacity = this.translateService.instant(this.ACTUAL_CELL_CAPACITY);
+    const predicted_cell_capacity = this.translateService.instant(this.PREDICTED_CELL_CAPACITY);
+    const charge_cycle_number = this.translateService.instant(this.CHARGE_CYCLE_NUMBER);
 
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
@@ -321,15 +321,15 @@ export class ModelListComponent implements OnInit, OnChanges {
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
 
-    const rul_result = this.translateService.instant (this.RUL_RESULT);
-    const charge_estimation = this.translateService.instant (this.CHARGE_ESTIMATION);
-    const rul = this.translateService.instant (this.RUL);
-    const charge_cycle_no = this.translateService.instant (this.CHARGE_CYCLE_NO);
-    const actual_rul = this.translateService.instant (this.ACTUAL_RUL);
-    const predicted_rul = this.translateService.instant (this.PREDICTED_RUL);
-    const actual = this.translateService.instant (this.ACTUAL);
-    const prediction = this.translateService.instant (this.PREDICTIONN);
-    const charge_cycle_number = this.translateService.instant (this.CHARGE_CYCLE_NUMBER);
+    const rul_result = this.translateService.instant(this.RUL_RESULT);
+    const charge_estimation = this.translateService.instant(this.CHARGE_ESTIMATION);
+    const rul = this.translateService.instant(this.RUL);
+    const charge_cycle_no = this.translateService.instant(this.CHARGE_CYCLE_NO);
+    const actual_rul = this.translateService.instant(this.ACTUAL_RUL);
+    const predicted_rul = this.translateService.instant(this.PREDICTED_RUL);
+    const actual = this.translateService.instant(this.ACTUAL);
+    const prediction = this.translateService.instant(this.PREDICTIONN);
+    const charge_cycle_number = this.translateService.instant(this.CHARGE_CYCLE_NUMBER);
 
 
     this.options = {
@@ -455,11 +455,12 @@ export class ModelListComponent implements OnInit, OnChanges {
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
 
-    const key_factors_soh = this.translateService.instant (this.KEY_FACTORS_SOH);
-    const feature_relevance = this.translateService.instant (this.FEATURE_RELEVANCE);
-    const feature = this.translateService.instant (this.FEATURE);
-    const featuree = this.translateService.instant (this.FEATUREE);
-    const feature_relevance_score = this.translateService.instant (this.FEATURE_RELEVANCE_SCORE);
+    const key_factors_soh = this.translateService.instant(this.KEY_FACTORS_SOH);
+    const feature_relevance = this.translateService.instant(this.FEATURE_RELEVANCE);
+    const feature = this.translateService.instant(this.FEATURE);
+    const featuree = this.translateService.instant(this.FEATUREE);
+    const feature_relevance_score = this.translateService.instant(this.FEATURE_RELEVANCE_SCORE);
+    const baseline = this.translateService.instant(this.BASELINE);
 
     this.options = {
       chart: {
@@ -553,7 +554,7 @@ export class ModelListComponent implements OnInit, OnChanges {
         {
           type: 'line',
           color: 'orange',
-          name: 'Baseline = ' + this.sohBaselineScore,
+          name: baseline + ' = ' + this.sohBaselineScore,
           dashStyle: 'dash',
           marker: {
             enabled: false,
@@ -587,10 +588,10 @@ export class ModelListComponent implements OnInit, OnChanges {
     const width = 1018;
     const height = 450 - margin.top - margin.bottom;
 
-    const key_factors_rul = this.translateService.instant (this.KEY_FACTORS_RUL);
-    const feature_relevance_score = this.translateService.instant (this.FEATURE_RELEVANCE_SCORE);
-    const baseline = this.translateService.instant (this.BASELINE);
-    const feature = this.translateService.instant (this.FEATURE);
+    const key_factors_rul = this.translateService.instant(this.KEY_FACTORS_RUL);
+    const feature_relevance_score = this.translateService.instant(this.FEATURE_RELEVANCE_SCORE);
+    const baseline = this.translateService.instant(this.BASELINE);
+    const feature = this.translateService.instant(this.FEATURE);
 
     this.options = {
       chart: {
@@ -686,7 +687,7 @@ export class ModelListComponent implements OnInit, OnChanges {
       {
         type: 'line',
         color: 'orange',
-        name: 'Baseline = '+ this.rulBaselineScore,
+        name: baseline + ' = ' + this.rulBaselineScore,
         dashStyle: 'dash',
         marker: {
           enabled: false,
