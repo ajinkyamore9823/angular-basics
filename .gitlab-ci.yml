@@ -93,6 +93,8 @@ test:karma:
   tags:
     - shell_fmp_04
 
+JSCPD:
+  cache: []
 
 deploy-az-dev:
   stage: deploy-az-dev
