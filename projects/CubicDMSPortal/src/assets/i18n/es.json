@@ -1340,7 +1340,9 @@
       "FILE_NAME": "Nombre del Archivo",
       "UPLOADED_BY": "Subido Por",
       "UPLOADED_ON": "Fecha de Subida",
-      "SERIAL_NO": "Número de Serie."
+      "SERIAL_NO": "Número de Serie.",
+      "SUB_STATION_ID": "ID de la subestación",
+      "SUB_STATION_NAME": "Nombre de la subestación"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nombre del Cliente",
@@ -1393,7 +1395,9 @@
       "FAILED_SAVE_DATA": "No se pudieron guardar los datos del archivo",
       "NOT_POSSIBLE_TO_SAVE": "No fue posible guardar los datos de este archivo en este momento. Vuelva a intentarlo más tarde.",
       "FAILED_TO_UPLOAD_FILE": "No se pudo cargar el archivo",
-      "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Vuelva a intentarlo más tarde."
+      "NOT_POSSIBLE_TO_UPLOAD": "No fue posible cargar este archivo en este momento. Vuelva a intentarlo más tarde.",
+      "SELECTED_FIDE_DATA": "Datos seleccionados del archivo {{type}}"
+
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Seleccionar un Cliente",
@@ -3080,5 +3084,14 @@
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Subir Datos",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Ciencia de Datos > Dirección Eléctrica Asistida > Gestión de Datos > Editar Datos",
   "REGULAR": "REGULAR",
-  "CRITICAL": "CRITICAL"
+  "CRITICAL": "CRITICAL",
+  "new agency list": "Lista de nuevas agencias",
+  "new operator list": "Lista de nuevos operadores",
+  "new facility list": "Lista de nuevas instalaciones",
+  "new station list": "Lista de nuevas estaciones",
+  "new sub station list": "Lista de nuevas subestaciones",
+  "new vehicle list": "Lista de nuevos vehículos",
+  "new vehicle device position list": "Lista de posiciones de dispositivos de nuevos vehículos",
+  "new gate array list": "Lista de nuevos arrays de compuertas",
+  "new station device position list": "Lista de posiciones de dispositivos de nuevas estaciones"
 }
