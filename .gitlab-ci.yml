@@ -19,7 +19,8 @@ build:
   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   - nvm install 18.19.0
   - nvm use 18.19.0
-  - npm install --force
+  - ldd --version
+  - npm install
   script:
     - node --version
     - npm --version
