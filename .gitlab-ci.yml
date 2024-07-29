@@ -110,7 +110,7 @@ deploy-az-dev:
     # - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   tags:
     - shell_fmp_04
-  when: manual
+  # when: manual
   only:
     - development
     - development-test
@@ -137,7 +137,7 @@ deploy-aws-dev:
     # - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
     # - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
     - set +o allexport
-  when: manual
+  # when: manual
   only:
     - development
     - development-test
