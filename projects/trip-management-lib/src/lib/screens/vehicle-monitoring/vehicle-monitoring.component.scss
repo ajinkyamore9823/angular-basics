@@ -1726,11 +1726,14 @@ button>span {
     display: flex;
     justify-content: center;
     align-items: center;
+    width:fit-content;
+    height: 35px;
 
     .download-icon-class {
       color: rgb(123, 123, 123);
       padding-left: 8px;
       padding-top: 3px;
+      margin-bottom: 5px;
       // position: absolute;
     }
   }

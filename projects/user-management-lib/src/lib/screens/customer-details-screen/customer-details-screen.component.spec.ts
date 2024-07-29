@@ -1328,38 +1328,30 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.hData).toEqual([{ subStationName: 'Station 2' }]);
   });
 
-  it('should update searchModel and call afterPageSelected if data is empty', () => {
+  it('should update searchModel and not call afterPageSelected if data is empty', () => {
     const pageSelectedSpy = spyOn(component, 'afterPageSelected');
     component.CURR_PAGE = 2;
     component.updateSelectedSearchModelForData('');
-
+  
     expect(component.searchModel).toBe('');
-    expect(pageSelectedSpy).toHaveBeenCalledWith(component.CURR_PAGE);
+    expect(pageSelectedSpy).not.toHaveBeenCalled();
+    expect(component.filteredRefData).toEqual(component.refDataSet);
   });
 
   it('should update filteredRefData based on the provided data', () => {
-    const RefDataVieCols = {
-      'Agency': ['agencyName'],
-      'Operator': ['operatorName'],
-      'Facility': ['vehicleId'],
-      'Station': ['subStationName'],
-      'Sub Station': [],
-      'Gate Array': [],
-      'Vehicle': [],
-      'Vehicle Device Position': [],
-      'Station Device Position': [],
-    };
-    component.activeSlide = 'Agency';
-    //component.RefDataVieCols = { Agency: ['agencyName'] };
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
     component.refDataSet = [
-      { agencyName: 'Agency 1' },
-      { agencyName: 'Agency 2' },
-      { agencyName: 'Agency 3' },
+      { agencyName: 'Agency 1', geographicalArea: 'Area 1', customerId: '101', agencyId: '1' },
+      { agencyName: 'Agency 2', geographicalArea: 'Area 2', customerId: '102', agencyId: '2' },
+      { agencyName: 'Agency 3', geographicalArea: 'Area 3', customerId: '103', agencyId: '3' },
     ];
-
+  
     component.updateSelectedSearchModelForData('2');
-
-    expect(component.filteredRefData).toEqual([{ agencyName: 'Agency 2' }]);
+  
+    expect(component.filteredRefData).toEqual([
+      { agencyName: 'Agency 2', geographicalArea: 'Area 2', customerId: '102', agencyId: '2' }
+    ]);
+    expect(component.totalItems).toBe(1);
   });
 
   it('should clear search text and set showPrevious to false', () => {

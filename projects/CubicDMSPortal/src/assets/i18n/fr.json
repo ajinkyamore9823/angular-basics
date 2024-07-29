@@ -1221,7 +1221,9 @@
       "FILE_NAME": "Nom de Fichier",
       "UPLOADED_BY": "Téléchargé par",
       "UPLOADED_ON": "Téléchargé le",
-      "SERIAL_NO": "Numéro de Série"
+      "SERIAL_NO": "Numéro de Série",
+      "SUB_STATION_ID": "Identifiant de la sous-station",
+      "SUB_STATION_NAME": "Nom de la sous-station"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nom du Client",
@@ -1274,7 +1276,8 @@
       "FAILED_SAVE_DATA": "Échec de l'enregistrement des données du fichier",
       "NOT_POSSIBLE_TO_SAVE": "Il n'a pas été possible d'enregistrer les données de ce fichier pour le moment, veuillez réessayer plus tard.",
       "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
-      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard."
+      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard.",
+      "SELECTED_FIDE_DATA": "Données de fichier {{type}} sélectionnées"
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Sélectionnez un Client",
@@ -1311,7 +1314,18 @@
       "ACCESS_DENIED_TITLE": "Accès Refusé",
       "ACCESS_DENIED_DESC": "Votre rôle actuel ne vous permet pas d'effectuer cette action. Veuillez contacter l'administrateur.",
       "DRIVER_LIST_FAILED": "Échec de la récupération de la liste des conducteurs",
-      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"Excès de vitesse",
+      "ROUTE_DEVIATION":"Déviation d'itinéraire",
+      "ENERGY_COST":"Coût énergétique",
+      "UNPLANNED_STOPS":"Arrêts imprévus",
+      "IN_CABIN_MONITORING":"Surveillance en cabine",
+      "DISTANCE_COVERED":"Distance parcourue",
+      "TRIPS_COUNT":"Nombre de déplacements",
+      "PUNCTUALITY":"Ponctualité",
+      "LOW_MILAGE":"Faible kilométrage",
+      "HARSH_CORNERING":"Virages difficiles",
+      "IDLING":"Au ralenti"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trajets",
@@ -1801,7 +1815,13 @@
         "MAP_MORE_DEVICES": "Cartographier Plus d'Appareils",
         "NAME": "Nom",
         "SEND_TO": "Envoyer à",
-        "ACTIONS": "Actions"
+        "ACTIONS": "Actions",
+        "ASSET_ID":"Identifiant de l'actif",
+        "VIN_DEVICE_ID":"NIV/identifiant de l'appareil",
+        "ASSET_TYPE":"Type d'actif",
+        "GEOFENCE_ID":"Identifiant de géolocalisation",
+        "ALERT":"Alerte",
+        "REPORTED_ON":"Signalé le"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -1974,7 +1994,9 @@
         "RECTANGLE": "Rectangle",
         "POLYGON": "Polygone",
         "CONFIRM_RESET": "Confirmer la réinitialisation de la GeoFence",
-        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?"
+        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "La mise à jour de la GeoFence est en cours !",
@@ -2684,6 +2706,7 @@
   },
   "COMMON": {
     "SELECTED": "Sélectionné",
+    "FILE_DATA":"Données du fichier",
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
     "DELETE": "Supprimer",
@@ -2910,8 +2933,12 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
     "NO_DATA_TO_DISPLAY":"aucune donnée à afficher",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _"
-
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _",
+    "EDIT":"Modifier",
+    "FORM_FIELDS_NOT_VALID":"Les champs du formulaire ne sont pas valides",
+    "PLEASE_SELECT_DATASET": "Veuillez sélectionner un ensemble de données",
+    "TRAINING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données d'entraînement",
+    "TESTING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données de test"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
@@ -2963,5 +2990,15 @@
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Science des données > Direction assistée électrique > Gestion des données > Téléchargement des données",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
   "REGULAR":"REGULIER",
-  "CRITICAL":"CRITIQUE"
+  "CRITICAL":"CRITIQUE",
+  "new agency list": "Liste des nouvelles agences",
+  "new operator list": "Liste des nouveaux opérateurs",
+  "new facility list": "Liste des nouvelles installations",
+  "new station list": "Liste des nouvelles stations",
+  "new sub station list": "Liste des nouvelles sous-stations",
+  "new vehicle list": "Liste des nouveaux véhicules",
+  "new vehicle device position list": "Liste des positions des dispositifs des nouveaux véhicules",
+  "new gate array list": "Liste des nouveaux ensembles de portes",
+  "new station device position list": "Liste des positions des dispositifs des nouvelles stations"
+
 }
