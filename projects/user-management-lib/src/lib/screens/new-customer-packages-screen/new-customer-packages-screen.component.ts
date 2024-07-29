@@ -454,6 +454,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             });
           });
           }, (error) => {
+            uploadingPopup.close();
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_SAVE_DATA',
