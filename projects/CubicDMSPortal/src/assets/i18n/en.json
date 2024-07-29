@@ -1306,7 +1306,7 @@
       "TRIP_DISTANCE": "Trip Distance",
       "TRIP_VEHICLE": "Trip Vehicle",
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "No trip data found for selected vehicle",
-      "HARSH_BREAKING": "Harsh Braking",
+      "HARSH_BREAKING": "Harsh Breaking",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "No Devices Found with Selected Filter",
       "DRIVER_MANAGEMENT": "Driver Management",
       "DRIVER_SCORE_FAILED": "Driver score fetch Failed",
@@ -1314,7 +1314,18 @@
       "ACCESS_DENIED_TITLE": "Access Denied",
       "ACCESS_DENIED_DESC": "Your current role doesn’t have permission to perform the respective action. Please contact the administrator.",
       "DRIVER_LIST_FAILED": "Drivers list fetch Failed",
-      "DRIVERS_LIST_FAILED_DESC": "Drivers list fetch failed due to \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "Drivers list fetch failed due to \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"Over Speeding",
+      "ROUTE_DEVIATION":"Route Deviation",
+      "ENERGY_COST":"Energy Cost",
+      "UNPLANNED_STOPS":"Unplanned Stops",
+      "IN_CABIN_MONITORING":"In Cabin Monitoring",
+      "DISTANCE_COVERED":"Distance Covered",
+      "TRIPS_COUNT":"Trips Count",
+      "PUNCTUALITY":"Punctuality",
+      "LOW_MILAGE":"Low Milage",
+      "HARSH_CORNERING":"Harsh Cornering",
+      "IDLING":"Idling"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trips",
@@ -1804,7 +1815,13 @@
         "MAP_MORE_DEVICES": "Map More Devices",
         "NAME": "Name",
         "SEND_TO": "Send To",
-        "ACTIONS": "Actions"
+        "ACTIONS": "Actions",
+        "ASSET_ID":"Asset Id",
+        "VIN_DEVICE_ID":"VIN / Device Id",
+        "ASSET_TYPE":"Asset Type",
+        "GEOFENCE_ID":"Geofence Id",
+        "ALERT":"Alert",
+        "REPORTED_ON":"Reported On"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -1977,7 +1994,9 @@
         "RECTANGLE": "Rectangle",
         "POLYGON": "Polygon",
         "CONFIRM_RESET": "Confirm Geofence Reset",
-        "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?"
+        "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "Geofence updation is in progress !",
@@ -2687,6 +2706,7 @@
   },
   "COMMON": {
     "SELECTED": "Selected",
+    "FILE_DATA":"File Data",
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
@@ -2913,8 +2933,12 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
     "NO_DATA_TO_DISPLAY":"No data to display",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _"
-
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _",
+    "EDIT":"Edit",
+    "FORM_FIELDS_NOT_VALID":"Form fields are not valid",
+    "PLEASE_SELECT_DATASET":"Please select Dataset",
+    "TRAINING_DATASET_VALIDATION":"Push atleast one data cycle to Training Data Set",
+    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

@@ -127,8 +127,9 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     const updated_file_not_selected = this.translateService.instant(this.FILE_NOT_SELECTED);
     const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
 
+    const errorStr = this.translateService.instant('COMMON.FORM_FIELDS_NOT_VALID');
     if (this.dataUploadForm.invalid) {
-      this.snackBar.open('Form fields are not valid', '', {
+      this.snackBar.open(errorStr, '', {
         duration: 3000,
         verticalPosition: 'bottom',
         horizontalPosition: 'right',
