@@ -1,5 +1,5 @@
-<base-layout [pageTitle]="pageTitle"
-    [breadcrumb]="breadCrumb">
+<base-layout [pageTitle]="pageTitle | translate"
+    [breadcrumb]="breadCrumb | translate">
     <div class="sticky-container">
         <div class="buttons-container">
             <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}} </button>
