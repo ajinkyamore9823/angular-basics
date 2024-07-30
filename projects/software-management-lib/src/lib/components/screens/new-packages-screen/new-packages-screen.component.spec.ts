@@ -132,6 +132,16 @@ describe('NewPackagesScreenComponent', () => {
     component.child = {
       showC: false
     };
+
+    translateServiceMock.instant.and.callFake((key: string) => {
+      const translations = {
+        [component.NO_DESC_PROVIDED]: 'No description provided',
+        [component.ENTER_SOFT_PKG_DESC]: 'Please enter a software package description'
+      };
+      return translations[key];
+    });
+
+    
   });
 
   it('can load instance', () => {
@@ -520,6 +530,5 @@ it('should show an error toaster if no file is selected', () => {
 
   expect(intercomSpy.showToaster).not.toHaveBeenCalledWith(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
 });
-
 
 });
