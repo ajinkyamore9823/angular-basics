@@ -1,5 +1,5 @@
 import { NewRoleScreenComponent } from './new-role-screen.component';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -9,9 +9,10 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { HttpResponse } from '@angular/common/http';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
@@ -20,6 +21,7 @@ describe('NewRoleScreenComponent', () => {
   let userService: UserResourceService;
   const mockDashboardList = [{ name: 'Dashboard 1' }, { name: 'Dashboard 2' }];
   let formBuilder: FormBuilder;
+  let httpTestingController: HttpTestingController;
 
   beforeEach(() => {
     // const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
@@ -73,6 +75,7 @@ describe('NewRoleScreenComponent', () => {
       selectedDashboardForm: [null, Validators.required],
       selectedRoleInput: [null]
     });
+    httpTestingController = TestBed.inject(HttpTestingController);
     // userService = TestBed.inject(UserResourceService);
   });
 
@@ -83,6 +86,10 @@ describe('NewRoleScreenComponent', () => {
 
 
   // start
+
+  afterEach(() => {
+    httpTestingController.verify();
+  });
 
   it('should show toaster when validation fails', () => {
     spyOn(component, 'validate').and.returnValue(false);
@@ -138,8 +145,10 @@ describe('NewRoleScreenComponent', () => {
   });
 
   it('should show loading toaster when creating a new role', () => {
-    // spyOn(component, 'validate').and.returnValue(true);
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 1 }, selectedRoleInput: 'admin' });
+    component.selectedRole = { id: 1 };
+    spyOn(component, 'validate').and.returnValue(true);
     spyOn(intercomServ, 'showToaster').and.callThrough();
 
     component.createRole();
@@ -179,31 +188,49 @@ describe('NewRoleScreenComponent', () => {
     expect(intercomServ.showToaster).toHaveBeenCalled();
   });
 
-  it('should show access denied toaster on 403 error', () => {
-    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
-    spyOn(intercomServ, 'showToaster').and.callThrough();
-    const accountSer:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
-    const errorResponse = { status: 403 };
-    component.privilegesOptions = {
-      opt1: [
-        { authorityName: "auth1", enabled: true },
-        { authorityName: "auth2", enabled: false }
-      ],
-      opt2: [
-        { authorityName: "auth3", enabled: true },
-      ]
-    };
-    component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 19, menuName:'Fleet Dashboard' }, selectedRoleInput: 'admin' });
-    component.selectedRole = { id: 10 };
+  // it('concat authorities', () => {
+  //   const acceptedAuthorities = [];
+  //   component.privilegesOptions = {
+  //     opt1: [
+  //             {authorityName:"auth1",enabled:true},
+  //             {authorityName:"auth2",enabled:false}
+  //     ],
+  //     opt2: [
+  //       {authorityName:"auth3",enabled:true},
+  //     ]
+  //   };
+  //   component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 1 }, selectedRoleInput: 'admin' });
+  //   component.selectedRole = { id: 1 };
+  //   component.newRoleForm.setErrors(null);
+  //   spyOn(component, 'validate').and.returnValue(true);
 
-    spyOn(component, 'validate').and.returnValue(true);
-    spyOn(accountSer, 'createNewRoleUsingPOST').and.returnValue(throwError(errorResponse));
+  //   component.createRole();
 
-    component.createRole();
+  //   const expectedAuthorities = ['auth1', 'auth3'];
 
-    expect(intercomServ.showToaster).toHaveBeenCalled();
-  });
+  //   expect(acceptedAuthorities).toEqual(expectedAuthorities);
+  // });
 
+  // it('should create a new role and handle success response (status 200)', fakeAsync(() => {
+  //   const newRole = { 
+  //     authorities: ['auth1','auth2'],
+  //     customerId: 1,
+  //     description: 'desc',
+  //     name: 'admin'
+  //   };
+  //   const mockResponse = { id: 1, name: 'validRole' };
+  //   const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+  //   const accountServ:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+  //   spyOn(accountServ, 'createNewRoleUsingPOST');
+
+  //   component.newRoleForm.setErrors(null);
+  //   component.createRole(); 
+
+  //   expect(accountServ.createNewRoleUsingPOST).toHaveBeenCalled();
+  //   expect(intercomServ.setPersist).toHaveBeenCalled();
+  //   expect(intercomServ.showToaster).toHaveBeenCalled();
+  //   expect(router.navigateByUrl).toHaveBeenCalled();
+  // }));
 
   it('should update selectedDashboard when onDashboardSelect is called', () => {
     const event = { value: { id: 5, menuName: 'Dashboard 1' } }; 

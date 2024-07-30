@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { AccountResourceService } from 'api-lib';
+import { AccountResourceService, AuthorityGroupDTO, RoleGroupAuthoritiesDTO } from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
@@ -11,6 +11,7 @@ import { EditRoleScreenComponent } from './edit-role-screen.component';
 import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HttpResponse } from '@angular/common/http';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 
 describe('EditRoleScreenComponent', () => {
   let component: EditRoleScreenComponent;
@@ -19,6 +20,7 @@ describe('EditRoleScreenComponent', () => {
   let intercomService: jasmine.SpyObj<IntercomService>;
   let routerSpy: jasmine.SpyObj<Router>;
   // let accountServiceSpy: jasmine.SpyObj<AccountResourceService>;
+  let httpTestingController: HttpTestingController;
 
   beforeEach(() => {
     const intercomSpy = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist','getPersist','getISub','setSelectedModule']);
@@ -49,7 +51,7 @@ describe('EditRoleScreenComponent', () => {
       setSelectedModule: string => ({}),
     });
     TestBed.configureTestingModule({
-      imports: [FormsModule , ReactiveFormsModule, TranslateModule.forRoot()],
+      imports: [FormsModule , ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [EditRoleScreenComponent],
       providers: [
@@ -75,6 +77,7 @@ describe('EditRoleScreenComponent', () => {
     formBuilder = TestBed.inject(FormBuilder);
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
     routerSpy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+    httpTestingController = TestBed.inject(HttpTestingController);
     // accountServiceSpy = TestBed.inject(AccountResourceService) as jasmine.SpyObj<AccountResourceService>;
     component.newRoleForm = formBuilder.group({
       roleInput: [null, [Validators.required, Validators.pattern(new RegExp(/^\S(.*\S)?$/)), Validators.maxLength(50), Validators.minLength(3)]],
@@ -84,6 +87,10 @@ describe('EditRoleScreenComponent', () => {
   });
 
   // start  -
+
+  afterEach(() => {
+    httpTestingController.verify();
+  });
 
    it('should mark all controls as touched and return false if form is invalid', () => {
     component.newRoleForm.controls['roleInput'].setValue('');
@@ -204,6 +211,7 @@ describe('EditRoleScreenComponent', () => {
   it('should update role and navigate on success', () => {
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomServ, 'showToaster').and.callThrough();
+    spyOn(intercomServ, 'setPersist').and.callThrough();
     const accountSer:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
     const mockResponse = { id: 1, name: 'Admin' };
     component.privilegesOptions = {
@@ -224,9 +232,9 @@ describe('EditRoleScreenComponent', () => {
 
     component.createRole();
 
-    // expect(intercomServ.showToaster).toHaveBeenCalled();
-    // expect(intercomServ.setPersist).toHaveBeenCalled();
-    // expect(routerSpy.navigateByUrl).toHaveBeenCalled();
+    expect(intercomServ.showToaster).toHaveBeenCalled();
+    expect(intercomServ.setPersist).toHaveBeenCalled();
+    expect(routerSpy.navigateByUrl).toHaveBeenCalled();
   });
 
   it('should load authority groups and process data', () => {
@@ -245,32 +253,25 @@ describe('EditRoleScreenComponent', () => {
     };
 
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
-    spyOn(intercomServ, 'showToaster').and.callThrough();
+    // spyOn(intercomServ, 'showToaster').and.callThrough();
+    spyOn(intercomServ, 'setSelectedModule').and.callThrough();
     const accountSer:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+    spyOn(accountSer, 'getAuthorityGroupsUsingGET').and.callThrough();
     const userSer:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userSer, 'authorityGroupsByRoleUsingGET').and.callThrough();
 
     const mockResp1: HttpResponse<any> = new HttpResponse({ body: mockAuthorityGroups });
-    spyOn(accountSer, 'getAuthorityGroupsUsingGET').and.returnValue(of(mockResp1));
 
     const mockResp2: HttpResponse<any> = new HttpResponse({ body: mockUserAuthorityGroups });
-    spyOn(userSer, 'authorityGroupsByRoleUsingGET').and.returnValue(of(mockResp2));
 
-    // Call the method that triggers the service calls
-    // component.ngOnInit(); // Assuming this is the method that contains the logic
+    // component.ngOnInit();
 
     // expect(accountSer.getAuthorityGroupsUsingGET).toHaveBeenCalled();
     // expect(userSer.authorityGroupsByRoleUsingGET).toHaveBeenCalled();
 
     // expect(intercomServ.setSelectedModule).toHaveBeenCalled();
-
-    // expect(component.allRolesPrivilages).toEqual(mockAuthorityGroups);
-    // expect(component.rolesPrivilages).toEqual(mockAuthorityGroups);
-
-    // expect(component.privilegesOptions).toEqual({
-    //   group1: ['auth1', 'auth2', 'auth1'], 
-    //   group2: ['auth3', 'auth4']           
-    // });
   });
+
 
   it('should show access denied toaster on 403 error', () => {
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
