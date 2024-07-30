@@ -108,6 +108,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.localStorageService.removeItem('userData');
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
+        window.location.reload();
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -136,6 +137,7 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.localStorageService.removeItem('userData');
       this.localStorageService.clearStorage();
       this.localStorageService.setItem('config',conf);
+      window.location.reload();
 
       return throwError(error);
     }
