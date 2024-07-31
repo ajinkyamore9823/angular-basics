@@ -243,7 +243,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
         })
       })
     })
-    return this.privilegesOptions;
+    return privilegesOptions;
   }
 
   /*
