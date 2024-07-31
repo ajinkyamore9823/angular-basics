@@ -1272,7 +1272,7 @@
       "FILE_IS_EXTRACTING": "Le fichier est en cours d'extraction, veuillez patienter. Ne pas annuler l'action.",
       "REF_DATA_FILE_UPLOADING": "Téléchargement du fichier de données de référence...",
       "DATA_SAVED": "Données Enregistrées",
-      "DATA_SAVED_SUCESS": "Les données de {{type}} ont été enregistrées avec succès.",
+      "DATA_SAVED_SUCCESS": "Les données de l'{{type}} ont été enregistrées avec succès.",
       "FAILED_SAVE_DATA": "Échec de l'enregistrement des données du fichier",
       "NOT_POSSIBLE_TO_SAVE": "Il n'a pas été possible d'enregistrer les données de ce fichier pour le moment, veuillez réessayer plus tard.",
       "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",

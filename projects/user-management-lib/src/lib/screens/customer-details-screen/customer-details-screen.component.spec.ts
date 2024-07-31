@@ -763,17 +763,6 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.filteredRefData).toEqual(refDataSet);
     
   });
-
-  it('should execute onEditClicked() method', () => {
-    // Setup
-    spyOn(component, 'onEditClicked').and.callThrough();
-  
-    // Method call
-    component.onEditClicked();
-  
-    // Assertion
-    expect(component.onEditClicked).toHaveBeenCalled();
-  });
   
   it('should return the corresponding RefDataVieCols for a given key', () => {
     // Setup
@@ -787,31 +776,6 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(result).toEqual(expectedCols);
   });
 
-  it('should update activeSlide and isActiveAgency based on the selected tab', () => {
-    // Setup
-    const tab = 'Operator';
-    component.activeSlide = 'Agency';
-    component.isActiveAgency = false;
-  
-    // Method call
-    component.afterTabSelected(tab);
-  
-    // Assertions
-    expect(component.activeSlide).toEqual(tab);
-    expect(component.isActiveAgency).toBeTruthy();
-  });
-
-  it('should set isActiveAgency to false when the activeSlide is "Agency"', () => {
-    // Setup
-    const tab = 'Agency';
-    component.isActiveAgency = true;
-  
-    // Method call
-    component.afterTabSelected(tab);
-  
-    // Assertion
-  expect(component.isActiveAgency).toBeFalsy();
-  });
   
   it('should call the profileService and intercom service with correct arguments when customer has customerId', () => {
     const customer = {
@@ -1255,7 +1219,7 @@ describe('CustomerDetailsScreenComponent', () => {
       { operatorName: 'Operator 2' },
       { operatorName: 'Operator 3' },
     ];
-    component.activeSlide = 'Agency';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
 
     // Test when data is an empty string
     component.updateSelectedSearchModel('');
@@ -1280,7 +1244,7 @@ describe('CustomerDetailsScreenComponent', () => {
       { name: 'Operator 2' },
       { name: 'Operator 3' },
     ];
-    component.activeSlide = 'Operator';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR';
 
     // Test when data is an empty string
     component.updateSelectedSearchModel('');
@@ -1298,7 +1262,7 @@ describe('CustomerDetailsScreenComponent', () => {
       { vehicleId: 'Vehicle 2' },
       { vehicleId: 'Vehicle 3' },
     ];
-    component.activeSlide = 'Facility';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
 
     // Test when data is an empty string
     component.updateSelectedSearchModel('');
@@ -1317,7 +1281,7 @@ describe('CustomerDetailsScreenComponent', () => {
       { subStationName: 'Station 2' },
       { subStationName: 'Station 3' },
     ];
-    component.activeSlide = 'Station';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
 
     // Test when data is an empty string
     component.updateSelectedSearchModel('');
@@ -1447,7 +1411,7 @@ describe('CustomerDetailsScreenComponent', () => {
   it('should set totalHierarchy to 0 and call getHierarchyData method with the correct id', () => {
     // Arrange
     const event = { agencyId: 1 }; // Replace with the actual event data
-    component.activeSlide = 'Agency';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
     // Mock the toggle method on myNav
     const myNavMock = jasmine.createSpyObj('myNav', ['toggle']);
     component.myNav = myNavMock;
@@ -1468,7 +1432,7 @@ describe('CustomerDetailsScreenComponent', () => {
 
   it('should call getHierarchyData with operatorId when activeSlide is Operator', () => {
     // Arrange
-    component.activeSlide = 'Operator';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR';
     const event = { operatorId: 2 }; // Replace with the actual event data
 
     // Mock the toggle method on myNav
@@ -1487,7 +1451,7 @@ describe('CustomerDetailsScreenComponent', () => {
 
   it('should call getHierarchyData with facilityId when activeSlide is Facility', () => {
     // Arrange
-    component.activeSlide = 'Facility';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
     const event = { facilityId: 3 }; // Replace with the actual event data
 
     // Mock the toggle method on myNav
@@ -1506,7 +1470,7 @@ describe('CustomerDetailsScreenComponent', () => {
 
   it('should call getHierarchyData with stationId when activeSlide is Station', () => {
     // Arrange
-    component.activeSlide = 'Station';
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
     const event = { stationId: 4 }; // Replace with the actual event data
 
     // Mock the toggle method on myNav

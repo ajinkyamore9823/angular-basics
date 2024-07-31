@@ -1391,7 +1391,7 @@
       "FILE_IS_EXTRACTING": "El archivo se está extrayendo, espere. No cancele la acción.",
       "REF_DATA_FILE_UPLOADING": "Archivo de datos de referencia Cargando...",
       "DATA_SAVED": "Datos guardados",
-      "DATA_SAVED_SUCESS": "La {{type}} los datos se guardaron exitosamente.",
+      "DATA_SAVED_SUCCESS": "Los datos de la {{type}} se guardaron exitosamente.",
       "FAILED_SAVE_DATA": "No se pudieron guardar los datos del archivo",
       "NOT_POSSIBLE_TO_SAVE": "No fue posible guardar los datos de este archivo en este momento. Vuelva a intentarlo más tarde.",
       "FAILED_TO_UPLOAD_FILE": "No se pudo cargar el archivo",
