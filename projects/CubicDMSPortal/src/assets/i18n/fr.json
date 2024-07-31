@@ -2652,7 +2652,7 @@
       "ORGANIZATION_NAME": "Nom de l'Organisation",
       "ENTER_ORGANIZATION_NAME": "Entrez le Nom de l'Organisation",
       "VALIDITY_IN_YEARS": "Validité (en années)",
-      "DAYS": "jours",
+      "DAYS": "{{days}} jours",
       "COUNTRY": "Pays",
       "SELECT_A_COUNTRY": "Sélectionnez un Pays",
       "NO_COUNTRY_FOUND": "Pays non trouvé",
