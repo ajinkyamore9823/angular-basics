@@ -436,7 +436,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   isAllSelected() {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    return currentPageRows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
+    return currentPageRows?.filter(row => row.tripStatus !== 'In-Progress')?.every(row => row.isSelected);
   }
 
 
