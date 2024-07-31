@@ -1,11 +1,11 @@
 <!-- <listing-content-area [listOptions]="listOptions" (onGetVehicle)="vehicleChange()" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate}}"
   id="setPgeWdt" breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}} > {{activeSlide | translate}}"
   [selectedDevice]="selectedVehicle" [isCardSideBar]="true" [SearchTextVin]="SearchTextVin"> -->
-  <base-layout [pageTitle] = "'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate" breadcrumb = "{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}}" class="vehicle-monitoring-base-layout">
+  <base-layout [pageTitle] = "'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLE_MONITORING'|translate" breadcrumb = "{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.BREADCRUMB'|translate}}">
 
   <div class="container-fluid">
     <div class="row">
-      <div class="col-md-3 p-0">
+      <div class="col-md-3 p-0 bg-color">
         <div class="listing-sidebar-wrapper">
           <div>
             <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="SearchTextVin"
@@ -20,10 +20,10 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{vehicleList.length}} </div>
             </div>
             <div class="grouping">
-              <button class="btn-class mr-8" [matMenuTriggerFor]="filterMenu">
+              <!-- <button class="btn-class mr-16" [matMenuTriggerFor]="filterMenu">
                 <img class="icon-class" src="assets/img/Sorting.png" alt="Filter">
-              </button>
-              <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="before">
+              </button> -->
+              <!-- <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="before">
                 <div *ngFor="let item of sortFilterArray">
                   <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
                     [class.selected-item]="activeSortBy === item">
@@ -36,16 +36,88 @@
                     </span>
                   </div>
                 </div>
-              </mat-menu>
+              </mat-menu> -->
+
+              <button class="btn-class mr-16" (click)="toggleFilter()">
+                <img *ngIf="!showFilter" class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
+                <img *ngIf="showFilter" class="icon-class" src="assets/img/close-icon.png" alt="Filter">
+              </button>
       
               <button class="btn-class" (click)="onDownloadClick()">
                 <img class="icon-class" src="assets/img/Download.png" alt="Filter">
               </button>
             </div>
           </div>
+          <div *ngIf="showFilter" class="filter-ui">
+            <div class="display">
+            <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
+                FILTERS
+            </div>
+            <div class="filer-class">
+            <label class="label-class"> Select Vehicle Type</label>
+            <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+              <mat-label class="select-placeholder">Select</mat-label>
+              <mat-select #vehicleTypeDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingVehicleType($event)"
+                panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
+                <mat-option *ngFor="let item of vehicleTypes" [value]="item">
+                  <div class="option-name-class">
+                    <span class="panel-checkbox">
+                      <img class="disp-none wd" [class.selection-check]="item == selectedVehicleType" 
+                      src="assets/img/trip_selected_driver.png" alt="">
+                    </span>
+                    {{item}}
+                  </div>
+                </mat-option>
+              </mat-select>
+              <img class="wd-16" *ngIf="!vehicleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+              <img class="wd-16" *ngIf="vehicleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+            </mat-form-field>
+            </div>
 
+            <div class="filer-class">
+              <label class="label-class"> Select Fuel Type</label>
+              <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+                <mat-label class="select-placeholder">Select</mat-label>
+                <mat-select #fuelTypeDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingFuelType($event)"
+                  panelClass="dropdown-with-search below-dropdown-class-new-role" #fuelSelect>
+                  <mat-option *ngFor="let item of fuelTypes" [value]="item">
+                    <div class="option-name-class">
+                      <span class="panel-checkbox">
+                        <img class="disp-none wd" [class.selection-check]="item == selectedFuelType" 
+                        src="assets/img/trip_selected_driver.png" alt="">
+                      </span>
+                      {{item}}
+                    </div>
+                  </mat-option>
+                </mat-select>
+                <img  class="wd-16" *ngIf="!fuelSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                <img  class="wd-16" *ngIf="fuelSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+              </mat-form-field>
+              </div>
 
-          <div class="card-container">
+              <div class="filer-class">
+                <label class="label-class"> Select Vehicle Brand</label>
+                <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+                  <mat-label class="select-placeholder">Select</mat-label>
+                  <mat-select #vehicleBrandDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingVehicleBrand($event)"
+                    panelClass="dropdown-with-search below-dropdown-class-new-role" #brandSelect multiple>
+                    <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
+                      {{item}}
+                    </mat-option>
+                  </mat-select>
+                  <img  class="wd-16" *ngIf="!brandSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                  <img  class="wd-16" *ngIf="brandSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                </mat-form-field>
+                </div>
+
+                <div class="reset-apply-btn">
+                  <button class="kamp-secondary-button" (click)="resetFilters()">Reset</button>
+                  <button class="kamp-primary-button" (click)="onApplyClick()"> Apply </button>
+                </div>
+
+          </div>
+
+          <div *ngIf="!showFilter" class="card-container">
             <mat-card class="vehicle-card" *ngFor="let item of vehicleList" (click)="onSelectItem(item)" [ngClass]="[getConnectionColor(item)]"
              [ngStyle]="{'border-left':getBorderColor(item)}">
               <mat-card-header class="mat-card-header">
@@ -202,7 +274,9 @@
                     <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICEL_TYPE'|translate}}</span>
-                        <div class="card-value-div"> {{getVehicleType(selectedVehicle?.vin) }} </div>
+                        <!-- <div class="card-value-div"> {{getVehicleType(selectedVehicle?.vin) }} </div> -->
+                        <div class="card-value-div"> {{selectedVehicle?.tblVehicleType.vehicleType}} </div>
+
                       </div>
                     </div>
 

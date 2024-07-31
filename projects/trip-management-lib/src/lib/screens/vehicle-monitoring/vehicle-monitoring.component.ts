@@ -23,6 +23,7 @@ import { HttpClient } from '@angular/common/http';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
+import { MatSelect } from '@angular/material/select';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -68,6 +69,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
     { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
   ]
+  @ViewChild("vehicleTypeDrop") public vehicleTypeDrop: MatSelect;
+  @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
+  @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
+
 
   chasis_no: any
   showCal = false;
@@ -1728,8 +1733,45 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
   }
 
-  filterClickHandle(e) {
-    this.activeSortBy = e;
+
+  showFilter: boolean = false;
+  vehicleTypes: string[] = ['Car', 'Truck', 'Motorcycle'];
+  fuelTypes: string[] = ['Petrol', 'Diesel', 'Electric'];
+  vehicleBrands: string[] = ['Toyota', 'Ford', 'Honda'];
+
+  // filterClickHandle(e) {
+  //   this.activeSortBy = e;
+  // }
+
+  toggleFilter() {
+    this.showFilter = !this.showFilter;
+  }
+
+  selectedVehicleType: any;
+  selectedFuelType: any;
+  selectedVehicleBrands: string[] = [];
+  afterSelectingVehicleType(e) {
+    this.selectedVehicleType = e.value;
+  }
+
+  afterSelectingFuelType(e) {
+    this.selectedFuelType = e.value
+  }
+
+  afterSelectingVehicleBrand(e) {
+    this.selectedVehicleBrands = e.value
+  }
+ 
+  resetFilters() {
+    this.selectedVehicleType = '';
+    this.selectedFuelType = '';
+    this.selectedVehicleBrands = [];
+    this.vehicleTypeDrop.value = null;
+    this.fuelTypeDrop.value = null;
+    this.vehicleBrandDrop.value = []; 
+  }
+
+  onApplyClick() {
 
   }
 
