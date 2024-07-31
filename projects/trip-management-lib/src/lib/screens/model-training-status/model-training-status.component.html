@@ -14,7 +14,7 @@
     <div class="table-wrapper" #wrapper class="pd-20">
         <div class="mb-10"><b>{{'DATA_SCIENCE.LI_ION_BATTERY.TOTAL' | translate}} {{ totalRowCount || 0 }} {{'DATA_SCIENCE.LI_ION_BATTERY.SAMPLES' | translate}}</b></div>
         <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
-            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px" (sort)="sort($event)">
+            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px" (sort)="sort($event)" [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">
 
             <ngx-datatable-column prop="jobType" name="{{'DATA_SCIENCE.LI_ION_BATTERY.CATEGORY' | translate}}" [draggable]="false" [resizeable]="false"
                 [sortable]="true">
