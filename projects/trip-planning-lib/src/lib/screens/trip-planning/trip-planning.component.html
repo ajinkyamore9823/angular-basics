@@ -370,7 +370,7 @@
 
                   <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                    columnWidth="30px" [rowClass]="getRowClass">
+                    columnWidth="30px" [rowClass]="getRowClass" [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">
 
                     <ngx-datatable-column  [width]="50"  [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
