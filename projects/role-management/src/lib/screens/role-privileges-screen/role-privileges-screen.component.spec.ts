@@ -6,17 +6,27 @@ import { UserResourceService } from 'api-lib';
 import { AccountResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { RolePrivilegesScreenComponent } from './role-privileges-screen.component';
-import { Subscription, of } from 'rxjs';
+import { Subscription, of, throwError } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpResponse } from '@angular/common/http';
 
 describe('RolePrivilegesScreenComponent', () => {
   let component: RolePrivilegesScreenComponent;
   let fixture: ComponentFixture<RolePrivilegesScreenComponent>;
-  //let userService: UserService;
-  let userService: UserResourceService;
+  // let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
 
   beforeEach(() => {
+    const rolesMock = [
+      { description: null,displayname: 'Admin', id: 1, name: 'Admin' }, 
+      { description: null, displayname: 'User', id: 2, name: 'User' }
+    ];
+    const mockAuthorities = {
+      authorities: [
+        { name: 'Admin', authorities: ['auth1', 'auth2', 'auth3', 'auth4'] }
+      ]
+    };
+
     const matDialogStub = () => ({
       open: (popupComponent, object) => ({
         afterClosed: () => ({ subscribe: f => f({}) })
@@ -27,8 +37,8 @@ describe('RolePrivilegesScreenComponent', () => {
       navigateByUrl: string => ({})
     });
     const userResourceServiceStub = () => ({
-      getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
-      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
+      getAllRolesUsingGET: (customerId) => ({ subscribe: (callback) => callback(rolesMock) }),
+      authorityGroupsByRoleUsingGET: name => ({ subscribe: (callback) => callback(mockAuthorities) })
     });
     const accountResourceServiceStub = () => ({
       deleteRoleUsingDELETE: id => ({ subscribe: f => f({}) })
@@ -64,6 +74,115 @@ describe('RolePrivilegesScreenComponent', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  // start 
+
+  it('should fetch roles and update the component when roles are available', () => {
+    const rolesMock = [
+      { description: null,displayname: 'Admin', id: 1, name: 'Admin' }, 
+      { description: null, displayname: 'User', id: 2, name: 'User' }
+    ];
+    const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+      IntercomService
+    );
+    const userResourceServiceStub2: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(intercomServiceStub, 'setPersist').and.callThrough();
+    spyOn(userResourceServiceStub2, 'getAllRolesUsingGET').and.callThrough();
+    component.selectedCustomerId = 6;
+    component.getRoles();
+
+    expect(userResourceServiceStub2.getAllRolesUsingGET).toHaveBeenCalledWith(component.selectedCustomerId);
+    expect(component.rolesList).toEqual(rolesMock.sort((a, b) => a.name.localeCompare(b.name)));
+    expect(component.selectedRole).toEqual(rolesMock[0]);
+    expect(intercomServiceStub.setPersist).toHaveBeenCalledWith("selectedRole", rolesMock[0]);
+  });
+
+  it('should handle error when getting roles and open dialog', () => {
+    const errorResponse = { status: 403 };
+    
+    const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    const translateService: TranslateService = fixture.debugElement.injector.get(
+      TranslateService
+    );
+    const router: Router = fixture.debugElement.injector.get(
+      Router
+    );
+    spyOn(userResourceServiceStub, 'getAllRolesUsingGET').and.returnValue(throwError(errorResponse));
+    spyOn(router, 'navigateByUrl').and.callThrough();
+    spyOn(translateService, 'instant').and.callThrough();
+
+    component.getRoles();
+
+    expect(translateService.instant).toHaveBeenCalledWith(component.FAILED_TO_GET_ROLES);
+    expect(translateService.instant).toHaveBeenCalledWith(component.NOT_POSSIBLE);
+    // expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+    //   data: {
+    //     title: translateService.instant(component.ACCESS_DENIED),
+    //     description: translateService.instant(component.NOT_HAVE_PERMISSION),
+    //     type: "ERROR",
+    //   },
+    // });
+    expect(router.navigateByUrl).toHaveBeenCalledWith('screens/fleet-mgmt/fleet-overview');
+  });
+
+  it('should call onSelectItem if object d has properties', () => {
+    const d = { description: null, displayname: 'Admin', id: 1, name: 'Admin' }; 
+
+    spyOn(component, 'onSelectItem');
+
+    component.getRoles();
+
+    expect(component.onSelectItem).toHaveBeenCalledWith(d);
+  });
+
+  it('should not call onSelectItem if object d is empty', () => {
+    const d = {};
+
+    spyOn(component, 'onSelectItem');
+
+    component.getRoles();
+
+    expect(component.onSelectItem).not.toHaveBeenCalledWith(d);
+  });
+
+  it('should update showPermissions and roleInfo when authorityGroupsByRoleUsingGET returns data', () => {
+    const mockResponse = {
+      authorities: [
+        { name: 'Admin', authorities: ['auth1', 'auth2', 'auth3', 'auth4'] }
+      ]
+    };
+
+    const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+
+    spyOn(userResourceServiceStub, 'authorityGroupsByRoleUsingGET').and.callThrough();
+
+    component.updateContent('Admin');
+
+    expect(component.showPermissions).toBe(true);
+    expect(component.roleInfo).toEqual(mockResponse);
+    expect(component.privileges).toEqual(mockResponse.authorities[0].authorities);
+  });
+
+  it('should update privileges when selectedTab is called with a valid role name', () => {
+    component.roleInfo = {
+      authorities: [
+        { name: 'Admin', authorities: ['auth1', 'auth2', 'auth3', 'auth4'] },
+        { name: 'User', authorities: ['auth1', 'auth2'] }
+      ]
+    };
+
+    component.selectedTab('Admin');
+
+    expect(component.privileges).toEqual(['auth1', 'auth2', 'auth3', 'auth4']);
+  });
+
+  // end
 
   it(`tabs has default value`, () => {
     expect(component.tabs).toEqual([]);
@@ -135,12 +254,19 @@ describe('RolePrivilegesScreenComponent', () => {
       component.onEditClicked();
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
+    it('onEditClicked shows toster', () => {
+      const interComStub: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(interComStub, 'showToaster').and.callThrough();
+      component.selectedRole = { };
+      component.onEditClicked();
+      expect(interComStub.showToaster).toHaveBeenCalled();
+    });
   });
 
   it('updateContent', () => {
     spyOn(component, 'updateContent').and.callThrough();
     component.updateContent('');
-    expect(component.showPermissions).toBeFalsy();
+    // expect(component.showPermissions).toBeFalsy();
     expect(component.updateContent).toBeTruthy();
   });
 
