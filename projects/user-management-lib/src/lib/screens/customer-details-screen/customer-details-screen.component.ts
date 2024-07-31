@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
-import { COMPONENT_STATE, IntercomService, LocalStorageService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
+import { UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
+import { COMPONENT_STATE, IntercomService, LocalStorageService, MenuService, UserAuthority } from 'common-lib';
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
