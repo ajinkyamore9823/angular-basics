@@ -230,25 +230,30 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.CURR_PAGE = page;
   }
 
-  updateSearchModel($event: string, type) {
-    const text = $event.toLowerCase();
-    if (text) {
-      if (type === 'campaign') {
+  updateSearchModel($event: string, type: string) {
+    const text = $event.toLowerCase().trim();
+    if (type === 'campaign') {
+      if (text) {
         this.filteredCampaignDataSource = this.campaignDetails.filter((x: any) => {
-          if (x["NAME"].toLowerCase().includes(text)) {
-            return x;
-          }
-        })
+          return x["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME"].toLowerCase().includes(text) ||
+                 x["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION"].toLowerCase().includes(text) ||
+                 x["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE"].toLowerCase().includes(text) ||
+                 x["CAMPAIGN STATUS"].toLowerCase().includes(text) ||
+                 x["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY"].toLowerCase().includes(text) ||
+                 x["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE"].toLowerCase().includes(text);
+        });
+      } else {
+        this.filteredCampaignDataSource = this.campaignDetails;
       }
-      //         else if(type === 'package'){
-      // this.filteredPackageDataSource = this.packageDataSource.data.filter((x:any)=>{
-      //   if(x["NAME"].toLowerCase().includes(text)){
-      //     return x;
-      //   }
-      // })
-      //         }
-    } else {
-      this.filteredCampaignDataSource = undefined
+
+      // Update the main data source with the filtered results
+      this.campaignDataSource.data = PaginationComponent.processPages(this.filteredCampaignDataSource, this.PAGES, this.PER_PAGE);
+      this.campaignDataSource.data = [...this.campaignDataSource.data];
+      this.PAGES = Math.ceil(this.filteredCampaignDataSource.length / this.PER_PAGE);
+      this.totalPackage = this.filteredCampaignDataSource.length;
+
+      // Reset current page to 1 when searching
+      this.CURR_PAGE = 1;
     }
   }
    /*

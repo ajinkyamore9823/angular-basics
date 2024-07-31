@@ -121,6 +121,7 @@ export class CampaignDashboardComponent implements OnInit {
         this.initializeViewAndData();
         this.getQuickLinks();
         this.getAlertData();
+        this.getTableData();
       }
     });
     this.dialog.afterOpened.subscribe(() => {      
@@ -129,7 +130,6 @@ export class CampaignDashboardComponent implements OnInit {
     this.dialog.afterAllClosed.subscribe(() => {       
       document.body.classList.remove('popup-open');     
     });
-    this.getTableData();
   }
 
   initializeViewAndData() {
@@ -679,4 +679,9 @@ export class CampaignDashboardComponent implements OnInit {
     this.closePopup(this.rejectSuccessPopupDialogRef);
   }
 
+  onScroll(){    
+    this.rowData = null;
+  }
+
 }
+

@@ -1221,7 +1221,9 @@
       "FILE_NAME": "File Name",
       "UPLOADED_BY": "Uploaded By",
       "UPLOADED_ON": "Uploaded On",
-      "SERIAL_NO": "Serial No"
+      "SERIAL_NO": "Serial No",
+      "SUB_STATION_ID":"Sub-Station Id",
+      "SUB_STATION_NAME":"Sub-Station Name"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Customer Name",
@@ -1274,7 +1276,8 @@
       "FAILED_SAVE_DATA": "Failed to save file data",
       "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
       "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
-      "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at moment please try again later."
+      "NOT_POSSIBLE_TO_UPLOAD": "It was not possible to upload this file at moment please try again later.",
+      "SELECTED_FIDE_DATA":"Selected {{type}} File Data"
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Select a Customer",
@@ -1287,7 +1290,7 @@
       "CUSTOMERS": "CUSTOMERS"
     },
     "ROLES_SELECTION_POPUP": {
-      "ROLES": "FUNCIONES"
+      "ROLES": "ROLES"
     }
   },
   "DRIVER_MANAGEMENT": {
@@ -1303,7 +1306,7 @@
       "TRIP_DISTANCE": "Trip Distance",
       "TRIP_VEHICLE": "Trip Vehicle",
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "No trip data found for selected vehicle",
-      "HARSH_BREAKING": "Harsh Braking",
+      "HARSH_BREAKING": "Harsh Breaking",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "No Devices Found with Selected Filter",
       "DRIVER_MANAGEMENT": "Driver Management",
       "DRIVER_SCORE_FAILED": "Driver score fetch Failed",
@@ -1311,7 +1314,18 @@
       "ACCESS_DENIED_TITLE": "Access Denied",
       "ACCESS_DENIED_DESC": "Your current role doesn’t have permission to perform the respective action. Please contact the administrator.",
       "DRIVER_LIST_FAILED": "Drivers list fetch Failed",
-      "DRIVERS_LIST_FAILED_DESC": "Drivers list fetch failed due to \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "Drivers list fetch failed due to \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"Over Speeding",
+      "ROUTE_DEVIATION":"Route Deviation",
+      "ENERGY_COST":"Energy Cost",
+      "UNPLANNED_STOPS":"Unplanned Stops",
+      "IN_CABIN_MONITORING":"In Cabin Monitoring",
+      "DISTANCE_COVERED":"Distance Covered",
+      "TRIPS_COUNT":"Trips Count",
+      "PUNCTUALITY":"Punctuality",
+      "LOW_MILAGE":"Low Milage",
+      "HARSH_CORNERING":"Harsh Cornering",
+      "IDLING":"Idling"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trips",
@@ -1801,7 +1815,13 @@
         "MAP_MORE_DEVICES": "Map More Devices",
         "NAME": "Name",
         "SEND_TO": "Send To",
-        "ACTIONS": "Actions"
+        "ACTIONS": "Actions",
+        "ASSET_ID":"Asset Id",
+        "VIN_DEVICE_ID":"VIN / Device Id",
+        "ASSET_TYPE":"Asset Type",
+        "GEOFENCE_ID":"Geofence Id",
+        "ALERT":"Alert",
+        "REPORTED_ON":"Reported On"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -1974,7 +1994,9 @@
         "RECTANGLE": "Rectangle",
         "POLYGON": "Polygon",
         "CONFIRM_RESET": "Confirm Geofence Reset",
-        "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?"
+        "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "Geofence updation is in progress !",
@@ -2684,7 +2706,11 @@
   },
   "COMMON": {
     "SELECTED": "Selected",
+    "FILE_DATA":"File Data",
+    "SCORE":"Score",
     "SAVE": "Save",
+    "START":"Start",
+    "PAUSE":"Pause",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "UPDATE": "Update",
@@ -2910,8 +2936,24 @@
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
     "NO_DATA_TO_DISPLAY":"No data to display",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Please select today or future date as Activation Date!",
-    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _"
-
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Must contain alphanumeric characters, - or _",
+    "EDIT":"Edit",
+    "FORM_FIELDS_NOT_VALID":"Form fields are not valid",
+    "PLEASE_SELECT_DATASET":"Please select Dataset",
+    "TRAINING_DATASET_VALIDATION":"Push atleast one data cycle to Training Data Set",
+    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set",
+    "COMPONENT_COUNT":"COMPONENT COUNT",
+    "UPDATEID":"UPDATEID",
+    "DDVERSION":"DDVERSION",
+    "OBJECTURI":"OBJECTURI",
+    "UPDATETITLE":"UPDATETITLE",
+    "UPDATEVERSION":"UPDATEVERSION",
+    "RELEASENOTES":"RELEASENOTES",
+    "EIT":"EIT",
+    "SIZE":"SIZE",
+    "UDIT":"UDIT",
+    "LANGUAGE":"LANGUAGE",
+    "UUIT":"UUIT"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
@@ -2962,6 +3004,18 @@
   "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
+  "Data Management - EV Range":"Data Management - EV Range",
+  "Data Science > Data Management - EV Range":"Data Science > Data Management - EV Range",
   "REGULAR":"REGULAR",
-  "CRITICAL":"CRITICAL"
+  "CRITICAL":"CRITICAL",
+  "new agency list": "New agency List",
+  "new operator list": "New operator List",
+  "new facility list": "New facility List",
+  "new station list": "New station List",
+  "new sub station list": "New sub station List",
+  "new vehicle list": "New vehicle List",
+  "new vehicle device position list": "New vehicle device position List",
+  "new gate array list": "New gate array List",
+  "new station device position list": "New station device position List"
+
 }
