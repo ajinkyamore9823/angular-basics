@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { getType } from '@angular/flex-layout/extended/typings/style/style-transforms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -210,6 +211,35 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     }
   }
 
+
+  getReferenceDataType(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'substation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle-device-position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate-array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station-device-position'
+    }
+  }
+
+  getKey(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'subStation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicleDevicePosition'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gateArray'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'stationDevicePosition'
+    }
+  }
+
   onUploadClicked() {
     const updated_invalid_file =  this.translateService.instant(this.INVALID_FILE);
     const updated_select_valid_text =  this.translateService.instant(this.SELECT_VALID_TEXT);
@@ -362,17 +392,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   uploadPackage() {
-    const updated_no_file_selected =  this.translateService.instant(this.NO_FILE_SELECTED);
-    const updated_please_select_file =  this.translateService.instant(this.PLEASE_SELECT_FILE);
-
-    debugger;
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
 
     if (!this.file) {
       this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
-      referenceDataFileType: this.snakeToHypen(this.type).toLowerCase(),
+      referenceDataFileType: this.getReferenceDataType(this.type),
       customerId: this.activeCustomerId,
       createdOn: new Date(),
       fileType: this.uploadInfo.fileType,
@@ -403,8 +431,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         customerId: this.activeCustomerId,
         fileId: fileId,
         fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-        referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-        [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
+        referenceDataType: this.getReferenceDataType(this.type),
+        [this.getKey(this.type)]: this.csvData
       }
       let options = {};
 
@@ -427,7 +455,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
           filename: this.file.name,
           fileurl: fileUrl,
-          refDataFileType: this.snakeToHypen(this.type).toLowerCase()
+          refDataFileType: this.getReferenceDataType(this.type)
         };       // Call backend api with this payload 
 
 
@@ -436,23 +464,24 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             customerId: this.activeCustomerId,
             fileId: fileId,
             fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-            referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-            [this.snakeToVariable(this.type)]: this.csvData
+            referenceDataType: this.getReferenceDataType(this.type),
+            [this.getKey(this.type)]: this.csvData
           }
 
           this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {                //success msg 
             uploadingPopup.close();
-            this.translateService.get('DATA_SAVED_SUCCESSFULLY', { type: this.type }).subscribe((translatedMessage: string) => {
-            const successPopUp = this.dialog.open(PopupComponent, {
-              data: {
-                title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
-                description: translatedMessage,
-              }
+            let type = this.translateService.instant(this.type);
+            this.translateService.get('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED_SUCCESS', { type:type }).subscribe((translatedMessage: string) => {
+              const successPopUp = this.dialog.open(PopupComponent, {
+                data: {
+                  title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
+                  description: translatedMessage,
+                }
+              });
+              successPopUp.afterClosed().subscribe(() => {
+                this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+              });
             });
-            successPopUp.afterClosed().subscribe(() => {
-              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
-            });
-          });
           }, (error) => {
             uploadingPopup.close();
             const failPopup = this.dialog.open(PopupComponent, {

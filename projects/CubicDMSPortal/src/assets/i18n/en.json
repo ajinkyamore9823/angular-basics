@@ -1272,7 +1272,7 @@
       "FILE_IS_EXTRACTING": "The file is extracting please wait Do not cancel the action.",
       "REF_DATA_FILE_UPLOADING": "Ref Data file Uploading...",
       "DATA_SAVED": "Data Saved",
-      "DATA_SAVED_SUCESS": "The {{type}} data was saved successfully.",
+      "DATA_SAVED_SUCCESS": "The {{type}} data was saved successfully.",
       "FAILED_SAVE_DATA": "Failed to save file data",
       "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
       "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
