@@ -52,6 +52,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ELECTRIC = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ELECTRIC';
   DIESEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DIESEL';
   HYBRID = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.HYBRID';
+  FUEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FUEL';
+  BATTERY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BATTERY';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -1669,9 +1671,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   getVehicleType(vin) {
     if (this.selectedVehicle) {
       if (this.high.includes(vin)) {
-        return 'Fuel'
+        return this.translateService.instant(this.FUEL)
       } else {
-        return 'Battery'
+        return this.translateService.instant(this.BATTERY)
       }
     } 
   }

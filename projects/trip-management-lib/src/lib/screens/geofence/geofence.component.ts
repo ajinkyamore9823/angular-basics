@@ -114,6 +114,9 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   MAPPED_DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_DEVICES';
   MAP_MORE_VEHICLES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAP_MORE_VEHICLES';
   MAP_MORE_DEVICES = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAP_MORE_DEVICES';
+  GEOFENCE_NAME = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_NAME';
+  LATITUDE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LATITUDE';
+  LONGITUDE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LONGITUDE'
 
   geofence_Name: any;
   scheduleFormGroup: FormGroup;
@@ -274,7 +277,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     }]
   ];
 
-  activeSlide: string = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS';
+  activeSlide: string = this.GEOFENCE_DETAILS;
   activeScheduleSlide: string = this.SCHEDULE_REPORTS;
 
   tabs: string[] = [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT];
@@ -283,7 +286,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   mainContentOptions = {
     createBtn: 'New Geofence',
-    tabs: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATION_REPORT'],
+    tabs: [this.GEOFENCE_DETAILS, this.VIOLATION_REPORT],
     permissions:[UserAuthority.GEOFENCE.CREATE_GEOFENCE_CONFIG],
   };
   scheduleContentOptions = {
@@ -477,6 +480,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   ngOnInit(): void {
+    this.scheduleFormGroup = new FormGroup({
+      scheduleName: new FormControl(null, [Validators.required]),
+      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new FormControl(null, [Validators.required])
+    });
     // this.intercom.getPersist('selectedId');
     setTimeout(() => {
       this.loadAllGeofenceMap();
@@ -501,12 +510,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllTimezones();
     this.setAllGeofences();
 
-    this.scheduleFormGroup = new FormGroup({
-      scheduleName: new FormControl(null, [Validators.required]),
-      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
-      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
-      durationHours: new FormControl(null, [Validators.required])
-    });
+    
     this.vehicleCols = ['vin'];
     this.getAllUsers();
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
@@ -629,7 +633,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           pixelOffset: [5, -18],
           draggable: false,
           popup: new Atlas.Popup({
-            content: `<div class="atlas-popup">Geofence Name: ${dataa.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</br/>Status: ${dataa.status}</div>`,
+            content: `
+              <div class="atlas-popup">
+                ${this.translateService.instant(this.GEOFENCE_NAME)}: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>
+                ${this.translateService.instant(this.LATITUDE)}: ${this.mapCenterLat}<br />
+                ${this.translateService.instant(this.LONGITUDE)}: ${this.mapCenterLng}
+              </div>
+            `,
             pixelOffset: [0, -30]
           }),
         });
@@ -811,7 +821,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   afterTabSelected(tab: string) {
     this.activeSlide = tab;
-    if (tab === 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_DETAILS') {
+    if (tab === this.GEOFENCE_DETAILS) {
       setTimeout(() => {
         this.loadVehicleLocationMap();
       }, 500);
@@ -928,7 +938,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           color: 'DarkBlue',
           draggable: true,
           popup: new Atlas.Popup({
-            content: `<div class="atlas-popup">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${this.mapCenterLat}<br />Longitude: ${this.mapCenterLng}</div>`,
+            content: `
+              <div class="atlas-popup">
+                ${this.translateService.instant(this.GEOFENCE_NAME)}: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>
+                ${this.translateService.instant(this.LATITUDE)}: ${this.mapCenterLat}<br />
+                ${this.translateService.instant(this.LONGITUDE)}: ${this.mapCenterLng}
+              </div>
+            `,
             pixelOffset: [0, -30]
           })
         });
@@ -1852,7 +1868,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           color: 'DarkBlue',
           draggable: true,
           popup: new Atlas.Popup({
-            content: `<div class="atlas-popup">Geofence Name: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>Latitude: ${mapCenter[0]}<br />Longitude: ${mapCenter[1]}</div>`,
+            content: `
+              <div class="atlas-popup">
+                ${this.translateService.instant(this.GEOFENCE_NAME)}: ${this.selectedGeofence?.geofenceBaseConfig?.geofenceName}<br/>
+                ${this.translateService.instant(this.LATITUDE)}: ${this.mapCenterLat}<br />
+                ${this.translateService.instant(this.LONGITUDE)}: ${this.mapCenterLng}
+              </div>
+            `,
             pixelOffset: [0, -30]
           })
         });

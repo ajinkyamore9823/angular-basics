@@ -242,7 +242,7 @@
         "ACRONYM_PLACEHOLDER": "Entrez l'acronyme",
         "NEW_DEVICE_TYPE": "Nouveau type d'appareil",
         "CREATE_NEW_DEVICE": "Créer un nouveau type d'appareil",
-        "CANCEL": "Annuler",
+        "CANCLE": "Annuler",
         "PLEASE_WAIT": "Veuillez patienter",
         "CREATING_DEVICE_TYPE": "Création d'un nouveau type d'appareil !",
         "DEVICE_TYPE_CREATED_TITLE": "Type d'appareil créé !",
@@ -264,7 +264,7 @@
         "NO_DEVICE_POPUP_DESCRIPTION": "Il n'y a aucun appareil associé au client sélectionné.",
         "EDIT_DEVICE_TYPE": "Modifier le type d'appareil",
         "SAVE": "Enregistrer",
-        "CANCEL": "Annuler",
+        "CANCLE": "Annuler",
         "FAILED_TO_UPDATE_DEVICE_TYPE": "Échec de la mise à jour du type d'appareil",
         "TYPE_ASSOCIATED_ONBOAREDED_DEVICE": "Ce type d'appareil est associé à un appareil embarqué.",
         "DEVICE_TYPE_ID_NOT_FOUND": "ID du type d'appareil non trouvé",
@@ -976,7 +976,8 @@
         "SELECT_BIN_FILE": "sélectionner le fichier binaire",
         "SELECT_DIGEST_DATA": "sélectionner les données digest",
         "SELECT_DIGEST_METHOD": "sélectionner la méthode digest",
-        "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé"
+        "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé",
+        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Télécharger une pièce jointe",
@@ -1220,7 +1221,9 @@
       "FILE_NAME": "Nom de Fichier",
       "UPLOADED_BY": "Téléchargé par",
       "UPLOADED_ON": "Téléchargé le",
-      "SERIAL_NO": "Numéro de Série"
+      "SERIAL_NO": "Numéro de Série",
+      "SUB_STATION_ID": "Identifiant de la sous-station",
+      "SUB_STATION_NAME": "Nom de la sous-station"
     },
     "NEW_CUSTOMER": {
       "CUSTOMER_NAME": "Nom du Client",
@@ -1273,7 +1276,8 @@
       "FAILED_SAVE_DATA": "Échec de l'enregistrement des données du fichier",
       "NOT_POSSIBLE_TO_SAVE": "Il n'a pas été possible d'enregistrer les données de ce fichier pour le moment, veuillez réessayer plus tard.",
       "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
-      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard."
+      "NOT_POSSIBLE_TO_UPLOAD": "Il n'a pas été possible de télécharger ce fichier pour le moment, veuillez réessayer plus tard.",
+      "SELECTED_FIDE_DATA": "Données de fichier {{type}} sélectionnées"
     },
     "CUSTOMER_SELECTION_SCREEN": {
       "SELECT_A_CUSTOMER": "Sélectionnez un Client",
@@ -1310,7 +1314,18 @@
       "ACCESS_DENIED_TITLE": "Accès Refusé",
       "ACCESS_DENIED_DESC": "Votre rôle actuel ne vous permet pas d'effectuer cette action. Veuillez contacter l'administrateur.",
       "DRIVER_LIST_FAILED": "Échec de la récupération de la liste des conducteurs",
-      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\""
+      "DRIVERS_LIST_FAILED_DESC": "Échec de la récupération de la liste des conducteurs en raison de \"{{errorDetail}}\"",
+      "OVER_SPEEDING":"Excès de vitesse",
+      "ROUTE_DEVIATION":"Déviation d'itinéraire",
+      "ENERGY_COST":"Coût énergétique",
+      "UNPLANNED_STOPS":"Arrêts imprévus",
+      "IN_CABIN_MONITORING":"Surveillance en cabine",
+      "DISTANCE_COVERED":"Distance parcourue",
+      "TRIPS_COUNT":"Nombre de déplacements",
+      "PUNCTUALITY":"Ponctualité",
+      "LOW_MILAGE":"Faible kilométrage",
+      "HARSH_CORNERING":"Virages difficiles",
+      "IDLING":"Au ralenti"
     },
     "DRIVER_HISTORY": {
       "TRIPS": "Trajets",
@@ -1450,8 +1465,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",
-        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire",
+        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire > ",
         "ROUTE_DASH_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
         "BACK": "Retour",
         "UPDATE": "Mettre à jour",
         "ROUTE_NAME": "Nom de l'itinéraire",
@@ -1533,7 +1549,9 @@
         "BROKEN_WITH_NEW": "Vous remplacez une voiture cassée par une nouvelle voiture.",
         "ARE_YOU_SURE_SELECTED_CAR": "Êtes-vous sûr d'avoir sélectionné une voiture supplémentaire pour le voyage.",
         "CLICK_YES": "Veuillez cliquer sur \"Oui\" pour continuer.",
-        "YES": "Oui"
+        "YES": "Oui",
+        "NO_VEHICLE_DATA_AVAILABLE":"Aucune donnée sur le véhicule disponible"
+
       }
     },
     "VEHICLE_MONITORING": {
@@ -1573,7 +1591,7 @@
         "VEHICEL_TYPE": "Type de véhicule",
         "VIN": "NIV",
         "DRIVERS": "Conducteurs",
-        "TOTAL": "Total",
+        "TOTAL": "Km total",
         "ACTIVE_FAULTS": "Défauts actifs",
         "NO_ACTIVE_FAULTS": "Aucun défaut actif trouvé.",
         "COMPONENTS": "Composantes",
@@ -1610,7 +1628,10 @@
         "REPAIR_CONFIRMED": "Ordre de réparation 1017 confirmé",
         "OKAY": "D'accord",
         "LATITUDE": "Latitude",
-        "LONGITUDE": "Longitude"
+        "LONGITUDE": "Longitude",
+        "GOOD":"BIEN",
+        "BATTERY":"Batterie",
+        "FUEL":"Carburant"
       },
       "TRIPS": {
         "MODEL": "Modèle",
@@ -1651,7 +1672,13 @@
         "NO_DATA": "Actuellement, il n'y a pas de données dans les détails du voyage à télécharger! Veuillez réessayer plus tard.",
         "TRACKING_STARTED": "Suivi démarré avec succès",
         "VEHICLE_ACTIVE": "Session de suivi actif du véhicule déjà existante.",
-        "TRACKING_STOPPED": "Suivi arrêté avec succès pour le voyage_"
+        "TRACKING_STOPPED": "Suivi arrêté avec succès pour le voyage_",
+        "TRIP_MANAGEMENT":"Gestion des voyages",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion du voyage >> Détails du voyage >> Itinéraire",
+        "VIEW_DRIVER_SCORE":"Afficher le score du conducteur",
+        "MAX_SPEED":"Vitesse maximale",
+        "LITTER_FUEL":"Combustible de litière",
+        "OVERVIEW":"Aperçu"
       },
       "DATA": {
         "START_DATE": "Date de début",
@@ -1824,7 +1851,13 @@
         "MAP_MORE_DEVICES": "Cartographier Plus d'Appareils",
         "NAME": "Nom",
         "SEND_TO": "Envoyer à",
-        "ACTIONS": "Actions"
+        "ACTIONS": "Actions",
+        "ASSET_ID":"Identifiant de l'actif",
+        "VIN_DEVICE_ID":"NIV/identifiant de l'appareil",
+        "ASSET_TYPE":"Type d'actif",
+        "GEOFENCE_ID":"Identifiant de géolocalisation",
+        "ALERT":"Alerte",
+        "REPORTED_ON":"Signalé le"
       },
       "GEOFENCE_DETAILS": {},
       "VALIDATON_REPORT": {},
@@ -1997,13 +2030,37 @@
         "RECTANGLE": "Rectangle",
         "POLYGON": "Polygone",
         "CONFIRM_RESET": "Confirmer la réinitialisation de la GeoFence",
-        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?"
+        "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?",
+        "LATITUDE":"Latitude",
+        "LONGITUDE":"Longitude"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "La mise à jour de la GeoFence est en cours !",
         "GEO_UPDATED_SUCCESS": "GeoFence mise à jour avec succès !",
         "CONFIRM_GEO_UPDATION": "Confirmer la mise à jour de la GeoFence",
-        "GEOFENCE_CONFIRMATION": "Voulez-vous {{action}} la GeoFence : {{geofenceName}} ?"
+        "GEOFENCE_CONFIRMATION": "Voulez-vous {{action}} la GeoFence : {{geofenceName}} ?",
+        "VEHICLE_GEOFENCE_VIOLATION_REPORT":"Clôture géographique du véhicule > Rapport de violation > Modifier le calendrier",
+        "SCHEDULE_NAME":"Nom du programme",
+        "FREQUENCY":"Fréquence",
+        "START_DATE":"Date de début",
+        "ARE_YOU_SURE_FOR_SELECTING_START_DATE":"Êtes-vous sûr d'avoir sélectionné la date et l'heure de début pour ajouter un nouveau programme ?",
+        "END_DATE":"Date de fin",
+        "ARE_YOU_SURE_FOR_SELECTING_END_DATE":"Êtes-vous sûr d'avoir sélectionné la date et l'heure de fin pour ajouter un nouveau programme ?",
+        "DURATION_HOURS":"Durée Heures",
+        "VEHICLE_MANAGEMENT":"Gestion des véhicules",
+        "TIME_ZONE":"Fuseau horaire",
+        "RECIPIENTS":"Destinataires",
+        "INVALID_EMAIL":"Email invalide",
+        "DO_YOU_WANT_TO_SETUP_SMS":"Voulez-vous également configurer les SMS ?",
+        "MOBILE_NUMBER":"Numéro de portable",
+        "INVALID_MOBILE_NUMBER":"Numéro de portable invalide",
+        "SAVE":"SAUVEGARDER",
+        "CANCEL":"ANNULER",
+        "EDIT_SCHEDULE":"Modifier le calendrier",
+        "DAILY":"TOUS LES JOURS",
+        "WEEKLY":"HEBDOMADAIRE",
+        "MONTHLY":"MENSUEL",
+        "CUSTOM":"COUTUME"
       }
     }
   },
@@ -2685,8 +2742,12 @@
   },
   "COMMON": {
     "SELECTED": "Sélectionné",
+    "SCORE":"Score",
+    "FILE_DATA":"Données du fichier",
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
+    "PAUSE":"Pause",
+    "START":"Commencer",
     "DELETE": "Supprimer",
     "UPDATE": "Mettre à jour",
     "NEXT": "Suivant",
@@ -2908,7 +2969,27 @@
     "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} caractères autorisés",
     "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
-    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point"
+    "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
+    "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
+    "NO_DATA_TO_DISPLAY":"aucune donnée à afficher",
+    "MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE":"Doit contenir des caractères alphanumériques, - ou _",
+    "EDIT":"Modifier",
+    "FORM_FIELDS_NOT_VALID":"Les champs du formulaire ne sont pas valides",
+    "PLEASE_SELECT_DATASET": "Veuillez sélectionner un ensemble de données",
+    "TRAINING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données d'entraînement",
+    "TESTING_DATASET_VALIDATION": "Veuillez ajouter au moins un cycle de données à l'ensemble de données de test",
+    "COMPONENT_COUNT":"COMPOSANT COMPOSANT",
+    "UPDATEID":"ID DE MISE À JOUR",
+    "DDVERSION":"VERSION DD",
+    "OBJECTURI":"OBJECTIFS",
+    "UPDATETITLE":"TITRE DE MISE À JOUR",
+    "UPDATEVERSION":"VERSION DE MISE À JOUR",
+    "RELEASENOTES":"NOTES DE VERSION",
+    "EIT":"EIT",
+    "SIZE":"TAILLE",
+    "UDIT":"UDIT",
+    "LANGUAGE":"LANGUE",
+    "UUIT":"UUIT"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
@@ -2959,6 +3040,18 @@
   "Data Science > Electric Power Steering > Status": "Science des données > Direction assistée électrique > Statut",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Science des données > Direction assistée électrique > Gestion des données > Téléchargement des données",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
+  "Data Management - EV Range": "Gestion des Données - Autonomie des VE",
+  "Data Science > Data Management - EV Range": "Science des Données > Gestion des Données - Autonomie des VE",
   "REGULAR":"REGULIER",
-  "CRITICAL":"CRITIQUE"
+  "CRITICAL":"CRITIQUE",
+  "new agency list": "Liste des nouvelles agences",
+  "new operator list": "Liste des nouveaux opérateurs",
+  "new facility list": "Liste des nouvelles installations",
+  "new station list": "Liste des nouvelles stations",
+  "new sub station list": "Liste des nouvelles sous-stations",
+  "new vehicle list": "Liste des nouveaux véhicules",
+  "new vehicle device position list": "Liste des positions des dispositifs des nouveaux véhicules",
+  "new gate array list": "Liste des nouveaux ensembles de portes",
+  "new station device position list": "Liste des positions des dispositifs des nouvelles stations"
+
 }

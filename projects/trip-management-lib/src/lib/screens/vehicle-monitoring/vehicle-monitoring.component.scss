@@ -659,7 +659,6 @@ button>span {
   color: #ffff;
   width: 201px !important;
   height: 40px;
-  margin-right: 16px;
   border: 1px solid #fff;
   border-radius: 4px;
   line-height: 40px;
@@ -1612,8 +1611,10 @@ button>span {
   display: block;
 
   .to-normal-table-div-1 {
-    display: inline-flex;
+    display: flex;
     width: 100%;
+    align-items: center;
+    padding-bottom: 10px;
   }
 
   .to-normal-table-span {
@@ -1647,19 +1648,24 @@ button>span {
 
   .download-btn {
     background: #202b37 !important;
-    border: 1px solid var(--secondary-button-border-color) !important;
+    border: 1px solid #6d6e70 !important;
     cursor: pointer;
     text-align: -webkit-left;
     border-radius: 8px !important;
-    margin-top: 0.6em;
     font-size: 16px;
     font-family: var(--application-primary-font-regular);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width:fit-content;
+    height: 35px;
 
     .download-icon-class {
       color: rgb(123, 123, 123);
       padding-left: 8px;
-      padding-top: 7px;
-      position: absolute;
+      padding-top: 3px;
+      margin-bottom: 5px;
+      // position: absolute;
     }
   }
 

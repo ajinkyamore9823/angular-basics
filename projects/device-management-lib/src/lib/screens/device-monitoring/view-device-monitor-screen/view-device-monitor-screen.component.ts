@@ -294,7 +294,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.initJSONEditor();
       }, 1000);
 
-    } else if (this.activeSlide === 'Device Manifest') {
+    } else if (this.activeSlide === this.DEVICE_MANIFEST) {
       if (this.activeDeviceConfSlide === this.SOFTWARE_MANIFEST) {
         this.selectDeviceConfigurationTab(this.SOFTWARE_MANIFEST);
       } else {
@@ -441,7 +441,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           if (this.deviceHierarchyComp != undefined) {
             this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
           }
-          if( this.activeSlide === 'Device Manifest'){
+          if( this.activeSlide === this.DEVICE_MANIFEST){
             this.selectDeviceConfigurationTab(this.activeDeviceConfSlide);
           }
           this.onPrevClick();

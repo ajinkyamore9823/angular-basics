@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { id } from '@swimlane/ngx-datatable';
 import { ScheduleDetailDTO, TblScheduleControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 // import moment from 'moment-timezone';
 
 declare var require: any
@@ -27,7 +28,8 @@ export class EditScheduleComponent implements OnInit {
     private scheduleControllerService: TblScheduleControllerService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private TranslateService: TranslateService
 
   ) {
     this.route.params.subscribe(
@@ -38,9 +40,9 @@ export class EditScheduleComponent implements OnInit {
 
   }
   contentOptions = {
-    createBtn: 'Save',
-    cancleBtn: 'Cancel',
-    tab: ['Edit Schedule'],
+    createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.SAVE',
+    cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CANCEL',
+    tab: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.EDIT_SCHEDULE'],
     onCreateClicked: this.updateSchedule.bind(this),
     onCancleClicked: this.cancleClicked.bind(this),
     permissions:[UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE,UserAuthority.ASSET_TRACKING.CREATE_TRACKING_SCHEDULE],
@@ -61,18 +63,21 @@ export class EditScheduleComponent implements OnInit {
   showCal2 = false;
   frequencyOptions = [
     {
-      type: 'DAILY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.DAILY'
     },
     {
-      type: 'WEEKLY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.WEEKLY'
     },
     {
-      type: 'MONTHLY'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.MONTHLY'
     },
     {
-      type: 'CUSTOM'
+      type: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CUSTOM'
     }
   ];
+  INVALID_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE';
+  SELECT_VALID_DATE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SELECT_VALID_DATE';
+  PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PAST_DATE_SELECTED';
   selectedGeofence: any = {};
   scheduleReports = []
   ngOnInit(): void {
@@ -166,9 +171,12 @@ export class EditScheduleComponent implements OnInit {
     this.selectedTimezoneOption = event;
   }
   afterDateSelected2(date) {
+    const updated_invalid_date = this.TranslateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.TranslateService.instant(this.PAST_DATE_SELECTED);
+
     this.toDate = date;
     if (this.toDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_date_selected, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;
@@ -176,9 +184,12 @@ export class EditScheduleComponent implements OnInit {
     this.checkDateRange();
   }
   afterDateSelected(date) {
+    const updated_invalid_date = this.TranslateService.instant(this.INVALID_DATE);
+    const updated_past_date_selected = this.TranslateService.instant(this.PAST_DATE_SELECTED);
+
     this.fromDate = date;
     if (this.fromDate < new Date()) {
-      this.intercom.showToaster('Invalid Date', 'Past Date Selected!\n Please select a valid start date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_past_date_selected, TOASTER_TYPES.ERROR);
       this.fromDate = null;
       this.fromDateTimeEl.clearDateTime();
       return;
@@ -186,8 +197,11 @@ export class EditScheduleComponent implements OnInit {
 
   }
   checkDateRange() {
+    const updated_invalid_date = this.TranslateService.instant(this.INVALID_DATE);
+    const updated_select_valid_date = this.TranslateService.instant(this.SELECT_VALID_DATE);
+
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
-      this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_invalid_date, updated_select_valid_date, TOASTER_TYPES.ERROR);
       this.toDate = null;
       this.toDateTimeEl.clearDateTime();
       return;

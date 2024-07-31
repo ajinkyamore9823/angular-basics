@@ -198,7 +198,7 @@
                 </div>
 
                 <div class="trip-inp-div-no-center">
-                  <div class="col-3 add-stop-button-div">
+                  <div class="col add-stop-button-div">
 
                     <button class="kamp-secondary-button-with-border h-45" 
                       [disabled]="!selectedPickupData?.position?.lat || !selectedDropData?.position?.lat || stopsArr.length >= 4" 
@@ -370,7 +370,7 @@
 
                   <ngx-datatable class="bootstrap" [rows]="rows" [limit]="selectedPageSize"
                     [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                    columnWidth="30px" [rowClass]="getRowClass">
+                    columnWidth="30px" [rowClass]="getRowClass" [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">
 
                     <ngx-datatable-column  [width]="50"  [resizeable]="false" [sortable]="false" [draggable]="false" [canAutoResize]="false">
                       <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
@@ -422,7 +422,7 @@
                               </div>
                             </div>
 
-                            <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
+                            <mat-option class="no-driver-text" *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
 
                             <mat-option *ngFor="let driver of driverList" [value]="driver">
                               <div class="driver-dropdown-options">

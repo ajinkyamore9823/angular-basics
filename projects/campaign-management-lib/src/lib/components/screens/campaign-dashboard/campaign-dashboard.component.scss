@@ -87,13 +87,15 @@
 
       .progress-bar {
         height: 16px;
-        margin-bottom: 5px; ;
+        margin-bottom: 5px;
+        position: relative;
       }
 
       .progress-container {
         display: flex;
         height: 100%;
         position: relative;
+        z-index: 99999;
       }
 
       .progress-section {
@@ -193,11 +195,6 @@
       }
     }
   }
-}
-/* Apply to both active and paused campaign tables */
-::ng-deep .active-campaigns .ngx-datatable .datatable-body-row,
-::ng-deep .paused-campaigns .ngx-datatable .datatable-body-row {
-  transition: background-color 0.2s ease-in-out;
 }
 .color-dots{
   position: relative;
@@ -362,11 +359,14 @@
   transition: none !important;
   align-items: center !important;
   z-index: 10;
+  pointer-events: none;
+
 
   .tooltip-active, .tooltip-paused{
     position: relative;
     top: -2px;
     left: -2px;
+    pointer-events: none;
   }
 }
 
@@ -387,14 +387,20 @@
   border-right: 0;
   border-bottom: 0;
   word-wrap: break-word;
+  z-index: 10;
+  pointer-events: none;
 }
 
  ::ng-deep .paused-tooltip .tooltip-inner {
   min-width: 250px;
   max-width: 250px;
+  pointer-events: none;
+
 }
 ::ng-deep .tooltip.show{
   opacity: 1 !important;
+  pointer-events: none;
+
 }
 
 // :host ::ng-deep #pagination-bar .pagination-wrapper{

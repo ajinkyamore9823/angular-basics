@@ -700,25 +700,23 @@ describe('ViewDeviceMonitorScreenComponent', () => {
   }));
 
   it('should refresh content based on active slide for Device Manifest', () => {
-    component.activeSlide = 'Device Manifest';
+    component.activeSlide = component.DEVICE_MANIFEST;
     component.activeDeviceConfSlide = component.SOFTWARE_MANIFEST;
     spyOn(component, 'selectDeviceConfigurationTab');
-
+  
     component.refreshContent();
-
+  
     expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith(component.SOFTWARE_MANIFEST);
-
   });
 
   it('should refresh content based on active slide for Device Manifest HARDWARE_COMPONENTS', () => {
-    component.activeSlide = 'Device Manifest';
+    component.activeSlide = component.DEVICE_MANIFEST;
     component.activeDeviceConfSlide = component.HARDWARE_COMPONENTS;
     spyOn(component, 'selectDeviceConfigurationTab');
 
     component.refreshContent();
-
+  
     expect(component.selectDeviceConfigurationTab).toHaveBeenCalledWith(component.HARDWARE_COMPONENTS);
-
   });
 
   it('should refresh content based on active slide for CONFIGURATION_FILES', () => {

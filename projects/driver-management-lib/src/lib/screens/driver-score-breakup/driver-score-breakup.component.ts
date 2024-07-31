@@ -20,6 +20,18 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
   DRIVER_SCORE_FAILED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED_DESC';
   ACCESS_DENIED_TITLE = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_TITLE';
   ACCESS_DENIED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_DESC';
+  HARSH_BRAKING = 'DRIVER_MANAGEMENT.DASHBOARD.HARSH_BRAKING';
+  OVER_SPEEDING:'DRIVER_MANAGEMENT.DASHBOARD.OVER_SPEEDING';
+  ROUTE_DEVIATON:'DRIVER_MANAGEMENT.DASHBOARD.ROUTE_DEVIATION';
+  ENERGY_COST: 'DRIVER_MANAGEMENT.DASHBOARD.ENERGY_COST';
+  UNPLANNED_STOPS: 'DRIVER_MANAGEMENT.DASHBOARD.UNPLANNED_STOPS';
+  IN_CABIN_MONITORING: 'DRIVER_MANAGEMENT.DASHBOARD.IN_CABIN_MONITORING';
+  DISTANCE_COVERED: 'DRIVER_MANAGEMENT.DASHBOARD. DISTANCE_COVERED';
+  TRIPS_COUNT: 'DRIVER_MANAGEMENT.DASHBOARD.TRIPS_COUNT';
+  PUNCTUALITY: 'DRIVER_MANAGEMENT.DASHBOARD.PUNCTUALITY';
+  LOW_MILAGE: 'DRIVER_MANAGEMENT.DASHBOARD.LOW_MILAGE';
+  HARSH_CORNERING: 'DRIVER_MANAGEMENT.DASHBOARD.HARSH_CORNERING';
+  IDLING: 'DRIVER_MANAGEMENT.DASHBOARD.IDLING';
 
   @Input() driverId: number;
 
@@ -78,18 +90,18 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
       xAxis: {
         categories: [
-          "Harsh Braking",
-          "Over Speeding",
-          "Route Deviation",
-          "Energy Cost",
-          "Unplanned Stops",
-          "In Cabin Monitoring",
-          "Distance Covered",
-          "Trips Count",
-          "Punctuality",
-          "Low Milage",
-          "Harsh Cornering",
-          "Idling",
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.HARSH_BREAKING"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.OVER_SPEEDING"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.ROUTE_DEVIATION"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.ENERGY_COST"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.UNPLANNED_STOPS"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.IN_CABIN_MONITORING"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.DISTANCE_COVERED"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.TRIPS_COUNT"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.PUNCTUALITY"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.LOW_MILAGE"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.HARSH_CORNERING"),
+          this.translateService.instant("DRIVER_MANAGEMENT.DASHBOARD.IDLING"),
         ],
         tickmarkPlacement: "on",
         lineWidth: 1,
@@ -135,7 +147,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
       series: [
         {
-          name: "Score ",
+          name: this.translateService.instant('COMMON.SCORE'),
           data: driverScores,
           pointPlacement: "on",
           showInLegend: false,

@@ -4,12 +4,12 @@ import {
   HttpClientTestingModule,
   HttpTestingController
 } from '@angular/common/http/testing';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { FileUploadRequestResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
 import { ReferenceDataFilesControllerService } from 'api-lib';
-import { FileParserService } from 'common-lib';
+import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { NewCustomerPackagesScreenComponent } from './new-customer-packages-screen.component';
 import { TranslateModule } from '@ngx-translate/core';
