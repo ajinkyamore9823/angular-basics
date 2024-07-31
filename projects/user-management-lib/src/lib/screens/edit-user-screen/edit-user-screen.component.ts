@@ -69,7 +69,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   ngOnInit(): void {
-    console.log('77777777777777777777',this.activatedRoute.snapshot.url[0].path);
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId

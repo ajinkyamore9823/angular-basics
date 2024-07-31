@@ -75,7 +75,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     private route: Router,
     private dialog: MatDialog,
     private intercom: IntercomService,
-    private translateService: TranslateService,
+    private translateService: TranslateService
   ) { }
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
