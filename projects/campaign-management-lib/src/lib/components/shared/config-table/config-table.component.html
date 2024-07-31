@@ -27,13 +27,13 @@
           <div (click)="onEventClicked($event)">
             <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'&& showCancelBtn"
               (click)="onStopClicked(element)"
-              matTooltip="Cancel" class="action-button stop-button btn">
+              matTooltip="{{'COMMON.CANCEL' | translate}}" class="action-button stop-button btn">
               <img *ngIf="element['CAMPAIGN STATUS'] !== 'CANCELLED'" src="assets/img/Stop.svg" id="stop" />
             </button>&nbsp;
         
             <button *ngIf="element['CAMPAIGN STATUS'] !== 'REJECTED' && element['CAMPAIGN STATUS'] !== 'CREATED'"
               (click)="onPauseClicked(element)"
-              matTooltip="Pause" class="action-button pause-button btn">
+              matTooltip="{{'COMMON.PAUSE' | translate}}" class="action-button pause-button btn">
               <img *ngIf="element['CAMPAIGN STATUS'] === 'IN_PROGRESS'" src="assets/img/Pause.svg" id="pause" />
             </button>&nbsp;
         
@@ -148,7 +148,7 @@
                     <div *ngIf="element['BATCH STATUS'] === 'cancelled'" [style.background-color]="'#DF1E16'"
                       class="circle-element"></div>
                   </div>
-                  <div class="plus-sign" matTooltip="Start" *ngIf="column == 'ACTION'">
+                  <div class="plus-sign" matTooltip="{{'COMMON.START' | translate}}" *ngIf="column == 'ACTION'">
                     <button mat-icon-button (click)="handleButtonClick(element, $event)" id="playButton" *ngIf = "showPlayBtn">
                       <ng-container
                         *ngIf="dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && element['BATCH STATUS'] === 'pending'">

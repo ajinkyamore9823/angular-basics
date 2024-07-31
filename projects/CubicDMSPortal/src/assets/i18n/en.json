@@ -1290,7 +1290,7 @@
       "CUSTOMERS": "CUSTOMERS"
     },
     "ROLES_SELECTION_POPUP": {
-      "ROLES": "FUNCIONES"
+      "ROLES": "ROLES"
     }
   },
   "DRIVER_MANAGEMENT": {
@@ -2707,7 +2707,10 @@
   "COMMON": {
     "SELECTED": "Selected",
     "FILE_DATA":"File Data",
+    "SCORE":"Score",
     "SAVE": "Save",
+    "START":"Start",
+    "PAUSE":"Pause",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "UPDATE": "Update",
@@ -2938,7 +2941,19 @@
     "FORM_FIELDS_NOT_VALID":"Form fields are not valid",
     "PLEASE_SELECT_DATASET":"Please select Dataset",
     "TRAINING_DATASET_VALIDATION":"Push atleast one data cycle to Training Data Set",
-    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set"
+    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set",
+    "COMPONENT_COUNT":"COMPONENT COUNT",
+    "UPDATEID":"UPDATEID",
+    "DDVERSION":"DDVERSION",
+    "OBJECTURI":"OBJECTURI",
+    "UPDATETITLE":"UPDATETITLE",
+    "UPDATEVERSION":"UPDATEVERSION",
+    "RELEASENOTES":"RELEASENOTES",
+    "EIT":"EIT",
+    "SIZE":"SIZE",
+    "UDIT":"UDIT",
+    "LANGUAGE":"LANGUAGE",
+    "UUIT":"UUIT"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
@@ -2989,6 +3004,8 @@
   "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
+  "Data Management - EV Range":"Data Management - EV Range",
+  "Data Science > Data Management - EV Range":"Data Science > Data Management - EV Range",
   "REGULAR":"REGULAR",
   "CRITICAL":"CRITICAL",
   "new agency list": "New agency List",
