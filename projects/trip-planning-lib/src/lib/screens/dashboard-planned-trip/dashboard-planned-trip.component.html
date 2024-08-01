@@ -74,7 +74,7 @@
 
           <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
             [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px"
-            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NO_PLANNED_TRIP'|translate)}">
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NO_PLANNED_TRIP' | translate)}">
 
             <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>

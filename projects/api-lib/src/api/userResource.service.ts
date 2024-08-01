@@ -659,7 +659,7 @@ export class UserResourceService {
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'body', reportProgress?: boolean): Observable<PageOfCustomerSummaryDTO>;
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCustomerSummaryDTO>>;
     public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCustomerSummaryDTO>>;
-    public getSpecificDetailsForCustomerUsingGET(id: number, page?: number, size?: number, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getSpecificDetailsForCustomerUsingGET(id: number, page: number = 0, size: number = 10000, sort?: Array<string>, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling getSpecificDetailsForCustomerUsingGET.');
