@@ -67,7 +67,8 @@ build:
     - node --version
     - npm --version
     - export NODE_OPTIONS="--max-old-space-size=8192"
-    - bash build.sh build
+    - rm -rf ./dist/*
+    - npm run build-libs
   artifacts:
     paths:
       - dist/
@@ -111,7 +112,8 @@ deploy-az-dev:
     - build
   script:
     - export NODE_OPTIONS="--max-old-space-size=8192"
-    - bash build.sh build:az-dev
+    # - bash build.sh build:az-dev
+    - npm run build:az-dev
     # - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     # - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   tags:
@@ -136,7 +138,8 @@ deploy-aws-dev:
     - build
   script:
     - export NODE_OPTIONS="--max-old-space-size=8192"
-    - bash build.sh build:aws-dev
+    # - bash build.sh build:aws-dev
+    - npm run build:aws-dev
     - set -o allexport
     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
     # - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
