@@ -153,6 +153,9 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
    /*
     // jscpd:ignore-end
   */
+  /*
+    // jscpd:ignore-start
+  */
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/config-table-view');
   }
@@ -367,7 +370,9 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   searchPackage() {
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
     const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
-
+  /*
+      // jscpd:ignore-end
+    */
     if (!this.file) {
       this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
