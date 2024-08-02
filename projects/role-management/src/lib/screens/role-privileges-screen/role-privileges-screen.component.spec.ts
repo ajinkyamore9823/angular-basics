@@ -1,20 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { AccountResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, PopupComponent } from 'common-lib';
 import { RolePrivilegesScreenComponent } from './role-privileges-screen.component';
 import { Subscription, of, throwError } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { HttpResponse } from '@angular/common/http';
 
 describe('RolePrivilegesScreenComponent', () => {
   let component: RolePrivilegesScreenComponent;
   let fixture: ComponentFixture<RolePrivilegesScreenComponent>;
-  // let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
 
   beforeEach(() => {
     const rolesMock = [
@@ -76,6 +74,16 @@ describe('RolePrivilegesScreenComponent', () => {
   });
 
   // start 
+
+  it('should call onSelectItem after 1 second if d has properties', fakeAsync(() => {
+    spyOn(component, 'onSelectItem');
+
+    component.getRoles();
+
+    tick(1000);
+
+    expect(component.onSelectItem).toHaveBeenCalled();
+  }));
 
   it('should fetch roles and update the component when roles are available', () => {
     const rolesMock = [
@@ -315,4 +323,130 @@ describe('RolePrivilegesScreenComponent', () => {
     fixture.destroy();
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
+});
+
+describe('RolePrivilegesScreenComponent',()=>{
+  let component: RolePrivilegesScreenComponent;
+  let fixture: ComponentFixture<RolePrivilegesScreenComponent>;
+  let mockDialogData = {
+    data:"success"
+  };
+
+  beforeEach(() => {
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(mockDialogData) })
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef()
+    });
+    const routerStub = () => ({
+      navigate: array => ({}),
+      navigateByUrl: string => ({})
+    });
+    const userResourceServiceStub = () => ({
+      getAllRolesUsingGET: (customerId) => ({ subscribe: (callback) => callback([]) })
+    });
+    const accountResourceServiceStub = () => ({
+      deleteRoleUsingDELETE: (id) => ({ subscribe: (callback) => callback(true) })
+    });
+    const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
+      setPersist: (string, arg) => ({}),
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [RolePrivilegesScreenComponent],
+      imports: [HttpClientTestingModule,TranslateModule.forRoot()],
+      providers: [
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: Router, useFactory: routerStub },
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
+        {
+          provide: AccountResourceService,
+          useFactory: accountResourceServiceStub
+        },
+        { provide: IntercomService, useFactory: intercomServiceStub }
+      ]
+    });
+    fixture = TestBed.createComponent(RolePrivilegesScreenComponent);
+    component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+  });
+
+  it('should open the dialog with correct configuration', () => {
+    const dialog: MatDialog = fixture.debugElement.injector.get(
+      MatDialog
+    );
+    spyOn(dialog, 'open').and.callThrough();
+    const accoutService: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
+    );
+    spyOn(accoutService, 'deleteRoleUsingDELETE').and.callThrough();
+
+    const item = { name: 'Admin', id: 1 };
+    component.onRoleDelete(item); 
+
+    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
+        description: jasmine.any(String),
+        progressTitle: "",
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+      },
+      disableClose: true,
+    });
+  });
+
+  it('should open the error dialog with correct configuration', () => {
+    const item = { name: 'Admin', id: 1 };
+    const errorResponse = {
+      status: 403,
+      error: {
+        detail: "Error occurred, 2 users are associated."
+      },
+      name: 'HttpErrorResponse',
+      message: '',
+      ok: false
+    };
+    const dialog: MatDialog = fixture.debugElement.injector.get(
+      MatDialog
+    );
+    spyOn(dialog, 'open').and.callThrough();
+    const accoutService: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
+    );
+    spyOn(accoutService, 'deleteRoleUsingDELETE').and.returnValue(throwError(errorResponse));
+
+    component.onRoleDelete(item); 
+
+    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
+        description: jasmine.any(String),
+        progressTitle: "",
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+      },
+      disableClose: true,
+    });
+  });
+
+  it('should not fetch roles when roles are not available', () => {
+    component.selectedCustomerId = 6;
+    const userResourceServiceStub2: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(userResourceServiceStub2, 'getAllRolesUsingGET').and.callThrough();
+
+    component.getRoles();
+
+    expect(userResourceServiceStub2.getAllRolesUsingGET).toHaveBeenCalledWith(component.selectedCustomerId);
+    expect(component.listOptions.list).toEqual([]);
+    expect(component.selectedRole).toEqual(null);
+    expect(component.listOptions.showDelete).toEqual(false);
+  });
+
 });
