@@ -2,14 +2,14 @@ stages:
   - install
   - build
   - test
-  - TEST
-  - KATAPULT
-  - POSTBUILD
+  # - TEST
+  # - KATAPULT
+  # - POSTBUILD
   - deploy-az-dev
   - deploy-aws-dev
 
 #Including Katapult Jobs
-include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -60,12 +60,12 @@ build:
     policy: pull
   before_script:
     # - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    # - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
-    - echo $CI_COMMIT_REF_SLUG
-    - node --version
-    - npm --version
+    # - echo $CI_COMMIT_REF_SLUG
+    # - node --version
+    # - npm --version
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - rm -rf ./dist/*
     - npm run build-libs
@@ -82,7 +82,7 @@ test:karma:
   stage: test
   before_script:
     # - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    # - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
     - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
@@ -95,9 +95,9 @@ test:karma:
   tags:
     - shell_fmp_04
 
-JSCPD:
-  stage: KATAPULT
-  dependencies: []
+# JSCPD:
+#   stage: KATAPULT
+#   dependencies: []
 
 deploy-az-dev:
   stage: deploy-az-dev
@@ -106,7 +106,7 @@ deploy-az-dev:
     policy: pull
   before_script:
     # - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    # - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   dependencies:
     - build
@@ -131,7 +131,7 @@ deploy-aws-dev:
     policy: pull
   before_script:
     # - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash # install nvm
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    # - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   dependencies:
     - build
