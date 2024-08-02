@@ -2827,6 +2827,8 @@
     "SCORE":"Puntaje",
     "FILE_DATA":"Datos de archivo",
     "SAVE": "Guardar",
+    "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"No hay campañas activas disponibles para mostrar",
+    "NO_PAUSED_CAMPAIGNS_TO_DISPLAY":"No hay campañas en pausa disponibles para mostrar",
     "CANCEL": "Cancelar",
     "START":"Comenzar",
     "PAUSE":"Pausar",

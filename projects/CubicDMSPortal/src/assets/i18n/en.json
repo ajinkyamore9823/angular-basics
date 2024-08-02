@@ -2709,6 +2709,8 @@
     "FILE_DATA":"File Data",
     "SCORE":"Score",
     "SAVE": "Save",
+    "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"No Active campaigns available to display",
+    "NO_PAUSED_CAMPAIGNS_TO_DISPLAY":"No Paused campaigns available to display",
     "START":"Start",
     "PAUSE":"Pause",
     "CANCEL": "Cancel",
