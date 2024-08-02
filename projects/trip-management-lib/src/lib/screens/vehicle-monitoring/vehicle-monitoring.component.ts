@@ -48,10 +48,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ERROR = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ERROR';
   START_END_DATE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.START_END_DATE';
   DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
-  ALL_VEHICLES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ALL_VEHICLES';
-  ELECTRIC = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ELECTRIC';
-  DIESEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DIESEL';
-  HYBRID = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.HYBRID';
   FUEL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.FUEL';
   BATTERY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.BATTERY';
 
@@ -60,9 +56,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   resolutionArray = [];
   faultArray = [];
 
-  sortFilterArray = [this.ALL_VEHICLES, this.ELECTRIC, this.DIESEL, this.HYBRID];
-  activeSortBy = this.sortFilterArray[0];
-  sortedItems = [];
+  showFilter: boolean = false;
+  vehicleTypes = [];
+  fuelTypes = [];
+  vehicleBrands = [];
   filteredComponents = [
     { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K', status: 'critical', progress: 9 },
     { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K', status: 'bad', progress: 15 },
@@ -127,14 +124,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   columnView = ['Trip Name', 'Distance in Miles', 'Duration in Hrs', 'Avg Speed mph', 'Status', 'Start Time', 'End Time'];
   public displayedFaultColumns: string[] = ['device Name', 'device Type', 'station Level', 'status', 'shedule For'];
 
-  listOptions = {
-    sortKeys: ['vin', 'chassisNo'],
-    sortLabels: ['vin', 'chassisNo'],
-    list: [],
-    onSelectItem: this.onSelectItem.bind(this),
-    paginationEnabled: true
-  };
   vehicleList = [];
+  allVehicles = [];
+  totalVehicles; 
   activeSlide: string;
   editBtnColor = 'bg-dark';
   // selectedDevice: any;
@@ -151,6 +143,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   breadHeight = 0;
   map: Atlas.Map;
   vehicleMap: Atlas.Map;
+  VEHICLE_CURR_PAGE = 1;
+  VEHICLE_PAGES = 1;
   CURR_PAGE = 1;
   PAGES = 1;
   PER_PAGE = 10;
@@ -312,55 +306,85 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
-    this.sortedItems = this.vehicleList; // Show all vehicles initially
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
-      // this.changeDetectorRef.detectChanges();
       this.intercom.setPersist('selectedVIN', vin)
       this.activeSlide = this.STATUS;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
-      this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
-      this.breadHeight = this.intercom.getPersist('breadHeight');
+      // this.breadHeight = this.intercom.getPersist('breadHeight');
       const fleetId = params.get('fleetId');
 
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         if(data && data?.customerId){
         this.selectedCustomerId = data.customerId;
         this.refreshData();
-        this.getVehicles(vin, this.selectedCustomerId, fleetId);
+        this.getFilterVehicles();
+        this.getFiltersForSort();
         }
       });
 
     });
   }
 
-  public getVehicles(vin, customerId, fleetId?: string) {
-    this.vehicleResourceService.getVehicleUsingGET(undefined, customerId, fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
-      let vehicle = resp.filter(item => item.vin === vin)
-      this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+  // public getVehicles(vin, customerId, fleetId?: string) {
+  //   this.vehicleResourceService.getVehicleUsingGET(undefined, customerId, fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
+  //     let vehicle = resp.filter(item => item.vin === vin)
+  //     this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
+  //     this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+  //     // this.vehicleList = resp;
+  //     // console.log('vehicles', this.vehicleList);
+  //     // this.listOptions = {
+  //     //   ...this.listOptions,
+  //     //   list: resp
+  //     // }
+  //     // setTimeout(() => {
+  //     //   this.SearchTextVin = vin;
+  //     // }, 1000);
+
+  //     this.subscribeToVehicleLocation()
+
+  //     setTimeout(() => {
+  //       this.loadVehicleLocationMap();
+  //     }, 3000);
+  //   });
+  // }
+  
+  // vehicleChange(){
+  //   const vin = this.intercom.getPersist('selectedVIN');
+  //   this.getVehicles(vin, this.selectedCustomerId);
+  // }
+
+  getFilterVehicles(){
+    this.vehicleResourceService.getAllVehicleDetailsUsingGET(
+      this.selectedCustomerId,
+      this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
+      undefined, //fleetId
+      this.selectedFuelType ? this.selectedFuelType : undefined,
+      this.VEHICLE_CURR_PAGE - 1,
+      this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+      undefined, //size
+      undefined, //sort
+      this.selectedVehicleType ? this.selectedVehicleType : undefined ).subscribe((resp : any) => {
+      this.allVehicles = resp.content;
+      this.VEHICLE_PAGES = resp.totalPages;
+      this.totalVehicles = resp.totalElements;
+      this.selectedVehicle = this.allVehicles[0];
       this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-      this.vehicleList = resp;
-      console.log('vehicles', this.vehicleList);
-      this.listOptions = {
-        ...this.listOptions,
-        list: resp
-      }
-      setTimeout(() => {
-        this.SearchTextVin = vin;
-      }, 1000);
-
+      this.onSelectItem(this.selectedVehicle);
       this.subscribeToVehicleLocation()
-
-      setTimeout(() => {
-        this.loadVehicleLocationMap();
-      }, 3000);
     });
   }
-  
-  vehicleChange(){
-    const vin = this.intercom.getPersist('selectedVIN');
-    this.getVehicles(vin, this.selectedCustomerId);
+
+  afterVehicleSearch(searchText: string) {
+    this.SearchTextVin = searchText; 
+    this.VEHICLE_CURR_PAGE = 1;
+    this.getFilterVehicles();
+  }
+
+  afterPageSelectedSidebar(page:any){
+    this.VEHICLE_CURR_PAGE = page;
+    this.getFilterVehicles();
   }
 
   faluts() {
@@ -706,7 +730,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.afterTabSelected(this.TRIPS);
         }
       });
-
+      this.intercom.setPersist('selectedVehicle', event)
     }
   }
 
@@ -1735,15 +1759,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
   }
 
-
-  showFilter: boolean = false;
-  vehicleTypes: string[] = ['Car', 'Truck', 'Motorcycle'];
-  fuelTypes: string[] = ['Petrol', 'Diesel', 'Electric'];
-  vehicleBrands: string[] = ['Toyota', 'Ford', 'Honda'];
-
-  // filterClickHandle(e) {
-  //   this.activeSortBy = e;
-  // }
+  getFiltersForSort() {
+    this.vehicleResourceService.getFilteredDropdownDataUsingGET(this.selectedCustomerId).subscribe((resp:any) => {
+      this.vehicleTypes = resp.vehicleTypes;
+      this.vehicleBrands = resp.brands;
+      this.fuelTypes = resp.fuelTypes;
+    });
+  }
 
   toggleFilter() {
     this.showFilter = !this.showFilter;
@@ -1774,14 +1796,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onApplyClick() {
-
+    // console.log( "filters values ",this.selectedVehicleType , this.selectedFuelType , this.selectedVehicleBrands);
+    this.getFilterVehicles();
+    this.showFilter = !this.showFilter;
   }
 
   onDownloadClick(){
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
-        vehicleCount : this.vehicleList.length
+        vehicleCount : this.totalVehicles
       },
       backdropClass: "blur-background"
     });

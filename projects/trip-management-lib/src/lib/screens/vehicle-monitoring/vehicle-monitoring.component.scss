@@ -1772,6 +1772,30 @@ button>span {
   // background-color: #202B37;
   max-height: 100%;
 
+  .vehicle-search {
+    display: flex;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    padding: 10px 12px;
+    align-items: center;
+    height: 50px;
+    margin: 16px 16px 8px 16px;
+
+    .search-icon {
+      height: 16px;
+      width: 16px;
+      margin-top: 7px;
+    }
+  
+    .search-input {
+      background: var(--input-background);
+      outline: none;
+      border: none;
+      color: var(--input-text-color);
+      width: 100%;
+      font-size: 16px;
+    }
+
   .list-search-div {
     padding: 16px 16px 8px 16px;
     display: inline-block;
@@ -1779,6 +1803,7 @@ button>span {
     font-size: 16px;
   }
 
+}
   .card-text-heading {
     font-size: 13px;
     line-height: 16px;
@@ -1951,8 +1976,16 @@ button>span {
   display: flex;
   flex-direction: column;
   padding: 0px 16px;
-  max-height: 70vh;
+  max-height: 65vh; 
   overflow-x: auto;
+}
+
+.center-align {
+  justify-content: center !important;
+}
+
+.m-10 {
+  margin: 10px 0px 0px 4px;
 }
 
 .vehicle-card {
@@ -1987,10 +2020,6 @@ button>span {
   .mat-divider {
     border-color: white;
   }
-}
-
-.line-ht {
-  line-height: 45px;
 }
 
 .wd {
