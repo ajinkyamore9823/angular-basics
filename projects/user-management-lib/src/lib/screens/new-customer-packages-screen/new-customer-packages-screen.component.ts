@@ -260,6 +260,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
               description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
@@ -318,6 +319,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;
@@ -421,6 +423,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       let fileUrl = x.fileStorageUrl;
@@ -475,6 +478,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
                 data: {
                   title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
                   description: translatedMessage,
+                  type:TOASTER_TYPES.SUCCESS
                 }
               });
               successPopUp.afterClosed().subscribe(() => {
@@ -487,6 +491,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
               data: {
                 title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_SAVE_DATA',
                 description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_SAVE`,
+                type:TOASTER_TYPES.ERROR
               }
             });
             failPopup.afterClosed().subscribe(() => {
@@ -504,6 +509,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             data: {
               title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_TO_UPLOAD_FILE',
               description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_UPLOAD`,
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {

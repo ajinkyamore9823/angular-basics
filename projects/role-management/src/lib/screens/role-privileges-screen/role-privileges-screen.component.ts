@@ -147,7 +147,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
             data: {
               title: "ROLE_MANAGEMENT.DASHBOARD.NO_ROLES",
               description: "ROLE_MANAGEMENT.DASHBOARD.NO_ROLES_ASSOCIATED",
-              type: "WARNING",
+              type:TOASTER_TYPES.WARNING
             },
           });
         }
@@ -165,7 +165,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
             data: {
               title: title,
               description: desc,
-              type: "ERROR",
+              type:TOASTER_TYPES.ERROR
             },
           });
 
@@ -252,6 +252,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true,
     });
@@ -267,6 +268,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
                 showLoading: false,
                 showCompleted: false,
                 showConfirm: false,
+                type:TOASTER_TYPES.SUCCESS
               },
               disableClose: true,
             });
@@ -294,6 +296,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
                 showLoading: false,
                 showCompleted: false,
                 showConfirm: false,
+                type:TOASTER_TYPES.ERROR
               },
               disableClose: true,
             });

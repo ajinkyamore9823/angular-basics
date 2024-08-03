@@ -210,7 +210,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

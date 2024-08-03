@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { GetProgramDTO, PageOfGetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { LocalStorageService, PopupComponent } from 'common-lib';
+import { LocalStorageService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 
 @Component({
   selector: 'lib-view-all',
@@ -72,6 +72,7 @@ export class ViewAllComponent implements OnInit {
         title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.LOADING',
         description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.VIEW_PROGRAMS.WAIT_WHILE_PROGRAM_FETCHED',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       },
     });
     const userId = this.loggedUser ? this.loggedUser.id : null;
