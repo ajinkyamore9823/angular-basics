@@ -81,6 +81,148 @@ describe('VehicleComponentListComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should fetch component data successfully', () => {
+    const mockResponse = {
+      componentDetailsDTO: [
+        { componentName: 'Brake Pad', status: 'active', remainingLifePercentage: 50, remainingMiles: 3000, version: 'v1', vin: '1N4AL11D96C260042' },
+        { componentName: 'Oil Filter', status: 'inactive', remainingLifePercentage: 30, remainingMiles: 1500, version: 'v2', vin: '1N4AL11D96C260042' }
+      ]
+    };
+
+    spyOn(vehicleResourceService, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(of(mockResponse));
+    component.fetchComponentData();
+
+    expect(vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledWith('test-customer-id', 8, undefined, undefined, undefined);
+    expect(component.components).toEqual([
+      { name: 'Brake Pad', status: 'active', remainingLife: 50, remainingMiles: 3000, version: 'v1', vin: '1N4AL11D96C260042' },
+      { name: 'Oil Filter', status: 'inactive', remainingLife: 30, remainingMiles: 1500, version: 'v2', vin: '1N4AL11D96C260042' }
+    ]);
+    expect(component.filteredComponents).toEqual(component.components);
+    expect(component.vin).toBe('1N4AL11D96C260042');
+  });
+
+  it('should handle error when fetching component data', () => {
+    const consoleErrorSpy = spyOn(console, 'error');
+    spyOn(vehicleResourceService, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(throwError('Error fetching vehicle components'));
+    component.fetchComponentData();
+
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error fetching vehicle components:', 'Error fetching vehicle components');
+    expect(component.components).toEqual([]);
+    expect(component.filteredComponents).toEqual([]);
+  });
+
+  it('should sort components alphabetically when ALPHABETICAL_ORDER is active', () => {
+    component.activeSortBy = component.ALPHABETICAL_ORDER;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+    ]);
+  });
+
+  it('should sort components by remaining life low to high when RUL_LOW is active', () => {
+    component.activeSortBy = component.RUL_LOW;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+    ]);
+  });
+
+  it('should sort components by remaining life high to low when RUL_HIGH is active', () => {
+    component.activeSortBy = component.RUL_HIGH;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+    ]);
+  });
+
+  it('should sort components by version low to high when VERSION_LOW is active', () => {
+    component.activeSortBy = component.VERSION_LOW;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+    ]);
+  });
+
+  it('should sort components by version high to low when VERSION_HIGH is active', () => {
+    component.activeSortBy = component.VERSION_HIGH;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+    ]);
+  });
+
+  it('should default to alphabetical sort if no valid sort option is active', () => {
+    component.activeSortBy = null;
+    component.sortData();
+
+    expect(component.filteredComponents).toEqual([
+      { name: 'Air Filter', remainingLife: 70, version: 'v3' },
+      { name: 'Brake Pad', remainingLife: 50, version: 'v2' },
+      { name: 'Oil Filter', remainingLife: 30, version: 'v1' },
+    ]);
+  });
+
+  it('should set activeSortBy, call sortData, and set isResetActiveForActive to true', () => {
+    const filterOption = component.ALPHABETICAL_ORDER;
+    component.activeSortBy = null;
+    component.isResetActiveForActive = false;
+
+    spyOn(component, 'sortData').and.callThrough();
+
+    component.filterClickHandle(filterOption);
+
+    expect(component.activeSortBy).toBe(filterOption);
+    expect(component.sortData).toHaveBeenCalled();
+    expect(component.isResetActiveForActive).toBeTruthy();
+  });
+
+  it('should reset filter when type is "active"', () => {
+    component.activeSortBy = 'someSortOption';
+    component.isResetActiveForActive = true;
+    component.activeFilterStatus = 'someStatus';
+    component.components = [
+      { componentName: 'Part A' },
+      { componentName: 'Part B' }
+    ];
+    component.filteredComponents = [...component.components];
+    component.resetFilter('active');
+
+    expect(component.activeSortBy).toBeNull();
+    expect(component.isResetActiveForActive).toBeFalsy();
+    expect(component.filteredComponents).toEqual(component.components);
+    expect(component.activeFilterStatus).toBeNull();
+  });
+
+  it('should reset filter and call sortData when type is "status"', () => {
+    spyOn(component, 'sortData');
+
+    component.activeFilterStatus = 'someStatus';
+    component.components = [
+      { componentName: 'Part A' },
+      { componentName: 'Part B' }
+    ];
+    component.filteredComponents = [...component.components];
+    component.resetFilter('status');
+
+    expect(component.activeFilterStatus).toBeNull();
+    expect(component.filteredComponents).toEqual(component.components);
+    expect(component.sortData).toHaveBeenCalled();
+  });
 
   it('should call resetFilter when activeFilterStatus is equal to the provided status', () => {
     spyOn(component, 'resetFilter');
