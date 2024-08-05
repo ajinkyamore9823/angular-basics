@@ -1,11 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MultiSelectTableComponent } from './multi-select-table.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('MultiSelectTableComponent', () => {
   let component: MultiSelectTableComponent;
   let fixture: ComponentFixture<MultiSelectTableComponent>;
+  let translateService: TranslateService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -17,6 +18,7 @@ describe('MultiSelectTableComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MultiSelectTableComponent);
+    translateService = TestBed.inject(TranslateService);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -313,7 +315,6 @@ describe('MultiSelectTableComponent', () => {
 
     expect(result).toBe('None');
   });
-
   it('should construct the title string correctly', () => {
     const sampleRow = {
       logicalDeviceId: '1234',
@@ -324,9 +325,25 @@ describe('MultiSelectTableComponent', () => {
       },
     };
 
+    // Mock the TranslateService instant method
+    spyOn(translateService, 'instant').and.callFake((key: string) => {
+      const translations = {
+        'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOGICAL_DEVICE_ID': 'Logical DeviceId',
+        'COMMON.FACILITY_NAME': 'Facility Name',
+        'COMMON.BUS_ID': 'Bus Id',
+        'COMMON.DEVICE_POSITION': 'Device Position'
+      };
+      return translations[key] || key;
+    });
+
     const result = component.getTitle(sampleRow);
 
-    const expectedTitle = `Logical DeviceId: 1234\r\nFacility Name: Facility A\r\nBus Id: BUS-1\r\nDevice Position: Position 123`;
+    const expectedTitle = `
+      Logical DeviceId : 1234\r\n
+      Facility Name : Facility A\r\n
+      Bus Id : BUS-1\r\n
+      Device Position : Position 123
+    `;
     expect(result).toBe(expectedTitle);
   });
 
