@@ -1732,7 +1732,8 @@
         "YOU_ARE_ABOUT": "You are about to download the Component RUL list for",
         "FORMAT": "Format: Excel",
         "CANCEL_BUTTON": "CANCEL",
-        "DOWNLOAD_BUTTON": "DOWNLOAD"
+        "DOWNLOAD_BUTTON": "DOWNLOAD",
+        "MILES_REMAINING": "Miles Remaining"
       }
     },
     "VEHICLE_GEOFENCE": {

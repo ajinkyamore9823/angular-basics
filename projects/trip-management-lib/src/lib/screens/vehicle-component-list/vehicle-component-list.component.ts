@@ -2,6 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { VehicleComponentStatusDTO, VehicleResourceService } from 'api-lib';
+import { Subscription } from 'rxjs';
+import { IntercomService } from 'common-lib';
+
 
 @Component({
   selector: 'lib-vehicle-component-list',
@@ -19,6 +23,8 @@ export class VehicleComponentListComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private router: Router,
+    public vehicleResourceService: VehicleResourceService,
+    private intercom: IntercomService
   ) { }
 
   mainContentOptions = {
@@ -27,32 +33,77 @@ export class VehicleComponentListComponent implements OnInit {
   sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW, this.VERSION_HIGH];
   activeSortBy: string | null = null;
   isResetActiveForActive = false;
-  components = [
-    { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K Miles Remaining', status: 'critical', progress: 9, isGraphAvailable: false },
-    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K Miles Remaining', status: 'bad', progress: 15, isGraphAvailable: false  },
-    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'bad', progress: 19, isGraphAvailable: false  },
-    { name: 'Engine Oil', version: 'V3.0', remaining: '120K - 140K Miles Remaining', status: 'bad', progress: 19, isGraphAvailable: true  },
-    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K Miles Remaining', status: 'bad', progress: 20, isGraphAvailable: false  },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K Miles Remaining', status: 'ok', progress: 40, isGraphAvailable: false  },
-    { name: 'High Voltage Battery', version: 'V3.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55, isGraphAvailable: true  },
-    { name: 'Traction (EV) Batteries', version: 'V2.0', remaining: '85K - 100K Miles Remaining', status: 'ok', progress: 55, isGraphAvailable: false  },
-    { name: 'Ignition Switch', version: 'V1.0', remaining: '120K - 140K Miles Remaining', status: 'ok', progress: 55, isGraphAvailable: false  },
-    { name: 'On Board Charger', version: 'V2.0', remaining: '120K - 140K Miles Remaining', status: 'good', progress: 70, isGraphAvailable: false  },
-    { name: 'E-Power Train', version: 'V1.0', remaining: 'Life Time', status: 'good', progress: 80, isGraphAvailable: false  },
-    { name: 'Power Inverter', version: 'V1.0', remaining: '100K - 110K Miles Remaining', status: 'good', progress: 80, isGraphAvailable: false  },
-    { name: 'Electric Motor', version: 'V1.0', remaining: '250K - 270K Miles Remaining', status: 'good', progress: 85, isGraphAvailable: false  },
-    { name: 'Electric Power Steering', version: 'V1.0', remaining: '270K - 290K Miles Remaining', status: 'good', progress: 90, isGraphAvailable: true  },
-    { name: 'Transmission Control Module (TCM)', version: 'V2.0', remaining: 'Life Time', status: 'good', progress: 85, isGraphAvailable: false  },
-    { name: 'Thermal System', version: 'V1.0', remaining: '90K - 100K Miles Remaining', status: 'good', progress: 90, isGraphAvailable: false  },
-    { name: 'DC Converter', version: 'V1.0', remaining: '270K - 290K Miles Remaining', status: 'good', progress: 90, isGraphAvailable: false  }
-  ]
+  vin: string | null = null;
+  components = [];
 
-  filteredComponents = [...this.components];
+  filteredComponents = [];
   activeFilterStatus: string | null = null;
 
+  selectedCustomerSubscription: Subscription;
+  selectedCustomerId;
+  selectedVehicle: any = {};
+
+  ngOnDestroy(): void {
+    this.selectedCustomerSubscription.unsubscribe();
+  }
 
   ngOnInit(): void {
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      this.selectedCustomerId = data.customerId
+      this.fetchComponentData();
+    });
+    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
   }
+
+  // fetchComponentData() {
+  //   let vehicleId = this.selectedVehicle.vehicleId;
+  //   this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, 8, undefined, undefined, undefined)
+  //     .subscribe(
+  //       (response: VehicleComponentStatusDTO) => {
+  //         this.components = response.componentDetailsDTO || [];
+  //         this.filteredComponents = [...this.components];
+  //         if (this.components.length > 0) {
+  //           this.vin = this.components[0].vin;
+  //         }
+  //       },
+  //       (error) => {
+  //         console.error('Error fetching vehicle components:', error);
+  //       }
+  //     );
+  // }
+
+
+  fetchComponentData() {
+    let vehicleId = this.selectedVehicle.vehicleId;
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, 8, undefined, undefined, undefined)
+      .subscribe(
+        (response: VehicleComponentStatusDTO) => {
+          const vehicleComponentResponse = {
+            components: response.componentDetailsDTO ? response.componentDetailsDTO.map(component => ({
+              name: component.componentName || '',
+              status: component.status || 'Unknown',
+              remainingLife: component.remainingLifePercentage || 0,
+              remainingMiles: component.remainingMiles || 0,
+              version: component.version || 0,
+              vin: component.vin || ''
+            })) : []
+          };
+
+          this.components = vehicleComponentResponse.components;
+          this.filteredComponents = [...this.components];
+
+          if (this.components.length > 0) {
+            this.vin = this.components[0].vin;
+          }
+        },
+        (error) => {
+          console.error('Error fetching vehicle components:', error);
+          this.components = [];
+          this.filteredComponents = [];
+        }
+      );
+  }
+
 
   sortData() {
     let arrayToSort = this.filteredComponents;
@@ -62,10 +113,10 @@ export class VehicleComponentListComponent implements OnInit {
         arrayToSort.sort((a, b) => a.name.localeCompare(b.name));
         break;
       case this.RUL_LOW:
-        arrayToSort.sort((a, b) => a.progress - b.progress);
+        arrayToSort.sort((a, b) => a.remainingLife - b.remainingLife);
         break;
       case this.RUL_HIGH:
-        arrayToSort.sort((a, b) => b.progress - a.progress);
+        arrayToSort.sort((a, b) => b.remainingLife - a.remainingLife);
         break;
       case this.VERSION_LOW:
         arrayToSort.sort((a, b) => a.version.localeCompare(b.version));
@@ -100,23 +151,22 @@ export class VehicleComponentListComponent implements OnInit {
     }
   }
 
-
   filterByStatus(status: string): void {
     if (this.activeFilterStatus === status) {
       this.resetFilter('status');
     } else {
       this.activeFilterStatus = status;
-      this.filteredComponents = this.components.filter(component => component.status === status);
-      this.sortData(); // Sort the filtered components
+      this.filteredComponents = this.components.filter(component => component.status.toLowerCase() === status.toLowerCase());
+      this.sortData();
     }
   }
 
   onDownloadClick() {
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
-        action : 'compList',
-        msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
-        vinId : '1N4AL11D96C260042'
+        action: 'compList',
+        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
+        vinId: '1N4AL11D96C260042'
       },
       backdropClass: "blur-background"
     });
