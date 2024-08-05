@@ -2,7 +2,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { async, ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 
 import { ForgotPasswordComponent } from './forgot-password.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DebugElement } from '@angular/core';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { BrowserModule, By } from '@angular/platform-browser';
@@ -116,7 +116,7 @@ describe('ForgotPasswordComponent', () => {
     authService = TestBed.inject(AuthenticationService);
     router = TestBed.inject(Router);
 
-    component.passwordFormGroup = new FormGroup({
+    component.passwordFormGroup = new UntypedFormGroup({
       password: new FormBuilder().control('')
   });
   fixture.detectChanges();
