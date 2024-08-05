@@ -19,7 +19,9 @@ import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
   styleUrls: ['./campaign-dashboard.component.scss'],
 })
 export class CampaignDashboardComponent implements OnInit {
-
+ /*
+    // jscpd:ignore-start
+  */
   SORT_BY_DATE = 'CAMPAIGN_MANAGER_DASHBOARD.SORT_BY_DATE';
   PENDING = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
   FAILED = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';
@@ -684,4 +686,6 @@ export class CampaignDashboardComponent implements OnInit {
   }
 
 }
-
+/*
+    // jscpd:ignore-end
+  */

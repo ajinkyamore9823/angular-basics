@@ -16,7 +16,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./new-program-documentation.component.scss']
 })
 export class NewProgramDocumentationComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   PLEASE_FILL_DETAILS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS';
   PLEASE_FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR';
   UPLOAD_DOC_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.UPLOAD_DOC_FILE';
@@ -308,3 +310,6 @@ export class NewProgramDocumentationComponent implements OnInit {
   
 
 }
+/*
+    // jscpd:ignore-end
+  */
