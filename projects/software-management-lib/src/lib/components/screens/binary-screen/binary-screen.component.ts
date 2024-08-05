@@ -19,9 +19,6 @@ const moment = moment_;
 @Component({
   selector: 'lib-binary-screen',
   templateUrl: './binary-screen.component.html',
-  /*
-    // jscpd:ignore-start
-  */
   styleUrls: ['./binary-screen.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -63,9 +60,7 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
   ENTER_ESTIMATE_TIME_FORM = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.ENTER_ESTIMATE_TIME_FORM';
   PACKAGE_COMPONENTS = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PACKAGE_COMPONENTS';
   UPLOAD_FILE = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.UPLOAD_FILE';
-   /*
-    // jscpd:ignore-end
-  */
+
   @ViewChild('child') child: any;
   @ViewChild('forBtnValue') forBtnValue: any;
   selectedCustomerSubscription: Subscription;
@@ -83,10 +78,7 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     public menuService: MenuService,
     private translateService: TranslateService
     ) { }
-
- /*
-    // jscpd:ignore-start
-  */
+    
   @ViewChildren('innerTables') innerTables: any;
   @Input() dataSource: any;
   @Input() innerDataSource: any;
@@ -94,13 +86,6 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
   @Output() contentOptionValue: EventEmitter<any> = new EventEmitter();
   @Input() versionNumber: any;
 
-  /*
-    // jscpd:ignore-end
-  */
-
-     /*
-    // jscpd:ignore-start
-  */
   innerDisplayedColumns = ['Component File Name', 'Version No'];
 
   @Input() displayedColumns = ['SOFTWARE MANIFEST FILE', 'VERSION NUMBER', 'COMPONENT COUNT'];
@@ -128,9 +113,7 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     deviceType: '',
     activationDate: null
   };
-   /*
-    // jscpd:ignore-end
-  */
+   
 
   contentOptions = {
     createBtn: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.CREATE',
@@ -166,9 +149,6 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
     }
   ]
 
-  /*
-    // jscpd:ignore-start
-  */
   toggleRow(element: any) {
     this.expandedElement = this.expandedElement === element ? null : element;
     const filteredData = this.fileData.filter((x: any) => {
@@ -235,12 +215,7 @@ handleDateSelection(selectedDate: Date) {
   //   // this.contentOptions.isDisabled = this.isDisabled;
   //   this.contentOptionValue.emit({ ...this.contentOptions });
   // }
-  /*
-    // jscpd:ignore-end
-  */
-/*
-    // jscpd:ignore-start
-  */
+  
   ngOnChanges() {
     if (this.formData) {
       console.log('formdata changed', this.formData);
@@ -276,9 +251,7 @@ handleDateSelection(selectedDate: Date) {
 
     this.showC = false;
   }
-  /*
-      // jscpd:ignore-end
-  */
+ 
 
   // hasAuthority(authority: string): boolean {
   //   const authorities = this.menuService.getClickedMenuItemAuthorities();
@@ -292,9 +265,6 @@ handleDateSelection(selectedDate: Date) {
     });
   }
 
-    /*
-      // jscpd:ignore-start
-  */ 
   getAllBinaryFiles() {
     this.binaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
       this.binaryFileOptions = resp;
@@ -314,9 +284,6 @@ handleDateSelection(selectedDate: Date) {
       }
     });
   }
-  /*
-      // jscpd:ignore-end
-  */
 
   createPackage() {
     console.log('clicked');
