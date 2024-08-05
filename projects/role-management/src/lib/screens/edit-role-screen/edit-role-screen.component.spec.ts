@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { AccountResourceService, AuthorityGroupDTO, RoleGroupAuthoritiesDTO } from 'api-lib';
+import { AccountResourceService} from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
@@ -19,28 +19,63 @@ describe('EditRoleScreenComponent', () => {
   let formBuilder: FormBuilder;
   let intercomService: jasmine.SpyObj<IntercomService>;
   let routerSpy: jasmine.SpyObj<Router>;
-  // let accountServiceSpy: jasmine.SpyObj<AccountResourceService>;
   let httpTestingController: HttpTestingController;
+  const mockAuthorityGroups = {
+    "authorityGroups" : [ {
+      "authorityGroupId" : 1,
+      "name" : "role-management",
+      "description" : "Role management priviledges",
+      "authorities" : [ {
+        "authorityId" : 5001,
+        "authorityName" : "roles:create-role",
+        "description" : "Create new role with priviledges mapping"
+      } ]
+    } ]
+  };
+  const mockRoleAuthorityGroups = {
+    "roleId": 387,
+    "name": "17-07",
+    "description": "17-07",
+    "authorities": [{
+      "authorityGroupId": 1,
+      "name": "role-management",
+      "description": "Role management priviledges",
+      "totalAuthorityCount": 4,
+      "totalEnabledAuthorityCount": 4,
+      "authorities": [{
+        "authorityId": 5001,
+        "authorityName": "roles:create-role",
+        "description": "Create new role with priviledges mapping",
+        "enabled": true
+      }]
+    }]
+  };
+  let mockSelectedRole = { description: null,displayname: 'Admin', id: 1, name: 'Admin' };
 
   beforeEach(() => {
-    const intercomSpy = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist','getPersist','getISub','setSelectedModule']);
-    // const accountSpy = jasmine.createSpyObj('AccountResourceService', ['updateRoleUsingPUT','getAuthorityGroupsUsingGET']);
     const router = jasmine.createSpyObj('Router', ['navigateByUrl']);
 
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(mockSelectedRole) })
+    })
     const matDialogStub = () => ({
-      open: (rolesSelectionPopupComponent, object) => ({
-        afterClosed: () => ({ subscribe: f => ({}) })
-      })
+      open: (popupComponent, object) => dialogRef()
     });
+
+    // const matDialogStub = () => ({
+    //   open: (rolesSelectionPopupComponent, object) => ({
+    //     afterClosed: () => ({ subscribe: f => ({}) })
+    //   })
+    // });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const accountResourceServiceStub = () => ({
       updateRoleUsingPUT: newRole => ({ subscribe: f => ({}) }),
-      getAuthorityGroupsUsingGET: () => ({ subscribe: f => ({}) })
+      getAuthorityGroupsUsingGET: () => ({ subscribe: (callback) => callback(mockAuthorityGroups) })
     });
     const userResourceServiceStub = () => ({
       getAllRolesUsingGET: () => ({ subscribe: f => f({}) }),
       getDashboardNameUsingGET: () => ({ subscribe: f => f({}) }),
-      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
+      authorityGroupsByRoleUsingGET:  (roleName) => ({ subscribe: (callback)=> callback(mockRoleAuthorityGroups)})
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
@@ -90,6 +125,33 @@ describe('EditRoleScreenComponent', () => {
 
   afterEach(() => {
     httpTestingController.verify();
+  });
+
+  it('should fetch roles and update the component when roles are available', () => {
+    component.selectedRole = { description: null,displayName: 'Admin', id: 1, name: 'Admin' };
+    const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+      IntercomService
+    );
+    const accountService: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
+    );
+    const userService: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
+    spyOn(accountService, 'getAuthorityGroupsUsingGET').and.callThrough();
+    spyOn(userService, 'authorityGroupsByRoleUsingGET').and.callThrough();
+    spyOn(component, 'processOnData').and.callThrough();
+    spyOn(component, 'merge').and.callThrough();
+
+    component.ngOnInit();
+
+    expect(accountService.getAuthorityGroupsUsingGET).toHaveBeenCalled();
+    expect(component.allRolesPrivilages).toEqual(mockAuthorityGroups);
+    expect(component.rolesPrivilages).toEqual(component.allRolesPrivilages);
+    expect(intercomServiceStub.setSelectedModule).toHaveBeenCalledWith('role-mgmt');
+    expect(component.processOnData).toHaveBeenCalledWith(mockAuthorityGroups["authorityGroups"]);
+    expect(userService.authorityGroupsByRoleUsingGET).toHaveBeenCalledWith(component.selectedRole.name);
   });
 
    it('should mark all controls as touched and return false if form is invalid', () => {

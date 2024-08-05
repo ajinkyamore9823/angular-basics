@@ -7,84 +7,76 @@ import { AccountResourceService } from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription, of, throwError } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { HttpResponse } from '@angular/common/http';
-import { id } from '@swimlane/ngx-datatable';
+import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
   let fixture: ComponentFixture<NewRoleScreenComponent>;
-  let router : Router;
-  let userService: UserResourceService;
-  const mockDashboardList = [{ name: 'Dashboard 1' }, { name: 'Dashboard 2' }];
   let formBuilder: FormBuilder;
-  let httpTestingController: HttpTestingController;
+  const rolesMock = [
+    { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+    { description: null, displayName: 'User', id: 2, name: 'User' }
+  ];
+  const DashboardMock = [ {
+    "id" : 19,
+    "menuName" : "Fleet Dashboard"
+  }, {
+    "id" : 34,
+    "menuName" : "Campaign Dashboard"
+  } ];
+  const mockAuthorityGroups = {
+    "authorityGroups" : [ {
+      "authorityGroupId" : 1,
+      "name" : "role-management",
+      "description" : "Role management priviledges",
+      "authorities" : [ {
+        "authorityId" : 5001,
+        "authorityName" : "roles:create-role",
+        "description" : "Create new role with priviledges mapping"
+      } ]
+    } ]
+  };
+  const mockCreateRoleData = {
+    "id" : 387,
+    "name" : "17-07",
+    "displayName" : null,
+    "description" : "17-07",
+    "createdBy" : "admin",
+    "createdOn" : "2024-07-17T09:43:05.161+0000",
+    "updatedBy" : "admin",
+    "updatedOn" : "2024-07-31T13:16:27.496+0000"
+  };
+  const mockRoleAuthorityGroups = {
+    "roleId": 387,
+    "name": "17-07",
+    "description": "17-07",
+    "authorities": [{
+      "authorityGroupId": 1,
+      "name": "role-management",
+      "description": "Role management priviledges",
+      "totalAuthorityCount": 4,
+      "totalEnabledAuthorityCount": 4,
+      "authorities": [{
+        "authorityId": 5001,
+        "authorityName": "roles:create-role",
+        "description": "Create new role with priviledges mapping",
+        "enabled": true
+      }]
+    }]
+  };
+  let mockSelectedRole = { description: null,displayName: 'User', id: 2, name: 'User' };
 
   beforeEach(() => {
-    // const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
-    // userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
-    const rolesMock = [
-      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
-      { description: null, displayName: 'User', id: 2, name: 'User' }
-    ];
-    const DashboardMock = [ {
-      "id" : 19,
-      "menuName" : "Fleet Dashboard"
-    }, {
-      "id" : 34,
-      "menuName" : "Campaign Dashboard"
-    } ];
-    const mockAuthorityGroups = {
-      "authorityGroups" : [ {
-        "authorityGroupId" : 1,
-        "name" : "role-management",
-        "description" : "Role management priviledges",
-        "authorities" : [ {
-          "authorityId" : 5001,
-          "authorityName" : "roles:create-role",
-          "description" : "Create new role with priviledges mapping"
-        } ]
-      } ]
-    };
-    const mockCreateRoleData = {
-      "id" : 387,
-      "name" : "17-07",
-      "displayName" : null,
-      "description" : "17-07",
-      "createdBy" : "admin",
-      "createdOn" : "2024-07-17T09:43:05.161+0000",
-      "updatedBy" : "admin",
-      "updatedOn" : "2024-07-31T13:16:27.496+0000"
-    };
-    const mockRoleAuthorityGroups = {
-      "roleId": 387,
-      "name": "17-07",
-      "description": "17-07",
-      "authorities": [{
-        "authorityGroupId": 1,
-        "name": "role-management",
-        "description": "Role management priviledges",
-        "totalAuthorityCount": 4,
-        "totalEnabledAuthorityCount": 4,
-        "authorities": [{
-          "authorityId": 5001,
-          "authorityName": "roles:create-role",
-          "description": "Create new role with priviledges mapping",
-          "enabled": true
-        }]
-      }]
-    };
 
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(mockSelectedRole) })
+    })
     const matDialogStub = () => ({
-      open: (rolesSelectionPopupComponent, object) => ({
-        // afterClosed: () => ({ subscribe: f => ({}) }),
-        afterClosed: () => ({ subscribe: (callback) => callback(rolesMock[1]) })
-      })
+      open: (popupComponent, object) => dialogRef()
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const accountResourceServiceStub = () => ({
@@ -93,12 +85,9 @@ describe('NewRoleScreenComponent', () => {
       getAuthorityGroupsUsingGET: () => ({ subscribe: (callback) => callback(mockAuthorityGroups) })
     });
     const userResourceServiceStub = () => ({
-      // getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
       getAllRolesUsingGET:(customerId) => ({ subscribe: (callback) => callback(rolesMock) }),
-      // getDashboardNameUsingGET: () => ({ subscribe: f => ({}) }),
       getDashboardNameUsingGET:() => ({ subscribe: (callback) => callback(DashboardMock) }),
-      // authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
-      authorityGroupsByRoleUsingGET:  name => ({ subscribe: (callback)=> (mockRoleAuthorityGroups)})
+      authorityGroupsByRoleUsingGET:  name => ({ subscribe: (callback)=> callback(mockRoleAuthorityGroups)}),
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
@@ -135,8 +124,6 @@ describe('NewRoleScreenComponent', () => {
       selectedDashboardForm: [null, Validators.required],
       selectedRoleInput: [null]
     });
-    httpTestingController = TestBed.inject(HttpTestingController);
-    // userService = TestBed.inject(UserResourceService);
   });
 
 
@@ -147,28 +134,21 @@ describe('NewRoleScreenComponent', () => {
 
   // start
 
-  // it('should update privilegesOptions based on the service response', () => {
-  //   const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-  //   spyOn(dialog, 'open').and.callThrough();
-  //   const userService:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
-  //   spyOn(userService, 'authorityGroupsByRoleUsingGET').and.callThrough();
+  it('should open the dialog with correct configuration', () => {
+    const dialog: MatDialog = fixture.debugElement.injector.get(
+      MatDialog
+    );
+    spyOn(dialog, 'open').and.callThrough();
+    const userService: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(userService, 'authorityGroupsByRoleUsingGET').and.callThrough();
 
-  //   component.onRolesClicked();
+    component.onRolesClicked(); 
 
-  //   expect(userService.authorityGroupsByRoleUsingGET).toHaveBeenCalledWith('User');
-
-  //   const expectedPrivilegesOptions = {
-  //     ...component.privilegesOptions,
-  //     "role-management": [{
-  //       "authorityId": 5001,
-  //       "authorityName": "roles:create-role",
-  //       "description": "Create new role with priviledges mapping",
-  //       "enabled": true
-  //     }],
-  //   };
-  //   console.log("component.privilegesOptions : "+ JSON.stringify(component.privilegesOptions));
-  //   expect(component.privilegesOptions).toEqual(expectedPrivilegesOptions);
-  // });
+    expect(userService.authorityGroupsByRoleUsingGET).toHaveBeenCalledWith(mockSelectedRole.name);
+    expect(dialog.open).toHaveBeenCalled();
+  });
 
   it('should open the dialog and update selectedRole and form value on dialog close', () => {
     const mockSelectedRole = { description: null, displayName: 'User', id: 2, name: 'User' };
