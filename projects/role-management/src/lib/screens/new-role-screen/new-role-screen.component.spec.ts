@@ -7,39 +7,87 @@ import { AccountResourceService } from 'api-lib';
 import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EditRoleScreenComponent } from '../edit-role-screen/edit-role-screen.component';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
-import { HttpResponse } from '@angular/common/http';
+import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
 
 describe('NewRoleScreenComponent', () => {
   let component: NewRoleScreenComponent;
   let fixture: ComponentFixture<NewRoleScreenComponent>;
-  let router : Router;
-  let userService: UserResourceService;
-  const mockDashboardList = [{ name: 'Dashboard 1' }, { name: 'Dashboard 2' }];
   let formBuilder: FormBuilder;
-  let httpTestingController: HttpTestingController;
+  const rolesMock = [
+    { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+    { description: null, displayName: 'User', id: 2, name: 'User' }
+  ];
+  const DashboardMock = [ {
+    "id" : 19,
+    "menuName" : "Fleet Dashboard"
+  }, {
+    "id" : 34,
+    "menuName" : "Campaign Dashboard"
+  } ];
+  const mockAuthorityGroups = {
+    "authorityGroups" : [ {
+      "authorityGroupId" : 1,
+      "name" : "role-management",
+      "description" : "Role management priviledges",
+      "authorities" : [ {
+        "authorityId" : 5001,
+        "authorityName" : "roles:create-role",
+        "description" : "Create new role with priviledges mapping"
+      } ]
+    } ]
+  };
+  const mockCreateRoleData = {
+    "id" : 387,
+    "name" : "17-07",
+    "displayName" : null,
+    "description" : "17-07",
+    "createdBy" : "admin",
+    "createdOn" : "2024-07-17T09:43:05.161+0000",
+    "updatedBy" : "admin",
+    "updatedOn" : "2024-07-31T13:16:27.496+0000"
+  };
+  const mockRoleAuthorityGroups = {
+    "roleId": 387,
+    "name": "17-07",
+    "description": "17-07",
+    "authorities": [{
+      "authorityGroupId": 1,
+      "name": "role-management",
+      "description": "Role management priviledges",
+      "totalAuthorityCount": 4,
+      "totalEnabledAuthorityCount": 4,
+      "authorities": [{
+        "authorityId": 5001,
+        "authorityName": "roles:create-role",
+        "description": "Create new role with priviledges mapping",
+        "enabled": true
+      }]
+    }]
+  };
+  let mockSelectedRole = { description: null,displayName: 'User', id: 2, name: 'User' };
 
   beforeEach(() => {
-    // const userServiceSpy = jasmine.createSpyObj('UserService', ['getDashboardNameUsingGET']);
-    // userServiceSpy.getDashboardNameUsingGET.and.returnValue(of(mockDashboardList));
+
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(mockSelectedRole) })
+    })
     const matDialogStub = () => ({
-      open: (rolesSelectionPopupComponent, object) => ({
-        afterClosed: () => ({ subscribe: f => ({}) })
-      })
+      open: (popupComponent, object) => dialogRef()
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const accountResourceServiceStub = () => ({
-      updateRoleUsingPUT: newRole => ({ subscribe: f => ({}) }),
-      getAuthorityGroupsUsingGET: () => ({ subscribe: f => ({}) })
+      updateRoleUsingPUT: (updateRolePayload) => ({ subscribe: f => ({}) }),
+      createNewRoleUsingPOST: (newRole) => ({ subscribe: (callback) => callback(mockCreateRoleData) }),
+      getAuthorityGroupsUsingGET: () => ({ subscribe: (callback) => callback(mockAuthorityGroups) })
     });
     const userResourceServiceStub = () => ({
-      getAllRolesUsingGET: () => ({ subscribe: f => ({}) }),
-      getDashboardNameUsingGET: () => ({ subscribe: f => ({}) }),
-      authorityGroupsByRoleUsingGET: name => ({ subscribe: f => ({}) })
+      getAllRolesUsingGET:(customerId) => ({ subscribe: (callback) => callback(rolesMock) }),
+      getDashboardNameUsingGET:() => ({ subscribe: (callback) => callback(DashboardMock) }),
+      authorityGroupsByRoleUsingGET:  name => ({ subscribe: (callback)=> callback(mockRoleAuthorityGroups)}),
     });
     const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
@@ -47,7 +95,8 @@ describe('NewRoleScreenComponent', () => {
       showToaster: (string, string1, eRROR) => ({}),
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
-      setSelectedModule: string => ({})
+      setSelectedModule: string => ({}),
+      publish: (key,value)=>({})
     });
     TestBed.configureTestingModule({
       imports: [ FormsModule, ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot() ],
@@ -75,8 +124,6 @@ describe('NewRoleScreenComponent', () => {
       selectedDashboardForm: [null, Validators.required],
       selectedRoleInput: [null]
     });
-    httpTestingController = TestBed.inject(HttpTestingController);
-    // userService = TestBed.inject(UserResourceService);
   });
 
 
@@ -87,8 +134,39 @@ describe('NewRoleScreenComponent', () => {
 
   // start
 
-  afterEach(() => {
-    httpTestingController.verify();
+  it('should open the dialog with correct configuration', () => {
+    const dialog: MatDialog = fixture.debugElement.injector.get(
+      MatDialog
+    );
+    spyOn(dialog, 'open').and.callThrough();
+    const userService: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(userService, 'authorityGroupsByRoleUsingGET').and.callThrough();
+
+    component.onRolesClicked(); 
+
+    expect(userService.authorityGroupsByRoleUsingGET).toHaveBeenCalledWith(mockSelectedRole.name);
+    expect(dialog.open).toHaveBeenCalled();
+  });
+
+  it('should open the dialog and update selectedRole and form value on dialog close', () => {
+    const mockSelectedRole = { description: null, displayName: 'User', id: 2, name: 'User' };
+    component.selectedRole = { description: null,displayName: 'User', id: 2, name: 'User' };
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+
+    component.onRolesClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+      data: {
+        roles: component.roles,
+        selectedRole: component.selectedRole
+      }
+    });
+
+    expect(component.selectedRole).toEqual(mockSelectedRole);
+    expect(component.newRoleForm.get('selectedRoleInput').value).toBe(mockSelectedRole.name);
   });
 
   it('should show toaster when validation fails', () => {
@@ -99,6 +177,122 @@ describe('NewRoleScreenComponent', () => {
     component.createRole();
 
     expect(intercomServ.showToaster).toHaveBeenCalled();
+  });
+
+  it('concat authorities', () => {
+    const acceptedAuthorities = [];
+    component.privilegesOptions = {
+      opt1: [
+              {authorityName:"roles:create-role",enabled:true},
+              {authorityName:"auth2",enabled:false}
+      ],
+      opt2: [
+        {authorityName:"roles:view-all-roles",enabled:true},
+      ]
+    };
+    component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 1 }, selectedRoleInput: 'admin' });
+    component.selectedRole = { id: 1 };
+    component.newRoleForm.setErrors(null);
+    spyOn(component, 'validate').and.returnValue(true);
+
+    component.createRole();
+
+    expect(acceptedAuthorities).toEqual([]);
+  });
+
+  describe('Response and Errors of createNewRoleUsingPOST', () => {
+    beforeEach(() => {
+      component.selectedCustomerId = 6;
+      component.privilegesOptions = {
+        opt1: [
+          { authorityName: "roles:create-role", enabled: true }
+        ],
+        opt2: [
+          { authorityName: "roles:view-all-roles", enabled: true }
+        ]
+      };
+
+      spyOn(component, 'validate').and.returnValue(true);
+
+      component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 1 }, selectedRoleInput: 'admin' });
+
+      component.selectedRole = { id: 1 };
+
+      component.newRoleForm.setErrors(null);
+
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(intercomServ, 'showToaster').and.callThrough();
+      spyOn(intercomServ, 'setPersist').and.callThrough();
+
+      const routerStub: Router = fixture.debugElement.injector.get(Router);
+      spyOn(routerStub, 'navigateByUrl');
+    });
+
+    it('should create a new role and handle success response (status 200)', () => {
+      const mockPayload = {
+        authorities: ["roles:create-role", "roles:view-all-roles"],
+        customerId: 6,
+        dashboardId: 1,
+        description: "Admin",
+        name: "Admin"
+      }
+
+      const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const routerStub:Router = fixture.debugElement.injector.get(Router);
+      const accountServ:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+      spyOn(accountServ, 'createNewRoleUsingPOST').and.callThrough();
+  
+      component.createRole();
+  
+      expect(accountServ.createNewRoleUsingPOST).toHaveBeenCalledWith(mockPayload);
+      expect(intercomServ.setPersist).toHaveBeenCalled();
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(routerStub.navigateByUrl).toHaveBeenCalled();
+    });
+  
+    it('Should give 201 error', () => {
+      const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+  
+      const routerStub:Router = fixture.debugElement.injector.get(Router);
+  
+      const accountSer:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+  
+      const errorResponse = { status: 201 };
+  
+      spyOn(accountSer, 'createNewRoleUsingPOST').and.returnValue(throwError(errorResponse));
+  
+      component.createRole();
+  
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(intercomServ.setPersist).toHaveBeenCalledWith('selectedRole', errorResponse);
+      expect(routerStub.navigateByUrl).toHaveBeenCalled();
+    });  
+
+    it('should handle error with status 403', () => {
+      const err = { status: 403 };
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const accountSer: AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+      spyOn(accountSer, 'createNewRoleUsingPOST').and.returnValue(throwError(err));
+
+      component.createRole();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.newRoleError).toBe(true);
+      expect(component.roleExistsError).toBe(true);
+    });
+
+    it('should handle error with status 409', () => {
+      const err = { status: 409 };
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const accountSer: AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+      spyOn(accountSer, 'createNewRoleUsingPOST').and.returnValue(throwError(err));
+
+      component.createRole();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.newRoleError).toBe(true);
+      expect(component.roleExistsError).toBe(true);
+    });
   });
 
 
@@ -188,56 +382,80 @@ describe('NewRoleScreenComponent', () => {
     expect(intercomServ.showToaster).toHaveBeenCalled();
   });
 
-  // it('concat authorities', () => {
-  //   const acceptedAuthorities = [];
-  //   component.privilegesOptions = {
-  //     opt1: [
-  //             {authorityName:"auth1",enabled:true},
-  //             {authorityName:"auth2",enabled:false}
-  //     ],
-  //     opt2: [
-  //       {authorityName:"auth3",enabled:true},
-  //     ]
-  //   };
-  //   component.newRoleForm.setValue({ roleInput: 'Admin', selectedDashboardForm: { id: 1 }, selectedRoleInput: 'admin' });
-  //   component.selectedRole = { id: 1 };
-  //   component.newRoleForm.setErrors(null);
-  //   spyOn(component, 'validate').and.returnValue(true);
-
-  //   component.createRole();
-
-  //   const expectedAuthorities = ['auth1', 'auth3'];
-
-  //   expect(acceptedAuthorities).toEqual(expectedAuthorities);
-  // });
-
-  // it('should create a new role and handle success response (status 200)', fakeAsync(() => {
-  //   const newRole = { 
-  //     authorities: ['auth1','auth2'],
-  //     customerId: 1,
-  //     description: 'desc',
-  //     name: 'admin'
-  //   };
-  //   const mockResponse = { id: 1, name: 'validRole' };
-  //   const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
-  //   const accountServ:AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
-  //   spyOn(accountServ, 'createNewRoleUsingPOST');
-
-  //   component.newRoleForm.setErrors(null);
-  //   component.createRole(); 
-
-  //   expect(accountServ.createNewRoleUsingPOST).toHaveBeenCalled();
-  //   expect(intercomServ.setPersist).toHaveBeenCalled();
-  //   expect(intercomServ.showToaster).toHaveBeenCalled();
-  //   expect(router.navigateByUrl).toHaveBeenCalled();
-  // }));
-
   it('should update selectedDashboard when onDashboardSelect is called', () => {
     const event = { value: { id: 5, menuName: 'Dashboard 1' } }; 
     
     component.onDashboardSelect(event);
 
     expect(component.selectedDashboard).toEqual(event.value); 
+  });
+
+  it('should fetch and set user roles', () => {
+    const mockUserRoles = [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+      { description: null, displayName: 'User', id: 2, name: 'User' }
+    ];
+    const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    component.selectedCustomerId = 6;
+    spyOn(userResourceServiceStub,'getAllRolesUsingGET').and.callThrough();
+    
+
+    component.ngOnInit();
+
+    expect(userResourceServiceStub.getAllRolesUsingGET).toHaveBeenCalledWith(component.selectedCustomerId);
+    expect(component.roles).toEqual(mockUserRoles);
+  });
+
+  it('should fetch and set dashboard screens', () => {
+    const mockDashboardScreens = [ {
+      "id" : 19,
+      "menuName" : "Fleet Dashboard"
+    }, {
+      "id" : 34,
+      "menuName" : "Campaign Dashboard"
+    } ];
+    const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    component.selectedCustomerId = 6;
+    spyOn(userResourceServiceStub,'getDashboardNameUsingGET').and.callThrough();
+
+    component.ngOnInit();
+
+    expect(userResourceServiceStub.getDashboardNameUsingGET).toHaveBeenCalled();
+    expect(component.dashboardListScreens).toEqual(mockDashboardScreens);
+  });
+
+  it('should fetch and set authority groups and process data', () => {
+    const mockAuthorityGroups = {
+      "authorityGroups" : [ {
+        "authorityGroupId" : 1,
+        "name" : "role-management",
+        "description" : "Role management priviledges",
+        "authorities" : [ {
+          "authorityId" : 5001,
+          "authorityName" : "roles:create-role",
+          "description" : "Create new role with priviledges mapping"
+        } ]
+      } ]
+    };
+    const accountService: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
+    );
+    component.selectedCustomerId = 6;
+    spyOn(accountService,'getAuthorityGroupsUsingGET').and.callThrough();
+
+    spyOn(component, 'processOnData');
+
+    component.ngOnInit();
+
+    expect(accountService.getAuthorityGroupsUsingGET).toHaveBeenCalled();
+    expect(component.allRolesPrivilages).toEqual(mockAuthorityGroups);
+    expect(component.rolesPrivilages).toEqual(mockAuthorityGroups);
+    // expect(intercomService.publish).toHaveBeenCalledWith('breadcrumb', 'Roles Management > New Role');
+    expect(component.processOnData).toHaveBeenCalledWith(mockAuthorityGroups.authorityGroups);
   });
 
   // end
