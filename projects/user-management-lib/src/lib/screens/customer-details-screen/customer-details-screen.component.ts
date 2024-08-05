@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { CustomerDetailsDTO, CustomerDTO, CustomerInfoDTO, CustomerSummaryDTO, UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
-import { COMPONENT_STATE, IntercomService, LocalStorageService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
+import { UserResourceService, DeviceControllerService, ReferenceDataFilesControllerService } from 'api-lib';
+import { COMPONENT_STATE, IntercomService, LocalStorageService, MenuService, UserAuthority } from 'common-lib';
 import { isString } from 'util';
 import { Utility } from '../../utility';
 import { CustomerDetailsHierarchyScreenComponent } from '../customer-details-hierarchy-screen/customer-details-hierarchy-screen.component';
@@ -59,19 +59,15 @@ export class CustomerDetailsScreenComponent implements OnInit {
     // console.log('active tabs--->', this.activeSlide);
     this.cols = ['operationalStatus', 'activeFaults'];
   }
-  snakeToHypen = str => str.toLowerCase().replace(/([-_ ][a-z])/g, group =>
-    group
-      .toLowerCase()
-      .replace(' ', '-')
-  )
-  mainContentOptions = {
-    createBtn: false,
-    cancleBtn: false,
-    // tabs: ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles', 'Position'],
-    onCreateClicked: this.onCreateClicked.bind(this),
-    onEditClicked: this.onEditClicked.bind(this),
-    afterTabSelected: this.afterTabSelected.bind(this),
-  };
+
+  // mainContentOptions = {
+  //   createBtn: false,
+  //   cancleBtn: false,
+  //   // tabs: ['Agency', 'Operator Name', 'Stations', 'Facility', 'List of Vehicles', 'Position'],
+  //   onCreateClicked: this.onCreateClicked.bind(this),
+  //   onEditClicked: this.onEditClicked.bind(this),
+  //   afterTabSelected: this.afterTabSelected.bind(this),
+  // };
   cols = [];
   isBtnShow: boolean = false;
   isActiveAgency: boolean = true;
@@ -893,14 +889,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForAgency];
         this.refDataSet = this.agencyData;
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
         break;
       case 'Operator':
         this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForOperator];
         this.refDataSet = this.operatorData;
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR');
         break;
       case 'Facility':
@@ -908,7 +904,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForFacility];
         this.refDataSet = this.facilityData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY');
         break;
       case 'Station':
@@ -916,7 +912,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.stationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION');
         break;
       case 'Sub Station':
@@ -924,7 +920,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForStation];
         this.refDataSet = this.subStationData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION');
         break;
       case 'Vehicle':
@@ -932,7 +928,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForListOfVehicles];
         this.refDataSet = this.vehicleData;
         //this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE');
         break;
       case 'Vehicle Device Position':
@@ -940,7 +936,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForPosition];
         this.refDataSet = this.positionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
+        this.filteredRefData = [...this.refDataSet];
         localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION');
         break;
       case 'Gate Array':
@@ -948,16 +944,16 @@ export class CustomerDetailsScreenComponent implements OnInit {
         this.selectableCols = [...this.selectColsForGateArrays];
         this.refDataSet = this.arrayData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
+        this.filteredRefData = [...this.refDataSet];
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY');
         break;
       case 'Station Device Position':
         //this.cardKeys = [...this.RefDataVieCols[key]];
         this.selectableCols = [...this.selectColsForStationDevicePosition];
         this.refDataSet = this.stationPositionData;
         this.cardKeys = [...this.RefDataVieCols[key]];
-        this.filteredRefData = [...this.refDataSet]
-        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY');
+        this.filteredRefData = [...this.refDataSet];
+        localStorage.setItem('upload title', 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION');
         break;
     }
   }
@@ -979,24 +975,24 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.router.navigateByUrl('/screens/user-mgmt/new-customer');
   }
 
-  onEditClicked() {
-  }
+  // onEditClicked() {
+  // }
 
   getRefDataCol(key) {
     return this.RefDataVieCols[key];
   }
 
-  afterTabSelected(tab: string) {
-    this.activeSlide = tab;
-    if (this.activeSlide !== 'Agency') {
-      this.isActiveAgency = true;
-    }
-    else {
-      this.isActiveAgency = false;
-    }
-    this.checkSortOptions();
-    this.checkDataView();
-  }
+  // afterTabSelected(tab: string) {
+  //   this.activeSlide = tab;
+  //   if (this.activeSlide !== 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY') {
+  //     this.isActiveAgency = true;
+  //   }
+  //   else {
+  //     this.isActiveAgency = false;
+  //   }
+  //   this.checkSortOptions();
+  //   this.checkDataView();
+  // }
 
   onSelectItem(customer) {
     if (customer.customerId) {
@@ -1564,6 +1560,20 @@ export class CustomerDetailsScreenComponent implements OnInit {
     // console.log(event);
   }
 
+  getReferenceDataType(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'substation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle-device-position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate-array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station-device-position'
+    }
+  }
+
   onViewExistingFiles() {
     this.showPrevious = true;
     this.showHierarchy = false;
@@ -1576,7 +1586,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.selectCols = [...this.selectColsForFile]
     this.cardKeys1 = ["filename", "uploadedBy", "uploadedOn", 'download']
     this.totalFiles = 0;
-    this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, this.snakeToHypen(localStorage.getItem('upload title'))).subscribe(data => {
+    let type = this.getReferenceDataType(localStorage.getItem('upload title'));
+    this.referenceDataFilesControllerService.getAllFileDetailsUsingGET(this.selectionCustomer.customerId, type).subscribe(data => {
       this.fileData = data?.content
       this.fileData = this.fileData.sort((a, b) => (new Date(b.uploadedOn).getTime()) - (new Date(a.uploadedOn).getTime()))
       const dt = new DatePipe('en-US');
@@ -1591,7 +1602,8 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   downloadFile(event: any) {
     if (event?.fileId) {
-      this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, this.snakeToHypen(localStorage.getItem('upload title')), 'DEVICE_HIERARCHY').subscribe(data => {
+      let type = this.getReferenceDataType(localStorage.getItem('upload title'));
+      this.deviceControllerService.downloadFileUsingGET(this.selectionCustomer.customerId, event?.fileId, type, 'DEVICE_HIERARCHY').subscribe(data => {
         const link = this.renderer.createElement('a');
         link.setAttribute('target', '_blank');
         link.setAttribute('href', data['downloadUrl']);
@@ -1630,13 +1642,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
       } else {
         let id;
         switch (this.activeSlide) {
-          case 'Agency': id = 'operatorName';
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': id = 'operatorName';
             break;
-          case 'Operator': id = 'name';
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': id = 'name';
             break;
-          case 'Facility': id = 'vehicleId';
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': id = 'vehicleId';
             break;
-          case 'Station': id = 'subStationName';
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': id = 'subStationName';
             break;
         }
         this.hData = this.hierarcyData.filter(file => {
@@ -1648,14 +1660,92 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
   }
 
-  updateSelectedSearchModelForData(data: any) {
-    this.searchModel = data;
-    if (data == "") {
-      this.afterPageSelected(this.CURR_PAGE);
+  updateSelectedSearchModelForData(searchText: string) {
+    this.searchModel = searchText;
+    if (searchText === "") {
+      this.filteredRefData = [...this.refDataSet];
     } else {
-      this.filteredRefData = this.refDataSet.filter(file => (file?.[this.RefDataVieCols[this.activeSlide][0]]).toLowerCase().indexOf(data.toLowerCase()) >= 0);
+      const lowerCaseSearch = searchText.toLowerCase();
+      this.filteredRefData = this.refDataSet.filter(item => {
+        switch (this.activeSlide) {
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY':
+            return (
+              item.agencyName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.customerId.toString().includes(lowerCaseSearch) ||
+              item.agencyId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR':
+            return (
+              item.operatorName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.customerId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.operatorTypeStatus.toLowerCase().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY':
+            return (
+              item.facilityName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.facilityId.toString().includes(lowerCaseSearch) ||
+              item.latitude.toString().includes(lowerCaseSearch) ||
+              item.longitude.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION':
+            return (
+              item.stationName.toLowerCase().includes(lowerCaseSearch) ||
+              item.geographicalArea.toLowerCase().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.latitude.toString().includes(lowerCaseSearch) ||
+              item.longitude.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION':
+            return (
+              item.subStationName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE':
+            return (
+              item.vehicleId.toString().includes(lowerCaseSearch) ||
+              item.facilityId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION':
+            return (
+              item.position.toLowerCase().includes(lowerCaseSearch) ||
+              item.vehicleId.toString().includes(lowerCaseSearch) ||
+              item.operatorId.toString().includes(lowerCaseSearch) ||
+              item.logicalDeviceId.toLowerCase().includes(lowerCaseSearch) ||
+              item.deviceType.toLowerCase().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY':
+            return (
+              item.arrayName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch) ||
+              item.arrayId.toString().includes(lowerCaseSearch)
+            );
+          case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION':
+            return (
+              item.positionName.toLowerCase().includes(lowerCaseSearch) ||
+              item.stationId.toString().includes(lowerCaseSearch) ||
+              item.logicalDeviceId.toLowerCase().includes(lowerCaseSearch) ||
+              item.arrayPosition.toString().includes(lowerCaseSearch) ||
+              item.subStationId.toString().includes(lowerCaseSearch) ||
+              item.hostDevice.toLowerCase().includes(lowerCaseSearch) ||
+              item.arrayId.toString().includes(lowerCaseSearch) ||
+              item.deviceType.toLowerCase().includes(lowerCaseSearch) ||
+              item.hostDeviceId.toLowerCase().includes(lowerCaseSearch)
+            );
+          default:
+            return false;
+        }
+      });
     }
-
+    this.totalItems = this.filteredRefData.length;
   }
 
   clearSearchText() {
@@ -1728,17 +1818,18 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
   //code not completed for all heirarchy types
   getHierarchyData(id) {
-    let activeComp = this.activeSlide.toLowerCase()
+    let activeComp = this.getReferenceDataType(this.activeSlide);
     this.deviceControllerService.getIntermediateHierarchyUsingGET(this.selectionCustomer.customerId, activeComp, id).subscribe(response => {
       // console.log(22222222, response, this);
 
       switch (this.activeSlide) {
-        case 'Agency':
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY':
           this.hData = this.getAgencyHierarchy(response.operator);
           this.colsData = Object.keys(this.hData[0]);;
           this.selectColsHierarchy = ['Agency Id', 'Operator Id', 'Operator Name']
           break;
-        case 'Operator': this.hData = this.getOperatorHierarchy(response, id);
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR':
+          this.hData = this.getOperatorHierarchy(response, id);
           this.colsData = Object.keys(this.hData[0]);
           this.selectColsHierarchy = [{
             name: 'Operator Id',
@@ -1756,12 +1847,14 @@ export class CustomerDetailsScreenComponent implements OnInit {
             selected: true
           }]
           break;
-        case 'Facility': this.hData = this.getFacilityHierarchy(response.vehicle);
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY':
+          this.hData = this.getFacilityHierarchy(response.vehicle);
           this.colsData = ['facilityId', 'vehicleId', 'vehicleName']//Object.keys(this.hData[0]);
           // this.colsData = Object.keys(response.vehicle[0]);
           // this.hData = response.vehicle;
           break;
-        case 'Station': this.hData = this.getStationHierarchy(response.subStation);
+        case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION':
+          this.hData = this.getStationHierarchy(response.subStation);
           this.colsData = Object.keys(this.hData[0]);
           break;
       }
@@ -1774,13 +1867,13 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.totalHierarchy = 0;
     let id;
     switch (this.activeSlide) {
-      case 'Agency': id = event.agencyId;
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': id = event.agencyId;
         break;
-      case 'Operator': id = event.operatorId;
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': id = event.operatorId;
         break;
-      case 'Facility': id = event.facilityId;
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': id = event.facilityId;
         break;
-      case 'Station': id = event.stationId;
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': id = event.stationId;
         break;
     }
     this.getHierarchyData(id);

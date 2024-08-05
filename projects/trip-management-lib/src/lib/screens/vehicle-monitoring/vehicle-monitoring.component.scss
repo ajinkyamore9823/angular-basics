@@ -1717,7 +1717,7 @@ button>span {
 
   .download-btn {
     background: #202b37 !important;
-    border: 1px solid var(--secondary-button-border-color) !important;
+    border: 1px solid #6d6e70 !important;
     cursor: pointer;
     text-align: -webkit-left;
     border-radius: 8px !important;
@@ -1726,11 +1726,14 @@ button>span {
     display: flex;
     justify-content: center;
     align-items: center;
+    width:fit-content;
+    height: 35px;
 
     .download-icon-class {
       color: rgb(123, 123, 123);
       padding-left: 8px;
       padding-top: 3px;
+      margin-bottom: 5px;
       // position: absolute;
     }
   }

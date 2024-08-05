@@ -13,6 +13,72 @@ import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, User
 })
 export class NewCustomerPackagesScreenComponent implements OnInit {
 
+  tableAndHeader = {
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': {
+      'agency_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY_ID',
+      'agency_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY_NAME',
+      'geographical_area': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GEOGRAPHICAL_AREA'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': {
+      'operator_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_ID',
+      'agency_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY_ID',
+      'operator_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_NAME',
+      'operator_type': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_TYPE',
+      'geographical_area': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GEOGRAPHICAL_AREA'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': {
+      'facility_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY_ID',
+      'operator_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_ID',
+      'facility_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY_NAME',
+      'geographical_area': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GEOGRAPHICAL_AREA',
+      'latitude': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LATITUDE',
+      'longitude': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LONGITUDE'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': {
+      'station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_ID',
+      'operator_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_ID',
+      'station_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_NAME',
+      'geographical_area': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GEOGRAPHICAL_AREA',
+      'latitude': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LATITUDE',
+      'longitude': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LONGITUDE'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': {
+      'sub_station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION_ID',
+      'station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_ID',
+      'sub_station_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION_NAME'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': {
+      'array_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.ARRAY_ID',
+      'station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_ID',
+      'sub_station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION_ID',
+      'array_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.ARRAY_NAME'
+    },
+
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': {
+      'vehicle_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_ID',
+      'operator_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_ID',
+      'facility_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY_ID'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': {
+      'logical_device_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOGICAL_DEVICE_ID',
+      'device_type': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.DEVICE_TYPE',
+      'operator_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR_ID',
+      'vehicle_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_ID',
+      'position': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.POSITION'
+    },
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': {
+      'logical_device_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOGICAL_DEVICE_ID',
+      'device_type': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.DEVICE_TYPE',
+      'host_device': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.HOST_DEVICE',
+      'station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_ID',
+      'sub_station_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION_ID',
+      'array_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.ARRAY_ID',
+      'position_name': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.POSITION_NAME',
+      'host_device_id': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.HOST_DEVICE_ID',
+      'array_position': 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.ARRAY_POSITION'
+    }
+  }
+
   INVALID_FILE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE';
   SELECT_VALID_TEXT = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TEXT';
   DETAILS = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DETAILS';
@@ -20,6 +86,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   SELECT_VALID_TXT_CSV = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV';
   NO_FILE_SELECTED = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NO_FILE_SELECTED';
   PLEASE_SELECT_FILE = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PLEASE_SELECT_FILE';
+  NEW = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW';
+  LIST = 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST';
 
 
   activeCustomerId: number;
@@ -57,7 +125,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   contentOptions = {
     createBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD',
     cancleBtn: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL',
-    tab: ['CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW_FACILITIES_LIST'],
+    tab: [''],
     onCreateClicked: this.uploadPackage.bind(this),
     onCancleClicked: this.goBack.bind(this),
     // isDisabled : this.isDisabled,
@@ -68,11 +136,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   ngOnInit(): void {
-    console.log('datasource', this.dataSource);
-      let newStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NEW');
-      let screenStr = this.translateService.instant(this.type);
-      let listStr = this.translateService.instant('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.LIST');
-      let tabName = newStr + ' ' + screenStr + ' ' + listStr;
+      // let newStr = 'New';
+      let screenStr = this.getErrorKey(this.type);
+      // let listStr = 'List';
+      let tabName = 'new' + ' ' + screenStr + ' ' + 'list';
       this.contentOptions = { ...this.contentOptions, tab: [tabName] }
   }
 
@@ -84,7 +151,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       let y = {};
       Object.keys(d).forEach(element => {
         if(element.toLowerCase() !== 'customer_id'){
-        x[this.snakeToColumn(element)] = d[element]
+        x[this.tableAndHeader[this.type][element]] = d[element]
         y[this.snakeToCamel(element)] = d[element]
         }
       });
@@ -92,6 +159,10 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       z.push(x);
     });
     return z;
+  }
+
+  processData(data){
+    
   }
   /*
     // jscpd:ignore-end
@@ -108,15 +179,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     }
   }
   csvCols = {
-    'Agency': ['agency_id', 'agency_name', 'geographical_area'],
-    'Operator': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area'],
-    'Facility': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude'],
-    'Station': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude'],
-    'Sub Station': ['sub_station_id', 'station_id', 'sub_station_name'],
-    'Gate Array': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
-    'Vehicle': ['vehicle_id', 'operator_id', 'facility_id'],
-    'Vehicle Device Position': ['logical_device_id','device_type','operator_id','vehicle_id','position'],
-    'Station Device Position': ['logical_device_id','device_type','host_device','station_id','sub_station_id','array_id','position_name','host_device_id','array_position'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': ['agency_id', 'agency_name', 'geographical_area'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': ['operator_id', 'agency_id', 'operator_name', 'operator_type', 'geographical_area'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': ['facility_id', 'operator_id', 'facility_name', 'geographical_area', 'latitude', 'longitude'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': ['station_id', 'operator_id', 'station_name', 'geographical_area', 'latitude', 'longitude'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': ['sub_station_id', 'station_id', 'sub_station_name'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': ['array_id', 'station_id', 'sub_station_id', 'array_name'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': ['vehicle_id', 'operator_id', 'facility_id'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': ['logical_device_id','device_type','operator_id','vehicle_id','position'],
+    'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': ['logical_device_id','device_type','host_device','station_id','sub_station_id','array_id','position_name','host_device_id','array_position'],
   }
   checkProps(obj) {
     let arr = Object.keys(obj);
@@ -127,15 +198,44 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   */
   getErrorKey(type) {
     switch (type) {
-      case 'Agency': return 'agency'
-      case 'Operator': return 'operator'
-      case 'Facility': return 'facility'
-      case 'Station': return 'station'
-      case 'Sub Station': return 'sub station'
-      case 'Vehicle': return 'vehicle'
-      case 'Vehicle Device Position': return 'vehicle device position'
-      case 'Gate Array': return 'gate array'
-      case 'Station Device Position': return 'station device position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'sub station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle device position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station device position'
+    }
+  }
+
+
+  getReferenceDataType(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'substation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle-device-position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate-array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station-device-position'
+    }
+  }
+
+  getKey(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'subStation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicleDevicePosition'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gateArray'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'stationDevicePosition'
     }
   }
 
@@ -147,16 +247,16 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log('jain', inp.files, event.target.value);
+      // console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
-        console.log('IN');
+        // console.log('IN');
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
         if (this.file) {
           const dialogRef = this.dialog.open(PopupComponent, {
             data: {
-              title: this.file.name,
+              title: this.translateService.instant(this.file.name),
               description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
               progressTitle: '',
               showLoading: true,
@@ -165,7 +265,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           dialogRef.disableClose = true;
           this.loading = true;
           this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-            console.log('Arg: ', arg);
+            // console.log('Arg: ', arg);
             if (!this.checkProps(arg[0]) ) {
               this.intercom.showToaster(updated_invalid_file, `${updated_select_valid_text} ${this.getErrorKey(this.type)} ${updated_details}`, TOASTER_TYPES.ERROR);
               this.dataSource = [];
@@ -177,7 +277,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             } else {
               this.data = arg;
               this.dataSource = this.process(arg);
-              console.log('s: ', this.dataSource);
+              // console.log('s: ', this.dataSource);
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -185,9 +285,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             }
           });
           // this.loading = true;      
-          console.log('file0-->', this.file);
+          // console.log('file0-->', this.file);
         }
-        console.log('file', this.file);
+        // console.log('file', this.file);
       }
     };
   }
@@ -203,7 +303,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     const updated_select_valid_csv =  this.translateService.instant(this.SELECT_VALID_CSV);
     const updated_select_valid_txt_csv =  this.translateService.instant(this.SELECT_VALID_TXT_CSV);
 
-    console.log('on file drop', event);
+    // console.log('on file drop', event);
     const fileList = event;
     if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster(updated_invalid_file, updated_select_valid_csv, TOASTER_TYPES.ERROR);
@@ -227,7 +327,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       // console.log('dataaaaaaa',this.dataSource);
       
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
+        // console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster(updated_invalid_file, updated_select_valid_txt_csv, TOASTER_TYPES.ERROR);
           this.dataSource = [];
@@ -238,7 +338,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
+          // console.log('s: ', this.dataSource);
           setTimeout(() => {
             this.loading = false;
             dialogRef.close();
@@ -291,17 +391,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   uploadPackage() {
-    const updated_no_file_selected =  this.translateService.instant(this.NO_FILE_SELECTED);
-    const updated_please_select_file =  this.translateService.instant(this.PLEASE_SELECT_FILE);
-
-    debugger;
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
 
     if (!this.file) {
       this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
-      referenceDataFileType: this.snakeToHypen(this.type).toLowerCase(),
+      referenceDataFileType: this.getReferenceDataType(this.type),
       customerId: this.activeCustomerId,
       createdOn: new Date(),
       fileType: this.uploadInfo.fileType,
@@ -332,8 +430,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         customerId: this.activeCustomerId,
         fileId: fileId,
         fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-        referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-        [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
+        referenceDataType: this.getReferenceDataType(this.type),
+        [this.getKey(this.type)]: this.csvData
       }
       let options = {};
 
@@ -356,7 +454,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
           filename: this.file.name,
           fileurl: fileUrl,
-          refDataFileType: this.snakeToHypen(this.type).toLowerCase()
+          refDataFileType: this.getReferenceDataType(this.type)
         };       // Call backend api with this payload 
 
 
@@ -365,24 +463,26 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             customerId: this.activeCustomerId,
             fileId: fileId,
             fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-            referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-            [this.snakeToVariable(this.type)]: this.csvData
+            referenceDataType: this.getReferenceDataType(this.type),
+            [this.getKey(this.type)]: this.csvData
           }
 
           this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {                //success msg 
             uploadingPopup.close();
-            this.translateService.get('DATA_SAVED_SUCCESSFULLY', { type: this.type }).subscribe((translatedMessage: string) => {
-            const successPopUp = this.dialog.open(PopupComponent, {
-              data: {
-                title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
-                description: translatedMessage,
-              }
+            let type = this.translateService.instant(this.type);
+            this.translateService.get('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED_SUCCESS', { type:type }).subscribe((translatedMessage: string) => {
+              const successPopUp = this.dialog.open(PopupComponent, {
+                data: {
+                  title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
+                  description: translatedMessage,
+                }
+              });
+              successPopUp.afterClosed().subscribe(() => {
+                this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+              });
             });
-            successPopUp.afterClosed().subscribe(() => {
-              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
-            });
-          });
           }, (error) => {
+            uploadingPopup.close();
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_SAVE_DATA',
@@ -396,7 +496,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
 
           })
         })
-        console.log(data);
+        // console.log(data);
       },
         error => {
           uploadingPopup.close();
