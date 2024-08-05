@@ -60,14 +60,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   vehicleTypes = [];
   fuelTypes = [];
   vehicleBrands = [];
-  filteredComponents = [
-    { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K', status: 'critical', progress: 9 },
-    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K', status: 'bad', progress: 15 },
-    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K', status: 'bad', progress: 19 },
-    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K', status: 'bad', progress: 20 },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
-  ]
+  filteredComponents = [];
   @ViewChild("vehicleTypeDrop") public vehicleTypeDrop: MatSelect;
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
@@ -747,6 +740,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
     this.selectedTripDetails ={};
+    this.filteredComponents = [];
   }
 
   getActiveFaultData(vehicleData) {
@@ -762,11 +756,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleHealthData(vehicleData) {
-    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
-      this.vehicleHealthArray = res.healthAspects;
-      this.vehicleHealthStatus = res.vehicleHealthStatus
-
-    })
+    // this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
+    //   this.vehicleHealthArray = res.healthAspects;
+    //   this.vehicleHealthStatus = res.vehicleHealthStatus
+    // })
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId,vehicleData.vehicleId).subscribe((resp:any) => {
+      this.filteredComponents = resp.componentDetailsDTO;
+    });
   }
 
   getDistance() {
@@ -1812,8 +1808,21 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => { });
   }
 
-  onViewClick(){
-    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring/vehicle-component-list']);
+  onViewClick() {
+    // this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
+    // if (this.selectedVehicle.vehicleId) {
+    //   this.router.navigateByUrl(`/screens/trip-mgmt/vehicle-monitoring/vehicle-component-list/${this.selectedVehicle.vehicleId}`);
+    // } else {
+    //   console.error('Vehicle ID not found!');
+    // }
+
+    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
+    if (this.selectedVehicle.vehicleId) {
+      localStorage.setItem('vehicleId', this.selectedVehicle.vehicleId);
+      this.router.navigate(['screens/trip-mgmt/vehicle-monitoring/vehicle-component-list']);
+    } else {
+      console.error('Vehicle ID not found!');
+    }
   }
 
 }

@@ -41,18 +41,23 @@ export class VehicleComponentListComponent implements OnInit {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-  selectedVehicle: any = {};
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngOnInit(): void {
+  //  this.activatedRoute.paramMap.subscribe((params: any) => {
+    // const vehicleId = params.get('vehicleId');
+    const vehicleId = localStorage.getItem('vehicleId');
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
       this.selectedCustomerId = data.customerId
-      this.fetchComponentData();
-    });
-    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
+      this.fetchComponentData(vehicleId);
+      }
+    }); 
+  // });
+   
   }
 
   // fetchComponentData() {
@@ -73,9 +78,8 @@ export class VehicleComponentListComponent implements OnInit {
   // }
 
 
-  fetchComponentData() {
-    let vehicleId = this.selectedVehicle.vehicleId;
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, 8, undefined, undefined, undefined)
+  fetchComponentData(vehicleId) {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, vehicleId)
       .subscribe(
         (response: VehicleComponentStatusDTO) => {
           const vehicleComponentResponse = {
