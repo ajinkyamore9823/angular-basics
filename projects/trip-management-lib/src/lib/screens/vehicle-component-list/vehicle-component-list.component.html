@@ -17,7 +17,7 @@
     <div class="vin-wrapper">
       <div class="buttons1">
         <div class="vin-label">
-          <p class="vin">VIN: 1N4AL11D96C260042</p>
+          <p class="vin">VIN: {{ vin }}</p>
         </div>
         <div class="buttons">
           <button class="kamp-secondary-button-with-border" (click)="onDownloadClick()">
@@ -128,20 +128,20 @@
           <div class="component-info1">
             <div class="component-progress">
               <div class="progress1">
-                <div class="progress-bar1" [ngClass]="component.status" [style.width.%]="component.progress"></div>
+                <div class="progress-bar1" [ngClass]="component.status.toLowerCase()" [style.width.%]="component.remainingLife"></div>
               </div>
             </div>
             <div class="component-progress1">
-              <div class="component-remaining">{{ component.remaining }}</div>
+              <div class="component-remaining">{{ component.remainingMiles }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.MILES_REMAINING' | translate}}</div>
               <div class="progress-percentage-container">
-                <div class="component-percentage">{{ component.progress }}%</div>
+                <div class="component-percentage">{{ component.remainingLife }}%</div>
               </div>
             </div>
           </div>
-          <button class="next-button" [disabled]="!component.isGraphAvailable">
+          <!-- <button class="next-button" [disabled]="!component.isGraphAvailable">
             <img class="" [src]="component.isGraphAvailable ? 'assets/img/Right Arrow1.svg' : 'assets/img/Right Arrow.svg'"
               alt="next">
-          </button>
+          </button> -->
         </div>
       </div>
     </div>

@@ -1846,7 +1846,8 @@
         "YOU_ARE_ABOUT": "Está a punto de descargar la lista RUL de componentes para",
         "FORMAT": "Formato: Excel",
         "CANCEL_BUTTON": "CANCELAR",
-        "DOWNLOAD_BUTTON": "DESCARGAR"
+        "DOWNLOAD_BUTTON": "DESCARGAR",
+        "MILES_REMAINING": "Millas restantes"
       }
     },
     "VEHICLE_GEOFENCE": {

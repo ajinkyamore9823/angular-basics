@@ -29,6 +29,7 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { PageOfVehicleFaultStatus } from '../model/pageOfVehicleFaultStatus';
 import { VehicleFilterResponseDTO } from '../model/vehicleFilterResponseDTO';
+import { VehicleComponentStatusDTO } from '../model/vehicleComponentStatusDTO';
 
 
 @Injectable()
@@ -1229,4 +1230,69 @@ export class VehicleResourceService {
             }
         );
     }
+
+    /**
+     * Fetch vehicle components by vehicle ID
+     * Retrieve a list of vehicle components for a given vehicle ID and customer ID with optional sorting (default is SORT_RUL_LOW_TO_HIGH) and filtering parameters.
+     * @param customerId customerId
+     * @param vehicleId vehicleId
+     * @param limit limit
+     * @param sortType sortType
+     * @param statusFilter statusFilter
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleComponentStatusDTO>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+        }
+
+        if (vehicleId === null || vehicleId === undefined) {
+            throw new Error('Required parameter vehicleId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (limit !== undefined && limit !== null) {
+            queryParameters = queryParameters.set('limit', <any>limit);
+        }
+        if (sortType !== undefined && sortType !== null) {
+            queryParameters = queryParameters.set('sortType', <any>sortType);
+        }
+        if (statusFilter !== undefined && statusFilter !== null) {
+            queryParameters = queryParameters.set('statusFilter', <any>statusFilter);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<VehicleComponentStatusDTO>(`${this.basePath}/api/v1/vehicle/${encodeURIComponent(String(vehicleId))}/components`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
 }
