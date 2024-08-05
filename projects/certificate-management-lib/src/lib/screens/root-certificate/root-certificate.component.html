@@ -27,8 +27,7 @@
         </small>
       </div>
       <div class="col-2 kamp-input-box">
-        <label class="kamp-input-label">{{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.VALIDITY_IN_YEARS' |
-          translate}}</label>
+        <label class="kamp-input-label nowrap-text">{{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.VALIDITY_IN_YEARS' | translate}}</label>
         <div class="validity-class">
           <span class="icon" (click)="onDecrement()">
             <img *ngIf="!showMinusIcon" class="filter-expansion-icon img-icon" src="assets/img/Remove.svg" alt="">
@@ -42,9 +41,17 @@
         </div>
       </div>
 
-      <div class="col-2 kamp-input-box">
+      <!-- <div class="col-2 kamp-input-box">
         <input type="text" class="form-control shadow-none kamp-input m-29" formControlName="days" readonly>
+      </div> -->
+
+      <div class="col-2 kamp-input-box">
+        <div class="days-box">
+          {{'CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS' | translate:{days:dataUploadForm.get('days').value} }}
+        </div>
       </div>
+
+
     </div>
     <div class="row-div  m-24">
       <div class="kamp-input-box col-4 flex-css">

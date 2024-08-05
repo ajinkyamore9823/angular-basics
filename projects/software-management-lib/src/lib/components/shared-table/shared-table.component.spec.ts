@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
-import { ErrorHandlingService } from 'common-lib';
+import { ErrorHandlingService,IntercomService } from 'common-lib';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
-import { of } from 'rxjs';
+import { of, Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -96,22 +96,6 @@ describe('SharedTableComponent', () => {
 
   it(`showC has default value`, () => {
     expect(component.showC).toEqual(false);
-  });
-
-  describe('ngOnInit', () => {
-    // it('makes expected calls', () => {
-    //   const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
-    //     DeviceTypeControllerService
-    //   );
-    //   spyOn(
-    //     deviceTypeControllerServiceStub,
-    //     'getDeviceTypesUsingGET'
-    //   ).and.callThrough();
-    //   component.ngOnInit();
-    //   expect(
-    //     deviceTypeControllerServiceStub.getDeviceTypesUsingGET
-    //   ).toHaveBeenCalled();
-    // });
   });
 
   it('should toggle the row and update innerDataSource', () => {
@@ -211,38 +195,6 @@ describe('SharedTableComponent', () => {
     expect(formControl.markAsUntouched).toBeTruthy();
   });
   
-  // it('should update formData and call checkPageValidation with createBtn value', () => {
-  //   const data = {
-  //     deviceType: 'Mobile',
-  //     deviceTypeId: 1
-  //   };
-  //   const createDBtn = {
-  //     createBtn: 'Upload'
-  //   };
-  //   spyOn(console, 'log');
-  //   spyOn(component, 'checkPageValidation');
-  //   component.afterSelectingDeviceType(data);
-  //   expect(component.formData.hardwareType).toBe(data.deviceType);
-  //   expect(component.formData.deviceType).toBe(data.deviceType);
-  //   expect(component.formData.deviceTypeId).toBe(data.deviceTypeId);
-  //   expect(console.log).toHaveBeenCalledWith(data);
-  //   component.checkTabAfterValue(createDBtn);
-  //   expect(component.checkPageValidation).toHaveBeenCalledWith(createDBtn);
-  // });
-
-  // it('should call selectTab on child component and changeTab on forBtnValue', () => {
-  //   const mockChildComponent = {
-  //     selectTab: jasmine.createSpy('selectTab')
-  //   };
-  //   const mockForBtnValue = {
-  //     changeTab: jasmine.createSpy('changeTab')
-  //   };
-  //   component.child = mockChildComponent;
-  //   component.forBtnValue = mockForBtnValue;
-  //   component.callShLib();
-  //   expect(mockChildComponent.selectTab).toHaveBeenCalledWith(1);
-  //   expect(mockForBtnValue.changeTab).toHaveBeenCalled();
-  // });
 
   it('should handle upload click event', () => {
     component.onUploadClicked();
@@ -266,4 +218,24 @@ describe('SharedTableComponent', () => {
     expect(component.child.selectTab).toHaveBeenCalledWith(1);
     expect(component.forBtnValue.changeTab).toHaveBeenCalled();
   });
+
+  it('should update formData and call checkPageValidation with createBtn value', () => {
+    const data = {
+      deviceType: 'Mobile',
+      deviceTypeId: 1
+    };
+    const createDBtn = {
+      createBtn: 'Upload'
+    };
+  
+    spyOn(component, 'checkPageValidation');
+  
+    component.afterSelectingDeviceType(data);
+  
+    expect(component.formData.hardwareType).toBe(data.deviceType);
+    expect(component.formData.deviceType).toBe(data.deviceType);
+    expect(component.formData.deviceTypeIdSelected).toBe(data.deviceTypeId);
+    expect(component.checkPageValidation).toHaveBeenCalledWith({ createBtn: 'Upload' });
+  });
+  
 });

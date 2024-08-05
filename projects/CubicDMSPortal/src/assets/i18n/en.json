@@ -1272,7 +1272,7 @@
       "FILE_IS_EXTRACTING": "The file is extracting please wait Do not cancel the action.",
       "REF_DATA_FILE_UPLOADING": "Ref Data file Uploading...",
       "DATA_SAVED": "Data Saved",
-      "DATA_SAVED_SUCESS": "The {{type}} data was saved successfully.",
+      "DATA_SAVED_SUCCESS": "The {{type}} data was saved successfully.",
       "FAILED_SAVE_DATA": "Failed to save file data",
       "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
       "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
@@ -1290,7 +1290,7 @@
       "CUSTOMERS": "CUSTOMERS"
     },
     "ROLES_SELECTION_POPUP": {
-      "ROLES": "FUNCIONES"
+      "ROLES": "ROLES"
     }
   },
   "DRIVER_MANAGEMENT": {
@@ -2652,7 +2652,7 @@
       "ORGANIZATION_NAME": "Organization Name",
       "ENTER_ORGANIZATION_NAME": "Enter Organization Name",
       "VALIDITY_IN_YEARS": "Validity (in years)",
-      "DAYS": "days",
+      "DAYS": "{{days}} days",
       "COUNTRY": "Country",
       "SELECT_A_COUNTRY": "Select a Country",
       "NO_COUNTRY_FOUND": "No Country Found",
@@ -2707,7 +2707,10 @@
   "COMMON": {
     "SELECTED": "Selected",
     "FILE_DATA":"File Data",
+    "SCORE":"Score",
     "SAVE": "Save",
+    "START":"Start",
+    "PAUSE":"Pause",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "UPDATE": "Update",
@@ -2938,7 +2941,19 @@
     "FORM_FIELDS_NOT_VALID":"Form fields are not valid",
     "PLEASE_SELECT_DATASET":"Please select Dataset",
     "TRAINING_DATASET_VALIDATION":"Push atleast one data cycle to Training Data Set",
-    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set"
+    "TESTING_DATASET_VALIDATION":"Push atleast one data cycle to Test Data Set",
+    "COMPONENT_COUNT":"COMPONENT COUNT",
+    "UPDATEID":"UPDATEID",
+    "DDVERSION":"DDVERSION",
+    "OBJECTURI":"OBJECTURI",
+    "UPDATETITLE":"UPDATETITLE",
+    "UPDATEVERSION":"UPDATEVERSION",
+    "RELEASENOTES":"RELEASENOTES",
+    "EIT":"EIT",
+    "SIZE":"SIZE",
+    "UDIT":"UDIT",
+    "LANGUAGE":"LANGUAGE",
+    "UUIT":"UUIT"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
@@ -2989,6 +3004,10 @@
   "Data Science > Electric Power Steering > Status": "Data Science > Electric Power Steering > Status",
   "Data Science > Electric Power Steering > Data Management > Upload Data": "Data Science > Electric Power Steering > Data Management > Upload Data",
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
+  "Data Management - EV Range":"Data Management - EV Range",
+  "Data Science > Data Management - EV Range":"Data Science > Data Management - EV Range",
+  "Data Management - Li-Ion": "Data Management - Li-Ion",
+  "Data Science > Data Management - Li-Ion": "Data Science > Data Management - Li-Ion",
   "REGULAR":"REGULAR",
   "CRITICAL":"CRITICAL",
   "new agency list": "New agency List",

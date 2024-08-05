@@ -133,7 +133,7 @@
 
           <div class="form-group form-flat mt-4 mt-4-0">
             <div class="w-100">
-              <label for="first_name" class="xm-desc"> Effective Date: </label>
+              <label for="first_name" class="xm-desc"> {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate }}: </label>
 
               <div
                 class="input-group mb-2 input-group-1"
@@ -145,7 +145,7 @@
                   }}</span>
 
                   <span *ngIf="!selectedDate" class="effective-date"
-                    >Add Effective Date</span
+                    >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}</span
                   >
                 </div>
 
@@ -171,7 +171,7 @@
                 [(show)]="showC"
                 (afterDateSelected)="afterDateSelected($event)"
                 [isCompValid]="isCompValid"
-                description="Are you sure, do you want to add the package effective date ?"
+                description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_DESCRIPTION' | translate}}"
                 class="calender-class"
               >
               </calender>

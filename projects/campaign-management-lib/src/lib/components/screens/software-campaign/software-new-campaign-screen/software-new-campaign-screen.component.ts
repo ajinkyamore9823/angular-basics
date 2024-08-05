@@ -30,7 +30,8 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   PACKAGE_ERROR_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PACKAGE_ERROR_DESC';
   SELECT_DEVICE_TYPE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE';
   SELECT_DEVICE_TYPE_DESC = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.SELECT_DEVICE_TYPE_DESC';
-  DEVICE_GROUPS = 'COMMON.DEVICE_GROUPS'
+  DEVICE_GROUPS = 'COMMON.DEVICE_GROUPS';
+  NOT_IN_OPERATION = 'COMMON.NOT_IN_OPERATION';
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -1736,7 +1737,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
           description = 'Faulty';
         } else if (device.operationalStatus != 'COMMON.IN_OPERATION') {
           iconName = 'red-vehicle-icon';
-          description = 'COMMON.NOT_IN_OPERATION';
+          description = this.translateService.instant(this.NOT_IN_OPERATION);
         } else if (device.connectionState != 'COMMON.CONNECTED') {
           iconName = 'grey-vehicle-icon';
           description = 'COMMON.DISCONNECTED';

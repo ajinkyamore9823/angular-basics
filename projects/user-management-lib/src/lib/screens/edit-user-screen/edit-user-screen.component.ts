@@ -69,6 +69,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   ngOnInit(): void {
+
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
       this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {

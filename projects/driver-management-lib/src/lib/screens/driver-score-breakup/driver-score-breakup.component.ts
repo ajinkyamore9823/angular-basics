@@ -147,7 +147,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
 
       series: [
         {
-          name: "Score ",
+          name: this.translateService.instant('COMMON.SCORE'),
           data: driverScores,
           pointPlacement: "on",
           showInLegend: false,

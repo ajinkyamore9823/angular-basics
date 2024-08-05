@@ -4,6 +4,7 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { DataTransferService } from '../../service/data-transfer.service';
 
+
 @Component({
   selector: 'lib-li-ion-battery',
   templateUrl: './li-ion-battery.component.html',

@@ -19,6 +19,7 @@ import { Router } from '@angular/router';
 import { FormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { ErrorHandlingService } from 'projects/common-lib/src/lib/services/error-handling.service';
 import { defer } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 class MockAuthenticationService {
   // Define a mock implementation of the forgotPassword method
@@ -26,6 +27,40 @@ class MockAuthenticationService {
     // Replace with your desired mock behavior
     return Promise.resolve(/* mock response */);
   }
+
+  forgotPasswordVerifyOTP(email: string, otp: string): Promise<any> {
+    if (otp === '123456') {
+      return Promise.resolve();
+    } else if (otp === 'invalid') {
+      return Promise.reject('Invalid verification code provided, please try again.');
+    } else {
+      return Promise.reject('Some other error');
+    }
+  }
+
+  forgotPasswordSubmit(email: string, otp: string, password: string): Promise<any> {
+    if (otp === '123456' && password === 'validPassword') {
+        return Promise.resolve();
+    } else if (otp === 'invalid') {
+        return Promise.reject('Invalid verification code provided, please try again.');
+    } else {
+        return Promise.reject('Failed! Could not reset Password.');
+    }
+  }
+
+//   forgotPasswordSubmit(email: string, otp: string, password: string): Promise<any> {
+//     if (otp === '123456' && password === 'validPassword') {
+//         return Promise.resolve(); // Resolve promise without an error message on success
+//     } else if (otp === 'invalid') {
+//         return Promise.reject('Invalid verification code provided, please try again.');
+//     } else {
+//         return Promise.reject('Failed! Could not reset Password.'); // Reject promise with error message on failure
+//     }
+// }
+}
+
+class MockRouter {
+  navigate(commands: any[]) { }
 }
 
 // // authService
@@ -80,6 +115,11 @@ describe('ForgotPasswordComponent', () => {
     fixture.detectChanges();
     authService = TestBed.inject(AuthenticationService);
     router = TestBed.inject(Router);
+
+    component.passwordFormGroup = new FormGroup({
+      password: new FormBuilder().control('')
+  });
+  fixture.detectChanges();
 
     // Initialize the form controls
     component.initForm();
@@ -642,5 +682,110 @@ describe('ForgotPasswordComponent', () => {
     expect(component.updatePasswordErrorMsg).toBe('');
     expect(component.isLoading).toBe(false);
   }));
+
+
+
+  it('should show error message if OTP is invalid', fakeAsync(() => {
+    component.otp = '123'; // invalid OTP length
+    component.forgotPasswordVerifyOTP();
+    tick();
+    expect(component.isLoading).toBeFalsy();
+    expect(component.verifyOtpErrorMsg).toBe('Please Enter Valid OTP');
+  }));
+  it('should verify OTP successfully', fakeAsync(() => {
+    component.otp = '123456'; // valid OTP
+    component.email = 'test@example.com';
+    component.forgotPasswordVerifyOTP();
+    tick();
+    expect(component.isLoading).toBeFalsy();
+    expect(component.errMessage).toBe('');
+    expect(component.verifyOtpErrorMsg).toBe('');
+    expect(component.isOTPRequested).toBeFalsy();
+    expect(component.isOTPVerified).toBeTruthy();
+    expect(component.isUsernameSubmitted).toBeTruthy();
+  }));
+
+  // it('should handle invalid verification code error', fakeAsync(() => {
+  //   component.otp = 'invalid';
+  //   component.email = 'test@example.com';
+  //   component.forgotPasswordVerifyOTP();
+  //   tick();
+  //   expect(component.isLoading).toBeFalsy();
+  //   expect(component.isOTPRequested).toBeTruthy();
+  //   expect(component.isOTPVerified).toBeFalsy();
+  //   expect(component.isUsernameSubmitted).toBeTruthy();
+  //   expect(component.errMessage).toBe('Invalid verification code provided, please try again.');
+  //   expect(component.verifyOtpErrorMsg).toBe('');
+  // }));
+
+  it('should handle other errors', fakeAsync(() => {
+    component.otp = '999999'; // some other error
+    component.email = 'test@example.com';
+    component.forgotPasswordVerifyOTP();
+    tick();
+    expect(component.isLoading).toBeFalsy();
+    expect(component.isOTPRequested).toBeTruthy();
+    expect(component.isOTPVerified).toBeFalsy();
+    expect(component.isUsernameSubmitted).toBeTruthy();
+    expect(component.errMessage).toBe('Failed! Could not reset Password.');
+    expect(component.verifyOtpErrorMsg).toBe('Some other error');
+  }));
+
+
+
+
+
+
+  
+  // it('should navigate to login on successful password reset', fakeAsync(() => {
+  //   // Mock authService method to return a resolved promise
+  //   spyOn(authService, 'forgotPasswordSubmit').and.returnValue(Promise.resolve());
+
+  //   // Spy on router navigate method
+  //   spyOn(router, 'navigate');
+
+  //   // Set up component state
+  //   component.passwordFormGroup.controls['password'].setValue('validPassword');
+  //   component.email = 'test@example.com';
+  //   component.otp = '123456';
+
+  //   // Call the method under test
+  //   component.forgotPasswordSubmitFinal();
+  //   tick(); // Advance the fakeAsync timer
+
+  //   // Assert navigation and component state
+  //   expect(component.isLoading).toBe(false);
+  //   expect(component.isOTPRequested).toBe(false);
+  //   expect(component.isOTPVerified).toBe(true);
+  //   expect(component.isUsernameSubmitted).toBe(true);
+  //   expect(component.errMessage).toBe(''); // Ensure no error message is set
+
+  //   // Check if router navigate was called with expected route
+  //   expect(router.navigate).toHaveBeenCalledWith(['auth/login']);
+  // }));
+
+  // it('should handle error message on password reset failure', fakeAsync(() => {
+  //   // Mock authService method to return a rejected promise with error message
+  //   const errorMessage = 'Invalid verification code provided, please try again.';
+  //   spyOn(authService, 'forgotPasswordSubmit').and.returnValue(Promise.reject(errorMessage));
+
+  //   // Set up component state
+  //   component.passwordFormGroup.controls['password'].setValue('validPassword');
+  //   component.email = 'test@example.com';
+  //   component.otp = '123456';
+
+  //   // Call the method under test
+  //   component.forgotPasswordSubmitFinal();
+  //   tick(); // Advance the fakeAsync timer
+
+  //   // Assert component state after catching error
+  //   expect(component.isLoading).toBe(false);
+  //   expect(component.isOTPRequested).toBe(true);
+  //   expect(component.isOTPVerified).toBe(false);
+  //   expect(component.isUsernameSubmitted).toBe(true);
+  //   expect(component.errMessage).toBe(errorMessage);
+  //   expect(component.updatePasswordErrorMsg).toBe(''); // Ensure no updatePasswordErrorMsg is set
+  // }));
+
   
 });

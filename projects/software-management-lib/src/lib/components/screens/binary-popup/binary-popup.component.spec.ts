@@ -4,6 +4,8 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { FormsModule } from '@angular/forms';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { TOASTER_TYPES } from 'common-lib';
+
 
 describe('BinaryPopupComponent', () => {
   let component: BinaryPopupComponent;
@@ -101,5 +103,97 @@ describe('BinaryPopupComponent', () => {
     expect(component.OnSelectionDone.emit).toHaveBeenCalled();
   });
 
+  it('should properly update the progress bar and container display', () => {
+    const container = jasmine.createSpyObj('container', ['css']);
+    const progressBar = jasmine.createSpyObj('progressBar', ['attr']);
   
+    (window as any).$ = jasmine.createSpy('$').and.callFake((selector: string) => {
+      if (selector === '#disabledBackgroundContainer') {
+        return container;
+      }
+      if (selector === '#progressBar') {
+        return progressBar;
+      }
+    });
+  
+    const setIntervalSpy = jasmine.createSpy('setInterval').and.callFake((fn, interval) => {
+      return setTimeout(fn, interval); 
+    });
+    const clearIntervalSpy = jasmine.createSpy('clearInterval').and.callFake(clearTimeout);
+  
+    const originalSetInterval = global.setInterval;
+    const originalClearInterval = global.clearInterval;
+    global.setInterval = setIntervalSpy;
+    global.clearInterval = clearIntervalSpy;
+  
+    component.progressPercent = -1;
+  
+    component.serverCall();
+  
+    expect(progressBar.attr).toHaveBeenCalledWith('max', 100);
+    expect(progressBar.attr).toHaveBeenCalledWith('value', 30);
+    expect(container.css).toHaveBeenCalledWith('display', 'block');
+  
+    const intervalCallback = setIntervalSpy.calls.mostRecent().args[0];
+    for (let i = 0; i < 10; i++) {
+      intervalCallback();
+    }
+  
+    expect(progressBar.attr).toHaveBeenCalledWith('value', 100);
+  
+    global.setInterval = originalSetInterval;
+    global.clearInterval = originalClearInterval;
+  });  
+  
+  it('should set loading state when type is LOADING', () => {
+    const data = {
+      type: TOASTER_TYPES.LOADING,
+      progressPercent: 50
+    };
+
+    component = new BinaryPopupComponent(TestBed.inject(MatDialogRef), data);
+
+    expect(component.showLoading).toBeTruthy();
+    expect(component.infiniteLoading).toBeFalsy();
+    expect(component.progressPercent).toBe(50);
+  });
+  
+  it('should set execute command state when type is EXECUTE_COMMAND', () => {
+    const data = {
+      type: TOASTER_TYPES.EXECUTE_COMMAND,
+      executeCommandData: { hardwareComponent: 'HC1', command: 'cmd', id: 1 }
+    };
+    component = new BinaryPopupComponent(
+      TestBed.inject(MatDialogRef),
+      data
+    );
+
+    expect(component.showLExecuteCommand).toBeTruthy();
+    expect(component.executeCommandData).toEqual(data.executeCommandData);
+  });
+
+  it('should set showConfirm based on data.showConfirm', () => {
+    const dataWithConfirm = {
+      showConfirm: true,
+      type: TOASTER_TYPES.SUCCESS
+    };
+    component = new BinaryPopupComponent(
+      TestBed.inject(MatDialogRef),
+      dataWithConfirm
+    );
+
+    expect(component.showConfirm).toBeTruthy();
+
+    const dataWithoutConfirm = {
+      showConfirm: false,
+      type: TOASTER_TYPES.SUCCESS
+    };
+    component = new BinaryPopupComponent(
+      TestBed.inject(MatDialogRef),
+      dataWithoutConfirm
+    );
+
+    expect(component.showConfirm).toBeFalsy();
+  });
+
 });

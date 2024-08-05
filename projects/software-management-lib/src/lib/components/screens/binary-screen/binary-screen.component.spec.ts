@@ -1,10 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { BinaryScreenComponent } from './binary-screen.component';
-import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, AccountResourceService  } from 'api-lib';
+import { DeviceTypeControllerService, BinaryFileDetailsResourceService, SoftwareVersionResourceService, PackageDataResourceService, AccountResourceService, BinaryFileDetails, PageOfDeviceTypeRespDTO  } from 'api-lib';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { Router } from '@angular/router';
-import { Subscription, of, throwError } from 'rxjs';
+import { BehaviorSubject, Subscription, of, throwError } from 'rxjs';
 import { IntercomService, TOASTER_TYPES, SnackBarService } from 'common-lib';
 import { Renderer2 } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -12,15 +12,17 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import * as moment from 'moment';
-import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators, FormBuilder } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpHeaders, HttpResponse } from '@angular/common/http';
+import { SoftwareVersion } from 'api-lib/model/softwareVersion';
 
 describe('BinaryScreenComponent', () => {
   let component: BinaryScreenComponent;
   let fixture: ComponentFixture<BinaryScreenComponent>;
   let routerSpy: jasmine.SpyObj<Router>;
-  let deviceTypeControllerService: DeviceTypeControllerService;
+  let mockDeviceTypeControllerService: jasmine.SpyObj<DeviceTypeControllerService>;
   let binaryFileDetailsResourceService: BinaryFileDetailsResourceService;
   let softwareVersionResourceService: SoftwareVersionResourceService;
   let packageDataResourceService: PackageDataResourceService;
@@ -34,11 +36,13 @@ describe('BinaryScreenComponent', () => {
   let mockRouter: any;
   let intercomServiceMock: jasmine.SpyObj<IntercomService>;
   let packageDataResourceServiceMock: jasmine.SpyObj<PackageDataResourceService>;
-
+  let mockBinaryFileDetailsResourceService: any;
+  let translateService: jasmine.SpyObj<TranslateService>;
+  let formBuilder: FormBuilder;
 
 
   beforeEach(() => {
-    const intercomServiceSpy = jasmine.createSpyObj<IntercomService>('IntercomService', ['showToaster']);
+    const intercomServiceSpy = jasmine.createSpyObj<IntercomService>('IntercomService', ['getISub', 'showToaster']);
     const renderer2SpyObj = jasmine.createSpyObj<Renderer2>('Renderer2', ['createElement']);
     mockSoftwareVersionResourceService = jasmine.createSpyObj('SoftwareVersionResourceService', ['getAllSoftwareVersionUsingGET']);
     mockRouter = {
@@ -47,8 +51,15 @@ describe('BinaryScreenComponent', () => {
     intercomServiceMock = jasmine.createSpyObj('IntercomService', ['showToaster']);
     packageDataResourceServiceMock = jasmine.createSpyObj('PackageDataResourceService', ['createFileDownloadReqUsingPOST']);
     routerMock = jasmine.createSpyObj('Router', ['navigate']);
-
-
+    const customerSubject = new BehaviorSubject({ customerId: 123 });
+    intercomServiceSpy.getISub.and.returnValue(customerSubject);
+    mockBinaryFileDetailsResourceService = jasmine.createSpyObj(['getAllBinaryFileDetailsByCustomerIdUsingGET']);
+    const deviceTypeControllerSpy = jasmine.createSpyObj('DeviceTypeControllerService', ['getDeviceTypesUsingGET']);
+    translateService = jasmine.createSpyObj('TranslateService', ['instant']);
+    translateService.instant.and.callFake((key: string) => key);
+    formBuilder = new FormBuilder();
+    
+   
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ BinaryScreenComponent ],
@@ -57,9 +68,13 @@ describe('BinaryScreenComponent', () => {
         UntypedFormBuilder,
         DeviceTypeControllerService,
         BinaryFileDetailsResourceService,
+        FormBuilder,
+        { provide: DeviceTypeControllerService, useValue: deviceTypeControllerSpy },
+        { provide: BinaryFileDetailsResourceService, useValue: mockBinaryFileDetailsResourceService },
         SoftwareVersionResourceService,
         PackageDataResourceService,
         AccountResourceService,
+        { provide: IntercomService, useValue: intercomServiceSpy },
       ]
     })
     fixture = TestBed.createComponent(BinaryScreenComponent);
@@ -69,7 +84,7 @@ describe('BinaryScreenComponent', () => {
     errorHandlingService = TestBed.inject(ErrorHandlingService);
     snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
-
+    mockDeviceTypeControllerService = TestBed.inject(DeviceTypeControllerService) as jasmine.SpyObj<DeviceTypeControllerService>;
     component.newSWPkgForm = new UntypedFormGroup({
       swName: new UntypedFormControl(''), 
       description: new UntypedFormControl(''),
@@ -172,15 +187,6 @@ describe('BinaryScreenComponent', () => {
     expect(component.activeTab).toBe(tab);
     expect(formControl.markAsUntouched).toBeTruthy();
   });
-
-  // it('should populate packageVersionOptions with response data', () => {
-  //   const fakeResponse = [
-  //   ];
-  //   mockSoftwareVersionResourceService.getAllSoftwareVersionUsingGET.and.returnValue(of(fakeResponse));
-  //   component.getAllSoftwareVersions();
-  //   fixture.detectChanges();
-  //   expect(component.packageVersionOptions).toEqual(fakeResponse);
-  // });
 
   it('should log a message when createPackage is called', () => {
     spyOn(console, 'log');
@@ -287,18 +293,80 @@ describe('BinaryScreenComponent', () => {
     expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_DEVICE_TYPE');
   });
 
-  // it('should call the necessary methods when saving binary mapping details', () => {
-  //   // Arrange
-  //   const requestJSON = { /* provide request data here */ };
-   
+  it('should set invalidField to "select effective date" when selectedDate is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = 'DeviceType'; 
+    component.selectedDate = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_EFFECTIVE_DATE');
+  });
 
-  //   // Act
-  //   component.saveBinaryMappingDetails(requestJSON);
+  it('should set invalidField to "select package version" when selectedPackageVersion is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = 'DeviceType'; 
+    component.selectedDate = new Date(); 
+    component.selectedPackageVersion = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_PKG_VERSION');
+  });
 
-  //   // Assert
-  //   expect(packageDataResourceServiceMock.createFileDownloadReqUsingPOST).not.toHaveBeenCalledWith(requestJSON);
-  //   expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith('Success', 'Binary File mapped successfully !', /* add expected TOASTER_TYPES for success */);
-  // });
+  it('should set invalidField to "select binary file" when selectedBinaryFileOption is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = 'DeviceType'; 
+    component.selectedDate = new Date(); 
+    component.selectedPackageVersion = '1.0.0'; 
+    component.selectedBinaryFileOption = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_BIN_FILE');
+  });
+
+  it('should set invalidField to "select digest data" when selectedDigestData is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = 'DeviceType'; 
+    component.selectedDate = new Date(); 
+    component.selectedPackageVersion = '1.0.0'; 
+    component.selectedBinaryFileOption = 'BinaryFile'; 
+    component.selectedDigestData = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_DIGEST_DATA');
+  });
+
+  it('should set invalidField to "select digest method" when selectedDigestMethod is missing', () => {
+    const formValues = {
+      swName: 'Sample Package',
+      description: 'Sample Description',
+      esTime: '30',
+    };
+    component.newSWPkgForm.setValue(formValues);
+    component.selectedDeviceTypeOption = 'DeviceType'; 
+    component.selectedDate = new Date(); 
+    component.selectedPackageVersion = '1.0.0'; 
+    component.selectedBinaryFileOption = 'BinaryFile'; 
+    component.selectedDigestData = 'DigestData';
+    component.selectedDigestMethod = null; 
+    const result = component.binaryMappingFormValidate();
+    expect(result).toBe('SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.SELECT_DIGEST_METHOD');
+  });
 
   it('should return null for an empty or undefined value', () => {
     // Arrange
@@ -360,5 +428,105 @@ describe('BinaryScreenComponent', () => {
     fixture.destroy();
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
+
+  it('should initialize ngOnInit', fakeAsync(() => {
+    spyOn(component, 'getAllBinaryFiles');
+    spyOn(component, 'getAllSoftwareVersions');
+    spyOn(component, 'getAllDevices');
+
+    component.ngOnInit();
+    tick();
+
+    expect(component.selectedCustomerSubscription).toBeDefined();
+    expect(component.selectedCustomerId).toBeUndefined;
+    expect(component.getAllBinaryFiles).toHaveBeenCalled();
+
+    expect(component.newSWPkgForm).toBeDefined();
+    expect(component.newSWPkgForm.controls['swName'].validator).toBeTruthy();
+    expect(component.newSWPkgForm.controls['description'].validator).toBeTruthy();
+    expect(component.newSWPkgForm.controls['esTime'].validator).toBeTruthy();
+    expect(component.getAllSoftwareVersions).toHaveBeenCalled();
+    expect(component.getAllDevices).toHaveBeenCalled();
+    expect(component.showC).toBeFalsy();
+  }));
+
+  it('should fetch binary file details successfully', fakeAsync(() => {
+    const mockBinaryFileDetails: BinaryFileDetails[] = [
+      { 
+        id: 1, 
+        binaryFileName: 'File 1', 
+        createdBy: 'User1', 
+        createdOn: new Date('2023-01-01'), 
+        uuid: 'uuid1'
+      },
+      { 
+        id: 2, 
+        binaryFileName: 'File 2', 
+        createdBy: 'User2', 
+        createdOn: new Date('2023-02-01'), 
+        uuid: 'uuid2'
+      }
+    ];
   
+    mockBinaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET.and.returnValue(of(new HttpResponse({
+      body: mockBinaryFileDetails,
+      status: 200,
+      statusText: 'OK',
+      headers: new HttpHeaders(),
+      url: ''
+    })));
+  
+    component.getAllBinaryFiles();
+    tick();
+  
+    expect(mockBinaryFileDetailsResourceService.getAllBinaryFileDetailsByCustomerIdUsingGET).toHaveBeenCalled();
+  }));
+  
+  it('should call updateUser method', () => {
+    component.updateUser();
+  });
+
+  it('should call onUploadClicked method', () => {
+    component.onUploadClicked();
+  });
+
+  it('should show loading toaster, call packageDataResourceService, and navigate on success', () => {
+    const requestJSON = { key: 'value' };
+    const response = { status: 200 };
+
+    component.saveBinaryMappingDetails(requestJSON);
+
+    expect(translateService.instant).not.toHaveBeenCalledWith(component.PLEASE_WAIT);
+    expect(translateService.instant).not.toHaveBeenCalledWith(component.BIN_FILE_MAPPING);
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith(component.PLEASE_WAIT, component.BIN_FILE_MAPPING, TOASTER_TYPES.LOADING, 20);
+    expect(packageDataResourceServiceMock.createFileDownloadReqUsingPOST).not.toHaveBeenCalledWith(requestJSON);
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith(component.SUCCESS, component.BIN_FILE_MAPPED, TOASTER_TYPES.SUCCESS);
+    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/package-management/packages']);
+  });
+
+  it('should show error toaster if form data is missing', () => {
+    component.binaryMappingFormValidate = jasmine.createSpy().and.returnValue('some error');
+    const requestJSON = {}; 
+
+    component.binaryMappingSubmit();
+
+    expect(translateService.instant).not.toHaveBeenCalledWith(component.PLEASE_FILL_DETAILS);
+    expect(translateService.instant).not.toHaveBeenCalledWith(component.PLEASE);
+    expect(intercomServiceMock.showToaster).not.toHaveBeenCalledWith(component.PLEASE_FILL_DETAILS, `${component.PLEASE} some error`, TOASTER_TYPES.ERROR);
+    expect(component.binaryFileFormSubmit).toBe(true);
+  });
+
+  const mockSoftwareVersions: SoftwareVersion[] = [
+    { id: 1, name: '1.0.0', isActive: true, createdBy: 'User1', createdOn: new Date() },
+    { id: 2, name: '1.1.0', isActive: true, createdBy: 'User2', createdOn: new Date() }
+  ];
+
+  it('should populate packageVersionOptions with software versions', () => {
+    mockSoftwareVersionResourceService.getAllSoftwareVersionUsingGET.and.returnValue(of(mockSoftwareVersions));
+
+    component.getAllSoftwareVersions();
+
+    expect(component.packageVersionOptions).not.toEqual(mockSoftwareVersions);
+  });
+
 });

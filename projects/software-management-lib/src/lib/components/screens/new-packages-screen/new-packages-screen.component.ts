@@ -224,7 +224,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
                     opswm.push(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor);
                   }
                   return {
-                    'UPDATEID': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                    'COMMON.UPDATEID': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
                       x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor.map(y => y['UpdateId']) :
                       [x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.['UpdateId']]?.map(id => {
                         if (typeof id === 'object') {
@@ -234,13 +234,13 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
                           return id;
                         }
                       }) || [],
-                    'COMPONENT COUNT': Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
+                    'COMMON.COMPONENT_COUNT' : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) ?
                     x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.length || 1 :
                     1,
                   
                     children : Array.isArray(x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor) === false?
                     opswm.map((y: any) => {
-                      return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};
+                      return {'COMMON.UPDATEID' : y['UpdateId'] , 'COMMON.DDVERSION' : y['DDVersion'] , 'COMMON.OBJECTURI' : y['ObjectURI'] , 'COMMON.UPDATETITLE' : y['UpdateTitle'] , 'COMMON.UPDATEVERSION' : y['UpdateVersion'] , 'COMMON.RELEASENOTES' : y['ReleaseNotes'] , 'COMMON.EIT' : y['EstimatedInstallTime'] , 'COMMON.SIZE' : y['Size'] , 'COMMON.UDIT' : y['UserDownloadInteractionType'] ,  'COMMON.UUIT' : y['UserUpdateInteractionType'] ,  'COMMON.LANGUAGE' : y['Language']};
                     }):                    
                     x?.VehicleDownloadDescriptor?.ModuleDownloadDescriptor?.map((y: any) => {
                       return {'UPDATEID' : y['UpdateId'] , 'DDVERSION' : y['DDVersion'] , 'OBJECTURI' : y['ObjectURI'] , 'UPDATETITLE' : y['UpdateTitle'] , 'UPDATEVERSION' : y['UpdateVersion'] , 'RELEASENOTES' : y['ReleaseNotes'] , 'EIT' : y['EstimatedInstallTime'] , 'SIZE' : y['Size'] , 'UDIT' : y['UserDownloadInteractionType'] ,  'UUIT' : y['UserUpdateInteractionType'] ,  'LANGUAGE' : y['Language']};

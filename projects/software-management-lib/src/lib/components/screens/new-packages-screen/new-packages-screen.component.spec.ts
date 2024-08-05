@@ -18,7 +18,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
 import { Subscription, of } from 'rxjs';
 import * as service from 'azure-maps-rest';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
@@ -31,11 +31,14 @@ describe('NewPackagesScreenComponent', () => {
   let routerSpy: jasmine.SpyObj<Router>;
   let intercomSpy: jasmine.SpyObj<any>;
   let childComponentSpy: jasmine.SpyObj<any>;
+  let translateServiceMock: jasmine.SpyObj<TranslateService>;
 
   beforeEach(() => {
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     intercomSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
     childComponentSpy = jasmine.createSpyObj('ChildComponent', ['callShLib']);
+    translateServiceMock = jasmine.createSpyObj('TranslateService', ['instant']);
+
     childComponentSpy.callShLib.and.stub();
 
     dialogMock = {
@@ -119,7 +122,8 @@ describe('NewPackagesScreenComponent', () => {
           provide: PackageDataResourceService,
           useFactory: packageDataResourceServiceStub
         },
-        AccountResourceService
+        AccountResourceService,
+        { provide: TranslateService, useValue: translateServiceMock },
       ]
     });
     fixture = TestBed.createComponent(NewPackagesScreenComponent);
@@ -128,6 +132,16 @@ describe('NewPackagesScreenComponent', () => {
     component.child = {
       showC: false
     };
+
+    translateServiceMock.instant.and.callFake((key: string) => {
+      const translations = {
+        [component.NO_DESC_PROVIDED]: 'No description provided',
+        [component.ENTER_SOFT_PKG_DESC]: 'Please enter a software package description'
+      };
+      return translations[key];
+    });
+
+    
   });
 
   it('can load instance', () => {
@@ -501,5 +515,20 @@ it('should unsubscribe from selectedCustomerSubscription on component destructio
   expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
 });
 
+it('should show an error toaster if no file is selected', () => {
+  const updated_no_file_selected = 'No file selected';
+  const updated_please_select_file = 'Please select a file';
+
+  translateServiceMock.instant.and.callFake((key: string) => {
+    if (key === component.NO_FILE_SELECTED) return updated_no_file_selected;
+    if (key === component.PLEASE_SELECT_FILE) return updated_please_select_file;
+  });
+
+  component.file = null;
+
+  component.searchPackage();
+
+  expect(intercomSpy.showToaster).not.toHaveBeenCalledWith(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
+});
 
 });
