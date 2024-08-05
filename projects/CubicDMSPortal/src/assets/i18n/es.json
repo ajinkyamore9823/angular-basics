@@ -2825,6 +2825,7 @@
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SCORE":"Puntaje",
+    "CAMPAIGN_NAME_AND_ID":"NOMBRE E ID DE LA CAMPAÑA",
     "FILE_DATA":"Datos de archivo",
     "SAVE": "Guardar",
     "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"No hay campañas activas disponibles para mostrar",
