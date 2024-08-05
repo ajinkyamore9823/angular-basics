@@ -40,7 +40,7 @@
             <label class="label-class"> Select Vehicle Type</label>
             <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
               <mat-label class="select-placeholder">Select</mat-label>
-              <mat-select #vehicleTypeDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingVehicleType($event)"
+              <mat-select #vehicleTypeDrop [disableOptionCentering]="true" [value]="selectedVehicleType" (selectionChange)="afterSelectingVehicleType($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
                   <div class="option-name-class">
@@ -61,7 +61,7 @@
               <label class="label-class"> Select Fuel Type</label>
               <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
                 <mat-label class="select-placeholder">Select</mat-label>
-                <mat-select #fuelTypeDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingFuelType($event)"
+                <mat-select #fuelTypeDrop [disableOptionCentering]="true" [value]="selectedFuelType" (selectionChange)="afterSelectingFuelType($event)"
                   panelClass="dropdown-with-search below-dropdown-class-new-role" #fuelSelect>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
                     <div class="option-name-class">
@@ -82,8 +82,8 @@
                 <label class="label-class"> Select Vehicle Brand</label>
                 <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
                   <mat-label class="select-placeholder">Select</mat-label>
-                  <mat-select #vehicleBrandDrop [disableOptionCentering]="true" (selectionChange)="afterSelectingVehicleBrand($event)"
-                    panelClass="dropdown-with-search below-dropdown-class-new-role" #brandSelect multiple>
+                  <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
+                    panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple>
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
                     </mat-option>
@@ -319,8 +319,8 @@
           </div>
         </div>
 
-        <div class="container">
-        <div class="row">
+        <div class="second-container">
+        <div class="sec-inner">
           <div class="col-sm vehicle-data-card mr-24">
 
             <div class="card-header-div" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
@@ -493,8 +493,8 @@
         </div>
         </div>
 
-        <div class="container">
-        <div class="row">
+        <div class="sec-inner">
+        <div class="sec-inner">
 
           <div class="col-sm-8 mr-24 map-div">
             <div class="map-text">

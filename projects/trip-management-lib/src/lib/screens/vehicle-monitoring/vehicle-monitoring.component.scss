@@ -953,6 +953,17 @@ button>span {
   fill: #fff;
 }
 
+.second-container {
+  display: flex;
+  width: 100%;
+  margin-top: 8px; 
+}
+
+.sec-inner {
+  display: flex;
+  width: 100%;
+}
+
 .vehicle-data-card {
   padding: 0;
   background: var(--application-background-color-layer-3);
@@ -1233,7 +1244,7 @@ button>span {
 }
 
 .map-div {
-  margin-top: 14px;
+  margin-top: 24px;
   width: 66%;
   border-radius: 8px;
   background: #293746;
@@ -1264,7 +1275,7 @@ button>span {
 
 
 .ota-div {
-  margin-top: 14px;
+  margin-top: 24px;
   border-radius: 8px;
   background: var(--application-background-color-layer-3);
   padding: 0;
