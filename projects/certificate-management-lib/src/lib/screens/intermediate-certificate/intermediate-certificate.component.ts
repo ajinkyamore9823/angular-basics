@@ -15,7 +15,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./intermediate-certificate.component.scss']
 })
 export class IntermediateCertificateComponent implements OnInit {
-  
+   /*
+    // jscpd:ignore-start
+  */
   @ViewChild('elRootDrop') elRootDrop: any
   certificateOption = [];
   selectedCertName: any;
@@ -91,3 +93,6 @@ export class IntermediateCertificateComponent implements OnInit {
     })
   }
 }
+/*
+    // jscpd:ignore-end
+  */

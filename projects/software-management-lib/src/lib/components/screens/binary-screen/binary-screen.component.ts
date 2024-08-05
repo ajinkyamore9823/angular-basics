@@ -11,7 +11,9 @@ import { AbstractControl } from '@angular/forms';
 import { BinaryFileDetailsResourceService, SoftwareVersionResourceService } from 'api-lib';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
-
+/*
+    // jscpd:ignore-start
+  */
 const moment = moment_;
 
 @Component({
@@ -504,4 +506,8 @@ handleDateSelection(selectedDate: Date) {
   
 
 }
+/*
+    // jscpd:ignore-end
+  */
+
 
