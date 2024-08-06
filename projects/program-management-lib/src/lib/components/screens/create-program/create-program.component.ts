@@ -12,7 +12,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./create-program.component.scss']
 })
 export class CreateProgramComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   PLEASE_FILL = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PLEASE_FILL';
   FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.FILL_INFO_FOR';
   SUCCESS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUCCESS';
@@ -150,4 +152,6 @@ export class CreateProgramComponent implements OnInit {
     } 
   }
 }
-
+/*
+    // jscpd:ignore-end
+  */

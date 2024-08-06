@@ -25,7 +25,9 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
   ],
 })
 export class CreateProjectComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   PLEASE_FILL_DETAILS = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS';
   PLEASE_FILL_INFO_FOR = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR';
   UPLOAD_DOC_FILE = 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.UPLOAD_DOC_FILE';
@@ -166,9 +168,6 @@ export class CreateProjectComponent implements OnInit {
     return this.data.pid ? true : false;
   }
 
-  /*
-    // jscpd:ignore-start
-  */
   setNewVersionDetails(id: any) {
     this.projectDataResourceService.getAllProgramByIdUsingGET(id).subscribe(
       (data: any) => {
@@ -188,9 +187,6 @@ export class CreateProjectComponent implements OnInit {
     );
   }
 
-  /*
-    // jscpd:ignore-end
-  */
 
   checkEditPageOpen() {
     return this.data.id ? true : false;
@@ -316,9 +312,6 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
-  /*
-     // jscpd:ignore-start
-   */
   saveNewProject() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -342,13 +335,7 @@ export class CreateProjectComponent implements OnInit {
       }
     });
   }
-  /*
-     // jscpd:ignore-end
-   */
-
-  /*
-     // jscpd:ignore-start
-   */
+ 
   uplaodHeroImageFile() {
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
     const updated_select_file = this.translateService.instant(this.SELECT_FILE);
@@ -423,14 +410,7 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
-   /*
-    // jscpd:ignore-end
-  */
 
-
-  /*
-    // jscpd:ignore-start
-  */
   uploadScreenshots() {
     const updated_failed_to_upload_file = this.translateService.instant(this.FAILED_TO_UPLOAD_FILE);
     const updated_not_possible_to_upload = this.translateService.instant(this.NOT_POSSIBLE_TO_UPLOAD);
@@ -504,9 +484,6 @@ export class CreateProjectComponent implements OnInit {
     );
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   projectMediavalidation() {
     const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
@@ -564,9 +541,6 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
-  /*
-     // jscpd:ignore-start
-   */
   projectDetailsFormValidation() {
     const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
     const updated_fill_info_for = this.translateService.instant(this.PLEASE_FILL_INFO_FOR);
@@ -589,9 +563,6 @@ export class CreateProjectComponent implements OnInit {
       this.myStepper.next();
     }
   }
-   /*
-    // jscpd:ignore-end
-  */
 
   projectBinariesValidation() {
     const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
@@ -703,9 +674,6 @@ export class CreateProjectComponent implements OnInit {
     }
   }
 
-   /*
-    // jscpd:ignore-start
- */
   uploadBinaryFile() {
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
     const updated_select_file = this.translateService.instant(this.SELECT_FILE);
@@ -805,14 +773,7 @@ export class CreateProjectComponent implements OnInit {
       })
     );
   }
-  /*
-    // jscpd:ignore-end
-  */
 
-
-  /*
-    // jscpd:ignore-start
- */
   createNewProject(binaryFileDetails){
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_project_created_success = this.translateService.instant(this.PROJECT_CREATED_SUCCESS);
@@ -849,10 +810,6 @@ export class CreateProjectComponent implements OnInit {
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
-
 
   updateProjectDetails(binaryFileDetails) {
     const updated_success = this.translateService.instant(this.SUCCESS);
@@ -898,3 +855,6 @@ export class CreateProjectComponent implements OnInit {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */

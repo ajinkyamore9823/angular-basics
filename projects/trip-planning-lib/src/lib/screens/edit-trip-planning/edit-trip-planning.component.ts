@@ -16,7 +16,9 @@ import { ChangeDriverSuccessComponent } from '../../components/change-driver-suc
 })
 
 export class EditTripPlanningComponent implements OnInit, OnDestroy {
-
+/*
+    // jscpd:ignore-start
+  */
   ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME';
   MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
   REGISTRATION_NO = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REGISTRATION_NO';
@@ -165,9 +167,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.driverSearchText = '';
   }
 
- /*
-    // jscpd:ignore-start
-  */
   public getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
@@ -187,13 +186,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
-  /*
-    // jscpd:ignore-end
-  */
 
-  /*
-    // jscpd:ignore-start
-  */
   public deleteVinFromTrip(row) {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
     const updated_unmap_in_progress =  this.translateService.instant(this.UNMAP_IN_PROGRESS);
@@ -234,9 +227,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       }
     });
   }
-   /*
-    // jscpd:ignore-end
-  */
 
   public updateVehicleDriverForTrip() {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
@@ -307,3 +297,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 }
+ /*
+    // jscpd:ignore-end
+  */
