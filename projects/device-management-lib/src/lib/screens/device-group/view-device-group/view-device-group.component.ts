@@ -896,7 +896,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             options: data,
             title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEND_COMMAND',
             showLExecuteCommand: true,
-            type: 'EXECUTE_COMMAND',
+            type: TOASTER_TYPES.EXECUTE_COMMAND,
             executeCommandData: element
           }
         });

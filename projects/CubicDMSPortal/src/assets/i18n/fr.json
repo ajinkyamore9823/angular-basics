@@ -1462,7 +1462,7 @@
         "CREATED_SMALL": "créé.",
         "ARE_U_SURE_DELETE": "Êtes-vous sûr de vouloir supprimer",
         "SELECTED_ROUTES": "itinéraires sélectionnés.",
-        "ROUTES_DELETED": "Itinéraires supprimés"
+        "ROUTES_DELETED_SUCCESSFULLY": "Itinéraires supprimés Avec succès"
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",

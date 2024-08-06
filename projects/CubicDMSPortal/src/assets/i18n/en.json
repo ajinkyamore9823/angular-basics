@@ -1463,7 +1463,7 @@
         "CREATED_SMALL": "created.",
         "ARE_U_SURE_DELETE": "Are you sure you want to delete",
         "SELECTED_ROUTES": "selected Routes.",
-        "ROUTES_DELETED": "Routes Deleted"
+        "ROUTES_DELETED_SUCCESSFULLY": "Routes Deleted successfully"
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Route Management",

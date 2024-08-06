@@ -227,7 +227,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
-          this.dialog.open(TripDeleteSuccessComponent);
+          const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+          this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
           this.getAllTrips();
         }, (err) => {
           let errorDetail = err?.error?.detail||'undefined';
@@ -472,8 +473,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.planTripControllerService.deletePlannedTripsByTripIdsUsingDELETE(reqPayload).subscribe((resp: any) => {
-            this.dialog.open(TripDeleteSuccessComponent);
-            this.getAllTrips();
+            const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+            this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
+              this.getAllTrips();
           }, (err) => {
             let errorDetail = err?.error?.detail||'undefined';
             let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
