@@ -33,10 +33,19 @@ export class PopupComponent implements OnInit, AfterViewInit {
   showConfirm = false;
   hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
-    public dialogRef: MatDialogRef < PopupComponent > ,
+    public dialogRef: MatDialogRef <PopupComponent> ,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private translateService:TranslateService
+    private translate:TranslateService
   ) {
+
+    let userSelectedLanguage:any = localStorage.getItem('selectedUserLanguage');
+    userSelectedLanguage = JSON.parse(userSelectedLanguage);
+    if (userSelectedLanguage) {
+      this.translate.use(userSelectedLanguage?.code);
+    }else{
+      this.translate.use('en');
+    }
+
     this.show = data.show || false;
     this.title = data.title || '';
     this.description = data.description || '';
@@ -63,11 +72,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log('showCompleted', this.showCompleted);
-    setTimeout(() => {
-      this.translateService.use('en');
-      console.log('*********(((((()))))))))------->>',this.translateService.instant('COMMON.SUCCESS'));
-    }, 100);
-    
+    this.translate.instant('COMMON.SUCCESS');  
   }
 
   ngAfterViewInit() {

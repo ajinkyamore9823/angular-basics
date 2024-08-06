@@ -436,7 +436,11 @@
         "NEW_GROUP_CREATED_SUCCESS": "New Device Group created successfully",
         "FAILED_CREATE_DEVICE_GROUP": "Failed to create Device Group",
         "DEVICE_CREATION_FAILED": "Device creation failed due to",
-        "DEVICE_GROUP_UPDATED": "Device Group Updated"
+        "DEVICE_GROUP_UPDATED": "Device Group Updated",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Device Group updated successfully",
+        "UPDATED_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
+
 
       },
       "EDIT_GROUP": {
@@ -445,10 +449,7 @@
         "EDIT_GROUP": "Edit Group",
         "EDIT_DEVICE_GROUP": "Edit Device Group",
         "SAVE_GROUP": "Save Group",
-        "DEVICE_GROUP_CREATED_SUCCESS": "Device Group updated successfully",
-        "UPDATED_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
-        "ACCESS_DENIED": "Access Denied",
-        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
+        "ACCESS_DENIED": "Access Denied"
       }
     },
     "DEVICE_MONITORING": {
