@@ -281,7 +281,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
         data: {
           title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUPS_TITLE",
           description: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_GROUP_DESCRIPTION",
-          type: "WARNING",
+          type:TOASTER_TYPES.WARNING
         },
       });
     } else {
@@ -896,7 +896,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
             options: data,
             title: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEND_COMMAND',
             showLExecuteCommand: true,
-            type: 'EXECUTE_COMMAND',
+            type: TOASTER_TYPES.EXECUTE_COMMAND,
             executeCommandData: element
           }
         });
@@ -925,6 +925,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
                 description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
                 progressTitle: '',
                 showLoading: true,
+                type:TOASTER_TYPES.LOADING
               }
             });
             dialogRef1.disableClose = true;

@@ -86,7 +86,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     const updated_user_created_success =  this.translateService.instant(this.USER_CREATED_SUCCESS);
 
     if (!this.validate()) {
-      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      // this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
 

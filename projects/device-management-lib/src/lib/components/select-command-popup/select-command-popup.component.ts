@@ -72,6 +72,7 @@ export class SelectCommandPopupComponent implements OnInit {
         description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     dialogRef1.disableClose = true;

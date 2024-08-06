@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, UserAuthority } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 declare var bigInt;
@@ -295,6 +295,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       },
     });
     const campaignIds = selectedItems.map(item => (item.data.id));
@@ -311,6 +312,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_APPROVED_SUCCESS',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.SUCCESS
           },
         });
         setTimeout(() => {
@@ -327,6 +329,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.ERROR
           },
         });
         setTimeout(() => {
@@ -348,6 +351,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       },
     });
     const campaignIds = selectedItems.map(item => (item.data.id));
@@ -364,6 +368,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_REJECTED_SUCCESS',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.SUCCESS
           },
         });
         setTimeout(() => {
@@ -380,6 +385,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.ERROR
           },
         });
         setTimeout(() => {
