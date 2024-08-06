@@ -665,14 +665,15 @@ export class CustomerDetailsScreenComponent implements OnInit {
   createPermission:string = UserAuthority.CUSTOMER.CREATE_CUSTOMER;
 
   afterSelectingRefDataType(event: any) {
-    // console.log(event);
     this.activeSlide = event?.key;
     this.cardKeys.length = 0;
-    this.CURR_PAGE = 1
-    this.currentSortKey = ""
-    this.currentSortOrder = ""
+    this.CURR_PAGE = 1;
+    this.currentSortKey = "";
+    this.currentSortOrder = "";
     this.getRefDataForKey(event?.key);
+    this.clearSearchText(); // Clear search text when changing view
   }
+
 
   private getRefDataForKey(key: any, sort?: string) {
     this.totalItems = 0;
@@ -1749,8 +1750,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
   clearSearchText() {
-    this.searchFile = '';
-    this.showPrevious = false;
+    this.searchModel = '';
+    this.filteredRefData = [...this.refDataSet];
+    this.totalItems = this.filteredRefData.length;
   }
   @ViewChild('snav') public myNav: MatSidenav;
 
