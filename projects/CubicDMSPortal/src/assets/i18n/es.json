@@ -435,7 +435,8 @@
         "DEVICE_GROUP_CREATED": "Grupo de dispositivos creado",
         "NEW_GROUP_CREATED_SUCCESS": "Nuevo grupo de dispositivos creado correctamente",
         "FAILED_CREATE_DEVICE_GROUP": "No se pudo crear el grupo de dispositivos",
-        "DEVICE_CREATION_FAILED": "La creación del dispositivo falló debido a"
+        "DEVICE_CREATION_FAILED": "La creación del dispositivo falló debido a",
+        "DEVICE_GROUP_UPDATED": "Grupo de dispositivos actualizado"
       },
       "EDIT_GROUP": {
         "NEXT": "SIGUIENTE",
@@ -443,7 +444,6 @@
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
         "SAVE_GROUP": "Guardar Grupo",
-        "DEVICE_GROUP_UPDATED": "Grupo de dispositivos actualizado",
         "DEVICE_GROUP_CREATED_SUCCESS": "Grupo de dispositivos actualizado correctamente",
         "UPDATED_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
         "ACCESS_DENIED": "Acceso denegado",

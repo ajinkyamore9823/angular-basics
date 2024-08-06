@@ -435,7 +435,8 @@
         "DEVICE_GROUP_CREATED": "Groupe d'appareils créé",
         "NEW_GROUP_CREATED_SUCCESS": "Nouveau groupe d'appareils créé avec succès",
         "FAILED_CREATE_DEVICE_GROUP": "Échec de la création du groupe d'appareils",
-        "DEVICE_CREATION_FAILED": "La création du groupe a échoué en raison de"
+        "DEVICE_CREATION_FAILED": "La création du groupe a échoué en raison de",
+        "DEVICE_GROUP_UPDATED": "Groupe d'appareils mis à jour"
       },
       "EDIT_GROUP": {
         "NEXT": "SUIVANT",
@@ -443,7 +444,6 @@
         "EDIT_GROUP": "Modifier le groupe",
         "EDIT_DEVICE_GROUP": "Modifier le groupe d'appareils",
         "SAVE_GROUP": "Enregistrer le groupe",
-        "DEVICE_GROUP_UPDATED": "Groupe d'appareils mis à jour",
         "DEVICE_GROUP_CREATED_SUCCESS": "Groupe d'appareils mis à jour avec succès",
         "UPDATED_FAILED_DUE_TO": "La mise à jour de l'appareil a échoué en raison de \"{{errorDetail}}\"",
         "ACCESS_DENIED": "Accès refusé",

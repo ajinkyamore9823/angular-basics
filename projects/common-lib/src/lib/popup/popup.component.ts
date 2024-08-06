@@ -2,6 +2,7 @@ import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output }
 import { FormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-popup',
@@ -34,6 +35,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   constructor(
     public dialogRef: MatDialogRef < PopupComponent > ,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private translateService:TranslateService
   ) {
     this.show = data.show || false;
     this.title = data.title || '';
@@ -61,6 +63,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log('showCompleted', this.showCompleted);
+    setTimeout(() => {
+      this.translateService.use('en');
+      console.log('*********(((((()))))))))------->>',this.translateService.instant('COMMON.SUCCESS'));
+    }, 100);
+    
   }
 
   ngAfterViewInit() {
