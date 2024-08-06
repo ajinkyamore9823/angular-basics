@@ -1318,17 +1318,19 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(component.totalItems).toBe(1);
   });
 
-  it('should clear search text and set showPrevious to false', () => {
+  it('should clear search text and reset filtered data', () => {
     // Arrange
-    component.searchFile = 'some search text';
-    component.showPrevious = true;
-
+    component.searchModel = 'some search text';
+    component.filteredRefData = [{ id: 1, name: 'Test' }];
+    component.refDataSet = [{ id: 1, name: 'Test' }, { id: 2, name: 'Another' }];
+  
     // Act
     component.clearSearchText();
-
+  
     // Assert
-    expect(component.searchFile).toEqual('');
-    expect(component.showPrevious).toBe(false);
+    expect(component.searchModel).toEqual('');
+    expect(component.filteredRefData).toEqual(component.refDataSet);
+    expect(component.totalItems).toBe(component.refDataSet.length);
   });
 
   it('should return an array with agencyId, operatorId, and operatorName properties', () => {

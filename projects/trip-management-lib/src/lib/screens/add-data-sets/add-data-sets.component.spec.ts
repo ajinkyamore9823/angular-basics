@@ -1,36 +1,67 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { AddDataSetsComponent } from './add-data-sets.component';
 import { MatDialog } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { BatteryRangeControllerService } from 'api-lib';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IntercomService, ErrorHandlingService } from 'common-lib';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 describe('AddDataSetsComponent', () => {
   let component: AddDataSetsComponent;
   let fixture: ComponentFixture<AddDataSetsComponent>;
+  let snackBar: jasmine.SpyObj<MatSnackBar>;
+  let routerMock: jasmine.SpyObj<Router>;
 
   const batteryRangeControllerServiceMock = {
-    createDataSetEntryUsingPOST: () => of({}),
+    createDataSetEntryUsingPOST: jasmine.createSpy().and.returnValue(of({ id: '123' })),
+    updateDataSetUsingPATCH: jasmine.createSpy().and.returnValue(of({})),
+    getUploadURLUsingPOST: jasmine.createSpy().and.returnValue(of({ uploadUrl: 'test-url' })),
+    mapDatasetUsingPOST: jasmine.createSpy().and.returnValue(of({})),
+    processFileUsingPOST: jasmine.createSpy().and.returnValue(of({}))
   };
 
-  const matSnackBarMock = {
-    open: jasmine.createSpy('open'), // You can add more spy methods as needed
+  const intercomServiceMock = {
+    setSelectedModule: jasmine.createSpy(),
+    showToaster: jasmine.createSpy()
+  };
+
+  const errorHandlingServiceMock = {
+    getErrorMsgsForFields: jasmine.createSpy().and.returnValue({})
+  };
+
+  const routeMock = {
+    paramMap: of({
+      get: (param: string) => 'EV_RANGE_PREDICTION'
+    }),
+    queryParams: of({
+      dataSet: JSON.stringify({ id: '1', title: 'Test Data' }),
+      vin: '1234'
+    })
   };
 
   beforeEach(async () => {
+    routerMock = jasmine.createSpyObj('Router', ['navigateByUrl', 'navigate']);
+
     await TestBed.configureTestingModule({
       declarations: [ AddDataSetsComponent ],
       providers: [
-        { provide: MatDialog, useValue: {} }, // Add MatDialog provider with an empty object
-        { provide: BatteryRangeControllerService, useValue: batteryRangeControllerServiceMock }, // Provide the mock
-        { provide: MatSnackBar, useValue: matSnackBarMock },
-        TranslateService
+        TranslateService,
+        { provide: MatDialog, useValue: {} },
+        { provide: BatteryRangeControllerService, useValue: batteryRangeControllerServiceMock },
+        { provide: MatSnackBar, useValue: snackBar },
+        { provide: ActivatedRoute, useValue: routeMock },
+        { provide: IntercomService, useValue: intercomServiceMock },
+        { provide: ErrorHandlingService, useValue: errorHandlingServiceMock },
+        { provide: Router, useValue: routerMock },
+        FormBuilder
       ],
       imports: [
-        RouterTestingModule,MatSnackBarModule,TranslateModule.forRoot()],
+        RouterTestingModule, MatSnackBarModule, TranslateModule.forRoot(), ReactiveFormsModule
+      ],
     })
     .compileComponents();
   });
@@ -44,4 +75,209 @@ describe('AddDataSetsComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // it('should handle zero files gracefully', () => {
+  //   component.totalFiles = 0;
+  //   component.apiUrlList = [];  // Ensure apiUrlList is initialized before calling the method
+
+  //   component.callUploadApi();
+
+  //   // Ensure getUploadURLUsingPOST is not called when there are no files
+  //   expect(batteryRangeControllerServiceMock.getUploadURLUsingPOST.calls.count()).toBe(0);
+
+  //   // Ensure apiUrlList is empty and uploadInProgress is set to false
+  //   expect(component.apiUrlList).toEqual([]);
+  //   expect(component.uploadInProgress).toBeFalsy();
+  // });
+
+  it('should initialize with correct values on init', () => {
+    component.ngOnInit();
+    expect(component.selectedAlgorithm).toBe('EV_RANGE_PREDICTION');
+    expect(component.pageTitle).toBe('Data Management - EV Range');
+    expect(component.breadCrumb).toBe('Data Science > Data Management - EV Range');
+    expect(component.editMode).toBe(true);
+    expect(component.selectedDataSetId).toBe('1');
+    expect(component.vin).toBe('1234');
+  });
+
+  it('should handle file input change', () => {
+    const event = {
+      target: {
+        files: [
+          new File(['content'], 'file1.txt'),
+          new File(['content'], 'file2.txt')
+        ]
+      }
+    };
+    component.onFileInputChange(event);
+    expect(component.selectedFiles.length).toBe(2);
+  });
+
+  it('should not throw an error when dataUpload is called', () => {
+    expect(() => component.dataUpload()).not.toThrow();
+  });
+
+  it('should call processFileUsingPOST once with correct parameters', () => {
+    component.selectedDataSetId = '123';
+    component.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+    component.totalFiles = 1;
+
+    // Call the processFiles method
+    component.processFiles();
+
+    // Expect the method to have been called once
+    expect(batteryRangeControllerServiceMock.processFileUsingPOST).toHaveBeenCalledTimes(1);
+    // Expect it to be called with correct parameters
+    expect(batteryRangeControllerServiceMock.processFileUsingPOST).toHaveBeenCalledWith('123', 'EV_RANGE_PREDICTION');
+  });
+
+  it('should navigate to battery range prediction when selectedAlgorithm is EV_RANGE_PREDICTION', () => {
+    // Set the selectedAlgorithm to 'EV_RANGE_PREDICTION'
+    component.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+
+    // Call the onCancelClick method
+    component.onCancelClick();
+
+    // Expect router.navigateByUrl to have been called with the correct URL
+    expect(routerMock.navigateByUrl).toHaveBeenCalledWith('/screens/data-science/battery-range-prediction');
+  });
+
+  it('should navigate to li-ion battery when selectedAlgorithm is not EV_RANGE_PREDICTION', () => {
+    // Set the selectedAlgorithm to something other than 'EV_RANGE_PREDICTION'
+    component.selectedAlgorithm = 'OTHER_ALGORITHM';
+
+    // Call the onCancelClick method
+    component.onCancelClick();
+
+    // Expect router.navigateByUrl to have been called with the correct URL
+    expect(routerMock.navigateByUrl).toHaveBeenCalledWith('/screens/data-science/li-ion-battery');
+  });
+
+  it('should set activeTab to the provided label', () => {
+    const label = 'Example';
+    component.afterTabSelected(label);
+    expect(component.activeSlide).toBe(label);
+  });
+
+  it('should call mapDatasetUsingPOST with correct parameters in setDataMapping', () => {
+    const dataSetId = '123';
+
+    // Call the setDataMapping method
+    component.setDataMapping(dataSetId);
+
+    // Expect mapDatasetUsingPOST to have been called once
+    expect(batteryRangeControllerServiceMock.mapDatasetUsingPOST).toHaveBeenCalledTimes(1);
+    // Expect it to be called with the correct dataSetId
+    expect(batteryRangeControllerServiceMock.mapDatasetUsingPOST).toHaveBeenCalledWith(dataSetId);
+  });
+
+  it('should update totalFiles and extensions when filesChanged is called', () => {
+    const event = {
+      noOfFiles: 5,
+      fileExtensions: ['.txt', '.csv']
+    };
+
+    // Call the filesChanged method
+    component.filesChanged(event);
+
+    // Expect totalFiles to be updated
+    expect(component.totalFiles).toBe(event.noOfFiles);
+    // Expect extensions to be updated
+    expect(component.extensions).toEqual(event.fileExtensions);
+  });
+
+  it('should call updateDataSetUsingPATCH and navigate on successful form update', () => {
+    const formValues = { dataSetTitle: 'New Title', vin: '5678', algorithm: 'EV_RANGE_PREDICTION' };
+    const dataSetId = '123';
+    const mockResponse = of({});  // Adjust as necessary for your scenario
+
+    component.dataUploadForm.setValue(formValues);
+    component.dataSet = { id: dataSetId };
+
+    batteryRangeControllerServiceMock.updateDataSetUsingPATCH.and.returnValue(mockResponse);
+
+    component.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+
+    component.updateForm();
+
+    expect(batteryRangeControllerServiceMock.updateDataSetUsingPATCH).toHaveBeenCalledWith(dataSetId, {
+      id: dataSetId,
+      title: formValues.dataSetTitle,
+      vin: formValues.vin
+    });
+
+    expect(routerMock.navigateByUrl).toHaveBeenCalledWith('/screens/data-science/battery-range-prediction');
+  });
+
+  it('should call updateDataSetUsingPATCH and navigate to li-ion battery on alternative algorithm', () => {
+    const formValues = { dataSetTitle: 'New Title', vin: '5678', algorithm: 'OTHER_ALGORITHM' };
+    const dataSetId = '123';
+    const mockResponse = of({});
+
+    component.dataUploadForm.setValue(formValues);
+    component.dataSet = { id: dataSetId };
+
+    batteryRangeControllerServiceMock.updateDataSetUsingPATCH.and.returnValue(mockResponse);
+
+    component.selectedAlgorithm = 'OTHER_ALGORITHM';
+
+    component.updateForm();
+
+    expect(batteryRangeControllerServiceMock.updateDataSetUsingPATCH).toHaveBeenCalledWith(dataSetId, {
+      id: dataSetId,
+      title: formValues.dataSetTitle,
+      vin: formValues.vin
+    });
+
+    expect(routerMock.navigateByUrl).toHaveBeenCalledWith('/screens/data-science/li-ion-battery');
+  });
+
+  describe('callUploadApi', () => {
+    beforeEach(() => {
+      component.dataUploadForm = new FormBuilder().group({
+        vin: ['1234'],
+        algorithm: ['EV_RANGE_PREDICTION']
+      });
+      component.totalFiles = 2;
+      component.selectedDataSetId = '1';
+
+      // Resetting the spy call counts
+      batteryRangeControllerServiceMock.getUploadURLUsingPOST.calls.reset();
+    });
+
+    it('should call getUploadURLUsingPOST correct number of times with correct parameters', () => {
+      component.callUploadApi();
+
+      expect(batteryRangeControllerServiceMock.getUploadURLUsingPOST.calls.count()).toBe(2);
+
+      expect(batteryRangeControllerServiceMock.getUploadURLUsingPOST).toHaveBeenCalledWith(
+        '1',
+        'EV_RANGE_PREDICTION',
+        { vin: '1234' }
+      );
+    });
+
+    it('should populate apiUrlList correctly and set uploadInProgress to true', () => {
+      component.callUploadApi();
+
+      expect(component.apiUrlList).toEqual(['test-url', 'test-url']);
+      expect(component.uploadInProgress).toBeTruthy();
+    });
+
+    // it('should handle zero files gracefully', () => {
+    //   component.totalFiles = 0;
+
+    //   component.callUploadApi();
+
+    //   expect(batteryRangeControllerServiceMock.getUploadURLUsingPOST.calls.count()).toBe(0);
+    //   expect(component.apiUrlList).toEqual([]);
+    //   expect(component.uploadInProgress).toBeFalsy();
+    // });
+
+
+    
+  });
+
+
+  
 });

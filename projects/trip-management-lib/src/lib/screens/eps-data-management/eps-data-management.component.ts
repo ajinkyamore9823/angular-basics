@@ -32,7 +32,7 @@ export class EpsDataManagementComponent implements OnInit {
   algorithmsList: any;
   selectedDataSetId: any;
   dRef: any = null;
-  CURR_PAGE: 1;
+  CURR_PAGE: number = 1;
   PAGES = 0;
   selectedPageSize = 5;
   paginatedRows: any[] = [];
