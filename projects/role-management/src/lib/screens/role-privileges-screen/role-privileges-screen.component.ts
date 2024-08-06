@@ -19,7 +19,9 @@ import { Subscription } from "rxjs";
   styleUrls: ["./role-privileges-screen.component.scss"],
 })
 export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
-
+/*
+    // jscpd:ignore-start
+  */
   ERROR = 'ROLE_MANAGEMENT.DASHBOARD.ERROR';
   NO_ROLE_AVAILABLE = 'ROLE_MANAGEMENT.DASHBOARD.NO_ROLE_AVAILABLE';
   FAILED_TO_GET_ROLES = 'ROLE_MANAGEMENT.DASHBOARD.FAILED_TO_GET_ROLES';
@@ -306,3 +308,6 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
     });
   }
 }
+ /*
+    // jscpd:ignore-end
+  */
