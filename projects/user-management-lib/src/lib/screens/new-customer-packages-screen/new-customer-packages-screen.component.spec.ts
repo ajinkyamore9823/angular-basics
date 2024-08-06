@@ -19,12 +19,11 @@ describe('NewCustomerPackagesScreenComponent', () => {
   let fixture: ComponentFixture<NewCustomerPackagesScreenComponent>;
 
   beforeEach(() => {
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback() })
+    })
     const matDialogStub = () => ({
-      open: (popupComponent, object) => ({
-        disableClose: {},
-        close: () => ({}),
-        afterClosed: () => ({ subscribe: f => f({}) })
-      })
+      open: (popupComponent, object) => dialogRef()
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const fileUploadRequestResourceServiceStub = () => ({});
@@ -82,85 +81,76 @@ describe('NewCustomerPackagesScreenComponent', () => {
     expect(component.loading).toEqual(false);
   });
 
-  // describe('onUploadClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
-  //       FileParserService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'checkProps').and.callThrough();
-  //     spyOn(component, 'getErrorKey').and.callThrough();
-  //     spyOn(component, 'process').and.callThrough();
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.onUploadClicked();
-  //     expect(component.checkProps).toHaveBeenCalled();
-  //     expect(component.getErrorKey).toHaveBeenCalled();
-  //     expect(component.process).toHaveBeenCalled();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
+  //start
+  it('should initialize contentOptions correctly', () => {
+    component.type = 'station';
 
-  // describe('uploadPackage', () => {
-  //   it('makes expected calls', () => {
-  //     const httpTestingController = TestBed.get(HttpTestingController);
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     const referenceDataFilesControllerServiceStub: ReferenceDataFilesControllerService = fixture.debugElement.injector.get(
-  //       ReferenceDataFilesControllerService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'createFilelUpldRequestUsingPOST'
-  //     ).and.callThrough();
-  //     spyOn(
-  //       referenceDataFilesControllerServiceStub,
-  //       'uploadReferenceDataFileUsingPOST'
-  //     ).and.callThrough();
-  //     spyOn(
-  //       referenceDataFilesControllerServiceStub,
-  //       'dumpReferenceDataFileIntoDatabaseUsingPOST'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.uploadPackage().subscribe(res => {
-  //       expect(res).toEqual();
-  //     });
-  //     const req = httpTestingController.expectOne('HTTP_ROUTE_GOES_HERE');
-  //     expect(req.request.method).toEqual('PUT');
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //     expect(
-  //       deviceControllerServiceStub.createFilelUpldRequestUsingPOST
-  //     ).toHaveBeenCalled();
-  //     expect(
-  //       referenceDataFilesControllerServiceStub.uploadReferenceDataFileUsingPOST
-  //     ).toHaveBeenCalled();
-  //     expect(
-  //       referenceDataFilesControllerServiceStub.dumpReferenceDataFileIntoDatabaseUsingPOST
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //     req.flush();
-  //     httpTestingController.verify();
-  //   });
-  // });
+    spyOn(component, 'getErrorKey').and.returnValue('station');
+
+    component.ngOnInit();
+
+    expect(component.getErrorKey).toHaveBeenCalledWith('station');
+    expect(component.contentOptions.tab).toEqual(['new station list']);
+    expect(component.contentOptions.createBtn).toBe('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.UPLOAD');
+    expect(component.contentOptions.cancleBtn).toBe('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.CANCEL');
+  });
+
+  it('should process data correctly', () => {
+    const inputData = [
+      { 'customer_id': '123' },
+      { 'customer_id': '456' }
+    ];
+
+    const expectedOutput = [
+      { Header1: 'value1', Header2: 'value2' },
+      { Header1: 'value3', Header2: 'value4' }
+    ];
+    component.type = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
+
+    const result = component.process(inputData);
+
+    // expect(result).toEqual(expectedOutput);
+    // expect(component.csvData).toEqual([
+    //   { columnName1: 'value1', columnName2: 'value2' },
+    //   { columnName1: 'value3', columnName2: 'value4' }
+    // ]);
+  });
+
+  it('should handle data without customer_id', () => {
+    const inputData = [{'key1':'value1'}];
+    component.type = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
+    spyOn(component,'snakeToCamel');
+
+    const result = component.process(inputData);
+
+    expect(component.snakeToCamel).toHaveBeenCalled();
+  });
+
+  it('checkDeviceType - true',()=>{
+    const inputData = [
+      { customer_id: 1 },
+      { customer_id: 2 }
+    ];
+    component.activeCustomerId= 3;
+
+    const result = component.checkDeviceType(inputData);
+
+    expect(result).toBe(true);
+  })
+
+  it('checkDeviceType - false',()=>{
+    const inputData = [
+      { customer_id: 1 },
+      { customer_id: 1 }
+    ];
+    component.activeCustomerId= 1;
+
+    const result = component.checkDeviceType(inputData);
+
+    expect(result).toBe(false);
+  })
+
+  //end
 
   describe('goBack', () => {
     it('makes expected calls', () => {

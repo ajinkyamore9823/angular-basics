@@ -161,9 +161,6 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     return z;
   }
 
-  processData(data){
-    
-  }
   /*
     // jscpd:ignore-end
   */

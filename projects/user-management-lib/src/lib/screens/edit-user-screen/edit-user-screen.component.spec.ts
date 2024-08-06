@@ -8,7 +8,7 @@ import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { of, Subscription } from 'rxjs';
+import { of, Subscription, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
@@ -39,6 +39,9 @@ describe('EditUserScreenComponent', () => {
     { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
     { description: null, displayName: 'User', id: 2, name: 'User' }
   ];
+  const mockUserModel = {
+    userId:1
+  }
 
   beforeEach(() => {
     const routerStub = {
@@ -50,7 +53,11 @@ describe('EditUserScreenComponent', () => {
       })
     };
     const userResourceServiceStub = () => ({
-      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) })
+      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) }),
+      updateUserUsingPUT : (userId,userUpdateDTO) => ({ subscribe : (callback)=>callback({mockUserModel})}),
+      updateUserCustomerUsingPUT: (customerNames,userId) => ({ subscribe : (callback)=>callback({})}),
+      updateUserRoleUsingPUT: (userRoles,userId) => ({ subscribe : (callback)=>callback({})}),
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe : (callback)=>callback({mockUserModel})})
     });
     const intercomServiceStub = () => ({
       getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})}),
@@ -59,7 +66,10 @@ describe('EditUserScreenComponent', () => {
       setSelectedModule: jasmine.createSpy('setSelectedModule'),
       setComponentState: jasmine.createSpy('setComponentState'),
       showToaster: jasmine.createSpy('showToaster'),
-      setPersist: jasmine.createSpy('setPersist')
+      setPersist: jasmine.createSpy('setPersist'),
+      model : {
+        selectedModule:'user-mgmt'
+      }
     });
     const dialogRef = () =>({
       afterClosed: () => ({ subscribe: (callback) => callback(rolesMock) })
@@ -100,6 +110,65 @@ describe('EditUserScreenComponent', () => {
   });
 
   // start 
+  describe('updateUser', () => {
+    beforeEach(() => {
+      spyOn(component, 'validate').and.returnValue(true);
+
+      component.isBusy = false;
+      component.userModel = {
+        userId: 1
+      }
+      component.updateUserForm.setValue({
+        firstName: 'Karan',
+        lastName: 'More',
+        email: 'abc@email.com',
+        phoneNo: 1231231231,
+        roles: '1, 2',
+        customers: 'NY, Demo',
+        tenantId: 1
+      });
+    });
+
+    it('should update user-3', () => {
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      spyOn(userService, 'updateUserUsingPUT').and.callThrough();
+
+      component.updateUser();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.isBusy).toEqual(true);
+
+    });
+
+    it('should update user-4', fakeAsync(() => {
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(userService, 'updateUserUsingPUT').and.callThrough();
+      spyOn(component, 'goBack');
+
+      component.updateUser();
+      tick(1000);
+
+      expect(intercomServ.setPersist).toHaveBeenCalled();
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.isBusy).toEqual(false);
+      expect(component.goBack).toHaveBeenCalled();
+    }));
+
+    it('should Give error response', () => {
+      const errorResponse = { status: 403 };
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      spyOn(userService, 'updateUserUsingPUT').and.returnValue(throwError(errorResponse));
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+      component.updateUser();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+
+    });
+  });
+
   it('ngOnInit',()=>{
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomServ,'getISub').and.callThrough();
@@ -176,6 +245,23 @@ describe('EditUserScreenComponent', () => {
     const result = component.validate();
 
     expect(result).toBe(true);
+  });
+
+  it('should update user', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(component,'validate').and.returnValue(false);
+
+    component.updateUser();
+
+    expect(intercomServ.showToaster).toHaveBeenCalled();
+  });
+
+  it('should update user-2', () => {
+    spyOn(component,'validate').and.returnValue(true);
+    component.isBusy=true;
+
+    component.updateUser();
+
   });
 
   // end
@@ -269,11 +355,12 @@ describe('EditUserScreenComponent',()=>{
     };
     const activatedRouteStub = {
       paramMap: of({
-        get: (key: string) => key === 'id' ? '123' : null
+        get: (key: string) => (key === 'userId') ? 123 : null
       })
     };
     const userResourceServiceStub = () => ({
-      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) })
+      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) }),
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe: (callback)=>callback({})})
     });
     const intercomServiceStub = () => ({
       getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})}),
@@ -324,12 +411,32 @@ describe('EditUserScreenComponent',()=>{
     });
   });
 
+  it('onCustomerClicked - 2',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+    component.customers = null;
+    component.selectedUser = { customers : []};
+    component.selectedUser.customers = [
+      { name: 'NY' }, 
+      { name: 'Demo' }
+    ];
+
+    component.onCustomerClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(CustomerSelectionPopupComponent, {
+      data: {
+        customers: component.customers || component.selectedUser.customers
+      }
+    });
+  });
+
   it('ngOnInit',()=>{
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomServ,'getISub').and.callThrough();
     spyOn(intercomServ,'getPersist').and.callThrough();
     const userService:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
     spyOn(userService,'rolesWithAuthorityGroupsUsingGET').and.callThrough();
+    spyOn(userService,'getUserDetailsByIdUsingGET').and.callThrough();
     component.selectedUser = null;
 
     component.ngOnInit();
@@ -340,6 +447,7 @@ describe('EditUserScreenComponent',()=>{
     expect(intercomServ.setSelectedModule).toHaveBeenCalled();
     expect(intercomServ.setComponentState).toHaveBeenCalled();
     expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
+    expect(userService.getUserDetailsByIdUsingGET).toHaveBeenCalled();
   })
 
 })
