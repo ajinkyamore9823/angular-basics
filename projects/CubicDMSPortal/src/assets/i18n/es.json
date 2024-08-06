@@ -2809,7 +2809,9 @@
       "GET_CERTIFICATE": "Obtener Certificado",
       "CERTIFICATE_TYPE": "Tipo de Certificado",
       "CERTIFICATE_NAME": "Nombre del Certificado",
-      "DOWNLOAD": "Descargar"
+      "DOWNLOAD": "Descargar",
+      "FAILED_DOWNLOAD_CERTIFICATE":"No se pudo descargar el certificado"
+
     },
     "FAILED_TO_GENERATE_CERTIFICATE": "Failed to generate certificate",
     "ROOT_CERTIFICATE_GENERATED": "Root Certificate generated",

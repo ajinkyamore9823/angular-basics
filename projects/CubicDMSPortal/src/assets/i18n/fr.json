@@ -2692,7 +2692,9 @@
       "GET_CERTIFICATE": "Obtenir Certificat",
       "CERTIFICATE_TYPE": "Type de Certificat",
       "CERTIFICATE_NAME": "Nom du Certificat",
-      "DOWNLOAD": "Télécharger"
+      "DOWNLOAD": "Télécharger",
+      "FAILED_DOWNLOAD_CERTIFICATE":"Échec du téléchargement du certificat"
+
     },
     "FAILED_TO_GENERATE_CERTIFICATE": "Échec de la génération du certificat",
     "ROOT_CERTIFICATE_GENERATED": "Certificat racine généré",
