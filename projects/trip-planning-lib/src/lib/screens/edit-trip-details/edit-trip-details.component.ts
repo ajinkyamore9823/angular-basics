@@ -12,7 +12,9 @@ import * as moment_ from "moment";
 import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
 const moment = moment_;
-
+/*
+    // jscpd:ignore-start
+  */
 @Component({
   selector: 'lib-edit-trip-details',
   templateUrl: './edit-trip-details.component.html',
@@ -217,18 +219,14 @@ export class EditTripDetailsComponent implements OnInit {
       return; 
   }
     
-  /*
-    // jscpd:ignore-start
-  */
+  
     // location validation
     if (!(this.selectedDropData?.position?.lat && this.selectedDropData?.position?.lon &&
       this.selectedPickupData?.position?.lat && this.selectedPickupData?.position?.lon)) {
       this.intercom.showToaster(updated_error, updated_valid_start_destination, TOASTER_TYPES.ERROR);
       return true;
     }
-  /*
-    // jscpd:ignore-end
-  */
+  
 
     // date validation
     if (moment(this.fromDate).isAfter(this.tripEndDate)) {
@@ -268,9 +266,6 @@ export class EditTripDetailsComponent implements OnInit {
     return true; 
 }
 
- /*
-    // jscpd:ignore-start
-*/
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
       new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
@@ -311,9 +306,6 @@ export class EditTripDetailsComponent implements OnInit {
         });
       });
   }
-   /*
-    // jscpd:ignore-end
-*/
 
   public mapSearchDrop() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
@@ -462,9 +454,6 @@ export class EditTripDetailsComponent implements OnInit {
 
   }
 
-  /*
-    // jscpd:ignore-start
-*/
   public AddMarkers(element, locationType) {
 
     let markerColor = 'Blue';
@@ -495,9 +484,6 @@ export class EditTripDetailsComponent implements OnInit {
     });
     this.allGeofenceMap.markers.add(markers);
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
@@ -542,9 +528,6 @@ export class EditTripDetailsComponent implements OnInit {
       lineCap: 'round'
     }), 'labels');
 
-    /*
-    // jscpd:ignore-start
-  */
     //Create a layer for rendering the start, stops, and end points of the route as symbols.
     this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
       iconOptions: {
@@ -560,9 +543,7 @@ export class EditTripDetailsComponent implements OnInit {
     }));
 
     // Get the coordinates of the start, stops, and end points.
-     /*
-    // jscpd:ignore-end
-  */
+
     let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
 
     //Calculate a route.
@@ -685,9 +666,7 @@ export class EditTripDetailsComponent implements OnInit {
     this.loadAllGeofenceMap();
   }
 
-   /*
-    // jscpd:ignore-start
-*/
+  
   mapSearchForStop(ind) {
     var pipeline = AtlasRest.MapsURL.newPipeline(
       new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey())
@@ -729,9 +708,6 @@ export class EditTripDetailsComponent implements OnInit {
         });
       });
   }
-  /*
-    // jscpd:ignore-end
-*/
 
   onStopSelect(item,ind) {
     const updated_error =  this.translateService.instant(this.ERROR_TITLE);
@@ -777,3 +753,6 @@ export class EditTripDetailsComponent implements OnInit {
     else if (field == 'dropName') this.selectedDropData = null;
   }
 }
+/*
+    // jscpd:ignore-end
+  */

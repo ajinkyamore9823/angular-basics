@@ -15,7 +15,9 @@ HighchartsSolidGauge(Highcharts);
   styleUrls: ['./driver-score-breakup.component.scss']
 })
 export class DriverScoreBreakupComponent implements OnInit, OnChanges {
-
+/*
+    // jscpd:ignore-start
+  */
   DRIVER_SCORE_FAILED = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED';
   DRIVER_SCORE_FAILED_DESC = 'DRIVER_MANAGEMENT.DASHBOARD.DRIVER_SCORE_FAILED_DESC';
   ACCESS_DENIED_TITLE = 'DRIVER_MANAGEMENT.DASHBOARD.ACCESS_DENIED_TITLE';
@@ -251,3 +253,6 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */

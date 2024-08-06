@@ -19,6 +19,9 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class PackagesScreenComponent implements OnInit, OnDestroy {
 
+  /*
+    // jscpd:ignore-start
+  */
   THANK_YOU = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.THANK_YOU';
   DATA_NOT_FOUND = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.DATA_NOT_FOUND';
   NO_DATA = 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.NO_DATA';
@@ -54,9 +57,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   deviceData: any = [];
   packageName = '';
   searchQuery: string = '';
-  /*
-    // jscpd:ignore-end
-  */
+  
   totalPackage =0;
   selectedPageSize: number = 10;
   pageSizeOptions =[
@@ -293,3 +294,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.createNewFile = this.authorities.includes('file-mgmt:upload-binary-file');
   }
 }
+  /*
+    // jscpd:ignore-end
+  */

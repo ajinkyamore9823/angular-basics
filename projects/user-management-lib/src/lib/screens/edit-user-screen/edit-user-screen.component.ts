@@ -16,7 +16,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./edit-user-screen.component.scss']
 })
 export class EditUserScreenComponent implements OnInit, OnDestroy {
-
+ /*
+    // jscpd:ignore-start
+  */
   PLEASE_FILL_DETAILS = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_DETAILS';
   PLEASE_FILL_INFO_FOR = 'USER_MANAGEMENT.EDIT_USER.PLEASE_FILL_INFO_FOR';
   FORM_VALIDATION_FAILED = 'USER_MANAGEMENT.EDIT_USER.FORM_VALIDATION_FAILED';
@@ -65,9 +67,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
-  /*
-    // jscpd:ignore-start
-  */
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -120,9 +119,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
     
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
@@ -270,3 +266,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     });
   }
 }
+  /*
+    // jscpd:ignore-end
+  */

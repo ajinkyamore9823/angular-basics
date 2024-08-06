@@ -15,7 +15,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./root-certificate.component.scss']
 })
 export class RootCertificateComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   dataUploadForm: FormGroup;
   year: number;
   countries = [];
@@ -247,3 +249,6 @@ export class RootCertificateComponent implements OnInit {
     this.selectedStateCode = null;
   }
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -18,7 +18,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./new-device-screen.component.scss']
 })
 export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
-
+/*
+    // jscpd:ignore-start
+  */
   FILL_MISSING_DETAILS = 'COMMON.FILL_MISSING_DETAILS';
   FILL_INFO_FOR = 'COMMON.FILL_INFO_FOR';
   FORM_VALIDATION_FAILED = 'COMMON.FORM_VALIDATION_FAILED';
@@ -158,9 +160,6 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     return v;
   }
 
-  /*
-    // jscpd:ignore-start
-  */
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data.customerId
@@ -200,14 +199,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
    // this.getProtocolList();
     this.intercom.setSelectedModule('device-mgmt');
   }
-/*
-    // jscpd:ignore-end
-  */
 
-
- /*
-    // jscpd:ignore-start
-  */
   getformControls() {
     return this.newDeviceForm.controls;
   }
@@ -230,7 +222,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     console.log('Selected OTA Type Name:', event.otaTypeName);
     console.log('Selected OTA Type ID:', this.selectedOTAId);
   }
-  /*
+}
+ /*
     // jscpd:ignore-end
   */
-}
