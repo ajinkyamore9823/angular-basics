@@ -199,6 +199,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "outputPath": "dist/CubicDMSPortal",
             "index": "projects/CubicDMSPortal/src/index.html",
             "main": "projects/CubicDMSPortal/src/main.ts",
             "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
