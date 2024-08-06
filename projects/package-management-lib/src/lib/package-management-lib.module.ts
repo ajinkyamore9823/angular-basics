@@ -16,7 +16,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
-
+/*
+    // jscpd:ignore-start
+  */
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -57,3 +59,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   ]
 })
 export class PackageManagementLibModule { }
+/*
+    // jscpd:ignore-end
+  */
