@@ -104,6 +104,7 @@
     }
   }
 }
+
 /*
     // jscpd:ignore-end
   */
@@ -257,12 +258,9 @@ select>option {
 .kamp-success-popup-class,
 .kamp-error-popup-class {
   padding: 30px;
-  font-family: var(--application-primary-font-regular);
   font-size: 15px;
   background: #202E38;
   color: white;
-  // border: 1px solid var(--application-primary-color);
-  // box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 8px;
   width: 400px;
   min-height: 266px;
@@ -283,7 +281,6 @@ select>option {
   }
 
   .kamp-popup-title {
-    font-family: var(--application-primary-font-regular);
     font-size: 30px;
     line-height: 40px;
     text-align: center;
@@ -291,12 +288,57 @@ select>option {
   }
 
   .popup-message {
-    font-family: var(--application-primary-font-regular);
     font-size: 16px;
     margin-top: 15px;
     line-height: 24px;
     text-align: center;
     margin-top: 12px;
+  }
+
+}
+
+.kamp-confirmation-popup-class {
+  padding: 30px;
+  background: #202E38;
+  color: white;
+  border-radius: 8px;
+  min-width: 450px;
+  max-height: 50vh;
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
+  position: relative;
+  max-width: 50vw;
+
+  .confirmation-close-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+  }
+
+  .confirmation-popup-title {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--input-border);
+  }
+
+  .confirmation-popup-title-inner {
+    width: 90%;
+  }
+
+  .confirmation-popup-description {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    padding: 16px 0 24px 0;
+  }
+
+  .confirmation-popup-footer {
+    justify-content: flex-end;
+    display: flex;
+    column-gap: 16px;
   }
 
 }

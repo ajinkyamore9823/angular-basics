@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
@@ -71,12 +71,11 @@ export class DefaultCertificateComponent implements OnInit {
     this.certificateService.generateLeafCertificateUsingPOST(payload).subscribe((res) => {
       if (res) {
         this.spinnerService.hide();
-        const dialogRef = this.dialog.open(SuccessPopupComponent, {
-          data: {
-            action: 'leaf'
-          },
-          backdropClass: "blur-background"
-        });
+        const dialogRef = this.intercom.showToaster(
+          this.translateService.instant('COMMON.SUCCESS'),
+          this.translateService.instant('CERTIFICATE_MANAGEMENT.LEAF_CERTIFICATE_GENERATED')
+          ,TOASTER_TYPES.SUCCESS);
+
         this.defaultCertForm.reset();
         this.elRootDrop.resetLabel();
         this.elInterDrop.resetLabel();
@@ -84,13 +83,7 @@ export class DefaultCertificateComponent implements OnInit {
     }, (err) => {
       this.spinnerService.hide();
       const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
-      const dialogRef = this.dialog.open(ErrorPopupComponent, {
-        data: {
-          title: errorMsg,
-          desc : err.error.detail
-        },
-        backdropClass: "blur-background"
-      });
+      const dialogRef = this.intercom.showToaster(errorMsg,err.error.detail,TOASTER_TYPES.ERROR);
     })
 
   }

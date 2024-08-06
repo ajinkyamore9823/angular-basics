@@ -13,7 +13,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() show: boolean;
   @Input() title: string;
   @Input() progressTitle: string;
-  @Input() description: string;
+  @Input() description: string = '';
   @Input() showLoading = false;
   @Input() showLExecuteCommand = false;
   @Input() showCompleted: false;

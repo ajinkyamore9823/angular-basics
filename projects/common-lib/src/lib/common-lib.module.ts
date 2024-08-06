@@ -17,7 +17,7 @@ import { DateTimePipe } from './kpit-component/pipes/date-time.pipe';
 import { TimeConversionPipe } from './kpit-component/pipes/time-conversion.pipe';
 import { AddZeroForSingalDigitPipe } from './kpit-component/pipes/add-zero-for-singal-digit.pipe';
 import { SpinnerComponent } from './kpit-component/spinner/spinner.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ContactNumberDirective } from './kpit-component/custom-directives/contact-number.directive';
 import { ZipCodeDirective } from './kpit-component/custom-directives/zip-code.directive';
 import { TextOnlyDirective } from './kpit-component/custom-directives/text-only.directive';

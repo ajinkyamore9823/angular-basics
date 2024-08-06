@@ -1,4 +1,4 @@
-<div *ngIf="type !== 'SUCCESS' && type !== 'ERROR' "  [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
+<div *ngIf="type !== 'SUCCESS' && type !== 'CONFIRMATION' && type !== 'ERROR' "  [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
   <div class="roles-select-header">
     <div class="roles-container">
       <div (click)="onClose()" *ngIf="!showLoading">
@@ -72,8 +72,7 @@
   </div>
 </div>
 
-
-<div *ngIf="type === 'SUCCESS'" mat-dialog-content class="kamp-success-popup-class">
+<div *ngIf="type === 'SUCCESS'" class="kamp-success-popup-class">
   <div class="popup-container">
     <div class="close-btn" (click)="onClose()">
       <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
@@ -86,14 +85,14 @@
     <div class="kamp-popup-title">
       {{title | translate}}
     </div>
-    <div class="popup-message">
+    <div *ngIf="description" class="popup-message">
       {{description | translate}}
     </div>
   </div>
 </div>
 
 
-<div *ngIf="type === 'ERROR'" mat-dialog-content class="kamp-error-popup-class">
+<div *ngIf="type === 'ERROR'" class="kamp-error-popup-class">
   <div class="popup-container">
     <div class="close-btn" (click)="onClose()">
       <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
@@ -106,8 +105,37 @@
     <div class="kamp-popup-title">
       {{title | translate}}
     </div>
-    <div class="popup-message">
+    <div *ngIf="description" class="popup-message">
       {{description | translate}}
     </div>
+  </div>
+</div>
+
+
+<div *ngIf="type === 'CONFIRMATION'" class="kamp-confirmation-popup-class">
+
+
+  <div class="confirmation-close-btn" (click)="onClose()">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+  </div>
+
+
+  <div class="confirmation-popup-body">
+    <div class="confirmation-popup-title">
+      <div class="confirmation-popup-title-inner">
+        {{title | translate}}
+      </div>
+    </div>
+
+    <div class="confirmation-popup-description">
+      <div>
+        {{description | translate}}
+      </div>
+    </div>
+  </div>
+
+  <div class="confirmation-popup-footer">
+    <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</button>
+    <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{'COMMON.CONFIRM'|translate}}</button>
   </div>
 </div>
