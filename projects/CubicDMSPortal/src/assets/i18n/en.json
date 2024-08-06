@@ -1709,7 +1709,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Dashboard >> Status >> Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
         "DOWNLOAD": "Download",
         "SORT_BY": "Sort by",

@@ -30,6 +30,7 @@ import { Configuration }                                     from '../configurat
 import { PageOfVehicleFaultStatus } from '../model/pageOfVehicleFaultStatus';
 import { VehicleFilterResponseDTO } from '../model/vehicleFilterResponseDTO';
 import { VehicleComponentStatusDTO } from '../model/vehicleComponentStatusDTO';
+import { Resource } from '../model/resource';
 
 
 @Injectable()
@@ -1290,6 +1291,80 @@ export class VehicleResourceService {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * vehicle components as an Excel file
+     * Generates an Excel file with vehicle components data. If vehicleId is provided along with other parameters, the results will be filtered for the specified vehicleId. If vehicleId is not provided, the results will be filtered according to the provided parameters.
+     * @param customerId customerId
+     * @param brandNames brandNames
+     * @param fleetId fleetId
+     * @param fuelTypeName fuelTypeName
+     * @param search search
+     * @param vehicleId vehicleId
+     * @param vehicleType vehicleType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+    */
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<Resource>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling downloadVehicleComponentsInExcelUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (brandNames) {
+            brandNames.forEach((element) => {
+                queryParameters = queryParameters.append('brandNames', <any>element);
+            })
+        }
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (fleetId !== undefined && fleetId !== null) {
+            queryParameters = queryParameters.set('fleetId', <any>fleetId);
+        }
+        if (fuelTypeName !== undefined && fuelTypeName !== null) {
+            queryParameters = queryParameters.set('fuelTypeName', <any>fuelTypeName);
+        }
+        if (search !== undefined && search !== null) {
+            queryParameters = queryParameters.set('search', <any>search);
+        }
+        if (vehicleId !== undefined && vehicleId !== null) {
+            queryParameters = queryParameters.set('vehicleId', <any>vehicleId);
+        }
+        if (vehicleType !== undefined && vehicleType !== null) {
+            queryParameters = queryParameters.set('vehicleType', <any>vehicleType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Resource>(`${this.basePath}/api/v1/vehicle/components/download/excel`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                responseType: 'blob' as 'json',
                 reportProgress: reportProgress
             }
         );

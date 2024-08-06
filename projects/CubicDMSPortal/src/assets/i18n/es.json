@@ -1827,7 +1827,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Panel >> Estado >> Lista de componentes",
+        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Estado > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
         "DOWNLOAD": "Descargar",
         "SORT_BY": "Ordenar por",

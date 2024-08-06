@@ -1805,21 +1805,34 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       },
       backdropClass: "blur-background"
     });
-    dialogRef.afterClosed().subscribe(result => { });
+    dialogRef.afterClosed().subscribe(result => { 
+      if (result) {
+        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+        this.selectedCustomerId,
+        this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
+        undefined,                    // fleetId if available
+        this.selectedFuelType ? this.selectedFuelType : undefined,
+        this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+        undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
+        this.selectedVehicleType ? this.selectedVehicleType : undefined
+      ).subscribe((resp:any) => {
+          if (resp) {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(resp);
+            downloadLink.download = 'Component RUL List.xlsx';
+            downloadLink.click();
+          }
+        });
+      }
+    });
   }
 
   onViewClick() {
-    // this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
-    // if (this.selectedVehicle.vehicleId) {
-    //   this.router.navigateByUrl(`/screens/trip-mgmt/vehicle-monitoring/vehicle-component-list/${this.selectedVehicle.vehicleId}`);
-    // } else {
-    //   console.error('Vehicle ID not found!');
-    // }
-
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (this.selectedVehicle.vehicleId) {
-      localStorage.setItem('vehicleId', this.selectedVehicle.vehicleId);
-      this.router.navigate(['screens/trip-mgmt/vehicle-monitoring/vehicle-component-list']);
+      this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+        queryParams: { vehicleId: this.selectedVehicle.vehicleId }
+      });
     } else {
       console.error('Vehicle ID not found!');
     }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { VehicleComponentStatusDTO, VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
@@ -24,7 +24,8 @@ export class VehicleComponentListComponent implements OnInit {
     private dialog: MatDialog,
     private router: Router,
     public vehicleResourceService: VehicleResourceService,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private activatedRoute: ActivatedRoute,
   ) { }
 
   mainContentOptions = {
@@ -41,22 +42,22 @@ export class VehicleComponentListComponent implements OnInit {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  selectedVehicleId;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngOnInit(): void {
-  //  this.activatedRoute.paramMap.subscribe((params: any) => {
-    // const vehicleId = params.get('vehicleId');
-    const vehicleId = localStorage.getItem('vehicleId');
+   this.activatedRoute.queryParamMap.subscribe((params: any) => {
+    this.selectedVehicleId = params.get('vehicleId');
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if(data && data?.customerId){
       this.selectedCustomerId = data.customerId
-      this.fetchComponentData(vehicleId);
+      this.fetchComponentData(this.selectedVehicleId);
       }
     }); 
-  // });
+  });
    
   }
 
@@ -170,11 +171,29 @@ export class VehicleComponentListComponent implements OnInit {
       data: {
         action: 'compList',
         msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
-        vinId: '1N4AL11D96C260042'
+        vinId: this.vin
       },
       backdropClass: "blur-background"
     });
-    dialogRef.afterClosed().subscribe(result => { });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+          this.selectedCustomerId,
+          undefined,               // vehicleBrand
+          undefined,               // fleetID
+          undefined,               // fuelType
+          undefined,               // search
+          this.selectedVehicleId,  // vehicleId
+        ).subscribe((resp: any) => {
+          if (resp) {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(resp);
+            downloadLink.download = `Component RUL List of VehicleId ${this.selectedVehicleId}.xlsx`;
+            downloadLink.click();
+          }
+        });
+      }
+    });
   }
 
   onBackClick() {

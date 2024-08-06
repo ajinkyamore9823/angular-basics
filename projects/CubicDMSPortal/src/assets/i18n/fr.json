@@ -1709,7 +1709,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Tableau de bord >> Statut >> Liste des composants",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Statut > Liste des composants",
         "COMPONENTS_LIST": "Liste des composants",
         "DOWNLOAD": "Télécharger",
         "SORT_BY": "Trier par",

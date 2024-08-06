@@ -21,7 +21,7 @@ const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring/:vin/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
-  { path: 'vehicle-monitoring/vehicle-component-list', component: VehicleComponentListComponent },
+  { path: 'vehicle-monitoring/comp-list', component: VehicleComponentListComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
   { path: 'geofence-create', component: GeofenceCreateComponent},
