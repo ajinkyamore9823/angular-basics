@@ -410,7 +410,7 @@
                       [disabled]="showView != 'map'" mat-button (click)="onGoClicked()">{{'COMMON.FILTER' | translate}}</button>
                       </div>
                         <app-dropdown *ngIf="showView != 'map'"  
-                          (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4 app-dropdown-1">{{'COMMON.SORT_BY' | translate}}
+                          (afterSelected)="afterSelectingSortParams($event)" [key]="'key'" [options]="sortOptions" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'" class="filterSelect col-md-4 app-dropdown-1">{{'COMMON.SORT_BY' | translate}}
                         </app-dropdown>
                         <app-select-search *ngIf="showView !== 'list' && showView !== 'map'" [dropdownName]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'" 
                           (afterSelected)="afterColSelect($event)" [selectedLabel]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW'" [isSearch]="true" [isCheckbox]="true"
