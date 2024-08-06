@@ -2,6 +2,7 @@ import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output }
 import { FormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-popup',
@@ -12,7 +13,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() show: boolean;
   @Input() title: string;
   @Input() progressTitle: string;
-  @Input() description: string;
+  @Input() description: string = '';
   @Input() showLoading = false;
   @Input() showLExecuteCommand = false;
   @Input() showCompleted: false;
@@ -32,9 +33,19 @@ export class PopupComponent implements OnInit, AfterViewInit {
   showConfirm = false;
   hardwareComponents = ['HC1', 'HC2', 'HC3'];
   constructor(
-    public dialogRef: MatDialogRef < PopupComponent > ,
+    public dialogRef: MatDialogRef <PopupComponent> ,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private translate:TranslateService
   ) {
+
+    let userSelectedLanguage:any = localStorage.getItem('selectedUserLanguage');
+    userSelectedLanguage = JSON.parse(userSelectedLanguage);
+    if (userSelectedLanguage) {
+      this.translate.use(userSelectedLanguage?.code);
+    }else{
+      this.translate.use('en');
+    }
+
     this.show = data.show || false;
     this.title = data.title || '';
     this.description = data.description || '';
@@ -61,6 +72,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log('showCompleted', this.showCompleted);
+    this.translate.instant('COMMON.SUCCESS');  
   }
 
   ngAfterViewInit() {

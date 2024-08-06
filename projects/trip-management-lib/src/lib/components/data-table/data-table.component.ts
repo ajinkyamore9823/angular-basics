@@ -163,7 +163,8 @@ export class DataTableComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -252,7 +253,8 @@ export class DataTableComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

@@ -196,6 +196,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
@@ -301,6 +302,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl;
@@ -343,7 +345,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
               title: this.uploadInfo.title,
               description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
               showLoading: false,
-              showCompleted: true
+              showCompleted: true,
+              type:TOASTER_TYPES.SUCCESS
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -357,6 +360,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
             data: {
               title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FAILED_UPLOAD_FILE',
               description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.NOT_POSSIBLE_TO_UPLOAD`,
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -506,6 +510,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     setTimeout(() => {
@@ -555,7 +560,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           title: this.uploadInfo.title,
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPDATED_SUCESS',
           showLoading: false,
-          showCompleted: true
+          showCompleted: true,
+          type:TOASTER_TYPES.SUCCESS
         }
       });
       successPopup.afterClosed().subscribe(() => {
@@ -566,6 +572,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FAILED_UPDATE_PKG',
           description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FOUND_EXISTING_PKG`,
+          type:TOASTER_TYPES.ERROR
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -593,6 +600,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;

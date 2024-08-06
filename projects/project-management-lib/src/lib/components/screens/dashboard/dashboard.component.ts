@@ -265,6 +265,7 @@ export class DashboardComponent implements OnInit {
           title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.SUBMITTING',
           description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.WAIT_WHILE_SUBMIT',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         },
       });
     this.projectResourceService.updateProjectStatusUsingPUT(project.id).subscribe(
@@ -298,6 +299,7 @@ export class DashboardComponent implements OnInit {
             description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.FAILED_SUBMIT',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.ERROR
           },
         });
       }
@@ -329,7 +331,8 @@ export class DashboardComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

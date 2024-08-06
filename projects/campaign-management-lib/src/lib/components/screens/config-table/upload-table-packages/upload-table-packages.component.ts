@@ -187,6 +187,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
 
           });
@@ -269,6 +270,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
 
       });
@@ -313,7 +315,8 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOAD_SUCCESS',
               progressTitle: '',
               showLoading: false,
-              showCompleted: true
+              showCompleted: true,
+              type:TOASTER_TYPES.SUCCESS
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -333,7 +336,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             data: {
               title: title,
               description: desc,
-              type : "ERROR"
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -352,7 +355,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
         data: {
           title: title,
           description: desc,
-          type: "ERROR"
+          type:TOASTER_TYPES.ERROR
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -421,7 +424,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           data: {
             title: title,
             description: desc,
-            type: "ERROR"
+            type:TOASTER_TYPES.ERROR
           }
         });
       }
@@ -562,6 +565,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
 
           });

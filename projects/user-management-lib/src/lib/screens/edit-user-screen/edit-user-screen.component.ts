@@ -187,7 +187,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     const updated_update_success =  this.translateService.instant(this.UPDATE_SUCCESS);
 
     if (!this.validate()) {
-      this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      // this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
       return;
     }
     
@@ -203,11 +203,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       ...this.userModel,
       ...this.updateUserForm.value
     }).subscribe((d) => {
-      console.log(d);
 
       this.patchCustomers(this.userModel.userId);
       this.patchRoles(this.userModel.userId);
-      this.intercom.showToaster(updated_user_updated, updated_has_been_updated, TOASTER_TYPES.SUCCESS);
       setTimeout(() => {
         if (this.userModel) {
           this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
@@ -216,7 +214,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
             localStorage.removeItem('backupRoles');
             this.intercom.showToaster(updated_success, updated_update_success, TOASTER_TYPES.SUCCESS);
             this.isBusy = false;
-            console.log('next', userDetails);
           });
         }
         if (this.intercom.model.selectedModule === 'user-mgmt') {

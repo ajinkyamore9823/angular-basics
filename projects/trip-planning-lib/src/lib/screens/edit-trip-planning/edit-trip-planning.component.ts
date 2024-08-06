@@ -8,6 +8,7 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../components/change-driver-confirmation/change-driver-confirmation.component';
 import { ChangeDriverSuccessComponent } from '../../components/change-driver-success/change-driver-success.component';
+import { title } from 'process';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -203,7 +204,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -249,14 +251,16 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         const loadingToast = this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
   
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
-          this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
+          // this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
           this.enableUpdateButton = false;
   
           setTimeout(() => {
             this.dialog.closeAll();
-            const successPopup = this.dialog.open(ChangeDriverSuccessComponent, {
-              data: {},
+            const successPopup = this.dialog.open(PopupComponent, {
+              data: {
+                title: updated_changed_success
+              },
               disableClose: true
             });
   

@@ -510,6 +510,7 @@ onApproveClicked(selectedItems: any[]) {
       description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
       progressTitle: '',
       showLoading: true,
+      type:TOASTER_TYPES.LOADING
     },
   });
 
@@ -533,6 +534,7 @@ onApproveClicked(selectedItems: any[]) {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_APPROVED_SUCCESS',
           progressTitle: '',
           showLoading: false,
+          type:TOASTER_TYPES.SUCCESS
         },
       });
       setTimeout(() => {
@@ -550,6 +552,7 @@ onApproveClicked(selectedItems: any[]) {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_APPROVE_PKG',
           progressTitle: '',
           showLoading: false,
+          type:TOASTER_TYPES.ERROR
         },
       });
       setTimeout(() => {
@@ -566,6 +569,7 @@ onRejectClicked(selectedItems: any[]) {
       description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
       progressTitle: '',
       showLoading: true,
+      type:TOASTER_TYPES.LOADING
     },
   });
 
@@ -588,6 +592,7 @@ onRejectClicked(selectedItems: any[]) {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_REJECTED_SUCCESS',
           progressTitle: '',
           showLoading: false,
+          type:TOASTER_TYPES.SUCCESS
         },
       });
       setTimeout(() => {
@@ -605,6 +610,7 @@ onRejectClicked(selectedItems: any[]) {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_REJECT_PKG',
           progressTitle: '',
           showLoading: false,
+          type:TOASTER_TYPES.ERROR
         },
       });
       setTimeout(() => {

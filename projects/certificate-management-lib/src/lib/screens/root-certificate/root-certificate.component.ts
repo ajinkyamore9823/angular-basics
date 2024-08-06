@@ -213,25 +213,18 @@ export class RootCertificateComponent implements OnInit {
       this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          const dialogRef = this.dialog.open(SuccessPopupComponent, {
-            data: {
-              action: 'root'
-            },
-            backdropClass: "blur-background"
-          });
+          this.intercom.showToaster(
+            this.translateService.instant('COMMON.SUCCESS'),
+            this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE_GENERATED'),
+            TOASTER_TYPES.SUCCESS
+          );
           this.resetFormValues();
           this.spinnerService.hide();
         }
       }, (err) => {
         this.spinnerService.hide();
         const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
-        const dialogRef = this.dialog.open(ErrorPopupComponent, {
-          data: {
-            title: errorMsg,
-            desc : err.error.detail
-          },
-          backdropClass: "blur-background"
-        });
+        this.intercom.showToaster(errorMsg, err.error.detail, TOASTER_TYPES.ERROR);
       });
     }
   }

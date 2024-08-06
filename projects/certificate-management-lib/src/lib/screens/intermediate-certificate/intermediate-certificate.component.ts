@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CertificateControllerService } from 'api-lib';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { Subscription } from 'rxjs';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
@@ -59,12 +59,11 @@ export class IntermediateCertificateComponent implements OnInit {
     this.spinnerService.show();
     this.certificateService.intermediateCertificateUsingPOST(payload).subscribe((res)=>{
        if(res){
-        const dialogRef = this.dialog.open(SuccessPopupComponent, {
-          data: {
-            action: 'intermediate'
-          },
-          backdropClass: "blur-background"
-        });
+        this.intercom.showToaster(
+          this.translateService.instant('COMMON.SUCCESS'),
+          this.translateService.instant('CERTIFICATE_MANAGEMENT.INTERMEDIATE_CERTIFICATE_GENERATED'),
+          TOASTER_TYPES.SUCCESS
+        );
         this.intermediateCertForm.reset();
         this.elRootDrop.resetLabel();
         this.spinnerService.hide();
@@ -72,13 +71,7 @@ export class IntermediateCertificateComponent implements OnInit {
       }, (err) => {
         this.spinnerService.hide();
         const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
-        const dialogRef = this.dialog.open(ErrorPopupComponent, {
-          data: {
-            title: errorMsg,
-            desc : err.error.detail
-          },
-          backdropClass: "blur-background"
-        });
+        this.intercom.showToaster(errorMsg, err.error.detail, TOASTER_TYPES.ERROR);
       }
   )
   }
