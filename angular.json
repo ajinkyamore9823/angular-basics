@@ -199,7 +199,6 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/CubicDMSPortal",
             "index": "projects/CubicDMSPortal/src/index.html",
             "main": "projects/CubicDMSPortal/src/main.ts",
             "polyfills": "projects/CubicDMSPortal/src/polyfills.ts",
@@ -247,6 +246,7 @@
                   "with": "projects/CubicDMSPortal/src/environments/environment.prod.ts"
                 }
               ],
+              "outputPath": "dist/CubicDMSPortal",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -276,6 +276,7 @@
                   "with": "projects/CubicDMSPortal/src/environments/environment.dev.ts"
                 }
               ],
+              "outputPath": "dist/CubicDMSPortal",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
@@ -290,6 +291,7 @@
                   "with": "projects/CubicDMSPortal/src/environments/environment.aws-dev.ts"
                 }
               ],
+              "outputPath": "dist/CubicDMSPortal/aws-dev",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
@@ -304,6 +306,7 @@
                   "with": "projects/CubicDMSPortal/src/environments/environment.az-dev.ts"
                 }
               ],
+              "outputPath": "dist/CubicDMSPortal/azure-dev",
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,
