@@ -64,15 +64,13 @@ export class RootCertificateComponent implements OnInit {
 
   createForm() {
 
-    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
-
     this.dataUploadForm = this.formBuilder.group({
       rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       year: [1],
-      days: [`365 ${daysStr}`],
+      days: [365],
       countryName: ['', [Validators.required]],
       stateName: [''],
       cityName: [''],
@@ -110,8 +108,7 @@ export class RootCertificateComponent implements OnInit {
 
   updateDays(years: number) {
     const days = years * 365;
-    const daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
-    this.dataUploadForm.get('days').setValue(`${days} ${daysStr}`);
+    this.dataUploadForm.get('days').setValue(days);
   }
 
   getCountries() {
@@ -207,7 +204,7 @@ export class RootCertificateComponent implements OnInit {
         state: this.selectedStateCode,
         locality: this.selectedCityName,
         orgName: formValues.organizationName,
-        daysTillExpire: formValues.days.slice(0, -5),
+        daysTillExpire: formValues.year*365,
         rootCaPrefix: formValues.prefixName,
         customerId: this.selectedCustomerId,
       };
@@ -232,12 +229,11 @@ export class RootCertificateComponent implements OnInit {
 
   resetFormValues(){
     
-    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: `365 ${daysStr}`,
+      days: 365,
       prefixName:''
     });
     this.states = [];
