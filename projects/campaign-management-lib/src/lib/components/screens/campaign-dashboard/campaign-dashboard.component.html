@@ -47,8 +47,7 @@
 
         <div class="table-container-top" #tableContainer>
           <ngx-datatable (scroll)="onScroll()" class="bootstrap" [rows]="activePaginatedRows[CURR_PAGE - 1]" [columnMode]="ColumnMode.force"
-            [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px"
-            [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_ACTIVE_CAMPAIGNS' | translate)}">
+            [headerHeight]="44" [rowHeight]="44" [limit]="selectedPageSize" columnWidth="30px" [messages]="{emptyMessage:('')}">
             <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_NAME'|translate}}"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template class="p-20" let-value="value" ngx-datatable-cell-template>
@@ -106,6 +105,9 @@
               </ng-template>
             </ngx-datatable-column>
           </ngx-datatable>
+          <div *ngIf="filteredActiveCampaigns.length === 0" class="empty-row">
+            {{ 'COMMON.NO_ACTIVE_CAMPAIGNS_TO_DISPLAY' | translate }}
+          </div>
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">
@@ -210,9 +212,7 @@
 
         <div class="table-container-top">
           <ngx-datatable (scroll)="onScroll()" class="bootstrap" [rows]="pausedPaginatedRows[P_CURR_PAGE - 1]"
-            [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="44"
-            [messages]="{emptyMessage: ('CAMPAIGN_MANAGER_DASHBOARD.NO_PAUSED_CAMPAIGN' | translate)}">
-
+            [limit]="pausedSelectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="44" [messages]="{emptyMessage:('')}">
             <ngx-datatable-column headerClass="campaign-name-class" cellClass="campaign-name-class" name="{{'CAMPAIGN_MANAGER_DASHBOARD.CAMPAIGN_NAME'|translate}}"
               prop="campaignName" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value"  ngx-datatable-cell-template>
@@ -275,8 +275,10 @@
                 <button class="kamp-secondary-button-with-border" (click)="onResumeClick(row)">{{'CAMPAIGN_MANAGER_DASHBOARD.RESUME'|translate}}</button>
               </ng-template>
             </ngx-datatable-column>
-
           </ngx-datatable>
+          <div *ngIf="filteredPausedCampaigns.length === 0" class="empty-row">
+            {{ 'COMMON.NO_PAUSED_CAMPAIGNS_TO_DISPLAY' | translate }}
+          </div>
 
           <div class="row-sb p-3 vcenter page-container-top">
             <div *ngIf="viewAllbtn" class="page-size-container campaign-page-size-container">

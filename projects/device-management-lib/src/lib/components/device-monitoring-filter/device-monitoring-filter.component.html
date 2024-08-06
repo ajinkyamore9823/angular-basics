@@ -59,11 +59,11 @@
                               [options]="sortOptions" [key]="'key'" (afterSelected)="afterSelectingSortParams($event)" [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
                               class="filterSelect col-md-4 app-sort-dropdown">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY' | translate}}
                             </app-dropdown>
-                            <app-select-search [dropdownName]="'Data View'"
+                            <app-select-search [dropdownName]="'COMMON.DATA_VIEW' | translate"
                               [options]="selectCols" [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
                               (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true" [isCheckbox]="true"
                               class="filterSelect2 col-md-6 app-select-search-dropdown" [maxSelection]="2" [showSelectAll]="false"
-                              [searchPlaceholder]="'Select max 2 properties'">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW' | translate}}</app-select-search>
+                              [searchPlaceholder]="'COMMON.SELECT_MAX_2' | translate">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.DATA_VIEW' | translate}}</app-select-search>
                           </div>
                         </div>
                         <div class="col-md-12">

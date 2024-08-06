@@ -12,8 +12,12 @@ import { Router } from '@angular/router';
 @Injectable({ providedIn: 'root' })
 export class ApplicationInterceptor implements HttpInterceptor {
 
-  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
-    private router: Router, private localStorageService: LocalStorageService, private intercom: IntercomService) { }
+  constructor(private errorHandlingService: ErrorHandlingService,
+    private authService: AuthenticationService,
+    private router: Router,
+    private localStorageService: LocalStorageService,
+    private intercom: IntercomService,
+  ) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -97,6 +101,12 @@ export class ApplicationInterceptor implements HttpInterceptor {
         // }, err => {
         //   console.log(err);
         // });
+
+        let takeReload = false;
+        if(!window.location.href.includes('auth/login')){
+          takeReload = true;
+        }
+        
         this.error401Count = 0;
         this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
         this.authService.currentAuthState = {
@@ -108,7 +118,9 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.localStorageService.removeItem('userData');
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
-        // window.location.reload();
+        if(takeReload){
+          window.location.reload();
+        }
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -126,6 +138,12 @@ export class ApplicationInterceptor implements HttpInterceptor {
       // }, err => {
       //   console.log(err);
       // });
+
+      let takeReload = false;
+        if(!window.location.href.includes('auth/login')){
+          takeReload = true;
+        }
+
       this.error401Count = 0;
       this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
       this.authService.currentAuthState = {
@@ -137,8 +155,9 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.localStorageService.removeItem('userData');
       this.localStorageService.clearStorage();
       this.localStorageService.setItem('config',conf);
-      // window.location.reload();
-
+      if(takeReload){
+        window.location.reload();
+      }
       return throwError(error);
     }
   }

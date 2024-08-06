@@ -220,7 +220,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
         });
         this.privilegesOptions = this.merge(this.privilegesOptions, this.roleAuthorities);
         if (this.rolesPrivilages.authorities) {
-          this.processOnData(this.rolesPrivilages.authorities);
+          // this.processOnData(this.rolesPrivilages.authorities);
         }
       });
     });
@@ -243,7 +243,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
         })
       })
     })
-    return this.privilegesOptions;
+    return privilegesOptions;
   }
 
   /*

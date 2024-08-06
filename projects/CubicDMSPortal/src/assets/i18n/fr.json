@@ -435,7 +435,12 @@
         "DEVICE_GROUP_CREATED": "Groupe d'appareils créé",
         "NEW_GROUP_CREATED_SUCCESS": "Nouveau groupe d'appareils créé avec succès",
         "FAILED_CREATE_DEVICE_GROUP": "Échec de la création du groupe d'appareils",
-        "DEVICE_CREATION_FAILED": "La création du groupe a échoué en raison de"
+        "DEVICE_CREATION_FAILED": "La création du groupe a échoué en raison de",
+        "DEVICE_GROUP_UPDATED": "Groupe d'appareils mis à jour",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Groupe d'appareils mis à jour avec succès",
+        "UPDATED_FAILED_DUE_TO": "La mise à jour de l'appareil a échoué en raison de \"{{errorDetail}}\"",
+        "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur"
+
       },
       "EDIT_GROUP": {
         "NEXT": "SUIVANT",
@@ -443,11 +448,7 @@
         "EDIT_GROUP": "Modifier le groupe",
         "EDIT_DEVICE_GROUP": "Modifier le groupe d'appareils",
         "SAVE_GROUP": "Enregistrer le groupe",
-        "DEVICE_GROUP_UPDATED": "Groupe d'appareils mis à jour",
-        "DEVICE_GROUP_CREATED_SUCCESS": "Groupe d'appareils mis à jour avec succès",
-        "UPDATED_FAILED_DUE_TO": "La mise à jour de l'appareil a échoué en raison de \"{{errorDetail}}\"",
-        "ACCESS_DENIED": "Accès refusé",
-        "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur"
+        "ACCESS_DENIED": "Accès refusé"
       }
     },
     "DEVICE_MONITORING": {
@@ -1272,7 +1273,7 @@
       "FILE_IS_EXTRACTING": "Le fichier est en cours d'extraction, veuillez patienter. Ne pas annuler l'action.",
       "REF_DATA_FILE_UPLOADING": "Téléchargement du fichier de données de référence...",
       "DATA_SAVED": "Données Enregistrées",
-      "DATA_SAVED_SUCESS": "Les données de {{type}} ont été enregistrées avec succès.",
+      "DATA_SAVED_SUCCESS": "Les données de l'{{type}} ont été enregistrées avec succès.",
       "FAILED_SAVE_DATA": "Échec de l'enregistrement des données du fichier",
       "NOT_POSSIBLE_TO_SAVE": "Il n'a pas été possible d'enregistrer les données de ce fichier pour le moment, veuillez réessayer plus tard.",
       "FAILED_TO_UPLOAD_FILE": "Échec du téléchargement du fichier",
@@ -1461,7 +1462,7 @@
         "CREATED_SMALL": "créé.",
         "ARE_U_SURE_DELETE": "Êtes-vous sûr de vouloir supprimer",
         "SELECTED_ROUTES": "itinéraires sélectionnés.",
-        "ROUTES_DELETED": "Itinéraires supprimés"
+        "ROUTES_DELETED_SUCCESSFULLY": "Itinéraires supprimés Avec succès"
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",
@@ -2685,7 +2686,7 @@
       "ORGANIZATION_NAME": "Nom de l'Organisation",
       "ENTER_ORGANIZATION_NAME": "Entrez le Nom de l'Organisation",
       "VALIDITY_IN_YEARS": "Validité (en années)",
-      "DAYS": "jours",
+      "DAYS": "{{days}} jours",
       "COUNTRY": "Pays",
       "SELECT_A_COUNTRY": "Sélectionnez un Pays",
       "NO_COUNTRY_FOUND": "Pays non trouvé",
@@ -2724,7 +2725,9 @@
       "GET_CERTIFICATE": "Obtenir Certificat",
       "CERTIFICATE_TYPE": "Type de Certificat",
       "CERTIFICATE_NAME": "Nom du Certificat",
-      "DOWNLOAD": "Télécharger"
+      "DOWNLOAD": "Télécharger",
+      "FAILED_DOWNLOAD_CERTIFICATE":"Échec du téléchargement du certificat"
+
     },
     "FAILED_TO_GENERATE_CERTIFICATE": "Échec de la génération du certificat",
     "ROOT_CERTIFICATE_GENERATED": "Certificat racine généré",
@@ -2741,9 +2744,12 @@
     "SELECTED": "Sélectionné",
     "SCORE":"Score",
     "FILE_DATA":"Données du fichier",
+    "CAMPAIGN_NAME_AND_ID":"NOM ET ID DE LA CAMPAGNE",
     "SAVE": "Enregistrer",
     "CANCEL": "Annuler",
     "PAUSE":"Pause",
+    "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"Aucune campagne active disponible à afficher",
+    "NO_PAUSED_CAMPAIGNS_TO_DISPLAY":"Aucune campagne suspendue disponible à afficher",
     "START":"Commencer",
     "DELETE": "Supprimer",
     "UPDATE": "Mettre à jour",
@@ -3039,6 +3045,8 @@
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Science des données > Direction assistée électrique > Gestion des données > Modifier les données",
   "Data Management - EV Range": "Gestion des Données - Autonomie des VE",
   "Data Science > Data Management - EV Range": "Science des Données > Gestion des Données - Autonomie des VE",
+  "Data Management - Li-Ion": "Gestion des Données - Li-Ion",
+  "Data Science > Data Management - Li-Ion": "Science des Données > Gestion des Données - Li-Ion",
   "REGULAR":"REGULIER",
   "CRITICAL":"CRITIQUE",
   "new agency list": "Liste des nouvelles agences",

@@ -64,15 +64,13 @@ export class RootCertificateComponent implements OnInit {
 
   createForm() {
 
-    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
-
     this.dataUploadForm = this.formBuilder.group({
       rootName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       organizationName: ["", [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/),
       Validators.minLength(3), Validators.maxLength(64)]],
       year: [1],
-      days: [`365 ${daysStr}`],
+      days: [365],
       countryName: ['', [Validators.required]],
       stateName: [''],
       cityName: [''],
@@ -110,8 +108,7 @@ export class RootCertificateComponent implements OnInit {
 
   updateDays(years: number) {
     const days = years * 365;
-    const daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
-    this.dataUploadForm.get('days').setValue(`${days} ${daysStr}`);
+    this.dataUploadForm.get('days').setValue(days);
   }
 
   getCountries() {
@@ -207,44 +204,36 @@ export class RootCertificateComponent implements OnInit {
         state: this.selectedStateCode,
         locality: this.selectedCityName,
         orgName: formValues.organizationName,
-        daysTillExpire: formValues.days.slice(0, -5),
+        daysTillExpire: formValues.year*365,
         rootCaPrefix: formValues.prefixName,
         customerId: this.selectedCustomerId,
       };
       this.spinnerService.show();
       this.certificateService.generateRootCertificateUsingPOST(payload).subscribe((resp) => {
         if (resp) {
-          const dialogRef = this.dialog.open(SuccessPopupComponent, {
-            data: {
-              action: 'root'
-            },
-            backdropClass: "blur-background"
-          });
+          this.intercom.showToaster(
+            this.translateService.instant('COMMON.SUCCESS'),
+            this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE_GENERATED'),
+            TOASTER_TYPES.SUCCESS
+          );
           this.resetFormValues();
           this.spinnerService.hide();
         }
       }, (err) => {
         this.spinnerService.hide();
         const errorMsg = this.translateService.instant('CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE');
-        const dialogRef = this.dialog.open(ErrorPopupComponent, {
-          data: {
-            title: errorMsg,
-            desc : err.error.detail
-          },
-          backdropClass: "blur-background"
-        });
+        this.intercom.showToaster(errorMsg, err.error.detail, TOASTER_TYPES.ERROR);
       });
     }
   }
 
   resetFormValues(){
     
-    let daysStr = this.translateService.instant('CERTIFICATE_MANAGEMENT.ROOT_CERTIFICATE.DAYS');
     this.dataUploadForm.reset({
       rootName:'',
       organizationName:'',
       year: 1,
-      days: `365 ${daysStr}`,
+      days: 365,
       prefixName:''
     });
     this.states = [];

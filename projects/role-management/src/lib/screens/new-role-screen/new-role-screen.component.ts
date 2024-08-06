@@ -132,7 +132,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
       name: this.newRoleForm.value.roleInput,
       dashboardId: this.newRoleForm.value.selectedDashboardForm.id
     };
-    if (acceptedAuthorities.length == 0) {
+    if (newRole.authorities.length == 0) {
       this.intercom.showToaster(updated_error_in_role_creation, updated_no_permission, TOASTER_TYPES.ERROR);
       return false;
     }
