@@ -257,6 +257,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   SearchTextVin;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  fleetId;
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -301,13 +302,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
-      this.intercom.setPersist('selectedVIN', vin)
+      if(vin?.length){
+        this.SearchTextVin = vin;
+      }
       this.activeSlide = this.STATUS;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
-      // this.breadHeight = this.intercom.getPersist('breadHeight');
       const fleetId = params.get('fleetId');
-
+      if(fleetId?.length){
+        this.fleetId = fleetId;
+      }
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         if(data && data?.customerId){
         this.selectedCustomerId = data.customerId;
@@ -352,7 +356,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.vehicleResourceService.getAllVehicleDetailsUsingGET(
       this.selectedCustomerId,
       this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
-      undefined, //fleetId
+      this.fleetId?.length ? parseInt(this.fleetId) : undefined,
       this.selectedFuelType ? this.selectedFuelType : undefined,
       this.VEHICLE_CURR_PAGE - 1,
       this.SearchTextVin?.length ? this.SearchTextVin : undefined,
@@ -1810,7 +1814,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
           this.selectedCustomerId,
           this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
-          undefined,                    // fleetId if available
+          this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           this.selectedFuelType ? this.selectedFuelType : undefined,
           this.SearchTextVin?.length ? this.SearchTextVin : undefined,
           undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
@@ -1847,8 +1851,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (this.selectedVehicle.vehicleId) {
       this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
-        queryParams: { vehicleId: this.selectedVehicle.vehicleId }
-      });
+        queryParams: {
+          vehicleId: this.selectedVehicle.vehicleId,
+          fleetId: this.fleetId,
+          searchVin: this.SearchTextVin
+        }
+      });      
     } else {
       console.error('Vehicle ID not found!');
     }

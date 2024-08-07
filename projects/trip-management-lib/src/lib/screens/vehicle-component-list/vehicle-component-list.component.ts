@@ -45,6 +45,8 @@ export class VehicleComponentListComponent implements OnInit {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   selectedVehicleId;
+  fleetId;
+  searchTextVin;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -53,6 +55,8 @@ export class VehicleComponentListComponent implements OnInit {
   ngOnInit(): void {
    this.activatedRoute.queryParamMap.subscribe((params: any) => {
     this.selectedVehicleId = params.get('vehicleId');
+    this.fleetId = params.get('fleetId');
+    this.searchTextVin = params.get('searchVin');
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if(data && data?.customerId){
       this.selectedCustomerId = data.customerId
@@ -182,7 +186,7 @@ export class VehicleComponentListComponent implements OnInit {
         this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
           this.selectedCustomerId,
           undefined,               // vehicleBrand
-          undefined,               // fleetID
+          this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           undefined,               // fuelType
           undefined,               // search
           this.selectedVehicleId,  // vehicleId
@@ -215,6 +219,12 @@ export class VehicleComponentListComponent implements OnInit {
   }
 
   onBackClick() {
-    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+    if (this.searchTextVin && this.fleetId?.length) {
+      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/${this.searchTextVin}/${this.fleetId}`]);
+    } else if (this.fleetId?.length) {
+      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/fleet/${this.fleetId}`]);
+    } else {
+      this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+    }
   }
 }
