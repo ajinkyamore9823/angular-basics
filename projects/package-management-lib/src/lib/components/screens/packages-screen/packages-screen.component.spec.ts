@@ -3,18 +3,26 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { of, throwError } from 'rxjs';
+import { BehaviorSubject, of, throwError } from 'rxjs';
 import { PackagesScreenComponent } from './packages-screen.component';
 import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService, } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, LocalStorageService,PaginationComponent } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, LocalStorageService,PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { Renderer2 } from '@angular/core';
 
 class MockRouter {
-  navigateByUrl(url: string) { return url; }
+  navigateByUrl(url: string) { return url }
 }
 
 class MockPackageVersionResourceService {
-  getPackageVersionBySearchCriteriaUsingPOST() { return of({ content: [] }); }
+  getPackageVersionBySearchCriteriaUsingPOST() {
+    return of({
+      content: []
+    });
+  }
+  
+  updatePackageVersionUsingPUT = jasmine.createSpy('updatePackageVersionUsingPUT');  
+  
 }
 
 class MockDeviceControllerService {
@@ -22,7 +30,8 @@ class MockDeviceControllerService {
 }
 
 class MockFileUploadRequestResourceService {
-  downloadPackageUsingGET() { return of({ downloadUrl: '' }); }
+  //downloadPackageUsingGET() { return of({ downloadUrl: '' }); }
+    downloadPackageUsingGET = jasmine.createSpy('downloadPackageUsingGET');
 }
 
 class MockPackageDataResourceService {
@@ -37,8 +46,15 @@ class MockIntercomService {
   setComponentState() {}
   getISub() { return of({ customerId: 1 }); }
   setSelectedModule() {}
-  getPersist() { return 0; }
-  showToaster() {}
+  getPersist(key: string) {
+    if (key === 'selectedCustomer') {
+      return { customerId: 123 }; // Mocked customerId
+    }
+    return null;
+  }
+  //showToaster() {}
+  setPersist = jasmine.createSpy('setPersist'); // Define setPersist as a spy
+  showToaster = jasmine.createSpy('showToaster');
 }
 
 class MockErrorHandlingService {}
@@ -49,12 +65,40 @@ class MockLocalStorageService {
   getItem() { return null; }
 }
 
+// Mock TranslateService class
+class MockTranslateService {
+  instant = jasmine.createSpy('instant').and.callFake((key: string) => {
+    const translations = {
+      'PACKAGE_VERSION_UPDATED': 'Package version updated!',
+      'PKG_DATE_UPDATED': 'Package date updated!',
+      'PKG_VERSION_UPDATE': 'Package version update failed!',
+      'PKG_DATE_FAILED': 'Package date failed!'
+    };
+    return translations[key] || '';
+  });
+}
+
+class MockFileUploadRequestService {
+  downloadPackageUsingGET = jasmine.createSpy('downloadPackageUsingGET');
+}
+
 describe('PackagesScreenComponent', () => {
   let component: PackagesScreenComponent;
   let fixture: ComponentFixture<PackagesScreenComponent>;
   let paginationSpy: jasmine.Spy;
+  let intercom: IntercomService;
+  let router: Router;
+  let translateService: TranslateService;
+  let packageService: PackageVersionResourceService;
+  let fileUploadRequestService: jasmine.SpyObj<FileUploadRequestResourceService >;
+  let renderer: jasmine.SpyObj<Renderer2>;
+  let mockFileUploadRequestService: MockFileUploadRequestService;
+  
 
   beforeEach(async () => {
+     // Create a spy object for Renderer2
+     const rendererSpy = jasmine.createSpyObj('Renderer2', ['createElement']);
+
     await TestBed.configureTestingModule({
       declarations: [PackagesScreenComponent,PaginationComponent],
       imports: [
@@ -65,6 +109,7 @@ describe('PackagesScreenComponent', () => {
         TranslateModule.forRoot()
       ],
       providers: [TranslateService,
+      //  { provide: TranslateService, useValue: MockTranslateService },
         { provide: Router, useClass: MockRouter },
         { provide: PackageVersionResourceService, useClass: MockPackageVersionResourceService },
         { provide: DeviceControllerService, useClass: MockDeviceControllerService },
@@ -75,6 +120,9 @@ describe('PackagesScreenComponent', () => {
         { provide: ErrorHandlingService, useClass: MockErrorHandlingService },
         { provide: MenuService, useClass: MockMenuService },
         { provide: LocalStorageService, useClass: MockLocalStorageService },
+        { provide: Renderer2, useValue: rendererSpy },
+        { provide: FileUploadRequestResourceService, useClass: MockFileUploadRequestService },
+       
         MatDialog
       ]
     }).compileComponents();
@@ -83,6 +131,17 @@ describe('PackagesScreenComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(PackagesScreenComponent);
     component = fixture.componentInstance;
+    intercom = TestBed.inject(IntercomService);
+    router = TestBed.inject(Router);
+    packageService = TestBed.inject(PackageVersionResourceService);
+   //  packageService = TestBed.inject(PackageVersionResourceService) as unknown as MockPackageVersionResourceService;
+    
+    translateService = jasmine.createSpyObj('TranslateService', ['instant']);
+    fileUploadRequestService = jasmine.createSpyObj('FileUploadRequestService', ['downloadPackageUsingGET']);
+   // renderer = jasmine.createSpyObj('Renderer2', ['createElement']);
+    mockFileUploadRequestService = TestBed.inject(FileUploadRequestResourceService) as unknown as MockFileUploadRequestService;
+    renderer = TestBed.inject(Renderer2) as jasmine.SpyObj<Renderer2>;
+
     fixture.detectChanges();
      // Initialize component properties
      component.content = [
@@ -95,6 +154,11 @@ describe('PackagesScreenComponent', () => {
 
     paginationSpy = spyOn(PaginationComponent, 'processPages').and.callFake((data: any, currPage: number, perPage: number) => data);
 
+  });
+
+  afterEach(() => {
+    fixture.destroy();
+    paginationSpy.calls.reset();
   });
 
   it('should create', () => {
@@ -300,4 +364,104 @@ describe('PackagesScreenComponent', () => {
       expect(component.totalPackage).toBe(component.content.length);
     });
   });
+
+
+  it('should correctly sort dataSource1 by DATE in ascending and descending order, and by other properties', () => {
+    // Test sorting by DATE in ascending order
+    component.dataSource1 = [
+      { DATE: '2024-08-05' },
+      { DATE: '2023-07-01' }
+    ];
+    component.sort('DATE');
+    expect(component.dataSource1[0].DATE).toBe('2023-07-01');
+    expect(component.dataSource1[1].DATE).toBe('2024-08-05');
+
+    // Test sorting by DATE in descending order
+    component.isDesc = true; // Set descending order
+    component.sort('DATE');
+    expect(component.dataSource1[0].DATE).toBe('2024-08-05');
+    expect(component.dataSource1[1].DATE).toBe('2023-07-01');
+
+    // Test sorting by a non-DATE property in ascending order
+    component.isDesc = false; // Reset to ascending order
+    component.dataSource1 = [
+      { name: 'John', age: 30 },
+      { name: 'Alice', age: 25 }
+    ];
+    component.sort('age');
+    expect(component.dataSource1[0].age).toBe(25);
+    expect(component.dataSource1[1].age).toBe(30);
+
+    // Test sorting by a non-DATE property in descending order
+    component.isDesc = true; // Set descending order
+    component.sort('age');
+    expect(component.dataSource1[0].age).toBe(30);
+    expect(component.dataSource1[1].age).toBe(25);
+
+    // Test that dataSource is updated correctly after sorting
+    expect(paginationSpy).toHaveBeenCalledWith(component.dataSource1, component.PAGES, component.PER_PAGE);
+  });
+
+
+  
+  it('should reset content to dataSource1 when searchQuery is empty', () => {
+    component.dataSource1 = [
+      { Name: 'Item 1', Description: 'Description 1', 'Target Device': 'Device 1' },
+      { Name: 'Item 2', Description: 'Description 2', 'Target Device': 'Device 2' }
+    ];
+    component.searchQuery = '';
+    component.applySearch();
+    expect(component.content).toEqual(component.dataSource1);
+  });
+
+  it('should filter content based on searchQuery', () => {
+    component.dataSource1 = [
+      { Name: 'Item 1', Description: 'Description 1', 'Target Device': 'Device 1' },
+      { Name: 'Item 2', Description: 'Description 2', 'Target Device': 'Device 2' }
+    ];
+    component.searchQuery = 'item 1';
+    component.applySearch();
+    expect(component.content.length).toBe(1);
+    expect(component.content[0].Name).toBe('Item 1');
+  });
+
+  it('should handle case insensitivity in search', () => {
+    component.dataSource1 = [
+      { Name: 'Item 1', Description: 'Description 1', 'Target Device': 'Device 1' },
+      { Name: 'Item 2', Description: 'Description 2', 'Target Device': 'Device 2' }
+    ];
+    component.searchQuery = 'ITEM 2';
+    component.applySearch();
+    expect(component.content.length).toBe(1);
+    expect(component.content[0].Name).toBe('Item 2');
+  });
+
+  it('should update selectedRow when mouseEnter is called', () => {
+    const testRow = { id: 1, name: 'Test Row' }; // Adjust the test data as needed
+    component.mouseEnter(testRow);
+    expect(component.selectedRow).toBe(testRow);
+  });
+
+  it('should set selectedRow to null when mouseLeave is called', () => {
+    // Set selectedRow to a non-null value first
+    component.selectedRow = { id: 1, name: 'Test Row' };
+    // Ensure selectedRow is not null before calling mouseLeave
+    expect(component.selectedRow).not.toBeNull();
+    // Call mouseLeave
+    component.mouseLeave(null);
+    // Verify selectedRow is set to null
+    expect(component.selectedRow).toBeNull();
+  });
+
+  it('should call intercom.setPersist and router.navigateByUrl with correct parameters', () => {
+    // Arrange
+    const testElement = { Id: 123, name: 'Test Package' };
+    spyOn(component['router'], 'navigateByUrl');
+    // Act
+    component.onExternalLinkClicked(testElement);
+    // Assert
+    expect(intercom.setPersist).toHaveBeenCalledWith('selectedPackage', testElement);
+     expect(component['router'].navigateByUrl).toHaveBeenCalledWith(`/screens/software-management/details/${testElement.Id}`);
+  });
+
 });
