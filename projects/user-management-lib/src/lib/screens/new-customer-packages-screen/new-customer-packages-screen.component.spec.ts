@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   HttpClientTestingModule,
@@ -9,18 +9,22 @@ import { Router } from '@angular/router';
 import { FileUploadRequestResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
 import { ReferenceDataFilesControllerService } from 'api-lib';
-import { FileParserService, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { NewCustomerPackagesScreenComponent } from './new-customer-packages-screen.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
 describe('NewCustomerPackagesScreenComponent', () => {
   let component: NewCustomerPackagesScreenComponent;
   let fixture: ComponentFixture<NewCustomerPackagesScreenComponent>;
+  const mockParsedData = [{ id: 1, name: 'Test', email: 'test@example.com', valid:true }];
 
   beforeEach(() => {
     const dialogRef = () =>({
-      afterClosed: () => ({ subscribe: (callback) => callback() })
+      afterClosed: () => ({ subscribe: (callback) => callback(true) }),
+      close: ()=> null,
+      disableClose: true
     })
     const matDialogStub = () => ({
       open: (popupComponent, object) => dialogRef()
@@ -37,7 +41,7 @@ describe('NewCustomerPackagesScreenComponent', () => {
       })
     });
     const fileParserServiceStub = () => ({
-      parseFileData: (fileList, arg) => ({ subscribe: f => f({}) })
+      parseFileData: (fileList, arg) => ({ subscribe: (callback) => callback(mockParsedData) })
     });
     const intercomServiceStub = () => ({
       showToaster: (string, arg, eRROR) => ({})
@@ -82,6 +86,108 @@ describe('NewCustomerPackagesScreenComponent', () => {
   });
 
   //start
+describe('onUploadClicked',()=>{
+  let fileInput: HTMLInputElement;
+  let file: File;
+  let dataTransfer: DataTransfer;
+
+  beforeEach(()=>{
+    fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'file_input';
+    fileInput.hidden = true;
+    fileInput.accept = '.csv';
+    file = new File(['content'], 'test.csv', { type: 'text/csv' });
+
+    dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+
+    Object.defineProperty(fileInput, 'files', {
+      value: dataTransfer.files,
+    });
+
+    document.body.appendChild(fileInput);
+  });
+
+  afterEach(() => {
+    document.body.removeChild(fileInput);
+  });
+
+  it('should handle file upload correctly', () => {
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
+
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+
+    spyOn(component, 'checkProps').and.returnValue(true);
+    const fileParserserv:FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv,'parseFileData').and.callThrough();
+
+    fileInput.dispatchEvent(new Event('change'));
+
+    component.onUploadClicked();
+
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.csv',
+      },
+    });
+    fileInput.dispatchEvent(changeEvent);
+
+    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'test.csv',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        progressTitle: '',
+        showLoading: true,
+      },
+    });
+    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+  });
+
+  it('should handle file upload correctly - 2', () => {
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
+
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+
+    spyOn(component, 'checkProps').and.returnValue(false);
+    const fileParserserv:FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv,'parseFileData').and.callThrough();
+    fileInput.dispatchEvent(new Event('change'));
+
+    component.onUploadClicked();
+
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.csv',
+      },
+    });
+    fileInput.dispatchEvent(changeEvent);
+
+    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'test.csv',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        progressTitle: '',
+        showLoading: true,
+      },
+    });
+    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+    // document.body.removeChild(fileInput);
+  });
+})
+
   it('should initialize contentOptions correctly', () => {
     component.type = 'station';
 
@@ -148,6 +254,131 @@ describe('NewCustomerPackagesScreenComponent', () => {
     const result = component.checkDeviceType(inputData);
 
     expect(result).toBe(false);
+  })
+
+  it('checkProps',()=>{
+    const inputObj = {
+      'station_id': 1,'operator_id': 1, 'station_name': 'test-station', 'geographical_area': 'test-area', 'latitude':1.234, 'longitude':2.098
+    }
+    component.type = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
+
+    let result = component.checkProps(inputObj);
+
+    expect(result).toEqual(true);
+  })
+
+  it('getErrorKey',()=>{
+    const inputType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY'  
+    let result = component.getErrorKey(inputType);
+    expect(result).toEqual('agency');
+
+    const inputType2 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR'   
+    let result2 = component.getErrorKey(inputType2);
+    expect(result2).toEqual('operator');
+
+    const inputType3 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY'   
+    let result3 = component.getErrorKey(inputType3);
+    expect(result3).toEqual('facility');
+
+    const inputType4 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION'   
+    let result4 = component.getErrorKey(inputType4);
+    expect(result4).toEqual('station');
+
+    const inputType5 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION'   
+    let result5 = component.getErrorKey(inputType5);
+    expect(result5).toEqual('sub station');
+
+    const inputType6 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE'   
+    let result6 = component.getErrorKey(inputType6);
+    expect(result6).toEqual('vehicle');
+
+    const inputType7 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION'   
+    let result7 = component.getErrorKey(inputType7);
+    expect(result7).toEqual('vehicle device position');
+
+    const inputType8 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY'   
+    let result8 = component.getErrorKey(inputType8);
+    expect(result8).toEqual('gate array');
+
+    const inputType9 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION'   
+    let result9 = component.getErrorKey(inputType9);
+    expect(result9).toEqual('station device position');
+  })
+
+  it('getReferenceDataType',()=>{
+    const inputType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY'  
+    let result = component.getReferenceDataType(inputType);
+    expect(result).toEqual('agency');
+
+    const inputType2 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR'   
+    let result2 = component.getReferenceDataType(inputType2);
+    expect(result2).toEqual('operator');
+
+    const inputType3 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY'   
+    let result3 = component.getReferenceDataType(inputType3);
+    expect(result3).toEqual('facility');
+
+    const inputType4 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION'   
+    let result4 = component.getReferenceDataType(inputType4);
+    expect(result4).toEqual('station');
+
+    const inputType5 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION'   
+    let result5 = component.getReferenceDataType(inputType5);
+    expect(result5).toEqual('substation');
+
+    const inputType6 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE'   
+    let result6 = component.getReferenceDataType(inputType6);
+    expect(result6).toEqual('vehicle');
+
+    const inputType7 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION'   
+    let result7 = component.getReferenceDataType(inputType7);
+    expect(result7).toEqual('vehicle-device-position');
+
+    const inputType8 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY'   
+    let result8 = component.getReferenceDataType(inputType8);
+    expect(result8).toEqual('gate-array');
+
+    const inputType9 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION'   
+    let result9 = component.getReferenceDataType(inputType9);
+    expect(result9).toEqual('station-device-position');
+  })
+
+  it('getKey',()=>{
+    const inputType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY'  
+    let result = component.getKey(inputType);
+    expect(result).toEqual('agency');
+
+    const inputType2 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR'   
+    let result2 = component.getKey(inputType2);
+    expect(result2).toEqual('operator');
+
+    const inputType3 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY'   
+    let result3 = component.getKey(inputType3);
+    expect(result3).toEqual('facility');
+
+    const inputType4 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION'   
+    let result4 = component.getKey(inputType4);
+    expect(result4).toEqual('station');
+
+    const inputType5 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION'   
+    let result5 = component.getKey(inputType5);
+    expect(result5).toEqual('subStation');
+
+    const inputType6 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE'   
+    let result6 = component.getKey(inputType6);
+    expect(result6).toEqual('vehicle');
+
+    const inputType7 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION'   
+    let result7 = component.getKey(inputType7);
+    expect(result7).toEqual('vehicleDevicePosition');
+
+    const inputType8 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY'   
+    let result8 = component.getKey(inputType8);
+    expect(result8).toEqual('gateArray');
+
+    const inputType9 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION'   
+    let result9 = component.getKey(inputType9);
+    expect(result9).toEqual('stationDevicePosition');
   })
 
   //end
