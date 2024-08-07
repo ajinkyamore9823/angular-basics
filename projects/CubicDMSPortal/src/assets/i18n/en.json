@@ -1577,7 +1577,8 @@
         "ERROR": "Error !",
         "START_END_DATE": "start date & time should occur before end date & time.",
         "TRACKING_STARTED_SUCCESSFULLY": "Trip_{{trackingSessionId}} Tracking started successfully",
-        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for"
+        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for",
+        "DOWNLOADED_SUCCESSFULLY": "Component RUL list downloaded successfully"
       },
       "STATUS": {
         "MODEL": "Model",

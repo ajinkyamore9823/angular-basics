@@ -4,7 +4,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VehicleComponentStatusDTO, VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -26,6 +27,7 @@ export class VehicleComponentListComponent implements OnInit {
     public vehicleResourceService: VehicleResourceService,
     private intercom: IntercomService,
     private activatedRoute: ActivatedRoute,
+    private translateService: TranslateService
   ) { }
 
   mainContentOptions = {
@@ -190,6 +192,22 @@ export class VehicleComponentListComponent implements OnInit {
             downloadLink.href = URL.createObjectURL(resp);
             downloadLink.download = `Component RUL List of VehicleId ${this.selectedVehicleId}.xlsx`;
             downloadLink.click();
+            this.intercom.showToaster(
+              this.translateService.instant('COMMON.SUCCESS'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              TOASTER_TYPES.SUCCESS
+            );
+          }
+        }, (err: any) => {
+          if (err.status === 404 && err.error instanceof Blob) {
+            // Convert the Blob to text and then parse it as JSON
+            err.error.text().then((text: string) => {
+              const errorJson = JSON.parse(text);
+              const errorDetail = errorJson?.detail || 'undefined';
+              const title = this.translateService.instant('COMMON.ERROR_TITLE');
+              const desc = this.translateService.instant(errorDetail);
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            });
           }
         });
       }

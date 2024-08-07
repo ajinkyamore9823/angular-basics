@@ -1696,7 +1696,8 @@
         "ERROR": "Error !",
         "START_END_DATE": "La fecha y hora de inicio deben ser anteriores a la fecha y hora de finalización",
         "TRACKING_STARTED_SUCCESSFULLY": "Viaje_{{trackingSessionId}} El seguimiento se inició correctamente",
-        "DOWNLOAD_CONFIRMATION" : "Está a punto de descargar la lista RUL de componentes disponible en Monitoreo de vehículos para"
+        "DOWNLOAD_CONFIRMATION" : "Está a punto de descargar la lista RUL de componentes disponible en Monitoreo de vehículos para",
+        "DOWNLOADED_SUCCESSFULLY": "Lista RUL de componentes descargada correctamente"
       },
       "STATUS": {
         "MODEL": "Modelo",

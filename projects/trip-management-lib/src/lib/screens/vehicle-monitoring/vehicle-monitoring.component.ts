@@ -1797,30 +1797,46 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick(){
+  onDownloadClick() {
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
-        msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
-        vehicleCount : this.totalVehicles
+        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
+        vehicleCount: this.totalVehicles
       },
       backdropClass: "blur-background"
     });
-    dialogRef.afterClosed().subscribe(result => { 
+    dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
-        this.selectedCustomerId,
-        this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
-        undefined,                    // fleetId if available
-        this.selectedFuelType ? this.selectedFuelType : undefined,
-        this.SearchTextVin?.length ? this.SearchTextVin : undefined,
-        undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
-        this.selectedVehicleType ? this.selectedVehicleType : undefined
-      ).subscribe((resp:any) => {
+          this.selectedCustomerId,
+          this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
+          undefined,                    // fleetId if available
+          this.selectedFuelType ? this.selectedFuelType : undefined,
+          this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+          undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
+          this.selectedVehicleType ? this.selectedVehicleType : undefined
+        ).subscribe((resp: any) => {
           if (resp) {
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
             downloadLink.download = 'Component RUL List.xlsx';
             downloadLink.click();
+            this.intercom.showToaster(
+              this.translateService.instant('COMMON.SUCCESS'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              TOASTER_TYPES.SUCCESS
+            );
+          }
+        }, (err: any) => {
+          if (err.status === 404 && err.error instanceof Blob) {
+            // Convert the Blob to text and then parse it as JSON
+            err.error.text().then((text: string) => {
+              const errorJson = JSON.parse(text);
+              const errorDetail = errorJson?.detail || 'undefined';
+              const title = this.translateService.instant('COMMON.ERROR_TITLE');
+              const desc = this.translateService.instant(errorDetail);
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            });
           }
         });
       }
