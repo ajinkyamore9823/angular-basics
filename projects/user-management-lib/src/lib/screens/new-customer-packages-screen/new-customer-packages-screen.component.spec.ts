@@ -86,108 +86,114 @@ describe('NewCustomerPackagesScreenComponent', () => {
   });
 
   //start
-describe('onUploadClicked',()=>{
-  let fileInput: HTMLInputElement;
-  let file: File;
-  let dataTransfer: DataTransfer;
+  describe('onUploadClicked', () => {
 
-  beforeEach(()=>{
-    fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.id = 'file_input';
-    fileInput.hidden = true;
-    fileInput.accept = '.csv';
-    file = new File(['content'], 'test.csv', { type: 'text/csv' });
+    it('should handle file upload correctly', () => {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.id = 'file_input';
+      fileInput.hidden = true;
+      fileInput.accept = '.csv';
+      const file = new File(['content'], 'test.csv', { type: 'text/csv' });
 
-    dataTransfer = new DataTransfer();
-    dataTransfer.items.add(file);
 
-    Object.defineProperty(fileInput, 'files', {
-      value: dataTransfer.files,
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+
+      Object.defineProperty(fileInput, 'files', {
+        value: dataTransfer.files,
+      });
+      spyOn(document, 'getElementById').and.returnValue(fileInput);
+
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
+
+      spyOn(component, 'checkProps').and.returnValue(true);
+      const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+        FileParserService
+      );
+      spyOn(fileParserserv, 'parseFileData').and.callThrough();
+
+      fileInput.dispatchEvent(new Event('change'));
+      document.body.appendChild(fileInput);
+
+      component.onUploadClicked();
+
+      const changeEvent = new Event('change');
+      Object.defineProperty(changeEvent, 'target', {
+        value: {
+          files: dataTransfer.files,
+          value: 'test.csv',
+        },
+      });
+      fileInput.dispatchEvent(changeEvent);
+
+      expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+        data: {
+          title: 'test.csv',
+          description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+          progressTitle: '',
+          showLoading: true,
+          type: 'LOADING'
+        },
+      });
+      expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
+      expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+      document.body.removeChild(fileInput);
     });
-  });
 
-  afterEach(() => {
-    document.body.removeChild(fileInput);
-  });
+    it('should handle file upload correctly - 2', () => {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.id = 'file_input';
+      fileInput.hidden = true;
+      fileInput.accept = '.csv';
+      const file = new File(['content'], 'test.csv', { type: 'text/csv' });
 
-  it('should handle file upload correctly', () => {
-    spyOn(document, 'getElementById').and.returnValue(fileInput);
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
 
-    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    spyOn(dialog, 'open').and.callThrough();
+      Object.defineProperty(fileInput, 'files', {
+        value: dataTransfer.files,
+      });
+      spyOn(document, 'getElementById').and.returnValue(fileInput);
 
-    spyOn(component, 'checkProps').and.returnValue(true);
-    const fileParserserv:FileParserService = fixture.debugElement.injector.get(
-      FileParserService
-    );
-    spyOn(fileParserserv,'parseFileData').and.callThrough();
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
-    fileInput.dispatchEvent(new Event('change'));
-    document.body.appendChild(fileInput);
+      spyOn(component, 'checkProps').and.returnValue(false);
+      const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+        FileParserService
+      );
+      spyOn(fileParserserv, 'parseFileData').and.callThrough();
+      fileInput.dispatchEvent(new Event('change'));
+      document.body.appendChild(fileInput);
 
-    component.onUploadClicked();
+      component.onUploadClicked();
 
-    const changeEvent = new Event('change');
-    Object.defineProperty(changeEvent, 'target', {
-      value: {
-        files: dataTransfer.files,
-        value: 'test.csv',
-      },
+      const changeEvent = new Event('change');
+      Object.defineProperty(changeEvent, 'target', {
+        value: {
+          files: dataTransfer.files,
+          value: 'test.csv',
+        },
+      });
+      fileInput.dispatchEvent(changeEvent);
+
+      expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+        data: {
+          title: 'test.csv',
+          description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+          progressTitle: '',
+          showLoading: true,
+          type: 'LOADING'
+        },
+      });
+      expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
+      expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+      document.body.removeChild(fileInput);
     });
-    fileInput.dispatchEvent(changeEvent);
-
-    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
-      data: {
-        title: 'test.csv',
-        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-        progressTitle: '',
-        showLoading: true,
-        type: 'LOADING'
-      },
-    });
-    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
-    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-  });
-
-  it('should handle file upload correctly - 2', () => {
-    spyOn(document, 'getElementById').and.returnValue(fileInput);
-
-    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    spyOn(dialog, 'open').and.callThrough();
-
-    spyOn(component, 'checkProps').and.returnValue(false);
-    const fileParserserv:FileParserService = fixture.debugElement.injector.get(
-      FileParserService
-    );
-    spyOn(fileParserserv,'parseFileData').and.callThrough();
-    fileInput.dispatchEvent(new Event('change'));
-    document.body.appendChild(fileInput);
-
-    component.onUploadClicked();
-
-    const changeEvent = new Event('change');
-    Object.defineProperty(changeEvent, 'target', {
-      value: {
-        files: dataTransfer.files,
-        value: 'test.csv',
-      },
-    });
-    fileInput.dispatchEvent(changeEvent);
-
-    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
-      data: {
-        title: 'test.csv',
-        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-        progressTitle: '',
-        showLoading: true,
-        type: 'LOADING'
-      },
-    });
-    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
-    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-  });
-})
+  })
 
   it('should initialize contentOptions correctly', () => {
     component.type = 'station';
