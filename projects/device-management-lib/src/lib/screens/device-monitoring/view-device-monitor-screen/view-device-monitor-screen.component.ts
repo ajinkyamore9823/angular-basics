@@ -867,7 +867,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         (data) => {
           const da = data.content.map(d => {
             return {
-              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'COMMON.CAMPAIGN_NAME_AND_ID': `${d.campaignTitle} ${d.campaignId}`,
               'UPDATE STATUS': `${d.status}`,
               TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
               children: {

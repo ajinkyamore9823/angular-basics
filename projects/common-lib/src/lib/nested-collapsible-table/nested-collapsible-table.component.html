@@ -51,9 +51,13 @@
   <mat-row *matRowDef="let row; columns: ['expandedDetail']"
     [ngStyle]="{'display': expandedElement === row ? 'block' : 'none'}">
   </mat-row>
+  <tr class="empty-row" *matNoDataRow>
+    <td  [attr.colspan]="displayedColumns.length">
+      {{'COMMON.NO_DATA_TO_DISPLAY' | translate}}
+    </td>
+  </tr>
 
 </mat-table>
-
 <ng-template #notForSoftware>
   <mat-table #table [dataSource]="dataSource" 
     multiTemplateDataRows>
@@ -116,6 +120,11 @@
     <mat-row *matRowDef="let row; columns: ['expandedDetail'];let i = dataIndex"
       [ngStyle]="{'display': expandedElement === i ? 'block' : 'none'}" [class.having-child]="true">
     </mat-row>
+    <tr class="empty-row" *matNoDataRow>
+      <td [attr.colspan]="displayedColumns.length">
+        {{'COMMON.NO_DATA_TO_DISPLAY' | translate}}
+      </td>
+    </tr>
   </mat-table>
 </ng-template>
 </div>

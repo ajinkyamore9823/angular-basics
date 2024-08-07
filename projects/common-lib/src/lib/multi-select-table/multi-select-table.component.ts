@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-multi-select-table',
@@ -21,6 +22,10 @@ export class MultiSelectTableComponent implements OnInit {
   SelectionType = SelectionType;
 
   selectedCols = [];
+  LOGICAL_DEVICE_ID = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.LOGICAL_DEVICE_ID';
+  BUS_ID = 'COMMON.BUS_ID';
+  FACILITY_NAME = 'COMMON.FACILITY_NAME';
+  DEVICE_POSITION = 'COMMON.DEVICE_POSITION';
 
   selectedTableColumn: any = "4 : Columns Selected";
 
@@ -100,7 +105,9 @@ export class MultiSelectTableComponent implements OnInit {
   }
   ];
 
-  constructor() {
+  constructor(
+    private translateService :TranslateService,
+  ) {
     this.cols = ['serialNo', 'operationalStatus', 'hierarchy.agencyName', 'activeFaults']
   }
   ngOnInit(): void {
@@ -224,7 +231,12 @@ export class MultiSelectTableComponent implements OnInit {
   }
 
   getTitle(row) {
-    return `Logical DeviceId: ${row.logicalDeviceId}\r\nFacility Name: ${row.hierarchy.facilityName}\r\nBus Id: ${row.hierarchy.busId}\r\nDevice Position: ${row.hierarchy.position}`
+    return `
+      ${this.translateService.instant(this.LOGICAL_DEVICE_ID)} : ${row.logicalDeviceId}\r\n
+      ${this.translateService.instant(this.FACILITY_NAME)} : ${row.hierarchy.facilityName}\r\n
+      ${this.translateService.instant(this.BUS_ID)} : ${row.hierarchy.busId}\r\n
+      ${this.translateService.instant(this.DEVICE_POSITION)} : ${row.hierarchy.position}
+    `;
   }
 
   afterColSelect(event) {

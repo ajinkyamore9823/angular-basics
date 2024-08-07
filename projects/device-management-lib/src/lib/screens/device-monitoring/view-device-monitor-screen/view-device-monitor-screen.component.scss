@@ -94,7 +94,7 @@
 //     order: 1;
 //     flex-grow: 0;
 .content-heading {
-  width: 150px !important ;
+  width: fit-content !important ;
 }
 h3{
     text-overflow: ellipsis;
@@ -113,7 +113,7 @@ h3{
 }
 
 ::ng-deep #testTabStyle .tab{
-  width: 270px !important;
+  width: fit-content !important;
 }  
 
 /*

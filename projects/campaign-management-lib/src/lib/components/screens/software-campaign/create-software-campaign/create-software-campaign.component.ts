@@ -294,6 +294,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATING_CAMPAIGN',
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       },
       disableClose: true,
     });
@@ -303,7 +304,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         data: {
           title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
           description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
-          type: "SUCCESS"
+          type:TOASTER_TYPES.SUCCESS
         }
       }
       );
@@ -329,7 +330,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           data: {
             title: title,
             description: desc,
-            type: "ERROR"
+            type:TOASTER_TYPES.ERROR
           }
         }
         );
@@ -350,7 +351,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       data: {
         title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_LOAD',
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.LOADING_CAMPAIGNS',
-        type: 'LOADING',
+        type:TOASTER_TYPES.LOADING
       },
       disableClose: true,
     });
@@ -418,7 +419,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         data: {
           title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CAMPAIGN_CREATED',
           description: `SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NEW_CAMPAIGN_CREATED`,
-          type: "SUCCESS"
+          type:TOASTER_TYPES.SUCCESS
         }
       }
       );
@@ -446,7 +447,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           data: {
             title: title,
             description: desc,
-            type: "ERROR"
+            type:TOASTER_TYPES.ERROR
           }
         }
         );
@@ -502,7 +503,8 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           progressTitle: '',
           showLoading: false,
           showCompleted: false,
-          showConfirm: true
+          showConfirm: true,
+          type:TOASTER_TYPES.SUCCESS
         },
         disableClose: true
       });

@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
 import { AccountResourceService } from 'api-lib';
-import { IntercomService, PopupComponent } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { RolePrivilegesScreenComponent } from './role-privileges-screen.component';
 import { Subscription, of, throwError } from 'rxjs';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -394,6 +394,7 @@ describe('RolePrivilegesScreenComponent',()=>{
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true,
     });
@@ -429,6 +430,7 @@ describe('RolePrivilegesScreenComponent',()=>{
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true,
     });

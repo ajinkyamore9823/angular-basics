@@ -116,6 +116,7 @@ export class WritebackCommandListComponent implements OnInit {
           description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;
@@ -171,6 +172,7 @@ export class WritebackCommandListComponent implements OnInit {
               description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
@@ -221,6 +223,7 @@ export class WritebackCommandListComponent implements OnInit {
           description: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOADING_DESCRIPTION',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       uploadingPopup.disableClose = true;
@@ -268,7 +271,8 @@ export class WritebackCommandListComponent implements OnInit {
             description: 'COMMON.FILE_UPLOADED_DESCRIPTION',
             progressTitle: '',
             showLoading: false,
-            showCompleted: true
+            showCompleted: true,
+            type:TOASTER_TYPES.SUCCESS
           }
         });
         successPopup.afterClosed().subscribe(() => {

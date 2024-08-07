@@ -435,7 +435,11 @@
         "DEVICE_GROUP_CREATED": "Grupo de dispositivos creado",
         "NEW_GROUP_CREATED_SUCCESS": "Nuevo grupo de dispositivos creado correctamente",
         "FAILED_CREATE_DEVICE_GROUP": "No se pudo crear el grupo de dispositivos",
-        "DEVICE_CREATION_FAILED": "La creación del dispositivo falló debido a"
+        "DEVICE_CREATION_FAILED": "La creación del dispositivo falló debido a",
+        "DEVICE_GROUP_UPDATED": "Grupo de dispositivos actualizado",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Grupo de dispositivos actualizado correctamente",
+        "UPDATED_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
+        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador."
       },
       "EDIT_GROUP": {
         "NEXT": "SIGUIENTE",
@@ -443,11 +447,7 @@
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
         "SAVE_GROUP": "Guardar Grupo",
-        "DEVICE_GROUP_UPDATED": "Grupo de dispositivos actualizado",
-        "DEVICE_GROUP_CREATED_SUCCESS": "Grupo de dispositivos actualizado correctamente",
-        "UPDATED_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
-        "ACCESS_DENIED": "Acceso denegado",
-        "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador."
+        "ACCESS_DENIED": "Acceso denegado"
       }
     },
     "DEVICE_MONITORING": {
@@ -1581,7 +1581,7 @@
         "CREATED_SMALL": "creada.",
         "ARE_U_SURE_DELETE": "¿Estás segura de que quieres eliminar?",
         "SELECTED_ROUTES": "Rutas seleccionadas.",
-        "ROUTES_DELETED": "Rutas eliminadas"
+        "ROUTES_DELETED_SUCCESSFULLY": "Rutas eliminadas Exitosamente"
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestión de rutas",
@@ -2809,7 +2809,9 @@
       "GET_CERTIFICATE": "Obtener Certificado",
       "CERTIFICATE_TYPE": "Tipo de Certificado",
       "CERTIFICATE_NAME": "Nombre del Certificado",
-      "DOWNLOAD": "Descargar"
+      "DOWNLOAD": "Descargar",
+      "FAILED_DOWNLOAD_CERTIFICATE":"No se pudo descargar el certificado"
+
     },
     "FAILED_TO_GENERATE_CERTIFICATE": "Failed to generate certificate",
     "ROOT_CERTIFICATE_GENERATED": "Root Certificate generated",
@@ -2825,8 +2827,11 @@
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SCORE":"Puntaje",
+    "CAMPAIGN_NAME_AND_ID":"NOMBRE E ID DE LA CAMPAÑA",
     "FILE_DATA":"Datos de archivo",
     "SAVE": "Guardar",
+    "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"No hay campañas activas disponibles para mostrar",
+    "NO_PAUSED_CAMPAIGNS_TO_DISPLAY":"No hay campañas en pausa disponibles para mostrar",
     "CANCEL": "Cancelar",
     "START":"Comenzar",
     "PAUSE":"Pausar",

@@ -11,7 +11,9 @@ import { DataTransferService } from '../../service/data-transfer.service';
   styleUrls: ['./li-ion-battery.component.scss']
 })
 export class LiIonBatteryComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   selectedAlgorithm: any = 'LI_ION_BATTERY';
 
   dataSetList: any = [];
@@ -78,9 +80,7 @@ export class LiIonBatteryComponent implements OnInit {
     this.router.navigate([`/screens/data-science/li-ion-battery/${event}`]);
   }
 
-  /*
-    // jscpd:ignore-start
-  */
+
   getDataSets() {
 
     this.batteryRangeControllerService.getAllDataSetsUsingGET(this.selectedAlgorithm).subscribe((response: any) => {

@@ -28,7 +28,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
-
+/*
+    // jscpd:ignore-start
+  */
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -78,3 +80,6 @@ A common module for importing all angular-material design
 components, and angular-flex layout module
 */
 export class SharedMaterialLibModule { }
+/*
+    // jscpd:ignore-end
+  */

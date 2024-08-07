@@ -14,6 +14,11 @@
     margin-right: 10px;
   }
 }
+.empty-row {
+  font-size: 18px;
+  padding: 0 40px 20px !important;
+  text-align: center;
+}
 
 :host ::ng-deep {
   .campaign-dashboard {

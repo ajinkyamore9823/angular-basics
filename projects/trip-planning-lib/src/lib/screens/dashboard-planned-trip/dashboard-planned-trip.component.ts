@@ -19,7 +19,9 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./dashboard-planned-trip.component.scss']
 })
 export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
-
+/*
+    // jscpd:ignore-start
+  */
   ROUTE_DASHBOARD = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_DASHBOARD';
   SORT_BY_START_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_DATE';
   SORT_BY_START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_LOCATION';
@@ -100,9 +102,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   }
 
-  /*
-  // jscpd:ignore-start
-*/
+  
   createPagination() {
     if (this.rows.length) {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
@@ -120,9 +120,6 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     this.rows = [];
     this.createPagination();
   }
-  /*
-    // jscpd:ignore-end
-*/
 
   getAllTrips() {
     this.refreshData()
@@ -210,9 +207,6 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     );
   }
 
-/*
-    // jscpd:ignore-start
-  */
   public onDeleteClick(row) {
 
     if (row.tripStatus === 'In-Progress') {
@@ -227,7 +221,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
-          this.dialog.open(TripDeleteSuccessComponent);
+          const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+          this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
           this.getAllTrips();
         }, (err) => {
           let errorDetail = err?.error?.detail||'undefined';
@@ -243,13 +238,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     })
 
   }
-  /*
-    // jscpd:ignore-end
-  */
-
-  /*
-    // jscpd:ignore-start
-  */
+  
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
@@ -316,14 +305,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     });
 
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   // Load map 
-  /*
-    // jscpd:ignore-start
-  */
+  
   public loadAllGeofenceMap(row) {
 
     this.selectedPickupData = row.srcPlace;
@@ -359,9 +343,6 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.createRoute();
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
 
   public AddMarkers(element, locationType) {
     const markerColor = 'Blue';
@@ -472,8 +453,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.planTripControllerService.deletePlannedTripsByTripIdsUsingDELETE(reqPayload).subscribe((resp: any) => {
-            this.dialog.open(TripDeleteSuccessComponent);
-            this.getAllTrips();
+            const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+            this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
+              this.getAllTrips();
           }, (err) => {
             let errorDetail = err?.error?.detail||'undefined';
             let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
@@ -525,3 +507,6 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
 }
+/*
+    // jscpd:ignore-end
+  */

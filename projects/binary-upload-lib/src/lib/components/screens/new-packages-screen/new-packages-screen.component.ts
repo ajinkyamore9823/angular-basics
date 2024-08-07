@@ -188,6 +188,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
               description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
@@ -300,6 +301,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFTWARE_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       this.uploadInfo.fileUrl = x.fileStorageUrl;
@@ -342,7 +344,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
               title: this.uploadInfo.title,
               description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PKG_UPLOAD_SUCCESS',
               showLoading: false,
-              showCompleted: true
+              showCompleted: true,
+              type:TOASTER_TYPES.SUCCESS
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -356,6 +359,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
             data: {
               title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE',
               description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPLOAD_FILE_DESC`,
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -463,6 +467,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       
         description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.BIN_FILE_UPLOAD_SUCCESS',
         progressTitle: '',
+        type:TOASTER_TYPES.SUCCESS
         
       }
     });
@@ -516,7 +521,8 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           title: this.uploadInfo.title,
           description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFT_PKG_UPDATED',
           showLoading: false,
-          showCompleted: true
+          showCompleted: true,
+          type:TOASTER_TYPES.SUCCESS
         }
       });
       successPopup.afterClosed().subscribe(() => {
@@ -527,6 +533,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         data: {
           title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPDATE_PKG',
           description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FAILED_UPDATE_PKG_DESC`,
+          type:TOASTER_TYPES.ERROR
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -560,6 +567,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;
@@ -654,6 +662,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOADING_WAIT',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     console.log("check", this.dataSource);
