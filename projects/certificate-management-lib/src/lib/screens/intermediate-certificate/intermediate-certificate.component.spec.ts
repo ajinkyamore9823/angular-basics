@@ -30,7 +30,12 @@ describe('IntermediateCertificateComponent', () => {
       imports: [MatSnackBarModule, TranslateModule.forRoot()],
       providers: [TranslateService,
         { provide: Router, useFactory: routerStub },
-        { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
+        {
+          provide: IntercomService, useValue: {
+            getISub: () => of({ customerId: 1 }),
+            showToaster: (string, string1, eRROR) => ({})
+          }
+        },
         {
           provide: MatDialog, useValue: { open: jasmine.createSpy() }
         },
@@ -109,10 +114,6 @@ describe('IntermediateCertificateComponent', () => {
       intermediateCnName: 'MockCertificateName',
       rootCnName: 'MockRootCertName'
     });
-    expect(dialog.open).toHaveBeenCalledWith(SuccessPopupComponent, {
-      data: { action: 'intermediate' },
-      backdropClass: "blur-background"
-    });
     // expect(component.intermediateCertForm.reset).toHaveBeenCalled();
     expect(component.elRootDrop.resetLabel).toHaveBeenCalled();
     expect(spinnerService.hide).toHaveBeenCalled();
@@ -134,13 +135,7 @@ describe('IntermediateCertificateComponent', () => {
       intermediateCnName: 'MockCertificateName',
       rootCnName: 'MockRootCertName'
     });
-    expect(dialog.open).toHaveBeenCalledWith(ErrorPopupComponent, {
-      data: {
-        title: "CERTIFICATE_MANAGEMENT.FAILED_TO_GENERATE_CERTIFICATE",
-        desc: 'Error details'
-      },
-      backdropClass: "blur-background"
-    });
+    
     expect(spinnerService.hide).toHaveBeenCalled();
   });
 

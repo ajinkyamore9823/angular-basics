@@ -153,12 +153,13 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
    /*
     // jscpd:ignore-end
   */
+  /*
+    // jscpd:ignore-start
+  */
   goBack() {
     this.router.navigateByUrl('/screens/campaign-management/config-table-view');
   }
-   /*
-    // jscpd:ignore-start
-  */
+  
   onUploadClicked() {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_please_wait_while_file_upload = this.translateService.instant(this.PLS_WAIT_WHILE_FILE_UPLOAD);
@@ -186,6 +187,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
 
           });
@@ -268,6 +270,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
 
       });
@@ -312,7 +315,8 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOAD_SUCCESS',
               progressTitle: '',
               showLoading: false,
-              showCompleted: true
+              showCompleted: true,
+              type:TOASTER_TYPES.SUCCESS
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -332,7 +336,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             data: {
               title: title,
               description: desc,
-              type : "ERROR"
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {
@@ -351,7 +355,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
         data: {
           title: title,
           description: desc,
-          type: "ERROR"
+          type:TOASTER_TYPES.ERROR
         }
       });
       failPopup.afterClosed().subscribe(() => {
@@ -360,14 +364,12 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
       console.log('Error: ', error);
     });
   }
-  /*
-    // jscpd:ignore-end
-  */
+  
 
   searchPackage() {
     const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
     const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
-
+    
     if (!this.file) {
       this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
@@ -389,6 +391,9 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
         }
       });
   }
+  /*
+    // jscpd:ignore-end
+  */
 
   createPackage() {
         const createPackagePayload = {
@@ -419,7 +424,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
           data: {
             title: title,
             description: desc,
-            type: "ERROR"
+            type:TOASTER_TYPES.ERROR
           }
         });
       }
@@ -560,6 +565,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
 
           });

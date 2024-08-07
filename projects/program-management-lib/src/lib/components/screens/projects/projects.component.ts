@@ -275,6 +275,7 @@ export class ProjectsComponent implements OnInit {
         title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.SUBMITTING',
         description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.WAIT_WHILE_SUBMIT',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       },
     });
 
@@ -310,6 +311,7 @@ export class ProjectsComponent implements OnInit {
             description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.FAILED_SUBMIT',
             progressTitle: '',
             showLoading: false,
+            type:TOASTER_TYPES.ERROR
           },
         });
       }
@@ -337,7 +339,8 @@ export class ProjectsComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

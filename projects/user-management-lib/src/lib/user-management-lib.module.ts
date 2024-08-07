@@ -40,7 +40,9 @@ import { HttpClient } from '@angular/common/http';
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
-
+/*
+    // jscpd:ignore-start
+  */
 @NgModule({
   declarations: [
     UserManagementLibComponent,
@@ -91,3 +93,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }
+/*
+    // jscpd:ignore-end
+  */

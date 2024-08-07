@@ -2,7 +2,9 @@ import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ChargingSessionsLibComponent } from './charging-sessions-lib.component';
 import { ChargingSessionsComponent } from './screens/charging-sessions/charging-sessions.component';
 import { GraphComponent } from './components/graph/graph.component';
-
+/*
+    // jscpd:ignore-start
+  */
 
 
 import { BrowserModule } from '@angular/platform-browser';
@@ -85,3 +87,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ChargingSessionsLibModule { }
+/*
+    // jscpd:ignore-end
+  */

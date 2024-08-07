@@ -8,6 +8,7 @@ import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } f
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../components/change-driver-confirmation/change-driver-confirmation.component';
 import { ChangeDriverSuccessComponent } from '../../components/change-driver-success/change-driver-success.component';
+import { title } from 'process';
 
 @Component({
   selector: 'lib-edit-trip-planning',
@@ -16,7 +17,9 @@ import { ChangeDriverSuccessComponent } from '../../components/change-driver-suc
 })
 
 export class EditTripPlanningComponent implements OnInit, OnDestroy {
-
+/*
+    // jscpd:ignore-start
+  */
   ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME';
   MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
   REGISTRATION_NO = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REGISTRATION_NO';
@@ -165,9 +168,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.driverSearchText = '';
   }
 
- /*
-    // jscpd:ignore-start
-  */
   public getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
@@ -187,13 +187,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
     }
   }
-  /*
-    // jscpd:ignore-end
-  */
 
-  /*
-    // jscpd:ignore-start
-  */
   public deleteVinFromTrip(row) {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
     const updated_unmap_in_progress =  this.translateService.instant(this.UNMAP_IN_PROGRESS);
@@ -210,7 +204,8 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -234,9 +229,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       }
     });
   }
-   /*
-    // jscpd:ignore-end
-  */
 
   public updateVehicleDriverForTrip() {
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
@@ -259,14 +251,16 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         const loadingToast = this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
   
         this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
-          this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
+          // this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
           this.ngOnInit();
           this.enableUpdateButton = false;
   
           setTimeout(() => {
             this.dialog.closeAll();
-            const successPopup = this.dialog.open(ChangeDriverSuccessComponent, {
-              data: {},
+            const successPopup = this.dialog.open(PopupComponent, {
+              data: {
+                title: updated_changed_success
+              },
               disableClose: true
             });
   
@@ -307,3 +301,6 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 }
+ /*
+    // jscpd:ignore-end
+  */

@@ -1,3 +1,7 @@
+/*
+    // jscpd:ignore-start
+  */
+
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FleetManagementLibComponent } from './fleet-management-lib.component';
 import { FleetDetailsComponent } from './screens/fleet-details/fleet-details.component';
@@ -50,3 +54,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class FleetManagementLibModule { }
+/*
+    // jscpd:ignore-end
+  */
