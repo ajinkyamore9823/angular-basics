@@ -105,8 +105,6 @@ describe('onUploadClicked',()=>{
     Object.defineProperty(fileInput, 'files', {
       value: dataTransfer.files,
     });
-
-    document.body.appendChild(fileInput);
   });
 
   afterEach(() => {
@@ -126,6 +124,7 @@ describe('onUploadClicked',()=>{
     spyOn(fileParserserv,'parseFileData').and.callThrough();
 
     fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
 
     component.onUploadClicked();
 
@@ -144,6 +143,7 @@ describe('onUploadClicked',()=>{
         description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
         progressTitle: '',
         showLoading: true,
+        type: 'LOADING'
       },
     });
     expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
@@ -162,6 +162,7 @@ describe('onUploadClicked',()=>{
     );
     spyOn(fileParserserv,'parseFileData').and.callThrough();
     fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
 
     component.onUploadClicked();
 
@@ -180,11 +181,11 @@ describe('onUploadClicked',()=>{
         description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
         progressTitle: '',
         showLoading: true,
+        type: 'LOADING'
       },
     });
     expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
     expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-    // document.body.removeChild(fileInput);
   });
 })
 
