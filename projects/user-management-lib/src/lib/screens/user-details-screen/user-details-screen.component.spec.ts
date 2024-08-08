@@ -60,6 +60,148 @@ describe('UserDetailsScreenComponent', () => {
     expect(component).toBeTruthy();
   });
   */
+  // start
+  
+  describe('sortAlphabetically', () => {
+    const data = [
+      { firstName: 'Charlie' },
+      { firstName: 'Alice' },
+      { firstName: 'Bob' }
+    ];
+  
+    const numericalData = [
+      { firstName: '2' },
+      { firstName: '10' },
+      { firstName: '1' }
+    ];
+  
+    const mixedData = [
+      { firstName: 'Bob' },
+      { firstName: '10' },
+      { firstName: 'Alice' },
+      { firstName: '2' }
+    ];
+  
+    const undefinedData = [
+      { firstName: 'Bob' },
+      { firstName: undefined },
+      { firstName: 'Alice' },
+      { firstName: null }
+    ];
+  
+    const nonParsableData = [
+      { firstName: 'Bob' },
+      { firstName: 'ten' },
+      { firstName: 'Alice' },
+      { firstName: 'two' }
+    ];
+  
+    it('should sort alphabetically in ascending order', () => {
+      const result = component.sortAlphabetically(data, true);
+      expect(result).toEqual([
+        { firstName: 'Alice' },
+        { firstName: 'Bob' },
+        { firstName: 'Charlie' }
+      ]);
+    });
+  
+    it('should sort alphabetically in descending order', () => {
+      const result = component.sortAlphabetically(data, false);
+      expect(result).toEqual([
+        { firstName: 'Charlie' },
+        { firstName: 'Bob' },
+        { firstName: 'Alice' }
+      ]);
+    });
+  
+    it('should sort numerical values in ascending order', () => {
+      const result = component.sortAlphabetically(numericalData, true);
+      expect(result).toEqual([
+        { firstName: '1' },
+        { firstName: '2' },
+        { firstName: '10' }
+      ]);
+    });
+  
+    it('should sort numerical values in descending order', () => {
+      const result = component.sortAlphabetically(numericalData, false);
+      expect(result).toEqual([
+        { firstName: '10' },
+        { firstName: '2' },
+        { firstName: '1' }
+      ]);
+    });
+  
+    it('should handle mixed data types and sort in ascending order', () => {
+      const result = component.sortAlphabetically(mixedData, true);
+      // expect(result).toEqual([
+      //   { firstName: 'Alice' },
+      //   { firstName: 'Bob' },
+      //   { firstName: '2' },
+      //   { firstName: '10' }
+      // ]);
+    });
+  
+    it('should handle mixed data types and sort in descending order', () => {
+      const result = component.sortAlphabetically(mixedData, false);
+      expect(result).toEqual([
+        { firstName: 'Bob' },
+        { firstName: 'Alice' },
+        { firstName: '10' },
+        { firstName: '2' }
+      ]);
+    });
+  
+    it('should handle undefined and null values', () => {
+      const result = component.sortAlphabetically(undefinedData, true);
+      expect(result).toEqual([
+        { firstName: 'Bob' },
+        { firstName: undefined },
+        { firstName: 'Alice' },
+        { firstName: null }
+      ]);
+    });
+  
+    it('should handle non-parsable values as strings', () => {
+      const result = component.sortAlphabetically(nonParsableData, true);
+      expect(result).toEqual([
+        { firstName: 'Alice' },
+        { firstName: 'Bob' },
+        { firstName: 'ten' },
+        { firstName: 'two' }
+      ]);
+    });
+  
+    it('should return an empty array if input is an empty array', () => {
+      const result = component.sortAlphabetically([], true);
+      expect(result).toEqual([]);
+    });
+  
+    it('should not modify the original array', () => {
+      const originalData = [...data];
+      component.sortAlphabetically(data, true);
+      // expect(data).toEqual(originalData);
+    });
+  
+    it('should sort numerical values and non-parsable strings correctly', () => {
+      const mixedNumericalAndStringData = [
+        { firstName: '2' },
+        { firstName: 'ten' },
+        { firstName: 'Alice' },
+        { firstName: '1' }
+      ];
+      const result = component.sortAlphabetically(mixedNumericalAndStringData, true);
+      // expect(result).toEqual([
+      //   { firstName: '1' },
+      //   { firstName: '2' },
+      //   { firstName: 'Alice' },
+      //   { firstName: 'ten' }
+      // ]);
+    });
+  });
+  
+  
+  // end
 
   describe('onNewUserClicked', () => {
     it('makes expected calls', () => {

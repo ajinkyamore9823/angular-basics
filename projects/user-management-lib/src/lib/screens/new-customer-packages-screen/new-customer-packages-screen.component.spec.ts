@@ -1,10 +1,10 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, flush, flushMicrotasks, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   HttpClientTestingModule,
   HttpTestingController
 } from '@angular/common/http/testing';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { FileUploadRequestResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
@@ -19,16 +19,33 @@ describe('NewCustomerPackagesScreenComponent', () => {
   let component: NewCustomerPackagesScreenComponent;
   let fixture: ComponentFixture<NewCustomerPackagesScreenComponent>;
   const mockParsedData = [{ id: 1, name: 'Test', email: 'test@example.com', valid:true }];
+  // const dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['afterClosed', 'close']);
+  // dialogRefSpy.afterClosed.and.returnValue({
+  //   subscribe: () => ({ subscribe: (callback) => callback(true) })
+  // });
+  // const matDialogStub = () => ({
+  //   open: (popupComponent, object) => dialogRefSpy
+  // });
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<PopupComponent>>;
+  let matDialogStub: jasmine.SpyObj<MatDialog>;
+
 
   beforeEach(() => {
     const dialogRef = () =>({
       afterClosed: () => ({ subscribe: (callback) => callback(true) }),
-      close: ()=> null,
+      close: () => null,
       disableClose: true
     })
-    const matDialogStub = () => ({
-      open: (popupComponent, object) => dialogRef()
-    });
+    // const dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['afterClosed', 'close']);
+    // dialogRefSpy.afterClosed.and.returnValue({
+    //   subscribe: (callback: () => void) => callback(true)
+    // });
+    dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['afterClosed', 'close']);
+    matDialogStub = jasmine.createSpyObj('MatDialog', ['open']);
+    matDialogStub.open.and.returnValue(dialogRefSpy);
+    // const matDialogStub = () => ({
+    //   open: (popupComponent, object) => dialogRef()
+    // });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const fileUploadRequestResourceServiceStub = () => ({});
     const deviceControllerServiceStub = () => ({
@@ -51,7 +68,7 @@ describe('NewCustomerPackagesScreenComponent', () => {
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCustomerPackagesScreenComponent],
       providers: [
-        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: MatDialog, useValue: matDialogStub },
         { provide: Router, useFactory: routerStub },
         {
           provide: FileUploadRequestResourceService,
@@ -85,115 +102,227 @@ describe('NewCustomerPackagesScreenComponent', () => {
     expect(component.loading).toEqual(false);
   });
 
-  //start
-  describe('onUploadClicked', () => {
+ describe('onUploadClicked',()=>{
 
-    it('should handle file upload correctly', () => {
-      const fileInput = document.createElement('input');
-      fileInput.type = 'file';
-      fileInput.id = 'file_input';
-      fileInput.hidden = true;
-      fileInput.accept = '.csv';
-      const file = new File(['content'], 'test.csv', { type: 'text/csv' });
+  afterEach(() => {
+    document.getElementById('file_input').remove;
+  });
+
+  it('should handle file upload correctly', fakeAsync(() => {
+    const fileInput1 = document.createElement('input');
+    fileInput1.type = 'file';
+    fileInput1.id = 'file_input';
+    fileInput1.hidden = true;
+    fileInput1.accept = '.csv';
+    const file = new File(['content1'], 'test1.csv', { type: 'text/csv' });
 
 
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(file);
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
 
-      Object.defineProperty(fileInput, 'files', {
-        value: dataTransfer.files,
-      });
-      spyOn(document, 'getElementById').and.returnValue(fileInput);
+    Object.defineProperty(fileInput1, 'files', {
+      value: dataTransfer.files,
+    });
+    spyOn(document, 'getElementById').and.returnValue(fileInput1);
 
-      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
-      spyOn(dialog, 'open').and.callThrough();
+    spyOn(component, 'checkProps').and.returnValue(true);
+    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv, 'parseFileData').and.callThrough();
 
-      spyOn(component, 'checkProps').and.returnValue(true);
-      const fileParserserv: FileParserService = fixture.debugElement.injector.get(
-        FileParserService
-      );
-      spyOn(fileParserserv, 'parseFileData').and.callThrough();
+    fileInput1.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput1);
 
-      fileInput.dispatchEvent(new Event('change'));
-      document.body.appendChild(fileInput);
+    component.onUploadClicked();
 
-      component.onUploadClicked();
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test1.csv',
+      },
+    });
+    fileInput1.dispatchEvent(changeEvent);
 
-      const changeEvent = new Event('change');
-      Object.defineProperty(changeEvent, 'target', {
-        value: {
-          files: dataTransfer.files,
-          value: 'test.csv',
-        },
-      });
-      fileInput.dispatchEvent(changeEvent);
+    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'test1.csv',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        progressTitle: '',
+        showLoading: true,
+        type: 'LOADING'
+      },
+    });
+    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput1.files, true);
 
-      expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
-        data: {
-          title: 'test.csv',
-          description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-          progressTitle: '',
-          showLoading: true,
-          type: 'LOADING'
-        },
-      });
-      expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
-      expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-      document.body.removeChild(fileInput);
+    tick(1000);
+
+    expect(dialogRefSpy.close).toHaveBeenCalled();
+  
+    flushMicrotasks();
+    flush();
+
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+    document.body.removeChild(fileInput1);
+  }));
+
+  it('should handle file upload correctly - 2', () => {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'file_input';
+    fileInput.hidden = true;
+    fileInput.accept = '.csv';
+    const file = new File(['content'], 'test.csv', { type: 'text/csv' });
+
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+
+    Object.defineProperty(fileInput, 'files', {
+      value: dataTransfer.files,
     });
 
-    it('should handle file upload correctly - 2', () => {
-      const fileInput = document.createElement('input');
-      fileInput.type = 'file';
-      fileInput.id = 'file_input';
-      fileInput.hidden = true;
-      fileInput.accept = '.csv';
-      const file = new File(['content'], 'test.csv', { type: 'text/csv' });
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
 
-      const dataTransfer = new DataTransfer();
-      dataTransfer.items.add(file);
+    spyOn(component, 'checkProps').and.returnValue(false);
+    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv, 'parseFileData').and.callThrough();
+    fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
 
-      Object.defineProperty(fileInput, 'files', {
-        value: dataTransfer.files,
-      });
-      spyOn(document, 'getElementById').and.returnValue(fileInput);
+    component.onUploadClicked();
 
-      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
-      spyOn(dialog, 'open').and.callThrough();
-
-      spyOn(component, 'checkProps').and.returnValue(false);
-      const fileParserserv: FileParserService = fixture.debugElement.injector.get(
-        FileParserService
-      );
-      spyOn(fileParserserv, 'parseFileData').and.callThrough();
-      fileInput.dispatchEvent(new Event('change'));
-      document.body.appendChild(fileInput);
-
-      component.onUploadClicked();
-
-      const changeEvent = new Event('change');
-      Object.defineProperty(changeEvent, 'target', {
-        value: {
-          files: dataTransfer.files,
-          value: 'test.csv',
-        },
-      });
-      fileInput.dispatchEvent(changeEvent);
-
-      expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
-        data: {
-          title: 'test.csv',
-          description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-          progressTitle: '',
-          showLoading: true,
-          type: 'LOADING'
-        },
-      });
-      expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
-      expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-      document.body.removeChild(fileInput);
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.csv',
+      },
     });
-  })
+    fileInput.dispatchEvent(changeEvent);
+
+    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'test.csv',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        progressTitle: '',
+        showLoading: true,
+        type: 'LOADING'
+      },
+    });
+    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput.files, true);
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+    document.body.removeChild(fileInput);
+  });
+})
+
+  it('should handle valid CSV file drop correctly', fakeAsync(() => {
+    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv, 'parseFileData').and.callThrough();
+
+    const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercom, 'showToaster');
+
+    spyOn(component, 'checkProps').and.returnValue(true);
+
+    const event = [new File(['content'], 'test.csv', { type: 'text/csv' })];
+    component.onFileDropped(event);
+
+    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING',
+        progressTitle: 'test.csv',
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING
+      }
+    });
+    expect(dialogRefSpy.disableClose).toEqual(true);
+    tick(1000);
+    expect(dialogRefSpy.close).toHaveBeenCalled();
+    flushMicrotasks();
+    flush();
+
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+  }));
+
+  it('should handle invalid CSV file content correctly', fakeAsync(() => {
+    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+      FileParserService
+    );
+    spyOn(fileParserserv, 'parseFileData').and.callThrough();
+
+    const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercom, 'showToaster');
+
+    spyOn(component, 'checkProps').and.returnValue(false);
+
+    const event = [new File(['content'], 'test.csv', { type: 'text/csv' })];
+    component.onFileDropped(event);
+
+    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING',
+        progressTitle: 'test.csv',
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING
+      }
+    });
+    expect(dialogRefSpy.disableClose).toEqual(true);
+    tick();
+    expect(dialogRefSpy.close).toHaveBeenCalled();
+    flushMicrotasks();
+    flush();
+
+    expect(intercom.showToaster).toHaveBeenCalledWith(
+      'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE', 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV', 'ERROR'
+    );
+    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+  }));
+
+  it('should handle invalid file type drop correctly', () => {
+    const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercom, 'showToaster');
+
+    const event = [new File(['content'], 'test.txt', { type: 'text/plain' })];
+    const result = component.onFileDropped(event);
+
+    expect(intercom.showToaster).toHaveBeenCalledWith(
+      'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE', 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_CSV', 'ERROR'
+    );
+    expect(result).toEqual(false);
+  });
+
+  
+  it('should convert snakeToCamel', () => {
+    expect(component.snakeToCamel('snake_case')).toBe('snakeCase');
+    expect(component.snakeToCamel('another_example')).toBe('anotherExample');
+  });
+
+  it('should convert snakeToColumn', () => {
+    expect(component.snakeToColumn('snake_case')).toBe('snake Case');
+    expect(component.snakeToColumn('another_example')).toBe('another Example');
+  });
+
+  it('should convert snakeToHypen', () => {
+    expect(component.snakeToHypen('snake case')).toBe('snake-Case');
+    expect(component.snakeToHypen('another example')).toBe('another-Example');
+  });
+
+  it('should convert snakeToVariable', () => {
+    expect(component.snakeToVariable('snake_case')).toBe('snakeCase');
+    expect(component.snakeToVariable('another_example')).toBe('anotherExample');
+  });
+
+  it('should convert capitalizeFirstLetter', () => {
+    expect(component.capitalizeFirstLetter('hello')).toBe('Hello');
+    expect(component.capitalizeFirstLetter('WorLd')).toBe('WorLd');
+  });
 
   it('should initialize contentOptions correctly', () => {
     component.type = 'station';
