@@ -769,12 +769,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
 
-  getDistance() {
-    return '-';
-  }
-  getAvgSpeed() {
-    return '-'
-  }
+  // getDistance() {
+  //   return '-';
+  // }
+  // getAvgSpeed() {
+  //   return '-'
+  // }
 
   getToFromDates(timeSpan) {
 
