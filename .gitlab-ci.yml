@@ -5,8 +5,9 @@ stages:
   # - TEST
   # - KATAPULT
   # - POSTBUILD
-  - deploy-az-dev
-  - deploy-aws-dev
+  - deploy
+  # - deploy-az-dev
+  # - deploy-aws-dev
 
 #Including Katapult Jobs
 # include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
@@ -29,11 +30,7 @@ install:
     when: on_success
     policy: pull-push
 
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - node_modules/
+    <<: *global_npm_cache
     when: on_success
     policy: pull-push
   before_script:
@@ -100,7 +97,7 @@ test:karma:
 #   dependencies: []
 
 deploy-az-dev:
-  stage: deploy-az-dev
+  stage: deploy
   cache:
     <<: *global_npm_cache
     policy: pull
@@ -125,7 +122,7 @@ deploy-az-dev:
 
 
 deploy-aws-dev:
-  stage: deploy-aws-dev
+  stage: deploy
   cache:
     <<: *global_npm_cache
     policy: pull
