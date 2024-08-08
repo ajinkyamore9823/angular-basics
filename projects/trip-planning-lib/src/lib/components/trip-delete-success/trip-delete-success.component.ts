@@ -14,5 +14,7 @@ export class TripDeleteSuccessComponent implements OnInit {
 
   ngOnInit(): void {
   }
-
+  onClose(): void {
+    this.dialogRef.close();
+  }
 }
