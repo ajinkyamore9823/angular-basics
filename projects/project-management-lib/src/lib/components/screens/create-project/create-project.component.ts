@@ -327,7 +327,8 @@ export class CreateProjectComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -375,6 +376,7 @@ export class CreateProjectComponent implements OnInit {
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     this.projectDataResourceService.createFlUpldReqUsingGET(uploadReq.blobPath,uploadReq.filename,uploadReq.fileType).subscribe(
@@ -455,6 +457,7 @@ export class CreateProjectComponent implements OnInit {
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     
@@ -648,7 +651,8 @@ export class CreateProjectComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -694,6 +698,7 @@ export class CreateProjectComponent implements OnInit {
           description: `INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.close();
@@ -732,6 +737,7 @@ export class CreateProjectComponent implements OnInit {
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
         progressTitle: '',
         showLoading: true,
+        type:TOASTER_TYPES.LOADING
       }
     });
     

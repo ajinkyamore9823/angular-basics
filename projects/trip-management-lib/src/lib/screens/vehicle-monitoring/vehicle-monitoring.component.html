@@ -378,14 +378,14 @@
 
               <div class="card-header-left">
                 <span class="text-span count-span">
-                  {{filteredComponents.length}}
+                  {{filteredComponents?.length}}
                 </span>
                 <span class="sub-text-span">
                   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.COMPONENTS'|translate}}
                 </span>
               </div>
               <span>
-                <button class="view-btn" (click)="onViewClick()">View </button>
+                <button *ngIf="filteredComponents.length > 0" class="view-btn" (click)="onViewClick()">View </button>
               </span>
               <div class="card-header-right">
                 <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">
@@ -394,23 +394,23 @@
 
             <div class="components-card">
               <ng-container *ngIf="filteredComponents.length > 0">
-                <div class="component-row" *ngFor="let component of filteredComponents | slice:0:5">
+                <div class="component-row" *ngFor="let comp of filteredComponents | slice:0:5">
                   <div class="component-info">
-                    <div class="font-16">{{ component.name }}</div>
-                    <div class="font-16">{{ component.progress }}%</div>
+                    <div class="font-16">{{ comp.componentName }}</div>
+                    <div class="font-16">{{ comp.remainingLifePercentage }}%</div>
                   </div>
                   <div class="progress">
-                    <div class="progress-bar" [ngClass]="component.status" [style.width.%]="component.progress"></div>
+                    <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ component.remaining }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILES_REMAINING'|translate}} </div>
-                    <div class="component-version">{{ component.version }}</div>
+                    <div class="component-remaining">{{ comp.remainingMiles }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILES_REMAINING'|translate}} </div>
+                    <div class="component-version">{{ comp.version }}</div>
                   </div>
                 
                 </div>
               </ng-container>
 
-              <div class="w-100" *ngIf="filteredComponents.length === 0">
+              <div class="w-100" *ngIf="filteredComponents?.length === 0">
                 <div class="card-data-div">
                   <div class="card-header-left left-10">
                     <span class="text-span text-uppercase">

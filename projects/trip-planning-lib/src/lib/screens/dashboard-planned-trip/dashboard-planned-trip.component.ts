@@ -84,8 +84,10 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.getAllTrips();
+      this.selectedCustomerId = data?.customerId
+      if(this.selectedCustomerId){
+        this.getAllTrips();
+      }
     });
   }
 
@@ -225,7 +227,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.planTripControllerService.deletePlannedTripByTripIdUsingDELETE(row.tripId).subscribe((resp: any) => {
-          this.dialog.open(TripDeleteSuccessComponent);
+          const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+          this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
           this.getAllTrips();
         }, (err) => {
           let errorDetail = err?.error?.detail||'undefined';
@@ -404,6 +407,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
+      if(this.rows1.length === 0){
+        this.paginatedRows = [[]];
+      }
 
     } else {
       this.rows1 = this.rows
@@ -436,7 +442,11 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   isAllSelected() {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    return currentPageRows.filter(row => row.tripStatus !== 'In-Progress').every(row => row.isSelected);
+    if(currentPageRows.length){
+      return currentPageRows?.filter(row => row.tripStatus !== 'In-Progress')?.every(row => row.isSelected);
+    }else{
+      return false;
+    }
   }
 
 
@@ -463,8 +473,9 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
           this.planTripControllerService.deletePlannedTripsByTripIdsUsingDELETE(reqPayload).subscribe((resp: any) => {
-            this.dialog.open(TripDeleteSuccessComponent);
-            this.getAllTrips();
+            const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
+            this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
+              this.getAllTrips();
           }, (err) => {
             let errorDetail = err?.error?.detail||'undefined';
             let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);

@@ -60,14 +60,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   vehicleTypes = [];
   fuelTypes = [];
   vehicleBrands = [];
-  filteredComponents = [
-    { name: 'Traction Control System', version: 'V1.0', remaining: '7K - 9K', status: 'critical', progress: 9 },
-    { name: 'Throttle Position Sensor', version: 'V3.0', remaining: '25K - 30K', status: 'bad', progress: 15 },
-    { name: 'HVAC Systems', version: 'V2.0', remaining: '120K - 140K', status: 'bad', progress: 19 },
-    { name: 'Lithium Ion Battery', version: 'V1.0', remaining: '30K - 40K', status: 'bad', progress: 20 },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
-    { name: 'Power Steering Pump', version: 'V1.0', remaining: '50K - 60K', status: 'ok', progress: 40 },
-  ]
+  filteredComponents = [];
   @ViewChild("vehicleTypeDrop") public vehicleTypeDrop: MatSelect;
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
@@ -264,6 +257,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   SearchTextVin;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  fleetId;
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -308,13 +302,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
-      this.intercom.setPersist('selectedVIN', vin)
+      if(vin?.length){
+        this.SearchTextVin = vin;
+      }
       this.activeSlide = this.STATUS;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
-      // this.breadHeight = this.intercom.getPersist('breadHeight');
       const fleetId = params.get('fleetId');
-
+      if(fleetId?.length){
+        this.fleetId = fleetId;
+      }
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         if(data && data?.customerId){
         this.selectedCustomerId = data.customerId;
@@ -359,7 +356,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.vehicleResourceService.getAllVehicleDetailsUsingGET(
       this.selectedCustomerId,
       this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
-      undefined, //fleetId
+      this.fleetId?.length ? parseInt(this.fleetId) : undefined,
       this.selectedFuelType ? this.selectedFuelType : undefined,
       this.VEHICLE_CURR_PAGE - 1,
       this.SearchTextVin?.length ? this.SearchTextVin : undefined,
@@ -747,6 +744,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
     this.selectedTripDetails ={};
+    this.filteredComponents = [];
   }
 
   getActiveFaultData(vehicleData) {
@@ -762,11 +760,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleHealthData(vehicleData) {
-    this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
-      this.vehicleHealthArray = res.healthAspects;
-      this.vehicleHealthStatus = res.vehicleHealthStatus
-
-    })
+    // this.fleetResourceService.getVehicleHealthByVinUsingGET(vehicleData.vin).subscribe((res:any) => {
+    //   this.vehicleHealthArray = res.healthAspects;
+    //   this.vehicleHealthStatus = res.vehicleHealthStatus
+    // })
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId,vehicleData.vehicleId).subscribe((resp:any) => {
+      this.filteredComponents = resp.componentDetailsDTO;
+    });
   }
 
   getDistance() {
@@ -1801,19 +1801,65 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick(){
+  onDownloadClick() {
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
-        msg : 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
-        vehicleCount : this.totalVehicles
+        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
+        vehicleCount: this.totalVehicles
       },
       backdropClass: "blur-background"
     });
-    dialogRef.afterClosed().subscribe(result => { });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+          this.selectedCustomerId,
+          this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
+          this.fleetId?.length ? parseInt(this.fleetId) : undefined,
+          this.selectedFuelType ? this.selectedFuelType : undefined,
+          this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+          undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
+          this.selectedVehicleType ? this.selectedVehicleType : undefined
+        ).subscribe((resp: any) => {
+          if (resp) {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(resp);
+            downloadLink.download = 'Component RUL List.xlsx';
+            downloadLink.click();
+            this.intercom.showToaster(
+              this.translateService.instant('COMMON.SUCCESS'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              TOASTER_TYPES.SUCCESS
+            );
+          }
+        }, (err: any) => {
+          if (err.status === 404 && err.error instanceof Blob) {
+            // Convert the Blob to text and then parse it as JSON
+            err.error.text().then((text: string) => {
+              const errorJson = JSON.parse(text);
+              const errorDetail = errorJson?.detail || 'undefined';
+              const title = this.translateService.instant('COMMON.ERROR_TITLE');
+              const desc = this.translateService.instant(errorDetail);
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            });
+          }
+        });
+      }
+    });
   }
 
-  onViewClick(){
-    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring/vehicle-component-list']);
+  onViewClick() {
+    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
+    if (this.selectedVehicle.vehicleId) {
+      this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+        queryParams: {
+          vehicleId: this.selectedVehicle.vehicleId,
+          fleetId: this.fleetId,
+          searchVin: this.SearchTextVin
+        }
+      });      
+    } else {
+      console.error('Vehicle ID not found!');
+    }
   }
 
 }

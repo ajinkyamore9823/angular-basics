@@ -182,6 +182,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
             description: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOADING_DESCRIPTION',
             progressTitle: '',
             showLoading: true,
+            type:TOASTER_TYPES.LOADING
           }
         });
         console.log("check", this.dataSource);
@@ -223,7 +224,8 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
                     description: 'COMMON.FILE_UPLOADED_DESCRIPTION',
                     progressTitle: '',
                     showLoading: false,
-                    showCompleted: true
+                    showCompleted: true,
+                    type:TOASTER_TYPES.SUCCESS
                   }
                 });
                 successPopup.afterClosed().subscribe(() => {
@@ -273,6 +275,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
           description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         },
       });
 

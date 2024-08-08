@@ -210,6 +210,35 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     }
   }
 
+
+  getReferenceDataType(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'substation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicle-device-position'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gate-array'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'station-device-position'
+    }
+  }
+
+  getKey(type) {
+    switch (type) {
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY': return 'agency'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR': return 'operator'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY': return 'facility'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION': return 'station'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION': return 'subStation'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE': return 'vehicle'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION': return 'vehicleDevicePosition'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY': return 'gateArray'
+      case 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION': return 'stationDevicePosition'
+    }
+  }
+
   onUploadClicked() {
     const updated_invalid_file =  this.translateService.instant(this.INVALID_FILE);
     const updated_select_valid_text =  this.translateService.instant(this.SELECT_VALID_TEXT);
@@ -218,9 +247,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log('jain', inp.files, event.target.value);
+      // console.log('jain', inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
-        console.log('IN');
+        // console.log('IN');
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
@@ -231,12 +260,13 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
               description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
           this.loading = true;
           this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-            console.log('Arg: ', arg);
+            // console.log('Arg: ', arg);
             if (!this.checkProps(arg[0]) ) {
               this.intercom.showToaster(updated_invalid_file, `${updated_select_valid_text} ${this.getErrorKey(this.type)} ${updated_details}`, TOASTER_TYPES.ERROR);
               this.dataSource = [];
@@ -248,7 +278,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             } else {
               this.data = arg;
               this.dataSource = this.process(arg);
-              console.log('s: ', this.dataSource);
+              // console.log('s: ', this.dataSource);
               setTimeout(() => {
                 this.loading = false;
                 dialogRef.close();
@@ -256,9 +286,9 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             }
           });
           // this.loading = true;      
-          console.log('file0-->', this.file);
+          // console.log('file0-->', this.file);
         }
-        console.log('file', this.file);
+        // console.log('file', this.file);
       }
     };
   }
@@ -274,7 +304,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     const updated_select_valid_csv =  this.translateService.instant(this.SELECT_VALID_CSV);
     const updated_select_valid_txt_csv =  this.translateService.instant(this.SELECT_VALID_TXT_CSV);
 
-    console.log('on file drop', event);
+    // console.log('on file drop', event);
     const fileList = event;
     if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
       this.intercom.showToaster(updated_invalid_file, updated_select_valid_csv, TOASTER_TYPES.ERROR);
@@ -289,6 +319,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;
@@ -298,7 +329,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
       // console.log('dataaaaaaa',this.dataSource);
       
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
+        // console.log('Arg: ', arg);
         if (!this.checkProps(arg[0]) ) {
           this.intercom.showToaster(updated_invalid_file, updated_select_valid_txt_csv, TOASTER_TYPES.ERROR);
           this.dataSource = [];
@@ -309,7 +340,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         } else {
           this.data = arg;
           this.dataSource = this.process(arg);
-          console.log('s: ', this.dataSource);
+          // console.log('s: ', this.dataSource);
           setTimeout(() => {
             this.loading = false;
             dialogRef.close();
@@ -362,17 +393,15 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
     // jscpd:ignore-start
   */
   uploadPackage() {
-    const updated_no_file_selected =  this.translateService.instant(this.NO_FILE_SELECTED);
-    const updated_please_select_file =  this.translateService.instant(this.PLEASE_SELECT_FILE);
-
-    debugger;
+    const updated_no_file_selected = this.translateService.instant(this.NO_FILE_SELECTED);
+    const updated_please_select_file = this.translateService.instant(this.PLEASE_SELECT_FILE);
 
     if (!this.file) {
       this.intercom.showToaster(updated_no_file_selected, updated_please_select_file, TOASTER_TYPES.ERROR);
       return;
     }
     const uploadReq = {
-      referenceDataFileType: this.snakeToHypen(this.type).toLowerCase(),
+      referenceDataFileType: this.getReferenceDataType(this.type),
       customerId: this.activeCustomerId,
       createdOn: new Date(),
       fileType: this.uploadInfo.fileType,
@@ -394,6 +423,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       let fileUrl = x.fileStorageUrl;
@@ -403,8 +433,8 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         customerId: this.activeCustomerId,
         fileId: fileId,
         fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-        referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-        [this.snakeToVariable(this.snakeToHypen(this.type).toLowerCase())]: this.csvData
+        referenceDataType: this.getReferenceDataType(this.type),
+        [this.getKey(this.type)]: this.csvData
       }
       let options = {};
 
@@ -427,7 +457,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
           fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
           filename: this.file.name,
           fileurl: fileUrl,
-          refDataFileType: this.snakeToHypen(this.type).toLowerCase()
+          refDataFileType: this.getReferenceDataType(this.type)
         };       // Call backend api with this payload 
 
 
@@ -436,29 +466,32 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             customerId: this.activeCustomerId,
             fileId: fileId,
             fileType: ReferenceFileRequestDTO.FileTypeEnum.HIERARCHY,
-            referenceDataType: this.snakeToHypen(this.type).toLowerCase(),
-            [this.snakeToVariable(this.type)]: this.csvData
+            referenceDataType: this.getReferenceDataType(this.type),
+            [this.getKey(this.type)]: this.csvData
           }
 
           this.referenceDataFilesControllerService.dumpReferenceDataFileIntoDatabaseUsingPOST(dumpDataPaylod).subscribe(data => {                //success msg 
             uploadingPopup.close();
-            this.translateService.get('DATA_SAVED_SUCCESSFULLY', { type: this.type }).subscribe((translatedMessage: string) => {
-            const successPopUp = this.dialog.open(PopupComponent, {
-              data: {
-                title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
-                description: translatedMessage,
-              }
+            let type = this.translateService.instant(this.type);
+            this.translateService.get('CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED_SUCCESS', { type:type }).subscribe((translatedMessage: string) => {
+              const successPopUp = this.dialog.open(PopupComponent, {
+                data: {
+                  title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.DATA_SAVED',
+                  description: translatedMessage,
+                  type:TOASTER_TYPES.SUCCESS
+                }
+              });
+              successPopUp.afterClosed().subscribe(() => {
+                this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+              });
             });
-            successPopUp.afterClosed().subscribe(() => {
-              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
-            });
-          });
           }, (error) => {
             uploadingPopup.close();
             const failPopup = this.dialog.open(PopupComponent, {
               data: {
                 title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_SAVE_DATA',
                 description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_SAVE`,
+                type:TOASTER_TYPES.ERROR
               }
             });
             failPopup.afterClosed().subscribe(() => {
@@ -468,7 +501,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
 
           })
         })
-        console.log(data);
+        // console.log(data);
       },
         error => {
           uploadingPopup.close();
@@ -476,6 +509,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             data: {
               title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FAILED_TO_UPLOAD_FILE',
               description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.NOT_POSSIBLE_TO_UPLOAD`,
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {

@@ -8,7 +8,7 @@ import {
   KdmServerResourceService,
   ManifestVersionResourceService, PauseCampaignRequestResourceService
 } from 'api-lib';
-import { IntercomService, PopupComponent, UserAuthority } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 import { event, queue } from 'jquery';
 import { element } from 'protractor';
@@ -204,7 +204,8 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

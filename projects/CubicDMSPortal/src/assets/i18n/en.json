@@ -435,7 +435,13 @@
         "DEVICE_GROUP_CREATED": "Device Group Created",
         "NEW_GROUP_CREATED_SUCCESS": "New Device Group created successfully",
         "FAILED_CREATE_DEVICE_GROUP": "Failed to create Device Group",
-        "DEVICE_CREATION_FAILED": "Device creation failed due to"
+        "DEVICE_CREATION_FAILED": "Device creation failed due to",
+        "DEVICE_GROUP_UPDATED": "Device Group Updated",
+        "DEVICE_GROUP_CREATED_SUCCESS": "Device Group updated successfully",
+        "UPDATED_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
+        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
+
+
       },
       "EDIT_GROUP": {
         "NEXT": "NEXT",
@@ -443,11 +449,7 @@
         "EDIT_GROUP": "Edit Group",
         "EDIT_DEVICE_GROUP": "Edit Device Group",
         "SAVE_GROUP": "Save Group",
-        "DEVICE_GROUP_UPDATED": "Device Group Updated",
-        "DEVICE_GROUP_CREATED_SUCCESS": "Device Group updated successfully",
-        "UPDATED_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
-        "ACCESS_DENIED": "Access Denied",
-        "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
+        "ACCESS_DENIED": "Access Denied"
       }
     },
     "DEVICE_MONITORING": {
@@ -1272,7 +1274,7 @@
       "FILE_IS_EXTRACTING": "The file is extracting please wait Do not cancel the action.",
       "REF_DATA_FILE_UPLOADING": "Ref Data file Uploading...",
       "DATA_SAVED": "Data Saved",
-      "DATA_SAVED_SUCESS": "The {{type}} data was saved successfully.",
+      "DATA_SAVED_SUCCESS": "The {{type}} data was saved successfully.",
       "FAILED_SAVE_DATA": "Failed to save file data",
       "NOT_POSSIBLE_TO_SAVE": "It was not possible to save this file data at moment please try again later.",
       "FAILED_TO_UPLOAD_FILE": "Failed to upload file",
@@ -1461,7 +1463,7 @@
         "CREATED_SMALL": "created.",
         "ARE_U_SURE_DELETE": "Are you sure you want to delete",
         "SELECTED_ROUTES": "selected Routes.",
-        "ROUTES_DELETED": "Routes Deleted"
+        "ROUTES_DELETED_SUCCESSFULLY": "Routes Deleted successfully"
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Route Management",
@@ -1575,7 +1577,8 @@
         "ERROR": "Error !",
         "START_END_DATE": "start date & time should occur before end date & time.",
         "TRACKING_STARTED_SUCCESSFULLY": "Trip_{{trackingSessionId}} Tracking started successfully",
-        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for"
+        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for",
+        "DOWNLOADED_SUCCESSFULLY": "Component RUL list downloaded successfully"
       },
       "STATUS": {
         "MODEL": "Model",
@@ -1709,7 +1712,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Dashboard >> Status >> Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
         "DOWNLOAD": "Download",
         "SORT_BY": "Sort by",
@@ -2685,7 +2688,7 @@
       "ORGANIZATION_NAME": "Organization Name",
       "ENTER_ORGANIZATION_NAME": "Enter Organization Name",
       "VALIDITY_IN_YEARS": "Validity (in years)",
-      "DAYS": "days",
+      "DAYS": "{{days}} days",
       "COUNTRY": "Country",
       "SELECT_A_COUNTRY": "Select a Country",
       "NO_COUNTRY_FOUND": "No Country Found",
@@ -2724,7 +2727,9 @@
       "GET_CERTIFICATE": "Get Certificate",
       "CERTIFICATE_TYPE": "Certificate Type",
       "CERTIFICATE_NAME": "Certificate Name",
-      "DOWNLOAD": "Download"
+      "DOWNLOAD": "Download",
+      "FAILED_DOWNLOAD_CERTIFICATE":"Failed to download certificate"
+      
     },
     "FAILED_TO_GENERATE_CERTIFICATE": "Failed to generate certificate",
     "ROOT_CERTIFICATE_GENERATED": "Root Certificate generated",
@@ -2740,8 +2745,11 @@
   "COMMON": {
     "SELECTED": "Selected",
     "FILE_DATA":"File Data",
+    "CAMPAIGN_NAME_AND_ID":"CAMPAIGN NAME AND ID",
     "SCORE":"Score",
     "SAVE": "Save",
+    "NO_ACTIVE_CAMPAIGNS_TO_DISPLAY":"No Active campaigns available to display",
+    "NO_PAUSED_CAMPAIGNS_TO_DISPLAY":"No Paused campaigns available to display",
     "START":"Start",
     "PAUSE":"Pause",
     "CANCEL": "Cancel",
@@ -3039,6 +3047,8 @@
   "Data Science > Electric Power Steering > Data Management > Edit Data": "Data Science > Electric Power Steering > Data Management > Edit Data",
   "Data Management - EV Range":"Data Management - EV Range",
   "Data Science > Data Management - EV Range":"Data Science > Data Management - EV Range",
+  "Data Management - Li-Ion": "Data Management - Li-Ion",
+  "Data Science > Data Management - Li-Ion": "Data Science > Data Management - Li-Ion",
   "REGULAR":"REGULAR",
   "CRITICAL":"CRITICAL",
   "new agency list": "New agency List",

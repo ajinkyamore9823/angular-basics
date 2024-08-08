@@ -2,10 +2,11 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { SuccessPopupComponent } from '../../popups/success-popup/success-popup.component';
 import { ErrorPopupComponent } from '../../popups/error-popup/error-popup.component';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-download-certificate',
   templateUrl: './download-certificate.component.html',
@@ -32,6 +33,7 @@ export class DownloadCertificateComponent implements OnInit {
     private intercom: IntercomService,
     private certificateService: CertificateControllerService,
     private dialog: MatDialog,
+    private translateService:TranslateService
   ) { }
 
   ngOnInit(): void {
@@ -72,24 +74,20 @@ export class DownloadCertificateComponent implements OnInit {
         downloadLink.href = URL.createObjectURL(res);
         downloadLink.download = `${this.selectedCerName}.pem`; // Specify a filename for the downloaded file
         downloadLink.click();
-        const dialogRef = this.dialog.open(SuccessPopupComponent, {
-          data: {
-            name: this.selectedCerName,
-            action: 'download'
-          },
-          backdropClass: "blur-background"
-        });
+        this.intercom.showToaster(
+          this.translateService.instant('COMMON.SUCCESS'),
+          this.translateService.instant('CERTIFICATE_MANAGEMENT.CERTIFICATE_DOWNLOADED'),
+          TOASTER_TYPES.SUCCESS
+        );
         this.elCertType.resetLabel();
         this.elCertName.resetLabel();
       }
     }, (err: any) => {
-      const dialogRef = this.dialog.open(ErrorPopupComponent, {
-        data: {
-          title: "Failed to download certificate",
-          desc : err.error.detail
-        },
-        backdropClass: "blur-background"
-      });
+      this.intercom.showToaster(
+        this.translateService.instant('FAILED_DOWNLOAD_CERTIFICATE'),
+        err.error.detail,
+        TOASTER_TYPES.ERROR
+      );
     })
   }
 

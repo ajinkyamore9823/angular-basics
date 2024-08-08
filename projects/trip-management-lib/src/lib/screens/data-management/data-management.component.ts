@@ -127,14 +127,15 @@ export class DataManagementComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose:true
     });
       successPopup.afterClosed().subscribe((d) => {
         if (d?.data === "success") {
           this.intercom.showToaster(updated_please_wait, updated_dataset_deletion_progress, TOASTER_TYPES.LOADING,20);
-          this.batteryRangeControllerService.deleteDataSetUsingDELETE(this.selectedDataSetId,'EV_RANGE_PREDICTION').subscribe((resp: any) => {
+          this.batteryRangeControllerService.deleteDataSetUsingDELETE(this.selectedDataSetId,this.selectedAlgorithm).subscribe((resp: any) => {
               this.intercom.showToaster(updated_success, updated_dataset_deleted_success, TOASTER_TYPES.SUCCESS);
               this.getEVDataSets();
           }, (err) => {

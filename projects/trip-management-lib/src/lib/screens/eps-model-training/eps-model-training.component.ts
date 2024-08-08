@@ -60,7 +60,7 @@ export class EpsModelTrainingComponent implements OnInit {
   rows = [];
   totalRowCount: number;
 
-  CURR_PAGE: 1;
+  CURR_PAGE:number = 1;
   PAGES = 0;
   pageSizeOptions = [];
   selectedPageSize = 5;
@@ -238,7 +238,8 @@ export class EpsModelTrainingComponent implements OnInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

@@ -108,7 +108,7 @@ export class PopupScreenComponent implements OnInit {
       data: {
         title: 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED',
           description: `FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.NEW_CREATED_DESC`,
-          type: "SUCCESS"
+          type:TOASTER_TYPES.SUCCESS
       }
     }
     );
@@ -136,7 +136,7 @@ export class PopupScreenComponent implements OnInit {
       data: {
         title: title,
         description: desc,
-        type: "ERROR"
+        type:TOASTER_TYPES.ERROR
       }
     }
     );
@@ -159,7 +159,7 @@ export class PopupScreenComponent implements OnInit {
           data: {
             title: title,
             description: desc,
-            type: "ERROR"
+            type:TOASTER_TYPES.ERROR
 
           }
         }
@@ -232,7 +232,8 @@ export class PopupScreenComponent implements OnInit {
               progressTitle: '',
               showLoading: false,
               showCompleted: false,
-              showConfirm: true
+              showConfirm: true,
+              type:TOASTER_TYPES.CONFIRMATION
             },
             disableClose: true
           });

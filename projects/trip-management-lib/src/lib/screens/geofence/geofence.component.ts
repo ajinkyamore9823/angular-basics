@@ -1229,7 +1229,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -1280,7 +1281,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: false,
-                showConfirm: true
+                showConfirm: true,
+                type:TOASTER_TYPES.CONFIRMATION
             },
             disableClose: true
         });
@@ -1573,7 +1575,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -1640,7 +1643,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });
@@ -1739,7 +1743,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         progressTitle: '',
         showLoading: false,
         showCompleted: false,
-        showConfirm: true
+        showConfirm: true,
+        type:TOASTER_TYPES.CONFIRMATION
       },
       disableClose: true
     });

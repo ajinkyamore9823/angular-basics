@@ -153,6 +153,7 @@ export class HardwareComponentListComponent implements OnInit {
           description: `COMMON.PROCESSING_DESCRIPTION`,
           progressTitle: this.file.name,
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       dialogRef.disableClose = true;
@@ -202,6 +203,7 @@ export class HardwareComponentListComponent implements OnInit {
               description: 'COMMON.PROCESSING_TITLE',
               progressTitle: '',
               showLoading: true,
+              type:TOASTER_TYPES.LOADING
             }
           });
           dialogRef.disableClose = true;
@@ -272,6 +274,7 @@ export class HardwareComponentListComponent implements OnInit {
           description: 'COMMON.REF_DATA_FILE_UPLOADING',
           progressTitle: '',
           showLoading: true,
+          type:TOASTER_TYPES.LOADING
         }
       });
       let fileUrl = x.fileStorageUrl;
@@ -325,7 +328,8 @@ export class HardwareComponentListComponent implements OnInit {
                 description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
                 progressTitle: '',
                 showLoading: false,
-                showCompleted: true
+                showCompleted: true,
+                type:TOASTER_TYPES.SUCCESS
               }
             });
             successPopUp.afterClosed().subscribe(() => {
@@ -341,6 +345,7 @@ export class HardwareComponentListComponent implements OnInit {
             data: {
               title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
               description: `COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE`,
+              type:TOASTER_TYPES.ERROR
             }
           });
           failPopup.afterClosed().subscribe(() => {

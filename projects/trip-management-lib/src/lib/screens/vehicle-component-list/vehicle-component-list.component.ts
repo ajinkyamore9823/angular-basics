@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { VehicleComponentStatusDTO, VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -24,7 +25,9 @@ export class VehicleComponentListComponent implements OnInit {
     private dialog: MatDialog,
     private router: Router,
     public vehicleResourceService: VehicleResourceService,
-    private intercom: IntercomService
+    private intercom: IntercomService,
+    private activatedRoute: ActivatedRoute,
+    private translateService: TranslateService
   ) { }
 
   mainContentOptions = {
@@ -41,18 +44,27 @@ export class VehicleComponentListComponent implements OnInit {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-  selectedVehicle: any = {};
+  selectedVehicleId;
+  fleetId;
+  searchTextVin;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
   ngOnInit(): void {
+   this.activatedRoute.queryParamMap.subscribe((params: any) => {
+    this.selectedVehicleId = params.get('vehicleId');
+    this.fleetId = params.get('fleetId');
+    this.searchTextVin = params.get('searchVin');
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if(data && data?.customerId){
       this.selectedCustomerId = data.customerId
-      this.fetchComponentData();
-    });
-    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
+      this.fetchComponentData(this.selectedVehicleId);
+      }
+    }); 
+  });
+   
   }
 
   // fetchComponentData() {
@@ -73,9 +85,8 @@ export class VehicleComponentListComponent implements OnInit {
   // }
 
 
-  fetchComponentData() {
-    let vehicleId = this.selectedVehicle.vehicleId;
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, 8, undefined, undefined, undefined)
+  fetchComponentData(vehicleId) {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, vehicleId)
       .subscribe(
         (response: VehicleComponentStatusDTO) => {
           const vehicleComponentResponse = {
@@ -166,14 +177,54 @@ export class VehicleComponentListComponent implements OnInit {
       data: {
         action: 'compList',
         msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
-        vinId: '1N4AL11D96C260042'
+        vinId: this.vin
       },
       backdropClass: "blur-background"
     });
-    dialogRef.afterClosed().subscribe(result => { });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+          this.selectedCustomerId,
+          undefined,               // vehicleBrand
+          this.fleetId?.length ? parseInt(this.fleetId) : undefined,
+          undefined,               // fuelType
+          undefined,               // search
+          this.selectedVehicleId,  // vehicleId
+        ).subscribe((resp: any) => {
+          if (resp) {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(resp);
+            downloadLink.download = `Component RUL List of VehicleId ${this.selectedVehicleId}.xlsx`;
+            downloadLink.click();
+            this.intercom.showToaster(
+              this.translateService.instant('COMMON.SUCCESS'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              TOASTER_TYPES.SUCCESS
+            );
+          }
+        }, (err: any) => {
+          if (err.status === 404 && err.error instanceof Blob) {
+            // Convert the Blob to text and then parse it as JSON
+            err.error.text().then((text: string) => {
+              const errorJson = JSON.parse(text);
+              const errorDetail = errorJson?.detail || 'undefined';
+              const title = this.translateService.instant('COMMON.ERROR_TITLE');
+              const desc = this.translateService.instant(errorDetail);
+              this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+            });
+          }
+        });
+      }
+    });
   }
 
   onBackClick() {
-    this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+    if (this.searchTextVin && this.fleetId?.length) {
+      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/${this.searchTextVin}/${this.fleetId}`]);
+    } else if (this.fleetId?.length) {
+      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/fleet/${this.fleetId}`]);
+    } else {
+      this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+    }
   }
 }

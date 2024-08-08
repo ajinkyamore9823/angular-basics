@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { DeviceTypeControllerService, ContentDataMappingResourceService, PackageVersionResourceService, DeviceControllerService, ReferenceDataFilesControllerService, } from 'api-lib';
-import { IntercomService, MenuService, UserAuthority } from 'common-lib';
+import { IntercomService, MenuService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { COMPONENT_STATE } from 'common-lib';
 import { Subject, Subscription } from 'rxjs';
@@ -182,7 +182,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
         data: {
           title: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DEVICES_AVAILABLE",
           description: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DEVICES_ASSOCIATED",
-          type: "WARNING",
+          type:TOASTER_TYPES.WARNING
         },
       });
   

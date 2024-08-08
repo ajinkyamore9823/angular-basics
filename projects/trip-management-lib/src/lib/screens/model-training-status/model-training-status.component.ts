@@ -39,6 +39,11 @@ export class ModelTrainingStatusComponent implements OnInit {
   getData() {
     if (!this.dataSetId) {
       // Handle the case where dataSetId is null or undefined
+      this.rows = [];
+      this.paginatedRows = [];
+      this.totalRowCount = 0;
+      this.PAGES = 0;
+      this.CURR_PAGE = 0;
       return;
     }
     this.rows = [];
@@ -46,9 +51,13 @@ export class ModelTrainingStatusComponent implements OnInit {
     this.totalRowCount = this.rows.length;
 
     this.batteryRangeControllerService.getJobsByAlgorithmIdAndDatSetIdUsingGET(this.dataSetId, this.selectedAlgorithm).subscribe((res) => {
-
+      if (res && res.content && Array.isArray(res.content)) {
+        this.rows = res.content.map(ele => ele.job);
+      } else {
+        this.rows = [];
+      }
       // this.rows = res.content;
-      this.rows = res.content.map(ele => { return ele.job })
+      // this.rows = res.content.map(ele => { return ele.job })
       this.rows = [...this.rows];
       this.totalRowCount = this.rows.length;
 
