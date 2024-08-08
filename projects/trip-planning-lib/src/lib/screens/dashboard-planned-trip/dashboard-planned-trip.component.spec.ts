@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { DashboardPlannedTripComponent } from './dashboard-planned-trip.component';
 import { of } from 'rxjs';
 import { PlanTripControllerService } from 'api-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { MatMenuModule } from '@angular/material/menu';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 class MockPlanTripControllerService {
   getAllPlannedTripsUsingGET() {
@@ -31,12 +33,17 @@ describe('DashboardPlannedTripComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ DashboardPlannedTripComponent ],
+      imports: [ 
+        TranslateModule.forRoot(),
+        MatMenuModule,
+        NoopAnimationsModule
+      ],
       providers: [
         { provide: PlanTripControllerService, useClass: MockPlanTripControllerService },
         { provide: Router, useClass: MockRouter },
         { provide: MatDialog, useClass: MockMatDialog },
-        { provide: ActivatedRoute, useClass: MockActivatedRoute }
-
+        { provide: ActivatedRoute, useClass: MockActivatedRoute },
+        TranslateService
       ]
     })
     .compileComponents();
