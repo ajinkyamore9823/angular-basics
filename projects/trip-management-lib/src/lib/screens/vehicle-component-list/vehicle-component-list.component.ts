@@ -67,24 +67,7 @@ export class VehicleComponentListComponent implements OnInit {
    
   }
 
-  // fetchComponentData() {
-  //   let vehicleId = this.selectedVehicle.vehicleId;
-  //   this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, 8, undefined, undefined, undefined)
-  //     .subscribe(
-  //       (response: VehicleComponentStatusDTO) => {
-  //         this.components = response.componentDetailsDTO || [];
-  //         this.filteredComponents = [...this.components];
-  //         if (this.components.length > 0) {
-  //           this.vin = this.components[0].vin;
-  //         }
-  //       },
-  //       (error) => {
-  //         console.error('Error fetching vehicle components:', error);
-  //       }
-  //     );
-  // }
-
-
+ 
   fetchComponentData(vehicleId) {
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, vehicleId)
       .subscribe(
