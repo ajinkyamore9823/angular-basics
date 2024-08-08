@@ -13,6 +13,9 @@ import { RxStompService } from '../../service/rx-stomp.service';
 import { HttpClient } from '@angular/common/http';
 import * as Atlas from 'azure-maps-control';
 import { TblVehicle } from 'api-lib/model/tblVehicle';
+import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
+import { VehicleFaultsResponse } from 'api-lib/model/vehicleFaultsResponse';
+import * as moment from 'moment';
 
 describe('VehicleMonitoringComponent', () => {
   let component: VehicleMonitoringComponent;
@@ -27,12 +30,70 @@ describe('VehicleMonitoringComponent', () => {
   let deviceUpdateResourceService: DeviceUpdateResourceService;
   let fleetResourceService: FleetResourceService;
 
-  let dialog: MatDialog;
+  // let dialog: MatDialog;
+  let dialog: jasmine.SpyObj<MatDialog>;
+
   let rxStompService: RxStompService;
   let activatedRoute: ActivatedRoute;
   let router: Router;
   let http: HttpClient;
   let translateService: TranslateService;
+
+  const mockVehicleResponse = {
+    content: [
+      { vehicleId: 27, chassisNo: 'CHA-1AA-540', vin: '1F9VZ23S9A5903540', manufacturerName: 'TataMotors', vehicleType: 'Car', model: 'Mustang', fuelTypeName: 'Petrol' },
+      { vehicleId: 1292, chassisNo: 'CHA-DU-02-101214', vin: 'ZDMGAHRWXKB002214', manufacturerName: 'KPIT', vehicleType: 'Bike', model: 'MULTISTRADA 1260 ENDURO', fuelTypeName: 'Hybrid' }
+    ],
+    totalPages: 10,
+    totalElements: 200,
+  };
+
+  const mockSingleVehicleResponse = {
+    "vehicleId": 27,
+    "chassisNo": 'CHA-1AA-540',
+    "vin": '1F9VZ23S9A5903540',
+    "manufacturerName": 'TataMotors',
+    "vehicleType": 'Car',
+    "model": 'Mustang',
+    "fuelTypeName": 'Petrol',
+  };
+
+  const vehicleData = { vin: '1F9VZ23S9A5903540' };
+
+  const activeFaultsResponse = {
+    "vin" : null,
+    "activeFaultsDTO" : [ {
+      "vin" : "1F9VZ23S9A5903540",
+      "faultId" : "4b8b9daf-4862-4457-8f5e-0a42d1e5f57a",
+      "description" : "Left Rear Wheel Speed Sensor Input Signal Missing",
+      "reasonCode" : "C1234",
+      "hardwareId" : null,
+      "reportedOnDate" : "2024-03-01T10:34:56.000+0000",
+      "severity" : "HIGH",
+      "resolution" : [ "Adjustment of Cashbox Limit" ]
+    } ]
+  };  
+  
+  const resolutionResponse = {
+    "vin": null,
+    "resolutionDtoList": [{
+      "reasonCode": "C1234",
+      "resolution": ["Adjustment of Cashbox Limit"]
+    }]
+  };
+
+  const vehicleHealthResponse = {
+    "componentDetailsDTO" : [ {
+      "componentName" : "Brake Pad",
+      "version" : "v2",
+      "remainingLifePercentage" : 6.7600,
+      "status" : "Critical",
+      "remainingKilometers" : 2716,
+      "remainingMiles" : 1687.64,
+      "vehicleId" : 27,
+      "vin" : "1F9VZ23S9A5903540"
+    } ]
+  };
 
 
   beforeEach(() => {
@@ -41,22 +102,46 @@ describe('VehicleMonitoringComponent', () => {
       snapshot: { paramMap: { get: () => ({}) } }
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
-    
+    const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: 'test-customer-id' }),
+      showToaster: (string, string1, eRROR) => ({}),
+      setPersist: (string, resp) => ({}),
+      getPersist: string => ({}),
+      setSelectedModule: string => ({}),
+      publish: (key,value)=>({})
+    });
+    const vehicleResourceServiceStub = () => ({
+      getAllVehicleDetailsUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
+      getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockSingleVehicleResponse.vehicleId) }),
+      getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) })
+
+    });
+
+    const fleetResourceServiceStub = () => ({
+      getActiveFaultsByVINUsingGET:(customerId) => ({ subscribe: (callback) => callback(activeFaultsResponse) }),
+      getResolutionByVinUsingGET:(customerId) => ({ subscribe: (callback) => callback(resolutionResponse) }),
+    });
+
+    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);  
     
     TestBed.configureTestingModule({
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       declarations: [VehicleMonitoringComponent],
       imports: [MatDialogModule,RouterTestingModule,TranslateModule.forRoot(),HttpClientTestingModule],
-      providers: [ IntercomService,
+      providers: [ 
+        // IntercomService,
+        { provide: IntercomService, useFactory: intercomServiceStub },
         PackageVersionResourceService,
-        VehicleResourceService,
+        // VehicleResourceService,
+        { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
         TrackVehicleControllerService,
         TrackDeviceControllerService,
-        BlobFileResourceService,
+        BlobFileResourceService,                                                                      
         DeviceUpdateResourceService,
-        FleetResourceService,
+        // FleetResourceService,
+        { provide: FleetResourceService, useFactory: fleetResourceServiceStub},
         RxStompService,
-        MatDialog,
+        { provide: MatDialog, useValue: dialogSpy },
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
         HttpClient,
@@ -74,7 +159,8 @@ describe('VehicleMonitoringComponent', () => {
     deviceUpdateResourceService = TestBed.inject(DeviceUpdateResourceService);
     fleetResourceService = TestBed.inject(FleetResourceService);
 
-    dialog = TestBed.inject(MatDialog);
+    // dialog = TestBed.inject(MatDialog);
+    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
     rxStompService = TestBed.inject(RxStompService);
     activatedRoute = TestBed.inject(ActivatedRoute);
     router = TestBed.inject(Router);
@@ -259,4 +345,151 @@ describe('VehicleMonitoringComponent', () => {
     };
     expect(component.colorScheme).toEqual(expectedColorScheme);
   });
+
+  it('should toggle showFaults property', () => {
+    expect(component.showFaults).toBeFalsy();
+
+    component.toggleShowFaults();
+    expect(component.showFaults).toBeTruthy();
+
+    component.toggleShowFaults();
+    expect(component.showFaults).toBeFalsy();
+  });
+
+  it('should open the dialog with SlotBookingPopupComponent and pass the chasis_no', () => {
+    component.chasis_no = 'CHA-1AA-540'; // Set the chasis_no value
+    component.openDialog();
+    expect(dialog.open).toHaveBeenCalledWith(SlotBookingPopupComponent, {
+      data: { chasis_no: 'CHA-1AA-540' }
+    });
+  });
+
+  it('should split the input string and add an empty space to selectedCols', () => {
+    const input = 'col1,col2,col3';
+    const expectedOutput = ['col1', 'col2', 'col3', ' '];
+    component.afterSelectingColumns(input);
+    expect(component.selectedCols).toEqual(expectedOutput);
+  });
+
+
+  it('should navigate to the edit vehicle monitoring screen when onEditClicked is called', () => {
+    const routerStub: Router = fixture.debugElement.injector.get(Router);
+    spyOn(routerStub, 'navigateByUrl').and.callThrough();
+    component.onEditClicked();
+    expect(routerStub.navigateByUrl).toHaveBeenCalled();
+  });
+
+
+
+
+  // it('should fetch vehicle data and update component properties', () => {
+  //   const intercomSpy:IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+  //   spyOn(component, 'onSelectItem').and.callThrough();
+  //   spyOn(component, 'subscribeToVehicleLocation').and.callThrough();
+  //   spyOn(intercomSpy, 'setPersist').and.callThrough();
+
+
+  //   component.getFilterVehicles();
+  //   const vehicleResourceServiceStub: VehicleResourceService = fixture.debugElement.injector.get(
+  //     VehicleResourceService
+  //   );
+
+  //   expect(vehicleResourceServiceStub.getAllVehicleDetailsUsingGET).toHaveBeenCalledWith(
+  //     component.selectedCustomerId,
+  //     component.selectedVehicleBrands.length ? component.selectedVehicleBrands : undefined,
+  //     component.fleetId?.length ? parseInt(component.fleetId) : undefined,
+  //     component.selectedFuelType ? component.selectedFuelType : undefined,
+  //     component.VEHICLE_CURR_PAGE - 1,
+  //     component.SearchTextVin?.length ? component.SearchTextVin : undefined,
+  //     undefined,
+  //     undefined,
+  //     component.selectedVehicleType ? component.selectedVehicleType : undefined
+  //   );
+
+  //   expect(component.allVehicles).toEqual(mockVehicleResponse.content);
+  //   expect(component.VEHICLE_PAGES).toBe(mockVehicleResponse.totalPages);
+  //   expect(component.totalVehicles).toBe(mockVehicleResponse.totalElements);
+  //   expect(component.selectedVehicle).toBe(mockVehicleResponse.content[0]);
+  //   expect(intercomSpy.setPersist).toHaveBeenCalledWith('selectedVehicle', mockVehicleResponse.content[0]);
+  //   expect(component.onSelectItem).toHaveBeenCalledWith(mockVehicleResponse.content[0]);
+  //   expect(component.subscribeToVehicleLocation).toHaveBeenCalled();
+  // });
+
+
+  it('should reset data arrays and objects on refreshData', () => {
+    component.faultArray = [{ id: 1, name: 'Fault 1' }];
+    component.resolutionArray = [{ id: 1, name: 'Resolution 1' }];
+    component.vehicleHealthArray = [{ id: 1, name: 'Vehicle Health 1' }];
+    component.selectedTripDetails = { id: 1, tripId: 'Trip 1' };
+    component.filteredComponents = [{ id: 1, component: 'Component 1' }];
+  
+    component.refreshData();
+  
+    expect(component.faultArray).toEqual([]);
+    expect(component.resolutionArray).toEqual([]);
+    expect(component.vehicleHealthArray).toEqual([]);
+    expect(component.selectedTripDetails).toEqual({});
+    expect(component.filteredComponents).toEqual([]);
+  });
+
+  it('should reset calendar properties on refreshCal', () => {
+    component.filesFromDate = '2022-01-01';
+    component.filesToDate = '2022-01-31';
+    component.showCal = true;
+    component.showCal2 = true;
+  
+    component.refreshCal();
+  
+    expect(component.filesFromDate).toBeNull();
+    expect(component.filesToDate).toBeNull();
+    expect(component.showCal).toBeFalsy();
+    expect(component.showCal2).toBeFalsy();
+  });
+
+
+  it('should fetch active fault data and update faultArray on getActiveFaultData', () => {
+    const fleetResourceServiceStub: FleetResourceService = fixture.debugElement.injector.get(FleetResourceService);
+    spyOn(fleetResourceServiceStub, 'getActiveFaultsByVINUsingGET').and.returnValue(of(<any>activeFaultsResponse));
+    component.getActiveFaultData(vehicleData);
+    expect(fleetResourceServiceStub.getActiveFaultsByVINUsingGET).toHaveBeenCalledWith(vehicleData.vin);
+    expect(component.faultArray).toEqual(activeFaultsResponse.activeFaultsDTO);
+  });
+
+  it('should fetch resolution data and update resolutionArray on getResolutionData', () => {
+    const fleetResourceServiceStub: FleetResourceService = fixture.debugElement.injector.get(FleetResourceService);
+    spyOn(fleetResourceServiceStub, 'getResolutionByVinUsingGET').and.returnValue(of(<any>resolutionResponse));
+    component.getResolutionData(vehicleData);
+    expect(fleetResourceServiceStub.getResolutionByVinUsingGET).toHaveBeenCalledWith(vehicleData.vin);
+    expect(component.resolutionArray).toEqual(resolutionResponse.resolutionDtoList);
+  });
+
+
+  it('should fetch vehicle health data and update filteredComponents on getVehicleHealthData', () => {
+    const vehicleData = { vehicleId: 27 };
+    const vehicleResourceServiceStub: VehicleResourceService = fixture.debugElement.injector.get(VehicleResourceService);
+    spyOn(vehicleResourceServiceStub, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(of(<any>vehicleHealthResponse));
+    component.getVehicleHealthData(vehicleData);
+    expect(vehicleResourceServiceStub.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledWith(component.selectedCustomerId, vehicleData.vehicleId);
+    expect(component.filteredComponents).toEqual(vehicleHealthResponse.componentDetailsDTO);
+  });
+
+
+  it('should set toDate and fromDate based on timeSpan on getToFromDates', () => {
+    component.getToFromDates('month');
+  
+    expect(moment(component.fromDate).isSame(moment().startOf('month'), 'minute')).toBeTruthy();
+    expect(moment(component.toDate).isSame(moment().startOf('day'), 'minute')).toBeTruthy();
+  
+    component.getToFromDates('week');
+  
+    expect(moment(component.fromDate).isSame(moment().startOf('week'), 'minute')).toBeTruthy();
+    expect(moment(component.toDate).isSame(moment().startOf('day'), 'minute')).toBeTruthy();
+  
+    component.getToFromDates('day');
+  
+    expect(moment(component.fromDate).isSame(moment().startOf('day'), 'minute')).toBeTruthy();
+    expect(moment(component.toDate).isSame(moment(), 'day')).toBe(true);
+  });
+
 });
