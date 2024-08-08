@@ -1578,7 +1578,14 @@
         "START_END_DATE": "la date et l'heure de début doivent être antérieures à la date et l'heure de fin.",
         "TRACKING_STARTED_SUCCESSFULLY": "Suivi du voyage_{{trackingSessionId}} démarré avec succès",
         "DOWNLOAD_CONFIRMATION" : "Vous êtes sur le point de télécharger la liste RUL des composants disponible sous Surveillance des véhicules pour",
-        "DOWNLOADED_SUCCESSFULLY": "Liste RUL des composants téléchargée avec succès"
+        "DOWNLOADED_SUCCESSFULLY": "Liste RUL des composants téléchargée avec succès",
+        "FILTERS": "FILTRES",
+        "SELECT_VEHICLE_TYPE": "Sélectionnez le type de véhicule",
+        "SELECT": "Sélectionner",
+        "SELECT_FUEL_TYPE": "Sélectionnez le type de carburant",
+        "SELECT_VEHICLE_BRAND": "Sélectionnez la marque du véhicule",
+        "RESET":"RÉINITIALISER",
+        "APPLY": "APPLIQUER"
       },
       "STATUS": {
         "MODEL": "Modèle",
@@ -1629,7 +1636,8 @@
         "LONGITUDE": "Longitude",
         "GOOD":"BIEN",
         "BATTERY":"Batterie",
-        "FUEL":"Carburant"
+        "FUEL":"Carburant",
+        "VIEW":"Voir"
       },
       "TRIPS": {
         "MODEL": "Modèle",

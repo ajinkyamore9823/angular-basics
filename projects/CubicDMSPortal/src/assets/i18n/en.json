@@ -1578,7 +1578,14 @@
         "START_END_DATE": "start date & time should occur before end date & time.",
         "TRACKING_STARTED_SUCCESSFULLY": "Trip_{{trackingSessionId}} Tracking started successfully",
         "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for",
-        "DOWNLOADED_SUCCESSFULLY": "Component RUL list downloaded successfully"
+        "DOWNLOADED_SUCCESSFULLY": "Component RUL list downloaded successfully",
+        "FILTERS": "FILTERS",
+        "SELECT_VEHICLE_TYPE": "Select Vehicle Type",
+        "SELECT": "Select",
+        "SELECT_FUEL_TYPE": "Select Fuel Type",
+        "SELECT_VEHICLE_BRAND": "Select Vehicle Brand",
+        "RESET":"RESET",
+        "APPLY": "APPLY"
       },
       "STATUS": {
         "MODEL": "Model",
@@ -1629,7 +1636,8 @@
         "LONGITUDE": "Longitude",
         "GOOD":"GOOD",
         "BATTERY":"Battery",
-        "FUEL":"Fuel"
+        "FUEL":"Fuel",
+        "VIEW":"View"
       },
       "TRIPS": {
         "MODEL": "Model",

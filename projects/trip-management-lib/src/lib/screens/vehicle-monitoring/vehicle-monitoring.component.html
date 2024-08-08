@@ -34,12 +34,12 @@
           <div *ngIf="showFilter" class="filter-ui">
             <div class="display">
             <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
-                FILTERS
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.FILTERS'|translate}}
             </div>
             <div class="filer-class">
-            <label class="label-class"> Select Vehicle Type</label>
+            <label class="label-class">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_VEHICLE_TYPE'|translate}}</label>
             <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
-              <mat-label class="select-placeholder">Select</mat-label>
+              <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
               <mat-select #vehicleTypeDrop [disableOptionCentering]="true" [value]="selectedVehicleType" (selectionChange)="afterSelectingVehicleType($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
@@ -58,9 +58,9 @@
             </div>
 
             <div class="filer-class">
-              <label class="label-class"> Select Fuel Type</label>
+              <label class="label-class">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_FUEL_TYPE'|translate}}</label>
               <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
-                <mat-label class="select-placeholder">Select</mat-label>
+                <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                 <mat-select #fuelTypeDrop [disableOptionCentering]="true" [value]="selectedFuelType" (selectionChange)="afterSelectingFuelType($event)"
                   panelClass="dropdown-with-search below-dropdown-class-new-role" #fuelSelect>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
@@ -79,9 +79,9 @@
               </div>
 
               <div class="filer-class">
-                <label class="label-class"> Select Vehicle Brand</label>
+                <label class="label-class"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_VEHICLE_BRAND'|translate}}</label>
                 <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
-                  <mat-label class="select-placeholder">Select</mat-label>
+                  <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
                     panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple>
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
@@ -94,8 +94,8 @@
                 </div>
 
                 <div class="reset-apply-btn">
-                  <button class="kamp-secondary-button" (click)="resetFilters()">Reset</button>
-                  <button class="kamp-primary-button" (click)="onApplyClick()"> Apply </button>
+                  <button class="kamp-secondary-button" (click)="resetFilters()">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.RESET'|translate}}</button>
+                  <button class="kamp-primary-button" (click)="onApplyClick()"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.APPLY'|translate}} </button>
                 </div>
 
           </div>
@@ -385,7 +385,8 @@
                 </span>
               </div>
               <span>
-                <button *ngIf="filteredComponents.length > 0" class="view-btn" (click)="onViewClick()">View </button>
+                <button *ngIf="filteredComponents.length > 0" class="view-btn" (click)="onViewClick()">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW'|translate}} </button>
               </span>
               <div class="card-header-right">
                 <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">
