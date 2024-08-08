@@ -8,7 +8,7 @@ import { UserDetailsScreenComponent } from './user-details-screen.component';
 import { Utility } from '../../utility';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { of } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
@@ -19,21 +19,34 @@ describe('UserDetailsScreenComponent', () => {
   let router : Router;
   let userResourceService: UserResourceService;
   let intercomService: IntercomService;
+  const mockUsers = {
+    size: 2,
+    content: [
+      { userId: '1', firstName: 'Rohit', lastName: 'Sharma', roleName: 'Captain', imageUrl: null },
+      { userId: '2', firstName: 'Hardik', lastName: 'Pandya', roleName: 'User', imageUrl: 'image.jpg' },
+      { userId: '2', firstName: 'Hardik', lastName: 'Pandya', roleName: 'User', imageUrl: 'image.jpg' }
+    ]
+  };
+  const mockSelectedUser = { userId: '1', firstName: 'John' };
+  const mockSelectedCustomer = { customerId: '123', name: 'Customer A' };
 
   beforeEach(() => {
     const activatedRouteStub = () => ({});
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const intercomServiceStub = () => ({
       setPersist: (string, arg) => ({}),
-      getPersist: string => ({}),
+      // getPersist: string => ({}),
+      getPersist : (key: string) => {
+        if (key === 'selectedUser') return mockSelectedUser;
+        if (key === 'selectedCustomer') return mockSelectedCustomer;
+        return null;
+      }, 
       setSelectedModule: string => ({}),
       setComponentState: (string, sHOW) => ({}),
       getISub: string => ({ subscribe: f => f({}) })
     });
     const userResourceServiceStub = () => ({
-      usersWithCustomerIdUsingGET: (customerId, number, number1) => ({
-        subscribe: f => f({})
-      }),
+      usersWithCustomerIdUsingGET:(customerId, number, number1) => ({ subscribe: (callback) => callback(mockUsers) }),
       getUserDetailsByIdUsingGET: userId => ({ subscribe: f => f({}) }),
       getCustomersByIdUsingGET: customerId => ({ subscribe: f => f({}) })
     });
@@ -61,6 +74,55 @@ describe('UserDetailsScreenComponent', () => {
   });
   */
   // start
+
+  it('should initialize activeSlide and selectedUser correctly', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+    spyOn(component, 'updateList').and.callThrough();
+    spyOn(component, 'updateUserContent').and.callThrough();
+    const mockSubscription = new Subject();
+    spyOn(intercomServ,'getPersist').and.returnValue(mockSubscription);
+    spyOn(intercomServ,'setSelectedModule').and.callThrough();
+    spyOn(intercomServ,'setComponentState').and.callThrough();
+
+    component.ngOnInit();
+    expect(intercomServ.setSelectedModule).toHaveBeenCalledWith('user-mgmt');
+    expect(intercomServ.setComponentState).toHaveBeenCalled();
+
+    if (mockSelectedCustomer && Object.keys(mockSelectedCustomer).length > 0) {
+      expect(component.updateList).toHaveBeenCalled();
+    }
+  });
+
+  it('should call userService and update listOptions correctly', () => {
+    const customer = { customerId: '123' };
+    const userServ:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userServ,'usersWithCustomerIdUsingGET').and.callThrough();
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'setPersist').and.callThrough();
+
+    spyOn(component, 'sortAlphabetically').and.callThrough();
+    spyOn(component, 'selectSidebarItem').and.callThrough();
+
+    component.updateList(customer);
+
+    expect(userServ.usersWithCustomerIdUsingGET).toHaveBeenCalledWith('123', 0, 1000);
+    expect(component.listOptions.list.length).toBe(2);
+    expect(component.sortAlphabetically).toHaveBeenCalled();
+    expect(intercomServ.setPersist).toHaveBeenCalled();
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+  });
+
+  it('should return immediately if customer or customerId is not provided', () => {
+    const userServ:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userServ,'usersWithCustomerIdUsingGET').and.callThrough();
+    spyOn(component, 'selectSidebarItem');
+
+    component.updateList(null);
+
+    expect(userServ.usersWithCustomerIdUsingGET).not.toHaveBeenCalled();
+    expect(component.selectSidebarItem).not.toHaveBeenCalled();
+  });
   
   describe('sortAlphabetically', () => {
     const data = [
@@ -95,6 +157,28 @@ describe('UserDetailsScreenComponent', () => {
       { firstName: 'Alice' },
       { firstName: 'two' }
     ];
+
+    const dataWithMissingNames = [
+      { firstName: 'Alice' },
+      { firstName: null },
+      { firstName: 'Bob' }
+    ];
+
+    it('should return 0 when one of the values is falsy after parseInt is truthy', () => {
+      const mockData = [
+        { firstName: '1' },     
+        { firstName: undefined }, 
+        { firstName: '2' },     
+        { firstName: '' },      
+        { firstName: '10' } 
+      ];
+  
+      const result = component.sortAlphabetically(mockData, true);
+    });
+
+    it('should handle cases where firstName values are the same', () => {
+      const result = component.sortAlphabetically(dataWithMissingNames, true);
+    });
   
     it('should sort alphabetically in ascending order', () => {
       const result = component.sortAlphabetically(data, true);

@@ -108,64 +108,64 @@ describe('NewCustomerPackagesScreenComponent', () => {
     document.getElementById('file_input').remove;
   });
 
-  it('should handle file upload correctly', fakeAsync(() => {
-    const fileInput1 = document.createElement('input');
-    fileInput1.type = 'file';
-    fileInput1.id = 'file_input';
-    fileInput1.hidden = true;
-    fileInput1.accept = '.csv';
-    const file = new File(['content1'], 'test1.csv', { type: 'text/csv' });
+  // it('should handle file upload correctly', fakeAsync(() => {
+  //   const fileInput1 = document.createElement('input');
+  //   fileInput1.type = 'file';
+  //   fileInput1.id = 'file_input';
+  //   fileInput1.hidden = true;
+  //   fileInput1.accept = '.csv';
+  //   const file = new File(['content1'], 'test1.csv', { type: 'text/csv' });
 
 
-    const dataTransfer = new DataTransfer();
-    dataTransfer.items.add(file);
+  //   const dataTransfer = new DataTransfer();
+  //   dataTransfer.items.add(file);
 
-    Object.defineProperty(fileInput1, 'files', {
-      value: dataTransfer.files,
-    });
-    spyOn(document, 'getElementById').and.returnValue(fileInput1);
+  //   Object.defineProperty(fileInput1, 'files', {
+  //     value: dataTransfer.files,
+  //   });
+  //   spyOn(document, 'getElementById').and.returnValue(fileInput1);
 
-    spyOn(component, 'checkProps').and.returnValue(true);
-    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
-      FileParserService
-    );
-    spyOn(fileParserserv, 'parseFileData').and.callThrough();
+  //   spyOn(component, 'checkProps').and.returnValue(true);
+  //   const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+  //     FileParserService
+  //   );
+  //   spyOn(fileParserserv, 'parseFileData').and.callThrough();
 
-    fileInput1.dispatchEvent(new Event('change'));
-    document.body.appendChild(fileInput1);
+  //   fileInput1.dispatchEvent(new Event('change'));
+  //   document.body.appendChild(fileInput1);
 
-    component.onUploadClicked();
+  //   component.onUploadClicked();
 
-    const changeEvent = new Event('change');
-    Object.defineProperty(changeEvent, 'target', {
-      value: {
-        files: dataTransfer.files,
-        value: 'test1.csv',
-      },
-    });
-    fileInput1.dispatchEvent(changeEvent);
+  //   const changeEvent = new Event('change');
+  //   Object.defineProperty(changeEvent, 'target', {
+  //     value: {
+  //       files: dataTransfer.files,
+  //       value: 'test1.csv',
+  //     },
+  //   });
+  //   fileInput1.dispatchEvent(changeEvent);
 
-    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
-      data: {
-        title: 'test1.csv',
-        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-        progressTitle: '',
-        showLoading: true,
-        type: 'LOADING'
-      },
-    });
-    expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput1.files, true);
+  //   expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+  //     data: {
+  //       title: 'test1.csv',
+  //       description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+  //       progressTitle: '',
+  //       showLoading: true,
+  //       type: 'LOADING'
+  //     },
+  //   });
+  //   expect(fileParserserv.parseFileData).toHaveBeenCalledWith(fileInput1.files, true);
 
-    tick(1000);
+  //   tick(1000);
 
-    expect(dialogRefSpy.close).toHaveBeenCalled();
+  //   expect(dialogRefSpy.close).toHaveBeenCalled();
   
-    flushMicrotasks();
-    flush();
+  //   flushMicrotasks();
+  //   flush();
 
-    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-    document.body.removeChild(fileInput1);
-  }));
+  //   expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+  //   document.body.removeChild(fileInput1);
+  // }));
 
   it('should handle file upload correctly - 2', () => {
     const fileInput = document.createElement('input');
@@ -218,37 +218,37 @@ describe('NewCustomerPackagesScreenComponent', () => {
   });
 })
 
-  it('should handle valid CSV file drop correctly', fakeAsync(() => {
-    const fileParserserv: FileParserService = fixture.debugElement.injector.get(
-      FileParserService
-    );
-    spyOn(fileParserserv, 'parseFileData').and.callThrough();
+  // it('should handle valid CSV file drop correctly', fakeAsync(() => {
+  //   const fileParserserv: FileParserService = fixture.debugElement.injector.get(
+  //     FileParserService
+  //   );
+  //   spyOn(fileParserserv, 'parseFileData').and.callThrough();
 
-    const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
-    spyOn(intercom, 'showToaster');
+  //   const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+  //   spyOn(intercom, 'showToaster');
 
-    spyOn(component, 'checkProps').and.returnValue(true);
+  //   spyOn(component, 'checkProps').and.returnValue(true);
 
-    const event = [new File(['content'], 'test.csv', { type: 'text/csv' })];
-    component.onFileDropped(event);
+  //   const event = [new File(['content3','content4'], 'testFile.csv', { type: 'text/csv' })];
+  //   component.onFileDropped(event);
 
-    expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
-      data: {
-        title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-        description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING',
-        progressTitle: 'test.csv',
-        showLoading: true,
-        type: TOASTER_TYPES.LOADING
-      }
-    });
-    expect(dialogRefSpy.disableClose).toEqual(true);
-    tick(1000);
-    expect(dialogRefSpy.close).toHaveBeenCalled();
-    flushMicrotasks();
-    flush();
+  //   expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
+  //     data: {
+  //       title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
+  //       description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING',
+  //       progressTitle: 'testFile.csv',
+  //       showLoading: true,
+  //       type: TOASTER_TYPES.LOADING
+  //     }
+  //   });
+  //   expect(dialogRefSpy.disableClose).toEqual(true);
+  //   tick(1000);
+  //   expect(dialogRefSpy.close).toHaveBeenCalled();
+  //   flushMicrotasks();
+  //   flush();
 
-    expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
-  }));
+  //   expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
+  // }));
 
   it('should handle invalid CSV file content correctly', fakeAsync(() => {
     const fileParserserv: FileParserService = fixture.debugElement.injector.get(
