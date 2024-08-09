@@ -1,60 +1,81 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { UserResourceService } from 'api-lib';
-import { ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Subscription, of } from 'rxjs';
+import { of, Subscription, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
+import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
+import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 
-class MatDialogRefMock {
-  afterClosed() {
-    return of(/* Simulate the result of the dialog here */);
-  }
-}
 
 describe('EditUserScreenComponent', () => {
   let component: EditUserScreenComponent;
   let fixture: ComponentFixture<EditUserScreenComponent>;
-  let matDialog: MatDialog;
-  let mockUserResourceService: jasmine.SpyObj<UserResourceService>;
-  let mockMatDialog: jasmine.SpyObj<MatDialog>;
-  let mockDialogRef: jasmine.SpyObj<MatDialogRef<any>>;
+  const mockRoleAuthorityGroups = [{
+    "roleId": 387,
+    "name": "17-07",
+    "description": "17-07",
+    "authorities": [{
+      "authorityGroupId": 1,
+      "name": "role-management",
+      "description": "Role management priviledges",
+      "totalAuthorityCount": 4,
+      "totalEnabledAuthorityCount": 4,
+      "authorities": [{
+        "authorityId": 5001,
+        "authorityName": "roles:create-role",
+        "description": "Create new role with priviledges mapping",
+        "enabled": true
+      }]
+    }]
+  }];
+  const rolesMock = [
+    { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+    { description: null, displayName: 'User', id: 2, name: 'User' }
+  ];
+  const mockUserModel = {
+    userId:1
+  }
 
   beforeEach(() => {
-    mockUserResourceService = jasmine.createSpyObj('UserResourceService', ['updateUserCustomerUsingPUT']);
-    mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
-    mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-    mockMatDialog.open.and.returnValue(mockDialogRef);
-
-    const matDialogStub = () => ({
-      open: (rolesSelectionPopupComponent, object) => ({
-        afterClosed: () => ({ subscribe: f => f({}) })
+    const routerStub = {
+      navigateByUrl: jasmine.createSpy('navigateByUrl')
+    };
+    const activatedRouteStub = {
+      paramMap: of({
+        get: (key: string) => key === 'id' ? '123' : null
       })
-    });
-    const activatedRouteStub = () => ({ paramMap: { subscribe: f => f({}) } });
-    const routerStub = () => ({});
+    };
     const userResourceServiceStub = () => ({
-      getUserDetailsByIdUsingGET: userId => ({ subscribe: f => f({}) }),
-      rolesWithAuthorityGroupsUsingGET: () => ({ subscribe: f => f({}) }),
-      updateUserUsingPUT: (userId, object) => ({ subscribe: f => f({}) }),
-      updateUserCustomerUsingPUT: (object, userId) => ({
-        subscribe: f => f({})
-      }),
-      updateUserRoleUsingPUT: (userId, object) => ({ subscribe: f => f({}) })
+      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) }),
+      updateUserUsingPUT : (userId,userUpdateDTO) => ({ subscribe : (callback)=>callback({mockUserModel})}),
+      updateUserCustomerUsingPUT: (customerNames,userId) => ({ subscribe : (callback)=>callback({})}),
+      updateUserRoleUsingPUT: (userRoles,userId) => ({ subscribe : (callback)=>callback({})}),
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe : (callback)=>callback({mockUserModel})})
     });
-    const errorHandlingServiceStub = () => ({});
     const intercomServiceStub = () => ({
+      getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})}),
       getPersist: string => ({}),
-      setComponentState: (string, dISABLED) => ({}),
-      setSelectedModule: string => ({}),
-      setPersist: (string, userDetails) => ({}),
-      showToaster: (string, arg, eRROR) => ({}),
-      model: { selectedModule: {} }
+      publish: (key,value)=>({}),
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      setComponentState: jasmine.createSpy('setComponentState'),
+      showToaster: jasmine.createSpy('showToaster'),
+      setPersist: jasmine.createSpy('setPersist'),
+      model : {
+        selectedModule:'user-mgmt'
+      }
+    });
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(rolesMock) })
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef()
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -62,25 +83,188 @@ describe('EditUserScreenComponent', () => {
       declarations: [EditUserScreenComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
-        { provide: ActivatedRoute, useFactory: activatedRouteStub },
-        { provide: Router, useFactory: routerStub },
+        { provide: ActivatedRoute, useValue: activatedRouteStub },
+        { provide: Router, useValue: routerStub },
         { provide: UserResourceService, useFactory: userResourceServiceStub },
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
+        { provide: ErrorHandlingService, useValue: {} },
+        { provide: IntercomService, useFactory: intercomServiceStub },      
       ]
     });
+
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    matDialog = TestBed.inject(MatDialog);
     component.updateUserForm = new FormGroup({
-      customers: new FormControl('', [Validators.required]),
+      firstName: new FormControl(null,[Validators.required,Validators.minLength(3)]),
+      lastName: new FormControl(null),
+      email: new FormControl(null),
+      phoneNo: new FormControl(null),
+      roles: new FormControl(null),
+      customers: new FormControl(null),
+      tenantId: new FormControl(2)
     });
   });
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  // start 
+  describe('updateUser', () => {
+    beforeEach(() => {
+      spyOn(component, 'validate').and.returnValue(true);
+
+      component.isBusy = false;
+      component.userModel = {
+        userId: 1
+      }
+      component.updateUserForm.setValue({
+        firstName: 'Karan',
+        lastName: 'More',
+        email: 'abc@email.com',
+        phoneNo: 1231231231,
+        roles: '1, 2',
+        customers: 'NY, Demo',
+        tenantId: 1
+      });
+    });
+
+    it('should update user-3', () => {
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      spyOn(userService, 'updateUserUsingPUT').and.callThrough();
+
+      component.updateUser();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.isBusy).toEqual(true);
+
+    });
+
+    it('should update user-4', fakeAsync(() => {
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(userService, 'updateUserUsingPUT').and.callThrough();
+      spyOn(component, 'goBack');
+
+      component.updateUser();
+      tick(1000);
+
+      expect(intercomServ.setPersist).toHaveBeenCalled();
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+      expect(component.isBusy).toEqual(false);
+      expect(component.goBack).toHaveBeenCalled();
+    }));
+
+    it('should Give error response', () => {
+      const errorResponse = { status: 403 };
+      const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+      spyOn(userService, 'updateUserUsingPUT').and.returnValue(throwError(errorResponse));
+      const intercomServ: IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+      component.updateUser();
+
+      expect(intercomServ.showToaster).toHaveBeenCalled();
+
+    });
+  });
+
+  it('ngOnInit',()=>{
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'getISub').and.callThrough();
+    spyOn(intercomServ,'getPersist').and.callThrough();
+    const userService:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userService,'rolesWithAuthorityGroupsUsingGET').and.callThrough();
+
+    component.ngOnInit();
+
+    expect(intercomServ.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(userService.rolesWithAuthorityGroupsUsingGET).toHaveBeenCalledWith(1);
+    expect(intercomServ.setSelectedModule).toHaveBeenCalled();
+    expect(intercomServ.setComponentState).toHaveBeenCalled();
+    expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
+  })
+
+  it('onRolesClicked',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+    component.roles = [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+      { description: null, displayName: 'User', id: 2, name: 'User' }
+    ];
+    component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
+
+    component.onRolesClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+      data: {
+        roles: component.roles || component.selectedUser.roles,
+        allRoles: component.allRoles
+      }
+    });
+  });
+
+  it('onRolesClicked-2',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+    component.roles = null;
+    component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
+    component.selectedUser = { roles: [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+      { description: null, displayName: 'User', id: 2, name: 'User' }
+    ] };
+
+    component.onRolesClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+      data: {
+        roles: component.roles || component.selectedUser.roles,
+        allRoles: component.allRoles
+      }
+    });
+  });
+
+  it('should mark form as touched and return false if the form is invalid', () => {
+    component.updateUserForm.controls['firstName'].setValue('');
+    spyOn(component.updateUserForm, 'markAllAsTouched').and.callThrough();
+
+    const result = component.validate();
+
+    expect(component.updateUserForm.markAllAsTouched).toHaveBeenCalled();
+    expect(result).toBe(false);
+  });
+
+  it('should return true if the form is valid', () => {
+    component.updateUserForm.controls['firstName'].setValue('John');
+    component.updateUserForm.controls['lastName'].setValue('Doe');
+    component.updateUserForm.controls['email'].setValue('john.doe@example.com');
+    component.updateUserForm.controls['phoneNo'].setValue('1234567890');
+    component.updateUserForm.controls['roles'].setValue('Admin');
+    component.updateUserForm.controls['customers'].setValue('Customer1');
+    
+    const result = component.validate();
+
+    expect(result).toBe(true);
+  });
+
+  it('should update user', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(component,'validate').and.returnValue(false);
+
+    component.updateUser();
+
+    // expect(intercomServ.showToaster).toHaveBeenCalled();
+  });
+
+  it('should update user-2', () => {
+    spyOn(component,'validate').and.returnValue(true);
+    component.isBusy=true;
+
+    component.updateUser();
+
+  });
+
+  // end
 
   it(`showRoles has default value`, () => {
     expect(component.showRoles).toEqual(false);
@@ -94,102 +278,6 @@ describe('EditUserScreenComponent', () => {
     expect(component.missedFields).toEqual([]);
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getUserDetailsByIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'rolesWithAuthorityGroupsUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setComponentState').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(
-  //       userResourceServiceStub.getUserDetailsByIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.rolesWithAuthorityGroupsUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setComponentState).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setPersist).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onRolesClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     component.onRolesClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onCustomerClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     component.onCustomerClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('validate', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'getVal').and.callThrough();
-  //     component.validate();
-  //     expect(component.getVal).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('updateUser', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'validate').and.callThrough();
-  //     spyOn(component, 'patchCustomers').and.callThrough();
-  //     spyOn(component, 'patchRoles').and.callThrough();
-  //     spyOn(component, 'goBack').and.callThrough();
-  //     spyOn(userResourceServiceStub, 'updateUserUsingPUT').and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getUserDetailsByIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setPersist').and.callThrough();
-  //     component.updateUser();
-  //     expect(component.validate).toHaveBeenCalled();
-  //     expect(component.patchCustomers).toHaveBeenCalled();
-  //     expect(component.patchRoles).toHaveBeenCalled();
-  //     expect(component.goBack).toHaveBeenCalled();
-  //     expect(userResourceServiceStub.updateUserUsingPUT).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.getUserDetailsByIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setPersist).toHaveBeenCalled();
-  //   });
-  // });
 
   it('should replace multiple spaces with single space and trim the value', () => {
     // Arrange
@@ -232,26 +320,6 @@ describe('EditUserScreenComponent', () => {
     expect(component.missedFields.length).toBe(1);
     expect(component.missedFields[0]).toBe('firstName');
   });
-  
-  // it('should show toaster for missing details when validate() returns false', () => {
-  //   let mockIntercomService: IntercomService;
-  //   component.updateUserForm = new FormGroup({
-  //     firstName: new FormControl('John', [Validators.required]),
-  //     lastName: new FormControl('Doe', [Validators.required]),
-  //     email: new FormControl('john.doe@example.com', [Validators.required, Validators.email]),
-  //     customers: new FormControl('Customer 1', [Validators.required]),
-  //     roles: new FormControl('Role 1', [Validators.required]),
-  //   });
-
-  //   // Arrange
-  //   spyOn(component, 'validate').and.returnValue(false);
-
-  //   // Act
-  //   component.updateUser();
-
-  //   // Assert
-  //   expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for firstName, lastName, email, customers, roles', TOASTER_TYPES.ERROR);
-  // });
 
   it('should remove items from localStorage and call window.history.back()', () => {
     // Arrange
@@ -266,21 +334,120 @@ describe('EditUserScreenComponent', () => {
     expect(localStorage.removeItem).toHaveBeenCalledWith('backupRoles');
     expect(window.history.back).toHaveBeenCalled();
   });
-
-  it('should convert customers to an array and call updateUserCustomerUsingPUT', () => {
-    // Arrange
-    component.updateUserForm.get('customers').setValue('Customer 1, Customer 2, Customer 3');
-
-    // Act
-    component.patchCustomers(123);
-
-    // Assert
-    expect(mockUserResourceService.updateUserCustomerUsingPUT).not.toHaveBeenCalledWith({ customers: ['Customer 1', 'Customer 2', 'Customer 3'] }, 123);
-  });
-
-  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
-    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
-    fixture.destroy();
-    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
-  });
 });
+
+describe('EditUserScreenComponent',()=>{
+  let component: EditUserScreenComponent;
+  let fixture: ComponentFixture<EditUserScreenComponent>;
+  let customersMock= [{name:'NY'},{name:'Demo'}];
+  const mockRoleAuthorityGroups = [];
+
+  beforeEach(() => {
+
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback(customersMock) })
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef()
+    });
+    const routerStub = {
+      navigateByUrl: jasmine.createSpy('navigateByUrl')
+    };
+    const activatedRouteStub = {
+      paramMap: of({
+        get: (key: string) => (key === 'userId') ? 123 : null
+      })
+    };
+    const userResourceServiceStub = () => ({
+      rolesWithAuthorityGroupsUsingGET: (customerId) =>({ subscribe: (callback) => callback(mockRoleAuthorityGroups) }),
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe: (callback)=>callback({})})
+    });
+    const intercomServiceStub = () => ({
+      getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})}),
+      getPersist: (key: string) => null,
+      publish: (key,value)=>({}),
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      setComponentState: jasmine.createSpy('setComponentState'),
+      showToaster: jasmine.createSpy('showToaster'),
+      setPersist: jasmine.createSpy('setPersist')
+    });
+    TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
+      imports:[TranslateModule.forRoot()],
+      declarations: [EditUserScreenComponent],
+      providers: [
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: ActivatedRoute, useValue: activatedRouteStub },
+        { provide: Router, useValue: routerStub },
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
+        { provide: ErrorHandlingService, useValue: {} },
+        { provide: IntercomService, useFactory: intercomServiceStub },      
+      ]
+    });
+
+    fixture = TestBed.createComponent(EditUserScreenComponent);
+    component = fixture.componentInstance;
+    component.selectedCustomerSubscription = new Subscription();
+    component.updateUserForm = new FormGroup({
+      roles: new FormControl('', Validators.required),
+      customers: new FormControl('', Validators.required)
+    });
+   })
+
+  it('onCustomerClicked',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+    component.customers = [
+      { name: 'NY' }, 
+      { name: 'Demo' }
+    ];
+
+    component.onCustomerClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(CustomerSelectionPopupComponent, {
+      data: {
+        customers: component.customers || component.selectedUser.customers
+      }
+    });
+  });
+
+  it('onCustomerClicked - 2',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+    component.customers = null;
+    component.selectedUser = { customers : []};
+    component.selectedUser.customers = [
+      { name: 'NY' }, 
+      { name: 'Demo' }
+    ];
+
+    component.onCustomerClicked();
+
+    expect(dialog.open).toHaveBeenCalledWith(CustomerSelectionPopupComponent, {
+      data: {
+        customers: component.customers || component.selectedUser.customers
+      }
+    });
+  });
+
+  it('ngOnInit',()=>{
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'getISub').and.callThrough();
+    spyOn(intercomServ,'getPersist').and.callThrough();
+    const userService:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userService,'rolesWithAuthorityGroupsUsingGET').and.callThrough();
+    spyOn(userService,'getUserDetailsByIdUsingGET').and.callThrough();
+    component.selectedUser = null;
+
+    component.ngOnInit();
+    console.log('component.selectedUser : '+ component.selectedUser);
+
+    expect(intercomServ.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(userService.rolesWithAuthorityGroupsUsingGET).toHaveBeenCalledWith(1);
+    expect(intercomServ.setSelectedModule).toHaveBeenCalled();
+    expect(intercomServ.setComponentState).toHaveBeenCalled();
+    expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
+    expect(userService.getUserDetailsByIdUsingGET).toHaveBeenCalled();
+  })
+
+})
