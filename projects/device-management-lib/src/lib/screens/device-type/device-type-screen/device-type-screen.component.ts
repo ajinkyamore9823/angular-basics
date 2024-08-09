@@ -75,7 +75,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     permissions:[UserAuthority.DEVICE.CREATE_DEVICE_TYPE,UserAuthority.DEVICE.UPDATE_DEVICE_TYPE],
   };
 
-  componentSelected = 'software-component';
+  componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS';
   device: any;
   fileUploadMessage: string;
   fileUploadLink = '/screens/device-mgmt/software-component-list';
@@ -153,7 +153,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           this.data = [];
           this.fitleredRefData = [];
           this.eventsSubject.next(0);
-          this.updateComponents('software-component');
+          this.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS');
         });
     } else {
       this.intercom.setPersist('selectedDevice', device);
@@ -258,7 +258,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   
     this.data = [];
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-    this.componentSelected = 'software-component';
+    this.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFT_COMPONENTS_NOT_SELECTED';
     this.selectedDevice = this.intercom.getPersist('selectedDevice');
@@ -474,7 +474,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       });
   }
   setUpSoftwareComponents() {
-    this.componentSelected = 'software-component';
+    this.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS';
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
@@ -519,7 +519,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   }
 
   getActiveComp() {
-    if (this.componentSelected === 'software-component') {
+    if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS') {
       console.log('comp--', this.componentSelected);
       return 'my-comp'
     }
@@ -527,11 +527,11 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'my-component'
     }
-    else if (this.componentSelected === 'Hardware-component') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS') {
       console.log('comp--', this.componentSelected);
       return 'my-Hwcomponent'
     }
-    else if (this.componentSelected === 'Device-status-codes') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES') {
       console.log('comp--', this.componentSelected);
       return 'my-DSCcomp'
     }
@@ -542,7 +542,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   }
 
   getActive() {
-    if (this.componentSelected === 'software-component') {
+    if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS') {
       console.log('comp--', this.componentSelected);
       return 'forSoftComp'
     }
@@ -550,11 +550,11 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
       console.log('comp--', this.componentSelected);
       return 'forWriteComp'
     }
-    else if (this.componentSelected === 'Hardware-component') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS') {
       console.log('comp--', this.componentSelected);
       return 'forHwcomponent'
     }
-    else if (this.componentSelected === 'Device-status-codes') {
+    else if (this.componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES') {
       console.log('comp--', this.componentSelected);
       return 'for-DSCcomp'
     }

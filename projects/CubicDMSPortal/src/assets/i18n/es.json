@@ -3076,7 +3076,8 @@
     "SIZE":"TAMAÑO",
     "UDIT":"AUDITAR",
     "LANGUAGE":"IDIOMA",
-    "UUIT":"UUIT"
+    "UUIT":"UUIT",
+    "CLOSE-1": "Cerrar"
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",

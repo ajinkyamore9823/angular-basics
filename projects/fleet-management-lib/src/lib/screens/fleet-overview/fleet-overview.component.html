@@ -182,7 +182,7 @@
             <div class="top">
               {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_PERFORMANCE' | translate}}</div>
             <div class="table-css">
-              <app-nested-collapsible-table [forSoftware]="false" [dataSource]='commandList' id="tabl1">
+              <app-nested-collapsible-table [isTableCollapsable]="false" [forSoftware]="false" [dataSource]='commandList' id="tabl1">
               </app-nested-collapsible-table>
             </div>
           </div>
@@ -190,7 +190,7 @@
             <div class="top">
               {{'FLEET_MANAGEMENT.DASHBOARD.PREDICTIVE_FLEET_ANALYTCIS' | translate}}</div>
             <div class="table-css">
-              <app-nested-collapsible-table [forSoftware]="false" [dataSource]='fleetAnalytics' id="tabl1">
+              <app-nested-collapsible-table [isTableCollapsable]="false" [forSoftware]="false" [dataSource]='fleetAnalytics' id="tabl1">
               </app-nested-collapsible-table>
             </div>
           </div>
@@ -261,7 +261,7 @@
                 [value]=""></app-dropdown>
             </div>
             <div class="table-css">
-              <app-nested-collapsible-table [forSoftware]="false" [dataSource]='fleetAnalytics' id="tabl1">
+              <app-nested-collapsible-table [isTableCollapsable]="false" [forSoftware]="false" [dataSource]='fleetAnalytics' id="tabl1">
               </app-nested-collapsible-table>
 
             </div>

@@ -2960,7 +2960,8 @@
     "SIZE":"SIZE",
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUAGE",
-    "UUIT":"UUIT"
+    "UUIT":"UUIT",
+    "CLOSE-1": "Close"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
