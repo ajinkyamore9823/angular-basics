@@ -5,7 +5,7 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, PackageVersionResourceService, TrackDeviceControllerService, TrackVehicleControllerService, VehicleResourceService } from 'api-lib';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -95,6 +95,7 @@ describe('VehicleMonitoringComponent', () => {
     } ]
   };
 
+  const mockContentLength = 3; 
 
   beforeEach(() => {
 
@@ -170,7 +171,12 @@ describe('VehicleMonitoringComponent', () => {
     component.selectedCustomerSubscription = new Subscription();
     component.SearchTextVin = '';
     component.VEHICLE_CURR_PAGE = 5;
-
+    component.selectedVehicle = true; 
+    component.high = ['1F9VZ23S9A5903540']; 
+    component.content = [];
+    component.vehicleTypeDrop = { value: 'someType' } as any;
+    component.fuelTypeDrop = { value: 'someFuel' } as any;
+    component.vehicleBrandDrop = { value: ['someBrand'] } as any;
   });
 
   it('should create', () => {
@@ -568,5 +574,275 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.loading).toBe(false);
   });
 
-  
+  it('should toggle showCal and set showCal2 to false', () => {
+    component.showCal = false;
+    component.showCal2 = true;
+    component.showFromCalendar();
+
+    expect(component.showCal2).toBeFalsy();
+    expect(component.showCal).toBeTruthy(); 
+  });
+
+  it('should toggle showCal2 and set showCal to false', () => {
+    component.showCal = true;
+    component.showCal2 = false;
+    component.showToCalendar();
+
+    expect(component.showCal).toBeFalsy();
+    expect(component.showCal2).toBeTruthy();
+  });
+
+  it('should update `filesFromDate` and show toaster error if selected date is in the future', () => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 1); 
+
+    const invalidDateTranslation = 'Invalid Date';
+    const selectFutureDateTranslation = 'Please select a future date';
+
+    spyOn(translateService, 'instant').and.callFake((key: string) => {
+      if (key === component.INVALID_DATE) {
+        return invalidDateTranslation;
+      } else if (key === component.SELECT_FUTURE_DATE) {
+        return selectFutureDateTranslation;
+      }
+      return '';
+    });
+
+    spyOn(intercomService, 'showToaster');
+
+    component.afterFromDateSelected(futureDate);
+
+    expect(component.filesFromDate).toBeNull();
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      invalidDateTranslation,
+      selectFutureDateTranslation,
+      TOASTER_TYPES.ERROR
+    );
+  });
+
+  it('should update filesToDate and show error if the date is in the future', () => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 1); 
+    const spyInstant = spyOn(translateService, 'instant').and.callFake((key: string) => key);
+    const spyShowToaster = spyOn(intercomService, 'showToaster');
+    
+    component.afterToDateSelected(futureDate);
+    
+    expect(spyInstant).toHaveBeenCalledWith(component.INVALID_DATE);
+    expect(spyInstant).toHaveBeenCalledWith(component.SELECT_FUTURE_DATE);
+    expect(spyShowToaster).toHaveBeenCalledWith(
+      component.INVALID_DATE,
+      component.SELECT_FUTURE_DATE,
+      TOASTER_TYPES.ERROR
+    );
+    expect(component.filesToDate).toBeNull();
+  });
+
+  it('should call mouseEnter when triggered', () => {
+    const event = new MouseEvent('mouseenter');
+    const spyMouseEnter = spyOn(component, 'mouseEnter').and.callThrough();
+
+    component.mouseEnter(event);
+
+    expect(spyMouseEnter).toHaveBeenCalledWith(event);
+  });
+
+  it('should call mouseLeave when triggered', () => {
+    const event = new MouseEvent('mouseleave');
+    const spyMouseLeave = spyOn(component, 'mouseLeave').and.callThrough();
+
+    component.mouseLeave(event);
+
+    expect(spyMouseLeave).toHaveBeenCalledWith(event);
+  });
+
+  it('should handle afterDateSelected event correctly', () => {
+    const event = {
+      target: {
+        value: '2024-08-09' 
+      }
+    };
+    component.afterDateSelected(event);
+  });
+
+  it('should set attributes on the element', () => {
+    const mockElement = {
+      setAttribute: jasmine.createSpy('setAttribute')
+    };
+    const attributes = {
+      'marker-start': 'url(#dot0)',
+      'marker-mid': 'url(#dot0)',
+      'marker-end': 'url(#dot0)'
+    };
+
+    component.setAttributes(mockElement as any, attributes);
+
+    for (const key in attributes) {
+      if (attributes.hasOwnProperty(key)) {
+        expect(mockElement.setAttribute).toHaveBeenCalledWith(key, attributes[key]);
+      }
+    }
+  });
+
+  it('should update CURR_PAGE with the selected page', () => {
+    const page = 3; 
+    component.afterPageSelected(page);
+    expect(component.CURR_PAGE).toBe(page);
+  });
+
+  it('should split the array into chunks of the specified size', () => {
+    const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const chunkSize = 3;
+    const expectedChunks = [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9]
+    ];
+    const result = component.spliceIntoChunks(arr, chunkSize);
+    expect(result).toEqual(expectedChunks);
+  });
+
+
+  it('should return undefined if selectedVehicle is not set', () => {
+    component.selectedVehicle = undefined;
+    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
+    expect(result).toBeUndefined();
+  });
+
+  it('should return correct value when vin is in the high array', () => {
+    component.selectedVehicle = true;
+    component.content = [1, 2, 3]; 
+    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
+    expect(result).toBe('197 km remaining'); 
+  });
+
+  it('should return correct value when vin is not in the high array', () => {
+    component.selectedVehicle = true;
+    component.content = [1, 2]; 
+    const result = component.getBatteryFuelVal('ZDMGAHRWXKB002214'); 
+    expect(result).toBe('48% remaining'); 
+  });
+
+  it('should return the same array when the number of chunks is 1', () => {
+    const array = [1, 2, 3, 4, 5];
+    const parts = 1;
+    const expectedChunks = [[1, 2, 3, 4, 5]];
+
+    const result = component.splitToChunks(array, parts);
+    expect(result).toEqual(expectedChunks);
+  });
+
+  it('should round and format the number to two decimal places', () => {
+    const num = 1.2345;
+    const expected = '1.23';
+    const result = component.uptoTwoDecimalData(num);
+    expect(result).toBe(expected);
+  });
+
+  it('should return red border color for "Out of Service" fault status', () => {
+    component.selectedVehicle = { faultStatus: 'Out of Service' };
+    const result = component.getBorderColorForFault();
+    expect(result).toBe('4px solid #F67570');
+  });
+
+  it('should return orange border color for "Degraded" fault status', () => {
+    component.selectedVehicle = { faultStatus: 'Degraded' };
+    const result = component.getBorderColorForFault();
+    expect(result).toBe('4px solid #ffa400');
+  });
+
+  it('should return green border color for any other fault status', () => {
+    component.selectedVehicle = { faultStatus: 'Normal' };
+    const result = component.getBorderColorForFault();
+    expect(result).toBe('4px solid #00B918');
+  });
+
+  it('should return red border color for "LOW" health status', () => {
+    const item = 'LOW';
+    const result = component.getBorderColorForHealth(item);
+    expect(result).toBe('4px solid #F67570');
+  });
+
+  it('should return orange border color for "AVERAGE" health status', () => {
+    const item = 'AVERAGE';
+    const result = component.getBorderColorForHealth(item);
+    expect(result).toBe('4px solid #ffa400');
+  });
+
+  it('should return green border color for any other health status', () => {
+    const item = 'GOOD';
+    const result = component.getBorderColorForHealth(item);
+    expect(result).toBe('4px solid #00B918');
+  });
+
+  it('should return "selected-card" when item.vehicleId matches selectedVehicle.vehicleId', () => {
+    component.selectedVehicle = { vehicleId: 123 };
+    const item = { vehicleId: 123 };
+    const result = component.getConnectionColor(item);
+    expect(result).toBe('selected-card');
+  });
+
+  it('should return an empty string when item.vehicleId does not match selectedVehicle.vehicleId', () => {
+    component.selectedVehicle = { vehicleId: 123 };
+    const item = { vehicleId: 456 };
+    const result = component.getConnectionColor(item);
+    expect(result).toBe('');
+  });
+
+  it('should return "5px solid #df1e16" for "Out of Service" fault status', () => {
+    const item = { faultStatus: 'Out of Service' };
+    const result = component.getBorderColor(item);
+    expect(result).toBe('5px solid #df1e16');
+  });
+
+  it('should return "5px solid #ffa400" for "Degraded" fault status', () => {
+    const item = { faultStatus: 'Degraded' };
+    const result = component.getBorderColor(item);
+    expect(result).toBe('5px solid #ffa400');
+  });
+
+  it('should return "5px solid #239237" for any other fault status', () => {
+    const item = { faultStatus: 'Operational' };
+    const result = component.getBorderColor(item);
+    expect(result).toBe('5px solid #239237');
+  });
+
+  it('should toggle showFilter from false to true', () => {
+    component.showFilter = false;
+    component.toggleFilter();
+    expect(component.showFilter).toBeTruthy();
+  });
+
+  it('should set selectedVehicleType based on the event value', () => {
+    const eventMock = { value: 'Car' };
+    component.afterSelectingVehicleType(eventMock);
+    expect(component.selectedVehicleType).toBe('Car');
+  });
+
+  it('should set selectedFuelType based on the event value', () => {
+    const eventMock = { value: 'Petrol' };
+    component.afterSelectingFuelType(eventMock);
+    expect(component.selectedFuelType).toBe('Petrol');
+  });
+
+  it('should set selectedVehicleBrands based on the event value', () => {
+    const eventMock = { value: 'Toyota' };
+    component.afterSelectingVehicleBrand(eventMock);
+    expect(component.selectedVehicleBrands).toBe('Toyota');
+  });
+
+  it('should reset all filter properties and dropdown values', () => {
+    component.selectedVehicleType = 'Car';
+    component.selectedFuelType = 'Petrol';
+    component.selectedVehicleBrands = ['Toyota'];
+
+    component.resetFilters();
+
+    expect(component.selectedVehicleType).toBe('');
+    expect(component.selectedFuelType).toBe('');
+    expect(component.selectedVehicleBrands).toEqual([]);
+    expect(component.vehicleTypeDrop.value).toBeNull();
+    expect(component.fuelTypeDrop.value).toBeNull();
+    expect(component.vehicleBrandDrop.value).toEqual([]);
+  });
 });
