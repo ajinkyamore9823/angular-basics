@@ -153,7 +153,7 @@
                 FILES</button>
             </div> -->
             <div>
-              <button class="button btn3" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'software-component' || componentSelected == 'Writeback Commands'">
+              <button class="button btn3" (click)="snav1.toggle();IspreviousView()" [hidden]="componentSelected == 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS' || componentSelected == 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS'">
                 {{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.VIEW_PREVIOUS_FILES' | translate }}
               </button>
             </div>
@@ -179,7 +179,7 @@
           </div>
           <ng-template #onData>
             <div class="my-5">
-              <app-nested-collapsible-table id='forTableStyle' [ngClass]="getActiveComp()" [dataSource]="fitleredRefData" 
+              <app-nested-collapsible-table id='forTableStyle' [isTableCollapsable]="componentSelected === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS' ? true : false " [ngClass]="getActiveComp()" [dataSource]="fitleredRefData" 
                 (download)="downloadFile($event)" [isdownload]="isdownload"
                 [forSoftware]='false'></app-nested-collapsible-table>
             </div>
