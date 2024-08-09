@@ -781,6 +781,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       // this.manifestResourceService.getContentVersionBySearchCriteriaUsingGET1('Bus_Validator', 'SOFTWARE')
       //   .subscribe((data: any) => {
       const l = [];
+      this.softwareManifestDataSource.data = [];
       this.deviceResourceService.getAllCurrentDeviceConfigUsingGET(this.selectedDevice.deviceId, 'SOFTWARE', 0, 1000).subscribe(resp => {
         this.softwareManifestDataSource.data = resp.content;
 
