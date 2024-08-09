@@ -168,6 +168,8 @@ describe('VehicleMonitoringComponent', () => {
     translateService = TestBed.inject(TranslateService);
 
     component.selectedCustomerSubscription = new Subscription();
+    component.SearchTextVin = '';
+    component.VEHICLE_CURR_PAGE = 5;
 
   });
 
@@ -492,4 +494,79 @@ describe('VehicleMonitoringComponent', () => {
     expect(moment(component.toDate).isSame(moment(), 'day')).toBe(true);
   });
 
+  it('should set SearchTextVin, reset VEHICLE_CURR_PAGE to 1, and call getFilterVehicles', () => {
+    spyOn(component, 'getFilterVehicles'); 
+
+    const searchText = 'VIN12345';
+    component.afterVehicleSearch(searchText);
+
+    expect(component.SearchTextVin).toBe(searchText); 
+    expect(component.VEHICLE_CURR_PAGE).toBe(1);
+    expect(component.getFilterVehicles).toHaveBeenCalled(); 
+  });
+
+  it('should set VEHICLE_CURR_PAGE and call getFilterVehicles', () => {
+    spyOn(component, 'getFilterVehicles'); 
+
+    const page = 3;
+    component.afterPageSelectedSidebar(page);
+
+    expect(component.VEHICLE_CURR_PAGE).toBe(page); 
+    expect(component.getFilterVehicles).toHaveBeenCalled(); 
+  });
+
+  it('should call the faluts method without errors', () => {
+    expect(() => {
+      component.faluts(); 
+    }).not.toThrow(); 
+  });
+
+  it('should call onClick with TRIPS when showTripsTab is called', () => {
+    component.tabsComp = jasmine.createSpyObj('tabsComp', ['onClick']);
+    
+    component.TRIPS = 'tripsTab'; 
+    component.showTripsTab();
+
+    expect(component.tabsComp.onClick).toHaveBeenCalledWith(component.TRIPS);
+  });
+
+  it('should return the file type for a valid file name with an extension', () => {
+    const fileName = 'document.pdf';
+    const fileType = component.getFileType(fileName);
+    expect(fileType).toBe('pdf');
+  });
+
+  it('should return an empty string for a file name with no extension', () => {
+    const fileName = 'fileWithoutExtension';
+    const fileType = component.getFileType(fileName);
+    expect(fileType).toBe('');
+  });
+
+  it('should return true for a valid image file type (png)', () => {
+    const fileType = 'png';
+    const result = component.isImage(fileType);
+    expect(result).toBe(true);
+  });
+
+  it('should return true for a valid video file type (mp4)', () => {
+    const fileType = 'mp4';
+    const result = component.isVideo(fileType);
+    expect(result).toBe(true);
+  });
+
+  it('should return true for a valid other file type (json)', () => {
+    const fileType = 'json';
+    const result = component.isOtherFile(fileType);
+    expect(result).toBe(true);
+  });
+
+  it('should set loading to false when onImageOrVideoLoad is called', () => {
+    component.loading = true;
+    
+    component.onImageOrVideoLoad();
+    
+    expect(component.loading).toBe(false);
+  });
+
+  
 });
