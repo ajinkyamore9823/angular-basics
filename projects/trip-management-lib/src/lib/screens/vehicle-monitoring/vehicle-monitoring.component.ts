@@ -1119,8 +1119,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   }
 
-  afterDrawerTabSelected(tab) {
-  }
+  // afterDrawerTabSelected(tab) {
+  // }
 
 
   getPackageData() {
@@ -1228,9 +1228,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   afterDateSelected(e) {
 
   }
-  closeCalc(e) {
+  // closeCalc(e) {
 
-  }
+  // }
 
   showDots(chart) {
     let index = 0;
