@@ -41,6 +41,8 @@ describe('VehicleMonitoringComponent', () => {
   let vehicleMap: any;
   let popupRef: any;
   let popupTempRef: any;
+  let videoElement: HTMLVideoElement;
+  let mockEvent: any;
 
   const mockVehicleResponse = {
     content: [
@@ -209,6 +211,20 @@ describe('VehicleMonitoringComponent', () => {
     component.vehicleTypeDrop = { value: 'someType' } as any;
     component.fuelTypeDrop = { value: 'someFuel' } as any;
     component.vehicleBrandDrop = { value: ['someBrand'] } as any;
+    component.blobFilesOfVehicle = [
+      { extractedFileName: 'image1.jpg' },
+      { extractedFileName: 'video1.mp4' },
+      { extractedFileName: 'document.pdf' }
+    ];
+    videoElement = document.createElement('video');
+    spyOn(document, 'querySelector').and.returnValue(videoElement);
+    spyOn(component, 'getSasTokenForBlobFile');
+
+    // Set up a mock event object
+    mockEvent = {
+      fileName: 'testFile.mp4',
+      fileUrl: 'http://example.com/testFile.mp4',
+    };
   });
 
   it('should create', () => {
@@ -959,4 +975,60 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.fuelTypeDrop.value).toBeNull();
     expect(component.vehicleBrandDrop.value).toEqual([]);
   });
+
+  it('should handle tab selection correctly', () => {
+    spyOn(component, 'refreshCal');
+    spyOn(component, 'getTripSessions');
+    spyOn(component, 'unSubscribeLiveLocation');
+    spyOn(component, 'subscribeToVehicleLocation');
+    spyOn(component, 'getVehicleCardsData');
+    spyOn(component, 'loadVehicleLocationMap');
+    spyOn(component, 'getBlobFilesOfVehicle');
+
+    component.afterTabSelected(component.TRIPS);
+    expect(component.refreshCal).toHaveBeenCalled();
+    expect(component.getTripSessions).toHaveBeenCalledTimes(2);
+    expect(component.unSubscribeLiveLocation).toHaveBeenCalled();
+
+    component.afterTabSelected(component.STATUS);
+    expect(component.refreshCal).toHaveBeenCalled();
+    expect(component.subscribeToVehicleLocation).toHaveBeenCalled();
+    expect(component.getVehicleCardsData).toHaveBeenCalledWith(component.selectedVehicle);
+   
+    component.afterTabSelected(component.DATA);
+    expect(component.refreshCal).toHaveBeenCalled();
+    expect(component.getBlobFilesOfVehicle).toHaveBeenCalled();
+  });
+
+  it('should filter images when the event is IMAGES', () => {
+    component.onFileTypeFilter(component.IMAGES);
+
+    expect(component.listOptionsForFiles.list).toEqual([{ extractedFileName: 'image1.jpg' }]);
+  });
+
+  it('should filter videos when the event is VIDEOS', () => {
+    component.onFileTypeFilter(component.VIDEOS);
+
+    expect(component.listOptionsForFiles.list).toEqual([{ extractedFileName: 'video1.mp4' }]);
+  });
+
+  it('should return all files when the event is ALL', () => {
+    component.onFileTypeFilter(component.ALL);
+
+    expect(component.listOptionsForFiles.list).toEqual(component.blobFilesOfVehicle);
+  });
+
+  it('should set loading to true, set selectedBlobFile, pause the video, and call getSasTokenForBlobFile', () => {
+    videoElement.play();
+
+    component.onSelectFileItem(mockEvent);
+
+    expect(component.loading).toBeTruthy();
+    expect(component.selectedBlobFile).toEqual(mockEvent);
+    expect(videoElement.paused).toBeTruthy(); 
+    expect(component.getSasTokenForBlobFile).toHaveBeenCalledWith(mockEvent);
+  });
+
+  
+  
 });
