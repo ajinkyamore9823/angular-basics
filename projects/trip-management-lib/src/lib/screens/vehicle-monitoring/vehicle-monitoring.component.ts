@@ -88,7 +88,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     onSelectItem: this.onSelectFileItem.bind(this),
     paginationEnabled: true
   };
-  private topicSubscription: Subscription;
+  topicSubscription: Subscription;
  
   showMenu = false;
   dataSource = [];

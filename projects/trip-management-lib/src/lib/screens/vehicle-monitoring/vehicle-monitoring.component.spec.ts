@@ -38,6 +38,9 @@ describe('VehicleMonitoringComponent', () => {
   let router: Router;
   let http: HttpClient;
   let translateService: TranslateService;
+  let vehicleMap: any;
+  let popupRef: any;
+  let popupTempRef: any;
 
   const mockVehicleResponse = {
     content: [
@@ -95,6 +98,11 @@ describe('VehicleMonitoringComponent', () => {
     } ]
   };
 
+  const filterResponse = {
+    "vehicleTypes" : [ "Bus", "Car", "Passenger Vehicle", "Bike" ],
+    "fuelTypes" : [ "Hybrid", "Electric", "Petrol", "Diesel" ],
+    "brands" : [ "KPIT", "Volvo", "Kpit", "Toyota", "TataMotors" ]
+  };
 
   beforeEach(() => {
 
@@ -113,14 +121,23 @@ describe('VehicleMonitoringComponent', () => {
     const vehicleResourceServiceStub = () => ({
       getAllVehicleDetailsUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
       getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockSingleVehicleResponse.vehicleId) }),
-      getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) })
-
+      getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) }),
+      getFilteredDropdownDataUsingGET:(customerId) => ({ subscribe: (callback) => callback(filterResponse) }),
     });
 
     const fleetResourceServiceStub = () => ({
       getActiveFaultsByVINUsingGET:(customerId) => ({ subscribe: (callback) => callback(activeFaultsResponse) }),
       getResolutionByVinUsingGET:(customerId) => ({ subscribe: (callback) => callback(resolutionResponse) }),
     });
+
+    const trackDeviceControllerServiceStub = () => ({
+      subscribeByTopicUsingPUT: arg => ({ subscribe: f => f({}) }),
+      unSubscribeByTopicUsingPUT: arg => ({ subscribe: f => f({}) }),
+    });
+
+    const rxStompServiceStub = () => ({
+      watch: arg => ({ subscribe: f => f({}) }),
+    })
 
     const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);  
     
@@ -129,18 +146,15 @@ describe('VehicleMonitoringComponent', () => {
       declarations: [VehicleMonitoringComponent],
       imports: [MatDialogModule,RouterTestingModule,TranslateModule.forRoot(),HttpClientTestingModule],
       providers: [ 
-        // IntercomService,
         { provide: IntercomService, useFactory: intercomServiceStub },
         PackageVersionResourceService,
-        // VehicleResourceService,
         { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
         TrackVehicleControllerService,
-        TrackDeviceControllerService,
+        { provide: TrackDeviceControllerService, useFactory: trackDeviceControllerServiceStub},
         BlobFileResourceService,                                                                      
         DeviceUpdateResourceService,
-        // FleetResourceService,
         { provide: FleetResourceService, useFactory: fleetResourceServiceStub},
-        RxStompService,
+        { provide: RxStompService, useFactory: rxStompServiceStub},
         { provide: MatDialog, useValue: dialogSpy },
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
@@ -167,7 +181,25 @@ describe('VehicleMonitoringComponent', () => {
     http = TestBed.inject(HttpClient);
     translateService = TestBed.inject(TranslateService);
 
+    vehicleMap = {
+      sources: {
+        add: jasmine.createSpy('add')
+      },
+      layers: {
+        add: jasmine.createSpy('add')
+      },
+      events: {
+        add: jasmine.createSpy('add')
+      }
+    };
+    popupRef = jasmine.createSpyObj('popupRef', ['close', 'setOptions', 'open']);
+    popupTempRef = jasmine.createSpyObj('popupTempRef', ['nativeElement']);
+    component.vehicleMap = vehicleMap;
+    component.popupRef = popupRef;
+    component.popupTempRef = popupTempRef;
+
     component.selectedCustomerSubscription = new Subscription();
+    component.topicSubscription = new Subscription();
     component.SearchTextVin = '';
     component.VEHICLE_CURR_PAGE = 5;
 
@@ -568,5 +600,86 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.loading).toBe(false);
   });
 
-  
+  it('should call refreshData, getVehicleHealthData, getResolutionData and getActiveFaultData on getVehicleCardsData', () => {
+    const vehicleData = { vehicleId: 27 };
+    spyOn(component, 'refreshData');
+    spyOn(component, 'getVehicleHealthData');
+    spyOn(component, 'getResolutionData');
+    spyOn(component, 'getActiveFaultData');
+    component.getVehicleCardsData(vehicleData);
+    expect(component.refreshData).toHaveBeenCalledTimes(1);
+    expect(component.getVehicleHealthData).toHaveBeenCalledTimes(1);
+    expect(component.getResolutionData).toHaveBeenCalledTimes(1);
+    expect(component.getActiveFaultData).toHaveBeenCalledTimes(1);
+  });
+
+  it('should fetch filter data and update vehicleTypes, vehicleBrands and fuelTypes on getFiltersForSort', () => {
+    const vehicleResourceServiceStub: VehicleResourceService = fixture.debugElement.injector.get(VehicleResourceService);
+    spyOn(vehicleResourceServiceStub, 'getFilteredDropdownDataUsingGET').and.returnValue(of(<any>filterResponse));
+    component.getFiltersForSort();
+    expect(vehicleResourceServiceStub.getFilteredDropdownDataUsingGET).toHaveBeenCalledWith(component.selectedCustomerId);
+    expect(component.vehicleTypes).toEqual(filterResponse.vehicleTypes);
+    expect(component.vehicleBrands).toEqual(filterResponse.brands);
+    expect(component.fuelTypes).toEqual(filterResponse.fuelTypes);
+  });
+
+  it('should subscribe to vehicle location and update recentLat, recentLong and add marker on subscribeToVehicleLocation', async () => {
+    const selectedVehicle = { vin: '1234567890' };
+    component.selectedVehicle = selectedVehicle;
+    const trackDeviceControllerServiceStub: TrackDeviceControllerService = fixture.debugElement.injector.get(TrackDeviceControllerService);
+    const rxStompServiceStub: RxStompService = fixture.debugElement.injector.get(RxStompService);
+      component.vehicleMap = {
+      setCamera: () => {}
+    } as any;
+    spyOn(trackDeviceControllerServiceStub, 'subscribeByTopicUsingPUT').and.returnValue(of(<any>{}));
+    const watchSpy = spyOn(rxStompServiceStub, 'watch').and.returnValue(of(<any>{
+      body: '{"latitude": 12.3456, "longitude": 67.8901}',
+    }));
+    spyOn(component, 'addMarker');
+    const setCameraSpy = spyOn(component.vehicleMap, 'setCamera');
+    await component.subscribeToVehicleLocation();
+    expect(trackDeviceControllerServiceStub.subscribeByTopicUsingPUT).toHaveBeenCalledWith(selectedVehicle['vin']);
+    expect(watchSpy).toHaveBeenCalledWith('/topic/' + selectedVehicle['vin']);
+    expect(component.recentLat).toBe(12.3456);
+    expect(component.recentLong).toBe(67.8901);
+    await fixture.whenStable(); 
+    expect(component.addMarker).toHaveBeenCalledWith(selectedVehicle.vin, component.recentLong, component.recentLat);
+    expect(setCameraSpy).toHaveBeenCalledWith({ zoom: 15, center: [component.recentLong, component.recentLat] });  
+  });
+
+  it('should unsubscribe from live location', () => {
+    const selectedVehicle = { vin: '1234567890' };
+    component.selectedVehicle = selectedVehicle;
+    const trackDeviceControllerServiceStub: TrackDeviceControllerService = fixture.debugElement.injector.get(TrackDeviceControllerService);
+    spyOn(trackDeviceControllerServiceStub, 'unSubscribeByTopicUsingPUT').and.returnValue(of(<any>{}));
+    spyOn(component.topicSubscription, 'unsubscribe');
+    component.unSubscribeLiveLocation();
+    expect(trackDeviceControllerServiceStub.unSubscribeByTopicUsingPUT).toHaveBeenCalledTimes(1);
+    expect(component.topicSubscription.unsubscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('should unsubscribe from live location and selected customer on destroy', () => {
+    const componentStub: VehicleMonitoringComponent = fixture.debugElement.componentInstance;
+    spyOn(componentStub, 'unSubscribeLiveLocation');
+    spyOn(componentStub.selectedCustomerSubscription, 'unsubscribe');
+    componentStub.ngOnDestroy();
+    expect(componentStub.unSubscribeLiveLocation).toHaveBeenCalledTimes(1);
+    expect(componentStub.selectedCustomerSubscription.unsubscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('should add a marker to the map', () => {
+    const selectedVehicle = {
+      vin: 'ABC123',
+      latitude: 37.7749,
+      longitude: -122.4194
+    };
+    component.AddMarkerToTheMap(selectedVehicle);
+    expect(vehicleMap.sources.add).toHaveBeenCalledTimes(1);
+    expect(vehicleMap.layers.add).toHaveBeenCalledTimes(1);
+    expect(component.popupRef).toBeDefined();
+    expect(component.popupTempRef.nativeElement).toBeDefined();
+  });
+
+
+
 });
