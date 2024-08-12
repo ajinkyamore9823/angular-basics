@@ -1682,15 +1682,15 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
 
-  getVehicleStatusBorder(vin, type?) {
-    if (this.high.includes(vin)) {
-      return '4px solid #df1e16'
-    } else if (this.medium.includes(vin) || type != undefined) {
-      return '4px solid #ffa400'
-    } else {
-      return '4px solid #239237'
-    }
-  }
+  // getVehicleStatusBorder(vin, type?) {
+  //   if (this.high.includes(vin)) {
+  //     return '4px solid #df1e16'
+  //   } else if (this.medium.includes(vin) || type != undefined) {
+  //     return '4px solid #ffa400'
+  //   } else {
+  //     return '4px solid #239237'
+  //   }
+  // }
 
   getVehicleType(vin) {
     if (this.selectedVehicle) {
