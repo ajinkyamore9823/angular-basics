@@ -1780,7 +1780,7 @@
         "CONFIRM_GEO_USER_MAPPING": "Confirmer le Mappage de l'Utilisateur au Géofence",
         "CONFIRM_GEO_USER_MAPPING_DESC": "Voulez-vous procéder au démappage de l'utilisateur au géofence :",
         "CONFIRM_SCHEDULE_DELETION": "Confirmer la Suppression du Calendrier",
-        "CONFIRM_SCHEDULE_DELETION_DESC": "Voulez-vous procéder à la suppression du calendrier :",
+        "CONFIRM_SCHEDULE_DELETION_DESC": "Voulez-vous procéder à la suppression du calendrier : {{ scheduleName }} ?",
         "LAST_FIVE_DAYS": "Les 5 Derniers Jours",
         "LAST_TEN_DAYS": "Les 10 Derniers Jours",
         "LAST_FIFTEEN_DAYS": "Les 15 Derniers Jours",
@@ -2959,7 +2959,8 @@
     "SIZE":"TAILLE",
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUE",
-    "UUIT":"UUIT"
+    "UUIT":"UUIT",
+    "CLOSE-1": "Fermer"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

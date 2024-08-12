@@ -635,7 +635,7 @@ describe('DeviceTypeScreenComponent', () => {
 
   it('should return the correct value for software-component', () => {
 
-    component.componentSelected = 'software-component';
+    component.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS';
     // Act
     const result = component.getActive();
 
@@ -656,7 +656,7 @@ describe('DeviceTypeScreenComponent', () => {
 
   it('should return the correct value for Hardware-component', () => {
     // Arrange
-    component.componentSelected = 'Hardware-component';
+    component.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS';
 
     // Act
     const result = component.getActive();
@@ -667,7 +667,7 @@ describe('DeviceTypeScreenComponent', () => {
 
   it('should return the correct value for Device-status-codes', () => {
     // Arrange
-    component.componentSelected = 'Device-status-codes';
+    component.componentSelected = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES';
 
     // Act
     const result = component.getActive();

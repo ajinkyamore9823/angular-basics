@@ -73,18 +73,20 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       this.selectedCustomerId = data.customerId
       this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
         this.allRoles = [...roles];
-        });
+      });
     });
+
     this.selectedUser = this.intercom.getPersist('selectedUser');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
+    
     this.updateUserForm = new FormGroup({
       firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
-                                       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl({value:null,disabled:true},
+      Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
+      email: new FormControl({ value: null, disabled: true },
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
       phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
@@ -94,15 +96,18 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       customers: new FormControl(null, [Validators.required]),
       tenantId: new FormControl(2)
     });
+    
     this.userModel = this.selectedUser;
     console.log('user to edit', this.selectedUser);
     this.updateUserForm.patchValue(this.selectedUser);
+    
     if (!this.selectedUser) {
       this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
         const userId = +params.get('userId');
-        if (userId === 0) {
+        // if (userId === 0) {
           // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
-        } else {
+        // } else {
+        if(userId != 0){
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
@@ -117,7 +122,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       this.customers = this.selectedUser.customers;
     }
 
-    
+
   }
 
   checkMultipleSpace(ele) {

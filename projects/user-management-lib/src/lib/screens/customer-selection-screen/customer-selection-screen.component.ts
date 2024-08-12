@@ -35,7 +35,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
 
   constructor(
     private userResourceService: UserResourceService,
-    private authService: AuthenticationService,
+    // private authService: AuthenticationService,
     private interCom: IntercomService,
     private router: Router,
     private route: ActivatedRoute,
