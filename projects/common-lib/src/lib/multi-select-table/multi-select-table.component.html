@@ -5,7 +5,7 @@
   <ngx-datatable  class="bootstrap data-table" [rows]="rows" [columnMode]="ColumnMode.force"
     [headerHeight]="50" [footerHeight]="50" rowHeight="39px" [limit]="18" [selected]="selected"
     [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" (select)="onSelect($event)"
-    [rowClass]="getRowClass">
+    [rowClass]="getRowClass" [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">
     <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
       [resizeable]="false" [cellClass]="getCellClass">
       <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"

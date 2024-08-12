@@ -1,5 +1,5 @@
 <div class="main-container">
-  <span class="group-list nd-group-list">{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.GROUP_LIST'|translate}}</span>
+  <span class="group-list nd-group-list">{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.GROUP_LIST'|translate}}</span>
 </div>
 <div>
   <div class="kamp-mat-table">
@@ -8,7 +8,7 @@
       <!-- Position Column -->
       <ng-container matColumnDef="groupName">
         <mat-header-cell *matHeaderCellDef>
-          {{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.GROUP_NAME'|translate}}
+          {{'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.GROUP_NAME'|translate}}
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{element.groupName}} </mat-cell>
@@ -17,7 +17,7 @@
       <!-- Name Column -->
       <ng-container matColumnDef="groupID">
         <mat-header-cell *matHeaderCellDef>
-          {{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.GROUP_ID'|translate}}
+          {{'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.GROUP_ID'|translate}}
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{element.deviceGroupId}} </mat-cell>
@@ -26,7 +26,7 @@
       <!-- Weight Column -->
       <ng-container matColumnDef="timeStamp">
         <mat-header-cell *matHeaderCellDef>
-          {{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.TIMESTAMPP'|translate}}
+          {{'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.TIMESTAMPP'|translate}}
         </mat-header-cell>
         <mat-cell *matCellDef="let element">
           {{element.updatedOn | date : 'MMM d, y, h:mm:ss a'}} </mat-cell>
@@ -36,6 +36,6 @@
       <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
     </mat-table>
   </div>
-    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" class="nd-h5" >{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND'|translate}}</h3>
+    <h3 *ngIf="dataSource.data.length === 0" class="p-1 px-5" class="nd-h5" >{{'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_RECORDS_FOUND'|translate}}</h3>
   </div>
   

@@ -12,7 +12,7 @@
   <div class="table-wrapper" #wrapper>
     <ngx-datatable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
       [sorts]="[{prop: 'dateCreated', dir: 'desc'}]" [columnMode]="ColumnMode.force" [headerHeight]="50"
-      [footerHeight]="50" rowHeight="45px" (sort)="sort($event)">
+      [footerHeight]="50" rowHeight="45px" (sort)="sort($event)" [messages]="{emptyMessage: ('COMMON.NO_DATA_TO_DISPLAY' | translate)}">
       <ngx-datatable-column prop="title" name="{{'DATA_SCIENCE.LI_ION_BATTERY.NAME' | translate}}" [draggable]="false" [resizeable]="false">
       </ngx-datatable-column>
       <ngx-datatable-column prop="uploadedTime" name="{{'DATA_SCIENCE.LI_ION_BATTERY.DATE_CREATED' | translate}}" [draggable]="false" [resizeable]="false"
@@ -24,11 +24,11 @@
       </ngx-datatable-column>
       <ngx-datatable-column prop="action" name="{{'DATA_SCIENCE.LI_ION_BATTERY.ACTION' | translate}}" [draggable]="false" [resizeable]="false" [sortable]="false">
         <ng-template let-row="row" ngx-datatable-cell-template>
-          <span class="alignment">
-            <button mat-icon-button color="warn" title="Edit" (click)="navigateToEdit(row)">
+          <span>
+            <button mat-icon-button color="warn" title="{{'COMMON.EDIT' | translate }}" (click)="navigateToEdit(row)">
               <mat-icon>edit</mat-icon>
             </button>
-            <button mat-icon-button color="accent" title="Delete" (click)="deleteDataSetRow(row)">
+            <button mat-icon-button color="accent" title="{{'COMMON.DELETE' | translate }}" (click)="deleteDataSetRow(row)">
               <mat-icon class="delete-button">delete</mat-icon>
             </button>
           </span>

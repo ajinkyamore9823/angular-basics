@@ -3,8 +3,8 @@
   <div class="sticky-container">
     <div class="buttons-container">
       <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}} </button>
-      <button *ngIf="!editMode" class="upload-button" (click)="submitCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}}</button>
-      <button *ngIf="editMode" class="upload-button" (click)="updateCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CANCEL' | translate}}</button>
+      <button *ngIf="!editMode" class="upload-button" (click)="submitCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.SUBMIT' | translate}}</button>
+      <button *ngIf="editMode" class="upload-button" (click)="updateCall()"> {{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPDATE' | translate}}</button>
 
     </div>
     <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
@@ -17,7 +17,7 @@
 
       <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.TITLE' | translate}} <span class="astriks-color">*</span></label>
       <mat-form-field appearance="outline">
-        <input matInput type="text" placeholder="Enter title here" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
+        <input matInput type="text" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_THE_TITLE' | translate}}" formControlName="title" autocomplete="off" [errorStateMatcher]="matcher">
         <mat-icon [inline]="true"
           *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('title')).hasError" matSuffix
           color="warn">error_outline</mat-icon>
@@ -30,13 +30,13 @@
 
       <label class="forLabel">{{'DATA_SCIENCE.ELECTRIC_POWER_STEERING.VEHICLE_ID' | translate}} <span class="astriks-color">*</span></label>
       <mat-form-field appearance="outline">
-        <input matInput type="text" placeholder="Enter Vehicle ID here" formControlName="vehicleId"
+        <input matInput type="text" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_VEHICLE_ID' | translate}}" formControlName="vehicleId"
           [readonly]="editMode" autocomplete="off" [errorStateMatcher]="matcher">
           <mat-icon [inline]="true" *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).hasError"
             matSuffix color="warn">error_outline</mat-icon>
           <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).hasError" color="warn"
             class="position">
-            {{ uploadForm.get('vehicleId').errors?.pattern ? 'Must contain alphanumeric characters, - or _' :
+            {{ uploadForm.get('vehicleId').errors?.pattern ? ('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE' | translate):
             errorHandlingService.getErrorMsgsForFields(uploadForm.get('vehicleId')).getErrorMsg | translate}}
           </mat-error>
       </mat-form-field>

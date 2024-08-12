@@ -10,10 +10,10 @@
     </div>
     <div  class="row-mn">
         <div *ngIf="!data.isError" class="row-nm">
-            {{data.message}}
+            {{data.message | translate}}
         </div>
         <div *ngIf="data.isError" class="row-nm">
-            {{data.message}}
+            {{data.message | translate}}
         </div>
     </div>
 </div>

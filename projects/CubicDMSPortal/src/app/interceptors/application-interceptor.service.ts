@@ -12,8 +12,12 @@ import { Router } from '@angular/router';
 @Injectable({ providedIn: 'root' })
 export class ApplicationInterceptor implements HttpInterceptor {
 
-  constructor(private errorHandlingService: ErrorHandlingService, private authService: AuthenticationService,
-    private router: Router, private localStorageService: LocalStorageService, private intercom: IntercomService) { }
+  constructor(private errorHandlingService: ErrorHandlingService,
+    private authService: AuthenticationService,
+    private router: Router,
+    private localStorageService: LocalStorageService,
+    private intercom: IntercomService,
+  ) { }
   error401Count = 0;
   /*
   Application interceptor to add jwt token in aws APIs and handle error scenarios
@@ -26,8 +30,10 @@ export class ApplicationInterceptor implements HttpInterceptor {
     const fileUploadToAzureUrlPart = 'blob.core.windows.net';
     const fileUploadToAWSUrlPart = 'kamp-ota-bucket';
     const deviceEventDataAzureUrlPart = 'prod-31.centralindia.logic';
-    const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
-    const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
+    // const fileUploadToEVRangePredictionPart = 'dev-fileuploadbucket.s3.ap-south-1.amazonaws.com';
+    // const fileUploadToLiIonBatteryPart = 'pmp-rul-testvpc5-bucket.s3.ap-south-1.amazonaws.com';
+    const fileUploadToEVRangePredictionPart = 'pmp-dev-fileuploadbucket';
+    const fileUploadToLiIonBatteryPart = 'pmp-dev-backend.s3.ap-south-1.amazonaws.com';
     // const logoutUrlPart = 'profile/users/logoutCurrent';
 
     // check to see if there's internet
@@ -95,6 +101,12 @@ export class ApplicationInterceptor implements HttpInterceptor {
         // }, err => {
         //   console.log(err);
         // });
+
+        let takeReload = false;
+        if(!window.location.href.includes('auth/login')){
+          takeReload = true;
+        }
+        
         this.error401Count = 0;
         this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
         this.authService.currentAuthState = {
@@ -106,6 +118,9 @@ export class ApplicationInterceptor implements HttpInterceptor {
         this.localStorageService.removeItem('userData');
         this.localStorageService.clearStorage();
         this.localStorageService.setItem('config',conf);
+        if(takeReload){
+          window.location.reload();
+        }
         return throwError(err);
       }),
         mergeMap(authTokens => {
@@ -123,6 +138,12 @@ export class ApplicationInterceptor implements HttpInterceptor {
       // }, err => {
       //   console.log(err);
       // });
+
+      let takeReload = false;
+        if(!window.location.href.includes('auth/login')){
+          takeReload = true;
+        }
+
       this.error401Count = 0;
       this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
       this.authService.currentAuthState = {
@@ -134,7 +155,9 @@ export class ApplicationInterceptor implements HttpInterceptor {
       this.localStorageService.removeItem('userData');
       this.localStorageService.clearStorage();
       this.localStorageService.setItem('config',conf);
-
+      if(takeReload){
+        window.location.reload();
+      }
       return throwError(error);
     }
   }

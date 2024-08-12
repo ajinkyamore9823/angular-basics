@@ -1,5 +1,5 @@
-<base-layout [pageTitle]="pageTitle"
-    [breadcrumb]="breadCrumb">
+<base-layout [pageTitle]="pageTitle | translate"
+    [breadcrumb]="breadCrumb | translate">
     <div class="sticky-container">
         <div class="buttons-container">
             <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}} </button>
@@ -38,7 +38,7 @@
            color="warn">error_outline</mat-icon> 
                     <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
            color="warn" class="position">
-           {{dataUploadForm.get('vin').errors?.pattern ? 'Must contain alphanumeric characters, - or _' : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg | translate}}
+           {{dataUploadForm.get('vin').errors?.pattern ? ('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE' | translate) : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg | translate}}
        </mat-error>              
                 </mat-form-field>
 

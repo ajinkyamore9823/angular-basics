@@ -294,7 +294,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.initJSONEditor();
       }, 1000);
 
-    } else if (this.activeSlide === 'Device Manifest') {
+    } else if (this.activeSlide === this.DEVICE_MANIFEST) {
       if (this.activeDeviceConfSlide === this.SOFTWARE_MANIFEST) {
         this.selectDeviceConfigurationTab(this.SOFTWARE_MANIFEST);
       } else {
@@ -441,7 +441,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
           if (this.deviceHierarchyComp != undefined) {
             this.deviceHierarchyComp.fetchInfo(this.selectedDevice);
           }
-          if( this.activeSlide === 'Device Manifest'){
+          if( this.activeSlide === this.DEVICE_MANIFEST){
             this.selectDeviceConfigurationTab(this.activeDeviceConfSlide);
           }
           this.onPrevClick();
@@ -867,7 +867,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         (data) => {
           const da = data.content.map(d => {
             return {
-              'CAMPAIGN NAME AND ID': `${d.campaignTitle} ${d.campaignId}`,
+              'COMMON.CAMPAIGN_NAME_AND_ID': `${d.campaignTitle} ${d.campaignId}`,
               'UPDATE STATUS': `${d.status}`,
               TIMESTAMP: d.statusHistory.filter(a => a['update_status'] === d.status).map(a => a['status_on'])[0],
               children: {

@@ -60,7 +60,7 @@ export class EpsModelTrainingComponent implements OnInit {
   rows = [];
   totalRowCount: number;
 
-  CURR_PAGE: 1;
+  CURR_PAGE:number = 1;
   PAGES = 0;
   pageSizeOptions = [];
   selectedPageSize = 5;
@@ -200,8 +200,8 @@ export class EpsModelTrainingComponent implements OnInit {
     const updated_error = this.translateService.instant (this. ERROR);
 
     if (!this.datasetId) {
-
-      this.snackBar.open('Please select DataSet', '', {
+      const errorStr = this.translateService.instant('COMMON.PLEASE_SELECT_DATASET')
+      this.snackBar.open(errorStr, '', {
         duration: 3000,
         verticalPosition: 'bottom',
         horizontalPosition: 'right',
@@ -210,7 +210,8 @@ export class EpsModelTrainingComponent implements OnInit {
       return;
 
     } else if (!this.trainingData || (this.trainingData && this.trainingData.length === 0)) {
-      this.snackBar.open('Push atleast one data cycle to Training Data Set', '', {
+      const errorStr = this.translateService.instant('COMMON.TRAINING_DATASET_VALIDATION')
+      this.snackBar.open(errorStr, '', {
         duration: 3000,
         verticalPosition: 'bottom',
         horizontalPosition: 'right',
@@ -219,7 +220,8 @@ export class EpsModelTrainingComponent implements OnInit {
       return;
 
     } else if (!this.testData || (this.testData && this.testData.length === 0)) {
-      this.snackBar.open('Push atleast one data cycle to Test Data Set', '', {
+      const errorStr = this.translateService.instant('COMMON.TESTING_DATASET_VALIDATION')
+      this.snackBar.open(errorStr, '', {
         duration: 3000,
         verticalPosition: 'bottom',
         horizontalPosition: 'right',
