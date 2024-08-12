@@ -77,7 +77,7 @@ BUILD-AZ-DEV:
     <<: *global_npm_cache
     policy: pull
   dependencies:
-    - build-libs
+    - BUILD-LIBS
   before_script:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
