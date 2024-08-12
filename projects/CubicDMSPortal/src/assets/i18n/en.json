@@ -1823,7 +1823,7 @@
         "CONFIRM_GEO_USER_MAPPING": "Confirm Geofence User Mapping",
         "CONFIRM_GEO_USER_MAPPING_DESC": "Do you want to proceed with Geofence User UnMapping:",
         "CONFIRM_SCHEDULE_DELETION": "Confirm Schedule Deletion",
-        "CONFIRM_SCHEDULE_DELETION_DESC": "Do you want to proceed with deletion of Schedule:",
+        "CONFIRM_SCHEDULE_DELETION_DESC": "Do you want to proceed with deletion of Schedule : {{ scheduleName }} ?",
         "LAST_FIVE_DAYS": "Last 5 days",
         "LAST_TEN_DAYS": "Last 10 days",
         "LAST_FIFTEEN_DAYS": "Last 15 days",
@@ -3002,7 +3002,8 @@
     "SIZE":"SIZE",
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUAGE",
-    "UUIT":"UUIT"
+    "UUIT":"UUIT",
+    "CLOSE-1": "Close"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

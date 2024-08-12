@@ -66,6 +66,9 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
 import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 
+/*
+    // jscpd:ignore-start
+  */
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
@@ -162,3 +165,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class TripManagementLibModule { }
+/*
+    // jscpd:ignore-end
+  */

@@ -32,5 +32,8 @@ export class ConfirmationPopupComponent implements OnInit {
   onCancleClicked() {
     this.dialogRef.close({ popupType: this.data.popupType, action: 'cancel '});
   }
+  onClose(): void {
+    this.dialogRef.close();
+  }
 
 }

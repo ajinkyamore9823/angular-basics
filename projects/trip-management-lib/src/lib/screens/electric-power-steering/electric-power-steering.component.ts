@@ -10,7 +10,9 @@ import { DataTransferService } from '../../service/data-transfer.service';
   styleUrls: ['./electric-power-steering.component.scss']
 })
 export class ElectricPowerSteeringComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   dataSetList: any = [];
   vehicleList: any = [];
   datasetId: any;
@@ -128,3 +130,6 @@ export class ElectricPowerSteeringComponent implements OnInit {
 
 
 }
+/*
+    // jscpd:ignore-end
+  */

@@ -1,6 +1,6 @@
-@import "../../popup.scss";
+// @import "../../popup.scss";
 
-@import "../../popup2.scss";
+// @import "../../popup2.scss";
 
  /*
     // jscpd:ignore-start
@@ -10,6 +10,13 @@
   margin: 0px;
   padding: 0px;
   max-height: 75vh;
+}
+.close-btn {
+  position: relative;
+  float: right;
+  margin-top: -10px;
+  margin-right: -10px;
+  cursor: pointer;
 }
 
 ::ng-deep .mat-dialog-container {

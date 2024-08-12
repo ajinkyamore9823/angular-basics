@@ -67,6 +67,13 @@
     font-size: 16px;
     line-height: 19px;
 }
+.close-btn {
+    position: relative;
+    float: right;
+    margin-top: -10px;
+    margin-right: -10px;
+    cursor: pointer;
+  }
 
 .mx-txt {
     text-align: right;

@@ -261,7 +261,7 @@
             </div>
             <div class="p-2 nd-active">
               <ng-container *ngIf="activeDeviceConfSlide == SOFTWARE_MANIFEST">
-                <app-nested-collapsible-table [dataSource]="softwareManifestDataSource.data"
+                <app-nested-collapsible-table [isTableCollapsable]="true" [dataSource]="softwareManifestDataSource.data"
                   (rowClicked)="softwareRowClicked($event)" [forSoftware]='false'>
                   <div class="software-manifest">
                     Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rerum similique doloremque ex suscipit
@@ -273,7 +273,7 @@
                 </app-nested-collapsible-table>
               </ng-container>
               <ng-container *ngIf="activeDeviceConfSlide == HARDWARE_COMPONENTS">
-                <app-nested-collapsible-table [dataSource]="hardwareManifestDataSource" [forSoftware]='false'>
+                <app-nested-collapsible-table [isTableCollapsable]="false" [dataSource]="hardwareManifestDataSource" [forSoftware]='false'>
                 </app-nested-collapsible-table>
               </ng-container>
             </div>
@@ -292,7 +292,7 @@
             </div> -->
             <div class="p-2 nd-active">
               <!-- <ng-container *ngIf="activeDeviceConfSlide == 'Software Manifest'"> -->
-              <app-nested-collapsible-table [dataSource]="configTablesDataSource" [forSoftware]='false'>
+              <app-nested-collapsible-table [isTableCollapsable]="false" [dataSource]="configTablesDataSource" [forSoftware]='false'>
               </app-nested-collapsible-table>
               <!-- </ng-container>
               <ng-container *ngIf="activeDeviceConfSlide == 'Hardware Components'">

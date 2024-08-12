@@ -1939,7 +1939,7 @@
         "CONFIRM_GEO_USER_MAPPING": "Confirmar mapeo de usuario de geocerca",
         "CONFIRM_GEO_USER_MAPPING_DESC": "Quiere continuar con la eliminación de asignación de usuarios de Geofence:",
         "CONFIRM_SCHEDULE_DELETION": "Confirmar la eliminación del programa",
-        "CONFIRM_SCHEDULE_DELETION_DESC": "Quieres continuar con la eliminación del Horario:",
+        "CONFIRM_SCHEDULE_DELETION_DESC": "Quieres continuar con la eliminación del Horario : {{ scheduleName }} ? ",
         "LAST_FIVE_DAYS": "últimos 5 días",
         "LAST_TEN_DAYS": "últimos 10 días",
         "LAST_FIFTEEN_DAYS": "últimos 15 días",
@@ -3118,7 +3118,8 @@
     "SIZE":"TAMAÑO",
     "UDIT":"AUDITAR",
     "LANGUAGE":"IDIOMA",
-    "UUIT":"UUIT"
+    "UUIT":"UUIT",
+    "CLOSE-1": "Cerrar"
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",

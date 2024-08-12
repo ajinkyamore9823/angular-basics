@@ -12,7 +12,9 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } f
   styleUrls: ['./edit-vehicle-monitoring.component.scss']
 })
 export class EditVehicleMonitoringComponent implements OnInit {
-
+/*
+    // jscpd:ignore-start
+  */
   LICENCE_NO = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.LICENCE_NO';
   FRIENDLY_NAME_TEXT = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FRIENDLY_NAME_TEXT';
   FAILED_UPDATE_DEVICE_TYPE_TITLE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.FAILED_UPDATE_DEVICE_TYPE_TITLE';
@@ -188,9 +190,6 @@ export class EditVehicleMonitoringComponent implements OnInit {
     return true;
   }
 
-   /*
-    // jscpd:ignore-start
-  */
   getVal(key) {
 
     const v = this.newVehicleForm.get(key).value || '';

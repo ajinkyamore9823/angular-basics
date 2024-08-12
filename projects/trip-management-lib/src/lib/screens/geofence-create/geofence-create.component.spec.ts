@@ -18,6 +18,7 @@ import * as AtlasRest from 'azure-maps-rest'; // Import Azure Maps REST library 
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools'; // Import Azure Maps Drawing Tools library or mock it
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+
 describe('GeofenceCreateComponent', () => {
   let component: GeofenceCreateComponent;
   let fixture: ComponentFixture<GeofenceCreateComponent>;
@@ -30,7 +31,8 @@ describe('GeofenceCreateComponent', () => {
   let stepperMock: jasmine.SpyObj<MatStepper>;
   let drawingManagerMock: jasmine.SpyObj<AtlasDrawingTools.drawing.DrawingManager>;
   let router: Router;
-
+  let resetPaginationSpy: jasmine.Spy;
+  // let stepperMock: jasmine.SpyObj<MatStepper>;
 
 
   beforeEach(async () => {
@@ -76,6 +78,7 @@ describe('GeofenceCreateComponent', () => {
     component.mapPopup = jasmine.createSpyObj('Popup', ['setOptions', 'open', 'close']);
     router = TestBed.inject(Router);
     fixture.detectChanges();
+    resetPaginationSpy = spyOn(component, 'resetPagination').and.callThrough();
   });
 
   it('should create', () => {
@@ -558,5 +561,331 @@ it('should set toDate without error if a future date/time is selected', () => {
   expect(component.toDateTimeEl.clearDateTime).not.toHaveBeenCalled();
   expect(component.checkDateRange).toHaveBeenCalled();
 });
+
+
+it('should set selectedPageSize and call resetPagination when afterSelectingPageSize is called', () => {
+  
+  const mockEvent = { value: 20 }; // Mock event with a page size value
+
+  
+  component.afterSelectingPageSize(mockEvent);
+
+  
+  expect(component.selectedPageSize).toBe(20);
+  expect(resetPaginationSpy).toHaveBeenCalled();
+});
+
+it('should correctly handle different page size values', () => {
+  
+  const pageSizes = [10, 25, 50];
+  pageSizes.forEach(pageSize => {
+    const mockEvent = { value: pageSize };
+
+    
+    component.afterSelectingPageSize(mockEvent);
+
+    
+    expect(component.selectedPageSize).toBe(pageSize);
+    expect(resetPaginationSpy).toHaveBeenCalled();
+  });
+});
+
+
+
+it('should set createBtn to "Submit" when selectedIndex is 2', () => {
+  const event = { selectedIndex: 2 };
+  component.selectionChange(event);
+  expect(component.contentOptions.createBtn).toBe('Submit');
+});
+
+it('should set cancelleBtn to "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.BACK" and createBtn based on editPageOpen when selectedIndex is 1', () => {
+  component.editPageOpen = true; // or false, depending on your test scenario
+  const event = { selectedIndex: 1 };
+  component.selectionChange(event);
+
+  expect(component.contentOptions.cancleBtn).toBe('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.BACK');
+  expect(component.contentOptions.createBtn).toBe('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SUBMIT');
+});
+
+it('should set createBtn to "Next" for other selectedIndex values', () => {
+  const event = { selectedIndex: 0 }; // or any other index except 1 and 2
+  component.selectionChange(event);
+  expect(component.contentOptions.createBtn).toBe('Next');
+});
+
+it('should handle multiple indexes and ensure proper button settings', () => {
+  const testCases = [
+    { selectedIndex: 1, editPageOpen: true, createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SUBMIT' },
+    { selectedIndex: 1, editPageOpen: false, createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT' },
+    { selectedIndex: 2, createBtn: 'Submit' },
+    { selectedIndex: 0, createBtn: 'Next' }
+  ];
+
+  testCases.forEach(testCase => {
+    component.editPageOpen = testCase.editPageOpen !== undefined ? testCase.editPageOpen : component.editPageOpen;
+    const event = { selectedIndex: testCase.selectedIndex };
+    component.selectionChange(event);
+    if (testCase.createBtn) {
+      expect(component.contentOptions.createBtn).toBe(testCase.createBtn);
+    }
+    // if (testCase.cancleBtn) {
+    //   expect(component.contentOptions.cancleBtn).toBe(testCase.cancleBtn);
+    // }
+  });
+});
+
+
+
+it('should set edit geofence details correctly', () => {
+  // Mock the selectedGeofence data
+  component.selectedGeofence = {
+    geofenceBaseConfig: {
+      geofenceName: 'Test Geofence',
+      geofenceDesc: 'Test Description',
+      location: 'Test Location',
+      shape: { geofenceShapeName: 'CIRCLE' },
+      violation: { violationTypeName: 'Test Violation' },
+      alert: { alertTypeName: 'Test Alert' },
+      startDate: '2024-08-01 00:00:00',
+      endDate: '2024-08-02 00:00:00',
+      zoomLevel: 10
+    },
+    geofenceShapeJson: {
+      geometry: {
+        coordinates: [[10, 20]]
+      }
+    }
+  };
+  component.shapeOptions = [
+    { key: 'CIRCLE', value: 'CIRCLE' },
+    { key: 'RECTANGLE', value: 'RECTANGLE' }
+  ];
+  component.violationTypeOptions = [
+    { key: 'Test Violation', value: 'Test Violation' }
+  ];
+  component.alertTypeOptions = [
+    // { key: 'Test Alert', value: 'Test Alert' }
+  ];
+
+  // Call the method
+  component.setEditGeofenceDetails();
+  fixture.detectChanges();
+
+  // Check form group controls
+  expect(component.firstFormGroup.controls['geoFenceName'].value).toBe('Test Geofence');
+  expect(component.firstFormGroup.controls['geoFenceDescription'].value).toBe('Test Description');
+  expect(component.secondFormGroup.controls['location'].value).toBe('Test Location');
+  expect(component.firstFormGroup.get('geoFenceName').disabled).toBeTruthy();
+
+  // Check date values
+  expect(component.fromDate).toEqual(moment('2024-08-01 00:00:00', 'YYYY-MM-DD HH:mm:ss'));
+  expect(component.toDate).toEqual(moment('2024-08-02 00:00:00', 'YYYY-MM-DD HH:mm:ss'));
+
+  // Check shape option
+  expect(component.selectedShapeOption).toBe('CIRCLE');
+
+  // Check violation and alert options
+  expect(component.selectedViolationTypeOption).toBe('Test Violation');
+  expect(component.selectedAlertTypeOption).toBe('Test Alert');
+
+  // Check map shape JSON and zoom level
+  expect(component.mapShapeJSON).toEqual({
+    geometry: {
+      coordinates: [[10, 20]]
+    }
+  });
+  expect(component.mapZoom).toBe(10);
+});
+
+it('should handle undefined endDate correctly', () => {
+  // Mock the selectedGeofence data with undefined endDate
+  component.selectedGeofence = {
+    geofenceBaseConfig: {
+      geofenceName: 'Test Geofence',
+      geofenceDesc: 'Test Description',
+      location: 'Test Location',
+      shape: { geofenceShapeName: 'RECTANGLE' },
+      violation: { violationTypeName: 'Test Violation' },
+      alert: { alertTypeName: 'Test Alert' },
+      startDate: '2024-08-01 00:00:00',
+      endDate: undefined,
+      zoomLevel: 5
+    },
+    geofenceShapeJson: {
+      geometry: {
+        coordinates: [[15, 25]]
+      }
+    }
+  };
+  component.shapeOptions = [
+    { key: 'CIRCLE', value: 'CIRCLE' },
+    { key: 'RECTANGLE', value: 'RECTANGLE' }
+  ];
+  component.violationTypeOptions = [
+    { key: 'Test Violation', value: 'Test Violation' }
+  ];
+  component.alertTypeOptions = [
+  ];
+
+  // Call the method
+  component.setEditGeofenceDetails();
+  fixture.detectChanges();
+
+  // Check date values
+  expect(component.fromDate).toEqual(moment('2024-08-01 00:00:00', 'YYYY-MM-DD HH:mm:ss'));
+  expect(component.toDate).toBeUndefined();
+});
+
+
+
+it('should add or remove device based on selection state', () => {
+  
+  const device1 = { deviceId: 'DeviceID001', name: 'Device 1' };
+  const device2 = { deviceId: 'DeviceID002', name: 'Device 2' };
+
+  // Initially, no devices are selected
+  component.selectedDevices = [];
+
+  
+  component.onSelectDevice(device1);
+
+  
+  expect(component.selectedDevices).toContain(device1);
+
+  
+  component.onSelectDevice(device1);
+
+  
+  expect(component.selectedDevices).not.toContain(device1);
+
+  
+  component.onSelectDevice(device2);
+
+  
+  expect(component.selectedDevices).toContain(device2);
+});
+
+
+it("should add or remove vehicle based on selection state", () => {
+  const vehicle1 = { vin: "VIN001", name: "Vehicle 1" };
+  const vehicle2 = { vin: "VIN002", name: "Vehicle 2" };
+
+  component.selectedVehicles = [];
+  component.onSelectVehicle(vehicle1);
+  expect(component.selectedVehicles).toContain(vehicle1);
+
+  component.onSelectVehicle(vehicle1);
+
+  expect(component.selectedVehicles).not.toContain(vehicle1);
+  component.onSelectVehicle(vehicle2);
+
+  expect(component.selectedVehicles).toContain(vehicle2);
+});
+
+it('should update CURR_PAGE when afterPageSelected is called', () => {
+  // Arrange
+  const page = 3; // Example page number
+  component.CURR_PAGE = 1; // Set initial value
+
+  // Act
+  component.afterPageSelected(page);
+
+  // Assert
+  expect(component.CURR_PAGE).toBe(page);
+});
+
+
+it('should update selectedDevices and selectedDevicesView when ss is called', () => {
+  // Arrange
+  const devices = [
+    { deviceId: 'DeviceID001', name: 'Device 1' },
+    { deviceId: 'DeviceID002', name: 'Device 2' }
+  ];
+  
+  // Act
+  component.ss(devices);
+
+  // Assert
+  expect(component.selectedDevices).toEqual(devices);
+  expect(component.selectedDevicesView).toEqual(devices);
+});
+
+
+it('should update selectedVehicles and selectedVehicleView when setSelectedVehicles is called', () => {
+  // Arrange
+  const vehicles = [
+    { vehicleId: 'VehicleID001', model: 'Model 1' },
+    { vehicleId: 'VehicleID002', model: 'Model 2' }
+  ];
+
+  // Act
+  component.setSelectedVehicles(vehicles);
+
+  // Assert
+  expect(component.selectedVehicles).toEqual(vehicles);
+  expect(component.selectedVehicleView).toEqual(vehicles);
+});
+
+
+
+
+
+// describe('GeofenceCreateComponent - afterSelectingSortParams', () => {
+//   it('should update sortType based on event.key and toggle sorting direction if necessary', () => {
+//     const initialSortType = [];
+
+//     component.sortType = [...initialSortType];
+
+//     const sortParams = [
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS', expected: ['operational_status:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FAULT_STATUS', expected: ['fault_status:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING', expected: ['title:asc'] },
+//       { key: 'Sort by DescendingDEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING', expected: ['title:desc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_AGENCY_NAME', expected: ['agency_name:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATOR_NAME', expected: ['operator_name:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_FACILITY_NAME', expected: ['facility_name:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_BUS_ID', expected: ['vehicle_id:asc'] },
+//       { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DEVICE_POSITION', expected: ['position:asc'] },
+//       { key: 'Sort by Station Name', expected: ['station_name:asc'] },
+//       { key: 'Sort by Substation Name', expected: ['sub_station_name:asc'] },
+//       { key: 'Sort by Station Device Position', expected: ['position_name:asc'] },
+//       { key: 'Sort by Gate Array', expected: ['array_name:asc'] }
+//     ];
+
+//     sortParams.forEach(param => {
+//       component.sortType = [...initialSortType];
+//       component.afterSelectingSortParams({ key: param.key });
+//       fixture.detectChanges();
+//       expect(component.sortType).toEqual(param.expected);
+
+//       // Check if sorting direction is toggled if the same key is selected again
+//       if (param.expected[0].includes(':asc')) {
+//         component.afterSelectingSortParams({ key: param.key });
+//         fixture.detectChanges();
+//         expect(component.sortType[0]).toBe(param.expected[0].replace(':asc', ':desc'));
+//       }
+//     });
+
+//     // Check if clearAllSelectedDevices and getDeviceList are called
+//     spyOn(component, 'clearAllSelectedDevices').and.callThrough();
+//     spyOn(component, 'getDeviceList').and.callThrough();
+//     component.afterSelectingSortParams({ key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_OPERATIONAL_STATUS' });
+//     expect(component.clearAllSelectedDevices).toHaveBeenCalled();
+//     expect(component.getDeviceList).toHaveBeenCalled();
+//   });
+// });
+
+
+describe('GeofenceCreateComponent - afterColSelect', () => {
+  it('should update deviceCols based on event input', () => {
+    const event = 'col1,col2,col3';
+
+    component.afterColSelect(event);
+    fixture.detectChanges();
+
+    expect(component.deviceCols).toEqual(['col1', 'col2', 'col3']);
+  });
+});
+
 
 });

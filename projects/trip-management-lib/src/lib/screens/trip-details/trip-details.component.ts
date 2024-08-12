@@ -14,6 +14,10 @@ declare let FullscreenControl;
   styleUrls: ['./trip-details.component.scss']
 })
 export class TripDetailsComponent implements OnInit {
+  component: {};
+  public getIntercomService(): IntercomService {
+    return this.intercom;
+  }
   rows = [];
   routeArr = [];
   trackingSessionId: any;
@@ -84,10 +88,10 @@ export class TripDetailsComponent implements OnInit {
     }, 500);
 
     this.tripSessionControllerService.getAllTrackingSessionsUsingGET().subscribe((resp: any) => {
-      console.log("response", resp);
+      // console.log("response", resp);
 
       // this.selectedTrip = resp[0]
-      console.log("respon", this.selectedTrip);
+      // console.log("respon", this.selectedTrip);
 
       this.intercom.setPersist('selectedVehicle1', this.selectedTrip)
       this.listOptions = {
@@ -581,18 +585,4 @@ export class TripDetailsComponent implements OnInit {
     }]
     console.log('!!!!!!!!!!!!!!!', this.fSpeedArr)
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

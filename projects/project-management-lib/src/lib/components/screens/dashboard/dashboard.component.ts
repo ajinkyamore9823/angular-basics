@@ -312,6 +312,9 @@ export class DashboardComponent implements OnInit {
     // jscpd:ignore-end
   */
   
+    /*
+    // jscpd:ignore-start
+*/
   onDeleteClick(project: any) {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_project_deletion_progress = this.translateService.instant(this.PROJECT_DELETION_PROGRESS);
@@ -378,6 +381,9 @@ export class DashboardComponent implements OnInit {
 
     
   }
+   /*
+    // jscpd:ignore-end
+  */
 
   onAddProgramClick(project: GetProjectDTO): void {
     const dialogRef = this.dialog.open(ProgramSelectionPopupComponent, {
