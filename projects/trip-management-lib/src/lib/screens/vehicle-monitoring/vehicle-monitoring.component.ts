@@ -324,34 +324,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
 
-  // public getVehicles(vin, customerId, fleetId?: string) {
-  //   this.vehicleResourceService.getVehicleUsingGET(undefined, customerId, fleetId ? parseInt(fleetId) : undefined).subscribe((resp: any) => {
-  //     let vehicle = resp.filter(item => item.vin === vin)
-  //     this.selectedVehicle = vehicle && vehicle.length ? vehicle[0] : resp[0]
-  //     this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-  //     // this.vehicleList = resp;
-  //     // console.log('vehicles', this.vehicleList);
-  //     // this.listOptions = {
-  //     //   ...this.listOptions,
-  //     //   list: resp
-  //     // }
-  //     // setTimeout(() => {
-  //     //   this.SearchTextVin = vin;
-  //     // }, 1000);
-
-  //     this.subscribeToVehicleLocation()
-
-  //     setTimeout(() => {
-  //       this.loadVehicleLocationMap();
-  //     }, 3000);
-  //   });
-  // }
-  
-  // vehicleChange(){
-  //   const vin = this.intercom.getPersist('selectedVIN');
-  //   this.getVehicles(vin, this.selectedCustomerId);
-  // }
-
   getFilterVehicles(){
     this.vehicleResourceService.getAllVehicleDetailsUsingGET(
       this.selectedCustomerId,
@@ -711,8 +683,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
             this.loadVehicleLocationMap();
         }
         
-        //   this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-        //   this.PAGES = this.paginatedContent.length;
         this.getTripSessions();
 
         this.subscribeToVehicleLocation();
@@ -768,13 +738,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.filteredComponents = resp.componentDetailsDTO;
     });
   }
-
-  // getDistance() {
-  //   return '-';
-  // }
-  // getAvgSpeed() {
-  //   return '-'
-  // }
 
   getToFromDates(timeSpan) {
 
@@ -1796,7 +1759,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onApplyClick() {
-    // console.log( "filters values ",this.selectedVehicleType , this.selectedFuelType , this.selectedVehicleBrands);
     this.getFilterVehicles();
     this.showFilter = !this.showFilter;
   }
@@ -1857,8 +1819,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           searchVin: this.SearchTextVin
         }
       });      
-    } else {
-      console.error('Vehicle ID not found!');
     }
   }
 
