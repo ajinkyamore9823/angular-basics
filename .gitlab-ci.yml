@@ -1,7 +1,8 @@
 stages:
   - install
   - build-libs
-  - build
+  - build-az-dev
+  - build-aws-dev
   - test
   # - TEST
   # - KATAPULT
@@ -75,7 +76,7 @@ BUILD-AZ-DEV:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
-    - export NODE_OPTIONS="--max-old-space-size=4096"
+    - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:az-dev
   artifacts:
     paths:
@@ -93,7 +94,7 @@ BUILD-AWS-DEV:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
-    - export NODE_OPTIONS="--max-old-space-size=4096"
+    - export NODE_OPTIONS=--max-old-space-size=8192
     - npm run build:aws-dev
   artifacts:
     paths:
