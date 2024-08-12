@@ -27,6 +27,10 @@ import { VehicleView } from '../model/vehicleView';
 
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { PageOfVehicleFaultStatus } from '../model/pageOfVehicleFaultStatus';
+import { VehicleFilterResponseDTO } from '../model/vehicleFilterResponseDTO';
+import { VehicleComponentStatusDTO } from '../model/vehicleComponentStatusDTO';
+import { Resource } from '../model/resource';
 
 
 @Injectable()
@@ -1086,6 +1090,281 @@ export class VehicleResourceService {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get All Vehicles
+     * 
+     * @param customerId customerId
+     * @param brandNames brandNames
+     * @param fleetId fleetId
+     * @param fuelTypeName fuelTypeName
+     * @param page Page number of the requested page
+     * @param search search
+     * @param size Size of a page
+     * @param sort Sorting criteria in the format: property(,asc|desc). Default sort order is ascending. Multiple sort criteria are supported.
+     * @param vehicleType vehicleType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllVehicleDetailsUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, page?: number, search?: string, size?: number, sort?: Array<string>, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<PageOfVehicleFaultStatus>;
+    public getAllVehicleDetailsUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, page?: number, search?: string, size?: number, sort?: Array<string>, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfVehicleFaultStatus>>;
+    public getAllVehicleDetailsUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, page?: number, search?: string, size?: number, sort?: Array<string>, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfVehicleFaultStatus>>;
+    public getAllVehicleDetailsUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, page?: number, search?: string, size?: number, sort?: Array<string>, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getAllVehicleDetailsUsingGET.');
+        }
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (brandNames) {
+            brandNames.forEach((element) => {
+                queryParameters = queryParameters.append('brandNames', <any>element);
+            })
+        }
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (fleetId !== undefined && fleetId !== null) {
+            queryParameters = queryParameters.set('fleetId', <any>fleetId);
+        }
+        if (fuelTypeName !== undefined && fuelTypeName !== null) {
+            queryParameters = queryParameters.set('fuelTypeName', <any>fuelTypeName);
+        }
+        if (page !== undefined && page !== null) {
+            queryParameters = queryParameters.set('page', <any>page);
+        }
+        if (search !== undefined && search !== null) {
+            queryParameters = queryParameters.set('search', <any>search);
+        }
+        if (size !== undefined && size !== null) {
+            queryParameters = queryParameters.set('size', <any>size);
+        }
+        if (sort) {
+            sort.forEach((element) => {
+                queryParameters = queryParameters.append('sort', <any>element);
+            })
+        }
+        if (vehicleType !== undefined && vehicleType !== null) {
+            queryParameters = queryParameters.set('vehicleType', <any>vehicleType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PageOfVehicleFaultStatus>(`${this.basePath}/api/v1/vehicle/getAllVehicles`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get dropdown data for vehicles
+     * Fetches and returns lists of vehicle types, fuel types, and manufacturers based on the given filters. Useful for populating dropdown menus in the UI.
+     * @param customerId customerId
+     * @param brands brands
+     * @param fuelType fuelType
+     * @param vehicleType vehicleType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getFilteredDropdownDataUsingGET(customerId: number, brands?: string, fuelType?: string, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleFilterResponseDTO>;
+    public getFilteredDropdownDataUsingGET(customerId: number, brands?: string, fuelType?: string, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleFilterResponseDTO>>;
+    public getFilteredDropdownDataUsingGET(customerId: number, brands?: string, fuelType?: string, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleFilterResponseDTO>>;
+    public getFilteredDropdownDataUsingGET(customerId: number, brands?: string, fuelType?: string, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getFilteredDropdownDataUsingGET.');
+        }
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (brands !== undefined && brands !== null) {
+            queryParameters = queryParameters.set('brands', <any>brands);
+        }
+        if (fuelType !== undefined && fuelType !== null) {
+            queryParameters = queryParameters.set('fuelType', <any>fuelType);
+        }
+        if (vehicleType !== undefined && vehicleType !== null) {
+            queryParameters = queryParameters.set('vehicleType', <any>vehicleType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<VehicleFilterResponseDTO>(`${this.basePath}/api/v1/vehicle/filter-dropdown/${encodeURIComponent(String(customerId))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Fetch vehicle components by vehicle ID
+     * Retrieve a list of vehicle components for a given vehicle ID and customer ID with optional sorting (default is SORT_RUL_LOW_TO_HIGH) and filtering parameters.
+     * @param customerId customerId
+     * @param vehicleId vehicleId
+     * @param limit limit
+     * @param sortType sortType
+     * @param statusFilter statusFilter
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleComponentStatusDTO>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+        }
+
+        if (vehicleId === null || vehicleId === undefined) {
+            throw new Error('Required parameter vehicleId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (limit !== undefined && limit !== null) {
+            queryParameters = queryParameters.set('limit', <any>limit);
+        }
+        if (sortType !== undefined && sortType !== null) {
+            queryParameters = queryParameters.set('sortType', <any>sortType);
+        }
+        if (statusFilter !== undefined && statusFilter !== null) {
+            queryParameters = queryParameters.set('statusFilter', <any>statusFilter);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<VehicleComponentStatusDTO>(`${this.basePath}/api/v1/vehicle/${encodeURIComponent(String(vehicleId))}/components`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * vehicle components as an Excel file
+     * Generates an Excel file with vehicle components data. If vehicleId is provided along with other parameters, the results will be filtered for the specified vehicleId. If vehicleId is not provided, the results will be filtered according to the provided parameters.
+     * @param customerId customerId
+     * @param brandNames brandNames
+     * @param fleetId fleetId
+     * @param fuelTypeName fuelTypeName
+     * @param search search
+     * @param vehicleId vehicleId
+     * @param vehicleType vehicleType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+    */
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<Resource>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+        if (customerId === null || customerId === undefined) {
+            throw new Error('Required parameter customerId was null or undefined when calling downloadVehicleComponentsInExcelUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (brandNames) {
+            brandNames.forEach((element) => {
+                queryParameters = queryParameters.append('brandNames', <any>element);
+            })
+        }
+        if (customerId !== undefined && customerId !== null) {
+            queryParameters = queryParameters.set('customerId', <any>customerId);
+        }
+        if (fleetId !== undefined && fleetId !== null) {
+            queryParameters = queryParameters.set('fleetId', <any>fleetId);
+        }
+        if (fuelTypeName !== undefined && fuelTypeName !== null) {
+            queryParameters = queryParameters.set('fuelTypeName', <any>fuelTypeName);
+        }
+        if (search !== undefined && search !== null) {
+            queryParameters = queryParameters.set('search', <any>search);
+        }
+        if (vehicleId !== undefined && vehicleId !== null) {
+            queryParameters = queryParameters.set('vehicleId', <any>vehicleId);
+        }
+        if (vehicleType !== undefined && vehicleType !== null) {
+            queryParameters = queryParameters.set('vehicleType', <any>vehicleType);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Resource>(`${this.basePath}/api/v1/vehicle/components/download/excel`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                responseType: 'blob' as 'json',
                 reportProgress: reportProgress
             }
         );

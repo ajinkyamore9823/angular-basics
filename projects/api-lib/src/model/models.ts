@@ -474,4 +474,6 @@ export * from './binaryFileVersionDTO'
 export * from './pageOfIRoleDetails'
 export * from './iRoleDetails'
 export * from './requestBodyToCreateDocument';
-export * from './emulatorCreateDTO'
+export * from './emulatorCreateDTO';
+export * from './vehicleComponentDetailsDTO';
+export * from './vehicleComponentStatusDTO';
