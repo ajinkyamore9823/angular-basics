@@ -1,35 +1,707 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core/testing';
 import { TripPlanningComponent } from './trip-planning.component';
-import { MatDialogModule } from '@angular/material/dialog';
-import { ErrorHandlingService, IntercomService, PaginationComponent, SnackBarService, TOASTER_TYPES } from "common-lib";
+import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { ErrorHandlingService, IntercomService, SnackBarService, TOASTER_TYPES } from "common-lib";
 import { RouterTestingModule } from '@angular/router/testing';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
-import { HttpClientModule } from '@angular/common/http';
+import { FilterVehiclesResourceService, PlanTripControllerService, DriverScoreControllerService } from 'api-lib';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { of, throwError } from 'rxjs';
+import { Router } from '@angular/router';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatStepper } from '@angular/material/stepper';
+import { HttpResponse } from '@angular/common/http';
+
 
 describe('TripPlanningComponent', () => {
   let component: TripPlanningComponent;
   let fixture: ComponentFixture<TripPlanningComponent>;
+  let intercomService: IntercomService;
+  let filterVehiclesResourceService: FilterVehiclesResourceService;
+  let planTripControllerService: PlanTripControllerService;
+  let driverScoreControllerService: DriverScoreControllerService;
+  let router: Router;
+  let routerSpy: jasmine.SpyObj<Router>;
+  let stepperSpy: jasmine.SpyObj<MatStepper>;
+  let dialog: MatDialog;
+  let dialogSpy: jasmine.SpyObj<MatDialog>;
+  let translateService: TranslateService;
+  let mockStepper: jasmine.SpyObj<MatStepper>;
 
   beforeEach(async () => {
+    dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+    mockStepper = jasmine.createSpyObj('MatStepper', ['next', 'previous']);
+    routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
+    stepperSpy = jasmine.createSpyObj('MatStepper', ['previous', 'next']);
+
     await TestBed.configureTestingModule({
-      declarations: [ TripPlanningComponent],
-      imports: [ MatDialogModule ,RouterTestingModule,ReactiveFormsModule,MatSnackBarModule,HttpClientModule],
+      declarations: [TripPlanningComponent],
+      imports: [
+        MatDialogModule,
+        RouterTestingModule,
+        ReactiveFormsModule,
+        FormsModule,
+        MatSnackBarModule,
+        HttpClientTestingModule,
+        TranslateModule.forRoot(),
+        BrowserAnimationsModule,
+      ],
       providers: [
-        IntercomService,ErrorHandlingService, SnackBarService,FilterVehiclesResourceService,PlanTripControllerService
-      ]
-    })
-    .compileComponents();
+        IntercomService,
+        ErrorHandlingService,
+        SnackBarService,
+        FilterVehiclesResourceService,
+        PlanTripControllerService,
+        DriverScoreControllerService,
+        TranslateService,
+        { provide: MatDialog, useValue: dialogSpy },
+        { provide: MatStepper, useValue: mockStepper },
+        
+      ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    }).compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TripPlanningComponent);
     component = fixture.componentInstance;
+    intercomService = TestBed.inject(IntercomService);
+    filterVehiclesResourceService = TestBed.inject(FilterVehiclesResourceService);
+    planTripControllerService = TestBed.inject(PlanTripControllerService);
+    driverScoreControllerService = TestBed.inject(DriverScoreControllerService);
+    router = TestBed.inject(Router);
+    dialog = TestBed.inject(MatDialog);
+    translateService = TestBed.inject(TranslateService);
+    component['myStepper'] = {
+      previous: jasmine.createSpy('previous'),
+      next: jasmine.createSpy('next'),
+      selectedIndex: 0
+    } as any;
+
     fixture.detectChanges();
   });
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should initialize the component', () => {
+    spyOn(intercomService, 'setSelectedModule');
+    spyOn(component, 'createForm');
+    component.ngOnInit();
+    expect(intercomService.setSelectedModule).toHaveBeenCalledWith('trip-mgmt');
+    expect(component.createForm).toHaveBeenCalled();
+  });
+
+  it('should create the form', () => {
+    component.createForm();
+    expect(component.vehicleForm).toBeDefined();
+    expect(component.secondForm).toBeDefined();
+  });
+
+  it('should handle date selection', () => {
+    const date = new Date();
+    spyOn(intercomService, 'showToaster');
+    component.afterDateSelected(date);
+    expect(component.fromDate).toEqual(date);
+    expect(intercomService.showToaster).not.toHaveBeenCalled();
+  });
+
+  it('should handle invalid date selection', () => {
+    const pastDate = new Date(2000, 0, 1);
+    spyOn(intercomService, 'showToaster');
+    spyOn(translateService, 'instant').and.returnValue('Invalid Date');
+    component.fromDateTimeEl = { clearDateTime: jasmine.createSpy('clearDateTime') };
+    component.afterDateSelected(pastDate);
+    expect(component.fromDate).toBeNull();
+    expect(intercomService.showToaster).toHaveBeenCalled();
+    expect(component.fromDateTimeEl.clearDateTime).toHaveBeenCalled();
+  });
+
+  it('should validate dates', () => {
+    const currentDate = new Date();
+    const futureDate = new Date(currentDate.getTime() + 86400000); // 1 day in the future
+    component.fromDate = currentDate;
+    component.tripEndDate = futureDate;
+    expect(component.isDatesValid()).toBe(true);
+  });
+  it('should show error for invalid dates', () => {
+    component.fromDate = new Date(2000, 0, 1);
+    component.tripEndDate = new Date(2000, 0, 1);
+    spyOn(intercomService, 'showToaster');
+    expect(component.isDatesValid()).toBe(false);
+    expect(intercomService.showToaster).toHaveBeenCalled();
+  });
+
+  it('should handle cancel click', () => {
+    spyOn(router, 'navigateByUrl');
+    component.onCancelClick();
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+  });
+
+  it('should handle error on submit click', fakeAsync(() => {
+    const errorResponse = {
+      error: {
+        title: 'PLAN_TRIP_ALREADY_EXIST',
+        detail: 'Trip already exists',
+      },
+    };
+    spyOn(planTripControllerService, 'createTripUsingPOST').and.returnValue(throwError(errorResponse));
+    spyOn(intercomService, 'showToaster');
+
+    component.selectedPickupData = { position: { lat: 0, lon: 0 }, name: 'Start' };
+    component.selectedDropData = { position: { lat: 1, lon: 1 }, name: 'End' };
+    component.fromDate = new Date(2023, 5, 1);
+    component.tripEndDate = new Date(2023, 5, 2);
+    component.vehicleForm.patchValue({
+      tripName: 'Test Trip',
+      journeyType: 'oneway',
+    });
+
+    component.onSubmitClick();
+    tick();
+
+    expect(planTripControllerService.createTripUsingPOST).toHaveBeenCalled();
+    expect(intercomService.showToaster).toHaveBeenCalled();
+  }));
+
+  it('should handle row checkbox click', () => {
+    const mockItem = { vin: '123', driverId: '456', make: 'Toyota', model: 'Corolla', registrationNumber: 'ABC123', driverName: 'John Doe' };
+    component.onRowCheckboxClick(mockItem);
+    expect(component.selectedVinsAndDriver.length).toBe(1);
+    expect(component.selectedVins).toContain('123');
+    expect(component.selectedDrivers).toContain('456');
+  });
+
+  it('should get VIN list', fakeAsync(() => {
+    const mockResponse = {
+      content: [{ vin: '123', make: 'Toyota', model: 'Corolla' }],
+      totalPages: 1,
+      totalElements: 1,
+    };
+    spyOn(filterVehiclesResourceService, 'getFilteredVehiclesListUsingPOST').and.returnValue(of(mockResponse as any));
+
+    component.getVinList();
+    tick();
+
+    expect(filterVehiclesResourceService.getFilteredVehiclesListUsingPOST).toHaveBeenCalled();
+    expect(component.rows).toEqual(mockResponse.content);
+    expect(component.PAGES).toBe(1);
+    expect(component.totalDataSize).toBe(1);
+    expect(component.isFindBtnClick).toBe(true);
+  }));
+
+  it('should get driver list', fakeAsync(() => {
+    const mockDrivers = [{ driverId: '1', driverName: 'John Doe' }];
+    spyOn(driverScoreControllerService, 'getDriverDetailsUsingGET').and.returnValue(of(mockDrivers as any));
+
+    component.getDriverList();
+    tick();
+
+    expect(driverScoreControllerService.getDriverDetailsUsingGET).toHaveBeenCalled();
+    expect(component.driverList).toEqual(mockDrivers);
+    expect(component.driverListOriginal).toEqual(mockDrivers);
+  }));
+
+  it('should filter drivers', () => {
+    component.driverListOriginal = [
+      { driverName: 'John Doe' },
+      { driverName: 'Jane Smith' },
+    ];
+    component.filterDriver('John');
+    expect(component.driverList.length).toBe(1);
+    expect(component.driverList[0].driverName).toBe('John Doe');
+  });
+
+  it('should swap locations', () => {
+    component.selectedPickupData = { name: 'Start', position: { lat: 0, lon: 0 } };
+    component.selectedDropData = { name: 'End', position: { lat: 1, lon: 1 } };
+    component.swapLocation();
+    expect(component.selectedPickupData.name).toBe('End');
+    expect(component.selectedDropData.name).toBe('Start');
+  });
+
+  it('should clear input field', () => {
+    component.vehicleForm.patchValue({ pickUpName: 'Start', dropName: 'End' });
+    component.selectedPickupData = { name: 'Start' };
+    component.selectedDropData = { name: 'End' };
+
+    component.clearInputField('pickUpName');
+    expect(component.vehicleForm.get('pickUpName').value).toBeNull();
+    expect(component.selectedPickupData).toBeNull();
+
+    component.clearInputField('dropName');
+    expect(component.vehicleForm.get('dropName').value).toBeNull();
+    expect(component.selectedDropData).toBeNull();
+  });
+
+  it('should apply filters and update the VIN list', fakeAsync(() => {
+    const mockFilterResponse = {
+      content: [{ vin: '123', make: 'Toyota', model: 'Corolla' }],
+      totalPages: 1,
+      totalElements: 1,
+    };
+    
+    const httpResponse = new HttpResponse({
+      body: mockFilterResponse,
+      status: 200,
+      statusText: 'OK'
+    });
+
+    const getFilteredVehiclesListSpy = spyOn(filterVehiclesResourceService, 'getFilteredVehiclesListUsingPOST').and.returnValue(of(httpResponse));
+    
+    // Spy on getVinList to see if it's being called
+    const getVinListSpy = spyOn(component, 'getVinList').and.callThrough();
+
+    component.selectedFilters = [{ filterName: 'vehicle_type', vehicle_type: ['Car'] }];
+    component.selectedCustomerId = 1;
+
+    console.log('Before onApplyFilterClick');
+    component.onApplyFilterClick();
+    console.log('After onApplyFilterClick');
+
+    
+    tick();
+
+    console.log('getVinList called:', getVinListSpy.calls.count());
+    console.log('getFilteredVehiclesListUsingPOST called:', getFilteredVehiclesListSpy.calls.count());
+
+    expect(getFilteredVehiclesListSpy).toHaveBeenCalled();
+    
+    
+    if (!getFilteredVehiclesListSpy.calls.any()) {
+      console.log('getFilteredVehiclesListUsingPOST was not called. Current component state:');
+      console.log('selectedFilters:', component.selectedFilters);
+      console.log('selectedCustomerId:', component.selectedCustomerId);
+      console.log('CURR_PAGE:', component.CURR_PAGE);
+      console.log('selectedPageSize:', component.selectedPageSize);
+    }
+  }));
+
+  
+  it('should add a stop to the trip', () => {
+    expect(component.stopsArr.length).toBe(0);
+    component.onAddStopsBtnClick();
+    expect(component.stopsArr.length).toBe(1);
+    expect(component.stopsArr[0]).toEqual({
+      position: {},
+      name: '',
+      options: [],
+    });
+  });
+
+ 
+  it('should select a driver for a vehicle', () => {
+    const mockVehicle = { vin: '123', driverId: '', driverName: '' };
+    const mockDriver = { driverId: 'D001', driverName: 'John Doe' };
+    component.selectedVinsAndDriver = [mockVehicle];
+    
+    spyOn(intercomService, 'showToaster');
+    
+    component.onDriverSelect({ value: mockDriver }, mockVehicle);
+
+    expect(component.selectedVinsAndDriver[0].driverId).toBe('D001');
+    expect(component.selectedVinsAndDriver[0].driverName).toBe('John Doe');
+    expect(intercomService.showToaster).not.toHaveBeenCalled();
+  });
+  it('should handle stop selection correctly', () => {
+    const mockItem = { name: 'Stop 1', position: { lat: 0, lon: 0 } };
+    spyOn(intercomService, 'showToaster');
+    spyOn(component, 'loadAllGeofenceMap');
+
+    // Test adding a new stop
+    component.onStopSelect(mockItem, 0);
+    expect(component.stopsArr[0]).toEqual(mockItem);
+    expect(intercomService.showToaster).not.toHaveBeenCalled();
+
+    // Test adding a duplicate stop
+    component.onStopSelect(mockItem, 1);
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      jasmine.any(String),
+      jasmine.any(String),
+      TOASTER_TYPES.ERROR
+    );
+
+    // Test with isMapView true
+    component.isMapView = true;
+    component.onStopSelect({ name: 'Stop 2', position: { lat: 1, lon: 1 } }, 1);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  });
+
+  it('should handle pickup selection correctly', () => {
+    const mockItem = { name: 'Pickup', position: { lat: 0, lon: 0 } };
+    spyOn(component, 'loadAllGeofenceMap');
+    spyOn(component, 'showErrorDialogOnSameLocation');
+
+    component.vehicleForm.patchValue({ dropName: 'Different Location' });
+    component.onPickUpSelect(mockItem);
+
+    expect(component.selectedPickupData).toEqual(mockItem);
+    expect(component.vehicleForm.get('pickUpName').value).toBe(mockItem.name);
+    expect(component.vehicleForm.get('returnDropName').value).toBe(mockItem.name);
+    expect(component.mapSearchResultsPickUp).toEqual([]);
+
+    // Test with isMapView true
+    component.isMapView = true;
+    component.onPickUpSelect(mockItem);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+
+    // Test same location scenario
+    component.vehicleForm.patchValue({ dropName: mockItem.name });
+    component.onPickUpSelect(mockItem);
+    expect(component.showErrorDialogOnSameLocation).toHaveBeenCalled();
+  });
+
+  it('should handle drop selection correctly', () => {
+    const mockItem = { name: 'Drop', position: { lat: 1, lon: 1 } };
+    spyOn(component, 'loadAllGeofenceMap');
+    spyOn(component, 'showErrorDialogOnSameLocation');
+
+    component.vehicleForm.patchValue({ pickUpName: 'Different Location' });
+    component.onDropSelect(mockItem);
+
+    expect(component.selectedDropData).toEqual(mockItem);
+    expect(component.vehicleForm.get('dropName').value).toBe(mockItem.name);
+    expect(component.vehicleForm.get('returnPickUpName').value).toBe(mockItem.name);
+    expect(component.mapSearchResultsDrop).toEqual([]);
+
+    // Test with isMapView true
+    component.isMapView = true;
+    component.onDropSelect(mockItem);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+
+    // Test same location scenario
+    component.vehicleForm.patchValue({ pickUpName: mockItem.name });
+    component.onDropSelect(mockItem);
+    expect(component.showErrorDialogOnSameLocation).toHaveBeenCalled();
+  });
+  it('should create filter array correctly', () => {
+    component.filterApiRes = [
+      { filterName: 'type', filterParameters: [] },
+      { filterName: 'brand', filterParameters: [] }
+    ];
+    component.createFilterArr();
+    expect(component.selectedFilters.length).toBe(2);
+    expect(component.selectedFilters[0]).toEqual({ filterName: 'type', type: [] });
+    expect(component.selectedFilters[1]).toEqual({ filterName: 'brand', brand: [] });
+  });
+
+  it('should handle input change correctly', () => {
+    spyOn(component, 'getVinList');
+    component.onInputChange('test');
+    expect(component.searchText).toBe('test');
+    expect(component.getVinList).not.toHaveBeenCalled();
+
+    component.onInputChange('');
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.getVinList).toHaveBeenCalled();
+  });
+
+  it('should manage filters correctly', () => {
+    component.filterApiRes = [
+      { 
+        filterName: 'type', 
+        filterParameters: [
+          { paramName: 'car', isActive: true },
+          { paramName: 'truck', isActive: false }
+        ] 
+      }
+    ];
+    component.selectedFilters = [{ filterName: 'type', type: [] }];
+    component.manageFilter();
+    expect(component.selectedFilters[0].type).toEqual(['car']);
+  });
+
+  it('should toggle calendar visibility correctly', () => {
+    component.showFromCalendar();
+    expect(component.showCal).toBeTruthy();
+    expect(component.showCalForEndDate).toBeFalsy();
+
+    component.showFromCalendarForReturn();
+    expect(component.showCalForEndDate).toBeTruthy();
+    expect(component.showCal).toBeFalsy();
+  });
+
+  it('should handle tab selection', () => {
+    const event = { index: 1 };
+    component.afterTabSelected(event);
+    
+  });
+
+  it('should handle journey type change correctly', () => {
+    component.vehicleForm.patchValue({
+      dropName: 'Drop Location',
+      pickUpName: 'Pickup Location'
+    });
+
+    component.onJourneyTypeChange({ value: component.typeOneWay });
+    expect(component.vehicleForm.get('returnPickUpName').value).toBeNull();
+    expect(component.vehicleForm.get('returnDropName').value).toBeNull();
+
+    component.onJourneyTypeChange({ value: 'roundtrip' });
+    expect(component.vehicleForm.get('returnPickUpName').value).toBe('Drop Location');
+    expect(component.vehicleForm.get('returnDropName').value).toBe('Pickup Location');
+  });
+  it('should handle end date selection correctly', () => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 1);
+    
+    spyOn(translateService, 'instant').and.returnValue('Mock translation');
+    spyOn(intercomService, 'showToaster');
+    component.tripEndDateTime = { clearDateTime: jasmine.createSpy('clearDateTime') };
+
+    component.afterDateSelectedForEnd(futureDate);
+    expect(component.tripEndDate).toEqual(futureDate);
+    expect(intercomService.showToaster).not.toHaveBeenCalled();
+
+    const pastDate = new Date(2000, 0, 1);
+    component.afterDateSelectedForEnd(pastDate);
+    expect(component.tripEndDate).toBeNull();
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'Mock translation',
+      'Mock translation',
+      TOASTER_TYPES.ERROR
+    );
+    expect(component.tripEndDateTime.clearDateTime).toHaveBeenCalled();
+  });
+
+  it('should validate trip details correctly', () => {
+    spyOn(translateService, 'instant').and.returnValue('Mock translation');
+    spyOn(intercomService, 'showToaster');
+    spyOn(component, 'showErrorDialogOnSameLocation');
+    spyOn(component, 'isStopsValid').and.returnValue(true);
+    spyOn(component, 'isDatesValid').and.returnValue(true);
+
+    component.selectedDropData = { position: { lat: 1, lon: 1 } };
+    component.selectedPickupData = { position: { lat: 2, lon: 2 } };
+    component.fromDate = new Date(2023, 5, 1);
+    component.tripEndDate = new Date(2023, 5, 2);
+    component.showErrorForSameLocation = false;
+
+    expect(component.checkValidation()).toBeFalsy();
+
+    component.selectedDropData = null;
+    expect(component.checkValidation()).toBeTruthy();
+    expect(intercomService.showToaster).toHaveBeenCalled();
+
+    component.selectedDropData = { position: { lat: 1, lon: 1 } };
+    component.fromDate = new Date(2023, 5, 2);
+    component.tripEndDate = new Date(2023, 5, 1);
+    expect(component.checkValidation()).toBeTruthy();
+
+    component.fromDate = new Date(2023, 5, 1);
+    component.tripEndDate = new Date(2023, 5, 2);
+    component.showErrorForSameLocation = true;
+    expect(component.checkValidation()).toBeTruthy();
+    expect(component.showErrorDialogOnSameLocation).toHaveBeenCalled();
+  });
+
+  it('should handle find car button click correctly', fakeAsync(() => {
+    spyOn(translateService, 'instant').and.returnValue('Mock translation');
+    spyOn(intercomService, 'showToaster');
+    spyOn(component, 'checkValidation').and.returnValue(false);
+
+    
+    component.fromDate = new Date(2023, 5, 1);
+    component.tripEndDate = new Date(2023, 5, 2);
+    component.vehicleForm.setErrors(null);
+    component.selectedStep = 0;
+    component.breadcrumb = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VEHICLE_BREADCRUMB';
+
+    // Test valid scenario
+    component.onFindCarBtnClick();
+    tick(); 
+
+    console.log('Breadcrumb after click:', component.breadcrumb);
+    console.log('Selected step after click:', component.selectedStep);
+
+    expect(component.breadcrumb).toBe('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VEHICLE_BREADCRUMB');
+    expect(component.selectedStep).toBe(0); 
+
+    // Test same date scenario
+    component.fromDate = new Date(2023, 5, 1);
+    component.tripEndDate = new Date(2023, 5, 1);
+    component.onFindCarBtnClick();
+    tick();
+
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'Mock translation',
+      'Mock translation',
+      TOASTER_TYPES.ERROR
+    );
+
+    // Test invalid form scenario
+    component.vehicleForm.setErrors({ invalid: true });
+    component.onFindCarBtnClick();
+    tick();
+
+    expect(component.vehicleForm.touched).toBeTruthy();
+  }));
+  it('should prevent key events', () => {
+    const event = new KeyboardEvent('keydown', { key: 'Enter' });
+    spyOn(event, 'preventDefault');
+    component.preventKeyEvents(event);
+    expect(event.preventDefault).toHaveBeenCalled();
+  });
+
+  it('should delete a stop', () => {
+    component.stopsArr = [{ name: 'Stop 1' }, { name: 'Stop 2' }];
+    component.isMapView = false;
+    spyOn(component, 'loadAllGeofenceMap');
+    component.deleteStop(0);
+    expect(component.stopsArr.length).toBe(1);
+    expect(component.stopsArr[0].name).toBe('Stop 2');
+    expect(component.loadAllGeofenceMap).not.toHaveBeenCalled();
+
+    component.isMapView = true;
+    component.deleteStop(0);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  });
+
+  it('should empty a stop', () => {
+    component.stopsArr = [{ name: 'Stop 1', position: { lat: 1, lon: 1 }, options: ['option1'] }];
+    component.emptyStop(0);
+    expect(component.stopsArr[0]).toEqual({ position: {}, name: '', options: [] });
+  });
+
+  it('should toggle view', fakeAsync(() => {
+    component.isListView = true;
+    component.toggleView();
+    expect(component.isListView).toBeFalsy();
+    tick(1500);
+    component.toggleView();
+    expect(component.isListView).toBeTruthy();
+  }));
+  it('should close driver selection and reset search', () => {
+    component.driverListOriginal = [{ id: 1, name: 'Driver 1' }, { id: 2, name: 'Driver 2' }];
+    component.driverSearchText = 'Test';
+    
+    component.onCloseDriver();
+    
+    expect(component.driverList).toEqual(component.driverListOriginal);
+    expect(component.driverSearchText).toBe('');
+  });
+
+  it('should filter drivers based on search text', () => {
+    component.driverListOriginal = [
+      { driverName: 'John Doe' },
+      { driverName: 'Jane Smith' },
+      { driverName: 'John Smith' }
+    ];
+    
+    component.filterDriver('john');
+    
+    expect(component.driverList.length).toBe(2);
+    expect(component.driverList[0].driverName).toBe('John Doe');
+    expect(component.driverList[1].driverName).toBe('John Smith');
+  });
+
+  it('should get the correct driver value for a row', () => {
+    component.selectedVinsAndDriver = [{ vin: 'VIN1', driverId: 'D1' }];
+    component.driverListOriginal = [{ driverId: 'D1', name: 'Driver 1' }, { driverId: 'D2', name: 'Driver 2' }];
+    
+    const result = component.getValue({ vin: 'VIN1' });
+    
+    expect(result).toEqual({ driverId: 'D1', name: 'Driver 1' });
+  });
+
+  it('should get the correct driver label for a row', () => {
+    component.selectedVinsAndDriver = [{ vin: 'VIN1', driverId: 'D1' }];
+    component.driverListOriginal = [{ driverId: 'D1', driverName: 'Driver 1' }, { driverId: 'D2', driverName: 'Driver 2' }];
+    
+    const result = component.getLabelForDriver({ vin: 'VIN1' });
+    
+    expect(result).toBe('Driver 1');
+  });
+
+  it('should open map view when stops are valid', () => {
+    spyOn(component, 'isStopsValid').and.returnValue(true);
+    spyOn(component, 'loadAllGeofenceMap');
+    
+    component.openMapView();
+    
+    expect(component.isMapView).toBeTruthy();
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  });
+
+  it('should close map view', () => {
+    component.stopsArrAssign = [{ name: 'Stop 1' }];
+    component.isMapView = true;
+    
+    component.closeMapView();
+    
+    expect(component.stopsArr).toEqual([{ name: 'Stop 1' }]);
+    expect(component.isMapView).toBeFalsy();
+  });
+
+  it('should assign route and load map', () => {
+    spyOn(component, 'loadAllGeofenceMap');
+    component.stopsArr = [{ name: 'Stop 1' }];
+    
+    component.assignRouteClick();
+    
+    expect(component.stopsArrAssign).toEqual([{ name: 'Stop 1' }]);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  });
+
+  it('should update selected filter option', () => {
+    component.onFilterSelection('newFilter');
+    expect(component.selectedFilterOption).toBe('newFilter');
+  });
+
+  it('should swap locations', () => {
+    component.selectedPickupData = { name: 'Pickup', position: { lat: 0, lon: 0 } };
+    component.selectedDropData = { name: 'Drop', position: { lat: 1, lon: 1 } };
+    component.vehicleForm = { controls: { dropName: { setValue: jasmine.createSpy() }, pickUpName: { setValue: jasmine.createSpy() } } } as any;
+    spyOn(component, 'loadAllGeofenceMap');
+    
+    component.swapLocation();
+    
+    expect(component.selectedPickupData.name).toBe('Drop');
+    expect(component.selectedDropData.name).toBe('Pickup');
+    expect(component.vehicleForm.controls.dropName.setValue).toHaveBeenCalledWith('Pickup');
+    expect(component.vehicleForm.controls.pickUpName.setValue).toHaveBeenCalledWith('Drop');
+  });
+
+  it('should handle assign click', fakeAsync(() => {
+    const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of(true), close: null });
+    dialogSpy.open.and.returnValue(dialogRefSpyObj);
+    
+    component.selectedVinsAndDriver = [{ vin: 'VIN1', driverId: 'D1' }];
+    component.onAssignClick();
+    tick();
+    
+    expect(component.assignedVehicles).toEqual([{ vin: 'VIN1', driverId: 'D1' }]);
+    expect(component.assignedVins).toEqual(['VIN1']);
+  }));
+
+  it('should deselect vehicle', () => {
+    component.selectedVinsAndDriver = [{ vin: 'VIN1', driverId: 'D1' }];
+    component.deselectVehicle();
+    
+    expect(component.assignedVehicles).toEqual([{ vin: 'VIN1', driverId: 'D1' }]);
+    expect(component.assignedVins).toEqual(['VIN1']);
+  });
+
+  it('should check if assign button is disabled', () => {
+    component.selectedVins = ['VIN1', 'VIN2'];
+    component.assignedVins = ['VIN1', 'VIN2'];
+    
+    expect(component.isAssignBtnDisabled()).toBeTruthy();
+    
+    component.assignedVins = ['VIN1'];
+    expect(component.isAssignBtnDisabled()).toBeFalsy();
+  });
+
+  it('should return correct row class', () => {
+    component.assignedVins = ['VIN1'];
+    
+    expect(component.getRowClass({ vin: 'VIN1' })).toEqual({ 'assigned-row': true });
+    expect(component.getRowClass({ vin: 'VIN2' })).toEqual({ 'assigned-row': false });
+  });
+  
+
 });
