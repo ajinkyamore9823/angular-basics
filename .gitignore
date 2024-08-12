@@ -57,5 +57,4 @@ yarn.lock
 .scannerwork
 
 #ignore package-lock.json for projects and libraries
-# package-lock.json
 *.zip

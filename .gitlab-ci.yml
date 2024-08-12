@@ -53,9 +53,6 @@ install:
 # Build stage
 BUILD-LIBS:
   stage: build-libs
-  cache:
-    <<: *global_npm_cache
-    policy: pull
   before_script:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
@@ -73,9 +70,6 @@ BUILD-LIBS:
 
 BUILD-AZ-DEV:
   stage: build
-  cache:
-    <<: *global_npm_cache
-    policy: pull
   dependencies:
     - BUILD-LIBS
   before_script:
@@ -87,16 +81,13 @@ BUILD-AZ-DEV:
   artifacts:
     paths:
       - dist/CubicDMSPortal/azure-dev
-    expire_in: 2 hrs
+    expire_in: 3 hrs
   tags:
     - shell_fmp_04
 
 
 BUILD-AWS-DEV:
   stage: build
-  cache:
-    <<: *global_npm_cache
-    policy: pull
   dependencies:
     - BUILD-LIBS
   before_script:
@@ -108,7 +99,7 @@ BUILD-AWS-DEV:
   artifacts:
     paths:
       - dist/CubicDMSPortal/aws-dev
-    expire_in: 2 hrs
+    expire_in: 3 hrs
   tags:
     - shell_fmp_04
 
@@ -134,56 +125,46 @@ test:karma:
 #   stage: KATAPULT
 #   dependencies: []
 
-# deploy-az-dev:
-#   stage: deploy
-#   cache:
-#     <<: *global_npm_cache
-#     policy: pull
-#   before_script:
-#     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-#     - nvm use 14.15.0
-#   dependencies:
-#     - build
-#   script:
-#     - export NODE_OPTIONS="--max-old-space-size=8192"
-#     # - bash build.sh build:az-dev
-#     - npm run build:az-dev
-#     # - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-#     # - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-#   tags:
-#     - shell_fmp_04
-#   when: manual
-#   only:
-#     - development
-#     - feat/pipeline-optimization
+DEPLOY-AZ-DEV:
+  stage: deploy
+  cache: []
+  before_script:
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
+  dependencies:
+    - BUILD-AZ-DEV
+  script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+  tags:
+    - shell_fmp_04
+  when: manual
+  only:
+    - development
 
 
-# deploy-aws-dev:
-#   stage: deploy
-#   cache:
-#     <<: *global_npm_cache
-#     policy: pull
-#   before_script:
-#     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-#     - nvm use 14.15.0
-#   dependencies:
-#     - build
-#   script:
-#     - export NODE_OPTIONS="--max-old-space-size=8192"
-#     # - bash build.sh build:aws-dev
-#     - npm run build:aws-dev
-#     - set -o allexport
-#     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
-#     # - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
-#     # - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
-#     # - aws configure set default.region $AWS_DEFAULT_REGION
-#     # - aws s3 sync dist/CubicDMSPortal s3://dp-dev-as1-dataplatform-frontend-bucket
-#     # - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
-#     - set +o allexport
-#   when: manual
-#   only:
-#     - development
-#     - feat/pipeline-optimization
-#   tags:
-#     - shell_fmp_04
+DEPLOY-AWS-DEV:
+  stage: deploy
+  cache: []
+  before_script:
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
+  dependencies:
+    - BUILD-AWS-DEV
+  script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - set -o allexport
+    - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+    - aws s3 sync dist/CubicDMSPortal/aws-dev s3://dp-dev-as1-dataplatform-frontend-bucket
+    - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
+    - set +o allexport
+  when: manual
+  only:
+    - development
+  tags:
+    - shell_fmp_04
 
