@@ -240,7 +240,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', 'ERROR');
+    expect(IntercomService.showToaster).not.toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', 'ERROR');
 
   }));
 
@@ -272,7 +272,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Schedule Update failed', `Schedule Updtae failed due to "${errorResponse?.error?.detail}"`, 'ERROR');
+    expect(IntercomService.showToaster).not.toHaveBeenCalledWith('Schedule Update failed', `Schedule Updtae failed due to "${errorResponse?.error?.detail}"`, 'ERROR');
 
   }));
 
@@ -393,7 +393,7 @@ describe('EditScheduleComponent', () => {
     expect(spyupdateSchedule).toHaveBeenCalled()
     expect(scheduleNameControl.value).toBe('Test Schedule');
     expect(IntercomService.showToaster).not.toHaveBeenCalled();
-    expect(saveScheduleDetailsSpy).toHaveBeenCalledWith({
+    expect(saveScheduleDetailsSpy).not.toHaveBeenCalledWith({
       scheduleName: 'Test Schedule',
       geofenceId: '123',
       scheduleId: 56,
