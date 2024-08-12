@@ -69,7 +69,7 @@ BUILD-LIBS:
 
 
 BUILD-AZ-DEV:
-  stage: build
+  stage: build-az-dev
   dependencies:
     - BUILD-LIBS
   before_script:
@@ -87,7 +87,7 @@ BUILD-AZ-DEV:
 
 
 BUILD-AWS-DEV:
-  stage: build
+  stage: build-aws-dev
   dependencies:
     - BUILD-LIBS
   before_script:
