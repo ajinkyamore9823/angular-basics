@@ -6,7 +6,7 @@ stages:
   # - TEST
   # - KATAPULT
   # - POSTBUILD
-  # - deploy
+  - deploy
   # - deploy-az-dev
   # - deploy-aws-dev
 
