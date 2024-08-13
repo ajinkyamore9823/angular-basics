@@ -83,7 +83,7 @@
                 <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
                   <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
-                    panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple>
+                    panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple (closed)="onCloseVehicleBrand()">
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
                     </mat-option>
