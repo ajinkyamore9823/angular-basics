@@ -4,15 +4,15 @@ stages:
   - build-az-dev
   - build-aws-dev
   - test
-  # - TEST
-  # - KATAPULT
-  # - POSTBUILD
+  - TEST
+  - KATAPULT
+  - POSTBUILD
   - deploy
   # - deploy-az-dev
   # - deploy-aws-dev
 
-#Including Katapult Jobs
-# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+Including Katapult Jobs
+include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -46,6 +46,7 @@ install:
       - package-lock.json
     refs:
       - feat/pipeline-optimization
+      - development
   tags:
     - shell_fmp_04
 
@@ -121,9 +122,9 @@ test:karma:
   tags:
     - shell_fmp_04
 
-# JSCPD:
-#   stage: KATAPULT
-#   dependencies: []
+JSCPD:
+  stage: KATAPULT
+  dependencies: []
 
 DEPLOY-AZ-DEV:
   stage: deploy
@@ -137,11 +138,11 @@ DEPLOY-AZ-DEV:
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-  tags:
-    - shell_fmp_04
   when: manual
   only:
     - development
+  tags:
+    - shell_fmp_04
 
 
 DEPLOY-AWS-DEV:
