@@ -11,7 +11,7 @@ stages:
   # - deploy-az-dev
   # - deploy-aws-dev
 
-Including Katapult Jobs
+# Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
