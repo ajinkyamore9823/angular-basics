@@ -30,7 +30,8 @@ build:
     paths:
       - dist/CubicDMSPortal/
   tags:
-    - shell_fmp_04
+    # - shell_fmp_04
+    - rsm_shell_02
 
 # Test job using karma framework
 test:karma:
