@@ -18,8 +18,8 @@
         <div class="form-group form-flat row-s" >
             <div class="p-2"></div>
             <div class="w-100">
-              <label for="licenceNo" class="new-vehicle-text vehicle-txt">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.LICENCE_NUMBER'|translate}}</label>
-                <input [(ngModel)]="selectedVehicle.licenceNo" placeholder="Enter Licence Number" formControlName="licenceNo" id="licenceNo"
+              <label for="licenceNo" class="new-vehicle-text vehicle-txt">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.REGISTRATION_NO'|translate}}</label>
+                <input [(ngModel)]="selectedVehicle.licenceNo" placeholder="Enter Registration Number" formControlName="licenceNo" id="licenceNo"
                 class="form-control" type="text" autocomplete="off" >
               &nbsp;<small  class="form-text text-danger f-12"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(newVehicleForm.get('licenceNo')).hasError">

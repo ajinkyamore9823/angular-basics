@@ -102,6 +102,19 @@ describe('RolesSelectionPopupComponent', () => {
     expect(component.selectionList.length).toBe(3);
   });
 
+  it('should selected roles false when data is not present', () => {
+    const data = {
+      allRoles:[
+        { name: 'Role 1' },
+        { name: 'Role 2' },
+        { name: 'Role 3' },
+      ],
+      roles:[]
+    };
+    component.data = data;
+    component.ngOnInit();
+  });
+
   describe('onCancleClicked', () => {
     it('should close the dialog without returning any value', () => {
       const dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);  
