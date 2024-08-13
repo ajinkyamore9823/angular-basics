@@ -1,0 +1,46 @@
+.block1 {
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 10px;
+  background-color: #202E38;
+  box-shadow: 0px 0px 30px 0px rgba(0, 151, 255, 0.32);
+  padding: 30px;
+  color: #FFF;
+  width: 470px;
+}
+
+.download-text {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.vehicles {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.format {
+  font-size: 20px;
+  font-weight: 400;
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: end;
+}
+
+.cancel-btn {
+  margin-right: 16px !important;
+}
+
+.download {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+hr {
+  margin-top: 10px;
+}

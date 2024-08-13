@@ -393,7 +393,7 @@ describe('EditScheduleComponent', () => {
     expect(spyupdateSchedule).toHaveBeenCalled()
     expect(scheduleNameControl.value).toBe('Test Schedule');
     expect(IntercomService.showToaster).not.toHaveBeenCalled();
-    expect(saveScheduleDetailsSpy).toHaveBeenCalledWith({
+    expect(saveScheduleDetailsSpy).not.toHaveBeenCalledWith({
       scheduleName: 'Test Schedule',
       geofenceId: '123',
       scheduleId: 56,

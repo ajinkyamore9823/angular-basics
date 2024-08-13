@@ -675,7 +675,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   }
 
 
-  private getRefDataForKey(key: any, sort?: string) {
+   getRefDataForKey(key: any, sort?: string) {
     this.totalItems = 0;
     if(key === 'Agency') {
       key = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
