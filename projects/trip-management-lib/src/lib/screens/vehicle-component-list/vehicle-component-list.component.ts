@@ -47,6 +47,10 @@ export class VehicleComponentListComponent implements OnInit {
   selectedVehicleId;
   fleetId;
   searchTextVin;
+  criticalComponentsCount = 0;
+  goodComponentsCount = 0;
+  badComponentsCount = 0;
+  okComponentsCount = 0;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -89,6 +93,11 @@ export class VehicleComponentListComponent implements OnInit {
           if (this.components.length > 0) {
             this.vin = this.components[0].vin;
           }
+
+          this.criticalComponentsCount = response.criticalComponentsCount || 0;
+          this.goodComponentsCount = response.goodComponentsCount || 0;
+          this.badComponentsCount = response.badComponentsCount || 0;
+          this.okComponentsCount = response.okComponentsCount || 0;
         },
         (error) => {
           console.error('Error fetching vehicle components:', error);

@@ -181,6 +181,13 @@
     // margin: 0px 20px 0px 125px;
   }
 
+  .no-data {
+    font-weight: bold;
+    color: white; 
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
   .component-row {
     display: flex;
     justify-content: space-between;
