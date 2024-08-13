@@ -101,7 +101,6 @@ describe('PackagesScreenComponent', () => {
         TranslateModule.forRoot()
       ],
       providers: [TranslateService,
-      //  { provide: TranslateService, useValue: MockTranslateService },
         { provide: Router, useClass: MockRouter },
         { provide: PackageVersionResourceService, useClass: MockPackageVersionResourceService },
         { provide: DeviceControllerService, useClass: MockDeviceControllerService },
