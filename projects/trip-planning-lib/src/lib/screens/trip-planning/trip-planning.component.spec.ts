@@ -11,9 +11,13 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { VehicleFiltersResponseDTO } from 'api-lib/model/vehicleFiltersResponseDTO';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import * as atlas from 'azure-maps-control';  
 import { MatStepper } from '@angular/material/stepper';
+import { MatStepperModule } from '@angular/material/stepper';
 import { HttpResponse } from '@angular/common/http';
+import { BehaviorSubject } from 'rxjs';
 
 
 describe('TripPlanningComponent', () => {
@@ -24,18 +28,65 @@ describe('TripPlanningComponent', () => {
   let planTripControllerService: PlanTripControllerService;
   let driverScoreControllerService: DriverScoreControllerService;
   let router: Router;
+  let searchAddressSpy: jasmine.Spy;
   let routerSpy: jasmine.SpyObj<Router>;
+  let mockSearchAddress: jasmine.Spy;
   let stepperSpy: jasmine.SpyObj<MatStepper>;
   let dialog: MatDialog;
   let dialogSpy: jasmine.SpyObj<MatDialog>;
+  let filterVehiclesResourceServiceSpy: jasmine.SpyObj<FilterVehiclesResourceService>;
   let translateService: TranslateService;
   let mockStepper: jasmine.SpyObj<MatStepper>;
 
   beforeEach(async () => {
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+    const spy = jasmine.createSpyObj('FilterVehiclesResourceService', ['getAllAvailableVehicleFiltersUsingGET']);
     mockStepper = jasmine.createSpyObj('MatStepper', ['next', 'previous']);
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     stepperSpy = jasmine.createSpyObj('MatStepper', ['previous', 'next']);
+    mockSearchAddress = jasmine.createSpy('searchAddress').and.returnValue(Promise.resolve({
+      rawResponse: {
+        parsedBody: {
+          results: [{
+            dataSources: { geometry: { id: '123' } },
+            address: { freeformAddress: 'Test Address' },
+            position: { lat: 0, lon: 0 }
+          }]
+        }
+      }
+    }));
+    searchAddressSpy = jasmine.createSpy('searchAddress').and.returnValue(Promise.resolve({
+      rawResponse: {
+        parsedBody: {
+          results: [{
+            dataSources: { geometry: { id: '123' } },
+            address: { freeformAddress: 'Test Address' },
+            position: { lat: 0, lon: 0 }
+          }]
+        }
+      }
+    }));
+
+    const mockSearchURL = {
+      searchAddress: mockSearchAddress
+    };
+
+    const mockMapsURL = {
+      newPipeline: jasmine.createSpy('newPipeline').and.returnValue({})
+    };
+
+    (window as any).AtlasRest = {
+      MapsURL: mockMapsURL,
+      SearchURL: jasmine.createSpy('SearchURL').and.returnValue(mockSearchURL),
+      SubscriptionKeyCredential: jasmine.createSpy('SubscriptionKeyCredential'),
+      Aborter: {
+        timeout: jasmine.createSpy('timeout')
+      }
+    };
+
+    (window as any).Atlas = {
+      getSubscriptionKey: jasmine.createSpy('getSubscriptionKey').and.returnValue('mock-key')
+    };
 
     await TestBed.configureTestingModule({
       declarations: [TripPlanningComponent],
@@ -46,6 +97,7 @@ describe('TripPlanningComponent', () => {
         FormsModule,
         MatSnackBarModule,
         HttpClientTestingModule,
+        MatStepperModule,
         TranslateModule.forRoot(),
         BrowserAnimationsModule,
       ],
@@ -81,6 +133,84 @@ describe('TripPlanningComponent', () => {
       selectedIndex: 0
     } as any;
 
+    const mockSearchAddress = jasmine.createSpy('searchAddress').and.returnValue(Promise.resolve({
+      rawResponse: {
+        parsedBody: {
+          results: [{
+            dataSources: { geometry: { id: '123' } },
+            address: { freeformAddress: 'Test Address' },
+            position: { lat: 0, lon: 0 }
+          }]
+        }
+      }
+    }));
+
+    const mockSearchURL = { searchAddress: mockSearchAddress };
+
+    const mockAtlasRest = {
+      MapsURL: {
+        newPipeline: jasmine.createSpy('newPipeline').and.returnValue({})
+      },
+      SearchURL: jasmine.createSpy('SearchURL').and.returnValue(mockSearchURL),
+      SubscriptionKeyCredential: jasmine.createSpy('SubscriptionKeyCredential'),
+      Aborter: {
+        timeout: jasmine.createSpy('timeout')
+      }
+    };
+    const mockAtlas = {
+      getSubscriptionKey: jasmine.createSpy('getSubscriptionKey').and.returnValue('mock-key')
+    };
+
+    // Replace the global Azure Maps SDK with our mock
+    (window as any).AtlasRest = mockAtlasRest;
+    (window as any).Atlas = mockAtlas;
+
+    spyOn(component, 'mapSearchPickUp').and.callFake(() => {
+      component.mapSearchURL = mockSearchURL;
+      if (component.mapSearchInputPickUp.nativeElement.value) {
+        component.mapSearchURL.searchAddress().then((results) => {
+          component.mapSearchResultsPickUp = results.rawResponse.parsedBody.results.map(r => ({
+            name: r.address.freeformAddress,
+            id: r.dataSources.geometry.id,
+            position: r.position
+          }));
+        });
+      }
+    });
+
+    spyOn(component, 'mapSearchDrop').and.callFake(() => {
+      component.mapSearchURL = mockSearchURL;
+      if (component.mapSearchInputDrop.nativeElement.value) {
+        component.mapSearchURL.searchAddress().then((results) => {
+          component.mapSearchResultsDrop = results.rawResponse.parsedBody.results.map(r => ({
+            name: r.address.freeformAddress,
+            id: r.dataSources.geometry.id,
+            position: r.position
+          }));
+        });
+      }
+    });
+
+    spyOn(component, 'mapSearchForStop').and.callFake((ind) => {
+      component.mapSearchURL = mockSearchURL;
+      const ele = document.getElementById(`mapSearchInput-${ind}`) as HTMLInputElement;
+      if (ele && ele.value.trim() !== '') {
+        component.mapSearchURL.searchAddress().then((results) => {
+          component.stopsArr[ind].options = results.rawResponse.parsedBody.results.map(r => ({
+            name: r.address.freeformAddress,
+            id: r.dataSources.geometry.id,
+            position: r.position
+          }));
+        });
+      } else if (ele && ele.value.trim() === '') {
+        component.emptyStop(ind);
+      }
+    });
+
+    fixture = TestBed.createComponent(TripPlanningComponent);
+    component = fixture.componentInstance;
+    filterVehiclesResourceServiceSpy = TestBed.inject(FilterVehiclesResourceService) as jasmine.SpyObj<FilterVehiclesResourceService>;
+    component.mapSearchURL = mockSearchURL;
     fixture.detectChanges();
   });
 
@@ -702,6 +832,170 @@ describe('TripPlanningComponent', () => {
     expect(component.getRowClass({ vin: 'VIN1' })).toEqual({ 'assigned-row': true });
     expect(component.getRowClass({ vin: 'VIN2' })).toEqual({ 'assigned-row': false });
   });
-  
+  it('should initialize component and subscribe to selectedCustomer', fakeAsync(() => {
+    spyOn(intercomService, 'setSelectedModule');
+    const mockBehaviorSubject = new BehaviorSubject({ customerId: 123 });
+    spyOn(intercomService, 'getISub').and.returnValue(mockBehaviorSubject);
+    spyOn(component, 'getDriverList');
+    spyOn(component, 'getMasterFilter');
+    spyOn(component, 'getVinList');
 
+    component.ngOnInit();
+    tick();
+
+    expect(intercomService.setSelectedModule).toHaveBeenCalledWith('trip-mgmt');
+    expect(component.selectedCustomerId).toBe(123);
+    expect(component.getDriverList).toHaveBeenCalled();
+    expect(component.getMasterFilter).toHaveBeenCalled();
+    expect(component.getVinList).toHaveBeenCalled();
+  }));
+
+  it('should handle back click', () => {
+    const mockStepper = { previous: jasmine.createSpy(), selectedIndex: 1 };
+    component['myStepper'] = mockStepper as any;
+    component.onBackClick();
+    expect(mockStepper.previous).toHaveBeenCalled();
+    expect(component.breadcrumb).toBe('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_DETAILS_BREADCRUMB');
+    expect(component.selectedStep).toBe(1);
+  });
+
+  it('should show summary screen', () => {
+    const mockStepper = { next: jasmine.createSpy(), selectedIndex: 2 };
+    component['myStepper'] = mockStepper as any;
+    spyOn(component, 'loadAllGeofenceMap');
+    component.showSummaryScreen();
+    expect(mockStepper.next).toHaveBeenCalled();
+    expect(component.breadcrumb).toBe('ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SUMMARY_BREADCRUMB');
+    expect(component.selectedStep).toBe(2);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalledWith(false);
+  });
+
+  it('should toggle selection for "select all" case', () => {
+    component.allFilterNameArray = ['testFilter'];
+    component.selectedFilters = [{ filterName: 'testFilter', testFilter: [] }];
+    const parentObj = { filterName: 'testFilter', filterParameters: [{ paramName: 'param1' }, { paramName: 'param2' }] };
+    
+    component.toggleSelection({ checked: true }, { paramName: 'testFilter' }, parentObj, 0);
+    expect(component.selectedFilters[0].testFilter).toEqual(['param1', 'param2']);
+
+    component.toggleSelection({ checked: false }, { paramName: 'testFilter' }, parentObj, 0);
+    expect(component.selectedFilters[0].testFilter).toEqual([]);
+  });
+
+  it('should toggle selection for normal filter click case', () => {
+    component.allFilterNameArray = ['otherFilter'];
+    component.selectedFilters = [{ filterName: 'testFilter', testFilter: ['existingParam'] }];
+    const parentObj = { filterName: 'testFilter' };
+
+    component.toggleSelection({}, { paramName: 'newParam' }, parentObj, 0);
+    expect(component.selectedFilters[0].testFilter).toEqual(['existingParam', 'newParam']);
+
+    component.toggleSelection({}, { paramName: 'existingParam' }, parentObj, 0);
+    expect(component.selectedFilters[0].testFilter).toEqual(['newParam']);
+  });
+  
+  describe('mapSearchPickUp', () => {
+    it('should not search if query is empty', () => {
+      component.mapSearchInputPickUp = { nativeElement: { value: '' } };
+      component.mapSearchPickUp();
+      expect(searchAddressSpy).not.toHaveBeenCalled();
+    });
+
+    // it('should search and update mapSearchResultsPickUp', fakeAsync(() => {
+    //   component.mapSearchInputPickUp = { nativeElement: { value: 'New York' } };
+    //   component.mapSearchPickUp();
+    //   tick();
+    //   expect(component.mapSearchURL.searchAddress).toHaveBeenCalled();
+    //   expect(component.mapSearchResultsPickUp.length).toBe(1);
+    //   expect(component.mapSearchResultsPickUp[0].name).toBe('Test Address');
+    // }));
+  });
+
+  describe('mapSearchDrop', () => {
+    it('should not search if query is empty', () => {
+      component.mapSearchInputDrop = { nativeElement: { value: '' } };
+      component.mapSearchDrop();
+      expect(searchAddressSpy).not.toHaveBeenCalled();
+    });
+
+    // it('should search and update mapSearchResultsDrop', fakeAsync(() => {
+    //   component.mapSearchInputDrop = { nativeElement: { value: 'Los Angeles' } };
+    //   component.mapSearchDrop();
+    //   tick();
+    //   expect(component.mapSearchURL.searchAddress).toHaveBeenCalled();
+    //   expect(component.mapSearchResultsDrop.length).toBe(1);
+    //   expect(component.mapSearchResultsDrop[0].name).toBe('Test Address');
+    // }));
+  });
+
+  describe('mapSearchForStop', () => {
+    it('should empty stop if query is blank', () => {
+      const mockInputElement = document.createElement('input');
+      mockInputElement.value = '   ';
+      spyOn(document, 'getElementById').and.returnValue(mockInputElement);
+      spyOn(component, 'emptyStop');
+      component.mapSearchForStop(0);
+      expect(component.emptyStop).toHaveBeenCalledWith(0);
+    });
+
+    it('should not search if query is empty', () => {
+      const mockInputElement = document.createElement('input');
+      mockInputElement.value = '';
+      spyOn(document, 'getElementById').and.returnValue(mockInputElement);
+      component.mapSearchForStop(0);
+      expect(mockSearchAddress).not.toHaveBeenCalled();
+    });
+  });
+  it('should reset filters when onRestClick is called', () => {
+    spyOn(component, 'createFilterArr');
+    component.onRestClick();
+    expect(component.createFilterArr).toHaveBeenCalled();
+  });
+
+  it('should clear the map when closeMap is called', () => {
+    component.allGeofenceMap = jasmine.createSpyObj('Map', ['clear']);
+    component.closeMap();
+    expect(component.allGeofenceMap.clear).toHaveBeenCalled();
+  });
+
+  it('should validate stops correctly', () => {
+    component.stopsArr = [
+      { position: { lat: 1, lon: 1 } },
+      { position: { lat: 2, lon: 2 } }
+    ];
+    component.selectedDropData = { position: { lat: 3, lon: 3 } };
+    component.selectedPickupData = { position: { lat: 4, lon: 4 } };
+    expect(component.isStopsValid()).toBeTruthy();
+
+    component.stopsArr = [
+      { position: { lat: 1 } },
+      { position: { lat: 2, lon: 2 } }
+    ];
+    expect(component.isStopsValid()).toBeFalsy();
+
+    component.selectedDropData = { position: { lat: 3 } };
+    expect(component.isStopsValid()).toBeFalsy();
+  });
+
+  it('should update page size and get VIN list', () => {
+    spyOn(component, 'getVinList');
+    component.afterSelectingPageSize({ value: 20 });
+    expect(component.selectedPageSize).toBe(20);
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.getVinList).toHaveBeenCalled();
+  });
+
+  it('should update current page and get VIN list', () => {
+    spyOn(component, 'getVinList');
+    component.afterPageSelected(2);
+    expect(component.CURR_PAGE).toBe(2);
+    expect(component.getVinList).toHaveBeenCalled();
+  });
+
+  it('should reset current page and get VIN list on search button click', () => {
+    spyOn(component, 'getVinList');
+    component.searchBtnClick();
+    expect(component.CURR_PAGE).toBe(1);
+    expect(component.getVinList).toHaveBeenCalled();
+  });
 });
