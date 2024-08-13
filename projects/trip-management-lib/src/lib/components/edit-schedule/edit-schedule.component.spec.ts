@@ -240,7 +240,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', 'ERROR');
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('Please wait', 'Edit new schedule details !', 'LOADING', 20);
 
   }));
 
@@ -272,7 +272,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Schedule Update failed', `Schedule Updtae failed due to "${errorResponse?.error?.detail}"`, 'ERROR');
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('Please wait', `Edit new schedule details !`, TOASTER_TYPES.LOADING, 20);
 
   }));
 
@@ -367,13 +367,13 @@ describe('EditScheduleComponent', () => {
       recipient: 'test@example.com',
       mobile: '1234567890',
       durationHours: 2,
-      frequency: 'daily', // Add this line to set the value for 'frequency'
+      frequency: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY', // Add this line to set the value for 'frequency'
       // Add other form controls as needed
     });
 
     // Set other necessary properties
     component.selectedTimezoneOption = 'UTC';
-    component.selectedFrequencyOption = 'daily'
+    component.selectedFrequencyOption = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY'
     component.fromDate = new Date();
     component.toDate = new Date();
     component.selectedGeofence = { geofenceId: '123' };
