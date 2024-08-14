@@ -124,12 +124,11 @@ test:karma:
 
 UT & COVERAGE INIT:
   stage: TEST
-  cache: []
-  dependencies: [!BUILD-LIBS]
+  cache: false
 
 JSCPD:
   stage: KATAPULT
-  cache: []
+  cache: false
 
 
 DEPLOY-AZ-DEV:
