@@ -142,7 +142,6 @@ export class CreateProgramToolComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.CONFIRM_NEW_TOOL_CREATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.CONFIRM_NEW_TOOL_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

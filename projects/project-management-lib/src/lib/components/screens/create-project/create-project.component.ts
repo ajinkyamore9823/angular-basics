@@ -317,7 +317,6 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -361,7 +360,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: this.heroImage.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }
@@ -435,7 +434,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: screenshot.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }
@@ -619,7 +618,6 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -667,7 +665,7 @@ export class CreateProjectComponent implements OnInit {
         data: {
           title: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_TITLE',
           description: `INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_DESCRIPTION`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -703,7 +701,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: this.file.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: this.file.name,
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }

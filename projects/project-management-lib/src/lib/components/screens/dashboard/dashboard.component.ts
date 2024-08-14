@@ -297,7 +297,6 @@ export class DashboardComponent implements OnInit {
           data: {
             title: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.ERROR',
             description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.FAILED_SUBMIT',
-            progressTitle: '',
             showLoading: false,
             type:TOASTER_TYPES.ERROR
           },
@@ -328,7 +327,6 @@ export class DashboardComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.PROJECTS.CONFIRM_DELETION",
         description: this.translateService.instant(this.CONFIRM_DELETION_DESC, { projectName: project.name }),
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

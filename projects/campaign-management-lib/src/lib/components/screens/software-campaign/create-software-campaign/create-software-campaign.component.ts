@@ -500,7 +500,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         data: {
           title: "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION",
           description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIRM_CAMPAIGN_CREATION_DESC',
-          progressTitle: '',
+          fileName: '',
           showLoading: false,
           showCompleted: false,
           showConfirm: true,
