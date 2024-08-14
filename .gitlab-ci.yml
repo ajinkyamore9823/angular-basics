@@ -125,8 +125,7 @@ test:karma:
 UT & COVERAGE INIT:
   stage: TEST
   cache: []
-  dependencies:
-    - !BUILD-LIBS
+  dependencies: [!BUILD-LIBS]
 
 JSCPD:
   stage: KATAPULT
