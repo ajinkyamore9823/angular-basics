@@ -47,6 +47,11 @@ export class VehicleComponentListComponent implements OnInit {
   selectedVehicleId;
   fleetId;
   searchTextVin;
+  criticalComponentsCount = 0;
+  goodComponentsCount = 0;
+  badComponentsCount = 0;
+  okComponentsCount = 0;
+  isSortDisabled = false;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -89,6 +94,11 @@ export class VehicleComponentListComponent implements OnInit {
           if (this.components.length > 0) {
             this.vin = this.components[0].vin;
           }
+
+          this.criticalComponentsCount = response.criticalComponentsCount || 0;
+          this.goodComponentsCount = response.goodComponentsCount || 0;
+          this.badComponentsCount = response.badComponentsCount || 0;
+          this.okComponentsCount = response.okComponentsCount || 0;
         },
         (error) => {
           console.error('Error fetching vehicle components:', error);
@@ -141,6 +151,7 @@ export class VehicleComponentListComponent implements OnInit {
     } else if (type === 'status') {
       this.activeFilterStatus = null;
       this.filteredComponents = [...this.components];
+      this.isSortDisabled = false;
       this.sortData();
     }
   }
@@ -151,6 +162,7 @@ export class VehicleComponentListComponent implements OnInit {
     } else {
       this.activeFilterStatus = status;
       this.filteredComponents = this.components.filter(component => component.status.toLowerCase() === status.toLowerCase());
+      this.isSortDisabled = this.filteredComponents.length === 0; 
       this.sortData();
     }
   }

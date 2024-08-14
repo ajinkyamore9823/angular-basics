@@ -1723,7 +1723,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getFiltersForSort() {
-    this.vehicleResourceService.getFilteredDropdownDataUsingGET(this.selectedCustomerId).subscribe((resp:any) => {
+    const brands = this.selectedVehicleBrands.length ? this.selectedVehicleBrands.join(',') : undefined;
+    const fuelType = this.selectedFuelType ? this.selectedFuelType : undefined;
+    const vehicleType = this.selectedVehicleType ? this.selectedVehicleType : undefined;
+    this.vehicleResourceService.getFilteredDropdownDataUsingGET(this.selectedCustomerId, brands,fuelType,vehicleType).subscribe((resp: any) => {
       this.vehicleTypes = resp.vehicleTypes;
       this.vehicleBrands = resp.brands;
       this.fuelTypes = resp.fuelTypes;
@@ -1739,14 +1742,20 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   selectedVehicleBrands: string[] = [];
   afterSelectingVehicleType(e) {
     this.selectedVehicleType = e.value;
+    this.getFiltersForSort();
   }
 
   afterSelectingFuelType(e) {
     this.selectedFuelType = e.value
+    this.getFiltersForSort();
   }
 
   afterSelectingVehicleBrand(e) {
     this.selectedVehicleBrands = e.value
+  }
+
+  onCloseVehicleBrand(){
+    this.getFiltersForSort();
   }
  
   resetFilters() {
@@ -1756,6 +1765,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.vehicleTypeDrop.value = null;
     this.fuelTypeDrop.value = null;
     this.vehicleBrandDrop.value = []; 
+    this.getFiltersForSort();
   }
 
   onApplyClick() {

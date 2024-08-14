@@ -22,11 +22,11 @@
             <div class="grouping">
               <button class="btn-class mr-16" (click)="toggleFilter()">
                 <img *ngIf="!showFilter" class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
-                <img *ngIf="showFilter" class="icon-class" src="assets/img/close-icon.png" alt="Filter">
+                <img *ngIf="showFilter" class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
               </button>
       
               <button class="btn-class" (click)="onDownloadClick()">
-                <img class="icon-class" src="assets/img/Download.png" alt="Filter">
+                <img class="icon-class" src="assets/img/Download.svg" alt="Filter">
               </button>
             </div>
           </div>
@@ -83,7 +83,7 @@
                 <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
                   <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
-                    panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple>
+                    panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple (closed)="onCloseVehicleBrand()">
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
                     </mat-option>

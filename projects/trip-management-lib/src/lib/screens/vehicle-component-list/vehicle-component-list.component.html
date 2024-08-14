@@ -25,10 +25,10 @@
               translate}}</span>
             <img src="/assets/img/Download.svg" alt="Download">
           </button>
-          <button mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
-            <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
+          <button [ngClass]="{'disabled-button': isSortDisabled}" [disabled]="isSortDisabled" mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
+            <span class="button-text mr-8">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
               translate}}</span>
-            <img src="assets/img/Sorting.png" alt="Filter">
+            <img src="assets/img/Sorting.svg" alt="Filter">
           </button>
           <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
             <div *ngFor="let item of sortFilterArray">
@@ -57,7 +57,7 @@
         <div class="progress-item">
           <div class="label-top" (click)="filterByStatus('critical')">
             <ng-container *ngIf="activeFilterStatus !== 'critical'; else clearFilterTemplate">
-              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CRITICAL' | translate}} (1)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CRITICAL' | translate}} ({{ criticalComponentsCount }})
             </ng-container>
             <ng-template #clearFilterTemplate>
               <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
@@ -73,7 +73,7 @@
         <div class="progress-item">
           <div class="label-top" (click)="filterByStatus('bad')">
             <ng-container *ngIf="activeFilterStatus !== 'bad'; else clearFilterTemplateBad">
-              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BAD' | translate}} (3)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.BAD' | translate}} ({{ badComponentsCount }})
             </ng-container>
             <ng-template #clearFilterTemplateBad>
               <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
@@ -88,7 +88,7 @@
         <div class="progress-item">
           <div class="label-top" (click)="filterByStatus('ok')">
             <ng-container *ngIf="activeFilterStatus !== 'ok'; else clearFilterTemplateOk">
-              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.OK' | translate}} (4)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.OK' | translate}} ({{ okComponentsCount }})
             </ng-container>
             <ng-template #clearFilterTemplateOk>
               <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
@@ -103,7 +103,7 @@
         <div class="progress-item">
           <div class="label-top" (click)="filterByStatus('good')">
             <ng-container *ngIf="activeFilterStatus !== 'good'; else clearFilterTemplateGood">
-              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.GOOD' | translate}} (7)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.GOOD' | translate}} ({{ goodComponentsCount }})
             </ng-container>
             <ng-template #clearFilterTemplateGood>
               <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
@@ -119,6 +119,7 @@
       </div>
     </div>
     <div class="components-list">
+      <div *ngIf="filteredComponents.length > 0">
       <div class="component-row" *ngFor="let component of filteredComponents">
         <div class="component-info">
           <div class="component-name">{{ component.name }}</div>
@@ -144,6 +145,10 @@
           </button> -->
         </div>
       </div>
+    </div>
+    <div class="no-data" *ngIf="filteredComponents.length === 0">
+      {{'COMMON.NO_DATA_FOUND'| translate}}
+    </div>
     </div>
   </div>
 

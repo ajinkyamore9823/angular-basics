@@ -93,10 +93,24 @@
     gap: 5px;
   }
 
+  .kamp-secondary-button-with-border1:disabled,
+  .kamp-secondary-button-with-border1[disabled] {
+    color: var(--secondary-disabled-button-text-color);
+    border: 1px solid var(--secondary-disabled-button-border-color);
+    cursor: default;
+  }
+
+  .disabled-button img {
+    opacity: 0.5;
+  }
+
   .button-text {
     text-transform: none;
     font-variant: normal;
     margin: 0;
+  }
+  .mr-8 {
+    margin-right: 8px;
   }
 
   .kamp-secondary-button-with-border img,
@@ -179,6 +193,13 @@
 
   .components-list {
     // margin: 0px 20px 0px 125px;
+  }
+
+  .no-data {
+    font-weight: bold;
+    color: white; 
+    font-size: 16px;
+    margin-top: 10px;
   }
 
   .component-row {
