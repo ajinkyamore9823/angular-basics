@@ -94,7 +94,7 @@ BUILD-AWS-DEV:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
-    - export NODE_OPTIONS=--max-old-space-size=8192
+    - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:aws-dev
   artifacts:
     paths:
