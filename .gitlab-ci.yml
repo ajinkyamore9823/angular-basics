@@ -126,7 +126,7 @@ UT & COVERAGE INIT:
   stage: TEST
   cache: []
   dependencies:
-    - except=BUILD-LIBS
+    - !BUILD-LIBS
 
 JSCPD:
   stage: KATAPULT
