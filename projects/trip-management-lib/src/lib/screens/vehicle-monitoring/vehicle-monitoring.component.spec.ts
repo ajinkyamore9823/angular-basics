@@ -652,8 +652,15 @@ describe('VehicleMonitoringComponent', () => {
   it('should fetch filter data and update vehicleTypes, vehicleBrands and fuelTypes on getFiltersForSort', () => {
     const vehicleResourceServiceStub: VehicleResourceService = fixture.debugElement.injector.get(VehicleResourceService);
     spyOn(vehicleResourceServiceStub, 'getFilteredDropdownDataUsingGET').and.returnValue(of(<any>filterResponse));
+    component.selectedCustomerId = 1;
+    component.selectedVehicleBrands = ['brand1', 'brand2'];
+    component.selectedFuelType = 'fuelType1';
+    component.selectedVehicleType = 'vehicleType1';
     component.getFiltersForSort();
-    expect(vehicleResourceServiceStub.getFilteredDropdownDataUsingGET).toHaveBeenCalledWith(component.selectedCustomerId);
+    const brands = component.selectedVehicleBrands.join(',');
+    const fuelType = component.selectedFuelType;
+    const vehicleType = component.selectedVehicleType;
+    expect(vehicleResourceServiceStub.getFilteredDropdownDataUsingGET).toHaveBeenCalledWith(component.selectedCustomerId, brands, fuelType, vehicleType);
     expect(component.vehicleTypes).toEqual(filterResponse.vehicleTypes);
     expect(component.vehicleBrands).toEqual(filterResponse.brands);
     expect(component.fuelTypes).toEqual(filterResponse.fuelTypes);

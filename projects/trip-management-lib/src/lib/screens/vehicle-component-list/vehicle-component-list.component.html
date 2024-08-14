@@ -25,10 +25,10 @@
               translate}}</span>
             <img src="/assets/img/Download.svg" alt="Download">
           </button>
-          <button mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
-            <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
+          <button [ngClass]="{'disabled-button': isSortDisabled}" [disabled]="isSortDisabled" mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
+            <span class="button-text mr-8">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
               translate}}</span>
-            <img src="assets/img/Sorting.png" alt="Filter">
+            <img src="assets/img/Sorting.svg" alt="Filter">
           </button>
           <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
             <div *ngFor="let item of sortFilterArray">
@@ -103,7 +103,7 @@
         <div class="progress-item">
           <div class="label-top" (click)="filterByStatus('good')">
             <ng-container *ngIf="activeFilterStatus !== 'good'; else clearFilterTemplateGood">
-              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.GOOD' | translate}} ( {{ goodComponentsCount }})
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.GOOD' | translate}} ({{ goodComponentsCount }})
             </ng-container>
             <ng-template #clearFilterTemplateGood>
               <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |

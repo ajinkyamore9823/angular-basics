@@ -51,6 +51,7 @@ export class VehicleComponentListComponent implements OnInit {
   goodComponentsCount = 0;
   badComponentsCount = 0;
   okComponentsCount = 0;
+  isSortDisabled = false;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -150,6 +151,7 @@ export class VehicleComponentListComponent implements OnInit {
     } else if (type === 'status') {
       this.activeFilterStatus = null;
       this.filteredComponents = [...this.components];
+      this.isSortDisabled = false;
       this.sortData();
     }
   }
@@ -160,6 +162,7 @@ export class VehicleComponentListComponent implements OnInit {
     } else {
       this.activeFilterStatus = status;
       this.filteredComponents = this.components.filter(component => component.status.toLowerCase() === status.toLowerCase());
+      this.isSortDisabled = this.filteredComponents.length === 0; 
       this.sortData();
     }
   }
