@@ -121,8 +121,19 @@ test:karma:
   tags:
     - shell_fmp_04
 
+
+UT & COVERAGE INIT:
+  stage: TEST
+  cache: []
+  dependencies:
+    except:
+      - BUILD-LIBS
+      - BUILD-AZ-DEV
+      - BUILD-AWS-DEV
+
 JSCPD:
   stage: KATAPULT
+  cache: []
   dependencies: []
 
 
