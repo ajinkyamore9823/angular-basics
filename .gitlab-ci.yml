@@ -124,11 +124,11 @@ test:karma:
 
 UT & COVERAGE INIT:
   stage: TEST
-  cache: false
+  cache: []
 
 JSCPD:
   stage: KATAPULT
-  cache: false
+  cache: []
 
 
 DEPLOY-AZ-DEV:
