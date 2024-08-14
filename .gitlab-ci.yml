@@ -51,7 +51,6 @@ install:
     - shell_fmp_04
 
 
-# Build stage
 BUILD-LIBS:
   stage: build-libs
   before_script:
@@ -125,6 +124,7 @@ test:karma:
 JSCPD:
   stage: KATAPULT
   dependencies: []
+
 
 DEPLOY-AZ-DEV:
   stage: deploy
