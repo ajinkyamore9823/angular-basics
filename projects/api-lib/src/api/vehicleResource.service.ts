@@ -1297,22 +1297,23 @@ export class VehicleResourceService {
     }
 
     /**
-     * vehicle components as an Excel file
-     * Generates an Excel file with vehicle components data. If vehicleId is provided along with other parameters, the results will be filtered for the specified vehicleId. If vehicleId is not provided, the results will be filtered according to the provided parameters.
-     * @param customerId customerId
-     * @param brandNames brandNames
-     * @param fleetId fleetId
-     * @param fuelTypeName fuelTypeName
-     * @param search search
-     * @param vehicleId vehicleId
-     * @param vehicleType vehicleType
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-    */
-    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<Resource>;
-    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Resource>>;
-    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Resource>>;
-    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleId?: number, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+  * Download vehicle components as an Excel file
+  * Generates an Excel file with vehicle components data. If vehicleId is provided, the results will be filtered for the specified vehicleId. In this case, you may also provide a statusFilter to further filter the components by their status. If vehicleId is not provided, the statusFilter will be ignored, and the results will be filtered according to the other provided parameters.
+  * @param customerId customerId
+  * @param brandNames brandNames
+  * @param fleetId fleetId
+  * @param fuelTypeName fuelTypeName
+  * @param search search
+  * @param statusFilter statusFilter
+  * @param vehicleId vehicleId
+  * @param vehicleType vehicleType
+  * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+  * @param reportProgress flag to report request and response progress.
+  */
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, statusFilter?: string, vehicleId?: number, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<Resource>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, statusFilter?: string, vehicleId?: number, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, statusFilter?: string, vehicleId?: number, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Resource>>;
+    public downloadVehicleComponentsInExcelUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, statusFilter?: string, vehicleId?: number, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
 
         if (customerId === null || customerId === undefined) {
             throw new Error('Required parameter customerId was null or undefined when calling downloadVehicleComponentsInExcelUsingGET.');
@@ -1335,6 +1336,9 @@ export class VehicleResourceService {
         }
         if (search !== undefined && search !== null) {
             queryParameters = queryParameters.set('search', <any>search);
+        }
+        if (statusFilter !== undefined && statusFilter !== null) {
+            queryParameters = queryParameters.set('statusFilter', <any>statusFilter);
         }
         if (vehicleId !== undefined && vehicleId !== null) {
             queryParameters = queryParameters.set('vehicleId', <any>vehicleId);
