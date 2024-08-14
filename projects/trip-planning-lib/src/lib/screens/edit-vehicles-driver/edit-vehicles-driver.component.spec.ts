@@ -28,6 +28,8 @@ describe('EditVehiclesDriverComponent', () => {
   let mockDriverScoreControllerService: jasmine.SpyObj<DriverScoreControllerService>;
   
   beforeEach(async () => {
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule', 'getISub']);
+    const translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
     mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
     mockChangeDetectorRef = jasmine.createSpyObj('ChangeDetectorRef', ['detectChanges']);
     mockFilterVehiclesResourceService = jasmine.createSpyObj('FilterVehiclesResourceService', ['getFilteredVehiclesListUsingPOST']);
@@ -405,6 +407,99 @@ describe('EditVehiclesDriverComponent', () => {
     it('should update selectedFilterOption', () => {
       component.onFilterSelection('Option 1');
       expect(component.selectedFilterOption).toBe('Option 1');
+    });
+  });
+  // describe('ngOnInit', () => {
+  //   it('should set selected module, create form, get trip details, and subscribe to selected customer', () => {
+  //     const intercomService = TestBed.inject(IntercomService);
+  //   // spyOn(intercomService, 'getISub').and.returnValue(of({ customerId: '123' }));
+  //     spyOn(mockIntercomService, 'setSelectedModule');
+  //     spyOn(component, 'createForm');
+  //     spyOn(component, 'getTripDetailsByTripId');
+  //     spyOn(mockIntercomService, 'getISub').and.returnValue(of({ customerId: '123' }));
+  //     spyOn(component, 'getMasterFilter');
+  //     spyOn(component, 'getDriverList');
+  //     spyOn(component, 'getVinList');
+
+  //     component.ngOnInit();
+
+  //     expect(intercomService.setSelectedModule).toHaveBeenCalledWith("trip-mgmt");
+  //     expect(component.createForm).toHaveBeenCalled();
+  //     expect(component.getTripDetailsByTripId).toHaveBeenCalledWith(component.data.tripId);
+  //     expect(mockIntercomService.getISub).toHaveBeenCalledWith('selectedCustomer');
+  //     expect(component.selectedCustomerId).toBe('123');
+  //     expect(component.getMasterFilter).toHaveBeenCalled();
+  //     expect(component.getDriverList).toHaveBeenCalled();
+  //     expect(component.getVinList).toHaveBeenCalled();
+  //   });
+
+  //   it('should not get master filter, driver list, and vin list if selected customer data is not available', () => {
+  //     const intercomService = TestBed.inject(IntercomService);
+  //     // intercomService.getISub.and.returnValue(of(null));
+  //     spyOn(mockIntercomService, 'setSelectedModule');
+  //     spyOn(component, 'createForm');
+  //     spyOn(component, 'getTripDetailsByTripId');
+  //     spyOn(mockIntercomService, 'getISub').and.returnValue(of(null));
+  //     spyOn(component, 'getMasterFilter');
+  //     spyOn(component, 'getDriverList');
+  //     spyOn(component, 'getVinList');
+
+  //     component.ngOnInit();
+
+  //     expect(intercomService.setSelectedModule).toHaveBeenCalledWith("trip-mgmt");
+  //     expect(component.createForm).toHaveBeenCalled();
+  //     expect(component.getTripDetailsByTripId).toHaveBeenCalledWith(component.data.tripId);
+  //     expect(mockIntercomService.getISub).toHaveBeenCalledWith('selectedCustomer');
+  //     expect(component.selectedCustomerId).toBeUndefined();
+  //     expect(component.getMasterFilter).not.toHaveBeenCalled();
+  //     expect(component.getDriverList).not.toHaveBeenCalled();
+  //     expect(component.getVinList).not.toHaveBeenCalled();
+  //   });
+  // });
+
+  // describe('getTripDetailsByTripId', () => {
+  //   it('should get trip details and update component properties', () => {
+  //     const tripId = '123';
+  //     const response = new HttpResponse({
+  //       body: {
+  //         vehicleDriverMappings: [
+  //           { vin: 'ABC123', registrationNo: 'REG123', driverId: 'D1' },
+  //           { vin: 'XYZ789', registrationNo: 'REG789', driverId: 'D2' }
+  //         ],
+  //         tripName: 'Trip 1'
+  //       }
+  //     });
+  //     const translateService = TestBed.inject(TranslateService);
+  //     // translateService.instant.and.returnValues('Route Dash', 'Edit Vehicle');
+  //     component.getTripDetailsByTripId(tripId);
+
+  //     expect(mockPlanTripControllerService.getTripByTripIdUsingGET).toHaveBeenCalledWith(tripId);
+  //     expect(component.tripDetails).toEqual(response.body);
+  //     expect(component.selectedVinsAndDriver).toEqual(response.body.vehicleDriverMappings);
+  //     expect(component.selectedTableData).toEqual([
+  //       { vin: 'ABC123', registrationNo: 'REG123', driverId: 'D1', registrationNumber: 'REG123' },
+  //       { vin: 'XYZ789', registrationNo: 'REG789', driverId: 'D2', registrationNumber: 'REG789' }
+  //     ]);
+  //     expect(component.selectedVins).toEqual(['ABC123', 'XYZ789']);
+  //     expect(component.assignedVins).toEqual(['ABC123', 'XYZ789']);
+  //     expect(component.selectedDrivers).toEqual(['D1', 'D2']);
+  //     expect(component.breadcrumb).toBe('Route Dash Trip 1 Edit Vehicle');
+  //   });
+  // });
+
+  describe('createFilterArr', () => {
+    it('should create selected filters array based on filter API response', () => {
+      component.filterApiRes = [
+        { filterName: 'make', filterDisplayName: 'Make' },
+        { filterName: 'model', filterDisplayName: 'Model' }
+      ];
+
+      component.createFilterArr();
+
+      expect(component.selectedFilters).toEqual([
+        { filterName: 'make', make: [] },
+        { filterName: 'model', model: [] }
+      ]);
     });
   });
 });

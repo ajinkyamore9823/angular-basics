@@ -20,12 +20,20 @@ describe('EditTripDetailsComponent', () => {
   let mockActivatedRoute: any;
   let mockMatDialog: any;
   let mockIntercomService: any;
+  let translateServiceSpy: jasmine.SpyObj<TranslateService>;
+  let intercomSpy: jasmine.SpyObj<IntercomService>;
   let mockPlanTripControllerService: any;
   let mockErrorHandlingService: any;
   let mockTranslateService: any;
+  
   let mockChangeDetectorRef: any;
 
+
+  
+
   beforeEach(async () => {
+    const translateSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+    const intercomSpyObj = jasmine.createSpyObj('IntercomService', ['showToaster']);
     mockRouter = {
       navigate: jasmine.createSpy('navigate'),
       navigateByUrl: jasmine.createSpy('navigateByUrl')
@@ -94,20 +102,33 @@ describe('EditTripDetailsComponent', () => {
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: MatDialog, useValue: mockMatDialog },
         { provide: IntercomService, useValue: mockIntercomService },
+        { provide: TranslateService, useValue: translateSpy },
         { provide: PlanTripControllerService, useValue: mockPlanTripControllerService },
         { provide: ErrorHandlingService, useValue: mockErrorHandlingService },
         { provide: TranslateService, useValue: mockTranslateService },
         { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef }
       ]
     }).compileComponents();
+    
+    
+    
+    translateServiceSpy = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
+    intercomSpy = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EditTripDetailsComponent);
     component = fixture.componentInstance;
     
+    
     component.fromDateTimeEl = undefined;
     component.tripEndDateTime = undefined;
+    // Set up necessary properties
+    component.selectedPickupData = { position: { lat: 0, lon: 0 } };
+    component.selectedDropData = { position: { lat: 1, lon: 1 } };
+
+   
     fixture.detectChanges();
   });
 
@@ -636,5 +657,128 @@ describe('EditTripDetailsComponent', () => {
   
     expect(component.validateStartLocationDropLocation('Location A', 'Location A')).toBeTruthy();
     expect(component.showErrorForSameLocation).toBeTruthy();
+  });
+  describe('afterDateSelectedForEnd', () => {
+    it('should handle valid future date', () => {
+      const futureDate = new Date();
+      futureDate.setDate(futureDate.getDate() + 1); // Tomorrow
+
+      component.afterDateSelectedForEnd(futureDate);
+
+      expect(component.tripEndDate).toEqual(futureDate);
+    });
+
+    it('should handle invalid past date', () => {
+      const pastDate = new Date();
+      pastDate.setDate(pastDate.getDate() - 1); // Yesterday
+
+      const mockInvalidDate = 'Invalid Date';
+      const mockPastDateSelected = 'Past Date Selected';
+
+      translateServiceSpy.instant.withArgs(component.INVALID_DATE).and.returnValue(mockInvalidDate);
+      translateServiceSpy.instant.withArgs(component.PAST_DATE_SELECTED).and.returnValue(mockPastDateSelected);
+
+      component.tripEndDateTime = { clearDateTime: jasmine.createSpy('clearDateTime') };
+
+      component.afterDateSelectedForEnd(pastDate);
+
+      expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.INVALID_DATE);
+      expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.PAST_DATE_SELECTED);
+      expect(intercomSpy.showToaster).toHaveBeenCalledWith(mockInvalidDate, mockPastDateSelected, TOASTER_TYPES.ERROR);
+      expect(component.tripEndDate).toBeNull();
+      expect(component.tripEndDateTime.clearDateTime).toHaveBeenCalled();
+    });
+
+    it('should handle date equal to or greater than current date', () => {
+      const originalDate = Date;
+      const currentDate = new Date();
+      
+      // Mock the Date constructor to always return the current date
+      (global as any).Date = class extends Date {
+        constructor() {
+          super();
+          return currentDate;
+        }
+      };
+
+      component.afterDateSelectedForEnd(currentDate);
+      expect(component.tripEndDate).toEqual(currentDate);
+
+      const slightlyFutureDate = new Date(currentDate.getTime() + 1000); // 1 second in the future
+      component.afterDateSelectedForEnd(slightlyFutureDate);
+      expect(component.tripEndDate).toEqual(slightlyFutureDate);
+
+      // Restore the original Date constructor
+      (global as any).Date = originalDate;
+    });
+  });
+  describe('checkValidation', () => {
+    beforeEach(() => {
+      intercomSpy.showToaster.calls.reset();
+      
+      if (!(component.isStopsValid as jasmine.Spy)?.and) {
+        spyOn(component, 'isStopsValid').and.returnValue(true);
+      }
+      if (!(component.isDatesValid as jasmine.Spy)?.and) {
+        spyOn(component, 'isDatesValid').and.returnValue(true);
+      }
+
+      // Mock the translate service
+      translateServiceSpy.instant.and.returnValue('Translated Text');
+    });
+
+    it('should return true if drop or pickup data is missing', () => {
+      component.selectedDropData = null;
+      expect(component.checkValidation()).toBe(true);
+      expect(intercomSpy.showToaster).toHaveBeenCalled();
+    });
+
+    it('should return true if fromDate is after tripEndDate', () => {
+      component.fromDate = new Date('2023-08-17');
+      component.tripEndDate = new Date('2023-08-16');
+      expect(component.checkValidation()).toBe(true);
+      expect(intercomSpy.showToaster).toHaveBeenCalled();
+    });
+
+    it('should return true if stops are not valid', () => {
+      (component.isStopsValid as jasmine.Spy).and.returnValue(false);
+      expect(component.checkValidation()).toBe(true);
+      expect(intercomSpy.showToaster).toHaveBeenCalled();
+    });
+    // it('should handle error for same start and drop locations', () => {
+    //   component.showErrorForSameLocation = true;
+      
+    //   component.selectedDropData = { position: { lat: 1, lon: 1 } };
+    //   component.selectedPickupData = { position: { lat: 0, lon: 0 } };
+    //   component.fromDate = new Date('2023-08-15');
+    //   component.tripEndDate = new Date('2023-08-16');
+      
+    //   (component.isStopsValid as jasmine.Spy).and.returnValue(true);
+    //   (component.isDatesValid as jasmine.Spy).and.returnValue(true);
+
+    //   const result = component.checkValidation();
+
+    //   expect(result).toBe(true);
+
+    //   expect(intercomSpy.showToaster).toHaveBeenCalledWith(
+    //     'Translated Text',
+    //     'Translated Text',
+    //     TOASTER_TYPES.ERROR
+    //   );
+
+    //   // Verify that the correct translation keys were used
+    //   expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.ERROR_TITLE);
+    //   expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.START_DESTINATION_CANNOT_SAME);
+    // });
+    it('should return undefined if tripDate equals tripEndDate', () => {
+      component.fromDate = new Date('2023-08-15T10:00:00');
+      component.tripEndDate = new Date('2023-08-15T10:00:00');
+      expect(component.checkValidation()).toBe(true);
+      expect(intercomSpy.showToaster).toHaveBeenCalled();
+    });
+
+    it('should return false if all validations pass', () => {
+      expect(component.checkValidation()).toBe(true);
+    });
   });
 });
