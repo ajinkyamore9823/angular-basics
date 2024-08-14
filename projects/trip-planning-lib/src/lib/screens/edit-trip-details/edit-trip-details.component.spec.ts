@@ -693,7 +693,7 @@ describe('EditTripDetailsComponent', () => {
       const originalDate = Date;
       const currentDate = new Date();
       
-      // Mock the Date constructor to always return the current date
+      
       (global as any).Date = class extends Date {
         constructor() {
           super();
@@ -708,7 +708,7 @@ describe('EditTripDetailsComponent', () => {
       component.afterDateSelectedForEnd(slightlyFutureDate);
       expect(component.tripEndDate).toEqual(slightlyFutureDate);
 
-      // Restore the original Date constructor
+     
       (global as any).Date = originalDate;
     });
   });
@@ -723,7 +723,7 @@ describe('EditTripDetailsComponent', () => {
         spyOn(component, 'isDatesValid').and.returnValue(true);
       }
 
-      // Mock the translate service
+      
       translateServiceSpy.instant.and.returnValue('Translated Text');
     });
 
@@ -745,31 +745,6 @@ describe('EditTripDetailsComponent', () => {
       expect(component.checkValidation()).toBe(true);
       expect(intercomSpy.showToaster).toHaveBeenCalled();
     });
-    // it('should handle error for same start and drop locations', () => {
-    //   component.showErrorForSameLocation = true;
-      
-    //   component.selectedDropData = { position: { lat: 1, lon: 1 } };
-    //   component.selectedPickupData = { position: { lat: 0, lon: 0 } };
-    //   component.fromDate = new Date('2023-08-15');
-    //   component.tripEndDate = new Date('2023-08-16');
-      
-    //   (component.isStopsValid as jasmine.Spy).and.returnValue(true);
-    //   (component.isDatesValid as jasmine.Spy).and.returnValue(true);
-
-    //   const result = component.checkValidation();
-
-    //   expect(result).toBe(true);
-
-    //   expect(intercomSpy.showToaster).toHaveBeenCalledWith(
-    //     'Translated Text',
-    //     'Translated Text',
-    //     TOASTER_TYPES.ERROR
-    //   );
-
-    //   // Verify that the correct translation keys were used
-    //   expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.ERROR_TITLE);
-    //   expect(translateServiceSpy.instant).toHaveBeenCalledWith(component.START_DESTINATION_CANNOT_SAME);
-    // });
     it('should return undefined if tripDate equals tripEndDate', () => {
       component.fromDate = new Date('2023-08-15T10:00:00');
       component.tripEndDate = new Date('2023-08-15T10:00:00');
