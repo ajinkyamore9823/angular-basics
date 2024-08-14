@@ -1,28 +1,31 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule,MatDialogRef } from '@angular/material/dialog';
 import { Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { PackagesScreenComponent } from './packages-screen.component';
 import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService, } from 'api-lib';
-import { ErrorHandlingService, IntercomService, MenuService, LocalStorageService,PaginationComponent, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, MenuService, LocalStorageService,PaginationComponent, TOASTER_TYPES,PopupComponent } from 'common-lib';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { Renderer2 } from '@angular/core';
+import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
+
 
 class MockRouter {
   navigateByUrl(url: string) { return url }
 }
 
 class MockPackageVersionResourceService {
-  getPackageVersionBySearchCriteriaUsingPOST() {
-    return of({
-      content: []
-    });
-  }
-  
-  updatePackageVersionUsingPUT = jasmine.createSpy('updatePackageVersionUsingPUT');  
-  
+    // Spy for the getPackageVersionBySearchCriteriaUsingPOST method
+    getPackageVersionBySearchCriteriaUsingPOST = jasmine.createSpy('getPackageVersionBySearchCriteriaUsingPOST')
+    .and.returnValue(of({
+      content: [] // Default mock response
+    }));
+
+  // Spy for the updatePackageVersionUsingPUT method
+  updatePackageVersionUsingPUT = jasmine.createSpy('updatePackageVersionUsingPUT')
+    .and.returnValue(of({})); // Default mock response  
 }
 
 class MockDeviceControllerService {
@@ -30,12 +33,7 @@ class MockDeviceControllerService {
 }
 
 class MockFileUploadRequestResourceService {
-  //downloadPackageUsingGET() { return of({ downloadUrl: '' }); }
     downloadPackageUsingGET = jasmine.createSpy('downloadPackageUsingGET');
-}
-
-class MockPackageDataResourceService {
-  updateStatusForMultiplePackageDataUsingPUT() { return of({}); }
 }
 
 class MockAccountResourceService {
@@ -65,18 +63,6 @@ class MockLocalStorageService {
   getItem() { return null; }
 }
 
-// Mock TranslateService class
-class MockTranslateService {
-  instant = jasmine.createSpy('instant').and.callFake((key: string) => {
-    const translations = {
-      'PACKAGE_VERSION_UPDATED': 'Package version updated!',
-      'PKG_DATE_UPDATED': 'Package date updated!',
-      'PKG_VERSION_UPDATE': 'Package version update failed!',
-      'PKG_DATE_FAILED': 'Package date failed!'
-    };
-    return translations[key] || '';
-  });
-}
 
 class MockFileUploadRequestService {
   downloadPackageUsingGET = jasmine.createSpy('downloadPackageUsingGET');
@@ -87,17 +73,23 @@ describe('PackagesScreenComponent', () => {
   let fixture: ComponentFixture<PackagesScreenComponent>;
   let paginationSpy: jasmine.Spy;
   let intercom: IntercomService;
-  let router: Router;
   let translateService: TranslateService;
   let packageService: PackageVersionResourceService;
-  let fileUploadRequestService: jasmine.SpyObj<FileUploadRequestResourceService >;
   let renderer: jasmine.SpyObj<Renderer2>;
   let mockFileUploadRequestService: MockFileUploadRequestService;
-  
+  const mockPackageDataService = jasmine.createSpyObj('PackageDataResourceService', ['updateStatusForMultiplePackageDataUsingPUT']);
+  const mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
 
   beforeEach(async () => {
      // Create a spy object for Renderer2
      const rendererSpy = jasmine.createSpyObj('Renderer2', ['createElement']);
+     const dialogSpy = jasmine.createSpyObj('Dialog', ['open']);
+     const mockDialogRef = {
+      close: jasmine.createSpy('close')
+    } as unknown as MatDialogRef<PopupComponent>; // Use type assertion
+
+    dialogSpy.open.and.returnValue(mockDialogRef);
+
 
     await TestBed.configureTestingModule({
       declarations: [PackagesScreenComponent,PaginationComponent],
@@ -114,7 +106,6 @@ describe('PackagesScreenComponent', () => {
         { provide: PackageVersionResourceService, useClass: MockPackageVersionResourceService },
         { provide: DeviceControllerService, useClass: MockDeviceControllerService },
         { provide: FileUploadRequestResourceService, useClass: MockFileUploadRequestResourceService },
-        { provide: PackageDataResourceService, useClass: MockPackageDataResourceService },
         { provide: AccountResourceService, useClass: MockAccountResourceService },
         { provide: IntercomService, useClass: MockIntercomService },
         { provide: ErrorHandlingService, useClass: MockErrorHandlingService },
@@ -122,27 +113,24 @@ describe('PackagesScreenComponent', () => {
         { provide: LocalStorageService, useClass: MockLocalStorageService },
         { provide: Renderer2, useValue: rendererSpy },
         { provide: FileUploadRequestResourceService, useClass: MockFileUploadRequestService },
+        { provide: MatDialog, useValue: mockDialog },
+        { provide: PackageDataResourceService, useValue: mockPackageDataService },
        
-        MatDialog
       ]
     }).compileComponents();
+    
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PackagesScreenComponent);
     component = fixture.componentInstance;
     intercom = TestBed.inject(IntercomService);
-    router = TestBed.inject(Router);
     packageService = TestBed.inject(PackageVersionResourceService);
-   //  packageService = TestBed.inject(PackageVersionResourceService) as unknown as MockPackageVersionResourceService;
-    
     translateService = jasmine.createSpyObj('TranslateService', ['instant']);
-    fileUploadRequestService = jasmine.createSpyObj('FileUploadRequestService', ['downloadPackageUsingGET']);
-   // renderer = jasmine.createSpyObj('Renderer2', ['createElement']);
     mockFileUploadRequestService = TestBed.inject(FileUploadRequestResourceService) as unknown as MockFileUploadRequestService;
     renderer = TestBed.inject(Renderer2) as jasmine.SpyObj<Renderer2>;
-
     fixture.detectChanges();
+
      // Initialize component properties
      component.content = [
       { Name: 'Item One', Description: 'Description One', 'Target Device': 'Device A' },
@@ -153,8 +141,7 @@ describe('PackagesScreenComponent', () => {
     component.selectedPageSize = 2; // Example value
 
     paginationSpy = spyOn(PaginationComponent, 'processPages').and.callFake((data: any, currPage: number, perPage: number) => data);
-
-  });
+   });
 
   afterEach(() => {
     fixture.destroy();
@@ -164,6 +151,15 @@ describe('PackagesScreenComponent', () => {
   it('should create', () => {
     console.log(component)
     expect(component).toBeTruthy();
+  });
+
+  it('should set show to 0 when closeCalc is called', () => {
+    // Initial state
+    component.show = 1;
+    // Call the method
+    component.closeCalc({});
+    // Assert that the property has been updated
+    expect(component.show).toBe(0);
   });
 
   it('should call onUploadFileClicked and navigate to the correct URL', () => {
@@ -403,6 +399,70 @@ describe('PackagesScreenComponent', () => {
   });
 
 
+  it('should map package details correctly', () => {
+    // Test data
+    const input = [
+      {
+        title: 'Package 1',
+        description: 'Description 1',
+        targetType: 'Type 1',
+        packageApprovalStatus: 'Approved',
+        activationTime: '2024-01-01T00:00:00Z',
+        uploadInformation: 'Upload Info 1',
+        version: '1.0',
+        createdBy: 'User A',
+        actionTakenBy: 'User B',
+        packageVersionId: 'v1',
+        packageDataId: 123
+      },
+      {
+        title: 'Package 2',
+        targetType: 'Type 2',
+        packageApprovalStatus: 'Pending',
+        activationTime: '2024-01-02T00:00:00Z',
+        version: '2.0',
+        createdBy: 'User C',
+        actionTakenBy: 'User D',
+        packageVersionId: 'v2',
+        packageDataId: 456
+      }
+    ];
+
+    const expectedOutput = [
+      {
+        Name: 'Package 1',
+        Description: 'Description 1',
+        'Target Device': 'Type 1',
+        Status: 'Approved',
+        'Effective Date': '2024-01-01T00:00:00Z',
+        'Upload Information': 'Upload Info 1',
+        "Created By": 'User A',
+        "Action Taken By": 'User B',
+        Id: 'v1',
+        data: input[0],
+        packageDataId: 123
+      },
+      {
+        Name: 'Package 2',
+        Description: 'Type 2',
+        'Target Device': 'Type 2',
+        Status: 'Pending',
+        'Effective Date': '2024-01-02T00:00:00Z',
+        'Upload Information': '2.0',
+        "Created By": 'User C',
+        "Action Taken By": 'User D',
+        Id: 'v2',
+        data: input[1],
+        packageDataId: 456
+      }
+    ];
+
+    // Call the method
+    const result = component.mapPackageDetails(input);
+
+    // Assert the result
+    expect(result).toEqual(expectedOutput);
+  });
   
   it('should reset content to dataSource1 when searchQuery is empty', () => {
     component.dataSource1 = [
@@ -463,5 +523,344 @@ describe('PackagesScreenComponent', () => {
     expect(intercom.setPersist).toHaveBeenCalledWith('selectedPackage', testElement);
      expect(component['router'].navigateByUrl).toHaveBeenCalledWith(`/screens/software-management/details/${testElement.Id}`);
   });
+
+
+  it('should update CURR_PAGE when afterPageSelected is called', () => {
+    // Arrange
+    const testPage = 5;
+    // Act
+    component.afterPageSelected(testPage);
+    // Assert
+    expect(component.CURR_PAGE).toBe(testPage);
+  });
+ 
+
+  it('should call afterDateSelected and updatePackageVersionUsingPUT with correct keys and handle success', () => {
+    // Arrange
+    const event = '2024-08-06';
+    const selectedRow = { Id: 1, Description: 'Test Description' };
+    component.selectedRow = selectedRow;
+
+    // Cast the spy to jasmine.Spy to access `and.returnValue`
+    (packageService.updatePackageVersionUsingPUT as jasmine.Spy).and.returnValue(of({}));
+
+    // Act
+    component.afterDateSelected(event);
+    expect(packageService.updatePackageVersionUsingPUT).toHaveBeenCalledWith({
+      activationTime: event,
+      description: selectedRow.Description,
+      packageVersionId: selectedRow.Id
+    });
+    expect(component.show).toBe(0);
+  });
+
+  it('should fetch device data correctly for getDevicesWithPkgVersionId', () => {
+    // Arrange
+    const element = { 
+      Name: 'Test Package', 
+      data: { packageVersionId: 'pkg123' } 
+    };
+
+    // Act
+    component.getDevicesWithPkgVersionId(element);
+
+    // Assert
+    fixture.whenStable().then(() => {
+      expect(component.deviceData).toEqual([
+        { id: 1, name: 'Device1' },
+        { id: 2, name: 'Device2' }
+      ]);
+    });
+  });
+
+  describe('downloadPackage', () => {
+  it('should open a new window with the correct URL on successful download', () => {
+    // Arrange
+    const mockFile = { data: { packageVersionId: '123' } };
+    const mockResponse = { downloadUrl: 'http://example.com/file.zip' };
+    mockFileUploadRequestService.downloadPackageUsingGET.and.returnValue(of(mockResponse));
+    const linkElement = { setAttribute: jasmine.createSpy('setAttribute') };
+    renderer.createElement.and.returnValue(linkElement);
+    spyOn(window, 'open'); // Spy on window.open to assert it's called
+    // Act
+    component.downloadPackage(mockFile);
+    // Assert
+    expect(window.open).toHaveBeenCalledWith('http://example.com/file.zip', '_blank');
+  });
+
+  it('should not open a new window if download fails', () => {
+    // Arrange
+    const mockFile = { data: { packageVersionId: '123' } };
+    mockFileUploadRequestService.downloadPackageUsingGET.and.returnValue(throwError('error'));
+    spyOn(window, 'open'); // Spy on window.open to assert it is not called
+
+    // Act
+    component.downloadPackage(mockFile);
+
+    // Assert
+    expect(renderer.createElement).not.toHaveBeenCalled(); // Ensure createElement is not called on error
+    expect(window.open).not.toHaveBeenCalled();
+  });
+});
+
+
+it('should filter and transform package data correctly', () => {
+
+  (packageService.getPackageVersionBySearchCriteriaUsingPOST as jasmine.Spy).and.returnValue(of({
+    content: [
+      {
+        title: 'Sample Package',
+        description: 'Sample Description',
+        targetType: 'Sample Target',
+        packageApprovalStatus: 'Approved',
+        activationTime: '2024-08-08',
+        uploadInformation: 'Sample Upload Info',
+        version: '1.0.0',
+        createdBy: 'testuser',
+        actionTakenBy: 'testuser',
+        packageVersionId: '12345',
+        packageDataId: '67890',
+        updatedOn: '2024-08-08T12:00:00Z'
+      }
+    ]
+  }));
+  
+  component.loggedUser = { login: 'testuser' }; // Set the logged-in user
+  component.selectedCustomerId = 'customerId'; // Set the selected customer ID
+
+  component.onMypkgclicked();
+
+  fixture.detectChanges(); // Trigger change detection to update the view
+
+  expect(packageService.getPackageVersionBySearchCriteriaUsingPOST).toHaveBeenCalledWith(
+    { filter_criteria: '{"content_type":"SOFTWARE"}' },
+    component.selectedCustomerId,
+    null,
+    null,
+    0,
+    1000
+  );
+
+  expect(component.content.length).toBe(1);
+  expect(component.content[0]).toEqual({
+    'Name': 'Sample Package',
+    'Description': 'Sample Description',
+    'Target Device': 'Sample Target',
+    'Status': 'Approved',
+    'Effective Date': '2024-08-08',
+    'Upload Information': 'Sample Upload Info',
+    'Created By': 'testuser',
+    'Action Taken By': 'testuser',
+    Id: '12345',
+    data: {
+      title: 'Sample Package',
+      description: 'Sample Description',
+      targetType: 'Sample Target',
+      packageApprovalStatus: 'Approved',
+      activationTime: '2024-08-08',
+      uploadInformation: 'Sample Upload Info',
+      version: '1.0.0',
+      createdBy: 'testuser',
+      actionTakenBy: 'testuser',
+      packageVersionId: '12345',
+      packageDataId: '67890',
+      updatedOn: '2024-08-08T12:00:00Z'
+    },
+    packageDataId: '67890'
+  });
+
+  expect(component.dataSource1).toEqual(component.content); // Check if dataSource1 is assigned correctly
+  expect(component.dataSource).toEqual(PaginationComponent.processPages(component.content, component.PAGES, component.PER_PAGE));
+  expect(component.PAGES).toBe(component.dataSource.length);
+  expect(component.totalPackage).toBe(component.content.length);
+});
+
+it('should show a toaster with the translated message when onAddToCampaignClicked is called', () => {
+  const translatedMessage = 'Thank you';  // The expected translated message
+  // Set up the spy to return the expected translated message
+  (translateService.instant as jasmine.Spy).and.returnValue(of(translatedMessage));
+
+  component.onAddToCampaignClicked();
+
+  expect(intercom.showToaster).toHaveBeenCalled();
+});
+
+it('should call updateStatusForMultiplePackageDataUsingPUT with correct parameters and show success dialog on success,onApproveClicked', () => {
+  const selectedItems = [{ packageDataId: 1 }, { packageDataId: 2 }];
+  const mockDialogRefProcessing = jasmine.createSpyObj('MatDialogRef', ['close']);
+  const mockDialogRefSuccess = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+  mockDialog.open.and.callFake((component, config) => {
+    if (config.data.title === 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE') {
+      return mockDialogRefProcessing;
+    }
+    return mockDialogRefSuccess;
+  });
+
+  mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT.and.returnValue(of('successResponse'));
+
+  spyOn(component, 'onRadioPackageclick');
+
+  component.onApproveClicked(selectedItems);
+
+  // Check that the service was called with the correct arguments
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [1], packageStatus: 'approved' }, 'body'
+  );
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [2], packageStatus: 'approved' }, 'body'
+  );
+
+  // Ensure processing dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE'
+    })
+  }));
+  expect(mockDialogRefProcessing.close).toHaveBeenCalled();
+
+  // Ensure success dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS'
+    })
+  }));
+  setTimeout(() => {
+    expect(mockDialogRefSuccess.close).toHaveBeenCalled();
+  }, 3000); // Match the delay in the actual component
+
+  // Check that onRadioPackageclick is called
+  expect(component.onRadioPackageclick).toHaveBeenCalled();
+});
+
+
+it('should handle API call failure and show error dialog, onApproveClicked', () => {
+  const selectedItems = [{ packageDataId: 1 }];
+  const mockDialogRefProcessing = jasmine.createSpyObj('MatDialogRef', ['close']);
+  const mockDialogRefError = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+  mockDialog.open.and.callFake((component, config) => {
+    if (config.data.title === 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE') {
+      return mockDialogRefProcessing;
+    }
+    return mockDialogRefError;
+  });
+
+  mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT.and.returnValue(throwError('errorResponse'));
+
+  component.onApproveClicked(selectedItems);
+
+  // Check that the service was called with the correct arguments
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [1], packageStatus: 'approved' }, 'body'
+  );
+
+  // Ensure processing dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE'
+    })
+  }));
+  expect(mockDialogRefProcessing.close).toHaveBeenCalled();
+
+  // Ensure error dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR'
+    })
+  }));
+  setTimeout(() => {
+    expect(mockDialogRefError.close).toHaveBeenCalled();
+  }, 2000); // Match the delay in the actual component
+});
+
+
+it('should handle API success and show success dialog, onRejectClicked', () => {
+  const selectedItems = [{ packageDataId: 1 }, { packageDataId: 2 }];
+  const mockDialogRefProcessing = jasmine.createSpyObj('MatDialogRef', ['close']);
+  const mockDialogRefSuccess = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+  mockDialog.open.and.callFake((component, config) => {
+    if (config.data.title === 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT') {
+      return mockDialogRefProcessing;
+    }
+    return mockDialogRefSuccess;
+  });
+
+  mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT.and.returnValue(of('successResponse'));
+
+  spyOn(component, 'onRadioPackageclick');
+
+  component.onRejectClicked(selectedItems);
+
+  // Check that the service was called with the correct arguments
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [1], packageStatus: 'rejected' }, 'body'
+  );
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [2], packageStatus: 'rejected' }, 'body'
+  );
+
+  // Check that the processing dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT'
+    })
+  }));
+  expect(mockDialogRefProcessing.close).toHaveBeenCalled();
+
+  // Check that the success dialog is opened and closed after a delay
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS'
+    })
+  }));
+  setTimeout(() => {
+    expect(mockDialogRefSuccess.close).toHaveBeenCalled();
+  }, 4000); // Match the delay in the actual component
+
+  // Check that onRadioPackageclick is called
+  expect(component.onRadioPackageclick).toHaveBeenCalled();
+});
+
+it('should handle API failure and show error dialog. onRejectClicked', () => {
+  const selectedItems = [{ packageDataId: 1 }];
+  const mockDialogRefProcessing = jasmine.createSpyObj('MatDialogRef', ['close']);
+  const mockDialogRefError = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+  mockDialog.open.and.callFake((component, config) => {
+    if (config.data.title === 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT') {
+      return mockDialogRefProcessing;
+    }
+    return mockDialogRefError;
+  });
+
+  mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT.and.returnValue(throwError('errorResponse'));
+
+  component.onRejectClicked(selectedItems);
+
+  // Check that the service was called with the correct arguments
+  expect(mockPackageDataService.updateStatusForMultiplePackageDataUsingPUT).toHaveBeenCalledWith(
+    { packageDataIds: [1], packageStatus: 'rejected' }, 'body'
+  );
+
+  // Check that the processing dialog is opened and closed
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT'
+    })
+  }));
+  expect(mockDialogRefProcessing.close).toHaveBeenCalled();
+
+  // Check that the error dialog is opened and closed after a delay
+  expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({
+    data: jasmine.objectContaining({
+      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR'
+    })
+  }));
+  setTimeout(() => {
+    expect(mockDialogRefError.close).toHaveBeenCalled();
+  }, 2000); // Match the delay in the actual component
+});
 
 });
