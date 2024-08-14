@@ -986,6 +986,8 @@ describe('VehicleMonitoringComponent', () => {
     component.selectedVehicleType = 'Car';
     component.selectedFuelType = 'Petrol';
     component.selectedVehicleBrands = ['Toyota'];
+    spyOn(component, 'getFilterVehicles');
+    spyOn(component, 'getFiltersForSort');
 
     component.resetFilters();
 
@@ -995,6 +997,8 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.vehicleTypeDrop.value).toBeNull();
     expect(component.fuelTypeDrop.value).toBeNull();
     expect(component.vehicleBrandDrop.value).toEqual([]);
+    expect(component.getFilterVehicles).toHaveBeenCalledTimes(1);
+    expect(component.getFiltersForSort).toHaveBeenCalledTimes(1);
   });
 
   it('should handle tab selection correctly', () => {

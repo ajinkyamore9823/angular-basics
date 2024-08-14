@@ -100,6 +100,13 @@
     cursor: default;
   }
 
+  .kamp-secondary-button-with-border:disabled,
+  .kamp-secondary-button-with-border[disabled] {
+    color: var(--secondary-disabled-button-text-color);
+    border: 1px solid var(--secondary-disabled-button-border-color);
+    cursor: default;
+  }
+  
   .disabled-button img {
     opacity: 0.5;
   }

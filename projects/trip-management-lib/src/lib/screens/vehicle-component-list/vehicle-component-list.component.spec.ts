@@ -337,6 +337,7 @@ describe('VehicleComponentListComponent', () => {
       fleetId?: number,
       fuelType?: string,
       search?: string,
+      statusFilter?:string,
       vehicleId?: string
     ): Observable<Blob> {
       const blob = new Blob(['mock excel data'], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -378,6 +379,7 @@ describe('VehicleComponentListComponent', () => {
       component.fleetId ? parseInt(component.fleetId, 10) : undefined,
       undefined,
       undefined,
+      component.activeFilterStatus? component.activeFilterStatus : undefined,  
       component.selectedVehicleId,
     );
   
