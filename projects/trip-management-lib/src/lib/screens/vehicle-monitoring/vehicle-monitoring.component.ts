@@ -1765,6 +1765,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.vehicleTypeDrop.value = null;
     this.fuelTypeDrop.value = null;
     this.vehicleBrandDrop.value = []; 
+    this.getFilterVehicles();
     this.getFiltersForSort();
   }
 
