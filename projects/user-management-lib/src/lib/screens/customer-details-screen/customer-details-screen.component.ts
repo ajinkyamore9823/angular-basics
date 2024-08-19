@@ -1557,9 +1557,9 @@ export class CustomerDetailsScreenComponent implements OnInit {
     this.showView = view;
   }
 
-  ss(event: any) {
-    // console.log(event);
-  }
+  // ss(event: any) {
+  //   // console.log(event);
+  // }
 
   getReferenceDataType(type) {
     switch (type) {

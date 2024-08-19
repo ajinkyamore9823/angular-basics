@@ -5,10 +5,10 @@ import { Router } from '@angular/router';
 import { CustomerInfoDTO, CustomerSummaryDTO, FileDetailsRespDTO, PageOfAgencyRespDTO, PageOfFileDetailsRespDTO, UserResourceService } from 'api-lib';
 import { DeviceControllerService } from 'api-lib';
 import { ReferenceDataFilesControllerService, AccountResourceService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { IntercomService, LocalStorageService } from 'common-lib';
 import { FormsModule } from '@angular/forms';
 import { CustomerDetailsScreenComponent } from './customer-details-screen.component';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { Utility } from '../../utility';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
@@ -31,6 +31,9 @@ describe('CustomerDetailsScreenComponent', () => {
     totalPages: 1,
     totalElements:1 
   };
+  let mockCustomerData = {
+    content: [{name:'cust1',imageUrl:'url1'},{name:'cust2',imageUrl:''}]
+  }
 
   beforeEach(() => {
     const spy = jasmine.createSpyObj('ReferenceDataFilesControllerService', ['getAllFileDetailsUsingGET']);
@@ -47,7 +50,8 @@ describe('CustomerDetailsScreenComponent', () => {
     const userResourceServiceStub = () => ({
       getCustomersByIdUsingGET: customerId => ({ subscribe: f => f({}) }),
       getCustomersUsingGET: () => ({ subscribe: f => f({}) }),
-      getSummaryByIdUsingGET: customerId => ({ subscribe: f => f({}) })
+      getSummaryByIdUsingGET: customerId => ({ subscribe: f => f({}) }),
+      getSpecificDetailsForCustomerUsingGET: userId => ({ subscribe : callback => callback(mockCustomerData)}) 
     });
     const deviceControllerServiceStub = () => ({
       getAllAgencyByCustomerIdUsingGET: (
@@ -111,22 +115,47 @@ describe('CustomerDetailsScreenComponent', () => {
         subscribe: f => f({})
       })
     });
+    const mockFileData = {
+      content:[    
+        { uploadedOn: '2022-01-01T12:00:00' },    
+        { uploadedOn: '2022-01-02T12:00:00' },    
+        { uploadedOn: '2022-01-03T12:00:00' }  
+      ]
+    }
     const referenceDataFilesControllerServiceStub = () => ({
-      getAllFileDetailsUsingGET: (customerId, arg1) => ({
-        subscribe: f => f({})
+      getAllFileDetailsUsingGET: (customerId, type) => ({
+        subscribe: callback => callback(mockFileData)
       })
     });
     const intercomServiceStub = () => ({
       setPersist: (string, customerDetails) => ({}),
-      // getPersist: key => {
-      //   switch (key) {
-      //     case 'selectionCustomer': return {customerId: 1,imageUrl:'abc', name:'demo'};
-      //   }
-      // },
-      getPersist: key =>({}),
-      setComponentState: (string, sHOW) => ({}),
-      setSelectedModule: string => ({})
+      getPersist: (key) => {
+        switch (key) {
+          case 'selectionCustomer': 
+                return {customerId: 1,imageUrl:'url1', name:'cust1'};
+        }
+      },
+      // getPersist: key =>({}),
+      // setComponentState: (string, sHOW) => ({}),
+      // setSelectedModule: string => ({}),
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      setComponentState: jasmine.createSpy('setComponentState'),
+      // showToaster: jasmine.createSpy('showToaster'),
+      // setPersist: jasmine.createSpy('setPersist')
     });
+
+    const localStorageStub = {
+      getItem: jasmine.createSpy('getItem').and.callFake(key => {
+        if (key === 'authTokens') {
+          return JSON.stringify('fakeAuthToken');
+        }
+        if (key === 'userData') {
+          return JSON.stringify({ id: 1 });
+        }
+        return null;
+      })
+    }; 
+       
     TestBed.configureTestingModule({
       imports: [FormsModule, HttpClientModule, HttpClientTestingModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
@@ -144,6 +173,7 @@ describe('CustomerDetailsScreenComponent', () => {
           useFactory: referenceDataFilesControllerServiceStub
         },
         { provide: IntercomService, useFactory: intercomServiceStub },
+        // { provide: LocalStorageService, useValue: localStorageStub },
         AccountResourceService
       ]
     });
@@ -165,9 +195,178 @@ describe('CustomerDetailsScreenComponent', () => {
   //start 
 
   it('ngOnInit',()=>{
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    // console.log("userData : " + component.loggedUser);
+    // console.log("selectionCustomer : " + component.selectionCustomer);
+    // console.log("authToken : " + localStorage.getItem('authTokens'));
+    // console.log("agencyData : " + component.agencyData);
+    // component.selectedCustomerView=[];
+    // component.allSortType=[];
+    // component.loggedUser = { id: 1 };
+
     component.ngOnInit();
-    // console.log("this.selectionCustomer : "+ Object.keys(component.selectionCustomer).length);
+
+    expect(intercomServ.setSelectedModule).toHaveBeenCalledWith('customer-mgmt');
+    expect(intercomServ.setComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown', 'SHOW');
   })
+
+  it('should update sort order to desc when same key is selected and current order is asc', () => {
+    const key = { value: 'some-key' };
+    component.currentSortKey = key.value;
+    component.currentSortOrder = ',asc';
+    spyOn(component,'getRefDataForKey');
+  
+    component.afterSelectingSortKey(key);
+  
+    expect(component.currentSortOrder).toBe(',desc');
+    expect(component.getRefDataForKey).toHaveBeenCalledWith(component.activeSlide, `${key.value},desc`);
+  });
+
+  it('should add device to selectedDevices when it is empty', () => {
+    const device = { deviceId: 1, name: 'Device 1' };
+    component.selectedDevices = [];
+  
+    component.onSelectDevice(device);
+  
+    expect(component.selectedDevices.length).toBe(1);
+    expect(component.selectedDevices).toContain(device);
+    expect(component.selectedDevicesForFilter).toEqual(component.selectedDevices);
+  });
+
+  it('getReferenceDataType',()=>{
+    const inputType = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY'  
+    let result = component.getReferenceDataType(inputType);
+    expect(result).toEqual('agency');
+
+    const inputType2 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR'   
+    let result2 = component.getReferenceDataType(inputType2);
+    expect(result2).toEqual('operator');
+
+    const inputType3 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY'   
+    let result3 = component.getReferenceDataType(inputType3);
+    expect(result3).toEqual('facility');
+
+    const inputType4 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION'   
+    let result4 = component.getReferenceDataType(inputType4);
+    expect(result4).toEqual('station');
+
+    const inputType5 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION'   
+    let result5 = component.getReferenceDataType(inputType5);
+    expect(result5).toEqual('substation');
+
+    const inputType6 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE'   
+    let result6 = component.getReferenceDataType(inputType6);
+    expect(result6).toEqual('vehicle');
+
+    const inputType7 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION'   
+    let result7 = component.getReferenceDataType(inputType7);
+    expect(result7).toEqual('vehicle-device-position');
+
+    const inputType8 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY'   
+    let result8 = component.getReferenceDataType(inputType8);
+    expect(result8).toEqual('gate-array');
+
+    const inputType9 = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION'   
+    let result9 = component.getReferenceDataType(inputType9);
+    expect(result9).toEqual('station-device-position');
+  })
+
+  it('should call onViewExistingFiles', ()=>{
+    component.onViewExistingFiles();
+  })
+
+  it('should handle error when downloading file', () => {
+    const error = {
+      url: 'errorurl',
+      error: {
+        text: 'Error downloading file'
+      }
+    };
+    const deviceControllerService:DeviceControllerService = fixture.debugElement.injector.get(DeviceControllerService);
+    spyOn(deviceControllerService, 'downloadFileUsingGET').and.returnValue(throwError(error));
+    spyOn(window, 'open');
+  
+    component.downloadFile({ fileId: '123' });
+  
+    expect(window.open).toHaveBeenCalledWith(error.error.text, '_blank');
+  });
+
+  it('should filter ref data based on search text', () => {
+    const searchText = 'ag';
+    // const refDataSet = [
+    //   { agencyName: 'Agency 1', geographicalArea: 'Area 1', customerId: 1, agencyId: 1 },
+    //   { operatorName: 'Operator 1', geographicalArea: 'Area 3', customerId: 3, operatorId: 3 , operatorTypeStatus: 'active'},
+    //   { facilityName: 'Facility 1', geographicalArea: 'Area 4', operatorId: 4, facilityId: 4 , latitude : 1.234 , longitude: 1.234},
+    //   { stationName: 'Station 1', geographicalArea: 'Area 5', operatorId: 5, stationId: 5 , latitude : 1.234 , longitude: 1.234},
+    //   { subStationName: 'Sub Station 1', stationId: 6, subStationId: 6 },
+    //   { vehicleId: 7, facilityId: 7, operatorId: 7 },
+    //   { position: 'Position 1', vehicleId: 8, operatorId: 8, logicalDeviceId: 'Logical Device 1' , deviceType: 'demoType'},
+    //   { arrayName: 'Array 1', stationId: 9, subStationId: 9, arrayId: 9 },
+    //   { positionName: 'Position 2', stationId: 10, logicalDeviceId: 'Logical Device 2', arrayPosition: 10, subStationId: 10, hostDevice: 'Host Device 1', arrayId: 10, deviceType: 'Device Type 1', hostDeviceId: 'Host Device Id 1' }
+    // ];
+    const refDataSet = [
+      {
+        agencyName: "Agency 1",
+        geographicalArea: "Area 1",
+        customerId: 1,
+        agencyId: 10,
+        operatorName: "Operator 1",
+        operatorId: 20,
+        operatorTypeStatus: "Active",
+        facilityName: "Facility 1",
+        facilityId: 30,
+        latitude: 37.7749,
+        longitude: -122.4194,
+        stationName: "Station 1",
+        stationId: 40,
+        subStationName: "Sub Station 1",
+        subStationId: 50,
+        vehicleId: 60,
+        logicalDeviceId: "LD1",
+        deviceType: "Type 1",
+        position: "Position 1",
+        hostDevice: "Host 1",
+        hostDeviceId: "HD1",
+        arrayName: "Array 1",
+        arrayId: 70,
+        arrayPosition: 1,
+        positionName: 'pos1'
+      },
+    ];
+  
+    component.refDataSet = refDataSet;
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY';
+    component.updateSelectedSearchModelForData(searchText);
+  
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.OPERATOR';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FACILITY';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.SUB_STATION';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.VEHICLE_DEVICE_POSITION';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.GATE_ARRAY';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.STATION_DEVICE_POSITION';
+    component.updateSelectedSearchModelForData(searchText);
+
+    component.activeSlide = 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.ABC';
+    component.updateSelectedSearchModelForData(searchText);
+  
+  });
 
   it('should set key to CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.AGENCY when key is Agency', () => {
     const key = 'Agency';
