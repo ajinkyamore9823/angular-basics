@@ -23,7 +23,7 @@ cache: &global_npm_cache
   policy: pull
 
 
-install:
+NPM-INSTALL:
   stage: install
   cache:
     key: $CI_JOB_NAME
