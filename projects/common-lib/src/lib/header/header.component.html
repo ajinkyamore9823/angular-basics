@@ -44,8 +44,26 @@
         </div>
         <mat-icon class="mx-1 expand-more-drop">expand_more</mat-icon>
       </div>
-      <mat-menu #menu="matMenu" class="logout-div-mat-menu">
-        <button mat-menu-item class="logout-btn" (click)="logout()">{{'COMMON.LOGOUT'|translate}}</button>
+      <mat-menu #menu="matMenu" class="language-filter-box-menu">
+        <div>
+          <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/user-settings"]'>
+            <span>
+              <img src="/assets/img/icon/header-settings.svg" alt="">
+            </span>
+            <span>
+              {{'COMMON.SETTINGS' | translate}}
+            </span>
+          </div>
+          <div mat-menu-item class="filter-menu-item-user" (click)="logout()">
+            <span>
+              <img src="/assets/img/icon/header-logout.svg" alt="">
+            </span>
+            <span>
+              {{'COMMON.LOGOUT' | translate}}
+            </span>
+          </div>
+        </div>
+        <!-- <button mat-menu-item class="logout-btn" (click)="logout()">{{'COMMON.LOGOUT'|translate}}</button> -->
       </mat-menu>
     </div>
   </div>

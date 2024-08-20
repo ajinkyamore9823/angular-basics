@@ -25,6 +25,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { UnitScreenComponent } from './screens/unit-screen/unit-screen.component';
+import { SettingConfirmationPopupComponent } from './components/setting-confirmation-popup/setting-confirmation-popup.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -39,7 +41,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NewRoleScreenComponent,
     EditRoleScreenComponent,
     RolePrivilegesScreenComponent,
-    RolesSelectionPopupComponent
+    RolesSelectionPopupComponent,
+    UnitScreenComponent,
+    SettingConfirmationPopupComponent
   ],
   imports: [
     TranslateModule.forRoot({

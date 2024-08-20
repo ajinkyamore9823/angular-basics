@@ -1,0 +1,163 @@
+<base-layout [pageTitle]="'COMMON.SETTINGS' | translate " [breadcrumb]="'COMMON.SETTINGS' |translate">
+  <div class="outermost-container">
+    <div class="buttons-container">
+
+      <div class="buttons-box">
+
+        <div class="">
+          <button class="kamp-secondary-button-with-border" (click)="cancelClick()">
+            {{'COMMON.CANCEL'|translate}}
+          </button>
+        </div>
+
+        <div class="">
+          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithOriginals()" (click)="resetClick()">
+            {{'COMMON.RESET_BUTTON'|translate}}
+          </button>
+        </div>
+
+        <div class="">
+          <button class="kamp-primary-button" [disabled]="checkValuesWithOriginals()" (click)="submitClick()">
+            {{'COMMON.SUBMIT'|translate}}
+          </button>
+        </div>
+      </div>
+
+      <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+        (afterTabSelected)="afterTabSelected($event)"></tabs>
+    </div>
+
+    <div *ngIf="activeSlide === unitsTabEnum">
+      <div class="unit-screen-border-div">
+        <div class="unit-screen-body">
+          <div class="unit-title">
+            {{'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE' | translate}}
+          </div>
+
+          <div class="unit-screen-form">
+            <form [formGroup]="unitForm">
+              <div class="input-group-div">
+                <div class="input-title-class">
+                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.DISTANCE' | translate}}
+                </div>
+                <div class="col">
+                  <div class="kamp-input-box">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+
+                      <mat-label class="material-select-placeholder">
+                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_DISTANCE' | translate}}
+                      </mat-label>
+
+                      <mat-select [disableOptionCentering]="true"
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="distance"
+                        #distanceDropDown (selectionChange)="afterSelectingDistance($event)">
+
+                        <mat-option *ngIf="!distanceArr.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_FOUND' | translate}}
+                        </mat-option>
+
+                        <mat-option *ngFor="let item of distanceArr" [value]="item.value">
+                          <div class="option-name-class">
+                            <span *ngIf="item.value == unitForm.get('distance').value">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item.name}}
+                          </div>
+                        </mat-option>
+
+                      </mat-select>
+
+                      <img *ngIf="!distanceDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img *ngIf="distanceDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-group-div">
+                <div class="input-title-class">
+                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.VOLUME' | translate}}
+                </div>
+                <div class="col">
+                  <div class="kamp-input-box">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+
+                      <mat-label class="material-select-placeholder">
+                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_VOLUME' | translate}}
+                      </mat-label>
+
+                      <mat-select [disableOptionCentering]="true"
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="volume"
+                        #volumeDropDown (selectionChange)="afterSelectingVolume($event)">
+
+                        <mat-option *ngIf="!volumeArr.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_FOUND' | translate}}
+                        </mat-option>
+
+                        <mat-option *ngFor="let item of volumeArr" [value]="item.value">
+                          <div class="option-name-class">
+                            <span *ngIf="item.value == unitForm.get('volume').value">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item.name}}
+                          </div>
+                        </mat-option>
+
+                      </mat-select>
+
+                      <img *ngIf="!volumeDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img *ngIf="volumeDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-group-div">
+                <div class="input-title-class">
+                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.TEMPERATURE' | translate}}
+                </div>
+                <div class="col">
+                  <div class="kamp-input-box">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+
+                      <mat-label class="material-select-placeholder">
+                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_TEMPERATURE' | translate}}
+                      </mat-label>
+
+                      <mat-select [disableOptionCentering]="true"
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="temperature"
+                        #temperatureDropDown (selectionChange)="afterSelectingTemperature($event)">
+
+                        <mat-option *ngIf="!temperatureArr.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_FOUND' | translate}}
+                        </mat-option>
+
+                        <mat-option *ngFor="let item of temperatureArr" [value]="item.value">
+                          <div class="option-name-class">
+                            <span *ngIf="item.value == unitForm.get('temperature').value">
+                              <img src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item.name}}
+                          </div>
+                        </mat-option>
+
+                      </mat-select>
+
+                      <img *ngIf="!temperatureDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img *ngIf="temperatureDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</base-layout>

@@ -120,6 +120,21 @@
     }
   },
   "ROLE_MANAGEMENT": {
+    "UNIT_SCREEN": {
+      "PREFERENCES": "Preferencias",
+      "UNIT_PREFERENCE": "Preferencia de Unidad",
+      "DISTANCE": "Distancia",
+      "SELECT_DISTANCE": "Seleccionar Distancia",
+      "VOLUME": "Volumen",
+      "SELECT_VOLUME": "Seleccionar Volumen",
+      "TEMPERATURE": "Temperatura",
+      "SELECT_TEMPERATURE": "Seleccionar Temperatura",
+      "CONFIRMATION_TITLE_MSG": "Cambiar Preferencia de Unidad",
+      "CONFIRMATION_DESCRIPTION_MSG": "Cambiar tu preferencia de unidad puede alterar el diseño y la experiencia de la aplicación.",
+      "CONFIRMATION_CONTINUE_MSG": "¿Deseas continuar?",
+      "YES_CONTINUE": "Sí, Continuar",
+      "CHANGE_UPDATED": "Cambio Actualizado"
+    },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
       "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Gestión de Roles > Privilegios de Rol",
@@ -3119,7 +3134,8 @@
     "UDIT":"AUDITAR",
     "LANGUAGE":"IDIOMA",
     "UUIT":"UUIT",
-    "CLOSE-1": "Cerrar"
+    "CLOSE-1": "Cerrar",
+    "SETTINGS": "Ajustes"
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",

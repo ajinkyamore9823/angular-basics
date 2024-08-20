@@ -119,6 +119,21 @@
     }
   },
   "ROLE_MANAGEMENT": {
+    "UNIT_SCREEN": {
+      "PREFERENCES": "Preferences",
+      "UNIT_PREFERENCE": "Unit Preference",
+      "DISTANCE": "Distance",
+      "SELECT_DISTANCE": "Select Distance",
+      "VOLUME": "Volume",
+      "SELECT_VOLUME": "Select Volume",
+      "TEMPERATURE": "Temperature",
+      "SELECT_TEMPERATURE": "Select Temperature",
+      "CONFIRMATION_TITLE_MSG": "Change Unit Preference",
+      "CONFIRMATION_DESCRIPTION_MSG": "Change your unit preference may alter the app's layout and experience.",
+      "CONFIRMATION_CONTINUE_MSG": "Do you want to continue?",
+      "YES_CONTINUE": "Yes Continue",
+      "CHANGE_UPDATED": "Change Updated"
+    },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Role Management",
       "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privilages",
@@ -3003,7 +3018,8 @@
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUAGE",
     "UUIT":"UUIT",
-    "CLOSE-1": "Close"
+    "CLOSE-1": "Close",
+    "SETTINGS": "Settings"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
