@@ -1,4 +1,4 @@
-<base-layout [pageTitle]="'COMMON.SETTINGS' | translate " [breadcrumb]="'COMMON.SETTINGS' |translate">
+<base-layout [pageTitle]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate " [breadcrumb]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' |translate">
   <div class="outermost-container">
     <div class="buttons-container">
 
@@ -11,7 +11,8 @@
         </div>
 
         <div class="">
-          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithOriginals()" (click)="resetClick()">
+          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithOriginals()"
+            (click)="resetClick()">
             {{'COMMON.RESET_BUTTON'|translate}}
           </button>
         </div>
@@ -31,7 +32,7 @@
       <div class="unit-screen-border-div">
         <div class="unit-screen-body">
           <div class="unit-title">
-            {{'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE' | translate}}
+            {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_UNIT_PREFERENCE' | translate}}
           </div>
 
           <div class="unit-screen-form">
@@ -56,12 +57,12 @@
                           {{'COMMON.NO_DATA_FOUND' | translate}}
                         </mat-option>
 
-                        <mat-option *ngFor="let item of distanceArr" [value]="item.value">
+                        <mat-option *ngFor="let item of distanceArr" [value]="item.unit">
                           <div class="option-name-class">
-                            <span *ngIf="item.value == unitForm.get('distance').value">
+                            <span *ngIf="item.unit == unitForm.get('distance').value">
                               <img src="assets/img/trip_selected_driver.png" alt="">
                             </span>
-                            {{item.name}}
+                            {{item.display_unit}}
                           </div>
                         </mat-option>
 
@@ -95,12 +96,12 @@
                           {{'COMMON.NO_DATA_FOUND' | translate}}
                         </mat-option>
 
-                        <mat-option *ngFor="let item of volumeArr" [value]="item.value">
+                        <mat-option *ngFor="let item of volumeArr" [value]="item.unit">
                           <div class="option-name-class">
-                            <span *ngIf="item.value == unitForm.get('volume').value">
+                            <span *ngIf="item.unit == unitForm.get('volume').value">
                               <img src="assets/img/trip_selected_driver.png" alt="">
                             </span>
-                            {{item.name}}
+                            {{item.display_unit}}
                           </div>
                         </mat-option>
 
@@ -134,12 +135,12 @@
                           {{'COMMON.NO_DATA_FOUND' | translate}}
                         </mat-option>
 
-                        <mat-option *ngFor="let item of temperatureArr" [value]="item.value">
+                        <mat-option *ngFor="let item of temperatureArr" [value]="item.unit">
                           <div class="option-name-class">
-                            <span *ngIf="item.value == unitForm.get('temperature').value">
+                            <span *ngIf="item.unit == unitForm.get('temperature').value">
                               <img src="assets/img/trip_selected_driver.png" alt="">
                             </span>
-                            {{item.name}}
+                            {{item.display_unit}}
                           </div>
                         </mat-option>
 

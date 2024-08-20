@@ -122,6 +122,7 @@
     "UNIT_SCREEN": {
       "PREFERENCES": "Preferences",
       "UNIT_PREFERENCE": "Unit Preference",
+      "SELECT_UNIT_PREFERENCE":"Select Unit Preferences",
       "DISTANCE": "Distance",
       "SELECT_DISTANCE": "Select Distance",
       "VOLUME": "Volume",
@@ -132,7 +133,9 @@
       "CONFIRMATION_DESCRIPTION_MSG": "Change your unit preference may alter the app's layout and experience.",
       "CONFIRMATION_CONTINUE_MSG": "Do you want to continue?",
       "YES_CONTINUE": "Yes Continue",
-      "CHANGE_UPDATED": "Change Updated"
+      "CHANGE_UPDATED": "Change Updated",
+      "CANCEL_TITLE":"Cancel This Session",
+      "CANCEL_DESCRIPTION":"Are you sure you want to cancel this session? Upon cancelling, Any unsaved changes might be lost."
     },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Role Management",

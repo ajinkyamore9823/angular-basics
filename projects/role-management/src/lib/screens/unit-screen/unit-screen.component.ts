@@ -13,16 +13,20 @@ import { Location } from '@angular/common';
 })
 export class UnitScreenComponent implements OnInit {
 
-  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES';
+  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE';
   mainContentOptions = {
     tabs: [this.unitsTabEnum]
   };
   activeSlide = this.unitsTabEnum;
   originalUserUnitPref;
   unitForm: FormGroup;
-  distanceArr = [{ name: 'Kilometer', value: 'KM' }, { name: 'Miles', value: 'MI' }];
-  volumeArr = [{ name: 'Litres', value: 'LI' }, { name: 'Gallons', value: 'GL' }];
-  temperatureArr = [{ name: 'ºC - Celsius', value: 'CL' }, { name: 'ºF - Fahrenheit', value: 'FNI' }];
+  apiResponse: any = [];
+  // distanceArr = [{ name: 'Kilometer', value: 'KM' }, { name: 'Miles', value: 'MI' }];
+  // volumeArr = [{ name: 'Litres', value: 'LI' }, { name: 'Gallons', value: 'GL' }];
+  // temperatureArr = [{ name: 'ºC - Celsius', value: 'CL' }, { name: 'ºF - Fahrenheit', value: 'FNI' }];
+  distanceArr = [];
+  volumeArr = [];
+  temperatureArr = [];
 
 
   constructor(
@@ -38,8 +42,7 @@ export class UnitScreenComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.getAllDropdownValues();
-    this.getUserUnitPreference();
+    this.getUserAndDropdownData();
   }
 
   //create form according to screen 
@@ -51,30 +54,111 @@ export class UnitScreenComponent implements OnInit {
     });
   }
 
-  getUserUnitPreference() {
-    //api call here
-
-    this.originalUserUnitPref = {
-      distance: 'KM',
-      volume: 'LI',
-      temperature: 'CL',
-    };
-    this.bindDataToForm();
-  }
-
   //get values for all dropdown
-  getAllDropdownValues(){
+  getUserAndDropdownData() {
+
+    this.apiResponse = {
+      "user_id": 3925,
+      "user_prefs": [
+        {
+          "unit_type": "DISTANCE",
+          "unit": "km",
+          "display_unit": "Kilometres"
+        },
+        {
+          "unit_type": "VOLUME",
+          "unit": "litres",
+          "display_unit": "Litres"
+        },
+        {
+          "unit_type": "TEMPERATURE",
+          "unit": "celsius",
+          "display_unit": "ºC - Celsius"
+        }
+      ],
+      "system_prefs": [{
+        "ms_type": "I",
+        "unit_type": "DISTANCE",
+        "unit": "mi",
+        "display_unit": "Miles",
+        "is_system_default": true
+      },
+      {
+        "ms_type": "I",
+        "unit_type": "VOLUME",
+        "unit": "gallons",
+        "display_unit": "Gallons",
+        "is_system_default": true
+      },
+      {
+        "ms_type": "I",
+        "unit_type": "TEMPERATURE",
+        "unit": "fahrenheit",
+        "display_unit": "ºF - Fahrenheit",
+        "is_system_default": true
+      }, {
+        "ms_type": "M",
+        "unit_type": "DISTANCE",
+        "unit": "km",
+        "display_unit": "Kilometres",
+        "is_system_default": false
+      },
+      {
+        "ms_type": "M",
+        "unit_type": "VOLUME",
+        "unit": "litres",
+        "display_unit": "Litres",
+        "is_system_default": false
+      },
+      {
+        "ms_type": "M",
+        "unit_type": "TEMPERATURE",
+        "unit": "celsius",
+        "display_unit": "ºC - Celsius",
+        "is_system_default": false
+      }
+      ]
+    };
+
+    this.createDropdownOptions();
+    this.createUserUnitPref();
+
 
   }
 
-  //bind data with screen
-  bindDataToForm() {
+  //manipulate response object as required for dropdown array.
+  createDropdownOptions() {
+    this.distanceArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'DISTANCE');
+    this.volumeArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'VOLUME');
+    this.temperatureArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'TEMPERATURE');
+  }
+
+  //manipulate response object as required for bind values to screen and bind data.
+  createUserUnitPref() {
+    //if there data for user -> manipulate user_prefs.
+    if (this.apiResponse.user_prefs.length) {
+      this.originalUserUnitPref = {
+        distance: this.apiResponse.user_prefs.find(ele => ele.unit_type === "DISTANCE")?.unit,
+        volume: this.apiResponse.user_prefs.find(ele => ele.unit_type === "VOLUME")?.unit,
+        temperature: this.apiResponse.user_prefs.find(ele => ele.unit_type === "TEMPERATURE")?.unit,
+      };
+    } else {
+      //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
+      this.originalUserUnitPref = {
+        distance: this.distanceArr.find(ele => ele.is_system_default === true)?.unit,
+        volume: this.volumeArr.find(ele => ele.is_system_default === true)?.unit,
+        temperature: this.temperatureArr.find(ele => ele.is_system_default === true)?.unit,
+      };
+    }
+
+    //bind data with screen.
     this.unitForm.setValue(this.originalUserUnitPref);
   }
 
-  //this method checks form values with user preferences from APIs value
+  //this method checks form values with user preferences from APIs value.
   checkValuesWithOriginals() {
-    let arr = ['distance', 'volume', 'temperature'];          //add values in array if new control added in future
+    //add values in array if new control added in future.
+    let arr = ['distance', 'volume', 'temperature'];
     let isFormSameWithOriginal = true;
     arr.forEach(ele => {
       if (this.unitForm.get(ele)?.value !== this.originalUserUnitPref[ele]) {
@@ -93,17 +177,23 @@ export class UnitScreenComponent implements OnInit {
 
   afterTabSelected(e) { }
 
-  //reset btn click - reset data with original
+  //reset btn click - reset data with original.
   resetClick() {
     this.unitForm.setValue(this.originalUserUnitPref);
   }
 
-  //submit btn click
+  //submit btn click.
   submitClick() {
-    //confirmation dialog open
-    const confirmationPopup = this.dialog.open(SettingConfirmationPopupComponent);
+    //confirmation dialog open.
+    const confirmationPopup = this.dialog.open(SettingConfirmationPopupComponent, {
+      data: {
+        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
+        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+      }
+    });
 
-    //on confirm action
+    //on confirm action.
     confirmationPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.updateUserSettings();
@@ -112,16 +202,33 @@ export class UnitScreenComponent implements OnInit {
   }
 
   updateUserSettings() {
-    //update API call here
+    //update API call here.
 
     this.originalUserUnitPref = this.unitForm.value;
-    //success popup after API success
+    //success popup after API success.
     this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
 
   }
 
-  //on cancel click - if we get previous ref then will go there else go to dashboard 
+  //on cancel click.
   cancelClick() {
+    const confirmationPopupForCancel = this.dialog.open(SettingConfirmationPopupComponent, {
+      data: {
+        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
+        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+      }
+    });
+
+    confirmationPopupForCancel.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.manageRedirection();
+      }
+    });
+  }
+
+  // if we get previous ref then will go there else go to dashboard.
+  manageRedirection() {
     let previousUrl = this.routerEventsService.getPreviousUrl();
     if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
       this.location.back();

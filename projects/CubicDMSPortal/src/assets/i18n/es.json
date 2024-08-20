@@ -123,6 +123,7 @@
     "UNIT_SCREEN": {
       "PREFERENCES": "Preferencias",
       "UNIT_PREFERENCE": "Preferencia de Unidad",
+      "SELECT_UNIT_PREFERENCE":"Seleccione Preferencias de Unidad",
       "DISTANCE": "Distancia",
       "SELECT_DISTANCE": "Seleccionar Distancia",
       "VOLUME": "Volumen",
@@ -133,7 +134,9 @@
       "CONFIRMATION_DESCRIPTION_MSG": "Cambiar tu preferencia de unidad puede alterar el diseño y la experiencia de la aplicación.",
       "CONFIRMATION_CONTINUE_MSG": "¿Deseas continuar?",
       "YES_CONTINUE": "Sí, Continuar",
-      "CHANGE_UPDATED": "Cambio Actualizado"
+      "CHANGE_UPDATED": "Cambio Actualizado",
+      "CANCEL_TITLE":"Cancelar esta sesión",
+      "CANCEL_DESCRIPTION":"Cancelar ¿Estás seguro de que deseas cancelar esta sesión? Al cancelar, es posible que se pierdan todos los cambios no guardados."
     },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Gestión de Roles",
