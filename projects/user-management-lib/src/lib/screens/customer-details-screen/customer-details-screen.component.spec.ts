@@ -225,6 +225,11 @@ describe('CustomerDetailsScreenComponent', () => {
     expect(intercomServ.setComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown', 'SHOW');
   })
 
+  it('ss',()=>{
+    const event = { foo: 'bar' };
+    component.ss(event);
+  })
+
   it('Should call getHierarchyData',()=>{
     const deviceControllSer:DeviceControllerService=fixture.debugElement.injector.get(DeviceControllerService);
     spyOn(deviceControllSer,'getIntermediateHierarchyUsingGET').and.callThrough();
