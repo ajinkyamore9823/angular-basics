@@ -229,10 +229,10 @@ export class EditScheduleComponent implements OnInit {
       this.resetScheduleDetails();
     }, (err) => {
       let title = 'Schedule Update failed';
-      let desc = `Schedule Updtae failed due to "${err?.error?.detail}"`;
+      let desc = `Schedule Update failed due to "${err?.error?.detail}"`;
       if (err.status === 403) {
         title = "Access Denied"
-        desc = "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+        desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
@@ -296,7 +296,7 @@ export class EditScheduleComponent implements OnInit {
       scheduleName: scheduleName,
       geofenceId: this.selectedGeofence.geofenceId,
       scheduleId:this.id,
-      frequency: this.selectedFrequencyOption.toUpperCase(),
+      frequency: this.getFre(this.selectedFrequencyOption),
       timezone: this.selectedTimezoneOption,
       startDate: startDate,
       endDate: endDate,
@@ -307,5 +307,18 @@ export class EditScheduleComponent implements OnInit {
     }
     console.log('requestJSON',requestJSON)
     this.saveScheduleDetails(requestJSON);
+  }
+
+  getFre(fre){
+    switch (fre) {
+      case 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY':
+        return 'DAILY'
+      case 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.WEEKLY':
+        return 'WEEKLY'
+      case 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MONTHLY':
+        return 'MONTHLY'
+      case 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CUSTOM':
+        return 'CUSTOM'
+    }
   }
 }
