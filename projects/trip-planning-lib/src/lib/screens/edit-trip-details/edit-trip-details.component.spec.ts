@@ -27,8 +27,36 @@ describe('EditTripDetailsComponent', () => {
   let mockTranslateService: any;
   
   let mockChangeDetectorRef: any;
-
-
+  const mockAtlas = {
+    Map: jasmine.createSpy('Map').and.returnValue({
+      events: {
+        add: jasmine.createSpy('add')
+      },
+      controls: {
+        add: jasmine.createSpy('add')
+      },
+      markers: {
+        clear: jasmine.createSpy('clear'),
+        add: jasmine.createSpy('add')
+      },
+      sources: {
+        add: jasmine.createSpy('add')
+      },
+      layers: {
+        add: jasmine.createSpy('add')
+      },
+      dispose: jasmine.createSpy('dispose')
+    }),
+    control: {
+      ZoomControl: jasmine.createSpy('ZoomControl')
+    },
+    ControlPosition: {
+      BottomRight: 'bottomright'
+    },
+    AuthenticationType: {
+      subscriptionKey: 'subscriptionKey'
+    }
+  };
   
 
   beforeEach(async () => {
@@ -47,6 +75,13 @@ describe('EditTripDetailsComponent', () => {
       open: jasmine.createSpy('open').and.returnValue({
         afterClosed: () => of(true)
       })
+    };
+    mockIntercomService = {
+      showToaster: jasmine.createSpy('showToaster')
+    };
+    mockTranslateService = {
+      get: jasmine.createSpy('get').and.returnValue(of('Translated Error')),
+      instant: jasmine.createSpy('instant').and.returnValue('Translated Error')
     };
 
     mockIntercomService = {
@@ -103,31 +138,34 @@ describe('EditTripDetailsComponent', () => {
         { provide: MatDialog, useValue: mockMatDialog },
         { provide: IntercomService, useValue: mockIntercomService },
         { provide: TranslateService, useValue: translateSpy },
+        { provide: IntercomService, useValue: mockIntercomService },
+        { provide: TranslateService, useValue: mockTranslateService },
         { provide: PlanTripControllerService, useValue: mockPlanTripControllerService },
         { provide: ErrorHandlingService, useValue: mockErrorHandlingService },
         { provide: TranslateService, useValue: mockTranslateService },
+        { provide: ErrorHandlingService, useValue: { getErrorMsgsForFields: () => ({ getErrorMsg: '' }) } },
         { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef }
       ]
     }).compileComponents();
     
     
     
+    
     translateServiceSpy = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
     intercomSpy = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
-    
+    (window as any).atlas = mockAtlas;
+    (window as any).FullscreenControl = jasmine.createSpy('FullscreenControl').and.returnValue({});
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EditTripDetailsComponent);
     component = fixture.componentInstance;
     
-    
     component.fromDateTimeEl = undefined;
     component.tripEndDateTime = undefined;
     // Set up necessary properties
     component.selectedPickupData = { position: { lat: 0, lon: 0 } };
     component.selectedDropData = { position: { lat: 1, lon: 1 } };
-
    
     fixture.detectChanges();
   });
@@ -756,4 +794,123 @@ describe('EditTripDetailsComponent', () => {
       expect(component.checkValidation()).toBe(true);
     });
   });
+  it('should handle map search for stops', fakeAsync(() => {
+    const mockSearchResults = [
+      { address: { freeformAddress: 'Stop 1' }, dataSources: { geometry: { id: '1' } }, position: { lat: 1, lon: 1 } }
+    ];
+    const mockResponse = {
+      results: mockSearchResults,
+      summary: { query: 'Test', queryType: 'ANY', queryTime: 100, numResults: 1, offset: 0, totalResults: 1, fuzzyLevel: 1 }
+    };
+    spyOn(AtlasRest.SearchURL.prototype, 'searchAddress').and.returnValue(Promise.resolve({
+      rawResponse: {
+        parsedBody: mockResponse
+      }
+    } as any));
+
+    component.stopsArr = [{ options: [] }];
+    const mockElement = { value: 'Test Stop' };
+    spyOn(document, 'getElementById').and.returnValue(mockElement as any);
+
+    component.mapSearchForStop(0);
+    tick();
+    flush(); // Ensure all pending timers are executed
+
+    expect(component.stopsArr[0].options.length).toBe(1);
+    expect(component.stopsArr[0].options[0].name).toBe('Stop 1');
+  }));
+
+  describe('saveEditTripDetails', () => {
+    beforeEach(() => {
+      spyOn(component, 'checkValidation').and.returnValue(false);
+      component.fromDate = new Date('2023-08-15T10:00:00');
+      component.tripEndDate = new Date('2023-08-15T18:00:00');
+      component.selectedPickupData = { position: { lat: 0, lon: 0 }, name: 'Start' };
+      component.selectedDropData = { position: { lat: 1, lon: 1 }, name: 'End' };
+      component.stopsArr = [];
+      component.vehicleForm.get('tripName').setValue('Updated Trip');
+    });
+
+    it('should call updatePlannedTripUsingPUT and handle the response', fakeAsync(() => {
+      const mockResponse = { /* mock response object */ };
+      mockPlanTripControllerService.updatePlannedTripUsingPUT.and.returnValue(of(mockResponse));
+
+      component.saveEditTripDetails();
+      tick();
+
+      expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
+      // Add any other expectations based on successful update
+    }));
+
+    it('should handle error when updating trip details', fakeAsync(() => {
+      const errorResponse = {
+        error: { 
+          title: 'SERVER_ERROR',
+          detail: 'An unexpected error occurred'
+        }
+      };
+      mockPlanTripControllerService.updatePlannedTripUsingPUT.and.returnValue(throwError(errorResponse));
+
+      component.saveEditTripDetails();
+      tick();
+
+      expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
+      // Add any other expectations based on how errors should be handled
+    }));
+  });
+
+  it('should handle error when selecting a stop with existing name', () => {
+    component.stopsArr = [{ name: 'Existing Stop' }];
+    const mockItem = { name: 'Existing Stop', position: { lat: 1, lon: 1 } };
+    
+    component.onStopSelect(mockItem, 1);
+
+    expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+      'Translated Text',
+      'Translated Text',
+      TOASTER_TYPES.ERROR
+    );
+  });
+
+  it('should assign route and load map', () => {
+    component.stopsArr = [{ position: { lat: 1, lon: 1 }, name: 'Stop 1' }];
+    spyOn(component, 'loadAllGeofenceMap');
+
+    component.assignRouteClick();
+
+    expect(component.stopsArrAssign).toEqual(component.stopsArr);
+    expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  });
+
+  it('should close map view', () => {
+    component.stopsArrAssign = [{ position: { lat: 1, lon: 1 }, name: 'Stop 1' }];
+    component.isMapView = true;
+
+    component.closeMapView();
+
+    expect(component.stopsArr).toEqual(component.stopsArrAssign);
+    expect(component.isMapView).toBeFalsy();
+  });
+
+  it('should validate dates correctly', () => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 1);
+
+    component.fromDate = futureDate;
+    component.tripEndDate = new Date(futureDate.getTime() + 86400000); // One day later
+
+    expect(component.isDatesValid()).toBeTruthy();
+
+    component.fromDate = new Date('2000-01-01');
+    expect(component.isDatesValid()).toBeFalsy();
+    expect(mockIntercomService.showToaster).toHaveBeenCalled();
+  });
+
+  it('should handle error when saving edit trip details with invalid data', fakeAsync(() => {
+    spyOn(component, 'checkValidation').and.returnValue(true);
+    component.saveEditTripDetails();
+    tick();
+    expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).not.toHaveBeenCalled();
+  }));
+  
 });

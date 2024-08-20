@@ -1,20 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed , tick, flush, fakeAsync} from '@angular/core/testing';
 import { EditVehiclesDriverComponent } from './edit-vehicles-driver.component';
 import { FormBuilder, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { of, BehaviorSubject } from 'rxjs';
+import { of, BehaviorSubject, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
+import { VehicleFiltersResponseDTO } from 'api-lib/model/vehicleFiltersResponseDTO';
 import { ChangeDetectorRef } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EditConfirmationPopupComponent } from '../../components/edit-confirmation-popup/edit-confirmation-popup.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { HttpResponse } from '@angular/common/http';
+import { HttpResponse, HttpEventType } from '@angular/common/http';
 import { PlanTripDTO } from 'api-lib/model/planTripDTO';
+import { PlanTripResponseDTO } from 'api-lib/model/planTripResponseDTO';
 
 describe('EditVehiclesDriverComponent', () => {
   let component: EditVehiclesDriverComponent;
@@ -26,6 +28,8 @@ describe('EditVehiclesDriverComponent', () => {
   let mockPlanTripControllerService: jasmine.SpyObj<PlanTripControllerService>;
   let mockTranslateService: jasmine.SpyObj<TranslateService>;
   let mockDriverScoreControllerService: jasmine.SpyObj<DriverScoreControllerService>;
+  
+  let mockRouter: jasmine.SpyObj<Router>;
   
   beforeEach(async () => {
     const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule', 'getISub']);
@@ -40,7 +44,7 @@ describe('EditVehiclesDriverComponent', () => {
     mockPlanTripControllerService = jasmine.createSpyObj('PlanTripControllerService', ['getTripByTripIdUsingGET']);
     mockDriverScoreControllerService = jasmine.createSpyObj('DriverScoreControllerService', ['getDriverDetailsUsingGET']);
 
-    
+    mockRouter = jasmine.createSpyObj('Router', ['navigate']);
     mockIntercomService.getISub.and.returnValue(new BehaviorSubject({ customerId: '123' }));
 
     
@@ -73,6 +77,7 @@ describe('EditVehiclesDriverComponent', () => {
         { provide: DriverScoreControllerService, useValue: {} },
         { provide: TranslateService, useValue: mockTranslateService },
         { provide: DriverScoreControllerService, useValue: mockDriverScoreControllerService },
+        { provide: Router, useValue: mockRouter },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -87,7 +92,15 @@ describe('EditVehiclesDriverComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(EditVehiclesDriverComponent);
     component = fixture.componentInstance;
-    
+    const planTripControllerServiceMock = {
+      getTripByTripIdUsingGET: jasmine.createSpy('getTripByTripIdUsingGET').and.returnValue(of({
+        tripName: 'Test Trip',
+        vehicleDriverMappings: [
+          { vin: 'VIN123', driverId: 'Driver1', registrationNo: 'Reg123' },
+          { vin: 'VIN456', driverId: 'Driver2', registrationNo: 'Reg456' }
+        ]
+      }))
+    };
     
     
     component.selectedVins = [];
@@ -103,8 +116,20 @@ describe('EditVehiclesDriverComponent', () => {
       vehicleType: ['Car'] 
     });
 
-    spyOn(component, 'getVinList');
+    jasmine.getEnv().allowRespy(true);
+    
+    spyOn(component, 'createForm');
+    spyOn(component, 'getTripDetailsByTripId');
+    spyOn(component, 'getMasterFilter');
+    spyOn(component, 'getDriverList');
     fixture.detectChanges();
+    component.data = { tripId: '1' }; 
+    spyOn(component, 'getVinList');
+    component.vehicleForm = new FormBuilder().group({
+      vehicleType: ['Car']
+    });
+    component.selectedCustomerId = '123';
+    component['filterVehiclesResourceService'] = mockFilterVehiclesResourceService;
     fixture.detectChanges(); 
   });
 
@@ -119,7 +144,7 @@ describe('EditVehiclesDriverComponent', () => {
       expect(component.CURR_PAGE).toBe(1);
       expect(component.getVinList).toHaveBeenCalled();
     });
-
+  
     it('should update searchText but not call getVinList when input is not empty', () => {
       component.onInputChange('test');
       expect(component.searchText).toBe('test');
@@ -424,5 +449,78 @@ describe('EditVehiclesDriverComponent', () => {
         { filterName: 'model', model: [] }
       ]);
     });
+  });
+  describe('ngOnInit', () => {
+    it('should initialize component and subscribe to selectedCustomer', () => {
+      const mockCustomerData = new BehaviorSubject({ customerId: '123' });
+      mockIntercomService.getISub.and.returnValue(mockCustomerData);
+
+      component.ngOnInit();
+
+      expect(mockIntercomService.setSelectedModule).toHaveBeenCalledWith('trip-mgmt');
+      expect(component.createForm).toHaveBeenCalled();
+      expect(component.getTripDetailsByTripId).toHaveBeenCalledWith('1');
+      expect(component.getMasterFilter).toHaveBeenCalled();
+      expect(component.getDriverList).toHaveBeenCalled();
+      expect(component.getVinList).toHaveBeenCalled();
+    });
+  });
+
+
+  describe('goToEditTripPlanning', () => {
+    it('should navigate to edit trip planning page with correct query params', () => {
+      // Set up the component's data property
+      component.data = { tripId: '1' };  // This should match what's actually in the component
+  
+      component.goToEditTripPlanning();
+  
+      expect(mockRouter.navigate).toHaveBeenCalledWith(
+        ['/screens/trip-planning/edit-trip-vehicle-details'],
+        { queryParams: { tripId: '1' } }  // Update this to match the actual tripId
+      );
+    });
+  });
+
+  describe('saveVehiclesDetails', () => {
+    it('should be defined', () => {
+      expect(component.saveVehiclesDetails).toBeDefined();
+    });
+  });
+  
+  // Individual test for onAssignClick
+  it('should update data when onAssignClick is called and dialog result is true', fakeAsync(() => {
+    const mockDialogRef = {
+      afterClosed: () => of(true)
+    };
+    mockDialog.open.and.returnValue(mockDialogRef as any);
+    
+    component.selectedVinsAndDriver = [{ vin: '123', driverId: '456', registrationNo: 'ABC123' }];
+    component.onAssignClick();
+    tick();
+    
+    expect(component.selectedTableData).toEqual([{ vin: '123', driverId: '456', registrationNo: 'ABC123', registrationNumber: 'ABC123' }]);
+    expect(component.isVehicleSelected).toBeTruthy();
+    expect(component.assignedVins).toEqual(['123']);
+  }));
+  
+  // Individual test for getDriverList
+  it('should fetch and update driver list when getDriverList is called', async () => {
+    const fixture = TestBed.createComponent(EditVehiclesDriverComponent);
+    const component = fixture.componentInstance;
+    const mockDriverScoreControllerService = {
+      getDriverDetailsUsingGET: jasmine.createSpy().and.returnValue(of([
+        { driverId: 1, driverName: 'Driver 1' },
+        { driverId: 2, driverName: 'Driver 2' }
+      ]))
+    };
+  
+    component['driverScoreControllerService'] = mockDriverScoreControllerService as any;
+    component.selectedCustomerId = '123';
+  
+    await component.getDriverList();
+  
+    expect(component.driverList.length).toBe(2);
+    expect(component.driverList[0].driverName).toBe('Driver 1');
+    expect(component.driverListOriginal.length).toBe(2);
   });
 });

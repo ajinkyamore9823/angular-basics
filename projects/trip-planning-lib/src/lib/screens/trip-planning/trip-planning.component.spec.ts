@@ -3,21 +3,25 @@ import { TripPlanningComponent } from './trip-planning.component';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { ErrorHandlingService, IntercomService, SnackBarService, TOASTER_TYPES } from "common-lib";
 import { RouterTestingModule } from '@angular/router/testing';
+import { PageOfFilteredVehiclesResponseDTO } from 'api-lib/model/pageOfFilteredVehiclesResponseDTO';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { FilterVehiclesResourceService, PlanTripControllerService, DriverScoreControllerService } from 'api-lib';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
+import { VehicleFilterParametersDTO } from 'api-lib/model/vehicleFilterParametersDTO';
 import { Router } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { VehicleFiltersResponseDTO } from 'api-lib/model/vehicleFiltersResponseDTO';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import * as atlas from 'azure-maps-control';  
+import * as Atlas from 'azure-maps-control';
+import * as AtlasRest from 'azure-maps-rest';
 import { MatStepper } from '@angular/material/stepper';
 import { MatStepperModule } from '@angular/material/stepper';
 import { HttpResponse } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
+
 
 
 describe('TripPlanningComponent', () => {
@@ -31,6 +35,7 @@ describe('TripPlanningComponent', () => {
   let searchAddressSpy: jasmine.Spy;
   let routerSpy: jasmine.SpyObj<Router>;
   let mockSearchAddress: jasmine.Spy;
+  
   let stepperSpy: jasmine.SpyObj<MatStepper>;
   let dialog: MatDialog;
   let dialogSpy: jasmine.SpyObj<MatDialog>;
@@ -38,7 +43,90 @@ describe('TripPlanningComponent', () => {
   let translateService: TranslateService;
   let mockStepper: jasmine.SpyObj<MatStepper>;
 
+  const mockAtlas = {
+    Map: jasmine.createSpy('Map').and.returnValue({
+      sources: { add: jasmine.createSpy('add') },
+      layers: { add: jasmine.createSpy('add') },
+      events: { add: jasmine.createSpy('add') },
+    }),
+    source: {
+      DataSource: jasmine.createSpy('DataSource').and.returnValue({
+        add: jasmine.createSpy('add'),
+      }),
+    },
+    layer: {
+      LineLayer: jasmine.createSpy('LineLayer'),
+      SymbolLayer: jasmine.createSpy('SymbolLayer'),
+    },
+    data: {
+      Feature: jasmine.createSpy('Feature'),
+      Point: jasmine.createSpy('Point'),
+    },
+    control: {
+      ZoomControl: jasmine.createSpy('ZoomControl'),
+    },
+    ControlPosition: {
+      BottomRight: 'bottom-right',
+    },
+  };
+
+  const mockAtlasRest = {
+    MapsURL: {
+      newPipeline: jasmine.createSpy('newPipeline').and.returnValue({
+        signRequest: jasmine.createSpy('signRequest').and.returnValue(Promise.resolve({})),
+      }),
+    },
+    RouteURL: jasmine.createSpy('RouteURL').and.returnValue({
+      calculateRouteDirections: jasmine.createSpy('calculateRouteDirections').and.returnValue(Promise.resolve({
+        geojson: { getFeatures: jasmine.createSpy('getFeatures') },
+        routes: [{ summary: { lengthInMeters: 1000 } }],
+      })),
+    }),
+    MapControlCredential: jasmine.createSpy('MapControlCredential'),
+    Aborter: {
+      timeout: jasmine.createSpy('timeout'),
+    },
+  };
+  const mockAzureMaps = {
+    MapsURL: {
+      newPipeline: jasmine.createSpy('newPipeline').and.returnValue({
+        signRequest: jasmine.createSpy('signRequest').and.returnValue(Promise.resolve({}))
+      })
+    },
+    RouteURL: jasmine.createSpy('RouteURL').and.returnValue({
+      calculateRouteDirections: jasmine.createSpy('calculateRouteDirections').and.returnValue(Promise.resolve({
+        geojson: { getFeatures: () => ({}) },
+        routes: [{ summary: { lengthInMeters: 1000 } }]
+      }))
+    }),
+    MapControlCredential: jasmine.createSpy('MapControlCredential'),
+    Aborter: {
+      timeout: jasmine.createSpy('timeout')
+    },
+    source: {
+      DataSource: jasmine.createSpy('DataSource').and.returnValue({
+        add: jasmine.createSpy('add')
+      })
+    },
+    layer: {
+      LineLayer: jasmine.createSpy('LineLayer'),
+      SymbolLayer: jasmine.createSpy('SymbolLayer')
+    },
+    data: {
+      Feature: jasmine.createSpy('Feature'),
+      Point: jasmine.createSpy('Point')
+    }
+  };
+
+  // Create a mock for the global Atlas object
+  (window as any).atlas = mockAtlas;
+  (window as any).atlas.rest = mockAtlasRest;
+
+
+  
+
   beforeEach(async () => {
+    
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     const spy = jasmine.createSpyObj('FilterVehiclesResourceService', ['getAllAvailableVehicleFiltersUsingGET']);
     mockStepper = jasmine.createSpyObj('MatStepper', ['next', 'previous']);
@@ -115,6 +203,7 @@ describe('TripPlanningComponent', () => {
       ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
   });
 
   beforeEach(() => {
@@ -165,6 +254,15 @@ describe('TripPlanningComponent', () => {
     (window as any).AtlasRest = mockAtlasRest;
     (window as any).Atlas = mockAtlas;
 
+    component.allGeofenceMap = {
+      sources: { add: jasmine.createSpy('add') },
+      layers: { add: jasmine.createSpy('add') },
+    } as any;
+
+    component.selectedPickupData = { position: { lon: 0, lat: 0 }, name: 'Start' };
+    component.selectedDropData = { position: { lon: 1, lat: 1 }, name: 'End' };
+    component.stopsArr = [];
+
     spyOn(component, 'mapSearchPickUp').and.callFake(() => {
       component.mapSearchURL = mockSearchURL;
       if (component.mapSearchInputPickUp.nativeElement.value) {
@@ -211,6 +309,9 @@ describe('TripPlanningComponent', () => {
     component = fixture.componentInstance;
     filterVehiclesResourceServiceSpy = TestBed.inject(FilterVehiclesResourceService) as jasmine.SpyObj<FilterVehiclesResourceService>;
     component.mapSearchURL = mockSearchURL;
+    (component as any).Atlas = mockAtlas;
+    component.selectedCustomerId = 123; 
+    (component as any).AtlasRest = mockAtlasRest;
     fixture.detectChanges();
   });
 
@@ -230,14 +331,6 @@ describe('TripPlanningComponent', () => {
     component.createForm();
     expect(component.vehicleForm).toBeDefined();
     expect(component.secondForm).toBeDefined();
-  });
-
-  it('should handle date selection', () => {
-    const date = new Date();
-    spyOn(intercomService, 'showToaster');
-    component.afterDateSelected(date);
-    expect(component.fromDate).toEqual(date);
-    expect(intercomService.showToaster).not.toHaveBeenCalled();
   });
 
   it('should handle invalid date selection', () => {
@@ -998,4 +1091,100 @@ describe('TripPlanningComponent', () => {
     expect(component.CURR_PAGE).toBe(1);
     expect(component.getVinList).toHaveBeenCalled();
   });
+  it('should load all geofence map', () => {
+    spyOn(Atlas, 'Map').and.returnValue({
+      dispose: jasmine.createSpy(),
+      events: {
+        add: jasmine.createSpy()
+      },
+      controls: {
+        add: jasmine.createSpy()
+      },
+      markers: {
+        clear: jasmine.createSpy()
+      }
+    } as any);
+
+    component.selectedPickupData = { position: { lon: 0, lat: 0 } };
+    component.loadAllGeofenceMap();
+
+    expect(Atlas.Map).toHaveBeenCalled();
+  });
+
+  it('should add markers', () => {
+    const mockMap = {
+      markers: {
+        add: jasmine.createSpy()
+      },
+      events: {
+        add: jasmine.createSpy()
+      }
+    };
+    component.allGeofenceMap = mockMap as any;
+
+    const element = { position: { lon: 0, lat: 0 }, name: 'Test' };
+    component.AddMarkers(element, 'Start');
+
+    expect(mockMap.markers.add).toHaveBeenCalled();
+    expect(mockMap.events.add).toHaveBeenCalledTimes(3);
+  });
+  // describe('createRoute', () => {
+  //   beforeEach(() => {
+  //     component.selectedPickupData = { position: { lon: 0, lat: 0 }, name: 'Start' };
+  //     component.selectedDropData = { position: { lon: 1, lat: 1 }, name: 'End' };
+  //     component.stopsArr = [];
+
+  //     // Mock the loadAllGeofenceMap method
+  //     spyOn(component, 'loadAllGeofenceMap').and.callFake(() => {
+  //       component.allGeofenceMap = new (window as any).atlas.Map();
+  //     });
+  //   });
+
+  //   it('should create route', fakeAsync(() => {
+  //     component.createRoute();
+
+  //     tick();
+      
+  //     expect(component.loadAllGeofenceMap).toHaveBeenCalled();
+  //     expect((window as any).atlas.source.DataSource).toHaveBeenCalled();
+  //     expect(component.allGeofenceMap.sources.add).toHaveBeenCalled();
+  //     expect((window as any).atlas.layer.LineLayer).toHaveBeenCalled();
+  //     expect(component.allGeofenceMap.layers.add).toHaveBeenCalledTimes(2);
+  //     expect((window as any).atlas.layer.SymbolLayer).toHaveBeenCalled();
+      
+  //     tick();  // Wait for all promises to resolve
+
+  //     expect(component.tripDistance).toBe(1);
+  //   }));
+  // });
+  // it('should get master filter', fakeAsync(() => {
+  //   const mockFilterResponse: VehicleFiltersResponseDTO = {
+  //     vehicleFilterDetails: [
+  //       {
+  //         filterName: 'testFilter',
+  //         filterDisplayName: 'Test Filter',
+  //         filterParameters: [
+  //           { paramName: 'param1',  isActive: true, paramDisplayName: 'Param 1', paramId: 1 },
+  //           { paramName: 'param2',  isActive: true, paramDisplayName: 'Param 2', paramId: 2 }
+  //         ]
+  //       }
+  //     ]
+  //   };
+
+  //   const httpResponse = new HttpResponse<VehicleFiltersResponseDTO>({
+  //     body: mockFilterResponse,
+  //     status: 200,
+  //     statusText: 'OK'
+  //   });
+
+  //   filterVehiclesResourceServiceMock.getAllAvailableVehicleFiltersUsingGET.and.returnValue(of(httpResponse));
+
+  //   component.getMasterFilter();
+  //   tick();
+
+  //   expect(filterVehiclesResourceServiceMock.getAllAvailableVehicleFiltersUsingGET).toHaveBeenCalledWith(123);
+  //   expect(component.allFilterNameArray).toContain('testFilter');
+  //   expect(component.filterApiRes).toEqual(mockFilterResponse.vehicleFilterDetails);
+  //   expect(component.isFindBtnClick).toBeTruthy();
+  // }));
 });

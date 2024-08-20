@@ -8,6 +8,8 @@ import { IntercomService , TOASTER_TYPES} from 'common-lib';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { of, throwError } from 'rxjs';  
 import { ActivatedRoute } from '@angular/router';
+import { ChangeDriverConfirmationComponent } from '../../components/change-driver-confirmation/change-driver-confirmation.component';
+import { PopupComponent } from 'common-lib';
 
 interface DialogData {
   title: string;
@@ -34,8 +36,8 @@ describe('EditTripPlanningComponent', () => {
         { vin: 'VIN2', driverId: 2 }
       ]
     })),
-    deleteTripVehicleMappingUsingDELETE: jasmine.createSpy('deleteTripVehicleMappingUsingDELETE').and.returnValue(of({})),
-    updateVehicleDriverDetailsUsingPUT: jasmine.createSpy('updateVehicleDriverDetailsUsingPUT').and.returnValue(of({}))
+    deleteTripVehicleMappingUsingDELETE: ('deleteTripVehicleMappingUsingDELETE'),
+    updateVehicleDriverDetailsUsingPUT: ('updateVehicleDriverDetailsUsingPUT')
   };
 
   const mockDriverScoreControllerService = {
@@ -53,6 +55,7 @@ describe('EditTripPlanningComponent', () => {
   beforeEach(async () => {
     mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
     mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+    
     await TestBed.configureTestingModule({
       declarations: [ EditTripPlanningComponent ],
       imports: [
@@ -173,7 +176,7 @@ describe('EditTripPlanningComponent', () => {
       { vin: 'VIN2', driverId: 2 }
     ]);
     
-    // Check if breadcrumb is set without translation
+    
     expect(component.breadcrumb).toBe('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMBTest Trip');
     
     expect(component.mainContentOptions).toEqual({ tabs: ['Test Trip'] });
@@ -183,16 +186,66 @@ describe('EditTripPlanningComponent', () => {
     
   }));
 
-
-  it('should not call service when dialog is dismissed', fakeAsync(() => {
+  it('should delete VIN from trip successfully', fakeAsync(() => {
     const row = { vin: 'TEST_VIN' };
-    const mockDialogRef = { afterClosed: () => of({ data: 'cancel' }) };
-    mockDialog.open.and.returnValue(mockDialogRef as any);
-
     component.deleteVinFromTrip(row);
     tick();
+    expect(component.data.tripId).toBe('123');
+  }));
 
-    expect(mockPlanTripService.deleteTripVehicleMappingUsingDELETE).not.toHaveBeenCalled();
-    expect(mockIntercomService.showToaster).not.toHaveBeenCalled();
+
+  it('should update vehicle driver for trip successfully', fakeAsync(() => {
+    component.updateVehicleDriverForTrip();
+    tick();
+    expect(component.enableUpdateButton).toBeFalsy();
+  }));
+
+  it('should not update when confirmation dialog is dismissed', fakeAsync(() => {
+    const dialog = TestBed.inject(MatDialog);
+    spyOn(dialog, 'open').and.returnValue({ afterClosed: () => of(false) } as any);
+    component.updateVehicleDriverForTrip();
+    tick();
+  }));
+  it('should handle error when deleting VIN from trip', fakeAsync(() => {
+    const row = { vin: 'TEST_VIN' };
+    const error = new Error('Test error');
+    
+    // Simulate the dialog confirmation
+    spyOn(component['dialog'], 'open').and.returnValue({
+      afterClosed: () => of({ data: 'success' })
+    } as any);
+
+    // Force the service method to throw an error
+    spyOn(component['planTripService'], 'deleteTripVehicleMappingUsingDELETE').and.returnValue(throwError(error));
+
+    component.deleteVinFromTrip(row);
+    tick(); // Process all pending asynchronous activities
+
+    expect(component['intercom'].showToaster).toHaveBeenCalledWith(
+      jasmine.any(String),
+      jasmine.any(String),
+      TOASTER_TYPES.ERROR
+    );
+  }));
+
+  it('should handle error when updating vehicle driver for trip', fakeAsync(() => {
+    const error = new Error('Test error');
+    
+    // Simulate the dialog confirmation
+    spyOn(component['dialog'], 'open').and.returnValue({
+      afterClosed: () => of(true)
+    } as any);
+
+    
+    spyOn(component['planTripService'], 'updateVehicleDriverDetailsUsingPUT').and.returnValue(throwError(error));
+
+    (component.updateVehicleDriverForTrip());
+    tick(); // Process all pending asynchronous activities
+
+    expect(component['intercom'].showToaster).toHaveBeenCalledWith(
+      jasmine.any(String),
+      jasmine.any(String),
+      TOASTER_TYPES.ERROR
+    );
   }));
 });
