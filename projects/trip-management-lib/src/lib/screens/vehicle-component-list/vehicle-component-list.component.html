@@ -20,12 +20,12 @@
           <p class="vin">VIN: {{ vin }}</p>
         </div>
         <div class="buttons">
-          <button [ngClass]="{'disabled-button': isSortDisabled}" class="kamp-secondary-button-with-border" [disabled]="filteredComponents.length === 0" (click)="onDownloadClick()">
+          <button [ngClass]="{'disabled-button': isSortDisabled}" class="kamp-secondary-button-with-border download-btn" [disabled]="filteredComponents.length === 0" (click)="onDownloadClick()">
             <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD' |
               translate}}</span>
             <img src="/assets/img/Download.svg" alt="Download">
           </button>
-          <button [ngClass]="{'disabled-button': isSortDisabled}" [disabled]="isSortDisabled" mat-button [matMenuTriggerFor]="filterMenu" class="kamp-secondary-button-with-border1">
+          <button [ngClass]="{'disabled-button': isSortDisabled}"class="kamp-secondary-button-with-border download-btn" [disabled]="isSortDisabled" [matMenuTriggerFor]="filterMenu">
             <span class="button-text mr-8">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
               translate}}</span>
             <img src="assets/img/Sorting.svg" alt="Filter">

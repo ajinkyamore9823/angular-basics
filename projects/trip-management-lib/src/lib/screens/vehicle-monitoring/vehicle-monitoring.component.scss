@@ -1111,7 +1111,6 @@ button>span {
   position: sticky;
   right: 0;
   background-color: var(--application-background-color-layer-2);
-  z-index: 10000;
 }
 
 .pd-24 {
@@ -1958,6 +1957,7 @@ button>span {
     border: none;
     padding-top: 20px;
     padding-right: 12px;
+    cursor: default;
   }
 
 }
@@ -2004,15 +2004,17 @@ button>span {
   min-height: 94px;
   border-radius: 8px;
   background-color: #293746;
-  cursor: pointer;
+  // cursor: pointer;
 }
 
-::ng-deep .popover-body {
-  background-color: #202e38;
+::ng-deep .vehicle-info-class .tooltip-inner {
+  background-color: var(--application-background-color-layer-3) !important;
   padding: 10px;
   border-radius: 8px;
   width: fit-content;
+  max-width: max-content;
   border: 1px solid var(--application-primary-color);
+  text-align: start;
 
   .card-infoicon-div {
     font-weight: 100;
@@ -2031,6 +2033,10 @@ button>span {
   .mat-divider {
     border-color: white;
   }
+}
+
+::ng-deep .tooltip.show{
+  opacity: 1 !important;
 }
 
 .wd {
