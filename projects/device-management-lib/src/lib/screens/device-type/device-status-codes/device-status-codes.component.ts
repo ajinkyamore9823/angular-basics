@@ -370,7 +370,7 @@ export class DeviceStatusCodesComponent implements OnInit {
             const successPopUp = this.dialog.open(PopupComponent, {
               data: {
                 title: 'COMMON.DATA_SAVED',
-                description: ` ${this.file.name} ${'COMMON.DATA_SAVED_SUCCESS'}`,
+                description: 'COMMON.DATA_SAVED_SUCCESS',
                 progressTitle: '',
                 showLoading: false,
                 showCompleted: true,

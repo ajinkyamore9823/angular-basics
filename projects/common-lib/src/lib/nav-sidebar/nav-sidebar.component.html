@@ -6,7 +6,7 @@
     </div>
     <div *ngIf="openSidebarBool" class="sidebar-open-close-btn-area" (click)="closeSideBar();sideNavBar.closeAll();">
       <span class="material-icons">close</span>
-      <span class="sidebar-close-btn">Close</span>
+      <span class="sidebar-close-btn">{{'COMMON.CLOSE-1' | translate}}</span>
     </div>
     
     <cdk-accordion class="example-accordion" [ngClass]="{'open-sidebar': openSidebarBool}" #sideNavBar="cdkAccordion">

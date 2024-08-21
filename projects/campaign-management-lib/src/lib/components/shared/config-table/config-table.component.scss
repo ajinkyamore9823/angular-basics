@@ -364,3 +364,10 @@ tr.example-detail-row {
   border: 1px solid #535558;
   border-radius: 12px;
 }
+
+
+.cut-text-class{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -24,7 +24,14 @@
     left: 561px;
     color: #fff;
 }
-
+.close-btn {
+    position: relative;
+    float: right;
+    margin-top: -10px;
+    margin-right: -10px;
+    cursor: pointer;
+  }
+  
 .resolution-class {
     padding: 24px 30px 30px 30px;
     width: 470px;

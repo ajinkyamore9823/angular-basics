@@ -26,7 +26,7 @@
   <ng-container matColumnDef="expandedDetail">
     <mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns?.length">
       <div class="example-element-detail element-details" *ngIf="element?.submanifest?.length"
-        [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+        [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
         <div class="inner-table mat-elevation-z8" *ngIf="expandedElement">
           <mat-table #innerTables [dataSource]="element?.submanifest">
             <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
@@ -73,11 +73,11 @@
       </div>
       <ng-template #showE>
         <mat-header-cell *matHeaderCellDef></mat-header-cell>
-        <mat-cell *matCellDef="let element">
-          <div *ngIf="expandedElement != element" class="page-item">
+        <mat-cell *matCellDef="let element;let i = dataIndex">
+          <div *ngIf="expandedElement != i" class="page-item">
             <mat-icon>expand_more</mat-icon>
           </div>
-          <div *ngIf="expandedElement == element" class="page-item">
+          <div *ngIf="expandedElement === i" class="page-item">
             <mat-icon>expand_less</mat-icon>
           </div>
         </mat-cell>
@@ -105,7 +105,7 @@
         <ng-template #showElse>
         <div
           class="p-1 xm-1"
-       [@detailExpand]="expandedElement == 0 ? 'expanded' : 'collapsed'">
+       [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
        {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NO_RECORDS_FOUND' | translate}}
       </div></ng-template>
       </mat-cell>
