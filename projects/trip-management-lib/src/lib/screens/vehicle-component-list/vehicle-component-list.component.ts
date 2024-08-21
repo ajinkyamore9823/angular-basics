@@ -58,18 +58,17 @@ export class VehicleComponentListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-   this.activatedRoute.queryParamMap.subscribe((params: any) => {
-    this.selectedVehicleId = params.get('vehicleId');
-    this.fleetId = params.get('fleetId');
-    this.searchTextVin = params.get('searchVin');
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      if(data && data?.customerId){
-      this.selectedCustomerId = data.customerId
-      this.fetchComponentData(this.selectedVehicleId);
-      }
-    }); 
-  });
-   
+    this.activatedRoute.queryParamMap.subscribe((params: any) => {
+      this.selectedVehicleId = params.get('vehicleId');
+      this.fleetId = params.get('fleetId');
+      this.searchTextVin = params.get('searchVin');
+      this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+        if (data && data?.customerId) {
+          this.selectedCustomerId = data.customerId
+          this.fetchComponentData(this.selectedVehicleId);
+        }
+      });
+    });
   }
 
   fetchComponentData(vehicleId) {
@@ -82,38 +81,38 @@ export class VehicleComponentListComponent implements OnInit {
     ).subscribe((resp: any) => {
       this.filteredComponents = resp.componentDetailsDTO;
       this.vin = this.filteredComponents[0].vin;
-      if(!this.criticalComponentsCount) {
-      this.criticalComponentsCount = resp.criticalComponentsCount;
-      this.goodComponentsCount = resp.goodComponentsCount;
-      this.badComponentsCount = resp.badComponentsCount;
-      this.okComponentsCount = resp.okComponentsCount;
+      if (!this.criticalComponentsCount) {
+        this.criticalComponentsCount = resp.criticalComponentsCount;
+        this.goodComponentsCount = resp.goodComponentsCount;
+        this.badComponentsCount = resp.badComponentsCount;
+        this.okComponentsCount = resp.okComponentsCount;
       }
     });
   }
 
   filterClickHandle(item: string): void {
     this.activeSortBy = item;
-    if(this.activeSortBy === this.ALPHABETICAL_ORDER){
-      this.selectedSortType = 'alphabetical' ;
-    } else if(this.activeSortBy === this.RUL_LOW){
-      this.selectedSortType = 'rulLowToHigh' ;
-    } else if(this.activeSortBy === this.RUL_HIGH){
-      this.selectedSortType = 'rulHighToLow' ;
-    } else if(this.activeSortBy === this.VERSION_LOW){
-      this.selectedSortType = 'versionLowToHigh' ;
-    } else if(this.activeSortBy === this.VERSION_HIGH){
-      this.selectedSortType = 'versionHighToLow' ;
+    if (this.activeSortBy === this.ALPHABETICAL_ORDER) {
+      this.selectedSortType = 'alphabetical';
+    } else if (this.activeSortBy === this.RUL_LOW) {
+      this.selectedSortType = 'rulLowToHigh';
+    } else if (this.activeSortBy === this.RUL_HIGH) {
+      this.selectedSortType = 'rulHighToLow';
+    } else if (this.activeSortBy === this.VERSION_LOW) {
+      this.selectedSortType = 'versionLowToHigh';
+    } else if (this.activeSortBy === this.VERSION_HIGH) {
+      this.selectedSortType = 'versionHighToLow';
     }
     this.fetchComponentData(this.selectedVehicleId);
   }
 
   filterByStatus(status: string): void {
-    if(this.activeFilterStatus === status){
-    this.activeFilterStatus = null;
-    this.fetchComponentData(this.selectedVehicleId);
+    if (this.activeFilterStatus === status) {
+      this.activeFilterStatus = null;
+      this.fetchComponentData(this.selectedVehicleId);
     } else {
-    this.activeFilterStatus = status;
-    this.fetchComponentData(this.selectedVehicleId);
+      this.activeFilterStatus = status;
+      this.fetchComponentData(this.selectedVehicleId);
     }
   }
 
@@ -134,7 +133,7 @@ export class VehicleComponentListComponent implements OnInit {
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           undefined,               // fuelType
           undefined,               // search
-          this.activeFilterStatus? this.activeFilterStatus : undefined,              // status Filter
+          this.activeFilterStatus ? this.activeFilterStatus : undefined,              // status Filter
           this.selectedVehicleId,  // vehicleId
         ).subscribe((resp: any) => {
           if (resp) {
