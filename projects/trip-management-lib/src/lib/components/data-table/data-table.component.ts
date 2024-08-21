@@ -245,11 +245,11 @@ export class DataTableComponent implements OnInit {
     const updated_schedule_deletion_progress = this.translateService.instant (this.SCHEDULE_DELETION_PROGRESS);
     const updated_sucess = this.translateService.instant (this.SUCCESS);
     const updated_schedule_deleted_success = this.translateService.instant (this.SCHEDULE_DELETED_SUCCESS);
-
+    const schedule_deletion_msg = this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION_DESC',{scheduleName:event.scheduleName})
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION",
-        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION_DESC'+event.scheduleName+' ?',
+        description: schedule_deletion_msg,
         progressTitle: '',
         showLoading: false,
         showCompleted: false,

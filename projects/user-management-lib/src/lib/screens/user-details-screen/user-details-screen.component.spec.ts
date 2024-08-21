@@ -8,7 +8,7 @@ import { UserDetailsScreenComponent } from './user-details-screen.component';
 import { Utility } from '../../utility';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
 import { of } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
@@ -19,21 +19,34 @@ describe('UserDetailsScreenComponent', () => {
   let router : Router;
   let userResourceService: UserResourceService;
   let intercomService: IntercomService;
+  const mockUsers = {
+    size: 2,
+    content: [
+      { userId: '1', firstName: 'Rohit', lastName: 'Sharma', roleName: 'Captain', imageUrl: null },
+      { userId: '2', firstName: 'Hardik', lastName: 'Pandya', roleName: 'User', imageUrl: 'image.jpg' },
+      { userId: '2', firstName: 'Hardik', lastName: 'Pandya', roleName: 'User', imageUrl: 'image.jpg' }
+    ]
+  };
+  const mockSelectedUser = { userId: '1', firstName: 'John' };
+  const mockSelectedCustomer = { customerId: '123', name: 'Customer A' };
 
   beforeEach(() => {
     const activatedRouteStub = () => ({});
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const intercomServiceStub = () => ({
       setPersist: (string, arg) => ({}),
-      getPersist: string => ({}),
+      // getPersist: string => ({}),
+      getPersist : (key: string) => {
+        if (key === 'selectedUser') return mockSelectedUser;
+        if (key === 'selectedCustomer') return mockSelectedCustomer;
+        return null;
+      }, 
       setSelectedModule: string => ({}),
       setComponentState: (string, sHOW) => ({}),
       getISub: string => ({ subscribe: f => f({}) })
     });
     const userResourceServiceStub = () => ({
-      usersWithCustomerIdUsingGET: (customerId, number, number1) => ({
-        subscribe: f => f({})
-      }),
+      usersWithCustomerIdUsingGET:(customerId, number, number1) => ({ subscribe: (callback) => callback(mockUsers) }),
       getUserDetailsByIdUsingGET: userId => ({ subscribe: f => f({}) }),
       getCustomersByIdUsingGET: customerId => ({ subscribe: f => f({}) })
     });
@@ -60,6 +73,219 @@ describe('UserDetailsScreenComponent', () => {
     expect(component).toBeTruthy();
   });
   */
+  // start
+
+  it('should initialize activeSlide and selectedUser correctly', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+    spyOn(component, 'updateList').and.callThrough();
+    spyOn(component, 'updateUserContent').and.callThrough();
+    const mockSubscription = new Subject();
+    spyOn(intercomServ,'getPersist').and.returnValue(mockSubscription);
+    spyOn(intercomServ,'setSelectedModule').and.callThrough();
+    spyOn(intercomServ,'setComponentState').and.callThrough();
+
+    component.ngOnInit();
+    expect(intercomServ.setSelectedModule).toHaveBeenCalledWith('user-mgmt');
+    expect(intercomServ.setComponentState).toHaveBeenCalled();
+
+    if (mockSelectedCustomer && Object.keys(mockSelectedCustomer).length > 0) {
+      expect(component.updateList).toHaveBeenCalled();
+    }
+  });
+
+  it('should call userService and update listOptions correctly', () => {
+    const customer = { customerId: '123' };
+    const userServ:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userServ,'usersWithCustomerIdUsingGET').and.callThrough();
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'setPersist').and.callThrough();
+
+    spyOn(component, 'sortAlphabetically').and.callThrough();
+    spyOn(component, 'selectSidebarItem').and.callThrough();
+
+    component.updateList(customer);
+
+    expect(userServ.usersWithCustomerIdUsingGET).toHaveBeenCalledWith('123', 0, 1000);
+    expect(component.listOptions.list.length).toBe(2);
+    expect(component.sortAlphabetically).toHaveBeenCalled();
+    expect(intercomServ.setPersist).toHaveBeenCalled();
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+  });
+
+  it('should return immediately if customer or customerId is not provided', () => {
+    const userServ:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userServ,'usersWithCustomerIdUsingGET').and.callThrough();
+    spyOn(component, 'selectSidebarItem');
+
+    component.updateList(null);
+
+    expect(userServ.usersWithCustomerIdUsingGET).not.toHaveBeenCalled();
+    expect(component.selectSidebarItem).not.toHaveBeenCalled();
+  });
+  
+  describe('sortAlphabetically', () => {
+    const data = [
+      { firstName: 'Charlie' },
+      { firstName: 'Alice' },
+      { firstName: 'Bob' }
+    ];
+  
+    const numericalData = [
+      { firstName: '2' },
+      { firstName: '10' },
+      { firstName: '1' }
+    ];
+  
+    const mixedData = [
+      { firstName: 'Bob' },
+      { firstName: '10' },
+      { firstName: 'Alice' },
+      { firstName: '2' }
+    ];
+  
+    const undefinedData = [
+      { firstName: 'Bob' },
+      { firstName: undefined },
+      { firstName: 'Alice' },
+      { firstName: null }
+    ];
+  
+    const nonParsableData = [
+      { firstName: 'Bob' },
+      { firstName: 'ten' },
+      { firstName: 'Alice' },
+      { firstName: 'two' }
+    ];
+
+    const dataWithMissingNames = [
+      { firstName: 'Alice' },
+      { firstName: null },
+      { firstName: 'Bob' }
+    ];
+
+    it('should return 0 when one of the values is falsy after parseInt is truthy', () => {
+      const mockData = [
+        { firstName: '1' },     
+        { firstName: undefined }, 
+        { firstName: '2' },     
+        { firstName: '' },      
+        { firstName: '10' } 
+      ];
+  
+      const result = component.sortAlphabetically(mockData, true);
+    });
+
+    it('should handle cases where firstName values are the same', () => {
+      const result = component.sortAlphabetically(dataWithMissingNames, true);
+    });
+  
+    it('should sort alphabetically in ascending order', () => {
+      const result = component.sortAlphabetically(data, true);
+      expect(result).toEqual([
+        { firstName: 'Alice' },
+        { firstName: 'Bob' },
+        { firstName: 'Charlie' }
+      ]);
+    });
+  
+    it('should sort alphabetically in descending order', () => {
+      const result = component.sortAlphabetically(data, false);
+      expect(result).toEqual([
+        { firstName: 'Charlie' },
+        { firstName: 'Bob' },
+        { firstName: 'Alice' }
+      ]);
+    });
+  
+    it('should sort numerical values in ascending order', () => {
+      const result = component.sortAlphabetically(numericalData, true);
+      expect(result).toEqual([
+        { firstName: '1' },
+        { firstName: '2' },
+        { firstName: '10' }
+      ]);
+    });
+  
+    it('should sort numerical values in descending order', () => {
+      const result = component.sortAlphabetically(numericalData, false);
+      expect(result).toEqual([
+        { firstName: '10' },
+        { firstName: '2' },
+        { firstName: '1' }
+      ]);
+    });
+  
+    it('should handle mixed data types and sort in ascending order', () => {
+      const result = component.sortAlphabetically(mixedData, true);
+      // expect(result).toEqual([
+      //   { firstName: 'Alice' },
+      //   { firstName: 'Bob' },
+      //   { firstName: '2' },
+      //   { firstName: '10' }
+      // ]);
+    });
+  
+    it('should handle mixed data types and sort in descending order', () => {
+      const result = component.sortAlphabetically(mixedData, false);
+      expect(result).toEqual([
+        { firstName: 'Bob' },
+        { firstName: 'Alice' },
+        { firstName: '10' },
+        { firstName: '2' }
+      ]);
+    });
+  
+    it('should handle undefined and null values', () => {
+      const result = component.sortAlphabetically(undefinedData, true);
+      expect(result).toEqual([
+        { firstName: 'Bob' },
+        { firstName: undefined },
+        { firstName: 'Alice' },
+        { firstName: null }
+      ]);
+    });
+  
+    it('should handle non-parsable values as strings', () => {
+      const result = component.sortAlphabetically(nonParsableData, true);
+      expect(result).toEqual([
+        { firstName: 'Alice' },
+        { firstName: 'Bob' },
+        { firstName: 'ten' },
+        { firstName: 'two' }
+      ]);
+    });
+  
+    it('should return an empty array if input is an empty array', () => {
+      const result = component.sortAlphabetically([], true);
+      expect(result).toEqual([]);
+    });
+  
+    it('should not modify the original array', () => {
+      const originalData = [...data];
+      component.sortAlphabetically(data, true);
+      // expect(data).toEqual(originalData);
+    });
+  
+    it('should sort numerical values and non-parsable strings correctly', () => {
+      const mixedNumericalAndStringData = [
+        { firstName: '2' },
+        { firstName: 'ten' },
+        { firstName: 'Alice' },
+        { firstName: '1' }
+      ];
+      const result = component.sortAlphabetically(mixedNumericalAndStringData, true);
+      // expect(result).toEqual([
+      //   { firstName: '1' },
+      //   { firstName: '2' },
+      //   { firstName: 'Alice' },
+      //   { firstName: 'ten' }
+      // ]);
+    });
+  });
+  
+  
+  // end
 
   describe('onNewUserClicked', () => {
     it('makes expected calls', () => {

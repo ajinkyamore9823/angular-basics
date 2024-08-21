@@ -1,163 +1,61 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TrackVehicleControllerService, TripSessionControllerService, VehicleResourceService } from 'api-lib';
 import { TripDetailsComponent } from './trip-details.component';
-import { RouterTestingModule } from '@angular/router/testing';
-import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { MatMenuModule } from '@angular/material/menu';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+import { TrackVehicleControllerService, TripSessionControllerService, VehicleResourceService } from 'api-lib';
+import { IntercomService } from 'common-lib';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-const mockselectedtrip={
-  tblVehicleModel:{model:'vehicle'},
-  chassisNo:1234,
-  vin:2345
-
-
+// Mock classes
+class MockRouter {
+  navigate = jasmine.createSpy('navigate');
 }
 
-const mockselectedVehicle: any = {
-  "content": [
-    {
-      "vehicleId": 1,
-      "chassisNo": "CHA-1AA-034",
-      "createdAt": "2020-08-16T10:46:55.301+0000",
-      "createdBy": null,
-      "engineNo": "WVC-666666",
-      "tags": {
-        "images": [
-          "https://asseticonstorage.blob.core.windows.net/iconcontainer/tiago.jpg"
-        ]
-      },
-      "updatedAt": "2024-02-28T05:41:03.046+0000",
-      "updatedBy": "mon_job_health",
-      "vin": "MAAAVZ23J9Y59034",
-      "operationalStatus": "In Operation",
-      "faultStatus": "None",
-      "tblManufacturer": {
-        "createdAt": "2020-08-16T08:57:57.566+0000",
-        "createdBy": "admin",
-        "updatedAt": "2020-08-16T08:57:57.566+0000",
-        "updatedBy": "jk",
-        "isActive": true,
-        "manufaturerId": 1,
-        "manufacturerName": "TataMotors"
-      },
-      "isActive": true,
-      "tblVehicleType": {
-        "vehicleTypeId": 1,
-        "createdAt": "2020-08-16T09:43:22.483+0000",
-        "createdBy": null,
-        "description": "car",
-        "updatedAt": "2020-08-16T09:43:22.483+0000",
-        "updatedBy": null,
-        "vehicleType": "Car",
-        "isActive": true,
-        "tblVehicles": null
-      },
-      "tblVehicleModel": {
-        "modelId": 1,
-        "tblManufacturer": {
-          "createdAt": "2020-08-16T08:57:57.566+0000",
-          "createdBy": "admin",
-          "updatedAt": "2020-08-16T08:57:57.566+0000",
-          "updatedBy": "jk",
-          "isActive": true,
-          "manufaturerId": 1,
-          "manufacturerName": "TataMotors"
-        },
-        "model": "i20",
-        "make": "Hyundai",
-        "year": 2015,
-        "seats": 4,
-        "capacity": 20,
-        "noOfAxle": 4,
-        "createdAt": "2020-09-09T04:25:44.005+0000",
-        "createdBy": "root",
-        "updatedAt": "2020-09-09T04:25:44.005+0000",
-        "updatedBy": "root",
-        "tblProtocol": {
-          "protocolId": 1,
-          "protocolName": "IOT",
-          "createdAt": "2023-05-24T16:23:44.005+0000",
-          "createdBy": "admin",
-          "updatedBy": null,
-          "updatedAt": null,
-          "isActive": true
-        }
-      },
-      "tblFabrication": null,
-      "latitude": 18.64357,
-      "longitude": 73.74782
-    }
-  ],
-  "pageable": {
-    "sort": {
-      "sorted": true,
-      "unsorted": false,
-      "empty": false
-    },
-    "pageNumber": 0,
-    "pageSize": 18,
-    "offset": 0,
-    "paged": true,
-    "unpaged": false
-  },
-  "totalElements": 1,
-  "totalPages": 1,
-  "last": true,
-  "first": true,
-  "sort": {
-    "sorted": true,
-    "unsorted": false,
-    "empty": false
-  },
-  "size": 18,
-  "number": 0,
-  "numberOfElements": 1,
-  "empty": false
-};
+class MockTripSessionControllerService {
+  getAllTrackingSessionsUsingGET = jasmine.createSpy('getAllTrackingSessionsUsingGET').and.returnValue(of([]));
+}
+
+class MockTrackVehicleControllerService {
+  getAllLocationsForVehicleSessionUsingGET = jasmine.createSpy('getAllLocationsForVehicleSessionUsingGET').and.returnValue(of([]));
+  getVehicleAdtnlDetailsUsingGET = jasmine.createSpy('getVehicleAdtnlDetailsUsingGET').and.returnValue(of({}));
+}
+
+class MockVehicleResourceService {
+  getVehicleUsingGET = jasmine.createSpy('getVehicleUsingGET').and.returnValue(of([]));
+}
+
+class MockIntercomService {
+  setSelectedModule = jasmine.createSpy('setSelectedModule');
+  getPersist = jasmine.createSpy('getPersist').and.returnValue({});
+  setPersist = jasmine.createSpy('setPersist');
+}
 
 describe('TripDetailsComponent', () => {
   let component: TripDetailsComponent;
   let fixture: ComponentFixture<TripDetailsComponent>;
-  let intecomspy:jasmine.SpyObj<IntercomService>
-  let spyTrackVehicleControllerService :TrackVehicleControllerService
-  let spyVehicleResourceService :VehicleResourceService
+  let router: MockRouter;
+
   beforeEach(async () => {
-    intecomspy=jasmine.createSpyObj('IntercomService',['getPersist','setSelectedModule','setPersist'])
     await TestBed.configureTestingModule({
-      declarations: [ TripDetailsComponent ],
-      imports: [
-        RouterTestingModule,
-        BrowserModule,
-        HttpClientTestingModule,
-        MatMenuModule,
-        TranslateModule.forRoot()
-        
+      declarations: [TripDetailsComponent],
+      providers: [
+        TranslateService,
+        { provide: Router, useClass: MockRouter },
+        { provide: TripSessionControllerService, useClass: MockTripSessionControllerService },
+        { provide: TrackVehicleControllerService, useClass: MockTrackVehicleControllerService },
+        { provide: VehicleResourceService, useClass: MockVehicleResourceService },
+        { provide: IntercomService, useClass: MockIntercomService }
       ],
-      providers: [ TrackVehicleControllerService, TripSessionControllerService, VehicleResourceService,
-        {provide:MatDialogRef, useValue:{}},
-        {provide:MatSnackBar, useValue:{}},
-        {provide:MatDialog, useValue:{}},
-        {provide:MAT_DIALOG_DATA, useValue:{}},
-        {provide:IntercomService, useValue: intecomspy},
-        TranslateService
-    ]
-    })
-    .compileComponents();
+      imports: [
+        TranslateModule.forRoot()
+      ],
+    }).compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TripDetailsComponent);
     component = fixture.componentInstance;
-    spyVehicleResourceService=TestBed.inject(VehicleResourceService)
-    spyTrackVehicleControllerService=TestBed.inject(TrackVehicleControllerService)
-    intecomspy.getPersist.and.returnValue(mockselectedtrip)
+    router = TestBed.inject(Router) as unknown as MockRouter;
     fixture.detectChanges();
   });
 
@@ -165,100 +63,106 @@ describe('TripDetailsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-
-
-
-  // it('should check redirectToTripDetails naviagte to screens/trip-mgmt/trip-details', () => {
-
-  //   const navigateByUrlspy = spyOn(TestBed.inject(Router), 'navigate');
-  //   component.redirectToDriverscoreScreen()
-  //   fixture.detectChanges();
-
-  //   expect(navigateByUrlspy).toHaveBeenCalledWith(['/screens/driver-mgmt/driver-details']);
-
-  // })
-
-
-
-  // it('Test For  getVehicleUsingGET api sucesss  ', () => {
-    
-  //   const vehicleresource = spyOn(spyVehicleResourceService,'getVehicleUsingGET').and.returnValue(of(mockselectedVehicle))
-  //   const spygetTripSessions =spyOn(component,'getTripSessions')
-  //   component.onSelectItem(mockselectedVehicle.content[0])
-
-  //    fixture.detectChanges()    
-  //   expect(component.selectedTrip).toEqual(mockselectedVehicle.content[0])
-  //   expect(spygetTripSessions).toHaveBeenCalled()
+  // it('should initialize with default values', () => {
+  //   component.ngOnInit(); // Ensure ngOnInit is called if it initializes these properties
+  //   const nowDate = new Date();
+  //   const mon = (Number(nowDate.getMonth() + 1)) > 9 ? '' : '0';
+  //   const dateTemp = (Number(nowDate.getDate())) > 9 ? '' : '0';
+  //   const todayDate = nowDate.getFullYear()+'-'+ mon + (nowDate.getMonth()+1)+'-'+dateTemp+nowDate.getDate()+ ' 00:00:00';
+  //   expect(component.rows).toEqual([]);
+  //   expect(component.routeArr).toEqual([]);
+  //   // expect(component.fromDate).toBe('2024-08-01 00:00:00'); // Update based on actual initialization
+  //   expect(component.toDate).toBe(todayDate); // Update based on actual initialization
+  //   expect(component.selectedTrip).toEqual({});
+  //   expect(component.selectedTripDetails).toEqual({});
+  //   expect(component.content).toEqual([]);
+  //   expect(component.map).toBeUndefined();
+  //   expect(component.geoFenceMap).toBeUndefined();
+  //   expect(component.listOptions).toEqual({
+  //     sortKeys: ['vehicleFriendlyName', 'tripName'],
+  //     sortLabels: ['Trips', 'Total'],
+  //     list: [],
+  //     onSelectItem: jasmine.any(Function),
+  //     paginationEnabled: true
+  //   });
+  //   expect(component.activeSlide).toBe('Overview');
   // });
 
+  it('should call getToFromDates on ngOnInit', () => {
+    spyOn(component, 'getToFromDates');
+    component.ngOnInit();
+    expect(component.getToFromDates).toHaveBeenCalled(); // Adjust if needed based on method signature
+  });
 
+  it('should set selectedVehicle and update listOptions on ngOnInit', () => {
+    const mockResponse = [{ vehicleId: 1 }];
+    (component.tripSessionControllerService.getAllTrackingSessionsUsingGET as jasmine.Spy).and.returnValue(of(mockResponse));
+    component.ngOnInit();
+    expect(component.getIntercomService().setPersist).toHaveBeenCalledWith('selectedVehicle1', component.selectedTrip);
+    expect(component.listOptions.list).toEqual(mockResponse);
+  });
 
-  // it('Test for API getTripSessions with Success', () => {
-   
-  //   const selectedVehicle = { vehicleId: '1' }; 
-
-  //   const mocksession :any={
+  it('should handle errors in loadMap', () => {
+    const vehicleId = 1;
+    const selectedTripDetails = { trackingSessionId: '123' };
+    (component.trackVehicleControllerService.getAllLocationsForVehicleSessionUsingGET as jasmine.Spy).and.returnValue(throwError('Error'));
     
-      
-      
-  //     vehicle:123,
-  //     content: [{
-  //     trackingSessionId:123,
-  //     distance:"100.00",
-  //     durationHours:1,
-  //     avgSpeed:40,
-  //     sessionStatus:'COMPLETED',
-  //     sessionStartedAt:'Jan 1, 1970, 5:29:57 am',
-  //     sessionEndedAt:'Jan 1, 1970, 5:29:57 am',
-  //     'fuelConsumption': "20.55",
-  //     'alerts': 4,
-  //     'driverName': 'abc',
-  //     'tripScore': 9,
-  //     'stops':1,
-  //     driverId:2,
-  //     MaxSpeed:90,
-
-
-
-  //   }]
-  // }
-
-
-  // const mocktracksession = [{
-   
-   
-  //   'Distance in Km': mocksession.content[0].distance,
-  //   'Duration in min': mocksession.content[0].durationHours,
-  //   'Avg Speed kph': mocksession.content[0].avgSpeed,
-  //   'trackingSessionId': mocksession.content[0].trackingSessionId,
-  //   'Status': mocksession.content[0].sessionStatus,
-  //   'Start Time': mocksession.content[0].sessionStartedAt,
-  //   'End Time': mocksession.content[0].sessionEndedAt,
-  //   'FuelConsumption': mocksession.content[0].fuelConsumption,
-  //   'Alerts':mocksession.content[0].alerts,
-  //   'Driver Name': mocksession.content[0].driverName,
-  //   'Overall trip score': mocksession.content[0].tripScore,
-  //   'DriverId': mocksession.content[0].driverId,
-  // 'MaxSpeed': mocksession.content[0].maxSpeed
-  //   }];
-   
-  
-  //   component.selectedTrip = selectedVehicle;
-   
-  //   const getTripSessionsSpy = spyOn(component, 'getTripSessions').and.callThrough();
-  //   const trackvehicle = spyOn(spyTrackVehicleControllerService,'getTrackingSessionsForVehicleUsingGET').and.returnValue(of(mocksession))
-  
-  //   component.getTripSessions();
+    component.loadMap(vehicleId, selectedTripDetails);
     
-  
-  //   expect(getTripSessionsSpy).toHaveBeenCalled();
-  //   expect(trackvehicle).toHaveBeenCalledWith(selectedVehicle.vehicleId,null,null,null,null,null);
- 
-  //   fixture.detectChanges(); 
-   
-  // expect(component.content).toEqual(mocktracksession)
-  // expect(component.selectedTripDetails).toEqual(mocktracksession[0])
-  
+    expect(component.routeArr).toEqual([]);
+  });
+
+  it('should redirect to driver score screen', () => {
+    component.redirectToDriverscoreScreen();
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/driver-mgmt/driver-details']);
+  });
+
+  it('should update selectedTrip and call getTripSessions on onSelectItem', () => {
+    const event = { vehicleId: '1' };
+    const vehicleResponse = [{ vehicleId: '1', vin: 'vin123' }];
+    const additionalDetailsResponse = { friendlyName: 'Vehicle Name', licenceNo: 'ABC123' };
+
+    (component.vehicleResourceService.getVehicleUsingGET as jasmine.Spy).and.returnValue(of(vehicleResponse));
+    (component.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET as jasmine.Spy).and.returnValue(of(additionalDetailsResponse));
     
-  // });
+    spyOn(component, 'getTripSessions');
+    
+    component.onSelectItem(event);
+
+    expect(component.vehicleResourceService.getVehicleUsingGET).toHaveBeenCalledWith('1');
+    expect(component.getTripSessions).toHaveBeenCalled();
+    expect(component.selectedTrip).toEqual(vehicleResponse[0]);
+    expect(component.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET).toHaveBeenCalledWith('vin123');
+  });
+
+  it('should update activeSlide when afterTabSelected is called', () => {
+    const newLabel = 'Details';
+    component.afterTabSelected(newLabel);
+    expect(component.activeSlide).toBe(newLabel);
+  });
+
+  it('should correctly populate fSpeedArr in getSpeedPoint', () => {
+    const mockArray = [
+      { speed: 10 },
+      { speed: 20 },
+      { speed: 30 }
+    ];
+    component.selectedTrip = { vehicleId: 'vehicle123' };
+
+    component.getSpeedPoint(mockArray);
+
+    const expectedSpeedArr = [
+      {
+        name: 'vehicle123',
+        series: [
+          { value: 10, name: 1 },
+          { value: 20, name: 2 },
+          { value: 30, name: 3 }
+        ]
+      }
+    ];
+
+    expect(component.fSpeedArr).toEqual(expectedSpeedArr);
+  });
+
 });

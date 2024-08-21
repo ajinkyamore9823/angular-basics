@@ -82,13 +82,13 @@ describe('NestedCollapsibleTableComponent', () => {
   //   });
   // });
 
-  it('should set expandedElement to 0 when openedElement is a number', () => {
-    component.openedElement = 0;
+  // it('should set expandedElement to 0 when openedElement is a number', () => {
+  //   component.openedElement = 0;
 
-    component.ngOnChanges({});
+  //   component.ngOnChanges({});
 
-    expect(component.expandedElement).toBe(0);
-  });
+  //   expect(component.expandedElement).toBe(0);
+  // });
 
   it('should not change expandedElement when openedElement is not a number', () => {
     component.openedElement = 'some string'; // For example, a string instead of a number

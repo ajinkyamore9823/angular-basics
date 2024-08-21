@@ -1,0 +1,35 @@
+<base-layout pageTitle="''"
+  breadcrumb="''">
+
+  <div class="component-graph-parent-container">
+    <div class="tab-and-btns-container">
+      <div>
+        <button class="tab-back-btn">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
+        </button>
+      </div>
+      <div class="tab-box">
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+          [activeSlide]="activeSlide">
+        </tabs>
+      </div>
+    </div>
+    <div class="outer-graph-container">
+      <div class="graph-box">
+        <div id="graph1">
+
+        </div>
+      </div>
+      <div class="graph-box">
+        <div id="graph2">
+          
+        </div>
+      </div>
+      <div class="graph-box">
+        <div id="graph3">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</base-layout>

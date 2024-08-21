@@ -100,7 +100,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   CONFIRM_RESET = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET';
   CONFIRM_RESET_DESC = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET_DESC';
 
-  @ViewChild('stepper') private myStepper: MatStepper;
+  @ViewChild('stepper') public myStepper: MatStepper;
   @ViewChild('dgnShape') elShape: any;
   @ViewChild('dgnViolation') elViolation: any;
   @ViewChild('dgnAlert') elAlert: any;
@@ -497,14 +497,14 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     private router: Router,
     private _formBuilder: FormBuilder, 
     private dialog: MatDialog,
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
     private deviceController: DeviceControllerService,
     public vehicleResourceService: VehicleResourceService,
     private geofenceConfigControllerService: GeofenceConfigControllerService,
     private geofenceAssetMappingControllerService: GeofenceAssetMappingControllerService,
     private deviceTypeControllerService: DeviceTypeControllerService,
-    private translateService :TranslateService) { 
+    public translateService :TranslateService) { 
 
       this.firstFormGroup = this._formBuilder.group({
         geoFenceName: ['', Validators.required],
@@ -1429,11 +1429,13 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     switch(option) {
       case 'shape':
         const shapeObj = this.shapeOptions.find(shape => shape.key === selectedValue);
-        formattedValue = shapeObj.value;
+        // formattedValue = shapeObj.value;
+        formattedValue = shapeObj ? shapeObj.value : '';
         break;
       case 'violation':
         const violationObj = this.violationTypeOptions.find(violation => violation.key === selectedValue);
-        formattedValue = violationObj.value;
+        // formattedValue = violationObj.value;
+        formattedValue = violationObj ? violationObj.value : '';
         break;
     }
     return formattedValue;
@@ -1612,6 +1614,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         requestJSON['assetIds'] = vehicleIds;
       }
       this.saveAssetMappingDetails(requestJSON);
+      console.log('requestJSON before saveAssetMappingDetails:', requestJSON);
     }
   }
 

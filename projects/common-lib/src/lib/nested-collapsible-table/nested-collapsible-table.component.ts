@@ -60,7 +60,11 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
 
   toggleRow(element: any, index) {
     this.rowClicked.emit({element, index});
-    this.expandedElement = this.expandedElement === element ? 0 : element;
+    if(this.expandedElement == index){
+      this.expandedElement = -1;
+    }else{
+      this.expandedElement = index;
+    }
   }
 
   constructor(
@@ -82,6 +86,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       this.expandedElement = this.openedElement;
       this.fontStyleBold = 'font-weight: bold';
     }
+    this.expandedElement = -1;
     
     // console.log('Opened Element: ', typeof this.openedElement);
     // console.log('Data source:', this.dataSource);
@@ -98,7 +103,7 @@ export class NestedCollapsibleTableComponent implements OnInit, OnChanges {
       }
     }
     if (typeof this.openedElement === 'number') {
-      this.expandedElement = this.openedElement;
+      // this.expandedElement = this.openedElement;
     }
     if (changes.dataSource && changes.dataSource.currentValue) {
       this.dataSource = changes.dataSource.currentValue;
