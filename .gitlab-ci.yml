@@ -1,13 +1,13 @@
 stages:
   - install
   - build-libs
-  # - build-az-dev
-  # - build-aws-dev
+  - build-az-dev
+  - build-aws-dev
   - test
-  # - TEST
-  # - KATAPULT
-  # - POSTBUILD
-  # - deploy
+  - TEST
+  - KATAPULT
+  - POSTBUILD
+  - deploy
   # - deploy-az-dev
   # - deploy-aws-dev
 
