@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { VehicleComponentStatusDTO, VehicleResourceService } from 'api-lib';
+import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
@@ -35,6 +35,7 @@ export class VehicleComponentListComponent implements OnInit {
   };
   sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW, this.VERSION_HIGH];
   activeSortBy: string | null = null;
+  selectedSortType: string;
   isResetActiveForActive = false;
   vin: string | null = null;
   components = [];
@@ -47,11 +48,10 @@ export class VehicleComponentListComponent implements OnInit {
   selectedVehicleId;
   fleetId;
   searchTextVin;
-  criticalComponentsCount = 0;
-  goodComponentsCount = 0;
-  badComponentsCount = 0;
-  okComponentsCount = 0;
-  isSortDisabled = false;
+  criticalComponentsCount;
+  goodComponentsCount;
+  badComponentsCount;
+  okComponentsCount;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -72,98 +72,48 @@ export class VehicleComponentListComponent implements OnInit {
    
   }
 
- 
   fetchComponentData(vehicleId) {
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId, vehicleId)
-      .subscribe(
-        (response: VehicleComponentStatusDTO) => {
-          const vehicleComponentResponse = {
-            components: response.componentDetailsDTO ? response.componentDetailsDTO.map(component => ({
-              name: component.componentName || '',
-              status: component.status || 'Unknown',
-              remainingLife: component.remainingLifePercentage || 0,
-              remainingMiles: component.remainingMiles || 0,
-              version: component.version || 0,
-              vin: component.vin || ''
-            })) : []
-          };
-
-          this.components = vehicleComponentResponse.components;
-          this.filteredComponents = [...this.components];
-
-          if (this.components.length > 0) {
-            this.vin = this.components[0].vin;
-          }
-
-          this.criticalComponentsCount = response.criticalComponentsCount || 0;
-          this.goodComponentsCount = response.goodComponentsCount || 0;
-          this.badComponentsCount = response.badComponentsCount || 0;
-          this.okComponentsCount = response.okComponentsCount || 0;
-        },
-        (error) => {
-          console.error('Error fetching vehicle components:', error);
-          this.components = [];
-          this.filteredComponents = [];
-        }
-      );
-  }
-
-
-  sortData() {
-    let arrayToSort = this.filteredComponents;
-
-    switch (this.activeSortBy) {
-      case this.ALPHABETICAL_ORDER:
-        arrayToSort.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case this.RUL_LOW:
-        arrayToSort.sort((a, b) => a.remainingLife - b.remainingLife);
-        break;
-      case this.RUL_HIGH:
-        arrayToSort.sort((a, b) => b.remainingLife - a.remainingLife);
-        break;
-      case this.VERSION_LOW:
-        arrayToSort.sort((a, b) => a.version.localeCompare(b.version));
-        break;
-      case this.VERSION_HIGH:
-        arrayToSort.sort((a, b) => b.version.localeCompare(a.version));
-        break;
-      default:
-        arrayToSort.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-    }
-
-    this.filteredComponents = arrayToSort;
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
+      this.selectedCustomerId,
+      vehicleId,
+      undefined, //limit
+      this.selectedSortType ? this.selectedSortType : undefined,
+      this.activeFilterStatus ? this.activeFilterStatus : undefined,
+    ).subscribe((resp: any) => {
+      this.filteredComponents = resp.componentDetailsDTO;
+      this.vin = this.filteredComponents[0].vin;
+      if(!this.criticalComponentsCount) {
+      this.criticalComponentsCount = resp.criticalComponentsCount;
+      this.goodComponentsCount = resp.goodComponentsCount;
+      this.badComponentsCount = resp.badComponentsCount;
+      this.okComponentsCount = resp.okComponentsCount;
+      }
+    });
   }
 
   filterClickHandle(item: string): void {
     this.activeSortBy = item;
-    this.sortData();
-    this.isResetActiveForActive = true;
-  }
-
-  resetFilter(type: string): void {
-    if (type === 'active') {
-      this.activeSortBy = null;
-      this.isResetActiveForActive = false;
-      this.filteredComponents = [...this.components];
-      this.activeFilterStatus = null;
-    } else if (type === 'status') {
-      this.activeFilterStatus = null;
-      this.filteredComponents = [...this.components];
-      this.isSortDisabled = false;
-      this.sortData();
+    if(this.activeSortBy === this.ALPHABETICAL_ORDER){
+      this.selectedSortType = 'alphabetical' ;
+    } else if(this.activeSortBy === this.RUL_LOW){
+      this.selectedSortType = 'rulLowToHigh' ;
+    } else if(this.activeSortBy === this.RUL_HIGH){
+      this.selectedSortType = 'rulHighToLow' ;
+    } else if(this.activeSortBy === this.VERSION_LOW){
+      this.selectedSortType = 'versionLowToHigh' ;
+    } else if(this.activeSortBy === this.VERSION_HIGH){
+      this.selectedSortType = 'versionHighToLow' ;
     }
+    this.fetchComponentData(this.selectedVehicleId);
   }
 
   filterByStatus(status: string): void {
-    if (this.activeFilterStatus === status) {
-      this.resetFilter('status');
+    if(this.activeFilterStatus === status){
+    this.activeFilterStatus = null;
+    this.fetchComponentData(this.selectedVehicleId);
     } else {
-      this.activeFilterStatus = status;
-      this.filteredComponents = this.components.filter(component => component.status.toLowerCase() === status.toLowerCase());
-      this.isSortDisabled = this.filteredComponents.length === 0; 
-      this.sortData();
+    this.activeFilterStatus = status;
+    this.fetchComponentData(this.selectedVehicleId);
     }
   }
 
