@@ -27,7 +27,9 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
   DOSENT_HAVE_PERMISSION = 'ROLE_MANAGEMENT.CREATE_ROLE.DOSENT_HAVE_PERMISSION';
   ROLE_EXIST = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST';
   ROLE_EXIST_DESC = 'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_EXIST_DESC';
-  
+  PLEASE_FILL_DETAILS = 'ROLE_MANAGEMENT.EDIT_ROLE.PLEASE_FILL_DETAILS';
+  FILL_REQUIRED = 'ROLE_MANAGEMENT.EDIT_ROLE.FILL_REQUIRED';
+
   public tabs = [];
   public tab = null;
   public newRoleForm: FormGroup;
@@ -113,9 +115,11 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     const updated_dosent_have_permission =  this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
     const updated_role_exist=  this.translateService.instant(this.ROLE_EXIST);
     const updated_role_exist_desc =  this.translateService.instant(this.ROLE_EXIST_DESC);
+    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
+    const updated_fill_required =  this.translateService.instant(this.FILL_REQUIRED);
 
     if (!this.validate()) {
-      this.intercom.showToaster('Please fill missing details', `Please fill all required information `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_fill_required, TOASTER_TYPES.ERROR);
       return;
     }
 
