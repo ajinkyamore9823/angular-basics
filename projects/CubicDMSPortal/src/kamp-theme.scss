@@ -20,7 +20,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
-  cursor: default;
+  cursor:not-allowed
 }
 
 
@@ -42,7 +42,7 @@
   border: 1px solid var(--secondary-disabled-button-border-color);
   color: var(--secondary-disabled-button-text-color);
   background-color: var(--secondary-disabled-button-background);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .trip-filter-box-menu {
@@ -520,7 +520,7 @@ textarea::placeholder {
   color: var(--secondary-disabled-button-text-color);
   // background-color: var(--primary-disabled-button-background);
   border: 1px solid var(--secondary-disabled-button-border-color);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 
@@ -551,7 +551,7 @@ textarea::placeholder {
   color: var(--primary-disabled-button-text-color) !important;
   background-color: var(--primary-disabled-button-background) !important;
   border: 1px solid var(--primary-disabled-button-border-color) !important;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 //kamp secondary delete button
