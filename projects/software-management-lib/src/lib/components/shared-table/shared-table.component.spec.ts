@@ -13,11 +13,18 @@ describe('SharedTableComponent', () => {
   let fixture: ComponentFixture<SharedTableComponent>;
   let mockUserService:any;
   let userService :any;
+  const mockDeviceTypes = {
+    content:[{
+      deviceType:"",
+      deviceTypeName:"",
+      protocolSupport:{protocolName:""}
+    }]
+  };
 
   beforeEach(() => {
     userService = jasmine.createSpyObj('UserService', ['updateUser']);
     const deviceTypeControllerServiceStub = () => ({
-      getDeviceTypesUsingGET: (number, number1) => ({ subscribe: f => f({}) })
+      getDeviceTypesUsingGET: (customerId,number, number1) => ({ subscribe: (callback)=>callback(mockDeviceTypes) })
     });
     const errorHandlingServiceStub = () => ({});
     const matDialogStub = () => ({});
@@ -28,6 +35,9 @@ describe('SharedTableComponent', () => {
     const activatedRouteStub = () => ({
       queryParams: { subscribe: f => f({}) }
     });
+    const intercomStub = ()=>({
+      getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})})
+    })
     TestBed.configureTestingModule({
       imports: [FormsModule],
       schemas: [NO_ERRORS_SCHEMA],
@@ -41,6 +51,7 @@ describe('SharedTableComponent', () => {
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useFactory: routerStub },
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
+        { provide: IntercomService, useFactory: intercomStub }
 
       ]
     });
@@ -61,6 +72,42 @@ describe('SharedTableComponent', () => {
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('ngOnInIt',()=>{
+    component.ngOnInit();
+  })
+
+  it('should set innerDataSource correctly when toggling a row', () => {
+    const fileData = [    
+      {      
+        OpSoftwareManifestCollection: {        
+          OpSoftwareManifest: {          
+            'component-file-name': 'manifest-1',          
+            submanifest: {            
+              OpSoftwareSubmanifest: [              
+                { 
+                  'component-file-name': 'submanifest-1', 
+                  'version-number': '1.0.0' 
+                },              
+                { 
+                  'component-file-name': 'submanifest-2', 
+                  'version-number': '2.0.0' 
+                },            
+              ],
+            },
+          },
+        },
+      },
+    ];
+  
+    component.fileData = fileData;
+    const element = { 'SOFTWARE MANIFEST FILE': 'manifest-1' };
+    component.toggleRow(element);
+  
+    const expectedInnerDataSource = [    { 'Component File Name': 'submanifest-1', 'Version No': '1.0.0' },    { 'Component File Name': 'submanifest-2', 'Version No': '2.0.0' },  ];
+  
+    expect(component.innerDataSource).toEqual(expectedInnerDataSource);
   });
 
   it(`innerDisplayedColumns has default value`, () => {
