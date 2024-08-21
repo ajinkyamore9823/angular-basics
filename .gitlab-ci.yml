@@ -1,5 +1,5 @@
 stages:
-  # - install
+  - install
   # - build-libs
   # - build-az-dev
   # - build-aws-dev
