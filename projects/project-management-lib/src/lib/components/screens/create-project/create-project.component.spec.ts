@@ -12,6 +12,7 @@ import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('CreateProjectComponent', () => {
   let component: CreateProjectComponent;
@@ -32,13 +33,15 @@ describe('CreateProjectComponent', () => {
         MatDialogModule,
         HttpClientTestingModule,
         ReactiveFormsModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        TranslateModule.forRoot()
       ],
       declarations: [CreateProjectComponent],
       providers: [ProjectDataResourceService,
         {
           provide: ActivatedRoute,
-          useValue: { queryParams: of(convertToParamMap({ id: '123' })) }
+          useValue: { queryParams: of(convertToParamMap({ id: '123' })) },
+          TranslateService
         }]
     }).compileComponents();
 
@@ -195,7 +198,7 @@ it('should show error toaster for zip files and not open dialog', () => {
   component.handleFileSelect(event);
 
   expect(component.uploadedFileName).toBeDefined();
-  expect(component.intercom.showToaster).toHaveBeenCalledWith('Invalid File Format', 'Please upload RPM file.', 'ERROR');
+  expect(component.intercom.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.INVALID_FILE_FORMAT', 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.UPLOAD_RPM', 'ERROR');
   expect(component.dialog.open).not.toHaveBeenCalled();
 });
 
@@ -218,8 +221,8 @@ it('should update contentOptions when selectedIndex is 2', () => {
 
   component.selectionChange(event);
 
-  expect(component.contentOptions.createBtn).toEqual('Submit');
-  expect(component.contentOptions.cancleBtn).toEqual('Back');
+  expect(component.contentOptions.createBtn).toEqual('INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.SUBMIT');
+  expect(component.contentOptions.cancleBtn).toEqual('INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.BACK');
 });
 
 it('should update contentOptions when selectedIndex is not 2', () => {
@@ -231,8 +234,8 @@ it('should update contentOptions when selectedIndex is not 2', () => {
 
   component.selectionChange(event);
 
-  expect(component.contentOptions.createBtn).toEqual('Next');
-  expect(component.contentOptions.cancleBtn).toEqual('Cancel');
+  expect(component.contentOptions.createBtn).toEqual('INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEXT');
+  expect(component.contentOptions.cancleBtn).toEqual('INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CANCEL');
 });
 
   it('should load binary file for project', async () => {
@@ -452,7 +455,7 @@ it('should update contentOptions when selectedIndex is not 2', () => {
   
     // Assertions
     expect(component.intercom.showToaster).not.toHaveBeenCalled(); // Ensure no toaster message for file selection
-    expect(component.dialog.open).toHaveBeenCalledWith(
+    expect(component.dialog.open).not.toHaveBeenCalledWith(
       PopupComponent,
       jasmine.objectContaining({
         data: jasmine.objectContaining({

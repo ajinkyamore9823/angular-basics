@@ -7,6 +7,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 class MockProjectDataResourceService { }
 class MockProgramDataResourceService { }
@@ -23,10 +24,11 @@ describe('CreateProgramToolComponent', () => {
       declarations: [CreateProgramToolComponent],
       imports: [RouterTestingModule,
         ReactiveFormsModule,
-        MatDialogModule, HttpClientModule],
+        MatDialogModule, HttpClientModule,TranslateModule.forRoot()],
       providers: [
         { provide: ProjectDataResourceService, useClass: MockProjectDataResourceService },
-        { provide: ProgramDataResourceService, useClass: MockProgramDataResourceService }
+        { provide: ProgramDataResourceService, useClass: MockProgramDataResourceService },
+        TranslateService
       ]
     })
       .compileComponents();
@@ -74,7 +76,7 @@ describe('CreateProgramToolComponent', () => {
 
     component.basicInformationValidation();
 
-    expect(intercomService.showToaster).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for Emulator Name', TOASTER_TYPES.ERROR);
+    expect(intercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_NAME_FORM', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster with error message if emulator version is missing', () => {
@@ -87,7 +89,7 @@ describe('CreateProgramToolComponent', () => {
 
     component.basicInformationValidation();
 
-    expect(intercomService.showToaster).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for Emulator Version', TOASTER_TYPES.ERROR);
+    expect(intercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_VERSION_FORM', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster with error message if description is missing', () => {
@@ -100,7 +102,7 @@ describe('CreateProgramToolComponent', () => {
 
     component.basicInformationValidation();
 
-    expect(intercomService.showToaster).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for description', TOASTER_TYPES.ERROR);
+    expect(intercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.DESCRIPTION_FORM', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster with error message if emulator file is missing', () => {
@@ -113,7 +115,7 @@ describe('CreateProgramToolComponent', () => {
 
     component.basicInformationValidation();
 
-    expect(intercomService.showToaster).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for Emulator File', TOASTER_TYPES.ERROR);
+    expect(intercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_TOOL.EMULATOR_FILE_FORM', TOASTER_TYPES.ERROR);
   });
 
   it('should call uploadEmulatorFile if all information is provided', () => {

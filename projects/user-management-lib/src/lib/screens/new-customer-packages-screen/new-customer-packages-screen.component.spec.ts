@@ -174,16 +174,16 @@ describe('NewCustomerPackagesScreenComponent', () => {
     fileInput.hidden = true;
     fileInput.accept = '.csv';
     const file = new File(['content'], 'test.csv', { type: 'text/csv' });
-
+  
     const dataTransfer = new DataTransfer();
     dataTransfer.items.add(file);
-
+  
     Object.defineProperty(fileInput, 'files', {
       value: dataTransfer.files,
     });
-
+  
     spyOn(document, 'getElementById').and.returnValue(fileInput);
-
+  
     spyOn(component, 'checkProps').and.returnValue(false);
     const fileParserserv: FileParserService = fixture.debugElement.injector.get(
       FileParserService
@@ -191,9 +191,9 @@ describe('NewCustomerPackagesScreenComponent', () => {
     spyOn(fileParserserv, 'parseFileData').and.callThrough();
     fileInput.dispatchEvent(new Event('change'));
     document.body.appendChild(fileInput);
-
+  
     component.onUploadClicked();
-
+  
     const changeEvent = new Event('change');
     Object.defineProperty(changeEvent, 'target', {
       value: {
@@ -202,12 +202,12 @@ describe('NewCustomerPackagesScreenComponent', () => {
       },
     });
     fileInput.dispatchEvent(changeEvent);
-
+  
     expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
       data: {
         title: 'test.csv',
         description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-        progressTitle: '',
+        fileName: 'test.csv',
         showLoading: true,
         type: 'LOADING'
       },
@@ -216,7 +216,7 @@ describe('NewCustomerPackagesScreenComponent', () => {
     expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
     document.body.removeChild(fileInput);
   });
-})
+ });  
 
   // it('should handle valid CSV file drop correctly', fakeAsync(() => {
   //   const fileParserserv: FileParserService = fixture.debugElement.injector.get(
@@ -255,20 +255,20 @@ describe('NewCustomerPackagesScreenComponent', () => {
       FileParserService
     );
     spyOn(fileParserserv, 'parseFileData').and.callThrough();
-
+  
     const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercom, 'showToaster');
-
+  
     spyOn(component, 'checkProps').and.returnValue(false);
-
+  
     const event = [new File(['content'], 'test.csv', { type: 'text/csv' })];
     component.onFileDropped(event);
-
+  
     expect(matDialogStub.open).toHaveBeenCalledWith(PopupComponent, {
       data: {
         title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
         description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING',
-        progressTitle: 'test.csv',
+        fileName: 'test.csv', // Updated from progressTitle to fileName
         showLoading: true,
         type: TOASTER_TYPES.LOADING
       }
@@ -278,12 +278,15 @@ describe('NewCustomerPackagesScreenComponent', () => {
     expect(dialogRefSpy.close).toHaveBeenCalled();
     flushMicrotasks();
     flush();
-
+  
     expect(intercom.showToaster).toHaveBeenCalledWith(
-      'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE', 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV', 'ERROR'
+      'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.INVALID_FILE', 
+      'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.SELECT_VALID_TXT_CSV', 
+      'ERROR'
     );
     expect(component.checkProps).toHaveBeenCalledWith(mockParsedData[0]);
   }));
+  
 
   it('should handle invalid file type drop correctly', () => {
     const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
