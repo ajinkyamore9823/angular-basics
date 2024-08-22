@@ -18,7 +18,11 @@ export class UnitScreenComponent implements OnInit {
     tabs: [this.unitsTabEnum]
   };
   activeSlide = this.unitsTabEnum;
-  originalUserUnitPref;
+  originalUserUnitPref = {
+    distance: '',
+    volume: '',
+    temperature: ''
+  };
   unitForm: FormGroup;
   apiResponse: any = [];
   distanceArr = [];
@@ -45,9 +49,9 @@ export class UnitScreenComponent implements OnInit {
   //create form according to screen 
   createForm() {
     this.unitForm = this.formBuilder.group({
-      distance: [],
-      volume: [],
-      temperature: []
+      distance: [''],
+      volume: [''],
+      temperature: ['']
     });
   }
 
@@ -132,6 +136,8 @@ export class UnitScreenComponent implements OnInit {
 
   //manipulate response object as required for bind values to screen and bind data.
   createUserUnitPref() {
+    console.log('----------------> ',this.apiResponse);
+    
     //if there data for user -> manipulate user_prefs.
     if (this.apiResponse?.user_prefs?.length) {
       this.originalUserUnitPref = {
@@ -139,6 +145,8 @@ export class UnitScreenComponent implements OnInit {
         volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME")?.unit,
         temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE")?.unit,
       };
+    this.unitForm.setValue(this.originalUserUnitPref);
+
     } else {
       //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
       this.originalUserUnitPref = {
@@ -146,10 +154,12 @@ export class UnitScreenComponent implements OnInit {
         volume: this.volumeArr?.find(ele => ele.is_system_default === true)?.unit,
         temperature: this.temperatureArr?.find(ele => ele.is_system_default === true)?.unit,
       };
+    this.unitForm.setValue(this.originalUserUnitPref);
+
     }
 
     //bind data with screen.
-    this.unitForm.setValue(this.originalUserUnitPref);
+    console.log('originalUserUnitPref:', this.originalUserUnitPref);
   }
 
   //this method checks form values with user preferences from APIs value.
