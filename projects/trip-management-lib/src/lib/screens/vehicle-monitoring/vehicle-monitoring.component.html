@@ -20,9 +20,11 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
             <div class="grouping">
-              <button class="btn-class mr-16" (click)="toggleFilter()">
-                <img *ngIf="!showFilter" class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
-                <img *ngIf="showFilter" class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
+              <button *ngIf="!showFilter" class="btn-class mr-16" (click)="toggleFilter()">
+                <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
+              </button>
+              <button *ngIf="showFilter" class="btn-class mr-16" (click)="closeFilter()">
+                <img class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
               </button>
       
               <button class="btn-class" (click)="onDownloadClick()">
