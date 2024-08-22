@@ -61,50 +61,15 @@
     font-size: 16px;
   }
 
-  .kamp-secondary-button-with-border {
-    color: var(--secondary-button-with-border-text-color);
-    background-color: var(--secondary-button-with-border-background);
-    border: 1px solid var(--secondary-button-with-border-border-color);
-    letter-spacing: 1px;
+  .download-btn {
     height: 34px;
     width: 128px;
     border-radius: 7px;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 10px;
     gap: 5px;
-  }
-
-  .kamp-secondary-button-with-border1 {
-    color: var(--secondary-button-with-border-text-color);
-    background-color: var(--secondary-button-with-border-background);
-    border: 1px solid var(--secondary-button-with-border-border-color);
-    letter-spacing: 1px;
-    height: 34px;
-    width: 120px;
-    border-radius: 7px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 10px;
-    gap: 5px;
-  }
-
-  .kamp-secondary-button-with-border1:disabled,
-  .kamp-secondary-button-with-border1[disabled] {
-    color: var(--secondary-disabled-button-text-color);
-    border: 1px solid var(--secondary-disabled-button-border-color);
-    cursor: default;
-  }
-
-  .kamp-secondary-button-with-border:disabled,
-  .kamp-secondary-button-with-border[disabled] {
-    color: var(--secondary-disabled-button-text-color);
-    border: 1px solid var(--secondary-disabled-button-border-color);
-    cursor: default;
   }
   
   .disabled-button img {
@@ -118,12 +83,6 @@
   }
   .mr-8 {
     margin-right: 8px;
-  }
-
-  .kamp-secondary-button-with-border img,
-  .kamp-secondary-button-with-border1 img {
-    height: 26px;
-    width: auto;
   }
 
   .buttons {
