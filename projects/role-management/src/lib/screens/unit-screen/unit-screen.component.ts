@@ -128,26 +128,26 @@ export class UnitScreenComponent implements OnInit {
 
   //manipulate response object as required for dropdown array.
   createDropdownOptions() {
-    this.distanceArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'DISTANCE');
-    this.volumeArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'VOLUME');
-    this.temperatureArr = this.apiResponse.system_prefs.filter(ele => ele.unit_type === 'TEMPERATURE');
+    this.distanceArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'DISTANCE');
+    this.volumeArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'VOLUME');
+    this.temperatureArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'TEMPERATURE');
   }
 
   //manipulate response object as required for bind values to screen and bind data.
   createUserUnitPref() {
     //if there data for user -> manipulate user_prefs.
-    if (this.apiResponse.user_prefs.length) {
+    if (this.apiResponse?.user_prefs?.length) {
       this.originalUserUnitPref = {
-        distance: this.apiResponse.user_prefs.find(ele => ele.unit_type === "DISTANCE")?.unit,
-        volume: this.apiResponse.user_prefs.find(ele => ele.unit_type === "VOLUME")?.unit,
-        temperature: this.apiResponse.user_prefs.find(ele => ele.unit_type === "TEMPERATURE")?.unit,
+        distance: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "DISTANCE")?.unit,
+        volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME")?.unit,
+        temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE")?.unit,
       };
     } else {
       //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
       this.originalUserUnitPref = {
-        distance: this.distanceArr.find(ele => ele.is_system_default === true)?.unit,
-        volume: this.volumeArr.find(ele => ele.is_system_default === true)?.unit,
-        temperature: this.temperatureArr.find(ele => ele.is_system_default === true)?.unit,
+        distance: this.distanceArr?.find(ele => ele.is_system_default === true)?.unit,
+        volume: this.volumeArr?.find(ele => ele.is_system_default === true)?.unit,
+        temperature: this.temperatureArr?.find(ele => ele.is_system_default === true)?.unit,
       };
     }
 
