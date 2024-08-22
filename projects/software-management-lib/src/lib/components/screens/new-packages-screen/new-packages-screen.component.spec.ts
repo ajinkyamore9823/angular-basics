@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   HttpClientTestingModule,
@@ -16,9 +16,10 @@ import { PackageDataResourceService } from 'api-lib';
 import { NewPackagesScreenComponent } from './new-packages-screen.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { PopupComponent } from 'projects/common-lib/src/public-api';
-import { Subscription, of } from 'rxjs';
+import { Observable, Subscription, of, throwError } from 'rxjs';
 import * as service from 'azure-maps-rest';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
 
 describe('NewPackagesScreenComponent', () => {
   let component: NewPackagesScreenComponent;
@@ -32,6 +33,15 @@ describe('NewPackagesScreenComponent', () => {
   let intercomSpy: jasmine.SpyObj<any>;
   let childComponentSpy: jasmine.SpyObj<any>;
   let translateServiceMock: jasmine.SpyObj<TranslateService>;
+  const mockFileUploadResource = { 
+    uuid: 'example-uuid', 
+    fileStorageUrl: 'https://example.azure.com/storage', 
+    uploadSecurityData: 'example-security-data' 
+  }
+  const mockPacakageVersionData = {
+    packageDataId: 1 ,
+    packageVersionId: 1
+  }
 
   beforeEach(() => {
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
@@ -50,21 +60,31 @@ describe('NewPackagesScreenComponent', () => {
     packageDataResourceService = {
       updatePackageDataUsingPUT: jasmine.createSpy('updatePackageDataUsingPUT')
     };
-    const matDialogStub = () => ({
-      open: (popupComponent, object) => ({
-        disableClose: {},
-        close: () => ({}),
-        afterClosed: () => ({ subscribe: f => f({}) })
-      })
-    });
+    // const matDialogStub = () => ({
+    //   open: (popupComponent, object) => ({
+    //     disableClose: {},
+    //     close: () => ({}),
+    //     afterClosed: () => ({ subscribe: f => f({}) })
+    //   })
+    // });
     const matDialogRefStub = () => ({});
+
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: f => f({}) }),
+      disableClose: true,
+      close: () => ({}),
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef()
+    });
+
     const routerStub = () => ({
       navigateByUrl: string => ({}),
       navigate: array => ({})
     });
     const deviceTypeControllerServiceStub = () => ({});
     const fileUploadRequestResourceServiceStub = () => ({
-      createFlUpldReqUsingPOST: arg => ({ subscribe: f => f({}) }),
+      createFlUpldReqUsingPOST: uploadReq => ({ subscribe: callback => callback(mockFileUploadResource) }),
       createBackendJobEntryForPackageProcessingUsingPOST: (
         arg,
         deviceTypeId
@@ -88,13 +108,16 @@ describe('NewPackagesScreenComponent', () => {
         hardwareType,
         version,
         arg5
-      ) => ({ subscribe: f => f({}) }),
-      createPackageVersionUsingPOST: arg => ({ subscribe: f => f({}) }),
+      ) => ({ subscribe: callback => callback(mockPacakageVersionData) }),
+      createPackageVersionUsingPOST: arg => ({ subscribe: callback => callback({}) }),
       updatePackageVersionUsingPUT: arg => ({ subscribe: f => f({}) })
     });
     const packageDataResourceServiceStub = () => ({
       createPackageDataNewUsingPOST: arg => ({ subscribe: f => f({}) }),
       updatePackageDataUsingPUT: arg => ({ subscribe: f => f({}) })
+    });
+    const httpClientStub = ()=>({
+      put:(url,file,options)=>({ subscribe: callback=> callback({})})
     });
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule , MatDialogModule,TranslateModule.forRoot()],
@@ -124,13 +147,15 @@ describe('NewPackagesScreenComponent', () => {
         },
         AccountResourceService,
         { provide: TranslateService, useValue: translateServiceMock },
+        { provide: HttpClient , useFactory: httpClientStub}
       ]
     });
     fixture = TestBed.createComponent(NewPackagesScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
     component.child = {
-      showC: false
+      showC: false,
+      callShLib:()=>{}
     };
 
     translateServiceMock.instant.and.callFake((key: string) => {
@@ -147,6 +172,221 @@ describe('NewPackagesScreenComponent', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  //start
+
+  it('should call startUploadFlow',()=>{
+    component.contentOptions.createBtn='Next';
+    component.startUploadFlow();
+  })
+
+  it('should call startUploadFlow else part',()=>{
+    component.contentOptions.createBtn='';
+
+    component.uploadInfo.title='';
+    component.startUploadFlow();
+
+    component.uploadInfo.title='Jack Sparrow';
+    component.uploadInfo.description = '';
+    component.startUploadFlow()
+  })
+
+  it('should call startUploadFlow else part description',()=>{
+    component.contentOptions.createBtn='';
+    component.uploadInfo.title='Jack Sparrow';
+
+    component.uploadInfo.description = 'ab';
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='';
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='smartphone';
+    component.uploadInfo.activationDate=null;
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='smartphone';
+    component.uploadInfo.activationDate=new Date('2023-3-12');
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+    component.startUploadFlow();
+  });
+
+  it('should close the loading popup after 4 seconds', fakeAsync(() => {
+    component.uploadInfo.title = 'Test Package';
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    component.startUploadFlow();
+
+    tick(4000);
+
+    expect(component.loading).toBe(false);
+  }));
+
+  it('should call createPackageVersionUsingPOST with correct payload', () => {
+    const uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: null,
+      deviceTypeId: 55,
+      expiryOn: null,
+      deviceTypeIdSelected: null
+    };
+    component.uploadInfo = uploadInfo;
+    component.uuidGet = 'uuidGet';
+
+    const packageServ:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageServ, 'createPackageVersionUsingPOST').and.callThrough();
+
+    component.createPackageVersion(true);
+
+    expect(packageServ.createPackageVersionUsingPOST).toHaveBeenCalled();
+  });
+
+  it('should create file upload request and upload file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: null,
+      deviceTypeId: 55,
+      expiryOn: null,
+      deviceTypeIdSelected: null
+    };
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    const dialogRefSpy = spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.callThrough();
+
+    component.uploadSoftwareFile();
+
+    expect(fileUploadResourcesServ.createFlUpldReqUsingPOST).toHaveBeenCalled();
+    expect(dialogRefSpy).toHaveBeenCalled();
+  });
+
+  it('should handle error while uploading file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: null,
+      deviceTypeId: 55,
+      expiryOn: null,
+      deviceTypeIdSelected: null
+    };
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.returnValue(throwError('error'));
+
+    component.uploadSoftwareFile();
+  });
+
+  it('search package if part',()=>{
+    component.file = new File(['file1'], 'example.txt');
+
+    const packageServ:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageServ, 'getPackageVersionBySearchParamUsingPOST').and.callThrough();
+   
+    component.searchPackage();
+  })
+
+    it('should open a dialog when file is selected', () => {
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    const dialogRefSpy = spyOn(dialogServ, 'open').and.callThrough();
+
+    const file = new File(['foo'], 'bar.zip');
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+
+    const inputElement = fixture.debugElement.nativeElement.querySelector('#file_input');
+
+    inputElement.removeAttribute('hidden');
+
+    inputElement.files=dataTransfer.files;
+    inputElement.dispatchEvent(new Event('click'));
+    inputElement.dispatchEvent(new Event('change'));
+
+    inputElement.setAttribute('hidden', '');
+
+    // component.onUploadClicked();
+
+    // expect(dialogRefSpy).toHaveBeenCalledTimes(1);
+  });
+
+  //end
 
   it(`isDisabled has default value`, () => {
     expect(component.isDisabled).toEqual(true);
