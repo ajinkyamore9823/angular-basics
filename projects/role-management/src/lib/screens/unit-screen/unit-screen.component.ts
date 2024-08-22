@@ -21,9 +21,6 @@ export class UnitScreenComponent implements OnInit {
   originalUserUnitPref;
   unitForm: FormGroup;
   apiResponse: any = [];
-  // distanceArr = [{ name: 'Kilometer', value: 'KM' }, { name: 'Miles', value: 'MI' }];
-  // volumeArr = [{ name: 'Litres', value: 'LI' }, { name: 'Gallons', value: 'GL' }];
-  // temperatureArr = [{ name: 'ºC - Celsius', value: 'CL' }, { name: 'ºF - Fahrenheit', value: 'FNI' }];
   distanceArr = [];
   volumeArr = [];
   temperatureArr = [];
