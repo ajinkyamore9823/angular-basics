@@ -111,11 +111,13 @@ test:karma:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
   script:
-    - npm run tests-libs | tee >(split -d -b 10000000000 - debug.log.0)
+    - npm run tests-libs > tests-libs.log
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
       - coverage/
+      - tests-libs.log
+    when: always
     expire_in: 5 days
   when: manual
   tags:
