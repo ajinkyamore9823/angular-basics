@@ -20,7 +20,7 @@
           <p class="vin">VIN: {{ vin }}</p>
         </div>
         <div class="buttons">
-          <button class="kamp-secondary-button-with-border" (click)="onDownloadClick()">
+          <button [ngClass]="{'disabled-button': isSortDisabled}" class="kamp-secondary-button-with-border" [disabled]="filteredComponents.length === 0" (click)="onDownloadClick()">
             <span class="button-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD' |
               translate}}</span>
             <img src="/assets/img/Download.svg" alt="Download">

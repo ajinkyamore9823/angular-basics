@@ -94,6 +94,15 @@ describe('NewCustomerPackagesScreenComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should call uploadPackage and return when file is not present',()=>{
+    component.uploadPackage();
+  });
+
+  it('should call uploadPackage when file is present',()=>{
+    component.file = new File(['content1'], 'test1.csv', { type: 'text/csv' });
+    component.uploadPackage();
+  })
+
   it(`isUploading has default value`, () => {
     expect(component.isUploading).toEqual(false);
   });

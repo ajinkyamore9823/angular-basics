@@ -1765,6 +1765,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.vehicleTypeDrop.value = null;
     this.fuelTypeDrop.value = null;
     this.vehicleBrandDrop.value = []; 
+    this.getFilterVehicles();
     this.getFiltersForSort();
   }
 
@@ -1789,7 +1790,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           this.selectedFuelType ? this.selectedFuelType : undefined,
           this.SearchTextVin?.length ? this.SearchTextVin : undefined,
-          undefined,                    // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
+          undefined,  //Status Filter
+          undefined,  // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
           this.selectedVehicleType ? this.selectedVehicleType : undefined
         ).subscribe((resp: any) => {
           if (resp) {
