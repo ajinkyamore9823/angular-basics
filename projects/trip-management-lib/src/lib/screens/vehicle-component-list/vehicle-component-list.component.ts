@@ -52,6 +52,7 @@ export class VehicleComponentListComponent implements OnInit {
   goodComponentsCount;
   badComponentsCount;
   okComponentsCount;
+  initCounts = false;
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -81,11 +82,12 @@ export class VehicleComponentListComponent implements OnInit {
     ).subscribe((resp: any) => {
       this.filteredComponents = resp.componentDetailsDTO;
       this.vin = this.filteredComponents[0].vin;
-      if (!this.criticalComponentsCount) {
+      if (!this.initCounts) {
         this.criticalComponentsCount = resp.criticalComponentsCount;
         this.goodComponentsCount = resp.goodComponentsCount;
         this.badComponentsCount = resp.badComponentsCount;
         this.okComponentsCount = resp.okComponentsCount;
+        this.initCounts = true;
       }
     });
   }
