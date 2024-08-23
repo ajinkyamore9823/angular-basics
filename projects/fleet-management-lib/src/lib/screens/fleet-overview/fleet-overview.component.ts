@@ -654,15 +654,20 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
 
-  getPercent(type, returnType?: string) {
-    // return '10%';
+  getPercent(type: number, returnType?: string): string | number {
+    const vinsLength = this.selectedFleet?.vins?.length || 0;
     let percent = 0;
-    if (type) {
-      percent = (type / this.selectedFleet?.vins?.length) * 100;
+  
+    if (vinsLength > 0 && type != null) {
+      percent = (type / vinsLength) * 100;
     }
-    if (returnType === 'per')
-      return percent + '%'
-    else
-      return percent;
+  
+    if (returnType === 'per') {
+      // Return percentage formatted as a string with 2 decimal places
+      return percent.toFixed(2) + '%';
+    } else {
+      // Return percentage as a number with 2 decimal places
+      return parseFloat(percent.toFixed(2));
+    }
   }
 }
