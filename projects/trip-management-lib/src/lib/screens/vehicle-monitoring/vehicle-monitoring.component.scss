@@ -2126,3 +2126,7 @@ button>span {
     line-height: 34px !important;
   }
 }
+
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+  padding-left: 20px !important;
+}
