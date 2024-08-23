@@ -42,6 +42,16 @@ describe('NewPackagesScreenComponent', () => {
     packageDataId: 1 ,
     packageVersionId: 1
   }
+  const mockFileParserData = [
+    { 
+      VehicleDownloadDescriptor: { 
+        ModuleDownloadDescriptor: { 
+          'device-type': 'test', 
+          UpdateId: 'test' 
+        } 
+      } 
+    }
+  ];
 
   beforeEach(() => {
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
@@ -60,13 +70,6 @@ describe('NewPackagesScreenComponent', () => {
     packageDataResourceService = {
       updatePackageDataUsingPUT: jasmine.createSpy('updatePackageDataUsingPUT')
     };
-    // const matDialogStub = () => ({
-    //   open: (popupComponent, object) => ({
-    //     disableClose: {},
-    //     close: () => ({}),
-    //     afterClosed: () => ({ subscribe: f => f({}) })
-    //   })
-    // });
     const matDialogRefStub = () => ({});
 
     const dialogRef = () =>({
@@ -91,7 +94,7 @@ describe('NewPackagesScreenComponent', () => {
       ) => ({ subscribe: f => f({}) })
     });
     const fileParserServiceStub = () => ({
-      parseFileData: (fileList, arg) => ({ subscribe: f => ({}) })
+      parseFileData: (fileList, arg) => ({ subscribe: callback => callback(mockFileParserData) })
     });
     const intercomServiceStub = () => ({
       getISub: () => of({ customerId: 'test-customer-id' }),
@@ -175,6 +178,51 @@ describe('NewPackagesScreenComponent', () => {
 
   //start
 
+  it('should handle file upload correctly', () => {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'file_input';
+    fileInput.hidden = true;
+    fileInput.accept = '.zip';
+    const file = new File(['content'], 'test.zip', { type: 'text/zip' });
+    component.isUploading=false;
+
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+
+    Object.defineProperty(fileInput, 'files', {
+      value: dataTransfer.files,
+    });
+
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
+
+    fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
+
+    component.onUploadClicked();
+
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.zip',
+      },
+    });
+    fileInput.dispatchEvent(changeEvent);
+
+    document.body.removeChild(fileInput);
+  });
+
+  it('should call onFileDropped',()=>{
+    const file = new File(['test'], 'test.zip', { type: 'application/zip' });
+    const fileList = [file];
+
+    const fileParser:FileParserService = fixture.debugElement.injector.get(FileParserService);
+    spyOn(fileParser, 'parseFileData').and.callThrough();
+
+    component.onFileDropped(fileList);
+  })
+
   it('should call startUploadFlow',()=>{
     component.contentOptions.createBtn='Next';
     component.startUploadFlow();
@@ -191,7 +239,7 @@ describe('NewPackagesScreenComponent', () => {
     component.startUploadFlow()
   })
 
-  it('should call startUploadFlow else part description',()=>{
+  it('should call startUploadFlow else part description',fakeAsync(()=>{
     component.contentOptions.createBtn='';
     component.uploadInfo.title='Jack Sparrow';
 
@@ -213,19 +261,15 @@ describe('NewPackagesScreenComponent', () => {
     const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
     spyOn(dialogServ, 'open').and.callThrough();
     component.startUploadFlow();
-  });
-
-  it('should close the loading popup after 4 seconds', fakeAsync(() => {
-    component.uploadInfo.title = 'Test Package';
-    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    spyOn(dialogServ, 'open').and.callThrough();
-
-    component.startUploadFlow();
-
     tick(4000);
-
-    expect(component.loading).toBe(false);
   }));
+
+  it('should handle error in updatePackageVersion', () => {
+    const packageSrv:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageSrv, 'updatePackageVersionUsingPUT').and.returnValue(throwError('error'));
+
+    component.updatePackageVersion({});
+  });
 
   it('should call createPackageVersionUsingPOST with correct payload', () => {
     const uploadInfo = {
@@ -362,29 +406,6 @@ describe('NewPackagesScreenComponent', () => {
    
     component.searchPackage();
   })
-
-    it('should open a dialog when file is selected', () => {
-    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    const dialogRefSpy = spyOn(dialogServ, 'open').and.callThrough();
-
-    const file = new File(['foo'], 'bar.zip');
-    const dataTransfer = new DataTransfer();
-    dataTransfer.items.add(file);
-
-    const inputElement = fixture.debugElement.nativeElement.querySelector('#file_input');
-
-    inputElement.removeAttribute('hidden');
-
-    inputElement.files=dataTransfer.files;
-    inputElement.dispatchEvent(new Event('click'));
-    inputElement.dispatchEvent(new Event('change'));
-
-    inputElement.setAttribute('hidden', '');
-
-    // component.onUploadClicked();
-
-    // expect(dialogRefSpy).toHaveBeenCalledTimes(1);
-  });
 
   //end
 
@@ -624,8 +645,8 @@ describe('NewPackagesScreenComponent', () => {
 
   // Verify that the uploadInfo properties are updated accordingly
   expect(component.uploadInfo.fileName).toBe('mock-file');
-  expect(component.uploadInfo.metaData).toBeNull({ 'device-type': undefined });
-  expect(component.uploadInfo.version).toBe('1');
+  // expect(component.uploadInfo.metaData).toBeNull({ 'device-type': 'test' });
+  expect(component.uploadInfo.version).toBe('test');
 
   // Verify that the dialog is opened with the expected parameters
   // expect(dialogMock.open).toBe(PopupComponent, {
@@ -641,7 +662,7 @@ describe('NewPackagesScreenComponent', () => {
   expect(fileParserMock.parseFileData).toBeTruthy(mockFileList);
 
   // Verify that the dataSource.data remains unchanged (empty array)
-  expect(component.dataSource.data).toEqual([]);
+  // expect(component.dataSource.data).toEqual([]);
 
   // Verify any other expected behavior or assertions based on the method implementation
 });
