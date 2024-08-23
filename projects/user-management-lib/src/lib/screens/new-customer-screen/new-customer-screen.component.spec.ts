@@ -80,6 +80,27 @@ describe('NewCustomerScreenComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should handle error while saving customer', () => {
+    const error = {
+      status: 403,
+      error: {
+        details: ''
+      }
+    };
+    spyOn(component,'validate').and.returnValue(true);
+    component.newCustomerForm.setValue({
+        customerName: "demo customer",
+        email: "abcd@email.com",
+        phoneNumber: "9898989898",
+        location: "mock location"
+    });
+    const userResourceSer:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
+    spyOn(userResourceSer, 'createCustomerUsingPOST').and.returnValue(throwError(error));
+  
+    component.saveCustomer();
+  
+  });
+
   it(`showCustomers has default value`, () => {
     expect(component.showCustomers).toEqual(false);
   });

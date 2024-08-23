@@ -102,7 +102,7 @@
 
           <div *ngIf="!showFilter">
           <div class="card-container">
-            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="onSelectItem(item)" [ngClass]="[getConnectionColor(item)]"
+            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="item.vehicleId !== selectedVehicle.vehicleId ? onSelectItem(item) : '' " [ngClass]="[getConnectionColor(item)]"
              [ngStyle]="{'border-left':getBorderColor(item)}">
               <mat-card-header class="mat-card-header">
                 <mat-card-title class="mat-card-header-span">
@@ -118,9 +118,8 @@
                     <div class="vin-value-div">
                       {{item.vin || "NA"}}</div>
                   </div>
-                    <button type="button" class="info-btn" [ngbPopover]="infoIcon"
-                      popoverClass="my-info-class" container="body">
-                      <mat-icon >info_outlined</mat-icon>
+                    <button class="info-btn" [ngbTooltip]="infoIcon" tooltipClass="vehicle-info-class" container="body">
+                      <mat-icon>info_outlined</mat-icon>
                     </button>
                 </div>
               </mat-card-content>
