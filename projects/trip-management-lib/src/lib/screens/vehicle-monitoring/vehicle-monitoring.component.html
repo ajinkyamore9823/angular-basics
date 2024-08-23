@@ -44,6 +44,8 @@
               <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
               <mat-select #vehicleTypeDrop [disableOptionCentering]="true" [value]="selectedVehicleType" (selectionChange)="afterSelectingVehicleType($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
+                <mat-option *ngIf="!vehicleTypes?.length" [disabled]="true">
+                  {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
                   <div class="option-name-class">
                     <span class="panel-checkbox">
@@ -65,6 +67,8 @@
                 <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                 <mat-select #fuelTypeDrop [disableOptionCentering]="true" [value]="selectedFuelType" (selectionChange)="afterSelectingFuelType($event)"
                   panelClass="dropdown-with-search below-dropdown-class-new-role" #fuelSelect>
+                  <mat-option *ngIf="!fuelTypes?.length" [disabled]="true">
+                    {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
                     <div class="option-name-class">
                       <span class="panel-checkbox">
@@ -86,6 +90,8 @@
                   <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
                     panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple (closed)="onCloseVehicleBrand()">
+                    <mat-option *ngIf="!vehicleBrands?.length" [disabled]="true">
+                      {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
                     </mat-option>

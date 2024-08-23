@@ -1749,12 +1749,15 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   afterSelectingVehicleType(e) {
     this.selectedVehicleType = e.value;
     this.latestSelectedFilter = 'vehicleType';
+    this.fuelTypes = [];
+    this.vehicleBrands = [];
     this.getFiltersForSort();
   }
 
   afterSelectingFuelType(e) {
     this.selectedFuelType = e.value
     this.latestSelectedFilter = 'fuelType';
+    this.vehicleBrands = [];
     this.getFiltersForSort();
   }
 
