@@ -20,16 +20,6 @@ class MatDialogMock {
   }
 }
 
-class VehicleResourceServiceMock {
-  getVehicleComponentsByVehicleIdUsingGET(customerId, vehicleId) {
-    return of({
-      componentDetailsDTO: [
-        { componentName: 'Brake Pad', status: 'active', remainingLifePercentage: 50, version: 'v1', vin: '1N4AL11D96C260042' },
-      ]
-    });
-  }
-}
-
 class ActivatedRouteMock {
   queryParamMap = of({
     get: (key: string) => {
@@ -46,6 +36,23 @@ class ActivatedRouteMock {
     }
   });
 }
+
+const vehicleResponse = {
+  "componentDetailsDTO" : [ {
+    "componentName" : "Brake Pad",
+    "version" : "v2",
+    "remainingLifePercentage" : 6.7600,
+    "status" : "Critical",
+    "remainingKilometers" : 2716,
+    "remainingMiles" : 1687.64,
+    "vehicleId" : 27,
+    "vin" : "1F9VZ23S9A5903540"
+  } ],
+  "goodComponentsCount" : 23,
+  "badComponentsCount" : 4,
+  "okComponentsCount" : 0,
+  "criticalComponentsCount" : 1
+};
 
 describe('VehicleComponentListComponent', () => {
   let component: VehicleComponentListComponent;
@@ -94,240 +101,89 @@ describe('VehicleComponentListComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should fetch component data successfully', () => {
-    const vehicleId = 'test-vehicle-id';
-    const customerId = 'test-customer-id';
-    const response = {
-      componentDetailsDTO: [
-        {
-          componentName: 'Part A',
-          status: 'active',
-          remainingLifePercentage: 50,
-          remainingMiles: 100,
-          version: 'v1',
-          vin: '123456'
-        },
-        {
-          componentName: 'Part B',
-          status: 'inactive',
-          remainingLifePercentage: 20,
-          remainingMiles: 50,
-          version: 'v2',
-          vin: '789012'
-        }
-      ]
-    };
-  
-    spyOn(vehicleResourceService, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(of(response));
-  
-    component.selectedCustomerId = customerId;
+  it('should fetch component data and update filteredComponents on fetchComponentData', () => {
+    const vehicleId = 27;
+    component.activeFilterStatus = null;
+    const vehicleResourceServiceStub: VehicleResourceService = fixture.debugElement.injector.get(VehicleResourceService);
+    spyOn(vehicleResourceServiceStub, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(of(<any>vehicleResponse));
     component.fetchComponentData(vehicleId);
-  
-    expect(vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledTimes(1);
-    expect(vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledWith(customerId, vehicleId);
-    expect(component.components).toEqual([
-      {
-        name: 'Part A',
-        status: 'active',
-        remainingLife: 50,
-        remainingMiles: 100,
-        version: 'v1',
-        vin: '123456'
-      },
-      {
-        name: 'Part B',
-        status: 'inactive',
-        remainingLife: 20,
-        remainingMiles: 50,
-        version: 'v2',
-        vin: '789012'
-      }
-    ]);
-    expect(component.filteredComponents).toEqual(component.components);
-    expect(component.vin).toBe('123456');
+    expect(vehicleResourceServiceStub.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledWith(
+      component.selectedCustomerId,
+      vehicleId,
+      undefined,
+      component.selectedSortType,
+      undefined 
+    );
+    expect(component.filteredComponents).toEqual(vehicleResponse.componentDetailsDTO);
+    expect(component.vin).toEqual(vehicleResponse.componentDetailsDTO[0].vin);
+    expect(component.criticalComponentsCount).toEqual(vehicleResponse.criticalComponentsCount);
+    expect(component.goodComponentsCount).toEqual(vehicleResponse.goodComponentsCount);
+    expect(component.badComponentsCount).toEqual(vehicleResponse.badComponentsCount);
+    expect(component.okComponentsCount).toEqual(vehicleResponse.okComponentsCount);
   });
 
-  it('should handle error when fetching component data', () => {
-    const vehicleId = 'test-vehicle-id';
-    const customerId = 'test-customer-id';
-    const error = new Error('Error fetching vehicle components');
-  
-    spyOn(vehicleResourceService, 'getVehicleComponentsByVehicleIdUsingGET').and.returnValue(throwError(error));  
-    component.selectedCustomerId = customerId;
-    component.fetchComponentData(vehicleId);
-  
-    expect(vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledTimes(1);
-    expect(vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET).toHaveBeenCalledWith(customerId, vehicleId);
-    expect(component.components).toEqual([]);
-    expect(component.filteredComponents).toEqual([]);
-  });
-
-  it('should sort by alphabetical order', () => {
-    component.filteredComponents = [
-      { name: 'Component C', remainingLife: 50, version: 'v2' },
-      { name: 'Component A', remainingLife: 30, version: 'v1' },
-      { name: 'Component B', remainingLife: 70, version: 'v3' },
-    ];
+  it('should update selectedSortType to alphabetical on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
     component.activeSortBy = component.ALPHABETICAL_ORDER;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component A', remainingLife: 30, version: 'v1' },
-      { name: 'Component B', remainingLife: 70, version: 'v3' },
-      { name: 'Component C', remainingLife: 50, version: 'v2' },
-    ]);
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('alphabetical');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
-  
-  it('should sort by RUL low to high', () => {
-    component.filteredComponents = [
-      { name: 'Component A', remainingLife: 50, version: 'v2' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component C', remainingLife: 70, version: 'v3' },
-    ];
+
+  it('should update selectedSortType to rulLowToHigh on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
     component.activeSortBy = component.RUL_LOW;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component A', remainingLife: 50, version: 'v2' },
-      { name: 'Component C', remainingLife: 70, version: 'v3' },
-    ]);
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('rulLowToHigh');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
 
-  it('should sort by RUL high to low', () => {
-    component.filteredComponents = [
-      { name: 'Component A', remainingLife: 50, version: 'v2' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component C', remainingLife: 70, version: 'v3' },
-    ];
+  it('should update selectedSortType to rulHighToLow on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
     component.activeSortBy = component.RUL_HIGH;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component C', remainingLife: 70, version: 'v3' },
-      { name: 'Component A', remainingLife: 50, version: 'v2' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-    ]);
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('rulHighToLow');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
 
-  it('should sort by version low to high', () => {
-    component.filteredComponents = [
-      { name: 'Component A', remainingLife: 50, version: 'v3' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component C', remainingLife: 70, version: 'v2' },
-    ];
+  it('should update selectedSortType to versionLowToHigh on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
     component.activeSortBy = component.VERSION_LOW;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component C', remainingLife: 70, version: 'v2' },
-      { name: 'Component A', remainingLife: 50, version: 'v3' },
-    ]);
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('versionLowToHigh');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
 
-  it('should sort by version high to low', () => {
-    component.filteredComponents = [
-      { name: 'Component A', remainingLife: 50, version: 'v3' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-      { name: 'Component C', remainingLife: 70, version: 'v2' },
-    ];
+  it('should update selectedSortType to versionHighToLow on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
     component.activeSortBy = component.VERSION_HIGH;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component A', remainingLife: 50, version: 'v3' },
-      { name: 'Component C', remainingLife: 70, version: 'v2' },
-      { name: 'Component B', remainingLife: 30, version: 'v1' },
-    ]);
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('versionHighToLow');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
 
-  it('should sort by default (alphabetical order) when no activeSortBy is set', () => {
-    component.filteredComponents = [
-      { name: 'Component C', remainingLife: 50, version: 'v2' },
-      { name: 'Component A', remainingLife: 30, version: 'v1' },
-      { name: 'Component B', remainingLife: 70, version: 'v3' },
-    ];
-    component.activeSortBy = null;
-    component.sortData();
-
-    expect(component.filteredComponents).toEqual([
-      { name: 'Component A', remainingLife: 30, version: 'v1' },
-      { name: 'Component B', remainingLife: 70, version: 'v3' },
-      { name: 'Component C', remainingLife: 50, version: 'v2' },
-    ]);
-  });
-
-  it('should set activeSortBy, call sortData, and set isResetActiveForActive to true', () => {
-    const filterOption = component.ALPHABETICAL_ORDER;
-    component.activeSortBy = null;
-    component.isResetActiveForActive = false;
-
-    spyOn(component, 'sortData').and.callThrough();
-
-    component.filterClickHandle(filterOption);
-
-    expect(component.activeSortBy).toBe(filterOption);
-    expect(component.sortData).toHaveBeenCalled();
-    expect(component.isResetActiveForActive).toBeTruthy();
-  });
-
-  it('should reset filter when type is "active"', () => {
-    component.activeSortBy = 'someSortOption';
-    component.isResetActiveForActive = true;
-    component.activeFilterStatus = 'someStatus';
-    component.components = [
-      { componentName: 'Part A' },
-      { componentName: 'Part B' }
-    ];
-    component.filteredComponents = [...component.components];
-    component.resetFilter('active');
-
-    expect(component.activeSortBy).toBeNull();
-    expect(component.isResetActiveForActive).toBeFalsy();
-    expect(component.filteredComponents).toEqual(component.components);
+  it('should toggle activeFilterStatus and call fetchComponentData on filterByStatus', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
+    const status = 'good';
+    spyOn(component, 'fetchComponentData');
+    component.activeFilterStatus = null;
+    component.filterByStatus(status);
+    expect(component.activeFilterStatus).toEqual(status);
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
+    component.filterByStatus(status);
     expect(component.activeFilterStatus).toBeNull();
-  });
-
-  it('should reset filter and call sortData when type is "status"', () => {
-    spyOn(component, 'sortData');
-
-    component.activeFilterStatus = 'someStatus';
-    component.components = [
-      { componentName: 'Part A' },
-      { componentName: 'Part B' }
-    ];
-    component.filteredComponents = [...component.components];
-    component.resetFilter('status');
-
-    expect(component.activeFilterStatus).toBeNull();
-    expect(component.filteredComponents).toEqual(component.components);
-    expect(component.sortData).toHaveBeenCalled();
-  });
-
-  it('should call resetFilter when activeFilterStatus is equal to the provided status', () => {
-    spyOn(component, 'resetFilter');
-
-    component.activeFilterStatus = 'activeStatus';
-    component.filterByStatus('activeStatus');
-
-    expect(component.resetFilter).toHaveBeenCalledWith('status');
-  });
-
-  it('should update activeFilterStatus and filter components when status is different', () => {
-    spyOn(component, 'sortData');
-
-    component.components = [
-      { status: 'active', componentName: 'Part A' },
-      { status: 'inactive', componentName: 'Part B' }
-    ];
-    component.filteredComponents = [...component.components];
-
-    component.filterByStatus('active');
-
-    expect(component.activeFilterStatus).toBe('active');
-    expect(component.filteredComponents).toEqual([{ status: 'active', componentName: 'Part A' }]);
-    expect(component.sortData).toHaveBeenCalled();
+    expect(component.fetchComponentData).toHaveBeenCalledTimes(2);
   });
 
   class VehicleResourceServiceMock {
@@ -344,11 +200,21 @@ describe('VehicleComponentListComponent', () => {
       return of(blob);
     }
   
-    getVehicleComponentsByVehicleIdUsingGET(vehicleId: string): Observable<{ componentDetailsDTO: any[] }> {
+    getVehicleComponentsByVehicleIdUsingGET(
+      customerId: string,
+      vehicleId: string,
+      limit?: number,
+      sortType?: string,
+      statusFilter?: string
+    ): Observable<{ componentDetailsDTO: any[], criticalComponentsCount: number, goodComponentsCount: number, badComponentsCount: number, okComponentsCount: number }> {
       return of({
         componentDetailsDTO: [
           { componentName: 'Brake Pad', status: 'active', remainingLifePercentage: 50, version: 'v1', vin: '1N4AL11D96C260042' },
         ],
+        criticalComponentsCount: 1,
+        goodComponentsCount: 1,
+        badComponentsCount: 1,
+        okComponentsCount: 1
       });
     }
   }
