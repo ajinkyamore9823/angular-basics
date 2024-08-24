@@ -103,7 +103,6 @@ export class CreateProgramComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.CONFIRM_PROGRAM_CREATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.DO_U_WANT_PROCEED',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

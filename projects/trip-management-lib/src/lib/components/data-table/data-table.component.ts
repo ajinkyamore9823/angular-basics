@@ -160,7 +160,6 @@ export class DataTableComponent implements OnInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_USER_MAPPING",
         description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_USER_MAPPING_DESC'+event.username+'? ' ,
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -250,7 +249,6 @@ export class DataTableComponent implements OnInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_SCHEDULE_DELETION",
         description: schedule_deletion_msg,
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

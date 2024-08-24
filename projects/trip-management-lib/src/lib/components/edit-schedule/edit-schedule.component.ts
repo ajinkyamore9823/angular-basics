@@ -18,6 +18,28 @@ const moment = require('moment-timezone');
   styleUrls: ['./edit-schedule.component.scss']
 })
 export class EditScheduleComponent implements OnInit {
+
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT';
+  SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SUCCESS';
+  EDIT_SCHEDULE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_SCHEDULE';
+  SCHEDULE_EDIT_SUCCESS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_EDIT_SUCCESS';
+  SCHEDULE_UPDATE_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_UPDATE_FAILED';
+  SCHEDULE_UPDATE_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SCHEDULE_UPDATE_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NOT_HAVE_PERMISSION';
+  GEOFENCE_ERROR = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_ERROR';
+  GEO_ID_MISSING = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ID_MISSING';
+  FILL_INFO_FOR = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR';
+  SELECT_FREQUENCY = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_FREQUENCY';
+  SELECT_END = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_END';
+  SELECT_START = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_START';
+  FILL_DURATION_HRS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_DURATION_HRS';
+  SELECT_TIMEZONE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_TIMEZONE';
+  FILL_INFO_FOR_RECIPIENTS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR_RECIPIENTS';
+  FILL_MISSING_DETAILS = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS';
+  FORM_VALIDATION_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FORM_VALIDATION_FAILED';
+  ENTER_VALID_DATA = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENTER_VALID_DATA';
+
   updateScheduleFormGroup: FormGroup;
   scheduleName: string;
   recipient: string;
@@ -221,18 +243,24 @@ export class EditScheduleComponent implements OnInit {
     this.showCal2 = false;
   }
   saveScheduleDetails(requestBody) {
-    this.intercom.showToaster('Please wait', `Edit new schedule details !`, TOASTER_TYPES.LOADING, 20);
+    const updated_please_wait = this.TranslateService.instant(this.PLEASE_WAIT);
+    const updated_edit_schedule = this.TranslateService.instant(this.EDIT_SCHEDULE);
+    const updated_schedule_edit_success = this.TranslateService.instant(this.SCHEDULE_EDIT_SUCCESS);
+    const updated_success = this.TranslateService.instant(this.SUCCESS);
+
+    this.intercom.showToaster(updated_please_wait, updated_edit_schedule, TOASTER_TYPES.LOADING, 20);
     this.scheduleControllerService.updateScheduleUsingPUT(requestBody).subscribe((resp) => {
-      let successMessage = resp.message ? resp.message : 'Schedule Edited successfully !';
-      this.intercom.showToaster('Success', successMessage, TOASTER_TYPES.SUCCESS);
+      let successMessage = resp.message ? resp.message : updated_schedule_edit_success;
+      this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
       this.onCancel();
       this.resetScheduleDetails();
     }, (err) => {
-      let title = 'Schedule Update failed';
-      let desc = `Schedule Update failed due to "${err?.error?.detail}"`;
+      let errorDetail = err?.error?.detail||'undefined';
+      let title = this.TranslateService.instant(this.SCHEDULE_UPDATE_FAILED);
+      let desc = this.TranslateService.instant(this.SCHEDULE_UPDATE_FAILED_DUE, { errorDetail });
       if (err.status === 403) {
-        title = "Access Denied"
-        desc = "Your current role doesn't have permission to perform the respective action please contact the administrator"
+        title = this.TranslateService.instant(this.ACCESS_DENIED);
+        desc = this.TranslateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     })
@@ -241,6 +269,13 @@ export class EditScheduleComponent implements OnInit {
     this.selectedFrequencyOption = event.type;
   }
   updateSchedule() {
+    const updated_geofence_error = this.TranslateService.instant(this.GEOFENCE_ERROR);
+    const updated_geo_id_missing = this.TranslateService.instant(this.GEO_ID_MISSING);
+    const updated_fill_missing_details = this.TranslateService.instant(this.FILL_MISSING_DETAILS);
+    const updated_form_validation_failed = this.TranslateService.instant(this.FORM_VALIDATION_FAILED);
+    const updated_enter_valid_data = this.TranslateService.instant(this.ENTER_VALID_DATA);
+
+
     const scheduleName = this.updateScheduleFormGroup.get('scheduleName').value;
     const email = this.updateScheduleFormGroup.get('recipient').value;
     const mobile = this.updateScheduleFormGroup.get('mobile').value;
@@ -256,27 +291,27 @@ export class EditScheduleComponent implements OnInit {
       let invalidField = '';
 
       if (!this.selectedGeofence.geofenceId) {
-        this.intercom.showToaster('Geofence error', `GeoFence Id missing ! Please select geofence.`, TOASTER_TYPES.ERROR);
+        this.intercom.showToaster(updated_geofence_error, updated_geo_id_missing, TOASTER_TYPES.ERROR);
         return;
       }
       if (!scheduleName) {
-        invalidField = 'Please fill information for schedule name';
+        invalidField = this.TranslateService.instant(this.FILL_INFO_FOR);
       } else if (!this.selectedFrequencyOption) {
-        invalidField = 'Please select frequency';
+        invalidField = this.TranslateService.instant(this.SELECT_FREQUENCY);
       } else if (!this.fromDate || !this.toDate) {
-        invalidField = this.fromDate ? 'Please select End Date' : 'Please select Start Date';
+        invalidField = this.fromDate ? this.TranslateService.instant(this.SELECT_END) : this.TranslateService.instant(this.SELECT_START);
       } else if(!durationHours) {
-        invalidField = 'Please fill duration hours';
+        invalidField = this.TranslateService.instant(this.FILL_DURATION_HRS);
       } else if (!this.selectedTimezoneOption) {
-        invalidField = 'Please select timezone';
+        invalidField = this.TranslateService.instant(this.SELECT_TIMEZONE);
       } else if (!email) {
-        invalidField = 'Please fill information for recipients';
+        invalidField = this.TranslateService.instant(this.FILL_INFO_FOR_RECIPIENTS);
       }
-      this.intercom.showToaster('Please fill missing details', invalidField, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_fill_missing_details, invalidField, TOASTER_TYPES.ERROR);
       return;
     }
     if (this.updateScheduleFormGroup.invalid) {
-      this.intercom.showToaster('Form validation failed', 'Please enter valid data for input fields', TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_form_validation_failed, updated_enter_valid_data, TOASTER_TYPES.ERROR);
       return;
     }
     const startDate = moment(this.fromDate).format('YYYY-MM-DD HH:mm:ss');

@@ -189,7 +189,6 @@ export class NewProgramDocumentationComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.CONFIRM_DOC_CREATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.CONFIRM_DOC_CREATION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

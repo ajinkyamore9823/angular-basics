@@ -59,7 +59,7 @@ export class CreateProjectComponent implements OnInit {
   LOCALS_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.LOCALS_FORM';
   VERSION_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.VERSION_FORM';
   PACKAGE_DESCRIPTION_FORM = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PACKAGE_DESCRIPTION_FORM';
-  NEW_VERSION = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_VERSION';
+  NEW_VERSION = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEW_VERSION';
 
   @Output() fileDropped = new EventEmitter<any>();
 
@@ -159,7 +159,7 @@ export class CreateProjectComponent implements OnInit {
 
     this.newVersionPageOpen = this.checkNewVersionPageOpen();
     if (this.newVersionPageOpen) {
-      this.breadcrumb = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.DASHBOARD.NEW_VERSION';
+      this.breadcrumb = 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.NEW_VERSION';
       this.setNewVersionDetails(this.projectId);
     }
   }
@@ -317,7 +317,6 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_CREATION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -361,7 +360,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: this.heroImage.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }
@@ -435,7 +434,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: screenshot.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }
@@ -619,7 +618,6 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: "INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION",
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.CONFIRM_PROJECT_UPDATION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -667,7 +665,7 @@ export class CreateProjectComponent implements OnInit {
         data: {
           title: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_TITLE',
           description: `INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.PROCESSING_DESCRIPTION`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -703,7 +701,7 @@ export class CreateProjectComponent implements OnInit {
       data: {
         title: this.file.name,
         description: 'INFOTAINMENT_MANAGEMENT.PROJECT_MANAGEMENT.CREATE_PROJECT.FILE_IS_UPLOADING',
-        progressTitle: '',
+        fileName: this.file.name,
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }

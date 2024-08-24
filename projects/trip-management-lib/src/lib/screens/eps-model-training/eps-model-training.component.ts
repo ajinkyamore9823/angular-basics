@@ -235,7 +235,6 @@ export class EpsModelTrainingComponent implements OnInit {
       data: {
         title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_UPLOAD_DATA",
         description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_UPLOAD_DATA_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
