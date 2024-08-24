@@ -115,7 +115,9 @@
       "FAILED_UPDATE_USER": "Échec de la mise à jour de l'utilisateur.",
       "THERE_IS_ERROR": "Il y a une erreur lors de la mise à jour de l'utilisateur, veuillez réessayer plus tard.",
       "ACCESS_DENIED": "Accès refusé",
-      "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer l'action respective, veuillez contacter l'administrateur"
+      "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer l'action respective, veuillez contacter l'administrateur",
+      "PLEASE_WAIT": "S'il vous plaît, attendez",
+      "UPDATING_USER": "Mise à jour de l'utilisateur !"
     }
   },
   "ROLE_MANAGEMENT": {
@@ -207,7 +209,9 @@
       "ROLE_UPDATED_SUCCESS": "Rôle mis à jour avec succès !",
       "FAILED_TO_UPDATE": "Échec de la mise à jour du rôle.",
       "FAILED_TO_UPDATE_DESC": "Il y a une erreur lors de la mise à jour du rôle, veuillez réessayer plus tard.",
-      "SELECT_DASHBOARD": "Sélectionnez le tableau de bord"
+      "SELECT_DASHBOARD": "Sélectionnez le tableau de bord",
+      "PLEASE_FILL_DETAILS": "Veuillez remplir les détails manquants",
+      "FILL_REQUIRED": "Veuillez remplir toutes les informations requises"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -1824,6 +1828,10 @@
         "SCHEDULE_ADDED_SUCCESS": "Calendrier ajouté avec succès !",
         "SCHEDULE_CREATION_FAILED": "Échec de la Création du Calendrier",
         "SCHEDULE_CREATION_FAILED_DUE": "Échec de la création du calendrier en raison de \"{{errorDetail}} \"",
+        "EDIT_SCHEDULE": "Modifiez les nouveaux détails du planning !",
+        "SCHEDULE_EDIT_SUCCESS": "Calendrier modifié avec succès !",
+        "SCHEDULE_UPDATE_FAILED": "Échec de la mise à jour planifiée",
+        "SCHEDULE_UPDATE_FAILED_DUE": "Échec de la mise à jour planifiée en raison de \"{{errorDetail}} \"",
         "CONFIRM_GEO_DELETION": "Confirmer la Suppression du Géofence",
         "DO_U_WANT": "Voulez-vous procéder à la suppression du Géofence : {{geofenceName}} ?",
         "UNMAPIING_USER_GEO": "Démappage de l'utilisateur au géofence !",

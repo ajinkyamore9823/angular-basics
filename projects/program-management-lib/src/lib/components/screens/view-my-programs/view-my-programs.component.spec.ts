@@ -9,6 +9,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { of, throwError } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { HttpEvent, HttpEventType, HttpResponse, HttpUserEvent } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ViewMyProgramsComponent', () => {
   let component: ViewMyProgramsComponent;
@@ -31,9 +32,10 @@ describe('ViewMyProgramsComponent', () => {
         // Provide a mock or stub for ProgramDataResourceService
         { provide: ProgramDataResourceService, useValue: jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramByUserMappingUsingGET']) },
         { provide: Router, useValue: { navigateByUrl: jasmine.createSpy('navigateByUrl') } },
+        TranslateService
         
       ],
-      imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule], // Import RouterTestingModule for testing
+      imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule,TranslateModule.forRoot()], // Import RouterTestingModule for testing
 
     })
     .compileComponents();

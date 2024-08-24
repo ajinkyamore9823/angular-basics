@@ -20,9 +20,11 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
             <div class="grouping">
-              <button class="btn-class mr-16" (click)="toggleFilter()">
-                <img *ngIf="!showFilter" class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
-                <img *ngIf="showFilter" class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
+              <button *ngIf="!showFilter" class="btn-class mr-16" (click)="toggleFilter()">
+                <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
+              </button>
+              <button *ngIf="showFilter" class="btn-class mr-16" (click)="closeFilter()">
+                <img class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
               </button>
       
               <button class="btn-class" (click)="onDownloadClick()">
@@ -42,6 +44,8 @@
               <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
               <mat-select #vehicleTypeDrop [disableOptionCentering]="true" [value]="selectedVehicleType" (selectionChange)="afterSelectingVehicleType($event)"
                 panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
+                <mat-option *ngIf="!vehicleTypes?.length" [disabled]="true">
+                  {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
                   <div class="option-name-class">
                     <span class="panel-checkbox">
@@ -63,6 +67,8 @@
                 <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                 <mat-select #fuelTypeDrop [disableOptionCentering]="true" [value]="selectedFuelType" (selectionChange)="afterSelectingFuelType($event)"
                   panelClass="dropdown-with-search below-dropdown-class-new-role" #fuelSelect>
+                  <mat-option *ngIf="!fuelTypes?.length" [disabled]="true">
+                    {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
                     <div class="option-name-class">
                       <span class="panel-checkbox">
@@ -84,6 +90,8 @@
                   <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
                     panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple (closed)="onCloseVehicleBrand()">
+                    <mat-option *ngIf="!vehicleBrands?.length" [disabled]="true">
+                      {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
                     </mat-option>

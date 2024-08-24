@@ -70,7 +70,6 @@ export class SelectCommandPopupComponent implements OnInit {
       data: {
         title: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.COMMAND_EXECUTION",
         description: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SENDING_COMMAND_DESCRIPTION',
-        progressTitle: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }

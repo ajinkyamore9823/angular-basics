@@ -185,7 +185,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             data: {
               title: this.file.name,
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
-              progressTitle: '',
+              fileName: '',
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -268,7 +268,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
         data: {
           title: this.uploadInfo.title,
           description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOADING',
-          progressTitle: '',
+          fileName: '',
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -313,10 +313,10 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             data: {
               title: this.uploadInfo.title,
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CONFIG_PKG_UPLOAD_SUCCESS',
-              progressTitle: '',
+              fileName: '',
               showLoading: false,
               showCompleted: true,
-              type:TOASTER_TYPES.SUCCESS
+              type:TOASTER_TYPES.LOADING_COMPLETE
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -563,7 +563,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             data: {
               title: this.file.name,
               description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PROCESSING',
-              progressTitle: '',
+              fileName: '',
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }

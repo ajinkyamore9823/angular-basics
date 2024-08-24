@@ -192,7 +192,7 @@ handleDateSelection(selectedDate: Date) {
     if(this.selectedDate < new Date()) {
       this.intercom.showToaster(updated_invalid_date, updated_past_date_selected, TOASTER_TYPES.ERROR);
       this.selectedDate = null;
-      this.fromDateTimeEl.clearDateTime();
+      // this.fromDateTimeEl.clearDateTime();
       return;  
     }
   }

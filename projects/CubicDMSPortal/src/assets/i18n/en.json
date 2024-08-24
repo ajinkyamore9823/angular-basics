@@ -115,7 +115,9 @@
       "FAILED_UPDATE_USER": "Failed to update user.",
       "THERE_IS_ERROR": "There is an error while updating user, please try again later.",
       "ACCESS_DENIED": "Access Denied",
-      "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator"
+      "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
+      "PLEASE_WAIT": "Please wait",
+      "UPDATING_USER": "Updating user !"
     }
   },
   "ROLE_MANAGEMENT": {
@@ -207,7 +209,9 @@
       "ROLE_UPDATED_SUCCESS": "Role updated successfully !",
       "FAILED_TO_UPDATE": "Failed to update role.",
       "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later.",
-      "SELECT_DASHBOARD":"Select Dashboard"
+      "SELECT_DASHBOARD":"Select Dashboard",
+      "PLEASE_FILL_DETAILS": "Please fill missing details",
+      "FILL_REQUIRED": "Please fill all required information"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -1825,6 +1829,10 @@
         "SCHEDULE_ADDED_SUCCESS": "Schedule added successfully !",
         "SCHEDULE_CREATION_FAILED": "Schedule creation failed",
         "SCHEDULE_CREATION_FAILED_DUE": "Schedule creation failed due to \"{{errorDetail}} \"",
+        "EDIT_SCHEDULE": "Edit new schedule details !",
+        "SCHEDULE_EDIT_SUCCESS": "Schedule Edited successfully !",
+        "SCHEDULE_UPDATE_FAILED": "Schedule Update failed",
+        "SCHEDULE_UPDATE_FAILED_DUE": "Schedule Update failed due to \"{{errorDetail}} \"",
         "CONFIRM_GEO_DELETION": "Confirm Geofence Deletion",
         "DO_U_WANT": "Do you want to proceed with deletion of Geofence: {{geofenceName}} ?",
         "UNMAPIING_USER_GEO": "UnMapping User to geofence !",

@@ -61,6 +61,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   fuelTypes = [];
   vehicleBrands = [];
   filteredComponents = [];
+  latestSelectedFilter: string;
+  selectedVehicleType: any;
+  selectedFuelType: any;
+  selectedVehicleBrands: string[] = [];
   @ViewChild("vehicleTypeDrop") public vehicleTypeDrop: MatSelect;
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
@@ -1737,21 +1741,47 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  selectedVehicleType: any;
-  selectedFuelType: any;
-  selectedVehicleBrands: string[] = [];
+  closeFilter() {
+    this.showFilter = !this.showFilter;
+    this.resetLatestFilter();
+  }
+
   afterSelectingVehicleType(e) {
     this.selectedVehicleType = e.value;
+    this.latestSelectedFilter = 'vehicleType';
+    this.fuelTypes = [];
+    this.vehicleBrands = [];
     this.getFiltersForSort();
   }
 
   afterSelectingFuelType(e) {
     this.selectedFuelType = e.value
+    this.latestSelectedFilter = 'fuelType';
+    this.vehicleBrands = [];
     this.getFiltersForSort();
   }
 
   afterSelectingVehicleBrand(e) {
     this.selectedVehicleBrands = e.value
+    this.latestSelectedFilter = 'vehicleBrand';
+  }
+
+  resetLatestFilter() {
+    switch (this.latestSelectedFilter) {
+      case 'vehicleType':
+        this.selectedVehicleType = '';
+        this.vehicleTypeDrop.value = null;
+        break;
+      case 'fuelType':
+        this.selectedFuelType = '';
+        this.fuelTypeDrop.value = null;
+        break;
+      case 'vehicleBrand':
+        this.selectedVehicleBrands = [];
+        this.vehicleBrandDrop.value = [];
+        break;
+    }
+    this.getFiltersForSort();
   }
 
   onCloseVehicleBrand(){

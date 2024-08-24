@@ -31,7 +31,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   THERE_IS_ERROR = 'USER_MANAGEMENT.EDIT_USER.THERE_IS_ERROR';
   ACCESS_DENIED = 'USER_MANAGEMENT.EDIT_USER.ACCESS_DENIED';
   DOSENT_HAVE_PERMISSION = 'USER_MANAGEMENT.EDIT_USER.DOSENT_HAVE_PERMISSION';
-  
+  PLEASE_WAIT = 'USER_MANAGEMENT.EDIT_USER.PLEASE_WAIT';
+  UPDATING_USER = 'USER_MANAGEMENT.EDIT_USER.UPDATING_USER';
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -190,6 +191,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     const updated_has_been_updated =  this.translateService.instant(this.HAS_BEEN_UPDATED);
     const updated_success =  this.translateService.instant(this.SUCCESS);
     const updated_update_success =  this.translateService.instant(this.UPDATE_SUCCESS);
+    const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
+    const updated_updating_user =  this.translateService.instant(this.UPDATING_USER);
 
     if (!this.validate()) {
       // this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
@@ -200,7 +203,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.intercom.showToaster('Please wait', `Updating user !`, TOASTER_TYPES.LOADING, 30);
+    this.intercom.showToaster(updated_please_wait, updated_updating_user, TOASTER_TYPES.LOADING, 30);
     this.isBusy = true;
 
 

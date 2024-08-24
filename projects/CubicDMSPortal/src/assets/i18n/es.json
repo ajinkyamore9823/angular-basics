@@ -116,7 +116,9 @@
       "FAILED_UPDATE_USER": "No se pudo actualizar la usuario.",
       "THERE_IS_ERROR": "Hay un error al actualizar el usuario, inténtelo nuevamente más tarde.",
       "ACCESS_DENIED": "Acceso denegado",
-      "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador"
+      "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
+      "PLEASE_WAIT": "Espere por favor",
+      "UPDATING_USER": "Actualizando usuario!"
     }
   },
   "ROLE_MANAGEMENT": {
@@ -208,7 +210,9 @@
       "ROLE_UPDATED_SUCCESS": "Rol actualizado exitosamente!",
       "FAILED_TO_UPDATE": "No se pudo actualizar el rol.",
       "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
-      "SELECT_DASHBOARD": "Seleccionar panel"
+      "SELECT_DASHBOARD": "Seleccionar panel",
+      "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
+      "FILL_REQUIRED": "Por favor complete toda la información requerida"
     }
   },
   "DEVICE_MANAEMENT": {
@@ -1941,6 +1945,10 @@
         "SCHEDULE_ADDED_SUCCESS": "¡Programación agregada exitosamente!",
         "SCHEDULE_CREATION_FAILED": "Error al crear la programación",
         "SCHEDULE_CREATION_FAILED_DUE": "La creación del cronograma falló debido a \"{{errorDetail}} \"",
+        "EDIT_SCHEDULE": "¡Edite los detalles del nuevo horario!",
+        "SCHEDULE_EDIT_SUCCESS": "Horario editado exitosamente!",
+        "SCHEDULE_UPDATE_FAILED": "Error en la actualización del programa",
+        "SCHEDULE_UPDATE_FAILED_DUE": "La actualización programada falló debido a \"{{errorDetail}} \"",
         "CONFIRM_GEO_DELETION": "Confirmar la eliminación de la geocerca",
         "DO_U_WANT": "Quieres continuar con la eliminación de Geofence: {{geofenceName}} ?",
         "UNMAPIING_USER_GEO": "¡Desasignación de usuario a geocerca!",
@@ -2498,7 +2506,7 @@
         "CONFIRM_PROJECT_CREATION_DESC": "¿Quieres continuar con la creación del proyecto?",
         "FILE_IS_UPLOADING": "El archivo se está cargando, espere...",
         "CONFIRM_PROJECT_UPDATION": "Confirmar actualización del proyecto",
-        "CONFIRM_PROJECT_UPDATION_DESC": "Do you want to proceed with Project Updation ?",
+        "CONFIRM_PROJECT_UPDATION_DESC": "¿Quieres continuar con la actualización del proyecto?",
         "PROCESSING_TITLE": "Procesando…",
         "PROCESSING_DESCRIPTION": "El archivo se está extrayendo, espere. No cancele la acción.",
         "IN_ORDER_TO_USE": "Para poder utilizar estos Servicios, primero debe aceptar este Acuerdo. Si no puede o no acepta este Acuerdo, no se le permitirá utilizar los Servicios.",
