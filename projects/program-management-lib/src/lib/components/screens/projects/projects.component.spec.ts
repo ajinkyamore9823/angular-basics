@@ -9,6 +9,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { ProgramSelectionPopupComponent } from '../../popups/program-selection-popup/program-selection-popup.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ProjectsComponent', () => {
   let component: ProjectsComponent;
@@ -30,8 +31,9 @@ describe('ProjectsComponent', () => {
       declarations: [ ProjectsComponent ],
       providers: [ProgramDataResourceService,        
         { provide: ProjectDataResourceService, useValue: projectResourceServiceSpy },
+        TranslateService
       ], 
-      imports: [MatDialogModule, NoopAnimationsModule,HttpClientTestingModule,RouterTestingModule], 
+      imports: [MatDialogModule, NoopAnimationsModule,HttpClientTestingModule,RouterTestingModule,TranslateModule.forRoot()], 
     })
     .compileComponents();
   });

@@ -114,7 +114,7 @@ export class WritebackCommandListComponent implements OnInit {
         data: {
           title: 'COMMON.PROCESSING_TITLE',
           description: `COMMON.PROCESSING_DESCRIPTION`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -170,7 +170,7 @@ export class WritebackCommandListComponent implements OnInit {
             data: {
               title: this.file.name,
               description: 'COMMON.PROCESSING_TITLE',
-              progressTitle: '',
+              fileName: this.file.name,
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -221,7 +221,7 @@ export class WritebackCommandListComponent implements OnInit {
         data: {
           title: this.file.name,
           description: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOADING_DESCRIPTION',
-          progressTitle: '',
+          fileName: '',
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -269,10 +269,10 @@ export class WritebackCommandListComponent implements OnInit {
           data: {
             title: this.file.name,
             description: 'COMMON.FILE_UPLOADED_DESCRIPTION',
-            progressTitle: '',
+            fileName: this.file.name,
             showLoading: false,
             showCompleted: true,
-            type:TOASTER_TYPES.SUCCESS
+            type:TOASTER_TYPES.LOADING_COMPLETE
           }
         });
         successPopup.afterClosed().subscribe(() => {

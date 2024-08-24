@@ -5,6 +5,7 @@ import { TermsConditionPopupComponent } from './terms-condition-popup.component'
 import { By, DomSanitizer } from '@angular/platform-browser';
 import { IntercomService } from 'common-lib';
 import { HttpClient } from '@angular/common/http';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('TermsConditionPopupComponent', () => {
   let component: TermsConditionPopupComponent;
@@ -14,10 +15,11 @@ describe('TermsConditionPopupComponent', () => {
     dialogRefSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
 
     await TestBed.configureTestingModule({
-      imports: [MatDialogModule, NoopAnimationsModule],
+      imports: [MatDialogModule, NoopAnimationsModule,TranslateModule.forRoot()],
       declarations: [TermsConditionPopupComponent],
       providers: [
-        { provide: MatDialogRef, useValue: dialogRefSpy }
+        { provide: MatDialogRef, useValue: dialogRefSpy },
+        TranslateService
       ]
     })
     .compileComponents();

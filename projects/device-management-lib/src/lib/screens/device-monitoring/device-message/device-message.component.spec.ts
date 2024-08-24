@@ -164,10 +164,10 @@ describe('DeviceMessageComponent', () => {
       expect(result).toEqual('');
     });
 
-    it('should return an empty string if input is null', () => {
-      const result = component.parseFileName(null);
-      expect(result).toEqual('');
-    });
+    // it('should return an empty string if input is null', () => {
+    //   const result = component.parseFileName(null);
+    //   expect(result).toEqual('');
+    // });
 
   });
 

@@ -56,14 +56,6 @@ const routes: Routes = [
         },
       },
       {
-        path: 'my-package',
-        loadChildren: () => import('../my-package/my-package.module').then(m => m.MyPackageModule),
-        data: {
-          breadcrumb: 'Software Management',
-          subTitle: 'Software Management'
-        },
-      },
-      {
         path: 'software-version',
         loadChildren: () => import('../software-version/software-version.module').then(m => m.SoftwareVersionModule),
         data: {

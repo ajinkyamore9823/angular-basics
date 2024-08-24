@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { HttpClientModule } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 class MockProjectDataResourceService {
 }
@@ -25,10 +26,11 @@ describe('NewProgramDocumentationComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [NewProgramDocumentationComponent],
-      imports: [MatDialogModule, RouterTestingModule, ReactiveFormsModule, MatStepperModule, BrowserAnimationsModule, HttpClientModule],
+      imports: [MatDialogModule, RouterTestingModule, ReactiveFormsModule, MatStepperModule, BrowserAnimationsModule, HttpClientModule,TranslateModule.forRoot()],
       providers: [FormBuilder,
         { provide: ProjectDataResourceService, useClass: MockProjectDataResourceService },
-        ProgramDataResourceService
+        ProgramDataResourceService,
+        TranslateService
       ],
     })
       .compileComponents();
@@ -81,7 +83,7 @@ describe('NewProgramDocumentationComponent', () => {
   it('should show toaster for missing form details if form is invalid', () => {
     const showToasterSpy = spyOn(component.intercom, 'showToaster');
     component.documentDetailsFormValidation();
-    expect(showToasterSpy).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for document name', TOASTER_TYPES.ERROR);
+    expect(showToasterSpy).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_NAME', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster for missing document file if no file is uploaded', () => {
@@ -93,7 +95,7 @@ describe('NewProgramDocumentationComponent', () => {
     });
     const showToasterSpy = spyOn(component.intercom, 'showToaster');
     component.documentDetailsFormValidation();
-    expect(showToasterSpy).toHaveBeenCalledWith('Please fill missing details', 'Please upload document file', TOASTER_TYPES.ERROR);
+    expect(showToasterSpy).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.UPLOAD_DOC_FILE', TOASTER_TYPES.ERROR);
   });
 
   it('should call uploadDocumentFile() when form is valid and document file is uploaded', () => {
@@ -117,7 +119,7 @@ describe('NewProgramDocumentationComponent', () => {
     });
     const showToasterSpy = spyOn(component.intercom, 'showToaster');
     component.documentDetailsFormValidation();
-    expect(showToasterSpy).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for document version', TOASTER_TYPES.ERROR);
+    expect(showToasterSpy).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DOCUMENT_VERSION', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster for missing description if description is not provided', () => {
@@ -128,7 +130,7 @@ describe('NewProgramDocumentationComponent', () => {
     });
     const showToasterSpy = spyOn(component.intercom, 'showToaster');
     component.documentDetailsFormValidation();
-    expect(showToasterSpy).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for description', TOASTER_TYPES.ERROR);
+    expect(showToasterSpy).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.DESCRIPTION', TOASTER_TYPES.ERROR);
   });
 
   it('should show toaster for missing author if author name is not provided', () => {
@@ -139,7 +141,7 @@ describe('NewProgramDocumentationComponent', () => {
     });
     const showToasterSpy = spyOn(component.intercom, 'showToaster');
     component.documentDetailsFormValidation();
-    expect(showToasterSpy).toHaveBeenCalledWith('Please fill missing details', 'Please fill information for author ', TOASTER_TYPES.ERROR);
+    expect(showToasterSpy).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_DETAILS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.PLEASE_FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_DOCUMENT.AUTHOR' , TOASTER_TYPES.ERROR);
   });
 
   it('should update uploadedFileName and documentFile when files are selected', () => {

@@ -88,11 +88,6 @@
         "dist/trip-management-lib/trip-management-lib",
         "dist/trip-management-lib"
       ],
-      "my-package-lib": [
-        
-        "dist/my-package-lib/my-package-lib",
-        "dist/my-package-lib/*"
-      ],
       "device-management-lib": [
         "dist/device-management-lib"
       ],
