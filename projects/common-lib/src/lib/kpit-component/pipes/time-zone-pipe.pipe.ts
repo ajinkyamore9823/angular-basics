@@ -8,7 +8,7 @@ export class TimeZonePipePipe implements PipeTransform {
 
   transform(value: any, args?: any): any {
 
-    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+    if (value !== null && value !== undefined && !Number.isNaN(value) && value !== '') {
       let DateUTC: number;
       let intermediateFormatedTime;
       let finalFormatedTime;
