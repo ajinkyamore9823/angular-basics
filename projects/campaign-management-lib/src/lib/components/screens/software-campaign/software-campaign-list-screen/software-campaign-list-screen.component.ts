@@ -293,7 +293,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       data: {
         title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_APPROVE',
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       },
@@ -310,7 +310,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           data: {
             title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_APPROVED_SUCCESS',
-            progressTitle: '',
+            fileName: '',
             showLoading: false,
             type:TOASTER_TYPES.SUCCESS
           },
@@ -327,7 +327,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           data: {
             title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
-            progressTitle: '',
             showLoading: false,
             type:TOASTER_TYPES.ERROR
           },
@@ -349,7 +348,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       data: {
         title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_REJECT',
         description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       },
@@ -366,7 +365,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           data: {
             title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_REJECTED_SUCCESS',
-            progressTitle: '',
             showLoading: false,
             type:TOASTER_TYPES.SUCCESS
           },
@@ -383,7 +381,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           data: {
             title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
             description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
-            progressTitle: '',
             showLoading: false,
             type:TOASTER_TYPES.ERROR
           },

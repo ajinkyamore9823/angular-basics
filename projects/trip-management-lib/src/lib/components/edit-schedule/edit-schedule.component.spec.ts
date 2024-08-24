@@ -240,7 +240,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Please wait', 'Edit new schedule details !', 'LOADING', 20);
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_SCHEDULE', 'LOADING', 20);
 
   }));
 
@@ -272,7 +272,7 @@ describe('EditScheduleComponent', () => {
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Please wait', `Edit new schedule details !`, TOASTER_TYPES.LOADING, 20);
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT', `ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_SCHEDULE`, TOASTER_TYPES.LOADING, 20);
 
   }));
 
@@ -314,7 +314,7 @@ describe('EditScheduleComponent', () => {
     expect(spyNavigateByUrl).toHaveBeenCalledWith('/screens/trip-mgmt/vehicle-geofence');
     expect(mockresetScheduleDetails).toHaveBeenCalled()
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
-    expect(IntercomService.showToaster).toHaveBeenCalledWith('Success', res.message, TOASTER_TYPES.SUCCESS);
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SUCCESS', res.message, TOASTER_TYPES.SUCCESS);
 
   });
 

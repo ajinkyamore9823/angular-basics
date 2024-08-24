@@ -508,7 +508,7 @@ onApproveClicked(selectedItems: any[]) {
     data: {
       title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE',
       description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
-      progressTitle: '',
+      fileName: '',
       showLoading: true,
       type:TOASTER_TYPES.LOADING
     },
@@ -532,7 +532,7 @@ onApproveClicked(selectedItems: any[]) {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_APPROVED_SUCCESS',
-          progressTitle: '',
+          fileName: '',
           showLoading: false,
           type:TOASTER_TYPES.SUCCESS
         },
@@ -550,7 +550,6 @@ onApproveClicked(selectedItems: any[]) {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_APPROVE_PKG',
-          progressTitle: '',
           showLoading: false,
           type:TOASTER_TYPES.ERROR
         },
@@ -567,7 +566,6 @@ onRejectClicked(selectedItems: any[]) {
     data: {
       title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT',
       description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
-      progressTitle: '',
       showLoading: true,
       type:TOASTER_TYPES.LOADING
     },
@@ -590,7 +588,6 @@ onRejectClicked(selectedItems: any[]) {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_REJECTED_SUCCESS',
-          progressTitle: '',
           showLoading: false,
           type:TOASTER_TYPES.SUCCESS
         },
@@ -608,7 +605,6 @@ onRejectClicked(selectedItems: any[]) {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_REJECT_PKG',
-          progressTitle: '',
           showLoading: false,
           type:TOASTER_TYPES.ERROR
         },

@@ -1150,7 +1150,11 @@ ngb-popover-window {
 
 //blur-popup-background
 .blur-background {
-  background-color: #03263E99;
+  backdrop-filter: blur(2px);
+}
+
+.cdk-overlay-dark-backdrop {
+  backdrop-filter: blur(2px);
 }
 
 .ng-trigger-detailExpand{

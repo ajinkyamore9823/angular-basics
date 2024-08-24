@@ -201,7 +201,6 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
       data: {
         title: title,
         description: message,
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
