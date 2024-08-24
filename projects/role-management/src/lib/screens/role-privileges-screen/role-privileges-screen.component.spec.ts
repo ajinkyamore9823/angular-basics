@@ -374,31 +374,28 @@ describe('RolePrivilegesScreenComponent',()=>{
   });
 
   it('should open the dialog with correct configuration', () => {
-    const dialog: MatDialog = fixture.debugElement.injector.get(
-      MatDialog
-    );
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
     spyOn(dialog, 'open').and.callThrough();
-    const accoutService: AccountResourceService = fixture.debugElement.injector.get(
-      AccountResourceService
-    );
-    spyOn(accoutService, 'deleteRoleUsingDELETE').and.callThrough();
-
+    
+    const accountService: AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+    spyOn(accountService, 'deleteRoleUsingDELETE').and.callThrough();
+  
     const item = { name: 'Admin', id: 1 };
-    component.onRoleDelete(item); 
-
+    component.onRoleDelete(item);
+  
     expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
       data: {
-        title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
-        description: jasmine.any(String),
-        progressTitle: "",
+        title: 'ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION',
+        description: 'ROLE_MANAGEMENT.DASHBOARD.DO_U_WANT_PROCEED', // Correct description expected
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
-        type:TOASTER_TYPES.CONFIRMATION
+        type: 'CONFIRMATION', // Make sure this matches the actual type
       },
       disableClose: true,
     });
   });
+  
 
   it('should open the error dialog with correct configuration', () => {
     const item = { name: 'Admin', id: 1 };
@@ -411,30 +408,28 @@ describe('RolePrivilegesScreenComponent',()=>{
       message: '',
       ok: false
     };
-    const dialog: MatDialog = fixture.debugElement.injector.get(
-      MatDialog
-    );
+    
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
     spyOn(dialog, 'open').and.callThrough();
-    const accoutService: AccountResourceService = fixture.debugElement.injector.get(
-      AccountResourceService
-    );
-    spyOn(accoutService, 'deleteRoleUsingDELETE').and.returnValue(throwError(errorResponse));
-
-    component.onRoleDelete(item); 
-
+    
+    const accountService: AccountResourceService = fixture.debugElement.injector.get(AccountResourceService);
+    spyOn(accountService, 'deleteRoleUsingDELETE').and.returnValue(throwError(errorResponse));
+  
+    component.onRoleDelete(item);
+  
     expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
       data: {
-        title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
-        description: jasmine.any(String),
-        progressTitle: "",
+        title: "ROLE_MANAGEMENT.DASHBOARD.ROLE_DELETION",
+        description: "ROLE_MANAGEMENT.DASHBOARD.FAILED_TO_DELETE_ROLE" + "ROLE_MANAGEMENT.DASHBOARD.ASSOCIATED_USERS",
         showLoading: false,
         showCompleted: false,
-        showConfirm: true,
-        type:TOASTER_TYPES.CONFIRMATION
+        showConfirm: false,
+        type: 'ERROR'
       },
       disableClose: true,
     });
   });
+  
 
   it('should not fetch roles when roles are not available', () => {
     component.selectedCustomerId = 6;

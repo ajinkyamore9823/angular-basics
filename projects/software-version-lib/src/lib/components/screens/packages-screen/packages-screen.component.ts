@@ -342,7 +342,6 @@ export class PackagesScreenComponent implements OnInit {
           'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ARE_YOU_SURE',
           { versionName: row.data.name }
         ),        
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

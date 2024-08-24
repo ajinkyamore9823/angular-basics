@@ -186,7 +186,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
             data: {
               title: this.file.name,
               description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PROCESSING',
-              progressTitle: '',
+              fileName: '',
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -299,7 +299,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         data: {
           title: this.uploadInfo.title,
           description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFTWARE_PKG_UPLOADING',
-          progressTitle: '',
+          fileName: '',
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -345,7 +345,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
               description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PKG_UPLOAD_SUCCESS',
               showLoading: false,
               showCompleted: true,
-              type:TOASTER_TYPES.SUCCESS
+              type:TOASTER_TYPES.LOADING_COMPLETE
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -466,7 +466,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       data: {
       
         description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.BIN_FILE_UPLOAD_SUCCESS',
-        progressTitle: '',
         type:TOASTER_TYPES.SUCCESS
         
       }
@@ -522,7 +521,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
           description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.SOFT_PKG_UPDATED',
           showLoading: false,
           showCompleted: true,
-          type:TOASTER_TYPES.SUCCESS
+          type:TOASTER_TYPES.LOADING_COMPLETE
         }
       });
       successPopup.afterClosed().subscribe(() => {
@@ -565,7 +564,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         data: {
           title: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.PROCESSING',
           description: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_IS_EXTRACTING`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -660,7 +659,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       data: {
         title: this.file.name,
         description: 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOADING_WAIT',
-        progressTitle: '',
+        fileName: '',
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }

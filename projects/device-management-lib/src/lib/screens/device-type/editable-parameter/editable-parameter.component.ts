@@ -166,7 +166,7 @@ export class EditableParameterComponent implements OnInit {
         data: {
           title: 'COMMON.PROCESSING_TITLE',
           description: `COMMON.PROCESSING_DESCRIPTION`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -214,7 +214,7 @@ export class EditableParameterComponent implements OnInit {
             data: {
               title: this.file.name,
               description: 'COMMON.PROCESSING_TITLE',
-              progressTitle: '',
+              fileName: this.file.name,
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -281,7 +281,7 @@ export class EditableParameterComponent implements OnInit {
         data: {
           title: reqJson.filename,
           description: 'COMMON.REF_DATA_FILE_UPLOADING',
-          progressTitle: '',
+          fileName: reqJson.filename,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -336,10 +336,10 @@ export class EditableParameterComponent implements OnInit {
               data: {
                 title: 'COMMON.DATA_SAVED',
                 description: 'COMMON.DATA_SAVED_SUCCESS',
-                progressTitle: '',
+                fileName: '',
                 showLoading: false,
                 showCompleted: true,
-                type:TOASTER_TYPES.SUCCESS
+                type:TOASTER_TYPES.LOADING_COMPLETE
               }
             });
             successPopUp.afterClosed().subscribe(() => {

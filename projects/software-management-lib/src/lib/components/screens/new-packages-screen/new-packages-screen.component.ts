@@ -194,7 +194,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
             data: {
               title: this.file.name,
               description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
-              progressTitle: '',
+              fileName: '',
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -300,7 +300,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         data: {
           title: this.uploadInfo.title,
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADING',
-          progressTitle: '',
+          fileName: this.uploadInfo.title,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -346,7 +346,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
               description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
               showLoading: false,
               showCompleted: true,
-              type:TOASTER_TYPES.SUCCESS
+              type:TOASTER_TYPES.LOADING_COMPLETE
             }
           });
           successPopup.afterClosed().subscribe(() => {
@@ -508,7 +508,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       data: {
         title: this.uploadInfo.title,
         description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
-        progressTitle: '',
+        fileName: this.uploadInfo.title,
         showLoading: true,
         type:TOASTER_TYPES.LOADING
       }
@@ -561,7 +561,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPDATED_SUCESS',
           showLoading: false,
           showCompleted: true,
-          type:TOASTER_TYPES.SUCCESS
+          type:TOASTER_TYPES.LOADING_COMPLETE
         }
       });
       successPopup.afterClosed().subscribe(() => {
@@ -598,7 +598,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         data: {
           title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
           description: `SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.FILE_IS_EXTRACTING`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }

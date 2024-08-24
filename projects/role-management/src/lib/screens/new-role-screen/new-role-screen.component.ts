@@ -147,7 +147,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
         (err) => {
           if (err.status === 201) {
             this.intercom.setPersist('selectedRole', err);
-            this.intercom.showToaster('Success', `Role created successfully !`, TOASTER_TYPES.SUCCESS);
+            this.intercom.showToaster(updated_success, updated_role_created, TOASTER_TYPES.SUCCESS);
             this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
             return;
           }

@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { GetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { of } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 class MockProgramDataResourceService {
   getAllProgramUsingGET(page: number) {
@@ -26,12 +27,13 @@ describe('ProgramSelectionPopupComponent', () => {
    
     await TestBed.configureTestingModule({
       declarations: [ProgramSelectionPopupComponent],
+      imports: [TranslateModule.forRoot()],
       providers: [
         { provide: MatDialogRef, useValue: mockDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
         { provide: ProgramDataResourceService, useClass: MockProgramDataResourceService } , // Provide a mock or stub if needed
-        { provide: IntercomService, useClass: MockIntercomService }  // Provide a mock or stub if needed
-
+        { provide: IntercomService, useClass: MockIntercomService } , // Provide a mock or stub if needed
+        TranslateService
       ],
     }).compileComponents();
   });
