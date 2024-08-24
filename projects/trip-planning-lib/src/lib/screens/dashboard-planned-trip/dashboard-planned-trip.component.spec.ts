@@ -11,10 +11,12 @@ import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { of, BehaviorSubject } from 'rxjs';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { throwError } from 'rxjs';
 import { PlanTripResponseDTO } from 'api-lib/model/planTripResponseDTO';
-import { HttpResponse } from '@angular/common/http';
+import { HttpResponse , HttpErrorResponse} from '@angular/common/http';
+import { DeletePlanTripsResponseDTO } from 'api-lib/model/deletePlanTripsResponseDTO';
 
 
 @Pipe({name: 'translate'})
@@ -32,9 +34,12 @@ describe('DashboardPlannedTripComponent', () => {
   let intercomService: jasmine.SpyObj<IntercomService>;
   let planTripControllerService: jasmine.SpyObj<PlanTripControllerService>;
   let dialog: jasmine.SpyObj<MatDialog>;
+  let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
+  let planTripControllerServiceSpy: jasmine.SpyObj<PlanTripControllerService>;
   
 
   beforeEach(async () => {
+    
     const routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl', 'navigate']);
     const planTripControllerServiceSpy = jasmine.createSpyObj('PlanTripControllerService', [
       'getAllPlanTripsBycustomerIdUsingGET',
@@ -526,6 +531,114 @@ describe('DashboardPlannedTripComponent', () => {
       expect(translateService.instant).toHaveBeenCalledWith('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_CANCEL_FAILED_DUE', { errorDetail: 'Error deleting trips' });
       expect(intercomService.showToaster).toHaveBeenCalledWith('Error cancelling route', 'Error cancelling route due to: Error deleting trips', 'ERROR');
     }));
+  });
+  it('should handle successful trip deletion', fakeAsync(() => {
+    const mockRow = { tripId: 123, tripStatus: 'Planned' };
+    const mockDialogRef = { afterClosed: () => of(true) } as MatDialogRef<unknown>;
+    dialog.open.and.returnValue(mockDialogRef);
+    const mockResponse: HttpResponse<PlanTripResponseDTO> = new HttpResponse({
+      body: { tripId: 123, message: 'Trip deleted successfully' },
+      status: 200
+    });
+    planTripControllerService.deletePlannedTripByTripIdUsingDELETE.and.returnValue(of(mockResponse));
+    spyOn(component, 'getAllTrips');
+
+    component.onDeleteClick(mockRow);
+    tick();
+
+    expect(planTripControllerService.deletePlannedTripByTripIdUsingDELETE).toHaveBeenCalledWith(mockRow.tripId);
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY',
+      '',
+      'SUCCESS'
+    );
+    expect(component.getAllTrips).toHaveBeenCalled();
+  }));
+
+  it('should handle trip deletion error', fakeAsync(() => {
+    const mockRow = { tripId: 123, tripStatus: 'Planned' };
+    const mockDialogRef = { afterClosed: () => of(true) } as MatDialogRef<unknown>;
+    dialog.open.and.returnValue(mockDialogRef);
+    const mockError = { status: 400, error: { detail: 'Error deleting trip' } };
+    planTripControllerService.deletePlannedTripByTripIdUsingDELETE.and.returnValue(throwError(mockError));
+    translateService.instant.and.returnValues('Error Title', 'Error Description');
+
+    component.onDeleteClick(mockRow);
+    tick();
+
+    expect(planTripControllerService.deletePlannedTripByTripIdUsingDELETE).toHaveBeenCalledWith(mockRow.tripId);
+    expect(intercomService.showToaster).toHaveBeenCalledWith('Error Title', 'Error Description', 'ERROR');
+  }));
+
+  it('should handle 403 error during trip deletion', fakeAsync(() => {
+    const mockRow = { tripId: 123, tripStatus: 'Planned' };
+    const mockDialogRef = { afterClosed: () => of(true) } as MatDialogRef<unknown>;
+    dialog.open.and.returnValue(mockDialogRef);
+    const mockError = { status: 403, error: { detail: 'Access denied' } };
+    planTripControllerService.deletePlannedTripByTripIdUsingDELETE.and.returnValue(throwError(mockError));
+    
+    // Set up the translateService.instant spy to return appropriate values
+    translateService.instant.and.callFake((key: string) => {
+      switch(key) {
+        case 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACCESS_DENIED':
+          return 'Access Denied';
+        case 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NOT_HAVE_PERMISSION':
+          return 'You do not have permission to perform this action';
+        default:
+          return key; // Return the key if it's not one of the expected values
+      }
+    });
+  
+    component.onDeleteClick(mockRow);
+    tick();
+  
+    expect(planTripControllerService.deletePlannedTripByTripIdUsingDELETE).toHaveBeenCalledWith(mockRow.tripId);
+    expect(translateService.instant).toHaveBeenCalledWith('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACCESS_DENIED');
+    expect(translateService.instant).toHaveBeenCalledWith('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NOT_HAVE_PERMISSION');
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'Access Denied',
+      'You do not have permission to perform this action',
+      'ERROR'
+    );
+  }));
+
+  it('should handle filterClickHandle for SORT_BY_START_DATE', () => {
+    component.rows = [
+      { tripStartTime: '2023-05-02' },
+      { tripStartTime: '2023-05-01' },
+      { tripStartTime: '2023-05-03' }
+    ];
+    component.SORT_BY_START_DATE = 'Sort by Start Date';
+    
+    component.filterClickHandle(component.SORT_BY_START_DATE);
+    
+    expect(component.activeSortBy).toBe('Sort by Start Date');
+    expect(component.paginatedRows[0][0].tripStartTime).toBe('2023-05-01');
+  });
+
+  it('should handle filterClickHandle for SORT_BY_START_LOCATION', () => {
+    component.rows = [
+      { location: 'B City' },
+      { location: 'A City' },
+      { location: 'C City' }
+    ];
+    component.SORT_BY_START_LOCATION = 'Sort by Start Location';
+    
+    component.filterClickHandle(component.SORT_BY_START_LOCATION);
+    
+    expect(component.activeSortBy).toBe('Sort by Start Location');
+    expect(component.paginatedRows[0][0].location).toBe('A City');
+  });
+
+  it('should handle filterClickHandle for NONE', () => {
+    component.rows = [{ id: 1 }, { id: 2 }, { id: 3 }];
+    component.NONE = 'None';
+    
+    component.filterClickHandle(component.NONE);
+    
+    expect(component.activeSortBy).toBe('None');
+    expect(component.searchSelectedModel).toBe('');
+    expect(component.paginatedRows[0]).toEqual(component.rows);
   });
   
 });
