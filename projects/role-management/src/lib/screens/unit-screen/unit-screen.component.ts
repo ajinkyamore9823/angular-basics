@@ -135,31 +135,27 @@ export class UnitScreenComponent implements OnInit {
   }
 
   //manipulate response object as required for bind values to screen and bind data.
-  createUserUnitPref() {
-    console.log('----------------> ',this.apiResponse);
+  createUserUnitPref() {    
     
     //if there data for user -> manipulate user_prefs.
-    if (this.apiResponse?.user_prefs?.length) {
+    if (this.apiResponse.user_prefs?.length) {
       this.originalUserUnitPref = {
-        distance: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "DISTANCE")?.unit,
-        volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME")?.unit,
-        temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE")?.unit,
+        distance: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "DISTANCE").unit,
+        volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME").unit,
+        temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE").unit,
       };
     this.unitForm.setValue(this.originalUserUnitPref);
 
     } else {
       //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
       this.originalUserUnitPref = {
-        distance: this.distanceArr?.find(ele => ele.is_system_default === true)?.unit,
-        volume: this.volumeArr?.find(ele => ele.is_system_default === true)?.unit,
-        temperature: this.temperatureArr?.find(ele => ele.is_system_default === true)?.unit,
+        distance: this.distanceArr?.find(ele => ele.is_system_default === true).unit,
+        volume: this.volumeArr?.find(ele => ele.is_system_default === true).unit,
+        temperature: this.temperatureArr?.find(ele => ele.is_system_default === true).unit,
       };
     this.unitForm.setValue(this.originalUserUnitPref);
-
     }
 
-    //bind data with screen.
-    console.log('originalUserUnitPref:', this.originalUserUnitPref);
   }
 
   //this method checks form values with user preferences from APIs value.
@@ -168,21 +164,12 @@ export class UnitScreenComponent implements OnInit {
     let arr = ['distance', 'volume', 'temperature'];
     let isFormSameWithOriginal = true;
     arr.forEach(ele => {
-      if (this.unitForm.get(ele)?.value !== this.originalUserUnitPref[ele]) {
+      if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
         isFormSameWithOriginal = false;
       }
     });
     return isFormSameWithOriginal;
   }
-
-  afterSelectingDistance($event) { }
-
-
-  afterSelectingVolume($event) { }
-
-  afterSelectingTemperature($event) { }
-
-  afterTabSelected(e) { }
 
   //reset btn click - reset data with original.
   resetClick() {
@@ -202,7 +189,7 @@ export class UnitScreenComponent implements OnInit {
 
     //on confirm action.
     confirmationPopup.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
+      if (d.data === "success") {
         this.updateUserSettings();
       }
     });
@@ -228,7 +215,7 @@ export class UnitScreenComponent implements OnInit {
     });
 
     confirmationPopupForCancel.afterClosed().subscribe((d) => {
-      if (d?.data === "success") {
+      if (d.data === "success") {
         this.manageRedirection();
       }
     });

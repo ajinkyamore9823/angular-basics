@@ -24,8 +24,7 @@
         </div>
       </div>
 
-      <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
-        (afterTabSelected)="afterTabSelected($event)"></tabs>
+      <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
     </div>
 
     <div *ngIf="activeSlide === unitsTabEnum">
@@ -50,8 +49,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="distance"
-                        #distanceDropDown (selectionChange)="afterSelectingDistance($event)">
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="distance"
+                        #distanceDropDown>
 
                         <mat-option *ngIf="!distanceArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}
@@ -89,8 +88,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="volume"
-                        #volumeDropDown (selectionChange)="afterSelectingVolume($event)">
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="volume"
+                        #volumeDropDown >
 
                         <mat-option *ngIf="!volumeArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}
@@ -128,8 +127,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="temperature"
-                        #temperatureDropDown (selectionChange)="afterSelectingTemperature($event)">
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="temperature"
+                        #temperatureDropDown>
 
                         <mat-option *ngIf="!temperatureArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}
