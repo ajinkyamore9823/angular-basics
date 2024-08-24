@@ -1584,4 +1584,80 @@ describe('ListingSidebarComponent', () => {
       expect(subscription.unsubscribe).toHaveBeenCalled();
     });
   });
+  describe('getDeviceByGroupId', () => {
+  
+    it('should handle empty device list', () => {
+      const mockResponse = { content: [] };
+      
+      spyOn(deviceGroupControllerService, 'getDeviceGroupSummaryUsingGET').and.returnValue(of(mockResponse));
+      spyOn(component.updatedDevices, 'emit');
+  
+      component.getDeviceByGroupId(1);
+  
+      expect(component.devices).toEqual([]);
+      expect(component.devicesForFilter).toEqual([]);
+      expect(component.devicesFound).toBe(0);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.updatedDevices.emit).toHaveBeenCalledWith([]);
+      expect(component.PAGES).toBe(0);
+    });
+  
+  });
+  describe('afterSelectingConnection', () => {
+    it('should update filterCriteria for "COMMON.DISCONNECTED" status', () => {
+      const event = { status: 'COMMON.DISCONNECTED' };
+      spyOn(component.translateService, 'instant').and.returnValue('COMMON.DISCONNECTED');
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('COMMON.DISCONNECTED');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Offline');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  
+    it('should update filterCriteria for "COMMON.CONNECTED" status', () => {
+      const event = { status: 'COMMON.CONNECTED' };
+      spyOn(component.translateService, 'instant').and.callFake((key) => key);
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('COMMON.CONNECTED');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Connected');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  
+    it('should update filterCriteria for other status', () => {
+      const event = { status: 'OTHER_STATUS' };
+      spyOn(component.translateService, 'instant').and.returnValue('OTHER_STATUS');
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('OTHER_STATUS');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Connected');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  });
+  describe('getDeviceGroups', () => {
+    let getPersistSpy: jasmine.Spy;
+  
+    it('should handle empty device groups', () => {
+      const mockSelectedCustomer = { customerId: 123 };
+      const mockResponse = { content: [] };
+  
+      // Configure the spy for this test
+      // getPersistSpy.and.returnValue(mockSelectedCustomer);
+      spyOn(deviceGroupControllerService, 'getDevicesWithFilterUsingPOST').and.returnValue(of(mockResponse));
+  
+      component.getDeviceGroups();
+  
+      expect(component.deviceGroups).toEqual([]);
+      expect(component.sideListOptions.list).toEqual([]);
+    });
+  });
 });

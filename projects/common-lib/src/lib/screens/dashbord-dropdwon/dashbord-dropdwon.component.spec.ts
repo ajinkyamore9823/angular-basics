@@ -1,183 +1,246 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { DashbordDropdwonComponent } from './dashbord-dropdwon.component';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
-import { DashbordDropdwonComponent } from './dashbord-dropdwon.component';
+import { of, BehaviorSubject } from 'rxjs';
+import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
+import { HttpResponse } from '@angular/common/http';
+import { PageOfCustomerSummaryDTO, CustomerInfoDTO, CustomerSummaryDTO } from 'api-lib'; // Add these imports
 
 describe('DashbordDropdwonComponent', () => {
   let component: DashbordDropdwonComponent;
   let fixture: ComponentFixture<DashbordDropdwonComponent>;
+  let userResourceServiceSpy: jasmine.SpyObj<UserResourceService>;
+  let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
+  let localStorageServiceSpy: jasmine.SpyObj<LocalStorageService>;
 
   beforeEach(() => {
-    const userResourceServiceStub = () => ({
-      getSpecificDetailsForCustomerUsingGET: id => ({ subscribe: f => f({}) }),
-      getCustomersByIdUsingGET: customerId => ({ subscribe: f => f({}) })
-    });
-    const intercomServiceStub = () => ({
-      getPersist: string => ({}),
-      subscribeComponentState: string => ({ subscribe: f => f({}) }),
-      setPersist: (string, d) => ({}),
-      publish: (string, item) => ({})
-    });
-    const localStorageServiceStub = () => ({
-      getItem: string => ({}),
-      setItem: (string, arg) => ({})
-    });
+    const userResourceSpy = jasmine.createSpyObj('UserResourceService', ['getSpecificDetailsForCustomerUsingGET', 'getCustomersByIdUsingGET']);
+    const intercomSpy = jasmine.createSpyObj('IntercomService', ['getPersist', 'setPersist', 'publish', 'subscribeComponentState']);
+    const localStorageSpy = jasmine.createSpyObj('LocalStorageService', ['getItem', 'setItem']);
+
     TestBed.configureTestingModule({
-      schemas: [NO_ERRORS_SCHEMA],
       declarations: [DashbordDropdwonComponent],
       providers: [
-        { provide: UserResourceService, useFactory: userResourceServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: LocalStorageService, useFactory: localStorageServiceStub }
+        { provide: UserResourceService, useValue: userResourceSpy },
+        { provide: IntercomService, useValue: intercomSpy },
+        { provide: LocalStorageService, useValue: localStorageSpy }
       ]
-    });
+    }).compileComponents();
+
     fixture = TestBed.createComponent(DashbordDropdwonComponent);
     component = fixture.componentInstance;
+    userResourceServiceSpy = TestBed.inject(UserResourceService) as jasmine.SpyObj<UserResourceService>;
+    intercomServiceSpy = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    localStorageServiceSpy = TestBed.inject(LocalStorageService) as jasmine.SpyObj<LocalStorageService>;
   });
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 
-  it(`allCustomers has default value`, () => {
+  it('allCustomers has default value', () => {
     expect(component.allCustomers).toEqual([]);
   });
 
-  it(`filteredCustomers has default value`, () => {
+  it('filteredCustomers has default value', () => {
     expect(component.filteredCustomers).toEqual([]);
   });
 
-  it(`dropdownToggle has default value`, () => {
+  it('dropdownToggle has default value', () => {
     expect(component.dropdownToggle).toEqual(false);
   });
 
-  // it(`componentState has default value`, () => {
-  //   expect(component.componentState).toEqual(COMPONENT_STATE.SHOW);
-  // });
+  it('componentState has default value', () => {
+    expect(component.componentState).toEqual(COMPONENT_STATE.SHOW);
+  });
 
   // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
-  //       UserResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const localStorageServiceStub: LocalStorageService = fixture.debugElement.injector.get(
-  //       LocalStorageService
-  //     );
-  //     spyOn(component, 'getCustomerProfileLetters').and.callThrough();
-  //     spyOn(component, 'selectCustomer').and.callThrough();
-  //     spyOn(
-  //       userResourceServiceStub,
-  //       'getSpecificDetailsForCustomerUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'subscribeComponentState').and.callThrough();
-  //     spyOn(localStorageServiceStub, 'getItem').and.callThrough();
+  //   it('should initialize component correctly under various conditions', fakeAsync(() => {
+  //     // Mock document.addEventListener
+  //     spyOn(document, 'addEventListener').and.callFake((event, handler) => {
+  //       if (event === 'click') {
+  //         (handler as EventListener)(new Event('click'));
+  //       }
+  //     });
+
+  //     // Mock local storage data
+  //     localStorageServiceSpy.getItem.and.callFake((key) => {
+  //       if (key === 'authTokens') return 'mockToken';
+  //       if (key === 'userData') return JSON.stringify({ id: 1 });
+  //       return null;
+  //     });
+
+  //     // Mock IntercomService
+  //     intercomServiceSpy.subscribeComponentState.and.returnValue(new BehaviorSubject(COMPONENT_STATE.SHOW));
+      
+  //     // Test case 1: No customers returned
+  //     userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET.and.returnValue(of(new HttpResponse<PageOfCustomerSummaryDTO>({
+  //       body: { content: [] }
+  //     })));
+  //     intercomServiceSpy.getPersist.and.returnValue(null);
+
   //     component.ngOnInit();
-  //     expect(component.getCustomerProfileLetters).toHaveBeenCalled();
-  //     expect(component.selectCustomer).toHaveBeenCalled();
-  //     expect(
-  //       userResourceServiceStub.getSpecificDetailsForCustomerUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.subscribeComponentState).toHaveBeenCalled();
-  //     expect(localStorageServiceStub.getItem).toHaveBeenCalled();
-  //   });
+  //     tick();
+
+  //     expect(component.allCustomers).toEqual([]);
+  //     expect(component.selectedContent).toBeUndefined();
+
+  //     // Test case 2: Customers returned, no selected customer
+  //     const mockCustomers = [
+  //       { customerId: 1, name: 'Customer 1', imageUrl: 'url1' },
+  //       { customerId: 2, name: 'Customer 2', imageUrl: null }
+  //     ];
+  //     userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET.and.returnValue(of(new HttpResponse<PageOfCustomerSummaryDTO>({
+  //       body: { content: mockCustomers }
+  //     })));
+  //     intercomServiceSpy.getPersist.and.returnValue(null);
+
+  //     component.ngOnInit();
+  //     tick();
+
+  //     expect(component.allCustomers.length).toBe(2);
+  //     expect(component.allCustomers[1].imageUrl).toEqual(component.getCustomerProfileLetters('Customer 2'));
+  //     expect(component.selectedContent).toEqual(mockCustomers[0]);
+
+  //     // Test case 3: Customers returned, with selected customer
+  //     const selectedCustomer = { customerId: 2, name: 'Customer 2', imageUrl: 'url2' };
+  //     intercomServiceSpy.getPersist.and.returnValue(selectedCustomer);
+
+  //     component.ngOnInit();
+  //     tick();
+
+  //     expect(component.selectedContent).toEqual(selectedCustomer);
+
+  //     // Test case 4: Selected customer not found in the list
+  //     intercomServiceSpy.getPersist.and.returnValue({ customerId: 3, name: 'Non-existent Customer' });
+
+  //     component.ngOnInit();
+  //     tick();
+
+  //     expect(component.selectedContent).toEqual(mockCustomers[0]);
+
+  //     // Verify method calls
+  //     expect(document.addEventListener).toHaveBeenCalledWith('click', jasmine.any(Function));
+  //     expect(localStorageServiceSpy.getItem).toHaveBeenCalledWith('authTokens');
+  //     expect(localStorageServiceSpy.getItem).toHaveBeenCalledWith('userData');
+  //     expect(userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET).toHaveBeenCalledWith(1);
+  //     expect(intercomServiceSpy.getPersist).toHaveBeenCalledWith('selectedCustomer');
+  //     expect(intercomServiceSpy.subscribeComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown');
+  //   }));
   // });
 
-  // it('should toggle dropdownToggle property when toggle() is called', () => {
-  //   // Initially, the dropdownToggle property should be false
-  //   expect(component.dropdownToggle).toBe(false);
-
-  //   // Call the toggle() method
-  //   component.toggle();
-
-  //   // After calling toggle(), the dropdownToggle property should be true
-  //   expect(component.dropdownToggle).toBe(true);
-
-  //   // Call the toggle() method again
-  //   component.toggle();
-
-  //   // After the second call to toggle(), the dropdownToggle property should be false again
-  //   expect(component.dropdownToggle).toBe(false);
-  // });
-
-  it('should set filteredContents to matching customers when updateSearchModel is called with a non-empty string', () => {
-    // Set up test data
-    component.allCustomers = [
-      { name: 'John Doe' },
-      { name: 'Jane Smith' },
-      { name: 'Bob Johnson' },
-    ];
-
-    // Call the updateSearchModel method with a non-empty string
-    component.updateSearchModel('Jo');
-
-    // Expect filteredContents to be an array containing matching customers
-    expect(component.filteredContents).toEqual([
-      { name: 'John Doe' },
-      { name: 'Bob Johnson' },
-    ]);
+  describe('toggle', () => {
+    it('should toggle dropdownToggle property', () => {
+      component.dropdownToggle = false;
+      component.toggle();
+      expect(component.dropdownToggle).toBe(true);
+      component.toggle();
+      expect(component.dropdownToggle).toBe(false);
+    });
   });
 
-  it('should set filteredContents to null when updateSearchModel is called with an empty string', () => {
-    // Set up test data
-    component.allCustomers = [
-      { name: 'John Doe' },
-      { name: 'Jane Smith' },
-      { name: 'Bob Johnson' },
-    ];
+  describe('updateSearchModel', () => {
+    beforeEach(() => {
+      component.allCustomers = [
+        { name: 'Customer A' },
+        { name: 'Customer B' },
+        { name: 'Another Customer' }
+      ];
+    });
 
-    // Call the updateSearchModel method with an empty string
-    component.updateSearchModel('');
+    it('should filter customers based on search text', () => {
+      component.updateSearchModel({ toLowerCase: () => 'customer' });
+      expect(component.filteredContents.length).toBe(3);
+      expect(component.filteredContents[0].name).toBe('Customer A');
+      expect(component.filteredContents[1].name).toBe('Customer B');
+    });
 
-    // Expect filteredContents to be null
-    expect(component.filteredContents).toBeNull();
+    it('should set filteredContents to null when search text is empty', () => {
+      component.updateSearchModel({ toLowerCase: () => '' });
+      expect(component.filteredContents).toBeNull();
+    });
   });
 
-  it('should set selectedContent, dropdownToggle, and call changeCustomer when selectCustomer is called', () => {
-    // Set up test data
-    const customer = { name: 'John Doe', customerId: 1 };
+  describe('selectCustomer', () => {
+    it('should update selectedContent and call changeCustomer', () => {
+      const mockCustomer = { customerId: 1, name: 'Test Customer' };
+      spyOn(component, 'changeCustomer');
+      
+      component.selectCustomer(mockCustomer);
 
-    // Call the selectCustomer method with the test data
-    component.selectCustomer(customer);
-
-    // Expect selectedContent to be the provided customer
-    expect(component.selectedContent).toBe(customer);
-
-    // Expect dropdownToggle to be false
-    expect(component.dropdownToggle).toBe(false);
-
-    // Verify that the changeCustomer method was called with the provided customer
-    // You can use Jasmine's spyOn to spy on the changeCustomer method
-    spyOn(component, 'changeCustomer');
-    component.selectCustomer(customer);
-    expect(component.changeCustomer).toHaveBeenCalledWith(customer);
-
-    // Expect filteredContents to be set to undefined
-    expect(component.filteredContents).toBeUndefined();
+      expect(component.selectedContent).toEqual(mockCustomer);
+      expect(component.dropdownToggle).toBe(false);
+      expect(component.changeCustomer).toHaveBeenCalledWith(mockCustomer);
+      expect(component.filteredContents).toBeUndefined();
+    });
   });
 
-  it('should return empty string when name is undefined or null', () => {
-    // Test with undefined name
-    expect(component.getCustomerProfileLetters(undefined)).toBe('');
+  describe('changeCustomer', () => {
+    it('should update customer and publish event', () => {
+      const mockCustomer: CustomerInfoDTO = {
+        customerId: 1,
+        name: 'Test Customer',
+        email: 'test@example.com',
+        isActive: true,
+        location: 'Test Location',
+      };
+      
+      const mockResponse = new HttpResponse<CustomerInfoDTO>({
+        body: mockCustomer,
+        headers: null,
+        status: 200,
+        statusText: 'OK',
+        url: null
+      });
 
-    // Test with null name
-    expect(component.getCustomerProfileLetters(null)).toBe('');
+      userResourceServiceSpy.getCustomersByIdUsingGET.and.returnValue(of(mockResponse));
+
+      component.changeCustomer(mockCustomer);
+
+      expect(userResourceServiceSpy.getCustomersByIdUsingGET).toHaveBeenCalledWith(1);
+      expect(intercomServiceSpy.setPersist).toHaveBeenCalledWith('selectedCustomer', mockResponse);
+      expect(intercomServiceSpy.publish).toHaveBeenCalledWith('customerChangeEvent', mockCustomer);
+      expect(localStorageServiceSpy.setItem).toHaveBeenCalledWith('selectedCustomer', JSON.stringify(mockResponse));
+    });
   });
 
-  it('should return first letter of the first name when only one name is provided', () => {
-    // Test with a single name
-    expect(component.getCustomerProfileLetters('John')).toBe('JJ');
+  describe('getCustomerProfileLetters', () => {
+    it('should return first letters of first and last name', () => {
+      expect(component.getCustomerProfileLetters('John Doe')).toBe('JD');
+    });
+
+    it('should handle single name', () => {
+      expect(component.getCustomerProfileLetters('John')).toBe('JJ');
+    });
+
+    it('should handle undefined or null name', () => {
+      expect(component.getCustomerProfileLetters(undefined)).toBe('');
+      expect(component.getCustomerProfileLetters(null)).toBe('');
+    });
+
+    it('should handle empty string', () => {
+      expect(component.getCustomerProfileLetters('')).toBe('');
+    });
   });
 
-  it('should return first letters of the first and last names when multiple names are provided', () => {
-    // Test with first name and last name provided
-    expect(component.getCustomerProfileLetters('John Doe')).toBe('JD');
-  });
+  describe('getProfileLetters', () => {
+    it('should return first letters of first and last name', () => {
+      expect(component.getProfileLetters('John', 'Doe')).toBe('JD');
+    });
 
+    it('should handle undefined or empty names', () => {
+      expect(component.getProfileLetters()).toBe('');
+      expect(component.getProfileLetters('', '')).toBe('');
+    });
+
+    it('should handle single letter names', () => {
+      expect(component.getProfileLetters('J', 'D')).toBe('JD');
+    });
+
+    it('should handle names with spaces', () => {
+      expect(component.getProfileLetters('John ', ' Doe')).toBe('J');
+    });
+  });
 });
