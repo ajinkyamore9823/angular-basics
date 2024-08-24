@@ -250,7 +250,6 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
       data: {
         title: "ROLE_MANAGEMENT.DASHBOARD.CONFIRM_ROLE_DELETION",
         description: translatedDescription,
-        progressTitle: "",
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -266,7 +265,6 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
               data: {
                 title: "ROLE_MANAGEMENT.DASHBOARD.ROLE_DELETION",
                 description: "ROLE_MANAGEMENT.DASHBOARD.DELETION_SUCCESS",
-                progressTitle: "",
                 showLoading: false,
                 showCompleted: false,
                 showConfirm: false,
@@ -294,7 +292,6 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
               data: {
                 title: "ROLE_MANAGEMENT.DASHBOARD.ROLE_DELETION",
                 description: message,
-                progressTitle: "",
                 showLoading: false,
                 showCompleted: false,
                 showConfirm: false,

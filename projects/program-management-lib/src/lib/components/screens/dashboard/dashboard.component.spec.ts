@@ -8,6 +8,7 @@ import { HttpClientModule, HttpEvent, HttpResponse } from '@angular/common/http'
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { JoinProgramPopupComponent } from '../../popups/join-program-popup/join-program-popup.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -22,8 +23,8 @@ describe('DashboardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ DashboardComponent ],
-      imports: [RouterTestingModule,MatDialogModule,HttpClientModule], 
-      providers: [IntercomService,ProjectDataResourceService,ProgramDataResourceService,MatDialog], 
+      imports: [RouterTestingModule,MatDialogModule,HttpClientModule,TranslateModule.forRoot()], 
+      providers: [IntercomService,ProjectDataResourceService,ProgramDataResourceService,MatDialog,TranslateService], 
     })
     .compileComponents();
   });

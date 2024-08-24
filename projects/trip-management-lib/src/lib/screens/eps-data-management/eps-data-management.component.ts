@@ -84,7 +84,6 @@ export class EpsDataManagementComponent implements OnInit {
       data: {
         title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_VEHICLE_DELETION",
         description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_VEHICLE_DELETION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

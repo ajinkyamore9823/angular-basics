@@ -798,7 +798,6 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       data: {
         title: title,
         description: desc,
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

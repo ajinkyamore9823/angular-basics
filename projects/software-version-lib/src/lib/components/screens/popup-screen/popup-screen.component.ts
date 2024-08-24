@@ -229,7 +229,6 @@ export class PopupScreenComponent implements OnInit {
             data: {
               title: "FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.ENABLE_VERSION",
               description: 'FILE_MANAGEMENT.PACKAGE_VERSION_MANAGEMENT.NEW_VERSION.VERSION_EXIST',
-              progressTitle: '',
               showLoading: false,
               showCompleted: false,
               showConfirm: true,

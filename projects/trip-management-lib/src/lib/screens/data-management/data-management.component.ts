@@ -124,7 +124,6 @@ export class DataManagementComponent implements OnInit {
       data: {
         title: "DATA_SCIENCE.EV_RANGE_PREDECTION.CONFIRM_DATASET_DELETION",
         description: 'DATA_SCIENCE.EV_RANGE_PREDECTION.CONFIRM_DATASET_DELETION_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

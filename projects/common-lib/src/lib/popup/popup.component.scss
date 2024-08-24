@@ -304,6 +304,7 @@ select>option {
   border-radius: 8px;
   min-width: 450px;
   max-height: 50vh;
+  overflow: auto;
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
   position: relative;
@@ -341,4 +342,106 @@ select>option {
     column-gap: 16px;
   }
 
+}
+
+.kamp-loading-popup-class {
+  padding: 30px;
+  background: #202E38;
+  color: white;
+  border-radius: 8px;
+  min-width: 450px;
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid var(--application-primary-color);
+  box-shadow: 0 0 30px 0 #c1d82F33;
+  position: relative;
+  max-width: 50vw;
+
+  .center-align-div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .confirmation-close-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+  }
+
+  .upload-img-div{
+    // margin-bottom: 25px;
+  }
+
+  .filename-div{
+    font-size: 15px;
+    margin-top: 25px;
+  }
+
+  .loader-div{
+    margin-top: 20px;
+  }
+
+  .custom-progress-bar {
+    border-radius: 8px;
+    padding: 0;
+    background-color: #344754;
+    width: 100%;
+    height: 10px;
+
+    .custom-progress-bar-value {
+      background-color: #15cb35;
+      width: 85%;
+      height: 100%;
+      border-radius: 8px;
+      animation-name: custom-progress-bar-animation;
+      animation-fill-mode: none;
+      animation-duration: 3s;
+      animation-timing-function: ease-in-out;
+    }
+
+    .custom-progress-bar-value-completed {
+      background-color: #15cb35;
+      // width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      animation-name: custom-progress-bar-completed-animation;
+      animation-fill-mode: none;
+      animation-duration: .5s;
+      animation-timing-function: ease-in-out;
+    }
+  }
+
+  .percentage-div{
+    color: #BBBDC0;
+    font-size: 50px;
+    margin-top: 20px;
+    line-height: normal;
+  }
+
+  .loading-description{
+    margin-top: 5px;
+    color: #BBBDC0;
+    font-size: 14px;
+  }
+}
+
+@keyframes custom-progress-bar-animation {
+  from {
+      width: 0;
+  }
+  // to {
+  //     width: 85%;
+  // }
+}
+
+@keyframes custom-progress-bar-completed-animation {
+  from {
+      width: 70%;
+  }
+  to {
+      width: 100%;
+  }
 }

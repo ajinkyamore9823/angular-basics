@@ -4,6 +4,7 @@ import { ProgramSelectionPopupComponent } from './program-selection-popup.compon
 import { GetProgramDTO, ProgramDataResourceService } from 'api-lib';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterTestingModule } from '@angular/router/testing';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ProgramSelectionPopupComponent', () => {
   let component: ProgramSelectionPopupComponent;
@@ -19,11 +20,12 @@ describe('ProgramSelectionPopupComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [ProgramSelectionPopupComponent],
-      imports: [HttpClientModule, MatDialogModule, RouterTestingModule], // Import MatDialogModule
+      imports: [HttpClientModule, MatDialogModule, RouterTestingModule,TranslateModule.forRoot()], // Import MatDialogModule
       providers: [
         { provide: MatDialogRef, useValue: {} },
         { provide: MAT_DIALOG_DATA, useValue: {} },
-        ProgramDataResourceService
+        ProgramDataResourceService,
+        TranslateService
       ]
     }).compileComponents();
 
