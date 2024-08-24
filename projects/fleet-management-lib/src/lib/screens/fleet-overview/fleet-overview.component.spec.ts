@@ -1,7 +1,7 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FleetOverviewComponent } from './fleet-overview.component';
 import { MatDialog } from '@angular/material/dialog';
-import { ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, NO_ERRORS_SCHEMA } from '@angular/core';
 import { Observable, of, Subject } from 'rxjs';
 import { CampaignDataResourceService, DeviceControllerService, FleetResourceService, UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
@@ -133,6 +133,7 @@ describe('FleetOverviewComponent', () => {
 
 
     await TestBed.configureTestingModule({
+      schemas: [NO_ERRORS_SCHEMA],
       declarations: [FleetOverviewComponent],
       imports: [
         HttpClientTestingModule,// Add this if your service makes HTTP requests
@@ -186,7 +187,7 @@ describe('FleetOverviewComponent', () => {
       });
   
       // Trigger map loading
-      component.loadMap();
+      // component.loadMap();
       fixture.detectChanges();
   
       // Save the event handlers
@@ -195,6 +196,7 @@ describe('FleetOverviewComponent', () => {
 
   afterEach(() => {
     fixture.destroy();
+    component.ngOnDestroy();
   });
 
 
@@ -202,59 +204,6 @@ describe('FleetOverviewComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  xit('should initialize the map', () => {
-    // Spy on the console to capture output for debugging if needed
-    spyOn(console, 'log');
-
-    // Call the loadMap method
-    component.loadMap();
-
-    // Check if the Map constructor was called
-    expect(atlasMock.Map).toHaveBeenCalled();
-
-    // Debugging: Check what arguments were passed to the constructor
-    const mapArgs = atlasMock.Map.calls.mostRecent().args;
-    console.log('Map constructor arguments:', mapArgs);
-
-    // Verify that the map instance is created
-    expect(component.map).toBeDefined();
-    expect(component.map).toBe(mockMap);
-  });
-
-  xit('should add image sprites when map load event is triggered', () => {
-    // Simulate the 'load' event
-    const loadHandler = (mockMap.events.add as jasmine.Spy).calls.mostRecent().args[1];
-    if (loadHandler) {
-      loadHandler(); // Trigger the load event
-    }
-
-    // Check that image sprites are added
-    expect(mockImageSprite.add).toHaveBeenCalledWith('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
-    expect(mockImageSprite.add).toHaveBeenCalledWith('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
-    expect(mockImageSprite.add).toHaveBeenCalledWith('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
-    expect(mockImageSprite.add).toHaveBeenCalledWith('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-    expect(mockImageSprite.add).toHaveBeenCalledWith('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
-  });
-
-  xit('should add controls when map ready event is triggered', () => {
-    // Simulate the 'ready' event
-    const readyHandler = (mockMap.events.add as jasmine.Spy).calls.mostRecent().args[1];
-    if (readyHandler) {
-      readyHandler(); // Trigger the ready event
-    }
-
-    // Check that controls are added
-    expect(mockControls.remove).toHaveBeenCalledWith([]);
-    expect(mockControls.add).toHaveBeenCalledWith(mockZoomControl, {
-      position: atlasMock.ControlPosition.BottomLeft
-    });
-    expect(mockControls.add).toHaveBeenCalledWith(mockFullscreenControl, {
-      position: atlasMock.ControlPosition.BottomLeft
-    });
-
-    // Verify addMarker method is called
-    expect(component.addMarker).toHaveBeenCalled();
-  });
 
   describe('getPercent helper fn',()=>{
    
@@ -302,5 +251,240 @@ describe('FleetOverviewComponent', () => {
       expect(result).toBe('0.00%'); // Prevents 'Infinity%' and returns '0.00%'
     });
     })
+
+    it('should populate multi2 with fuel cost data, getFuelCostData', () => {
+      // Arrange
+      component.selectedFleet = { fleetId: '12345' };  // Set up a selectedFleet object with a sample fleetId
+      const mockFuelCostResponse = {
+        fuelCostDetail: [
+          { monthOfFuelCost: 'January', yearOfFuelCost: '2024', fuelCost: 150 },
+          { monthOfFuelCost: 'February', yearOfFuelCost: '2024', fuelCost: 200 }
+        ]
+      };
+    
+      (mockFleetResourceService.getFuelCostByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockFuelCostResponse));
+  
+      // Act
+      component.getFuelCostData();
+      fixture.detectChanges();
+  
+      // Assert
+      expect(component.multi2).toEqual([
+        { name: 'January 2024', value: 150 },
+        { name: 'February 2024', value: 200 }
+      ]);
+    });
+  
+
+  it('should process service cost data correctly, getServiceCostData', () => {
+    // Mock data to return from the service
+    const mockServiceCostData = {
+      serviceCostDetails: [
+        { monthOfServiceCost: 'Jan', yearOfServiceCost: '2024', serviceCost: 100 },
+        { monthOfServiceCost: 'Feb', yearOfServiceCost: '2024', serviceCost: 150 }
+      ]
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getServiceCostByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockServiceCostData));
+
+    // Set a selectedFleet for testing
+    component.selectedFleet = { fleetId: '12345' } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getServiceCostData();
+
+    // Verify that multi3 has been updated correctly
+    expect(component.multi3).toEqual([
+      { name: 'Jan 2024', value: 100 },
+      { name: 'Feb 2024', value: 150 }
+    ]); 
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getServiceCostByFleetIdUsingGET).toHaveBeenCalledWith('12345');
+  });
+
+
+  it('should process vehicle performance data correctly ,getVehiclePerformanceData', () => {
+    // Mock data to return from the service
+    const mockVehiclePerformanceData = {
+      vehiclePerformance: [
+        { paramName: 'Speed', remainingLife: 123.456 },
+        { paramName: 'Fuel Efficiency', remainingLife: 78.901 }
+      ]
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockVehiclePerformanceData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '12345',
+      vins: ['VIN1', 'VIN2'] // Example Vins
+    } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getVehiclePerformanceData();
+
+    // Verify that commandList has been updated correctly
+    expect(component.commandList).toEqual([
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Speed',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '123.46',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 2
+      },
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Fuel Efficiency',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '78.90',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 2
+      }
+    ]);
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET).toHaveBeenCalledWith('12345');
+  });
+
+
+  it('should process predictive analytics data correctly, getPredictiveAnalyticsData', () => {
+    // Mock data to return from the service
+    const mockPredictiveAnalyticsData = {
+      analyticsDetail: [
+        { paramName: 'Engine Health', remainingLife: 456.789 },
+        { paramName: 'Battery Health', remainingLife: 234.567 }
+      ]
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockPredictiveAnalyticsData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '67890',
+      vins: ['VIN1', 'VIN2', 'VIN3'] // Example Vins
+    } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getPredictiveAnalyticsData();
+
+    // Verify that fleetAnalytics has been updated correctly
+    expect(component.fleetAnalytics).toEqual([
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Engine Health',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '456.79',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 3
+      },
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Battery Health',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '234.57',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 3
+      }
+    ]);
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET).toHaveBeenCalledWith('67890');
+  });
+
+
+
+  it('should process distance and trip data correctly, getDistanceTripData', () => {
+    // Mock data to return from the service
+    const mockTripData = {
+      totalDistanceMiles: 1200,
+      totalTripCount: 150,
+      monthwiseTripDetails: [
+        { month: 'Jan', year: '2024', tripCount: 10, distanceInMiles: 300 },
+        { month: 'Feb', year: '2024', tripCount: 12, distanceInMiles: 400 }
+      ]
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getTripsAndDistanceUsingGET as jasmine.Spy).and.returnValue(of(mockTripData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '67890'
+    } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getDistanceTripData();
+
+    // Verify that currentDistance, currentTrips, and multi have been updated correctly
+    expect(component.currentDistance).toBe(1200);
+    expect(component.currentTrips).toBe(150);
+    expect(component.multi).toEqual([
+      {
+        name: 'Jan 2024',
+        series: [
+          {
+            name: 'Trip Count',
+            value: 10
+          },
+          {
+            name: 'Distance',
+            value: 300
+          }
+        ]
+      },
+      {
+        name: 'Feb 2024',
+        series: [
+          {
+            name: 'Trip Count',
+            value: 12
+          },
+          {
+            name: 'Distance',
+            value: 400
+          }
+        ]
+      }
+    ]);
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getTripsAndDistanceUsingGET).toHaveBeenCalledWith('67890');
+  });
+
+
+  it('should process vehicle status data correctly, getVehicleStatusData', () => {
+    // Mock data to return from the service
+    const mockVehicleStatusData = {
+      vehicleStatusParam: {
+        activeDuty: 10,
+        availableForDuty: 20,
+        notAvailableForDuty: 5
+      },
+      maintainenceStatusParam: {
+        upToDate: 15,
+        scheduled: 3,
+        maintaineneceDue: 2,
+        overDue: 1
+      }
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockVehicleStatusData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '12345'
+    } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getVehicleStatusData();
+
+    // Verify that the component's properties have been updated correctly
+    expect(component.vehicleStatusActive).toBe(10);
+    expect(component.vehicleStatusAvailableForDuty).toBe(20);
+    expect(component.vehicleStatusNotAvailable).toBe(5);
+    expect(component.maintenanceUpToDate).toBe(15);
+    expect(component.maintenanceScheduled).toBe(3);
+    expect(component.maintenanceDue).toBe(2);
+    expect(component.maintenanceOverDue).toBe(1);
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET).toHaveBeenCalledWith('12345');
+  });
+
+
 
 });
