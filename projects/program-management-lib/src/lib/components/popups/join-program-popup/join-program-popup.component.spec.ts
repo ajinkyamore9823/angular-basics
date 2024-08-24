@@ -8,6 +8,7 @@ import { HttpClient, HttpClientModule, HttpEvent, HttpEventType, HttpResponse } 
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { of, throwError } from 'rxjs';
 import { TOASTER_TYPES } from 'common-lib';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('JoinProgramPopupComponent', () => {
   let component: JoinProgramPopupComponent;
@@ -24,11 +25,12 @@ describe('JoinProgramPopupComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [ JoinProgramPopupComponent ],
-      imports: [RouterTestingModule,HttpClientModule,MatDialogModule],
+      imports: [RouterTestingModule,HttpClientModule,MatDialogModule,TranslateModule.forRoot()],
       providers: [{ provide: ProgramDataResourceService, useValue: programResourceService },
         { provide: HttpClient, useClass: HttpClient },
         { provide: MatDialogRef, useValue: dialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} }, 
+        TranslateService
       ], 
     })
     .compileComponents();

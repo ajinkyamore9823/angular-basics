@@ -180,7 +180,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
           data: {
             title: this.file.name,
             description: 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.UPLOADING_DESCRIPTION',
-            progressTitle: '',
+            fileName: this.file.name,
             showLoading: true,
             type:TOASTER_TYPES.LOADING
           }
@@ -222,10 +222,10 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
                   data: {
                     title: this.file.name,
                     description: 'COMMON.FILE_UPLOADED_DESCRIPTION',
-                    progressTitle: '',
+                    fileName: this.file.name,
                     showLoading: false,
                     showCompleted: true,
-                    type:TOASTER_TYPES.SUCCESS
+                    type:TOASTER_TYPES.LOADING_COMPLETE
                   }
                 });
                 successPopup.afterClosed().subscribe(() => {
@@ -273,7 +273,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
         data: {
           title: 'COMMON.PROCESSING_TITLE',
           description: `COMMON.PROCESSING_DESCRIPTION`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         },

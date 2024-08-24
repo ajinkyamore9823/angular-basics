@@ -156,7 +156,6 @@ export class EpsUploadDataComponent implements OnInit {
       data: {
         title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE",
         description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,

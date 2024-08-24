@@ -10,6 +10,7 @@ import { MatStepper } from '@angular/material/stepper';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('CreateProgramComponent', () => {
   let component: CreateProgramComponent;
@@ -33,12 +34,13 @@ describe('CreateProgramComponent', () => {
 
     await TestBed.configureTestingModule({
       declarations: [ CreateProgramComponent ],
-      imports: [RouterTestingModule,ReactiveFormsModule,MatDialogModule,HttpClientModule],
+      imports: [RouterTestingModule,ReactiveFormsModule,MatDialogModule,HttpClientModule,TranslateModule.forRoot()],
       providers: [ProgramDataResourceService, FormBuilder,
         { provide: IntercomService, useValue: mockIntercomService },
         { provide: MatDialog, useValue: mockMatDialog },
         { provide: ProgramDataResourceService, useValue: mockProgramDataResourceService },
         { provide: Router, useValue: mockRouter },
+        TranslateService
         ],
     })
     .compileComponents();
@@ -77,8 +79,8 @@ describe('CreateProgramComponent', () => {
       expect(component.firstFormGroup.invalid).toBeTruthy();
     expect(markAllAsTouchedSpy).toHaveBeenCalled();
     expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
-      'Please fill missing details',
-      'Please fill information for application name',
+      'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PLEASE_FILL',
+      'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.FILL_INFO_FOR INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.APPLICATION_NAME',
       TOASTER_TYPES.ERROR
     );
   });
@@ -121,7 +123,7 @@ describe('CreateProgramComponent', () => {
   
     expect(mockMatDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ disableClose: true }));
     expect(mockProgramDataResourceService.createProgramDataUsingPOST).toHaveBeenCalledWith(requestJSON);
-    expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Success', 'Program Created successfully. !', TOASTER_TYPES.SUCCESS);
+    expect(mockIntercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUCCESS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_CREATED', TOASTER_TYPES.SUCCESS);
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/screens/program-management/programs']);
   });
   

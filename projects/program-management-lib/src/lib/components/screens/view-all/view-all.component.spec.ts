@@ -7,6 +7,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { of, throwError } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ViewAllComponent', () => {
   let component: ViewAllComponent;
@@ -22,8 +23,9 @@ describe('ViewAllComponent', () => {
       providers: [
         { provide: ProgramDataResourceService, useValue: jasmine.createSpyObj('ProgramDataResourceService', ['getAllProgramByUserMappingUsingGET']) },
         { provide: Router, useValue: { navigateByUrl: jasmine.createSpy('navigateByUrl') } },
+        TranslateService
       ],
-      imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule], // Import RouterTestingModule for testing
+      imports: [RouterTestingModule,MatDialogModule,BrowserAnimationsModule,TranslateModule.forRoot()], // Import RouterTestingModule for testing
 
     })
     .compileComponents();

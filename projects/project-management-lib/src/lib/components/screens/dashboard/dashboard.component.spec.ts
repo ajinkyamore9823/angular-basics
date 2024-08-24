@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of, throwError } from 'rxjs';
 import { ProgramSelectionPopupComponent } from '../program-selection-popup/program-selection-popup.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -34,10 +35,11 @@ describe('DashboardComponent', () => {
         MatDialogModule,
         HttpClientTestingModule,
         ReactiveFormsModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        TranslateModule.forRoot()
       ],
       declarations: [DashboardComponent],
-      providers: [ProjectDataResourceService, ProgramDataResourceService]
+      providers: [ProjectDataResourceService, ProgramDataResourceService,TranslateService]
     })
       .compileComponents();
 

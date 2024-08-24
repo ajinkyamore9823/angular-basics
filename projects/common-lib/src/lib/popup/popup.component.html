@@ -1,4 +1,4 @@
-<div *ngIf="type !== 'SUCCESS' && type !== 'CONFIRMATION' && type !== 'ERROR' "  [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
+<div *ngIf="type !== 'LOADING_COMPLETE' && type !== 'LOADING' && type !== 'SUCCESS' && type !== 'CONFIRMATION' && type !== 'ERROR' "  [ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
   <div class="roles-select-header">
     <div class="roles-container">
       <div (click)="onClose()" *ngIf="!showLoading">
@@ -138,4 +138,67 @@
     <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</button>
     <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{'COMMON.CONFIRM'|translate}}</button>
   </div>
+</div>
+
+
+<div *ngIf="type === 'LOADING'" class="kamp-loading-popup-class">
+
+  <div class="confirmation-close-btn" (click)="onClose()">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+  </div>
+
+  <div class="center-align-div">
+    <div class="upload-img-div">
+      <img src="assets/img/icon/upload-loader-popup.svg" alt="">
+    </div>
+  
+    <div *ngIf="fileName" class="filename-div">
+      <span>{{fileName}}</span>
+    </div>
+   
+    <!-- this is custom progress bar for upload popup -->
+    <div class="custom-progress-bar loader-div">
+      <div #customProgress class="custom-progress-bar-value"></div>
+    </div>
+  
+    <div class="percentage-div">
+      {{timerNumber | async}}%
+    </div>
+    <div *ngIf="description" class="loading-description">
+      {{description | translate}}
+    </div>
+  </div>
+  
+</div>
+
+
+
+<div *ngIf="type === 'LOADING_COMPLETE'" class="kamp-loading-popup-class">
+
+  <div class="confirmation-close-btn" (click)="onClose()">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+  </div>
+
+  <div class="center-align-div">
+    <div class="upload-img-div">
+      <img src="assets/img/icon/upload-loader-popup.svg" alt="">
+    </div>
+  
+    <div *ngIf="fileName" class="filename-div">
+      <span>{{fileName}}</span>
+    </div>
+   
+    <!-- this is custom progress bar for upload popup -->
+    <div class="custom-progress-bar loader-div">
+      <div #customProgress class="custom-progress-bar-value-completed"></div>
+    </div>
+  
+    <div class="percentage-div">
+      {{timerNumber | async}}%
+    </div>
+    <div *ngIf="description" class="loading-description">
+      {{description | translate}}
+    </div>
+  </div>
+  
 </div>
