@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Inject, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-popup',
@@ -18,7 +19,9 @@ export class PopupComponent implements OnInit, AfterViewInit {
   @Input() showLExecuteCommand = false;
   @Input() showCompleted: false;
   @Input() type: TOASTER_TYPES;
+  @Input() fileName = '';
   @Output() OnSelectionDone: EventEmitter < any > = new EventEmitter();
+  timerNumber;
   progressPercent = 0;
   infiniteLoading = false;
   executeCommandFormGroup: FormGroup;
@@ -53,6 +56,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
     this.showLoading = data.showLoading || false;
     this.showCompleted = data.showCompleted || false;
     this.showLExecuteCommand = data.showLExecuteCommand || false;
+    this.fileName = data.fileName || '';
     this.type = data.type || TOASTER_TYPES.SUCCESS;
     if (this.type === TOASTER_TYPES.LOADING) {
       this.showLoading = true;
@@ -73,6 +77,11 @@ export class PopupComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     console.log('showCompleted', this.showCompleted);
     this.translate.instant('COMMON.SUCCESS');  
+    if(this.type === TOASTER_TYPES.LOADING){
+      this.timerNumber = this.generateRangeWithInterval(0,85,35);
+    }else if(this.type === TOASTER_TYPES.LOADING_COMPLETE){
+      this.timerNumber = this.generateRangeWithInterval(85,100,34);
+    }
   }
 
   ngAfterViewInit() {
@@ -120,6 +129,34 @@ export class PopupComponent implements OnInit, AfterViewInit {
       progressBar.attr('value', this.progressPercent);
     }
   }
+
+  generateRangeWithInterval(start: number, end: number, intervalMs: number): Observable<number> {
+    if (start > end) {
+      throw new Error('Start number should be less than or equal to end number');
+    }
+    // Create an observable that emits numbers at the specified interval
+    return new Observable<number>(subscriber => {
+      let current = start;
+      // Create an interval observable
+      const intervalId = setInterval(() => {
+        if (current > end) {
+          clearInterval(intervalId);
+          subscriber.complete();
+        } else {
+          subscriber.next(current++);
+        }
+      }, intervalMs);
+
+      // Clean up interval on unsubscribe
+      return () => {
+        clearInterval(intervalId);
+        console.log('Interval cleared');
+      };
+    });
+  }
+
+
+
 }
 /*
     // jscpd:ignore-end

@@ -255,7 +255,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             data: {
               title: this.translateService.instant(this.file.name),
               description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
-              progressTitle: '',
+              fileName: this.file.name,
               showLoading: true,
               type:TOASTER_TYPES.LOADING
             }
@@ -314,7 +314,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
         data: {
           title: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.PROCESSING',
           description: `CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.FILE_IS_EXTRACTING`,
-          progressTitle: this.file.name,
+          fileName: this.file.name,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }
@@ -418,7 +418,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
 
           title: uploadReq.filename,
           description: 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER_PACKAGE_SCREEN.REF_DATA_FILE_UPLOADING',
-          progressTitle: '',
+          fileName: uploadReq.filename,
           showLoading: true,
           type:TOASTER_TYPES.LOADING
         }

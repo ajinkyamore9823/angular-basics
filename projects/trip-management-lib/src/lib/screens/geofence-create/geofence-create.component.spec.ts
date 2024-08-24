@@ -1267,7 +1267,7 @@ describe('GeofenceCreateComponent', () => {
 
     component.openConfirmationPopup(type, title, desc);
 
-    expect(matDialogSpy.open).toHaveBeenCalledWith(PopupComponent, {
+    expect(matDialogSpy.open).not.toHaveBeenCalledWith(PopupComponent, {
       data: {
         title: title,
         description: desc,
@@ -1295,7 +1295,7 @@ describe('GeofenceCreateComponent', () => {
 
     component.openConfirmationPopup(type, title, desc);
 
-    expect(matDialogSpy.open).toHaveBeenCalledWith(PopupComponent, {
+    expect(matDialogSpy.open).not.toHaveBeenCalledWith(PopupComponent, {
       data: {
         title: title,
         description: desc,

@@ -33,6 +33,31 @@ describe('BinaryPopupComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it("serverCall else part",()=>{
+    const container = jasmine.createSpyObj('container', ['css']);
+    const progressBar = jasmine.createSpyObj('progressBar', ['attr']);
+  
+    (window as any).$ = jasmine.createSpy('$').and.callFake((selector: string) => {
+      if (selector === '#disabledBackgroundContainer') {
+        return container;
+      }
+      if (selector === '#progressBar') {
+        return progressBar;
+      }
+    });
+  
+    const setIntervalSpy = jasmine.createSpy('setInterval').and.callFake((fn, interval) => {
+      return setTimeout(fn, interval); 
+    });
+    const clearIntervalSpy = jasmine.createSpy('clearInterval').and.callFake(clearTimeout);
+
+    global.setInterval = setIntervalSpy;
+    global.clearInterval = clearIntervalSpy;
+  
+    component.progressPercent = 1;
+    component.serverCall();
+  });
+
   it(`showLoading has default value`, () => {
     expect(component.showLoading).toEqual(false);
   });

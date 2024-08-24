@@ -1226,7 +1226,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CONFIRM_GEO_DELETION",
         description: updated_proceed_with_geofence_deletion,
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -1278,7 +1277,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
             data: {
                 title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_GEO_UPDATION",
                 description: translatedMessage,
-                progressTitle: '',
                 showLoading: false,
                 showCompleted: false,
                 showConfirm: true,
@@ -1585,7 +1583,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING",
         description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -1653,7 +1650,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING",
         description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
@@ -1753,7 +1749,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       data: {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_GEOFENCE_USER",
         description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_GEOFENCE_USER_DESC',
-        progressTitle: '',
         showLoading: false,
         showCompleted: false,
         showConfirm: true,
