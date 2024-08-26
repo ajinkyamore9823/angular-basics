@@ -1,22 +1,28 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SelectSearchComponent } from './select-search.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { fakeAsync, tick } from '@angular/core/testing';
 
 describe('SelectSearchComponent', () => {
   let component: SelectSearchComponent;
   let fixture: ComponentFixture<SelectSearchComponent>;
+  let translateServiceSpy: jasmine.SpyObj<TranslateService>;
 
   beforeEach(async () => {
+    const spy = jasmine.createSpyObj('TranslateService', ['instant']);
+    spy.instant.and.callFake((key: string) => key);
     await TestBed.configureTestingModule({
       imports:[TranslateModule.forRoot()],
-      declarations: [SelectSearchComponent]
+      declarations: [SelectSearchComponent],
     }).compileComponents();
+    translateServiceSpy = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SelectSearchComponent);
     component = fixture.componentInstance;
+    component.dropdownName = 'TEST_DROPDOWN';
     fixture.detectChanges();
   });
 
@@ -186,5 +192,214 @@ describe('SelectSearchComponent', () => {
     const value = '';
     const key = 'searchKey';
     const result = component.search(value, key);
+  });
+  describe('onClick method', () => {
+    beforeEach(() => {
+      component.options = [
+        { key: 'option1', value: 'Option 1', reasonCode: 'RC1' },
+        { key: 'option2', value: 'Option 2', reasonCode: 'RC2' },
+        { key: 'option3', value: 'Option 3', reasonCode: 'RC3' }
+      ];
+      component.optionCheckArr = [...component.options];
+      component.key = 'key';
+      component.valueKey = 'value';
+      spyOn(component.afterSelected, 'emit');
+      spyOn(component, 'getSelectedOptions').and.callThrough();
+    });
+
+    it('should not allow selection when maxSelection is reached', () => {
+      component.maxSelection = 2;
+      component.selectedOptionArr = [component.options[0], component.options[1]];
+      component.optionCheckArr[0].selected = true;
+      component.optionCheckArr[1].selected = true;
+
+      component.onClick(component.options[2], new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(2);
+      expect(component.optionCheckArr[2].selected).toBeFalsy();
+      expect(component.afterSelected.emit).not.toHaveBeenCalled();
+    });
+
+    it('should allow deselection when maxSelection is reached', () => {
+      component.maxSelection = 2;
+      component.selectedOptionArr = [component.options[0], component.options[1]];
+      component.optionCheckArr[0].selected = true;
+      component.optionCheckArr[1].selected = true;
+
+      component.onClick(component.options[0], new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(1);
+      expect(component.optionCheckArr[0].selected).toBeFalsy();
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+
+    it('should not process click when component is disabled', () => {
+      component.disabled = true;
+      component.onClick(component.options[0], new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(0);
+      expect(component.afterSelected.emit).not.toHaveBeenCalled();
+    });
+
+    it('should handle selection when key is "description"', () => {
+      component.key = 'description';
+      const descriptionOption = { description: 'Desc 1', reasonCode: 'RC1', value: 'Value 1' };
+      component.options = [descriptionOption];
+      component.optionCheckArr = [{ ...descriptionOption, selected: false }];
+
+      component.onClick(descriptionOption, new Event('click'));
+
+      expect(component.label).toBe('Desc 1');
+      expect(component.selectedOptionArr.length).toBe(1);
+      expect(component.optionCheckArr[0].selected).toBeTruthy();
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+
+    it('should handle deselection when key is "description"', () => {
+      component.key = 'description';
+      const descriptionOption = { description: 'Desc 1', reasonCode: 'RC1', value: 'Value 1' };
+      component.options = [descriptionOption];
+      component.optionCheckArr = [{ ...descriptionOption, selected: true }];
+      component.selectedOptionArr = [descriptionOption];
+
+      component.onClick(descriptionOption, new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(0);
+      expect(component.optionCheckArr[0].selected).toBeFalsy();
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+
+    it('should handle selection for non-description keys', () => {
+      component.onClick(component.options[0], new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(1);
+      expect(component.optionCheckArr[0].selected).toBeTruthy();
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+
+    it('should handle deselection for non-description keys', () => {
+      component.selectedOptionArr = [component.options[0]];
+      component.optionCheckArr[0].selected = true;
+
+      component.onClick(component.options[0], new Event('click'));
+
+      expect(component.selectedOptionArr.length).toBe(0);
+      expect(component.optionCheckArr[0].selected).toBeFalsy();
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+
+    it('should handle click for non-object options', () => {
+      component.options = ['Option 1', 'Option 2', 'Option 3'];
+      component.optionCheckArr = component.options.map(opt => ({ value: opt, selected: false }));
+
+      component.onClick('Option 1', new Event('click'));
+
+      expect(component.value).toBe('Option 1');
+      expect(component.label).toBe('Option 1');
+      expect(component.afterSelected.emit).toHaveBeenCalled();
+    });
+  });
+
+  describe('ngOnChanges method', () => {
+    it('should update options and reset selection when options change', () => {
+      const newOptions = [
+        { key: 'newOption1', value: 'New Option 1' },
+        { key: 'newOption2', value: 'New Option 2' }
+      ];
+      const changes = {
+        options: {
+          currentValue: newOptions,
+          previousValue: [],
+          firstChange: false,
+          isFirstChange: () => false
+        }
+      };
+      component.key = 'key';
+      component.valueKey = 'value';
+      component.dropdownName = 'COMMON.SELECT';
+      spyOn(component, 'onSearch');
+      
+      component.ngOnChanges(changes);
+      
+      expect(component.options).toEqual(newOptions);
+      expect(component.optionArray).toEqual(newOptions);
+      expect(component.selectedLabel).toBe('COMMON.SELECT');
+      expect(component.selectedOptionArr).toEqual([]);
+      expect(component.onSearch).toHaveBeenCalledWith('', 'key');
+    });
+
+    it('should maintain selected options when options change and some selections still exist', () => {
+      const oldOptions = [
+        { key: 'option1', value: 'Option 1' },
+        { key: 'option2', value: 'Option 2' }
+      ];
+      const newOptions = [
+        { key: 'option1', value: 'Option 1' },
+        { key: 'option3', value: 'Option 3' }
+      ];
+      component.optionArray = oldOptions;
+      component.selectedOptionArr = [{ key: 'option1', value: 'Option 1', selected: true }];
+      component.key = 'key';
+      component.valueKey = 'value';
+      component.dropdownName = 'COMMON.SELECT';
+      
+      const changes = {
+        options: {
+          currentValue: newOptions,
+          previousValue: oldOptions,
+          firstChange: false,
+          isFirstChange: () => false
+        }
+      };
+      
+      component.ngOnChanges(changes);
+      
+      expect(component.options).toEqual(newOptions);
+      expect(component.optionArray).toEqual(newOptions);
+      expect(component.selectedOptionArr).toEqual([{ key: 'option1', value: 'Option 1', selected: true }]);
+      expect(component.selectedLabel).toBe('1 COMMON.SELECT selected');
+    });
+  });
+
+  describe('document click listener', () => {
+    it('should close menu when clicking outside', fakeAsync(() => {
+      component.showMenu = true;
+      component.menu = { nativeElement: document.createElement('div') };
+      fixture.detectChanges();
+      
+      const event = new MouseEvent('click');
+      document.dispatchEvent(event);
+      tick();
+      
+      expect(component.showMenu).toBe(false);
+    }));
+
+    it('should not close menu when clicking inside', fakeAsync(() => {
+      component.showMenu = true;
+      const menuElement = document.createElement('div');
+      component.menu = { nativeElement: menuElement };
+      fixture.detectChanges();
+      
+      const event = new MouseEvent('click');
+      Object.defineProperty(event, 'target', { value: menuElement });
+      document.dispatchEvent(event);
+      tick();
+      
+      expect(component.showMenu).toBe(true);
+    }));
+
+    it('should reset optionCheckArr when menu is closed', fakeAsync(() => {
+      component.showMenu = true;
+      component.menu = { nativeElement: document.createElement('div') };
+      component.optionArray = [{ key: 'option1', value: 'Option 1' }];
+      component.optionCheckArr = [];
+      fixture.detectChanges();
+      
+      const event = new MouseEvent('click');
+      document.dispatchEvent(event);
+      tick();
+      
+      expect(component.optionCheckArr).toEqual(component.optionArray);
+    }));
   });
 });

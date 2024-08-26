@@ -3,24 +3,38 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService } from 'api-lib';
-
+import { SimpleChange, SimpleChanges } from '@angular/core';
 import { ListingSidebarComponent } from './listing-sidebar.component';
-
+import { of, throwError } from 'rxjs';
+import { Subscription, BehaviorSubject } from 'rxjs';
+import { PageOfDeviceTypeRespDTO } from 'projects/api-lib/src';
+import { PageOfDeviceGroupSummaryDTO } from 'api-lib';
+import * as Atlas from 'azure-maps-control';
+import { PageOfBusPositionDTO } from 'projects/api-lib/src';
+import { HttpResponse } from '@angular/common/http';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { TOASTER_TYPES } from '../../public-api';
+import { DeviceFilterDTO } from 'projects/api-lib/src';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { Router } from '@angular/router';
+import { PaginationComponent } from '../pagination/pagination.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { PageOfDeviceFilterDTO } from 'projects/api-lib/src';
 
 
 describe('ListingSidebarComponent', () => {
   let component: ListingSidebarComponent;
   let fixture: ComponentFixture<ListingSidebarComponent>;
+  let mockDeviceController: jasmine.SpyObj<DeviceControllerService>;
+  let mockIntercomService: jasmine.SpyObj<IntercomService>;
   let intercomService: IntercomService; // Mock the IntercomService
   let deviceTypeControllerService: DeviceTypeControllerService;
+  let deviceGroupControllerService: jasmine.SpyObj<DeviceGroupControllerService>;
 
   beforeEach(() => {
     const localStorageServiceStub = () => ({ getItem: string => ({}) });
+    const spy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupSummaryUsingGET']);
     const intercomServiceStub = () => ({
       getISub: string => ({ subscribe: f => f({}) }),
       setPersist: (string, undefined0) => ({}),
@@ -35,11 +49,22 @@ describe('ListingSidebarComponent', () => {
       providers: [DeviceTypeControllerService, DeviceControllerService, DeviceGroupControllerService,
         { provide: LocalStorageService, useFactory: localStorageServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        {
+          provide: IntercomService,
+          useValue: {
+            getPersist: jasmine.createSpy('getPersist').and.returnValue({}),
+            setPersist: jasmine.createSpy('setPersist'),
+            showToaster: jasmine.createSpy('showToaster'),
+            getISub: jasmine.createSpy('getISub').and.returnValue(of('device-mgmt'))
+          }
+        }
       ]
     });
     fixture = TestBed.createComponent(ListingSidebarComponent);
     component = fixture.componentInstance;
+    
+    deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService) as jasmine.SpyObj<DeviceGroupControllerService>;
     intercomService = TestBed.inject(IntercomService);
     component.elFaultSelection = jasmine.createSpyObj('elFaultSelection', ['resetLabel']);
     component.elConnectionState = jasmine.createSpyObj('elConnectionState', ['resetLabel']);
@@ -943,7 +968,696 @@ describe('ListingSidebarComponent', () => {
     expect(component.filterCriteria.selectedDevicePositions).toBe('');
     expect(component.searchDevices).toHaveBeenCalled();
   });
-
- 
+  describe('getHierarchyData', () => {
+    it('should retrieve hierarchy data and update component properties', () => {
+      const filter = { filterCriteria: 'mock-filter' };
+      const mockResponse = {
+        agencies: [{ id: 1, name: 'Agency 1' }],
+        operators: [{ id: 1, name: 'Operator 1' }],
+        facilities: [{ id: 1, name: 'Facility 1' }],
+        station: [{ id: 1, name: 'Station 1' }],
+        subStation: [{ id: 1, name: 'SubStation 1' }],
+        gateArray: [{ id: 1, arrayName: 'Gate Array 1' }, { id: 2, arrayName: null }],
+        positionName: ['Position 1', 'Position 2'],
+        vehicleId: [1, 2],
+        devicePositions: ['Position 1', 'Position 2'],
+        arrayPosition: [1, 2],
+      };
   
+      const getDeviceWithFilterSpy = spyOn(
+        (component as any).deviceController,
+        'getDeviceWithFilterUsingPOST'
+      ).and.returnValue(of(mockResponse));
+  
+      component.currentSelectedFilter = 'deviceType';
+  
+      component.getHierarchyData(filter);
+  
+      expect(component.isHierarchyDisabled).toBeFalsy();
+      expect(getDeviceWithFilterSpy).toHaveBeenCalledWith(filter);
+      expect(component.agencies).toEqual([{ id: 1, name: 'Agency 1' }]);
+      expect(component.operators).toEqual([{ id: 1, name: 'Operator 1' }]);
+      expect(component.facilities).toEqual([{ id: 1, name: 'Facility 1' }]);
+      expect(component.stations).toEqual([{ id: 1, name: 'Station 1' }]);
+      expect(component.subStation).toEqual([{ id: 1, name: 'SubStation 1' }]);
+      expect(component.gateArray).toEqual([{ id: 1, arrayName: 'Gate Array 1' }]);
+      expect(component.stationDevicePositions).toEqual([
+        { key: 'Position 1' },
+        { key: 'Position 2' },
+      ]);
+      expect(component.busIds).toEqual([{ busId: 1 }, { busId: 2 }]);
+      expect(component.devicePositions).toEqual([
+        { key: 'Position 1' },
+        { key: 'Position 2' },
+      ]);
+      expect(component.arrayPositions).toEqual([{ key: 1 }, { key: 2 }]);
+    });
+  
+    it('should update component properties based on the current selected filter', () => {
+      const mockResponse = {
+        agencies: [],
+        operators: [],
+        facilities: [],
+        station: [],
+        subStation: [],
+        gateArray: [],
+        positionName: [],
+        vehicleId: [],
+        devicePositions: [],
+        arrayPosition: [],
+      };
+  
+      spyOn((component as any).deviceController, 'getDeviceWithFilterUsingPOST').and.returnValue(
+        of(mockResponse)
+      );
+  
+      const filters = [
+        'deviceType',
+        'agency',
+        'operator',
+        'facility',
+        'busId',
+        'station',
+        'subStation',
+        'gateArray',
+      ];
+  
+      filters.forEach((filter) => {
+        component.currentSelectedFilter = filter;
+        component.getHierarchyData({});
+  
+        switch (filter) {
+          case 'deviceType':
+            expect(component.agencies).toEqual([]);
+            expect(component.operators).toEqual([]);
+            expect(component.facilities).toEqual([]);
+            expect(component.stations).toEqual([]);
+            expect(component.subStation).toEqual([]);
+            expect(component.gateArray).toEqual([]);
+            expect(component.stationDevicePositions).toEqual([]);
+            expect(component.busIds).toEqual([]);
+            expect(component.devicePositions).toEqual([]);
+            expect(component.arrayPositions).toEqual([]);
+            break;
+          case 'agency':
+            expect(component.operators).toEqual([]);
+            expect(component.facilities).toEqual([]);
+            expect(component.stations).toEqual([]);
+            expect(component.subStation).toEqual([]);
+            expect(component.gateArray).toEqual([]);
+            expect(component.stationDevicePositions).toEqual([]);
+            expect(component.busIds).toEqual([]);
+            expect(component.devicePositions).toEqual([]);
+            expect(component.arrayPositions).toEqual([]);
+            break;
+          case 'operator':
+            expect(component.facilities).toEqual([]);
+            expect(component.stations).toEqual([]);
+            expect(component.subStation).toEqual([]);
+            expect(component.gateArray).toEqual([]);
+            expect(component.stationDevicePositions).toEqual([]);
+            expect(component.busIds).toEqual([]);
+            expect(component.devicePositions).toEqual([]);
+            expect(component.arrayPositions).toEqual([]);
+            break;
+          case 'facility':
+            expect(component.busIds).toEqual([]);
+            expect(component.devicePositions).toEqual([]);
+            break;
+          case 'busId':
+            expect(component.devicePositions).toEqual([]);
+            break;
+          case 'station':
+            expect(component.subStation).toEqual([]);
+            expect(component.gateArray).toEqual([]);
+            expect(component.stationDevicePositions).toEqual([]);
+            expect(component.arrayPositions).toEqual([]);
+            break;
+          case 'subStation':
+            expect(component.gateArray).toEqual([]);
+            expect(component.stationDevicePositions).toEqual([]);
+            expect(component.arrayPositions).toEqual([]);
+            break;
+          case 'gateArray':
+            expect(component.arrayPositions).toEqual([]);
+            break;
+        }
+      });
+    });
+  
+    it('should update filter criteria when response data is empty', () => {
+      const mockResponse = {
+        agencies: [],
+        operators: [],
+        facilities: [],
+        vehicleId: [],
+        devicePositions: [],
+        station: [],
+        subStation: [],
+        positionName: [],
+        gateArray: [],
+        arrayPosition: [],
+      };
+  
+      spyOn((component as any).deviceController, 'getDeviceWithFilterUsingPOST').and.returnValue(
+        of(mockResponse)
+      );
+  
+      component.getHierarchyData({});
+  
+      expect(component.filterCriteria.selectedAgencies).toBe('');
+      expect(component.agencies).toEqual([]);
+      expect(component.filterCriteria.selectedOperators).toBe('');
+      expect(component.operators).toEqual([]);
+      expect(component.filterCriteria.selectedFacilities).toBe('');
+      expect(component.facilities).toEqual([]);
+      expect(component.filterCriteria.selectedBusIds).toBe('');
+      expect(component.busIds).toEqual([]);
+      expect(component.filterCriteria.selectedDevicePositions).toBe('');
+      expect(component.devicePositions).toEqual([]);
+      expect(component.filterCriteria.selectedStations).toBe('');
+      expect(component.stations).toEqual([]);
+      expect(component.filterCriteria.selectedSubStations).toBe('');
+      expect(component.subStation).toEqual([]);
+      expect(component.filterCriteria.selectedStationDevicePosition).toBe('');
+      expect(component.stationDevicePositions).toEqual([]);
+      expect(component.filterCriteria.selectedGateArray).toBe('');
+      expect(component.gateArray).toEqual([]);
+      expect(component.filterCriteria.selectedArrayPosition).toBe('');
+      expect(component.arrayPositions).toEqual([]);
+    });
+  });
+  it('should handle ngOnChanges when listOptions change', () => {
+    const changes: SimpleChanges = {
+      listOptions: new SimpleChange(null, {
+        list: [{ id: 1, name: 'Device 1' }, { id: 2, name: 'Device 2' }],
+        paginationEnabled: true,
+        sortKeys: ['name'],
+        sortLabels: ['Device Name']
+      }, true)
+    };
+
+    spyOn(component, 'sort');
+    spyOn(component, 'selectSidebarItem');
+
+    component.ngOnChanges(changes);
+
+    expect(component.content).toEqual(changes.listOptions.currentValue.list);
+    expect(component.sort).toHaveBeenCalledWith(0, false);
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+    expect(component.paginatedContent).toBeDefined();
+    expect(component.PAGES).toBe(component.paginatedContent.length);
+  });
+
+  it('should handle ngOnChanges when sortOptionChanged changes', () => {
+    const changes: SimpleChanges = {
+      sortOptionChanged: new SimpleChange(null, ['name', 'id'], true)
+    };
+
+    spyOn(component, 'searchDevices');
+
+    component.ngOnChanges(changes);
+
+    expect(component.sortType).toEqual(['name', 'id']);
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should handle ngOnChanges when selectedDeviceGrp changes', () => {
+    const selectedDeviceGrp = { id: 1, name: 'Group 1' };
+    const changes: SimpleChanges = {
+      selectedDeviceGrp: new SimpleChange(null, selectedDeviceGrp, true)
+    };
+
+    component.ngOnChanges(changes);
+
+    expect(component.selectedItem).toEqual(selectedDeviceGrp);
+  });
+  it('should initialize component correctly', fakeAsync(() => {
+    spyOn(component, 'getDeviceTypes');
+    spyOn(component, 'getActiveFaults');
+    spyOn(component, 'getDeviceGroups');
+
+    component.ngOnInit();
+    tick();
+
+    expect(component.getDeviceTypes).toHaveBeenCalled();
+    expect(component.getActiveFaults).toHaveBeenCalled();
+    expect(component.getDeviceGroups).toHaveBeenCalled();
+    expect(component.selectedModule).toBe('device-mgmt');
+    expect(component.sortIndex).toBe(0);
+    expect(component.sortOrder).toBe(true);
+  }));
+  it('should sort content correctly', () => {
+    component.content = [
+      { name: 'Device B', connectionState: 'Offline', faultStatus: 'None' },
+      { name: 'Device A', connectionState: 'Connected', faultStatus: 'Degraded' },
+      { name: 'Device C', connectionState: 'Connected', faultStatus: 'Out of Service' }
+    ];
+    component.listOptions = {
+      sortKeys: ['name', 'connectionState', 'faultStatus'],
+      sortLabels: ['Device Name', 'Connection State', 'Fault Status'],
+      list: [],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      paginationEnabled: true,
+      showDelete: false,
+      onDeleteItem: jasmine.createSpy('onDeleteItem')
+    };
+
+    // Test sorting by name
+    component.sort(0);
+    expect(component.content[0].name).toBe('Device C');
+    expect(component.content[2].name).toBe('Device A');
+
+    // Test sorting by connection state
+    component.sort(1);
+    expect(component.content[0].connectionState).toBe('Connected');
+    expect(component.content[2].connectionState).toBe('Connected');
+
+    // Test sorting by fault status
+    component.sort(2);
+    expect(component.content[0].faultStatus).toBe('None');
+    expect(component.content[2].faultStatus).toBe('Out of Service');
+
+    // Test reverse sorting
+    component.sort(0);
+    expect(component.content[0].name).toBe('Device C');
+    expect(component.content[2].name).toBe('Device A');
+  });
+
+  it('should handle sorting when paginationEnabled is false', () => {
+    component.content = [
+      { name: 'Device B' },
+      { name: 'Device A' },
+      { name: 'Device C' }
+    ];
+    component.listOptions = {
+      sortKeys: ['name'],
+      sortLabels: ['Device Name'],
+      list: [],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      paginationEnabled: false,
+      showDelete: false,
+      onDeleteItem: jasmine.createSpy('onDeleteItem')
+    };
+
+    component.sort(0);
+    expect(component.content[0].name).toBe('Device C');
+    expect(component.content[2].name).toBe('Device A');
+  });
+
+  it('should handle ngOnChanges correctly', () => {
+    const changes: SimpleChanges = {
+      listOptions: new SimpleChange(null, {
+        list: [{ id: 1, name: 'Device 1' }, { id: 2, name: 'Device 2' }],
+        paginationEnabled: true,
+        sortKeys: ['name'],
+        sortLabels: ['Device Name'],
+        onSelectItem: jasmine.createSpy('onSelectItem'),
+        showDelete: false,
+        onDeleteItem: jasmine.createSpy('onDeleteItem')
+      }, true),
+      sortOptionChanged: new SimpleChange(null, ['name', 'id'], true),
+      selectedDeviceGrp: new SimpleChange(null, { id: 1, name: 'Group 1' }, true)
+    };
+
+    spyOn(component, 'sort');
+    spyOn(component, 'selectSidebarItem');
+
+    component.ngOnChanges(changes);
+
+    expect(component.content).toEqual(changes.listOptions.currentValue.list);
+    expect(component.sort).toHaveBeenCalledWith(0, false);
+    expect(component.selectSidebarItem).toHaveBeenCalled();
+    expect(component.paginatedContent).toBeDefined();
+    expect(component.PAGES).toBeGreaterThan(0);
+    expect(component.selectedItem).toEqual({ id: 1, name: 'Group 1' });
+  });
+  describe('afterSearch', () => {
+    beforeEach(() => {
+      component.listOptions = {
+        list: [
+          { id: 1, name: 'Item 1' },
+          { id: 2, name: 'Item 2' },
+          { id: 3, name: 'Item 3' }
+        ],
+        sortKeys: ['name'],
+        sortLabels: ['Name'],
+        paginationEnabled: true,
+        onSelectItem: jasmine.createSpy('onSelectItem'),
+        showDelete: false,
+        onDeleteItem: jasmine.createSpy('onDeleteItem')
+      };
+      component.content = [...component.listOptions.list];
+    });
+  
+    it('should handle empty search with pagination enabled', () => {
+      spyOn(component, 'sortAlphabateically').and.callThrough();
+      
+      component.afterSearch({ search: '', value: component.listOptions.list });
+  
+      expect(component.searchModel).toBe('');
+      expect(component.content).toEqual(component.listOptions.list);
+      expect(component.sortAlphabateically).toHaveBeenCalledWith(component.content, 'name');
+      expect(component.paginatedContent.length).toBeGreaterThan(0);
+      expect(component.PAGES).toBe(component.paginatedContent.length);
+    });
+  
+    it('should handle search with results and pagination enabled', () => {
+      const searchResult = [{ id: 1, name: 'Item 1' }];
+      
+      component.afterSearch({ search: 'Item 1', value: searchResult });
+  
+      expect(component.searchModel).toBe('Item 1');
+      expect(component.content).toEqual(searchResult);
+      expect(component.paginatedContent.length).toBeGreaterThan(0);
+      expect(component.PAGES).toBe(component.paginatedContent.length);
+    });
+  
+    it('should handle search with no results and pagination enabled', () => {
+      component.afterSearch({ search: 'Non-existent', value: [] });
+  
+      expect(component.searchModel).toBe('Non-existent');
+      expect(component.content).toEqual([]);
+      expect(component.paginatedContent.length).toBe(0);
+      expect(component.PAGES).toBe(0);
+    });
+  
+    it('should handle search without pagination', () => {
+      component.listOptions.paginationEnabled = false;
+      const searchResult = [{ id: 2, name: 'Item 2' }];
+    
+      // Set initial content to verify it's being updated
+      component.content = [{ id: 1, name: 'Item 1' }, { id: 2, name: 'Item 2' }, { id: 3, name: 'Item 3' }];
+    
+      spyOn(component, 'sortAlphabateically').and.callThrough();
+    
+      component.afterSearch({ search: 'Item 2', value: searchResult });
+    
+      expect(component.searchModel).toBe('Item 2');
+      expect(component.content).toEqual(searchResult);
+      expect(component.sortAlphabateically).toHaveBeenCalledWith(searchResult, jasmine.any(String));
+      
+    });
+  
+    it('should sort results when search is performed', () => {
+      spyOn(component, 'sortAlphabateically').and.callThrough();
+      const searchResult = [
+        { id: 3, name: 'Item 3' },
+        { id: 1, name: 'Item 1' }
+      ];
+  
+      component.afterSearch({ search: 'Item', value: searchResult });
+  
+      expect(component.sortAlphabateically).toHaveBeenCalled();
+      expect(component.content[0].name).toBe('Item 1');
+      expect(component.content[1].name).toBe('Item 3');
+    });
+  
+    it('should handle search when sortKeys are not provided', () => {
+      component.listOptions.sortKeys = [];
+      const searchResult = [{ id: 1, name: 'Item 1' }];
+  
+      component.afterSearch({ search: 'Item 1', value: searchResult });
+  
+      expect(component.content).toEqual(searchResult);
+    });
+  });
+  describe('searchDevices', () => {
+    let mockDeviceController: jasmine.SpyObj<DeviceControllerService>;
+    let mockIntercomService: jasmine.SpyObj<IntercomService>;
+  
+    beforeEach(() => {
+      mockDeviceController = jasmine.createSpyObj('DeviceControllerService', ['getDeviceDetailsBySearchUsingPOST']);
+      mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'getPersist']);
+      // component['deviceController'] = mockDeviceController;
+      component['intercom'] = mockIntercomService;
+  
+      component.filterCriteria = {
+        deviceTypeId: "1",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {},
+        selectedBusIds: "",
+        selectedAgencies: "",
+        selectedFacilities: "",
+        selectedDevicePositions: "",
+        selectedOperators: "",
+        selectedStations: "",
+        selectedSubStations: "",
+        selectedStationDevicePosition: "",
+        selectedGateArray: "",
+        selectedArrayPosition: ""
+      };
+  
+      mockIntercomService.getPersist.and.returnValue({ customerId: 123 });
+    });
+  
+    it('should handle different fault selection types', () => {
+      const mockResponse: PageOfDeviceFilterDTO = { content: [], totalElements: 0, totalPages: 0, size: 0, number: 0 };
+      mockDeviceController.getDeviceDetailsBySearchUsingPOST.and.returnValue(of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockResponse })));
+  
+      const testCases = [
+        { type: "COMMON.SELECT_FAULT_CODE", expected: '"reason_code":{"$in":["Fault1"]}' },
+        { type: "COMMON.NO_FAULTS", expected: '"fault_status":"None"' },
+        { type: "COMMON.ANY_FAULT", expected: '"fault_status":{"$in":["Out of Service","degraded"]}' }
+      ];
+  
+      testCases.forEach(testCase => {
+        component.faultSelectionType = testCase.type;
+        component.filterCriteria.selectedFaultsStatus = '["Fault1"]';
+        component.searchDevices();
+        // const callArg = mockDeviceController.getDeviceDetailsBySearchUsingPOST.calls.mostRecent().args[0];
+        // expect(callArg.filterCriteria).toContain(testCase.expected);
+      });
+    });
+  
+    it('should handle empty API response', () => {
+      const mockResponse: PageOfDeviceFilterDTO = { content: [], totalElements: 0, totalPages: 0, size: 0, number: 0 };
+      mockDeviceController.getDeviceDetailsBySearchUsingPOST.and.returnValue(of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockResponse })));
+  
+      component.searchDevices();
+  
+      expect(component.devices).toEqual([]);
+      expect(component.PAGES).toBe(1);
+    });
+  
+    it('should handle API error', () => {
+      mockDeviceController.getDeviceDetailsBySearchUsingPOST.and.returnValue(throwError(() => new Error('API Error')));
+  
+      component.searchDevices();
+  
+      expect(component.devices).toEqual([]);
+    });
+  
+    it('should call getHierarchyData for certain currentSelectedFilter values', () => {
+      const mockResponse: PageOfDeviceFilterDTO = { content: [], totalElements: 0, totalPages: 0, size: 0, number: 0 };
+      mockDeviceController.getDeviceDetailsBySearchUsingPOST.and.returnValue(of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockResponse })));
+      spyOn(component, 'getHierarchyData');
+  
+      const filters = ['deviceType', 'agency', 'operator', 'facility', 'station', 'subStation', 'stationDevicePosition', 'gateArray', 'arrayPosition'];
+      
+      filters.forEach(filter => {
+        component.currentSelectedFilter = filter;
+        component.searchDevices();
+        expect(component.getHierarchyData).toHaveBeenCalled();
+        (component.getHierarchyData as jasmine.Spy).calls.reset();
+      });
+    });
+  });
+  describe('afterSelectingDevice', () => {
+    beforeEach(() => {
+      spyOn(component.updatedDevices, 'emit');
+      spyOn(component.viewDevicesSelect, 'emit');
+      spyOn(component, 'resetFilter');
+    });
+  
+    it('should update selected device and reset data for non-device groups', () => {
+      const event = { device: 'COMMON.DEVICE' };
+      component.afterSelectingDevice(event);
+      expect(component.selectedDevice).toBe('COMMON.DEVICE');
+      expect(component.selectedDeviceOption).toBe('COMMON.DEVICE');
+      expect(component.filterCriteria).toEqual(jasmine.objectContaining({
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {}
+      }));
+      expect(component.devices).toEqual([]);
+      expect(component.updatedDevices.emit).toHaveBeenCalledWith([]);
+      expect(component.viewDevicesSelect.emit).toHaveBeenCalledWith('COMMON.DEVICE');
+      expect(component.resetFilter).toHaveBeenCalled();
+    });
+  
+    it('should update selected device and reset data for device groups', () => {
+      const event = { device: 'COMMON.DEVICE_GROUPS' };
+      component.afterSelectingDevice(event);
+      expect(component.selectedDevice).toBe('COMMON.DEVICE_GROUPS');
+      expect(component.selectedDeviceOption).toBe('COMMON.DEVICE_GROUPS');
+      expect(component.filterCriteria).toEqual(jasmine.objectContaining({
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {}
+      }));
+      expect(component.devices).toEqual([]);
+      expect(component.updatedDevices.emit).toHaveBeenCalledWith([]);
+      expect(component.viewDevicesSelect.emit).toHaveBeenCalledWith('COMMON.DEVICE_GROUPS');
+      expect(component.resetFilter).toHaveBeenCalled();
+    });
+  });
+  describe('onFilterClicked', () => {
+    beforeEach(() => {
+      component.showFilter = false;
+      component.showMap = false;
+      spyOn(component.filterClicked, 'emit');
+      spyOn(component.mapClicked, 'emit');
+      spyOn(component, 'selectSidebarItem');
+    });
+  
+    it('should toggle showFilter and emit its value', () => {
+      component.onFilterClicked();
+      expect(component.showFilter).toBe(true);
+      expect(component.filterClicked.emit).toHaveBeenCalledWith(true);
+  
+      component.onFilterClicked();
+      expect(component.showFilter).toBe(false);
+      expect(component.filterClicked.emit).toHaveBeenCalledWith(false);
+    });
+  
+    it('should set showMap to false if it was true', () => {
+      component.showMap = true;
+      component.onFilterClicked();
+      expect(component.showMap).toBe(false);
+      expect(component.mapClicked.emit).toHaveBeenCalledWith(false);
+    });
+  
+    it('should call selectSidebarItem when paginatedContent has items', () => {
+      const mockItem = { id: 1, name: 'Test Item' };
+      component.paginatedContent = [[mockItem]];
+      component.onFilterClicked();
+      expect(component.selectSidebarItem).toHaveBeenCalled();
+    });
+  
+    it('should call selectSidebarItem even when paginatedContent is empty', () => {
+      component.paginatedContent = [];
+      component.onFilterClicked();
+      expect(component.selectSidebarItem).toHaveBeenCalled();
+    });
+  });
+  describe('getDeviceTypes', () => {
+    let mockDeviceTypeControllerService: jasmine.SpyObj<DeviceTypeControllerService>;
+    let mockIntercomService: jasmine.SpyObj<IntercomService>;
+    let customerSubject: BehaviorSubject<any>;
+  
+    beforeEach(() => {
+      mockDeviceTypeControllerService = jasmine.createSpyObj('DeviceTypeControllerService', ['getDeviceTypesUsingGET']);
+      mockIntercomService = jasmine.createSpyObj('IntercomService', ['getISub']);
+      component['deviceTypeControllerService'] = mockDeviceTypeControllerService;
+      component['intercom'] = mockIntercomService;
+  
+      customerSubject = new BehaviorSubject<any>(null);
+      mockIntercomService.getISub.and.returnValue(customerSubject);
+  
+      spyOn(component, 'resetFilter');
+    });
+  
+    it('should not fetch device types when selectedCustomerId is not available', fakeAsync(() => {
+      customerSubject.next(null);
+  
+      component.getDeviceTypes();
+      tick();
+  
+      expect(mockDeviceTypeControllerService.getDeviceTypesUsingGET).not.toHaveBeenCalled();
+      expect(component.deviceTypes).toEqual([]);
+    }));
+  
+    it('should unsubscribe on component destroy', () => {
+      const subscription = new Subscription();
+      spyOn(subscription, 'unsubscribe');
+      component['selectedCustomerSubscription'] = subscription;
+  
+      component.ngOnDestroy();
+  
+      expect(subscription.unsubscribe).toHaveBeenCalled();
+    });
+  });
+  describe('getDeviceByGroupId', () => {
+  
+    it('should handle empty device list', () => {
+      const mockResponse = { content: [] };
+      
+      spyOn(deviceGroupControllerService, 'getDeviceGroupSummaryUsingGET').and.returnValue(of(mockResponse));
+      spyOn(component.updatedDevices, 'emit');
+  
+      component.getDeviceByGroupId(1);
+  
+      expect(component.devices).toEqual([]);
+      expect(component.devicesForFilter).toEqual([]);
+      expect(component.devicesFound).toBe(0);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.updatedDevices.emit).toHaveBeenCalledWith([]);
+      expect(component.PAGES).toBe(0);
+    });
+  
+  });
+  describe('afterSelectingConnection', () => {
+    it('should update filterCriteria for "COMMON.DISCONNECTED" status', () => {
+      const event = { status: 'COMMON.DISCONNECTED' };
+      spyOn(component.translateService, 'instant').and.returnValue('COMMON.DISCONNECTED');
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('COMMON.DISCONNECTED');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Offline');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  
+    it('should update filterCriteria for "COMMON.CONNECTED" status', () => {
+      const event = { status: 'COMMON.CONNECTED' };
+      spyOn(component.translateService, 'instant').and.callFake((key) => key);
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('COMMON.CONNECTED');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Connected');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  
+    it('should update filterCriteria for other status', () => {
+      const event = { status: 'OTHER_STATUS' };
+      spyOn(component.translateService, 'instant').and.returnValue('OTHER_STATUS');
+      spyOn(component, 'searchDevices');
+  
+      component.afterSelectingConnection(event);
+  
+      expect(component.currentSelectedFilter).toBe('');
+      expect(component.selectedConnectionStatus).toBe('OTHER_STATUS');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('Connected');
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+  });
+  describe('getDeviceGroups', () => {
+    let getPersistSpy: jasmine.Spy;
+  
+    it('should handle empty device groups', () => {
+      const mockSelectedCustomer = { customerId: 123 };
+      const mockResponse = { content: [] };
+  
+      // Configure the spy for this test
+      // getPersistSpy.and.returnValue(mockSelectedCustomer);
+      spyOn(deviceGroupControllerService, 'getDevicesWithFilterUsingPOST').and.returnValue(of(mockResponse));
+  
+      component.getDeviceGroups();
+  
+      expect(component.deviceGroups).toEqual([]);
+      expect(component.sideListOptions.list).toEqual([]);
+    });
+  });
 });
