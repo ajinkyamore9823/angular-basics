@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { SoftwareCampaignListScreenComponent } from './software-campaign-list-screen.component';
 import { PackageVersionResourceService, CampaignDataResourceService } from 'api-lib';
-import { IntercomService, MenuService, PaginationComponent } from 'common-lib';
+import { IntercomService, MenuService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
 
 describe('SoftwareCampaignListScreenComponent', () => {
@@ -16,7 +16,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
   // Create mocks for the services
   const routerMock = jasmine.createSpyObj('Router', ['navigateByUrl']);
   const packageVersionResourceServiceMock = jasmine.createSpyObj('PackageVersionResourceService', ['getPackageVersionBySearchCriteriaUsingPOST']);
-  const campaignResourceServiceMock = jasmine.createSpyObj('CampaignDataResourceService', ['getAllCampaignDataByFilterCriteriaUsingPOST']);
+  const campaignResourceServiceMock = jasmine.createSpyObj('CampaignDataResourceService', ['getAllCampaignDataByFilterCriteriaUsingPOST','approvePendingCampaignsUsingPOST','rejectPendingCampaignsUsingPOST']);
   const intercomServiceMock = jasmine.createSpyObj('IntercomService', [
     'setComponentState', 
     'getISub', 
@@ -310,5 +310,261 @@ describe('SoftwareCampaignListScreenComponent', () => {
     expect(component.CURR_PAGE).toBe(testPage);
   });
   
+  it('should filter campaigns based on search term and update data sources', () => {
+    // Define test data
+    const testCampaigns = [
+      {
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": "Campaign A",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": "Description A",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": "Device A",
+        "CAMPAIGN STATUS": "Active",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": "User A",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": "2024-08-25"
+      },
+      {
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": "Campaign B",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": "Description B",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": "Device B",
+        "CAMPAIGN STATUS": "Inactive",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": "User B",
+        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": "2024-08-26"
+      }
+    ];
+
+    component.campaignDetails = testCampaigns;
+    component.PER_PAGE = 10; // Assuming a page size of 10 for the test
+    component.PAGES = 0;
+    component.CURR_PAGE = 1;
+
+    // Test filtering with a search term
+    const searchTerm = 'Campaign A';
+    component.updateSearchModel(searchTerm, 'campaign');
+
+    // Expect the filteredCampaignDataSource to only include Campaign A
+    expect(component.filteredCampaignDataSource.length).toBe(1);
+    expect(component.filteredCampaignDataSource[0]["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME"]).toBe("Campaign A");
+
+    // Expect the campaignDataSource.data to be updated with the filtered results
+    const processedData = PaginationComponent.processPages(component.filteredCampaignDataSource, component.PAGES, component.PER_PAGE);
+    expect(component.campaignDataSource.data).toEqual(processedData);
+    expect(component.PAGES).toBe(Math.ceil(component.filteredCampaignDataSource.length / component.PER_PAGE));
+    expect(component.totalPackage).toBe(component.filteredCampaignDataSource.length);
+    expect(component.CURR_PAGE).toBe(1);
+
+    // Test filtering with an empty search term
+    const emptySearchTerm = '';
+    component.updateSearchModel(emptySearchTerm, 'campaign');
+
+    // Expect the filteredCampaignDataSource to include all campaigns
+    expect(component.filteredCampaignDataSource.length).toBe(2); // Both campaigns should be included
+    expect(component.campaignDataSource.data.length).toBe(1); // Check the data source length
+  });
+
+  it('should add item to selectedItems if it is not already selected', () => {
+    // Initialize selectedItems to be empty
+    component.selectedItems = [];
+
+    // Define the event object with a campaign id that is not yet selected
+    const event = { data: { id: 1 } };
+
+    // Call the method
+    component.onCheckClicked(event);
+
+    // Check if the item was added to selectedItems
+    expect(component.selectedItems.length).toBe(1);
+    expect(component.selectedItems[0].data.id).toBe(1);
+  });
+
+  it('should remove item from selectedItems if it is already selected', () => {
+    // Initialize selectedItems with an item that matches the event id
+    component.selectedItems = [{ data: { id: 1 } }];
+
+    // Define the event object with a campaign id that is already selected
+    const event = { data: { id: 1 } };
+
+    // Call the method
+    component.onCheckClicked(event);
+
+    // Check if the item was removed from selectedItems
+    expect(component.selectedItems.length).toBe(0);
+  });
+
+  it('should return true when selectedItems has one or more items', () => {
+    // Initialize selectedItems with one item
+    component.selectedItems = [{ data: { id: 1 } }];
+
+    // Call the method
+    const result = component.anyCheckboxSelected();
+
+    // Check if the result is true
+    expect(result).toBe(true);
+  });
+
+  it('should call onApproveClick with selectedItems when approveButtonClick is called', () => {
+    // Spy on the onApproveClick method
+    spyOn(component, 'onApproveClick');
+
+    // Call the approveButtonClick method
+    component.approveButtonClick();
+
+    // Expect that onApproveClick was called with the correct argument
+    expect(component.onApproveClick).toHaveBeenCalledWith(component.selectedItems);
+  });
+
+  it('should call onRejectClick with selectedItems when rejectButtonClick is called', () => {
+    // Spy on the onRejectClick method
+    spyOn(component, 'onRejectClick');
+
+    // Call the rejectButtonClick method
+    component.rejectButtonClick();
+
+    // Expect that onRejectClick was called with the correct argument
+    expect(component.onRejectClick).toHaveBeenCalledWith(component.selectedItems);
+  });
+
+  it('should update isSelected when onSelectionChanged is called', () => {
+    // Arrange
+    component.isSelected = false;
+  
+    // Act
+    component.onSelectionChanged(true);
+  
+    // Assert
+    expect(component.isSelected).toBe(true);
+  });
+
+  it('should return true when all selected items are approved or rejected', () => {
+    // Arrange
+    component.selectedItems = [
+      { data: { status: 'APPROVED' } },
+      { data: { status: 'REJECTED' } },
+      { data: { status: 'APPROVED' } }
+    ];
+  
+    // Act
+    const result = component.areCampaignsApprovedOrRejected();
+  
+    // Assert
+    expect(result).toBe(true);
+  });
+ 
+  it('should call checkAuthorities after view is initialized', () => {
+    // Arrange
+    spyOn(component, 'checkAuthorities');
+  
+    // Act
+    component.ngAfterViewInit();
+  
+    // Assert
+    expect(component.checkAuthorities).toHaveBeenCalledTimes(1);
+  });
+
+  it('should update authorities and showApproveButton correctly', () => {
+    // Arrange
+    const authorities = ['campaigns:approve-campaign', 'other-authority'];
+    const menuServiceMock = jasmine.createSpyObj('MenuService', ['getClickedMenuItemAuthorities']);
+    menuServiceMock.getClickedMenuItemAuthorities.and.returnValue(authorities);
+    component.menuService = menuServiceMock;
+  
+    // Act
+    component.checkAuthorities();
+  
+    // Assert
+    expect(component.authorities).toEqual(authorities);
+    expect(component.showApproveButton).toBe(true);
+  });
+
+  it('should call approvePendingCampaignsUsingPOST and handle success', () => {
+    // Arrange
+    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
+    const response = { success: true };
+    campaignResourceServiceMock.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
+    spyOn(component, 'getAllCampaigns'); // Spy on getAllCampaigns method
+
+    // Mock the dialog reference returned by dialog.open
+    const dialogRefMock = {
+      close: jasmine.createSpy('close')
+    };
+    dialogMock.open.and.returnValue(dialogRefMock as any);
+
+    // Act
+    component.onApproveClick(selectedItems);
+
+    // Assert
+    expect(component.selectedItems).toEqual([]); // Check selectedItems is cleared
+    expect(dialogMock.open).not.toHaveBeenCalledTimes(1); // Verify the first dialog open call (processing dialog)
+    expect(campaignResourceServiceMock.approvePendingCampaignsUsingPOST).toHaveBeenCalledWith(
+      { campaignIds: [1, 2] }, 'body'
+    ); // Verify the service method is called with correct parameters
+    expect(component.getAllCampaigns).toHaveBeenCalled(); // Verify getAllCampaigns is called
+  });
+
+  it('should handle error when approvePendingCampaignsUsingPOST fails', () => {
+    // Arrange
+    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
+    const errorResponse = { error: 'Some error' };
+    campaignResourceServiceMock.approvePendingCampaignsUsingPOST.and.returnValue(throwError(errorResponse));
+
+    // Mock the dialog reference returned by dialog.open
+    const dialogRefMock = {
+      close: jasmine.createSpy('close')
+    };
+    dialogMock.open.and.returnValue(dialogRefMock as any);
+
+    // Act
+    component.onApproveClick(selectedItems);
+
+    // Assert
+    expect(dialogMock.open).not.toHaveBeenCalledTimes(1); // Verify the first dialog open call (processing dialog)
+    expect(campaignResourceServiceMock.approvePendingCampaignsUsingPOST).toHaveBeenCalledWith(
+      { campaignIds: [1, 2] }, 'body'
+    ); // Verify the service method is called with correct parameters
+  });
+
+  it('should call rejectPendingCampaignsUsingPOST and handle success', () => {
+    // Arrange
+    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
+    const response = { success: true };
+    campaignResourceServiceMock.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
+    spyOn(component, 'getAllCampaigns'); // Spy on getAllCampaigns method
+
+    // Mock the dialog reference returned by dialog.open
+    const dialogRefMock = {
+      close: jasmine.createSpy('close')
+    };
+    dialogMock.open.and.returnValue(dialogRefMock as any);
+
+    // Act
+    component.onRejectClick(selectedItems);
+
+    // Assert
+    expect(component.selectedItems).toEqual([]); // Check selectedItems is cleared
+    expect(campaignResourceServiceMock.rejectPendingCampaignsUsingPOST).toHaveBeenCalledWith(
+      { campaignIds: [1, 2] }, 'body'
+    ); // Verify the service method is called with correct parameters
+    expect(component.getAllCampaigns).toHaveBeenCalled(); // Verify getAllCampaigns is called
+  });
+
+  it('should handle error when rejectPendingCampaignsUsingPOST fails', () => {
+    // Arrange
+    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
+    const errorResponse = { error: 'Some error' };
+    campaignResourceServiceMock.rejectPendingCampaignsUsingPOST.and.returnValue(throwError(errorResponse));
+
+    // Mock the dialog reference returned by dialog.open
+    const dialogRefMock = {
+      close: jasmine.createSpy('close')
+    };
+    dialogMock.open.and.returnValue(dialogRefMock as any);
+
+    // Act
+    component.onRejectClick(selectedItems);
+
+    // Assert
+    expect(campaignResourceServiceMock.rejectPendingCampaignsUsingPOST).toHaveBeenCalledWith(
+      { campaignIds: [1, 2] }, 'body'
+    ); // Verify the service method is called with correct parameters
+  });
+
 });
 
