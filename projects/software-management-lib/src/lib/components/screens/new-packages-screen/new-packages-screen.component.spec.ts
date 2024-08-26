@@ -178,50 +178,50 @@ describe('NewPackagesScreenComponent', () => {
 
   //start
 
-  // it('should handle file upload correctly', () => {
-  //   const fileInput = document.createElement('input');
-  //   fileInput.type = 'file';
-  //   fileInput.id = 'file_input';
-  //   fileInput.hidden = true;
-  //   fileInput.accept = '.zip';
-  //   const file = new File(['content'], 'test.zip', { type: 'text/zip' });
-  //   component.isUploading=false;
+  it('should handle file upload correctly', () => {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'file_input';
+    fileInput.hidden = true;
+    fileInput.accept = '.zip';
+    const file = new File(['content'], 'test.zip', { type: 'text/zip' });
+    component.isUploading=false;
 
-  //   const dataTransfer = new DataTransfer();
-  //   dataTransfer.items.add(file);
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
 
-  //   Object.defineProperty(fileInput, 'files', {
-  //     value: dataTransfer.files,
-  //   });
+    Object.defineProperty(fileInput, 'files', {
+      value: dataTransfer.files,
+    });
 
-  //   spyOn(document, 'getElementById').and.returnValue(fileInput);
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
 
-  //   fileInput.dispatchEvent(new Event('change'));
-  //   document.body.appendChild(fileInput);
+    fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
 
-  //   component.onUploadClicked();
+    component.onUploadClicked();
 
-  //   const changeEvent = new Event('change');
-  //   Object.defineProperty(changeEvent, 'target', {
-  //     value: {
-  //       files: dataTransfer.files,
-  //       value: 'test.zip',
-  //     },
-  //   });
-  //   fileInput.dispatchEvent(changeEvent);
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.zip',
+      },
+    });
+    fileInput.dispatchEvent(changeEvent);
 
-  //   document.body.removeChild(fileInput);
-  // });
+    document.body.removeChild(fileInput);
+  });
 
-  // it('should call onFileDropped',()=>{
-  //   const file = new File(['test'], 'test.zip', { type: 'application/zip' });
-  //   const fileList = [file];
+  it('should call onFileDropped',()=>{
+    const file = new File(['test'], 'test.zip', { type: 'application/zip' });
+    const fileList = [file];
 
-  //   const fileParser:FileParserService = fixture.debugElement.injector.get(FileParserService);
-  //   spyOn(fileParser, 'parseFileData').and.callThrough();
+    const fileParser:FileParserService = fixture.debugElement.injector.get(FileParserService);
+    spyOn(fileParser, 'parseFileData').and.callThrough();
 
-  //   component.onFileDropped(fileList);
-  // })
+    component.onFileDropped(fileList);
+  })
 
   it('should call startUploadFlow',()=>{
     component.contentOptions.createBtn='Next';
@@ -239,37 +239,37 @@ describe('NewPackagesScreenComponent', () => {
     component.startUploadFlow()
   })
 
-  // it('should call startUploadFlow else part description',fakeAsync(()=>{
-  //   component.contentOptions.createBtn='';
-  //   component.uploadInfo.title='Jack Sparrow';
+  it('should call startUploadFlow else part description',fakeAsync(()=>{
+    component.contentOptions.createBtn='';
+    component.uploadInfo.title='Jack Sparrow';
 
-  //   component.uploadInfo.description = 'ab';
-  //   component.startUploadFlow();
+    component.uploadInfo.description = 'ab';
+    component.startUploadFlow();
 
-  //   component.uploadInfo.description = 'abcd';
-  //   component.uploadInfo.deviceType='';
-  //   component.startUploadFlow();
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='';
+    component.startUploadFlow();
 
-  //   component.uploadInfo.description = 'abcd';
-  //   component.uploadInfo.deviceType='smartphone';
-  //   component.uploadInfo.activationDate=null;
-  //   component.startUploadFlow();
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='smartphone';
+    component.uploadInfo.activationDate=null;
+    component.startUploadFlow();
 
-  //   component.uploadInfo.description = 'abcd';
-  //   component.uploadInfo.deviceType='smartphone';
-  //   component.uploadInfo.activationDate=new Date('2023-3-12');
-  //   const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
-  //   spyOn(dialogServ, 'open').and.callThrough();
-  //   component.startUploadFlow();
-  //   tick(4000);
-  // }));
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.deviceType='smartphone';
+    component.uploadInfo.activationDate=new Date('2023-3-12');
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+    component.startUploadFlow();
+    tick(4000);
+  }));
 
-  // it('should handle error in updatePackageVersion', () => {
-  //   const packageSrv:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
-  //   spyOn(packageSrv, 'updatePackageVersionUsingPUT').and.returnValue(throwError('error'));
+  it('should handle error in updatePackageVersion', () => {
+    const packageSrv:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageSrv, 'updatePackageVersionUsingPUT').and.returnValue(throwError('error'));
 
-  //   component.updatePackageVersion({});
-  // });
+    component.updatePackageVersion({});
+  });
 
   it('should call createPackageVersionUsingPOST with correct payload', () => {
     const uploadInfo = {
