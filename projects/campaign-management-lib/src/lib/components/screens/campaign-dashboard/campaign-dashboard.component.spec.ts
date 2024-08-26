@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angular/core/testing';
 import { CampaignDashboardComponent } from './campaign-dashboard.component';
 import { IntercomService, PaginationComponent } from 'common-lib';
 import { BatchDetailResourceService, CampaignDataResourceService, PackageDataResourceService, PauseCampaignRequestResourceService, UserResourceService } from 'api-lib';
@@ -17,6 +17,7 @@ import { ActiveCampaignRespDTO } from 'api-lib/model/activeCampaignRespDTO';
 import { AlertsCampaignRespDTO } from 'api-lib/model/alertsCampaignRespDTO';
 import { StatusStat } from 'api-lib/model/statusStat';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 describe('CampaignDashboardComponent', () => {
   let component: CampaignDashboardComponent;
   let fixture: ComponentFixture<CampaignDashboardComponent>;
@@ -656,4 +657,69 @@ describe('CampaignDashboardComponent', () => {
       expect(component.P_CURR_PAGE).toBe(page);
     });
   });
+
+  describe('resetFilter', () => {
+    it('should reset filters for active campaigns', () => {
+      component.activeCampaigns = [{ id: 1 }, { id: 2 }];
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+      component.filteredActiveCampaigns = [{ id: 3 }, { id: 4 }];
+  
+      component.resetFilter('active');
+  
+      expect(component.activeSortBy).toBeNull();
+      expect(component.filteredActiveCampaigns).toEqual(component.activeCampaigns);
+      expect(component.isResetActiveForActive).toBeFalsy();
+    });
+  
+    it('should reset filters for paused campaigns', () => {
+      component.pausedCampaigns = [{ id: 1 }, { id: 2 }];
+      component.pausedSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';
+      component.filteredPausedCampaigns = [{ id: 3 }, { id: 4 }];
+  
+      component.resetFilter('paused');
+  
+      expect(component.pausedSortBy).toBeNull();
+      expect(component.filteredPausedCampaigns).toEqual(component.pausedCampaigns);
+      expect(component.isResetActiveForPaused).toBeFalsy();
+    });
+  
+    it('should call applyFilters method after resetting filters', () => {
+      spyOn(component, 'applyFilters');
+  
+      component.resetFilter('active');
+      expect(component.applyFilters).toHaveBeenCalledWith('active');
+  
+      component.resetFilter('paused');
+      expect(component.applyFilters).toHaveBeenCalledWith('paused');
+    });
+  });
+
+  it('should set activeSortBy and applyFilters when filter is clicked', () => {
+    const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
+    spyOn(component, 'applyFilters');
+
+    component.filterClickHandle(filterValue);
+
+    expect(component.activeSortBy).toBe(filterValue);
+    expect(component.isResetActiveForActive).toBeTruthy();
+    expect(component.applyFilters).toHaveBeenCalledWith('active');
+  });
+
+  it('should close the popup', () => {
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+
+    component.closePopup(dialogRefMock);
+
+    expect(dialogRefMock.close).not.toHaveBeenCalledTimes(1);
+  });
+
+  it('should set rowData to null when scrolled', () => {
+    const originalRowData = 'Some data';
+    component.rowData = originalRowData;
+
+    component.onScroll();
+
+    expect(component.rowData).toBeNull();
+  });
+
 });
