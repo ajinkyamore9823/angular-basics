@@ -1,9 +1,9 @@
 <div class="setting-confirmation-popup-class">
 
 
-  <div class="confirmation-close-btn" (click)="onClose()">
+  <!-- <div class="confirmation-close-btn" (click)="onClose()">
     <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
-  </div>
+  </div> -->
 
 
   <div class="confirmation-popup-body">
@@ -25,7 +25,7 @@
   </div>
 
   <div class="confirmation-popup-footer">
-    <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</button>
-    <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{'ROLE_MANAGEMENT.UNIT_SCREEN.YES_CONTINUE'|translate}}</button>
+    <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL' | translate}}</button>
+    <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{data.confirmButtonText || 'COMMON.CONTINUE' | translate}}</button>
   </div>
 </div>

@@ -1,4 +1,5 @@
-<base-layout [pageTitle]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate " [breadcrumb]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' |translate">
+<base-layout [pageTitle]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate "
+  [breadcrumb]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' |translate">
   <div class="outermost-container">
     <div class="buttons-container">
 
@@ -11,9 +12,8 @@
         </div>
 
         <div class="">
-          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithOriginals()"
-            (click)="resetClick()">
-            {{'COMMON.RESET_BUTTON'|translate}}
+          <button class="kamp-secondary-button-with-border" (click)="restoreClick()">
+            {{'COMMON.RESTORE_BUTTON'|translate}}
           </button>
         </div>
 
@@ -24,7 +24,7 @@
         </div>
       </div>
 
-      <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
+      <tabs class="ml-8" [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
     </div>
 
     <div *ngIf="activeSlide === unitsTabEnum">
@@ -49,8 +49,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="distance"
-                        #distanceDropDown>
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
+                        formControlName="distance" #distanceDropDown>
 
                         <mat-option *ngIf="!distanceArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}
@@ -88,8 +88,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="volume"
-                        #volumeDropDown >
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
+                        formControlName="volume" #volumeDropDown>
 
                         <mat-option *ngIf="!volumeArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}
@@ -127,8 +127,8 @@
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl formControlName="temperature"
-                        #temperatureDropDown>
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
+                        formControlName="temperature" #temperatureDropDown>
 
                         <mat-option *ngIf="!temperatureArr.length" [disabled]="true">
                           {{'COMMON.NO_DATA_FOUND' | translate}}

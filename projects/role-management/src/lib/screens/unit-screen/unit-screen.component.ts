@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { IntercomService, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { SettingConfirmationPopupComponent } from '../../components/setting-confirmation-popup/setting-confirmation-popup.component';
 import { Location } from '@angular/common';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -135,8 +136,8 @@ export class UnitScreenComponent implements OnInit {
   }
 
   //manipulate response object as required for bind values to screen and bind data.
-  createUserUnitPref() {    
-    
+  createUserUnitPref() {
+
     //if there data for user -> manipulate user_prefs.
     if (this.apiResponse.user_prefs?.length) {
       this.originalUserUnitPref = {
@@ -144,7 +145,7 @@ export class UnitScreenComponent implements OnInit {
         volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME").unit,
         temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE").unit,
       };
-    this.unitForm.setValue(this.originalUserUnitPref);
+      this.unitForm.setValue(this.originalUserUnitPref);
 
     } else {
       //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
@@ -153,7 +154,7 @@ export class UnitScreenComponent implements OnInit {
         volume: this.volumeArr?.find(ele => ele.is_system_default === true).unit,
         temperature: this.temperatureArr?.find(ele => ele.is_system_default === true).unit,
       };
-    this.unitForm.setValue(this.originalUserUnitPref);
+      this.unitForm.setValue(this.originalUserUnitPref);
     }
 
   }
@@ -176,6 +177,30 @@ export class UnitScreenComponent implements OnInit {
     this.unitForm.setValue(this.originalUserUnitPref);
   }
 
+  //reset btn click - restore data with system defaults value.
+  restoreClick() {
+    const restoreConfirmPopup = this.dialog.open(SettingConfirmationPopupComponent, {
+      data: {
+        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_CONFIRM_MSG',
+        confirmButtonText: 'COMMON.CONFIRM'
+      }
+    });
+
+    restoreConfirmPopup.afterClosed().subscribe((d) => {
+      if (d.data === "success") {
+        let obj = {
+          distance: this.distanceArr?.find(ele => ele.is_system_default === true).unit,
+          volume: this.volumeArr?.find(ele => ele.is_system_default === true).unit,
+          temperature: this.temperatureArr?.find(ele => ele.is_system_default === true).unit,
+        };
+        this.unitForm.setValue(obj);
+        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+      }
+    });
+  }
+
   //submit btn click.
   submitClick() {
     //confirmation dialog open.
@@ -183,7 +208,8 @@ export class UnitScreenComponent implements OnInit {
       data: {
         title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
-        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+        confirmButtonText: 'COMMON.CONTINUE'
       }
     });
 
@@ -210,7 +236,8 @@ export class UnitScreenComponent implements OnInit {
       data: {
         title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
-        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+        confirmButtonText: 'COMMON.CONTINUE'
       }
     });
 
@@ -231,3 +258,7 @@ export class UnitScreenComponent implements OnInit {
     }
   }
 }
+function canDeactivate() {
+  throw new Error('Function not implemented.');
+}
+
