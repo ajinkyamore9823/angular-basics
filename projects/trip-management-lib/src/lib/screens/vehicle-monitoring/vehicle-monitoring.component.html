@@ -90,7 +90,7 @@
                   <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
                   <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands" (selectionChange)="afterSelectingVehicleBrand($event)"
                     panelClass="dropdown-with-search vehicle-brand-drop" #brandSelect multiple (closed)="onCloseVehicleBrand()">
-                    <mat-option *ngIf="!vehicleBrands?.length" [disabled]="true">
+                    <mat-option class="custom-checkbox" *ngIf="!vehicleBrands?.length" [disabled]="true">
                       {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                     <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
                       {{item}}
@@ -221,7 +221,7 @@
 
     <ng-container *ngIf="activeSlide == STATUS">
       <div>
-        <div class="py-3 vm-details-div">
+        <div class="vm-details-div">
           <div class="upper-container vm-details-inner">
             <div class="field-container">
               <div class="content-1 col-md-12">
@@ -551,7 +551,7 @@
     </ng-container>
 
     <ng-container *ngIf="activeSlide == TRIPS">
-      <div class="py-3 padding-r-50">
+      <div class="padding-r-50">
         <div class="upper-container col-md-12 vm-trip-data-container">
 
 
