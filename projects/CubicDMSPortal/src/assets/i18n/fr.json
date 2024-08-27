@@ -133,12 +133,11 @@
       "SELECT_TEMPERATURE": "Sélectionner la température",
       "CONFIRMATION_TITLE_MSG": "Changer de préférence d'unité",
       "CONFIRMATION_DESCRIPTION_MSG": "Êtes-vous sûr de vouloir changer l'unité ? Le changement sera reflété dans toute l'application.",
-      "CONFIRMATION_CONTINUE_MSG": "Voulez-vous continuer ?",
+      "CONFIRMATION_CONTINUE_MSG": "Êtes-vous sûr de vouloir continuer ?",
       "CHANGE_UPDATED": "Modifications mises à jour",
       "CANCEL_TITLE": "Annuler la session",
       "CANCEL_DESCRIPTION": "Êtes-vous sûr de vouloir annuler cette session ? L'annulation entraînera la perte de toutes les modifications non enregistrées.",
       "RESTORE_POPUP_TITLE": "Rétablir les valeurs par défaut",
-      "RESTORE_POPUP_CONFIRM_MSG": "Êtes-vous sûr de vouloir continuer ?",
       "RESTORE_POPUP_DESCRIPTION": "Rétablir les valeurs par défaut écrasera vos préférences actuelles et toute modification personnalisée sera perdue."
     },
     "DASHBOARD": {

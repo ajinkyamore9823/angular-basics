@@ -5,9 +5,8 @@ import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, Re
 import { TranslateModule } from '@ngx-translate/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { IntercomService, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
-import { SettingConfirmationPopupComponent } from '../../components/setting-confirmation-popup/setting-confirmation-popup.component';
 import { of } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
 import { UnitPreferencesResourceService } from 'api-lib';
@@ -428,15 +427,16 @@ describe('UnitScreenComponent', () => {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
       confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-      confirmButtonText: 'COMMON.CONTINUE'
-    };
+      confirmButtonText: 'COMMON.CONFIRM',
+      type:TOASTER_TYPES.CONFIRMATION
+  };
     spyOn(component, 'updateUserSettings');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.submitClick();
 
     expect(mockDialog.open).toHaveBeenCalledTimes(1);
-    expect(mockDialog.open).toHaveBeenCalledWith(SettingConfirmationPopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
     expect(component.updateUserSettings).toHaveBeenCalled()
   });
 
@@ -445,15 +445,16 @@ describe('UnitScreenComponent', () => {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
       confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-      confirmButtonText: 'COMMON.CONTINUE'
-    }
+      confirmButtonText: 'COMMON.CONFIRM',
+      type:TOASTER_TYPES.CONFIRMATION
+  }
     spyOn(component, 'manageRedirection');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.cancelClick();
 
     expect(mockDialog.open).toHaveBeenCalledTimes(1);
-    expect(mockDialog.open).toHaveBeenCalledWith(SettingConfirmationPopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
     expect(component.manageRedirection).toHaveBeenCalled()
   });
 
@@ -472,9 +473,10 @@ describe('UnitScreenComponent', () => {
     const mockDialogData = {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
-      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_CONFIRM_MSG',
-      confirmButtonText: 'COMMON.CONFIRM'
-    }
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONFIRM',
+      type:TOASTER_TYPES.CONFIRMATION
+  }
     component.distanceArr = distanceArr;
     component.volumeArr = volumeArr;
     component.temperatureArr = temperatureArr;
@@ -489,7 +491,7 @@ describe('UnitScreenComponent', () => {
     component.restoreClick();
 
     expect(mockDialog.open).toHaveBeenCalledTimes(1);
-    expect(mockDialog.open).toHaveBeenCalledWith(SettingConfirmationPopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
     expect(component.unitForm.setValue).toHaveBeenCalled();
     expect(intercomService1.showToaster).toHaveBeenCalled();
 

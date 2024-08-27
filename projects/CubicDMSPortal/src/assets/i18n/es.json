@@ -134,12 +134,11 @@
       "SELECT_TEMPERATURE": "Seleccione Temperatura",
       "CONFIRMATION_TITLE_MSG": "Cambiar Preferencia de Unidad",
       "CONFIRMATION_DESCRIPTION_MSG": "¿Está seguro de que desea cambiar la unidad? El cambio se reflejará en toda la aplicación.",
-      "CONFIRMATION_CONTINUE_MSG": "¿Desea continuar?",
+      "CONFIRMATION_CONTINUE_MSG": "¿Está seguro de que desea continuar?",
       "CHANGE_UPDATED": "Cambios actualizados",
       "CANCEL_TITLE": "Cancelar sesión",
       "CANCEL_DESCRIPTION": "¿Estás seguro de que deseas cancelar esta sesión? Al cancelar, es posible que se pierdan los cambios no guardados.",
       "RESTORE_POPUP_TITLE": "Restaurar Predeterminado",
-      "RESTORE_POPUP_CONFIRM_MSG": "¿Está seguro de que desea continuar?",
       "RESTORE_POPUP_DESCRIPTION": "Restaurar la configuración predeterminada sobrescribirá sus preferencias actuales y cualquier ajuste personalizado se perderá."
     },
     "DASHBOARD": {

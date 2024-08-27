@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { IntercomService, RouterEventsService, TOASTER_TYPES } from 'common-lib';
-import { SettingConfirmationPopupComponent } from '../../components/setting-confirmation-popup/setting-confirmation-popup.component';
+import { IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
 import { UnitPreferencesResourceService } from 'api-lib';
 
@@ -118,12 +117,13 @@ export class UnitScreenComponent implements OnInit {
 
   //reset btn click - restore data with system defaults value.
   restoreClick() {
-    const restoreConfirmPopup = this.dialog.open(SettingConfirmationPopupComponent, {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
         title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
-        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_CONFIRM_MSG',
-        confirmButtonText: 'COMMON.CONFIRM'
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+        confirmButtonText: 'COMMON.CONFIRM',
+        type:TOASTER_TYPES.CONFIRMATION
       }
     });
 
@@ -143,12 +143,13 @@ export class UnitScreenComponent implements OnInit {
   //submit btn click.
   submitClick() {
     //confirmation dialog open.
-    const confirmationPopup = this.dialog.open(SettingConfirmationPopupComponent, {
+    const confirmationPopup = this.dialog.open(PopupComponent, {
       data: {
         title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
         confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-        confirmButtonText: 'COMMON.CONTINUE'
+        confirmButtonText: 'COMMON.CONFIRM',
+        type:TOASTER_TYPES.CONFIRMATION
       }
     });
 
@@ -171,12 +172,13 @@ export class UnitScreenComponent implements OnInit {
 
   //on cancel click.
   cancelClick() {
-    const confirmationPopupForCancel = this.dialog.open(SettingConfirmationPopupComponent, {
+    const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
       data: {
         title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
         confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-        confirmButtonText: 'COMMON.CONTINUE'
+        confirmButtonText: 'COMMON.CONFIRM',
+        type:TOASTER_TYPES.CONFIRMATION
       }
     });
 
