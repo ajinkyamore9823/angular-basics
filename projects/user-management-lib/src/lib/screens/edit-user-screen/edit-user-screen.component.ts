@@ -33,6 +33,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   DOSENT_HAVE_PERMISSION = 'USER_MANAGEMENT.EDIT_USER.DOSENT_HAVE_PERMISSION';
   PLEASE_WAIT = 'USER_MANAGEMENT.EDIT_USER.PLEASE_WAIT';
   UPDATING_USER = 'USER_MANAGEMENT.EDIT_USER.UPDATING_USER';
+  FILL_REQUIRED = 'ROLE_MANAGEMENT.EDIT_ROLE.FILL_REQUIRED';
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -193,9 +194,10 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     const updated_update_success =  this.translateService.instant(this.UPDATE_SUCCESS);
     const updated_please_wait =  this.translateService.instant(this.PLEASE_WAIT);
     const updated_updating_user =  this.translateService.instant(this.UPDATING_USER);
+    const updated_fill_required =  this.translateService.instant(this.FILL_REQUIRED);
 
     if (!this.validate()) {
-      // this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_fill_required, TOASTER_TYPES.ERROR);
       return;
     }
     
