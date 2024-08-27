@@ -918,6 +918,7 @@ button>span {
 
 .tab-container {
   background-color: transparent;
+  margin-top: 24px;
 }
 
 @media only screen and (min-height:650px) {
@@ -928,8 +929,8 @@ button>span {
   }
 
   .tab-container {
-    max-height: 70vh !important;
-    overflow-y: scroll !important;
+    max-height: inherit !important;
+    overflow-y: hidden !important;
     overflow-x: hidden !important;
     // height: 685px !important;
   }
@@ -943,8 +944,8 @@ button>span {
   }
 
   .tab-container {
-    max-height: 77vh !important;
-    overflow-y: scroll !important;
+    max-height: inherit !important;
+    overflow-y: hidden !important;
     overflow-x: hidden !important;
   }
 }
@@ -956,7 +957,7 @@ button>span {
 .second-container {
   display: flex;
   width: 100%;
-  margin-top: 8px; 
+  margin-top: 24px; 
 }
 
 .sec-inner {
@@ -1776,6 +1777,7 @@ button>span {
 
 .bg-color {
   background-color: #202B37;
+  max-height: 85vh;
 }
 
 .listing-sidebar-wrapper {
@@ -1834,7 +1836,6 @@ button>span {
     flex-grow: 1;
     font-size: 13px;
     line-height: 16px;
-    margin-left: 5px;
   }
 
   .grouping {
@@ -1965,6 +1966,7 @@ button>span {
 .wd-16 {
   width: 16px;
   height: 16px;
+  margin-top: 5px;
 }
 
 .select-placeholder {
@@ -1981,6 +1983,10 @@ button>span {
 ::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked {
   border-color: var(--application-primary-color) !important;
   background-color: var(--application-primary-color) !important;
+}
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-disabled {
+  display: none;
 }
 
 .card-container {
@@ -2125,4 +2131,8 @@ button>span {
     font-weight: 500 !important;
     line-height: 34px !important;
   }
+}
+
+.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+  padding-left: 20px !important;
 }

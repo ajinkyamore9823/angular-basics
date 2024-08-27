@@ -102,6 +102,19 @@ describe('CardListSidebarComponent', () => {
 
     // Mock IntercomService getPersist
     mockIntercomService.getPersist.and.returnValue(null);
+    component.listOptions = {
+      sortKeys: ['vin'],
+      sortLabels: ['VIN'],
+      list: [
+        { vin: 'ABC123', name: 'Vehicle 1' },
+        { vin: 'DEF456', name: 'Vehicle 2' },
+        { vin: 'GHI789', name: 'Vehicle 3' }
+      ],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      paginationEnabled: true,
+      showDelete: false,
+      onDeleteItem: jasmine.createSpy('onDeleteItem')
+    };
 
     fixture.detectChanges(); // Trigger initial data binding
   });
@@ -144,7 +157,215 @@ describe('CardListSidebarComponent', () => {
 
     expect(component.getVehicleList).toHaveBeenCalledWith('123');
   });
+  describe('ngOnChanges', () => {
+    it('should update content and select sidebar item when listOptions change', () => {
+      const mockListOptions = {
+        currentValue: {
+          list: [{ id: 1, name: 'Vehicle 1' }, { id: 2, name: 'Vehicle 2' }]
+        }
+      };
+      const changes: SimpleChanges = {
+        listOptions: mockListOptions as any
+      };
+      spyOn(component, 'selectSidebarItem');
+      mockIntercomService.getPersist.and.returnValue({ id: 1, name: 'Vehicle 1' });
 
+      component.ngOnChanges(changes);
+
+      expect(component.content).toEqual(mockListOptions.currentValue.list);
+      expect(component.selectSidebarItem).toHaveBeenCalledWith({ id: 1, name: 'Vehicle 1' });
+    });
+  });
+
+  describe('afterPageSelected', () => {
+    it('should update current page and paginated content', () => {
+      component.content = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      component.PAGES = 2;
+      component.PER_PAGE = 5;
+      spyOn(PaginationComponent, 'processPages').and.returnValue([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]);
+
+      component.afterPageSelected(2);
+
+      expect(component.CURR_PAGE).toBe(2);
+      expect(component.paginatedContent).toEqual([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]);
+      expect(component.PAGES).toBe(2);
+    });
+  });
+
+  describe('selectSidebarItem', () => {
+    it('should update selectedVehicle and call onSelectItem for trip-mgmt module', () => {
+      const mockItem = { id: 1, name: 'Test Vehicle' };
+      component.selectedModule = 'trip-mgmt';
+
+      component.selectSidebarItem(mockItem);
+
+      expect(component.selectedVehicle).toEqual(mockItem);
+      expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedVehicle', JSON.stringify(mockItem));
+      expect(component.listOptions.onSelectItem).toHaveBeenCalledWith(mockItem);
+    });
+
+    it('should update selectedVehicle and call onSelectItem for trip-mgmt11 module', () => {
+      const mockItem = { id: 1, name: 'Test Vehicle' };
+      component.selectedModule = 'trip-mgmt11';
+
+      component.selectSidebarItem(mockItem);
+
+      expect(component.selectedVehicle).toEqual(mockItem);
+      expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('selectedVehicle', JSON.stringify(mockItem));
+      expect(component.listOptions.onSelectItem).toHaveBeenCalledWith(mockItem);
+    });
+  });
+
+  describe('onFilterClicked', () => {
+    it('should toggle showFilter', () => {
+      component.showFilter = false;
+      component.onFilterClicked();
+      expect(component.showFilter).toBe(true);
+
+      component.onFilterClicked();
+      expect(component.showFilter).toBe(false);
+    });
+  });
+
+  describe('sortAlphabetically', () => {
+    it('should sort data alphabetically in ascending order', () => {
+      const data = [{ name: 'C' }, { name: 'A' }, { name: 'B' }];
+      const result = component.sortAlphabateically(data, 'name', true);
+      expect(result).toEqual([{ name: 'A' }, { name: 'B' }, { name: 'C' }]);
+    });
+
+    it('should sort data alphabetically in descending order', () => {
+      const data = [{ name: 'A' }, { name: 'C' }, { name: 'B' }];
+      const result = component.sortAlphabateically(data, 'name', false);
+      expect(result).toEqual([{ name: 'C' }, { name: 'B' }, { name: 'A' }]);
+    });
+
+    it('should sort numeric data in ascending order', () => {
+      const data = [{ value: 3 }, { value: 1 }, { value: 2 }];
+      const result = component.sortAlphabateically(data, 'value', true);
+      expect(result).toEqual([{ value: 1 }, { value: 2 }, { value: 3 }]);
+    });
+
+    it('should sort numeric data in descending order', () => {
+      const data = [{ value: 1 }, { value: 3 }, { value: 2 }];
+      const result = component.sortAlphabateically(data, 'value', false);
+      expect(result).toEqual([{ value: 3 }, { value: 2 }, { value: 1 }]);
+    });
+
+    it('should handle missing keys gracefully', () => {
+      const data = [{ name: 'A' }, { name: 'B' }, {}];
+      const result = component.sortAlphabateically(data, 'name', true);
+      expect(result).toEqual([{ name: 'A' }, { name: 'B' }, {}]);
+    });
+  });
+
+  describe('afterSearch', () => {
+    beforeEach(() => {
+      component.listOptions = {
+        sortKeys: ['vin'],
+        sortLabels: ['VIN'],
+        list: [
+          { vin: 'ABC123', name: 'Vehicle 1' },
+          { vin: 'DEF456', name: 'Vehicle 2' },
+          { vin: 'GHI789', name: 'Vehicle 3' }
+        ],
+        onSelectItem: jasmine.createSpy('onSelectItem'),
+        paginationEnabled: true,
+        showDelete: false,
+        onDeleteItem: jasmine.createSpy('onDeleteItem')
+      };
+      component.content = component.listOptions.list;
+      spyOn(component, 'sortAlphabateically').and.callThrough();
+      spyOn(PaginationComponent, 'processPages').and.returnValue([component.content]);
+    });
+
+
+    it('should update content and pagination when search is empty', () => {
+      component.afterSearch({ search: '', value: component.listOptions.list });
+
+      expect(component.content).toEqual(component.listOptions.list);
+      expect(component.paginatedContent).toEqual([component.listOptions.list]);
+      expect(component.PAGES).toBe(1);
+    });
+    
+
+    it('should handle search when pagination is disabled', () => {
+      component.listOptions.paginationEnabled = false;
+      component.afterSearch({ search: 'ABC', value: [{ vin: 'ABC123', name: 'Vehicle 1' }] });
+
+      expect(component.content).toEqual([{ vin: 'ABC123', name: 'Vehicle 1' }]);
+      expect(component.sortAlphabateically).toHaveBeenCalled();
+    });
+  });
+
+  describe('getConnectionColor', () => {
+    it('should return "selected-card" for matching vehicleId in trip-mgmt module', () => {
+      component.selectedModule = 'trip-mgmt';
+      component.selectedVehicle = { vehicleId: 123 };
+      const item = { vehicleId: 123 };
+
+      const result = component.getConnectionColor(item);
+
+      expect(result).toBe('selected-card');
+    });
+
+    it('should return empty string for non-matching vehicleId in trip-mgmt module', () => {
+      component.selectedModule = 'trip-mgmt';
+      component.selectedVehicle = { vehicleId: 123 };
+      const item = { vehicleId: 456 };
+
+      const result = component.getConnectionColor(item);
+
+      expect(result).toBe('');
+    });
+
+    it('should return "selected-card" for matching tripId in trip-mgmt11 module', () => {
+      component.selectedModule = 'trip-mgmt11';
+      component.selectedVehicle = { tripId: 'ABC123' };
+      const item = { tripId: 'ABC123' };
+
+      const result = component.getConnectionColor(item);
+
+      expect(result).toBe('selected-card');
+    });
+
+    it('should return empty string for non-matching tripId in trip-mgmt11 module', () => {
+      component.selectedModule = 'trip-mgmt11';
+      component.selectedVehicle = { tripId: 'ABC123' };
+      const item = { tripId: 'DEF456' };
+
+      const result = component.getConnectionColor(item);
+
+      expect(result).toBe('');
+    });
+  });
+
+  describe('getBorderColor', () => {
+    it('should return red border for "Out of Service" status', () => {
+      const item = { faultStatus: 'Out of Service' };
+      expect(component.getBorderColor(item)).toBe('5px solid #df1e16');
+    });
+
+    it('should return orange border for "Degraded" status', () => {
+      const item = { faultStatus: 'Degraded' };
+      expect(component.getBorderColor(item)).toBe('5px solid #ffa400');
+    });
+
+    it('should return green border for any other status', () => {
+      const item = { faultStatus: 'Normal' };
+      expect(component.getBorderColor(item)).toBe('5px solid #239237');
+    });
+
+    it('should handle case-insensitive status', () => {
+      const item = { faultStatus: 'out of service' };
+      expect(component.getBorderColor(item)).toBe('5px solid #df1e16');
+    });
+
+    it('should handle undefined faultStatus', () => {
+      const item = {};
+      expect(component.getBorderColor(item)).toBe('5px solid #239237');
+    });
+  });
   
 
 });

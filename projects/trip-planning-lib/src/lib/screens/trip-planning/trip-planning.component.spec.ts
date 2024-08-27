@@ -7,7 +7,7 @@ import { PageOfFilteredVehiclesResponseDTO } from 'api-lib/model/pageOfFilteredV
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { FilterVehiclesResourceService, PlanTripControllerService, DriverScoreControllerService } from 'api-lib';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { VehicleFilterParametersDTO } from 'api-lib/model/vehicleFilterParametersDTO';
@@ -19,7 +19,7 @@ import * as Atlas from 'azure-maps-control';
 import * as AtlasRest from 'azure-maps-rest';
 import { MatStepper } from '@angular/material/stepper';
 import { MatStepperModule } from '@angular/material/stepper';
-import { HttpResponse } from '@angular/common/http';
+import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 
 
@@ -33,15 +33,17 @@ describe('TripPlanningComponent', () => {
   let driverScoreControllerService: DriverScoreControllerService;
   let router: Router;
   let searchAddressSpy: jasmine.Spy;
+  let getAllAvailableVehicleFiltersUsingGETSpy: jasmine.Spy;
   let routerSpy: jasmine.SpyObj<Router>;
   let mockSearchAddress: jasmine.Spy;
-  
   let stepperSpy: jasmine.SpyObj<MatStepper>;
+  let httpTestingController: HttpTestingController;
   let dialog: MatDialog;
   let dialogSpy: jasmine.SpyObj<MatDialog>;
-  let filterVehiclesResourceServiceSpy: jasmine.SpyObj<FilterVehiclesResourceService>;
   let translateService: TranslateService;
   let mockStepper: jasmine.SpyObj<MatStepper>;
+  let mockSearchURL: jasmine.SpyObj<AtlasRest.SearchURL>;
+
 
   const mockAtlas = {
     Map: jasmine.createSpy('Map').and.returnValue({
@@ -126,12 +128,13 @@ describe('TripPlanningComponent', () => {
   
 
   beforeEach(async () => {
-    
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     const spy = jasmine.createSpyObj('FilterVehiclesResourceService', ['getAllAvailableVehicleFiltersUsingGET']);
     mockStepper = jasmine.createSpyObj('MatStepper', ['next', 'previous']);
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     stepperSpy = jasmine.createSpyObj('MatStepper', ['previous', 'next']);
+    mockSearchURL = jasmine.createSpyObj('SearchURL', ['searchAddress']);
     mockSearchAddress = jasmine.createSpy('searchAddress').and.returnValue(Promise.resolve({
       rawResponse: {
         parsedBody: {
@@ -155,9 +158,6 @@ describe('TripPlanningComponent', () => {
       }
     }));
 
-    const mockSearchURL = {
-      searchAddress: mockSearchAddress
-    };
 
     const mockMapsURL = {
       newPipeline: jasmine.createSpy('newPipeline').and.returnValue({})
@@ -209,9 +209,12 @@ describe('TripPlanningComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TripPlanningComponent);
     component = fixture.componentInstance;
+    
     intercomService = TestBed.inject(IntercomService);
     filterVehiclesResourceService = TestBed.inject(FilterVehiclesResourceService);
     planTripControllerService = TestBed.inject(PlanTripControllerService);
+    getAllAvailableVehicleFiltersUsingGETSpy = spyOn(filterVehiclesResourceService, 'getAllAvailableVehicleFiltersUsingGET');
+    httpTestingController = TestBed.inject(HttpTestingController);
     driverScoreControllerService = TestBed.inject(DriverScoreControllerService);
     router = TestBed.inject(Router);
     dialog = TestBed.inject(MatDialog);
@@ -258,10 +261,17 @@ describe('TripPlanningComponent', () => {
       sources: { add: jasmine.createSpy('add') },
       layers: { add: jasmine.createSpy('add') },
     } as any;
+    
 
     component.selectedPickupData = { position: { lon: 0, lat: 0 }, name: 'Start' };
     component.selectedDropData = { position: { lon: 1, lat: 1 }, name: 'End' };
-    component.stopsArr = [];
+    component.stopsArr = [
+      { position: { lon: 0.5, lat: 0.5 }, name: 'Stop 1' }
+    ];
+    component.allGeofenceMap = {
+      sources: { add: jasmine.createSpy() },
+      layers: { add: jasmine.createSpy() }
+    } as any;
 
     spyOn(component, 'mapSearchPickUp').and.callFake(() => {
       component.mapSearchURL = mockSearchURL;
@@ -304,10 +314,10 @@ describe('TripPlanningComponent', () => {
         component.emptyStop(ind);
       }
     });
+    
 
     fixture = TestBed.createComponent(TripPlanningComponent);
     component = fixture.componentInstance;
-    filterVehiclesResourceServiceSpy = TestBed.inject(FilterVehiclesResourceService) as jasmine.SpyObj<FilterVehiclesResourceService>;
     component.mapSearchURL = mockSearchURL;
     (component as any).Atlas = mockAtlas;
     component.selectedCustomerId = 123; 
@@ -1128,63 +1138,69 @@ describe('TripPlanningComponent', () => {
     expect(mockMap.markers.add).toHaveBeenCalled();
     expect(mockMap.events.add).toHaveBeenCalledTimes(3);
   });
-  // describe('createRoute', () => {
-  //   beforeEach(() => {
-  //     component.selectedPickupData = { position: { lon: 0, lat: 0 }, name: 'Start' };
-  //     component.selectedDropData = { position: { lon: 1, lat: 1 }, name: 'End' };
-  //     component.stopsArr = [];
 
-  //     // Mock the loadAllGeofenceMap method
-  //     spyOn(component, 'loadAllGeofenceMap').and.callFake(() => {
-  //       component.allGeofenceMap = new (window as any).atlas.Map();
-  //     });
-  //   });
+  it('should handle empty response', fakeAsync(() => {
+    const mockResponse: VehicleFiltersResponseDTO = { vehicleFilterDetails: [] };
+    getAllAvailableVehicleFiltersUsingGETSpy.and.returnValue(of(mockResponse));
 
-  //   it('should create route', fakeAsync(() => {
-  //     component.createRoute();
+    component.getMasterFilter();
+    tick();
 
-  //     tick();
-      
-  //     expect(component.loadAllGeofenceMap).toHaveBeenCalled();
-  //     expect((window as any).atlas.source.DataSource).toHaveBeenCalled();
-  //     expect(component.allGeofenceMap.sources.add).toHaveBeenCalled();
-  //     expect((window as any).atlas.layer.LineLayer).toHaveBeenCalled();
-  //     expect(component.allGeofenceMap.layers.add).toHaveBeenCalledTimes(2);
-  //     expect((window as any).atlas.layer.SymbolLayer).toHaveBeenCalled();
-      
-  //     tick();  // Wait for all promises to resolve
+    expect(getAllAvailableVehicleFiltersUsingGETSpy).toHaveBeenCalledWith(123);
+    expect(component.allFilterNameArray).toEqual([]);
+    expect(component.filterApiRes).toEqual([]);
+    expect(component.selectedFilters).toEqual([]);
+    expect(component.isFindBtnClick).toBe(true);
+  }));
+  it('should handle multiple filters', fakeAsync(() => {
+    const mockResponse: VehicleFiltersResponseDTO = {
+      vehicleFilterDetails: [
+        {
+          filterName: 'filter1',
+          filterDisplayName: 'Filter 1',
+          filterParameters: [{ paramName: 'param1',  isActive: true, paramDisplayName: 'Param 1', paramId: 1 }]
+        },
+        {
+          filterName: 'filter2',
+          filterDisplayName: 'Filter 2',
+          filterParameters: [{ paramName: 'param2',  isActive: false, paramDisplayName: 'Param 2', paramId: 2 }]
+        }
+      ]
+    };
+    getAllAvailableVehicleFiltersUsingGETSpy.and.returnValue(of(mockResponse));
 
-  //     expect(component.tripDistance).toBe(1);
-  //   }));
-  // });
-  // it('should get master filter', fakeAsync(() => {
-  //   const mockFilterResponse: VehicleFiltersResponseDTO = {
-  //     vehicleFilterDetails: [
-  //       {
-  //         filterName: 'testFilter',
-  //         filterDisplayName: 'Test Filter',
-  //         filterParameters: [
-  //           { paramName: 'param1',  isActive: true, paramDisplayName: 'Param 1', paramId: 1 },
-  //           { paramName: 'param2',  isActive: true, paramDisplayName: 'Param 2', paramId: 2 }
-  //         ]
-  //       }
-  //     ]
-  //   };
+    component.getMasterFilter();
+    tick();
 
-  //   const httpResponse = new HttpResponse<VehicleFiltersResponseDTO>({
-  //     body: mockFilterResponse,
-  //     status: 200,
-  //     statusText: 'OK'
-  //   });
+    expect(component.allFilterNameArray).toEqual(['filter1', 'filter2']);
+    expect(component.selectedFilters).toEqual([
+      { filterName: 'filter1', filter1: [] },
+      { filterName: 'filter2', filter2: [] }
+    ]);
+  }));
 
-  //   filterVehiclesResourceServiceMock.getAllAvailableVehicleFiltersUsingGET.and.returnValue(of(httpResponse));
+  it('should handle filters with no parameters', fakeAsync(() => {
+    const mockResponse: VehicleFiltersResponseDTO = {
+      vehicleFilterDetails: [
+        {
+          filterName: 'emptyFilter',
+          filterDisplayName: 'Empty Filter',
+          filterParameters: []
+        }
+      ]
+    };
 
-  //   component.getMasterFilter();
-  //   tick();
+    getAllAvailableVehicleFiltersUsingGETSpy.and.returnValue(of(mockResponse));
 
-  //   expect(filterVehiclesResourceServiceMock.getAllAvailableVehicleFiltersUsingGET).toHaveBeenCalledWith(123);
-  //   expect(component.allFilterNameArray).toContain('testFilter');
-  //   expect(component.filterApiRes).toEqual(mockFilterResponse.vehicleFilterDetails);
-  //   expect(component.isFindBtnClick).toBeTruthy();
-  // }));
+    component.getMasterFilter();
+    tick();
+
+    expect(component.allFilterNameArray).toEqual(['emptyFilter']);
+    expect(component.filterApiRes[0].filterParameters[0]).toEqual(jasmine.objectContaining({
+      paramName: 'emptyFilter',
+      paramDisplayName: 'All Empty Filter',
+      vehicleCount: 0,
+      isActive: true
+    }));
+  }));
 });
