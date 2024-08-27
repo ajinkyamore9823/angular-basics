@@ -21,7 +21,7 @@ import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 describe('CampaignDashboardComponent', () => {
   let component: CampaignDashboardComponent;
   let fixture: ComponentFixture<CampaignDashboardComponent>;
-  let intercomService: jasmine.SpyObj<IntercomService>;
+  // let intercomService: jasmine.SpyObj<IntercomService>;
   let campaignDataResourceService: jasmine.SpyObj<CampaignDataResourceService>;
   let pauseCampaignRequestResourceService: jasmine.SpyObj<PauseCampaignRequestResourceService>;
   let userResourceService: jasmine.SpyObj<UserResourceService>;
@@ -31,27 +31,45 @@ describe('CampaignDashboardComponent', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
-    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getISub']);
-    const campaignDataResourceServiceSpy = jasmine.createSpyObj('CampaignDataResourceService', [
-      'getCampaignManagerDataUsingGET',
-      'getPauseCampaignManagerDataUsingGET',
-      'approvePendingCampaignsUsingPOST',
-      'rejectPendingCampaignsUsingPOST',
-      'getCampaignalertsUsingGET'
-    ]);
     const pauseCampaignRequestResourceServiceSpy = jasmine.createSpyObj('PauseCampaignRequestResourceService', [
       'resumeCampaignUsingPOST',
       'pauseCampaignUsingPOST'
     ]);
 
-    const UserResourceServiceSpy = jasmine.createSpyObj('UserResourceService', [
-      'getQuickLinksUsingGET',
-    ]);
-
-    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
-    await TestBed.configureTestingModule({
+    const intercomServiceStub = () => ({
+      getISub: (selectedCustomer) => ({ subscribe: (callback) => callback({customerId:1})})
+    });
+
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback({}) })
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef(),
+      afterAllClosed: { subscribe: (callback) => callback() },
+      afterOpened: { subscribe: (callback) => callback() }
+    });
+    const activatedRouteStub = () => ({
+      queryParams: { subscribe: (callback) => callback({view:'active',pageSize:1}) }
+    });
+    const userResourceServiceStub = ()=>({
+      getQuickLinksUsingGET:()=>({ subscribe: (callback) => callback([
+        {displayName: 'camp dash', pathUrl: 'abc'}]) })
+    });
+    const campaignDataResourceServiceStub = ()=>({
+      getCampaignalertsUsingGET: (customerId)=>({subscribe: (callback) => callback([{},{},{}])}),
+      getCampaignManagerDataUsingGET: (selectedCustomerId, status) =>({subscribe: (callback) => callback([{},{},{}])}),
+      getPauseCampaignManagerDataUsingGET: (selectedCustomerId, status) =>({subscribe: (callback) => callback([{},{},{}])}),
+      approvePendingCampaignsUsingPOST: (campaignApprovalReqDTO)=>({subscribe: (callback) => callback("Mock Data")}),
+      rejectPendingCampaignsUsingPOST: (campaignApprovalReqDTO)=>({subscribe: (callback) => callback("Mock Data")}),
+    })
+    const PackageDataResourceServiceStub= ()=>({
+      updateStatusForMultiplePackageDataUsingPUT:(pkgDataUpdateReq,body)=>({
+        subscribe: (callback)=>callback({})
+      })
+    })
+    TestBed.configureTestingModule({
       declarations: [ CampaignDashboardComponent ],
       imports: [
         NgbTooltipModule,
@@ -62,49 +80,145 @@ describe('CampaignDashboardComponent', () => {
         HttpClientTestingModule
       ],
       providers: [
-        { provide: IntercomService, useValue: intercomServiceSpy },
-        { provide: CampaignDataResourceService, useValue: campaignDataResourceServiceSpy },
-        { provide: UserResourceService, useValue: UserResourceServiceSpy },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        { provide: CampaignDataResourceService, useFactory: campaignDataResourceServiceStub },
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
         { provide: PauseCampaignRequestResourceService, useValue: pauseCampaignRequestResourceServiceSpy },
-        { provide: MatDialog, useValue: dialogSpy },
+        { provide: MatDialog, useFactory: matDialogStub },
         { provide: Router, useValue: routerSpy },
         { 
           provide: ActivatedRoute, 
-          useValue: { 
-            queryParams: new BehaviorSubject({})
-          } 
+          useFactory: activatedRouteStub
         },
         TranslateService,
-        PackageDataResourceService
+        { provide:PackageDataResourceService, useFactory:PackageDataResourceServiceStub}
       ]
-    }).compileComponents();
+    });
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CampaignDashboardComponent);
     component = fixture.componentInstance;
-    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
     userResourceService = TestBed.inject(UserResourceService) as jasmine.SpyObj<UserResourceService>;
     campaignDataResourceService = TestBed.inject(CampaignDataResourceService) as jasmine.SpyObj<CampaignDataResourceService>;
     pauseCampaignRequestResourceService = TestBed.inject(PauseCampaignRequestResourceService) as jasmine.SpyObj<PauseCampaignRequestResourceService>;
-    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
     router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     route = TestBed.inject(ActivatedRoute);
-
     
-    component.selectedCustomerId = 1;
+    // component.selectedCustomerId = 1;
     component.status = ['IN_PROGRESS'];
-
-    intercomService.getISub.and.returnValue(new BehaviorSubject({ customerId: 1 }));
-    campaignDataResourceService.getCampaignManagerDataUsingGET.and.returnValue(of(new HttpResponse<ActiveCampaignRespDTO[]>({ body: [] })));
-    campaignDataResourceService.getPauseCampaignManagerDataUsingGET.and.returnValue(of(new HttpResponse<ActiveCampaignRespDTO[]>({ body: [] })));
-    campaignDataResourceService.getCampaignalertsUsingGET.and.returnValue(of(new HttpResponse<AlertsCampaignRespDTO[]>({ body: [] })));
+    component.elPagination = {
+      resetPage:()=>{}
+    };
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
+  it('ngOnInit',()=>{
+    const interServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(interServ,'getISub').and.callThrough();
+
+    component.ngOnInit();
+  })
+
+  it('viewAllTable paused campaign',()=>{
+    component.viewAllTable('paused',false);
+  })
+
+  it('should process onSearchInput else part',()=>{
+    component.searchTerm="";
+    component.onSearchInput('active');
+    component.onSearchInput('paused');
+  })
+
+  it('resetPagination else part',()=>{
+    component.activeCampaigns = [{ id: 1 }, { id: 2 }];
+    component.selectedPageSize = 5;
+    component.PAGES=1;
+    component.activePaginatedRows=[];
+    component.resetPagination();
+  })
+
+  it('openErrorDialog',()=>{
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog, 'open').and.callThrough();
+
+    const rowData = { campaignName: 'Test Campaign' };
+    component.rowData = rowData;
+    component.openErrorDialog('Resume',true);
+    expect(dialog.open).toHaveBeenCalled();
+
+    component.openErrorDialog('Paused',true);
+    expect(dialog.open).toHaveBeenCalled();
+  })
+
+  it('confirmApprove else part',fakeAsync(()=>{
+    component.selectedAlert = { id: 1, type:'package' };
+    const packageServ:PackageDataResourceService = fixture.debugElement.injector.get(PackageDataResourceService);
+    spyOn(packageServ,'updateStatusForMultiplePackageDataUsingPUT').and.callThrough();
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+    component.approveConfirmationDialogRef = dialogRefMock;
+
+    component.confirmApprove();
+    tick(1500);
+
+    expect(dialogRefMock.close).toHaveBeenCalled();
+  }));
+
+  it('confirmApprove inner else part',()=>{
+    component.selectedAlert = { id: null, type:'package' };
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+    component.approveConfirmationDialogRef = dialogRefMock;
+
+    component.confirmApprove();
+    expect(dialogRefMock.close).toHaveBeenCalled();
+
+    component.selectedAlert = { id: null, type:'campaign' };
+
+    component.confirmApprove();
+
+    expect(dialogRefMock.close).toHaveBeenCalled();
+  });
+
+  it('confirmReject else part',fakeAsync(()=>{
+    component.selectedAlert = { id: 1, type:'package' };
+    const packageServ:PackageDataResourceService = fixture.debugElement.injector.get(PackageDataResourceService);
+    spyOn(packageServ,'updateStatusForMultiplePackageDataUsingPUT').and.callThrough();
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+    component.rejectConfirmationDialogRef = dialogRefMock;
+
+    component.confirmReject();
+    tick(1500);
+
+    expect(dialogRefMock.close).toHaveBeenCalled();
+  }));
+
+  it('confirmReject inner else part',()=>{
+    component.selectedAlert = { id: null, type:'package' };
+    const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
+    component.rejectConfirmationDialogRef = dialogRefMock;
+
+    component.confirmReject();
+    expect(dialogRefMock.close).toHaveBeenCalled();
+
+    component.selectedAlert = { id: null, type:'campaign' };
+
+    component.confirmReject();
+
+    expect(dialogRefMock.close).toHaveBeenCalled();
+  });
+
+
+  it('getAlertData error handling',()=>{
+    const campaignDataServ:CampaignDataResourceService=fixture.debugElement.injector.get(CampaignDataResourceService);
+    spyOn(campaignDataServ,'getCampaignalertsUsingGET').and.returnValue(throwError('error'));
+
+    component.getAlertData();
+
+    expect(component.alertsData).toEqual([]);
+  })
 
   describe('applyFilters', () => {
     it('should apply filters to active campaigns', () => {
@@ -133,6 +247,43 @@ describe('CampaignDashboardComponent', () => {
       expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign B');
     });
 
+    it('should apply filters to active campaigns-2', () => {
+      component.activeCampaigns = [
+        {
+          campaignId: 1,
+          campaignName: 'Campaign A',
+          batchCount: 1,
+          deviceGroup: 'Group A',
+          startOn: '2023-07-01',
+          status: { complete: 0, failed: 0, inProgress: 5, pending: 0, total: 5 }
+        },
+        {
+          campaignId: 2,
+          campaignName: 'Campaign B',
+          batchCount: 2,
+          deviceGroup: 'Group B',
+          startOn: '2023-07-02',
+          status: { complete: 1, failed: 1, inProgress: 1, pending: 2, total: 5 }
+        }
+      ];
+
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.FAILED';      
+      component.applyFilters('active');
+      expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign B');
+
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.IN_PROGRESS';      
+      component.applyFilters('active');
+      expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign A');
+
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.COMPLETE';      
+      component.applyFilters('active');
+      expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign B');
+
+      component.activeSortBy = 'CAMPAIGN_MANAGER_DASHBOARD.PAUSED';      
+      component.applyFilters('active');
+      expect(component.filteredActiveCampaigns[0].campaignName).toBe('Campaign A');
+    });
+
     it('should apply filters to paused campaigns', () => {
       component.pausedCampaigns = [
         {
@@ -159,7 +310,6 @@ describe('CampaignDashboardComponent', () => {
       expect(component.filteredPausedCampaigns[0].campaignName).toBe('Campaign D');
     });
   });
-
 
   describe('initializeViewAndData', () => {
     it('should initialize view based on query params', () => {
@@ -328,21 +478,6 @@ describe('CampaignDashboardComponent', () => {
     });
   });
 
-  
-
-  // describe('filterClickHandle', () => {
-  //   it('should handle filter click for active campaigns', () => {
-  //     spyOn(component, 'applyFilters');
-  //     const filterValue = 'CAMPAIGN_MANAGER_DASHBOARD.PENDING';
-
-  //     component.filterClickHandle(filterValue);
-
-  //     expect(component.activeSortBy).toBe(filterValue);
-  //     expect(component.isResetActiveForActive).toBeFalsy();
-  //     expect(component.applyFilters).toHaveBeenCalledWith('active');
-  //   });
-  // });
-
   describe('pausedFilterClickHandle', () => {
     it('should handle filter click for paused campaigns', () => {
       spyOn(component, 'applyFilters');
@@ -359,9 +494,9 @@ describe('CampaignDashboardComponent', () => {
   describe('onResumeClick', () => {
     it('should open resume confirmation dialog', () => {
       const row = { campaignId: 1, campaignName: 'Test Campaign' };
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(true));
-      dialog.open.and.returnValue(dialogRefMock);
+
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'onConfirmResume');
 
@@ -381,9 +516,8 @@ describe('CampaignDashboardComponent', () => {
       component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
       const response = {} as any;
       pauseCampaignRequestResourceService.resumeCampaignUsingPOST.and.returnValue(of(new HttpResponse({ body: response })));
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(null));
-      dialog.open.and.returnValue(dialogRefMock);
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'getTableData');
       spyOn(component, 'closePopup');
@@ -392,10 +526,6 @@ describe('CampaignDashboardComponent', () => {
       tick(3000);
 
       expect(pauseCampaignRequestResourceService.resumeCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
-      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
-      //   data: { campaignName: component.rowData.campaignName, activeCampaign: true },
-      //   backdropClass: "blur-background"
-      // });
       expect(component.getTableData).toHaveBeenCalled();
       expect(component.closePopup).toHaveBeenCalled();
     }));
@@ -416,9 +546,9 @@ describe('CampaignDashboardComponent', () => {
   describe('onPauseClick', () => {
     it('should open pause confirmation dialog', () => {
       const row = { campaignId: 1, campaignName: 'Test Campaign' };
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(true));
-      dialog.open.and.returnValue(dialogRefMock);
+
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'onConfirmPause');
 
@@ -438,9 +568,9 @@ describe('CampaignDashboardComponent', () => {
       component.rowData = { campaignId: 1, campaignName: 'Test Campaign' };
       const response = {} as any;
       pauseCampaignRequestResourceService.pauseCampaignUsingPOST.and.returnValue(of(new HttpResponse({ body: response })));
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(null));
-      dialog.open.and.returnValue(dialogRefMock);
+
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'getTableData');
       spyOn(component, 'closePopup');
@@ -449,10 +579,6 @@ describe('CampaignDashboardComponent', () => {
       tick(3000);
 
       expect(pauseCampaignRequestResourceService.pauseCampaignUsingPOST).toHaveBeenCalledWith(component.rowData.campaignId);
-      // expect(dialog.open).toHaveBeenCalledWith(CampaignChangeSuccessPopupComponent, {
-      //   data: { campaignName: component.rowData.campaignName, activeCampaign: false },
-      //   backdropClass: "blur-background"
-      // });
       expect(component.getTableData).toHaveBeenCalled();
       expect(component.closePopup).toHaveBeenCalled();
     }));
@@ -474,9 +600,10 @@ describe('CampaignDashboardComponent', () => {
   describe('onApproveClick', () => {
     it('should open approve confirmation dialog', () => {
       const alert = { id: 1, displayMessage: 'Test Alert' };
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(true));
-      dialog.open.and.returnValue(dialogRefMock);
+      const dialog: MatDialog = fixture.debugElement.injector.get(
+        MatDialog
+      );
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'confirmApprove');
 
@@ -493,9 +620,8 @@ describe('CampaignDashboardComponent', () => {
   describe('onRejectClick', () => {
     it('should open reject confirmation dialog', () => {
       const alert = { id: 1, displayMessage: 'Test Alert' };
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(true));
-      dialog.open.and.returnValue(dialogRefMock);
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
 
       spyOn(component, 'confirmReject');
 
@@ -513,7 +639,9 @@ describe('CampaignDashboardComponent', () => {
     it('should approve campaign and show success popup', fakeAsync(() => {
       component.selectedAlert = { id: 1, displayMessage: 'Test Alert', type:'campaign' };
       const response = {} as any;
-      campaignDataResourceService.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
+      const campaignDataServ:CampaignDataResourceService =  fixture.debugElement.injector.get(CampaignDataResourceService);
+      spyOn(campaignDataServ,'approvePendingCampaignsUsingPOST').and.callThrough();
+
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
       component.approveConfirmationDialogRef = dialogRefMock;
 
@@ -536,7 +664,8 @@ describe('CampaignDashboardComponent', () => {
     it('should reject campaign and show success popup', fakeAsync(() => {
       component.selectedAlert = { id: 1, displayMessage: 'Test Alert', type:'campaign' };
       const response = {} as any;
-      campaignDataResourceService.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
+      const campaignDataServ:CampaignDataResourceService =  fixture.debugElement.injector.get(CampaignDataResourceService);
+      spyOn(campaignDataServ,'rejectPendingCampaignsUsingPOST').and.callThrough();
       const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
       component.rejectConfirmationDialogRef = dialogRefMock;
       spyOn(component, 'openRejectSuccessPopup');
@@ -576,16 +705,12 @@ describe('CampaignDashboardComponent', () => {
     it('should open approve success popup', () => {
       const mockAlert = { id: 1 };
       spyOn(component, 'closePopup');
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(null));
-      dialog.open.and.returnValue(dialogRefMock);
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
+
       const type = 'campaign';
       component.openApproveSuccessPopup(mockAlert, type);
 
-      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
-      //   data: { alert: mockAlert, isApprovalPopup: true },
-      //   backdropClass: "blur-background"
-      // });
       expect(component.closePopup).toHaveBeenCalled();
     });
   });
@@ -594,27 +719,14 @@ describe('CampaignDashboardComponent', () => {
     it('should open reject success popup', () => {
       const mockAlert = { id: 1 };
       spyOn(component, 'closePopup');
-      const dialogRefMock = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
-      dialogRefMock.afterClosed.and.returnValue(of(null));
-      dialog.open.and.returnValue(dialogRefMock);
+      const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog, 'open').and.callThrough();
+
       const type = 'campaign';
       component.openRejectSuccessPopup(mockAlert, type);
 
-      // expect(dialog.open).toHaveBeenCalledWith(NewCampaignPopupComponent, {
-      //   data: { alert: mockAlert, isApprovalPopup: false },
-      //   backdropClass: "blur-background"
-      // });
       expect(component.closePopup).toHaveBeenCalled();
     });
-  });
-
-  describe('closePopup', () => {
-    // it('should close the popup after a delay', fakeAsync(() => {
-    //   const popupRefMock = jasmine.createSpyObj('MatDialogRef', ['close']);
-      
-
-    //   expect(popupRefMock.close).toHaveBeenCalled();
-    // }));
   });
 
   describe('tooltip', () => {
