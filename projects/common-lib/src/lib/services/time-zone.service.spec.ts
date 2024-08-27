@@ -62,4 +62,46 @@ describe('TimeZoneService', () => {
 
     expect(convertedUtcTimeString).toBeTruthy(expectedUtcTimeString);
   });
+  describe('UTCtoLocalTimeZoneCustomString', () => {
+
+    it('should handle UTC time with +00 suffix', () => {
+      const utcValue = '2023-05-22T10:30:00+00:00';
+      const result = service.UTCtoLocalTimeZoneCustomString(utcValue);
+      
+      expect(result).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}/);
+    });
+
+    it('should return NA for invalid input', () => {
+      expect(service.UTCtoLocalTimeZoneCustomString(null)).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomString(undefined)).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomString('')).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomString(NaN)).toBe('NA');
+    });
+  });
+
+  describe('UTCtoLocalTimeZoneCustomFormatString', () => {
+    it('should convert UTC to local time zone with custom format string', () => {
+      const utcValue = '2023-05-22T10:30:00Z';
+      const format = 'yyyy-MM-dd HH:mm:ss';
+      const result = service.UTCtoLocalTimeZoneCustomFormatString(utcValue, format);
+
+      expect(result).toMatch(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/);
+    });
+
+    it('should handle UTC time with +00 suffix', () => {
+      const utcValue = '2023-05-22T10:30:00+00:00';
+      const format = 'yyyy-MM-dd HH:mm:ss';
+      const result = service.UTCtoLocalTimeZoneCustomFormatString(utcValue, format);
+
+      expect(result).toMatch(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/);
+    });
+
+    it('should return NA for invalid input', () => {
+      const format = 'yyyy-MM-dd HH:mm:ss';
+      expect(service.UTCtoLocalTimeZoneCustomFormatString(null, format)).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomFormatString(undefined, format)).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomFormatString('', format)).toBe('NA');
+      expect(service.UTCtoLocalTimeZoneCustomFormatString(NaN, format)).toBe('NA');
+    });
+  });
 });

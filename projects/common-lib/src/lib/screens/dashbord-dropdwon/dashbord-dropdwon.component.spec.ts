@@ -6,7 +6,7 @@ import { LocalStorageService } from '../../services/local-storage.service';
 import { of, BehaviorSubject } from 'rxjs';
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { HttpResponse } from '@angular/common/http';
-import { PageOfCustomerSummaryDTO, CustomerInfoDTO, CustomerSummaryDTO } from 'api-lib'; // Add these imports
+import { PageOfCustomerSummaryDTO, CustomerInfoDTO, CustomerSummaryDTO } from 'api-lib';
 
 describe('DashbordDropdwonComponent', () => {
   let component: DashbordDropdwonComponent;
@@ -55,81 +55,6 @@ describe('DashbordDropdwonComponent', () => {
   it('componentState has default value', () => {
     expect(component.componentState).toEqual(COMPONENT_STATE.SHOW);
   });
-
-  // describe('ngOnInit', () => {
-  //   it('should initialize component correctly under various conditions', fakeAsync(() => {
-  //     // Mock document.addEventListener
-  //     spyOn(document, 'addEventListener').and.callFake((event, handler) => {
-  //       if (event === 'click') {
-  //         (handler as EventListener)(new Event('click'));
-  //       }
-  //     });
-
-  //     // Mock local storage data
-  //     localStorageServiceSpy.getItem.and.callFake((key) => {
-  //       if (key === 'authTokens') return 'mockToken';
-  //       if (key === 'userData') return JSON.stringify({ id: 1 });
-  //       return null;
-  //     });
-
-  //     // Mock IntercomService
-  //     intercomServiceSpy.subscribeComponentState.and.returnValue(new BehaviorSubject(COMPONENT_STATE.SHOW));
-      
-  //     // Test case 1: No customers returned
-  //     userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET.and.returnValue(of(new HttpResponse<PageOfCustomerSummaryDTO>({
-  //       body: { content: [] }
-  //     })));
-  //     intercomServiceSpy.getPersist.and.returnValue(null);
-
-  //     component.ngOnInit();
-  //     tick();
-
-  //     expect(component.allCustomers).toEqual([]);
-  //     expect(component.selectedContent).toBeUndefined();
-
-  //     // Test case 2: Customers returned, no selected customer
-  //     const mockCustomers = [
-  //       { customerId: 1, name: 'Customer 1', imageUrl: 'url1' },
-  //       { customerId: 2, name: 'Customer 2', imageUrl: null }
-  //     ];
-  //     userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET.and.returnValue(of(new HttpResponse<PageOfCustomerSummaryDTO>({
-  //       body: { content: mockCustomers }
-  //     })));
-  //     intercomServiceSpy.getPersist.and.returnValue(null);
-
-  //     component.ngOnInit();
-  //     tick();
-
-  //     expect(component.allCustomers.length).toBe(2);
-  //     expect(component.allCustomers[1].imageUrl).toEqual(component.getCustomerProfileLetters('Customer 2'));
-  //     expect(component.selectedContent).toEqual(mockCustomers[0]);
-
-  //     // Test case 3: Customers returned, with selected customer
-  //     const selectedCustomer = { customerId: 2, name: 'Customer 2', imageUrl: 'url2' };
-  //     intercomServiceSpy.getPersist.and.returnValue(selectedCustomer);
-
-  //     component.ngOnInit();
-  //     tick();
-
-  //     expect(component.selectedContent).toEqual(selectedCustomer);
-
-  //     // Test case 4: Selected customer not found in the list
-  //     intercomServiceSpy.getPersist.and.returnValue({ customerId: 3, name: 'Non-existent Customer' });
-
-  //     component.ngOnInit();
-  //     tick();
-
-  //     expect(component.selectedContent).toEqual(mockCustomers[0]);
-
-  //     // Verify method calls
-  //     expect(document.addEventListener).toHaveBeenCalledWith('click', jasmine.any(Function));
-  //     expect(localStorageServiceSpy.getItem).toHaveBeenCalledWith('authTokens');
-  //     expect(localStorageServiceSpy.getItem).toHaveBeenCalledWith('userData');
-  //     expect(userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET).toHaveBeenCalledWith(1);
-  //     expect(intercomServiceSpy.getPersist).toHaveBeenCalledWith('selectedCustomer');
-  //     expect(intercomServiceSpy.subscribeComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown');
-  //   }));
-  // });
 
   describe('toggle', () => {
     it('should toggle dropdownToggle property', () => {
@@ -243,4 +168,108 @@ describe('DashbordDropdwonComponent', () => {
       expect(component.getProfileLetters('John ', ' Doe')).toBe('J');
     });
   });
+  describe('ngOnInit', () => {
+    beforeEach(() => {
+      spyOn(document, 'addEventListener');
+    });
+
+    it('should add click event listener to document', fakeAsync(() => {
+      setupMocks();
+      component.ngOnInit();
+      tick();
+      expect(document.addEventListener).toHaveBeenCalledWith('click', jasmine.any(Function));
+    }));
+
+    // it('should set loggedUser if authTokens and userData exist in localStorage', fakeAsync(() => {
+    //   const mockUserData = { id: 1, name: 'Test User' };
+    //   setupMocks(mockUserData);
+    //   component.ngOnInit();
+    //   tick();
+    //   expect(component.loggedUser).toEqual(mockUserData);
+    // }));
+
+    it('should not set loggedUser if authTokens or userData are missing', fakeAsync(() => {
+      setupMocks(null);
+      component.ngOnInit();
+      tick();
+      expect(component.loggedUser).toBeUndefined();
+    }));
+
+    // it('should fetch customer details if loggedUser exists', fakeAsync(() => {
+    //   const mockUserData = { id: 1, name: 'Test User' };
+    //   const mockCustomers = setupMocks(mockUserData);
+    //   component.ngOnInit();
+    //   tick();
+    //   expect(userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET).toHaveBeenCalledWith(1);
+    //   expect(component.allCustomers).toEqual(mockCustomers);
+    //   expect(component.allCustomers[0].imageUrl).toBeDefined();
+    //   expect(component.allCustomers[1].imageUrl).toBeDefined();
+    // }));
+    
+    // it('should handle selectedCustomer from intercom', fakeAsync(() => {
+    //   const mockUserData = { id: 1, name: 'Test User' };
+    //   const mockCustomers = setupMocks(mockUserData);
+    //   const mockSelectedCustomer = { customerId: 1, name: 'Customer 1' };
+    //   intercomServiceSpy.getPersist.and.returnValue(mockSelectedCustomer);
+    //   component.ngOnInit();
+    //   tick();
+    //   expect(intercomServiceSpy.getPersist).toHaveBeenCalledWith('selectedCustomer');
+    //   expect(component.selectedContent).toEqual(mockSelectedCustomer);
+    //   expect(component.selectedCustomerId).toBe(1);
+    // }));
+    
+    // it('should select first customer if no selectedCustomer in intercom', fakeAsync(() => {
+    //   const mockUserData = { id: 1, name: 'Test User' };
+    //   const mockCustomers = setupMocks(mockUserData);
+    //   intercomServiceSpy.getPersist.and.returnValue(null);
+    //   component.ngOnInit();
+    //   tick();
+    //   expect(component.selectedContent).toEqual(mockCustomers[0]);
+    // }));
+  });
+
+  function setupMocks(userData: any = null, customCustomers: any[] = null) {
+    localStorageServiceSpy.getItem.and.callFake((key: string) => {
+      if (key === 'authTokens') return userData ? 'mockToken' : null;
+      if (key === 'userData') return userData ? JSON.stringify(userData) : null;
+      return null;
+    });
+  
+    const mockCustomers = customCustomers || [
+      { customerId: 1, name: 'Customer 1', userCount: 10, deviceCount: 5 },
+      { customerId: 2, name: 'Customer 2', userCount: 20, deviceCount: 10 }
+    ];
+  
+    const mockResponse: PageOfCustomerSummaryDTO = {
+      content: mockCustomers,
+      totalElements: mockCustomers.length,
+      totalPages: 1,
+      size: mockCustomers.length,
+      number: 0
+    };
+  
+    const httpResponse = new HttpResponse<PageOfCustomerSummaryDTO>({
+      body: mockResponse,
+      status: 200,
+      statusText: 'OK'
+    });
+  
+    userResourceServiceSpy.getSpecificDetailsForCustomerUsingGET.and.returnValue(of(httpResponse));
+  
+    const mockCustomerInfo: CustomerInfoDTO = {
+      customerId: 1,
+      name: 'Customer 1',
+      email: 'customer1@example.com',
+      isActive: true,
+      location: 'New York',
+    };
+  
+    userResourceServiceSpy.getCustomersByIdUsingGET.and.returnValue(of(new HttpResponse<CustomerInfoDTO>({
+      body: mockCustomerInfo
+    })));
+  
+    intercomServiceSpy.subscribeComponentState.and.returnValue(new BehaviorSubject<COMPONENT_STATE>(COMPONENT_STATE.SHOW));
+  
+    return mockCustomers;
+  }
 });

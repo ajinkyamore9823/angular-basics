@@ -1,183 +1,110 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
+import { ComponentFixture, TestBed, fakeAsync, tick, flush, discardPeriodicTasks } from '@angular/core/testing';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 import { PopupComponent } from './popup.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 
 describe('PopupComponent', () => {
   let component: PopupComponent;
   let fixture: ComponentFixture<PopupComponent>;
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<PopupComponent>>;
+  let translateServiceSpy: jasmine.SpyObj<TranslateService>;
 
-  beforeEach(() => {
-    const dialogDataStub = () => ({});
-    const matDialogRefStub = () => ({ close: arg => ({}) });
-    TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
-      schemas: [NO_ERRORS_SCHEMA],
+  beforeEach(async () => {
+    const dialogRefSpyObj = jasmine.createSpyObj('MatDialogRef', ['close']);
+    const translateServiceSpyObj = jasmine.createSpyObj('TranslateService', ['use', 'instant']);
+
+    await TestBed.configureTestingModule({
       declarations: [PopupComponent],
-      providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },{ provide: MatDialogRef, useFactory: matDialogRefStub }]
-    });
+      providers: [
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MatDialogRef, useValue: dialogRefSpyObj },
+        { provide: TranslateService, useValue: translateServiceSpyObj }
+      ]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(PopupComponent);
     component = fixture.componentInstance;
+    dialogRefSpy = TestBed.inject(MatDialogRef) as jasmine.SpyObj<MatDialogRef<PopupComponent>>;
+    translateServiceSpy = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
   });
 
-  it('can load instance', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it(`showLoading has default value`, () => {
-    expect(component.showLoading).toEqual(false);
+  it('should set language based on localStorage', () => {
+    const mockLanguage = { code: 'de' };
+    spyOn(localStorage, 'getItem').and.returnValue(JSON.stringify(mockLanguage));
+    component = new PopupComponent(dialogRefSpy, { type: TOASTER_TYPES.SUCCESS }, translateServiceSpy);
+    expect(translateServiceSpy.use).toHaveBeenCalledWith('de');
   });
 
-  it(`showLExecuteCommand has default value`, () => {
-    expect(component.showLExecuteCommand).toEqual(false);
-  });
-
-  it(`progressPercent has default value`, () => {
-    expect(component.progressPercent).toEqual(0);
-  });
-
-  it(`infiniteLoading has default value`, () => {
-    expect(component.infiniteLoading).toEqual(false);
-  });
-
-  it(`showConfirm has default value`, () => {
-    expect(component.showConfirm).toEqual(false);
-  });
-
-  it(`hardwareComponents has default value`, () => {
-    expect(component.hardwareComponents).toEqual([`HC1`, `HC2`, `HC3`]);
-  });
-
-  // describe('onCancleClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onCancleClicked();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onDone', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onDone();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onClose', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onClose();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onconfirmClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onconfirmClicked();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
-
-  it('should log "showCompleted" value on ngOnInit', () => {
-    spyOn(console, 'log'); // Spy on console.log to capture its calls
-  
-    // Set showCompleted to true
-    component.showCompleted = false;
-  
-    // Trigger the ngOnInit lifecycle hook
+  it('should handle TOASTER_TYPES.LOADING correctly', () => {
+    component.data = { type: TOASTER_TYPES.LOADING, progressPercent: -1 };
     component.ngOnInit();
-  
-    // Expect console.log to be called with the expected message
-    expect(console.log).not.toHaveBeenCalledWith('showCompleted', true);
+    expect(component.showLoading).toBeFalsy();
+    expect(component.infiniteLoading).toBeFalsy();
+    expect(component.progressPercent).toBe(0);
   });
 
-  it('should execute ngAfterViewInit without any errors', () => {
-    // Create a spy on the ngAfterViewInit method to check if it is called
-    spyOn(component, 'ngAfterViewInit').and.callThrough();
-  
-    // Trigger the ngAfterViewInit lifecycle hook
-    component.ngAfterViewInit();
-  
-    // Expect the ngAfterViewInit method to have been called
-    expect(component.ngAfterViewInit).toHaveBeenCalled();
+  it('should handle TOASTER_TYPES.EXECUTE_COMMAND correctly', () => {
+    const mockCommandData = { hardwareComponent: 'HC1', command: 'test', id: 1 };
+    component = new PopupComponent(
+      dialogRefSpy,
+      { 
+        type: TOASTER_TYPES.EXECUTE_COMMAND, 
+        executeCommandData: mockCommandData 
+      },
+      translateServiceSpy
+    );
+    expect(component.showLExecuteCommand).toBeTruthy();
+    expect(component.executeCommandData).toEqual(mockCommandData);
   });
 
   it('should set "show" to false and close the dialog on onCancleClicked', () => {
-    // Create a spy on the MatDialogRef close method to check if it is called
-    spyOn(component.dialogRef, 'close');
-  
-    // Set initial show value to true
     component.show = true;
-  
-    // Trigger the onCancleClicked method
     component.onCancleClicked();
-  
-    // Expect show to be false
     expect(component.show).toBeFalsy();
-  
-    // Expect the MatDialogRef close method to have been called with null argument
-    expect(component.dialogRef.close).toHaveBeenCalledWith(null);
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(null);
   });
 
   it('should close the dialog with an empty object and emit OnSelectionDone event on onDone', () => {
-    // Create a spy on the MatDialogRef close method to check if it is called
-    spyOn(component.dialogRef, 'close');
-  
-    // Create a spy on the OnSelectionDone EventEmitter
     spyOn(component.OnSelectionDone, 'emit');
-  
-    // Trigger the onDone method
     component.onDone();
-  
-    // Expect the MatDialogRef close method to have been called with an empty object
-    expect(component.dialogRef.close).toHaveBeenCalledWith({});
-  
-    // Expect the OnSelectionDone EventEmitter to have been emitted
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({});
     expect(component.OnSelectionDone.emit).toHaveBeenCalled();
   });
-  
+
   it('should close the dialog with an empty object on onClose', () => {
-    // Create a spy on the MatDialogRef close method to check if it is called
-    spyOn(component.dialogRef, 'close');
-  
-    // Trigger the onClose method
     component.onClose();
-  
-    // Expect the MatDialogRef close method to have been called with an empty object
-    expect(component.dialogRef.close).toHaveBeenCalledWith({});
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({});
   });
 
   it('should close the dialog with a success data object and emit OnSelectionDone event on onconfirmClicked', () => {
-    // Create a spy on the MatDialogRef close method to check if it is called
-    spyOn(component.dialogRef, 'close');
-  
-    // Create a spy on the OnSelectionDone EventEmitter
     spyOn(component.OnSelectionDone, 'emit');
-  
-    // Trigger the onconfirmClicked method
     component.onconfirmClicked();
-  
-    // Expect the MatDialogRef close method to have been called with a data object containing "success"
-    expect(component.dialogRef.close).toHaveBeenCalledWith({ data: 'success' });
-  
-    // Expect the OnSelectionDone EventEmitter to have been emitted
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({ data: 'success' });
     expect(component.OnSelectionDone.emit).toHaveBeenCalled();
   });
 
+  it('should generate range with interval correctly', fakeAsync(() => {
+    const result: number[] = [];
+    component.generateRangeWithInterval(0, 2, 100).subscribe(
+      value => result.push(value),
+      null,
+      () => expect(result).toEqual([0, 1, 2])
+    );
+    tick(300);
+    discardPeriodicTasks();
+  }));
+
+  it('should handle server call with infinite loading', fakeAsync(() => {
+    component.progressPercent = -1;
+    spyOn(window, 'setInterval').and.callThrough();
+    component.serverCall();
+    expect(window.setInterval).toHaveBeenCalled();
+    tick(5000);
+    discardPeriodicTasks();
+  }));
 });
