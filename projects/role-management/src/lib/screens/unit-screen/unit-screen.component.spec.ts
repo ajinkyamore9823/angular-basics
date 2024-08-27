@@ -31,63 +31,63 @@ describe('UnitScreenComponent', () => {
 
   let apiResponse = {
     "user_id": 3925,
-    "user_prefs": [
+    "userPrefs": [
       {
-        "unit_type": "DISTANCE",
+        "unitType": "DISTANCE",
         "unit": "km",
-        "display_unit": "Kilometres"
+        "displayUnit": "Kilometres"
       },
       {
-        "unit_type": "VOLUME",
+        "unitType": "VOLUME",
         "unit": "litres",
-        "display_unit": "Litres"
+        "displayUnit": "Litres"
       },
       {
-        "unit_type": "TEMPERATURE",
+        "unitType": "TEMPERATURE",
         "unit": "celsius",
-        "display_unit": "ºC - Celsius"
+        "displayUnit": "ºC - Celsius"
       }
     ],
-    "system_prefs": [{
+    "systemUnitConfig": [{
       "ms_type": "I",
-      "unit_type": "DISTANCE",
+      "unitType": "DISTANCE",
       "unit": "mi",
-      "display_unit": "Miles",
-      "is_system_default": true
+      "displayUnit": "Miles",
+      "isSystemDefault": true
     },
     {
       "ms_type": "I",
-      "unit_type": "VOLUME",
+      "unitType": "VOLUME",
       "unit": "gallons",
-      "display_unit": "Gallons",
-      "is_system_default": true
+      "displayUnit": "Gallons",
+      "isSystemDefault": true
     },
     {
       "ms_type": "I",
-      "unit_type": "TEMPERATURE",
+      "unitType": "TEMPERATURE",
       "unit": "fahrenheit",
-      "display_unit": "ºF - Fahrenheit",
-      "is_system_default": true
+      "displayUnit": "ºF - Fahrenheit",
+      "isSystemDefault": true
     }, {
       "ms_type": "M",
-      "unit_type": "DISTANCE",
+      "unitType": "DISTANCE",
       "unit": "km",
-      "display_unit": "Kilometres",
-      "is_system_default": false
+      "displayUnit": "Kilometres",
+      "isSystemDefault": false
     },
     {
       "ms_type": "M",
-      "unit_type": "VOLUME",
+      "unitType": "VOLUME",
       "unit": "litres",
-      "display_unit": "Litres",
-      "is_system_default": false
+      "displayUnit": "Litres",
+      "isSystemDefault": false
     },
     {
       "ms_type": "M",
-      "unit_type": "TEMPERATURE",
+      "unitType": "TEMPERATURE",
       "unit": "celsius",
-      "display_unit": "ºC - Celsius",
-      "is_system_default": false
+      "displayUnit": "ºC - Celsius",
+      "isSystemDefault": false
     }
     ]
   };
@@ -197,56 +197,56 @@ describe('UnitScreenComponent', () => {
 
   describe('createDropdownOptions', () => {
 
-    it('should create arrays for dropdown if apiResponse.system_prefs available', () => {
+    it('should create arrays for dropdown if apiResponse.systemUnitConfig available', () => {
       component.apiResponse = apiResponse
       component.createDropdownOptions();
       let distanceArr = [
         {
           "ms_type": "I",
-          "unit_type": "DISTANCE",
+          "unitType": "DISTANCE",
           "unit": "mi",
-          "display_unit": "Miles",
-          "is_system_default": true
+          "displayUnit": "Miles",
+          "isSystemDefault": true
         },
         {
           "ms_type": "M",
-          "unit_type": "DISTANCE",
+          "unitType": "DISTANCE",
           "unit": "km",
-          "display_unit": "Kilometres",
-          "is_system_default": false
+          "displayUnit": "Kilometres",
+          "isSystemDefault": false
         }];
 
       let volumeArr = [
         {
           "ms_type": "I",
-          "unit_type": "VOLUME",
+          "unitType": "VOLUME",
           "unit": "gallons",
-          "display_unit": "Gallons",
-          "is_system_default": true
+          "displayUnit": "Gallons",
+          "isSystemDefault": true
         },
         {
           "ms_type": "M",
-          "unit_type": "VOLUME",
+          "unitType": "VOLUME",
           "unit": "litres",
-          "display_unit": "Litres",
-          "is_system_default": false
+          "displayUnit": "Litres",
+          "isSystemDefault": false
         }
       ];
 
       let temperatureArr = [
         {
           "ms_type": "I",
-          "unit_type": "TEMPERATURE",
+          "unitType": "TEMPERATURE",
           "unit": "fahrenheit",
-          "display_unit": "ºF - Fahrenheit",
-          "is_system_default": true
+          "displayUnit": "ºF - Fahrenheit",
+          "isSystemDefault": true
         },
         {
           "ms_type": "M",
-          "unit_type": "TEMPERATURE",
+          "unitType": "TEMPERATURE",
           "unit": "celsius",
-          "display_unit": "ºC - Celsius",
-          "is_system_default": false
+          "displayUnit": "ºC - Celsius",
+          "isSystemDefault": false
         }
       ];
 
@@ -256,8 +256,8 @@ describe('UnitScreenComponent', () => {
 
     });
 
-    it('should handle arrays for dropdown if apiResponse.system_prefs not available', () => {
-      component.apiResponse.system_prefs = null;
+    it('should handle arrays for dropdown if apiResponse.systemUnitConfig not available', () => {
+      component.apiResponse.systemUnitConfig = null;
       component.createDropdownOptions();
       expect(component.distanceArr).toEqual(undefined);
       expect(component.volumeArr).toEqual(undefined);
@@ -268,7 +268,7 @@ describe('UnitScreenComponent', () => {
 
 
   // this UT is failing randomly
-  it('should create originalUserUnitPref from user_prefs', fakeAsync(() => {
+  it('should create originalUserUnitPref from userPrefs', fakeAsync(() => {
     component.unitForm = formBuilder.group({
       distance: [''],
       volume: [''],
@@ -294,18 +294,18 @@ describe('UnitScreenComponent', () => {
   }));
 
   // this UT is failing randomly
-  it('should create originalUserUnitPref from system_prefs if user_prefs is empty', fakeAsync(() => {
+  it('should create originalUserUnitPref from systemUnitConfig if userPrefs is empty', fakeAsync(() => {
     component.unitForm = formBuilder.group({
       distance: [''],
       volume: [''],
       temperature: [''],
     });
 
-    apiResponse.user_prefs = null;
+    apiResponse.userPrefs = null;
     component.apiResponse = apiResponse;
-    component.distanceArr = apiResponse.system_prefs.filter(ele => ele.unit_type === 'DISTANCE');
-    component.volumeArr = apiResponse.system_prefs.filter(ele => ele.unit_type === 'VOLUME');
-    component.temperatureArr = apiResponse.system_prefs.filter(ele => ele.unit_type === 'TEMPERATURE');
+    component.distanceArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'DISTANCE');
+    component.volumeArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'VOLUME');
+    component.temperatureArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'TEMPERATURE');
 
     component.createUserUnitPref();
 

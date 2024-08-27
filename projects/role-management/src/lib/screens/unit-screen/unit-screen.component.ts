@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { IntercomService, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { SettingConfirmationPopupComponent } from '../../components/setting-confirmation-popup/setting-confirmation-popup.component';
 import { Location } from '@angular/common';
-import { Observable } from 'rxjs';
+import { UnitPreferencesResourceService } from 'api-lib';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -37,7 +37,8 @@ export class UnitScreenComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private intercomService: IntercomService,
-    private location: Location
+    private location: Location,
+    private unitPreferencesResourceService: UnitPreferencesResourceService
   ) {
     this.createForm();
   }
@@ -58,101 +59,38 @@ export class UnitScreenComponent implements OnInit {
 
   //get values for all dropdown
   getUserAndDropdownData() {
-
-    this.apiResponse = {
-      "user_id": 3925,
-      "user_prefs": [
-        {
-          "unit_type": "DISTANCE",
-          "unit": "km",
-          "display_unit": "Kilometres"
-        },
-        {
-          "unit_type": "VOLUME",
-          "unit": "litres",
-          "display_unit": "Litres"
-        },
-        {
-          "unit_type": "TEMPERATURE",
-          "unit": "celsius",
-          "display_unit": "ºC - Celsius"
-        }
-      ],
-      "system_prefs": [{
-        "ms_type": "I",
-        "unit_type": "DISTANCE",
-        "unit": "mi",
-        "display_unit": "Miles",
-        "is_system_default": true
-      },
-      {
-        "ms_type": "I",
-        "unit_type": "VOLUME",
-        "unit": "gallons",
-        "display_unit": "Gallons",
-        "is_system_default": true
-      },
-      {
-        "ms_type": "I",
-        "unit_type": "TEMPERATURE",
-        "unit": "fahrenheit",
-        "display_unit": "ºF - Fahrenheit",
-        "is_system_default": true
-      }, {
-        "ms_type": "M",
-        "unit_type": "DISTANCE",
-        "unit": "km",
-        "display_unit": "Kilometres",
-        "is_system_default": false
-      },
-      {
-        "ms_type": "M",
-        "unit_type": "VOLUME",
-        "unit": "litres",
-        "display_unit": "Litres",
-        "is_system_default": false
-      },
-      {
-        "ms_type": "M",
-        "unit_type": "TEMPERATURE",
-        "unit": "celsius",
-        "display_unit": "ºC - Celsius",
-        "is_system_default": false
-      }
-      ]
-    };
-
-    this.createDropdownOptions();
-    this.createUserUnitPref();
-
-
+    this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(72).subscribe(res => {
+      this.apiResponse = res;
+      this.createDropdownOptions();
+      this.createUserUnitPref();
+    });
   }
 
   //manipulate response object as required for dropdown array.
   createDropdownOptions() {
-    this.distanceArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'DISTANCE');
-    this.volumeArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'VOLUME');
-    this.temperatureArr = this.apiResponse.system_prefs?.filter(ele => ele.unit_type === 'TEMPERATURE');
+    this.distanceArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'DISTANCE');
+    this.volumeArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'VOLUME');
+    this.temperatureArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'TEMPERATURE');
   }
 
   //manipulate response object as required for bind values to screen and bind data.
   createUserUnitPref() {
 
-    //if there data for user -> manipulate user_prefs.
-    if (this.apiResponse.user_prefs?.length) {
+    //if there data for user -> manipulate userPrefs.
+    if (this.apiResponse.userPrefs?.length) {
       this.originalUserUnitPref = {
-        distance: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "DISTANCE").unit,
-        volume: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "VOLUME").unit,
-        temperature: this.apiResponse.user_prefs?.find(ele => ele.unit_type === "TEMPERATURE").unit,
+        distance: this.apiResponse.userPrefs?.find(ele => ele.unitType === "DISTANCE").unit,
+        volume: this.apiResponse.userPrefs?.find(ele => ele.unitType === "VOLUME").unit,
+        temperature: this.apiResponse.userPrefs?.find(ele => ele.unitType === "TEMPERATURE").unit,
       };
       this.unitForm.setValue(this.originalUserUnitPref);
 
     } else {
-      //if there is no data for user -> manipulate system_prefs i.e system_prefs saved in local arrays.
+      //if there is no data for user -> manipulate systemUnitConfig i.e systemUnitConfig saved in local arrays.
       this.originalUserUnitPref = {
-        distance: this.distanceArr?.find(ele => ele.is_system_default === true).unit,
-        volume: this.volumeArr?.find(ele => ele.is_system_default === true).unit,
-        temperature: this.temperatureArr?.find(ele => ele.is_system_default === true).unit,
+        distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+        volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+        temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
       };
       this.unitForm.setValue(this.originalUserUnitPref);
     }
@@ -191,9 +129,9 @@ export class UnitScreenComponent implements OnInit {
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
         let obj = {
-          distance: this.distanceArr?.find(ele => ele.is_system_default === true).unit,
-          volume: this.volumeArr?.find(ele => ele.is_system_default === true).unit,
-          temperature: this.temperatureArr?.find(ele => ele.is_system_default === true).unit,
+          distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+          volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+          temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
         };
         this.unitForm.setValue(obj);
         this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);

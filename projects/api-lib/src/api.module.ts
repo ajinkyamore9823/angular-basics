@@ -79,6 +79,7 @@ import { FilterVehiclesResourceService } from './api/filterVehiclesResource.serv
 import { DtcMasterControllerService } from './api/dtcMasterController.service';
 import { FleetResourceService } from './api/fleetResource.service';
 import { CertificateControllerService } from './api/certificateController.service';
+import { UnitPreferencesResourceService } from './api/unitPreferencesResource.service';
 
 /*
     // jscpd:ignore-start
@@ -158,7 +159,8 @@ import { CertificateControllerService } from './api/certificateController.servic
     FilterVehiclesResourceService,
     DtcMasterControllerService,
     FleetResourceService,
-    CertificateControllerService
+    CertificateControllerService,
+    UnitPreferencesResourceService
  ]
 })
 /*
