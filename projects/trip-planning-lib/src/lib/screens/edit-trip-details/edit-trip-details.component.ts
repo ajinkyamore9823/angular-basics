@@ -582,6 +582,21 @@ export class EditTripDetailsComponent implements OnInit {
       // this will return and API call code will not execute.
       return;
     }
+
+    const confirmEditPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Trip Edit",
+        description: `Are you sure you want to edit the trip "${this.vehicleForm.controls.tripName.value}"?`,
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: true,
+    });
+  
+    confirmEditPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -632,7 +647,11 @@ export class EditTripDetailsComponent implements OnInit {
         });
       }
     });
+  } else {
+    console.log("Trip edit action was canceled by the user.");
   }
+});
+}
 
   onAddStopsBtnClick(){
     if (this.stopsArr.length === 4) {

@@ -1446,6 +1446,20 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_geo_created_success = this.translateService.instant(this.GEO_CREATED_SUCCESS);
 
+    const confirmEditPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence Configuration",
+        description: "Are you sure you want to save this geofence configuration?",
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: true,
+    });
+  
+    confirmEditPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     console.log('Selected Map Style:', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_creating_new_geo, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
@@ -1462,8 +1476,12 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-    })
+    });
+  } else {
+    console.log("Geofence configuration save action was canceled by the user.");
   }
+});
+}
 
   updateGeoFenceConfigDetails(requestBody) {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);

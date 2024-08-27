@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AccountResourceService, AuthorityGroupDTO, CreateRoleDTO, RoleDTO, UpdateRoleRequestDTO, UserResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Subscription } from 'rxjs';
 import * as _ from 'lodash';
 import { RolesSelectionPopupComponent } from '../../components/roles-selection-popup/roles-selection-popup.component';
@@ -101,79 +101,97 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
    /*
     // jscpd:ignore-start
   */
-  createRole() {
-
-    const updated_error_in_role_update =  this.translateService.instant(this.ERROR_IN_ROLE_UPDATE);
-    const updated_no_permission =  this.translateService.instant(this.NO_PERMISSION);
-    const updated_role_updated =  this.translateService.instant(this.ROLE_UPDATED);
-    const updated_role_updated_desc =  this.translateService.instant(this.ROLE_UPDATED_DESC);
-    const updated_success =  this.translateService.instant(this.SUCCESS);
-    const updated_role_updated_success =  this.translateService.instant(this.ROLE_UPDATED_SUCCESS);
-    const updated_failed_to_update =  this.translateService.instant(this.FAILED_TO_UPDATE);
-    const updated_failed_to_update_desc =  this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
-    const updated_access_denied =  this.translateService.instant(this.ACCESS_DENIED);
-    const updated_dosent_have_permission =  this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
-    const updated_role_exist=  this.translateService.instant(this.ROLE_EXIST);
-    const updated_role_exist_desc =  this.translateService.instant(this.ROLE_EXIST_DESC);
-    const updated_please_fill_details =  this.translateService.instant(this.PLEASE_FILL_DETAILS);
-    const updated_fill_required =  this.translateService.instant(this.FILL_REQUIRED);
-
-    if (!this.validate()) {
-      this.intercom.showToaster(updated_please_fill_details, updated_fill_required, TOASTER_TYPES.ERROR);
-      return;
-    }
-
-    let acceptedAuthorities = [];
-    Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
-      const list = [];
-      privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
-        list.push(privilege.authorityName);
+    createRole() {
+      const updated_error_in_role_update = this.translateService.instant(this.ERROR_IN_ROLE_UPDATE);
+      const updated_no_permission = this.translateService.instant(this.NO_PERMISSION);
+      const updated_role_updated = this.translateService.instant(this.ROLE_UPDATED);
+      const updated_role_updated_desc = this.translateService.instant(this.ROLE_UPDATED_DESC);
+      const updated_success = this.translateService.instant(this.SUCCESS);
+      const updated_role_updated_success = this.translateService.instant(this.ROLE_UPDATED_SUCCESS);
+      const updated_failed_to_update = this.translateService.instant(this.FAILED_TO_UPDATE);
+      const updated_failed_to_update_desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
+      const updated_access_denied = this.translateService.instant(this.ACCESS_DENIED);
+      const updated_dosent_have_permission = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+      const updated_role_exist = this.translateService.instant(this.ROLE_EXIST);
+      const updated_role_exist_desc = this.translateService.instant(this.ROLE_EXIST_DESC);
+      const updated_please_fill_details = this.translateService.instant(this.PLEASE_FILL_DETAILS);
+      const updated_fill_required = this.translateService.instant(this.FILL_REQUIRED);
+  
+      if (!this.validate()) {
+        this.intercom.showToaster(updated_please_fill_details, updated_fill_required, TOASTER_TYPES.ERROR);
+        return;
+      }
+  
+      let acceptedAuthorities = [];
+      Object.values(this.privilegesOptions).forEach((privilegeGroup: any) => {
+        const list = [];
+        privilegeGroup.filter((privilege: any) => privilege.enabled).forEach(privilege => {
+          list.push(privilege.authorityName);
+        });
+        acceptedAuthorities = acceptedAuthorities.concat(list);
       });
-      acceptedAuthorities = acceptedAuthorities.concat(list);
-    });
-
-    if (acceptedAuthorities.length == 0) {
-      this.intercom.showToaster(updated_error_in_role_update, updated_no_permission, TOASTER_TYPES.ERROR);
-      return false;
-    }
-    // Api Request Object (~ do not know what to pass inside desceiption)
-    let newRole: UpdateRoleRequestDTO | any;
-    newRole = {
-      authorities: acceptedAuthorities,
-      description: this.newRoleForm.controls['roleInput'].value,
-      name: this.newRoleForm.controls['roleInput'].value,
-      roleId: this.selectedRole.id,
-      dashboardId: this.newRoleForm.controls['selectedDashboardForm'].value.id
-    };
-    if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
-      this.accountService.updateRoleUsingPUT(newRole).subscribe(
-        (resp) => {
-          this.intercom.showToaster(updated_role_updated, updated_role_updated_desc, TOASTER_TYPES.SUCCESS);
-          this.intercom.setPersist('selectedRole', resp);
-          this.intercom.showToaster(updated_success, updated_role_updated_success, TOASTER_TYPES.SUCCESS);
-          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
-          console.log('Edited: ', resp);
-
-          return resp;
+  
+      if (acceptedAuthorities.length == 0) {
+        this.intercom.showToaster(updated_error_in_role_update, updated_no_permission, TOASTER_TYPES.ERROR);
+        return false;
+      }
+  
+      let newRole: UpdateRoleRequestDTO | any;
+      newRole = {
+        authorities: acceptedAuthorities,
+        description: this.newRoleForm.controls['roleInput'].value,
+        name: this.newRoleForm.controls['roleInput'].value,
+        roleId: this.selectedRole.id,
+        dashboardId: this.newRoleForm.controls['selectedDashboardForm'].value.id
+      };
+  
+      const roleName = this.newRoleForm.controls['roleInput'].value;
+      const confirmEditPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "Confirm role updation",
+          description: `Do you want to proceed with updation of role: ${roleName}?`,
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: true,
+          type: TOASTER_TYPES.CONFIRMATION
         },
-        (err) => {
-          let title = this.translateService.instant(this.FAILED_TO_UPDATE);
-          let desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
-          if (err.status === 403) {
-            title = this.translateService.instant(this.ACCESS_DENIED);
-            desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+        disableClose: true,
+      });
+  
+      confirmEditPopup.afterClosed().subscribe((d) => {
+        if (d?.data === "success") {
+          if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
+            this.accountService.updateRoleUsingPUT(newRole).subscribe(
+              (resp) => {
+                this.intercom.showToaster(updated_role_updated, updated_role_updated_desc, TOASTER_TYPES.SUCCESS);
+                this.intercom.setPersist('selectedRole', resp);
+                this.intercom.showToaster(updated_success, updated_role_updated_success, TOASTER_TYPES.SUCCESS);
+                this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+                console.log('Edited: ', resp);
+      
+                return resp;
+              },
+              (err) => {
+                let title = this.translateService.instant(this.FAILED_TO_UPDATE);
+                let desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
+                if (err.status === 403) {
+                  title = this.translateService.instant(this.ACCESS_DENIED);
+                  desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+                }
+                else if (err.status === 409) {
+                  title = this.translateService.instant(this.ROLE_EXIST);
+                  desc = this.translateService.instant(this.ROLE_EXIST_DESC);
+                }
+                this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+                this.newRoleError = true;
+                this.roleAlreadyExistError = true;
+              }
+            );
           }
-          else if (err.status === 409) {
-            title = this.translateService.instant(this.ROLE_EXIST);
-            desc = this.translateService.instant(this.ROLE_EXIST_DESC);
-          }
-          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-          this.newRoleError = true;
-          this.roleAlreadyExistError = true;
         }
-      );
-    }
+      });
   }
+  
    /*
     // jscpd:ignore-end
   */

@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { TrackVehicleControllerService } from 'api-lib';
 import { VehicleAdtnlDetailsReqDTO } from 'api-lib/model/vehicleAdtnlDetailsReqDTO';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
   selector: 'lib-edit-vehicle-monitoring',
@@ -42,7 +43,8 @@ export class EditVehicleMonitoringComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private trackVehicleControllerService:TrackVehicleControllerService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private dialog: MatDialog,
   ) { }
 
   contentOptions = {
@@ -110,6 +112,21 @@ export class EditVehicleMonitoringComponent implements OnInit {
           return;
         }
 
+        const confirmEditPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: "Confirm Vehicle Details Update",
+            description: `Are you sure you want to update the vehicle details?`,
+            showLoading: false,
+            showCompleted: false,
+            showConfirm: true,
+            type: TOASTER_TYPES.CONFIRMATION
+          },
+          disableClose: true,
+        });
+      
+        confirmEditPopup.afterClosed().subscribe(result => {
+          if (result?.data === "success") {
+
         if (this.getformControls()) {
           let params: VehicleAdtnlDetailsReqDTO | any;
           params = {
@@ -143,10 +160,13 @@ export class EditVehicleMonitoringComponent implements OnInit {
                 desc = this.translateService.instant(this.FAILED_UPDATE_VEHICLE_DETAILS_DESC);
               }
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-          });
-      }
-
-  }
+            });
+          }
+        } else {
+          console.log("Vehicle details update action was canceled by the user.");
+        }
+      });
+    }
 
   ngOnInit(): void {
 

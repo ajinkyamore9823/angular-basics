@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { ColumnMode } from "@swimlane/ngx-datatable";
-import { IntercomService, TOASTER_TYPES } from "common-lib";
+import { IntercomService, PopupComponent, TOASTER_TYPES } from "common-lib";
 import * as moment_ from "moment";
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -318,7 +318,20 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   };
 
   onSaveClick() {
-
+    const confirmEditPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Mapping Update",
+        description: `Are you sure you want to update the vehicle-driver mappings for this trip?`,
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: true,
+    });
+  
+    confirmEditPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     let obj = {
       mappingStatus: 'Mapped',
       vehicleDriverMappings: this.selectedTableData.map(ele => { return { driverId: ele.driverId, vin: ele.vin } })
@@ -347,8 +360,11 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         });
       }
     });
-
+  } else {
+    console.log("Mapping update action was canceled by the user.");
   }
+});
+}
 
  /*
     // jscpd:ignore-end
