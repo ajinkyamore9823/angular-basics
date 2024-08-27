@@ -59,7 +59,8 @@ export class UnitScreenComponent implements OnInit {
 
   //get values for all dropdown
   getUserAndDropdownData() {
-    this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(72).subscribe(res => {
+    let userId = this.intercomService.getPersist('userData').id;
+    this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(userId).subscribe(res => {
       this.apiResponse = res;
       this.createDropdownOptions();
       this.createUserUnitPref();
@@ -196,7 +197,3 @@ export class UnitScreenComponent implements OnInit {
     }
   }
 }
-function canDeactivate() {
-  throw new Error('Function not implemented.');
-}
-

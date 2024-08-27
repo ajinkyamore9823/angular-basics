@@ -5,11 +5,12 @@ import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, Re
 import { TranslateModule } from '@ngx-translate/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { IntercomService, RouterEventsService } from 'common-lib';
+import { IntercomService, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
 import { SettingConfirmationPopupComponent } from '../../components/setting-confirmation-popup/setting-confirmation-popup.component';
 import { of } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
+import { UnitPreferencesResourceService } from 'api-lib';
 
 
 class MockMatDialog {
@@ -28,6 +29,56 @@ describe('UnitScreenComponent', () => {
   let routerSpy: jasmine.SpyObj<Router>;
   let mockDialog: MockMatDialog;
   let location: Location;
+
+  let distanceArr = [
+    {
+      "ms_type": "I",
+      "unitType": "DISTANCE",
+      "unit": "mi",
+      "displayUnit": "Miles",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "DISTANCE",
+      "unit": "km",
+      "displayUnit": "Kilometres",
+      "isSystemDefault": false
+    }];
+
+  let volumeArr = [
+    {
+      "ms_type": "I",
+      "unitType": "VOLUME",
+      "unit": "gallons",
+      "displayUnit": "Gallons",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "VOLUME",
+      "unit": "litres",
+      "displayUnit": "Litres",
+      "isSystemDefault": false
+    }
+  ];
+
+  let temperatureArr = [
+    {
+      "ms_type": "I",
+      "unitType": "TEMPERATURE",
+      "unit": "fahrenheit",
+      "displayUnit": "ºF - Fahrenheit",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "TEMPERATURE",
+      "unit": "celsius",
+      "displayUnit": "ºC - Celsius",
+      "isSystemDefault": false
+    }
+  ];
 
   let apiResponse = {
     "user_id": 3925,
@@ -99,8 +150,14 @@ describe('UnitScreenComponent', () => {
     const routerEventsServiceStub = () => ({ getPreviousUrl: string => ({}) });
 
     const intercomServiceStub = () => ({
-      showToaster: (string, string1, eRROR) => ({})
+      showToaster: (string, string1, eRROR) => ({}),
+      getPersist: (string) => ({ id: 72 }),
     });
+
+    const unitPreferencesResourceServiceStub = () => ({
+      getAllSystemUnitPreferencesUsingGET: (userId) => ({ subscribe: (callback) => callback(apiResponse) }),
+    });
+
 
 
 
@@ -117,8 +174,9 @@ describe('UnitScreenComponent', () => {
           multi: true,
           useExisting: UnitScreenComponent,
         },
-        FormBuilder,
         { provide: Location, useClass: Location },
+        { provide: UnitPreferencesResourceService, useFactory: unitPreferencesResourceServiceStub },
+        FormBuilder,
       ]
     }).compileComponents();
 
@@ -369,7 +427,8 @@ describe('UnitScreenComponent', () => {
     const mockDialogData = {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
-      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONTINUE'
     };
     spyOn(component, 'updateUserSettings');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
@@ -385,7 +444,8 @@ describe('UnitScreenComponent', () => {
     const mockDialogData = {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
-      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG'
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONTINUE'
     }
     spyOn(component, 'manageRedirection');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
@@ -406,6 +466,72 @@ describe('UnitScreenComponent', () => {
     expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
     expect(routerSpy.navigate).toHaveBeenCalled();
 
+  });
+
+  it('should open confirmation dialog on restoreClick', () => {
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_CONFIRM_MSG',
+      confirmButtonText: 'COMMON.CONFIRM'
+    }
+    component.distanceArr = distanceArr;
+    component.volumeArr = volumeArr;
+    component.temperatureArr = temperatureArr;
+
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    const dialogRef = { afterClosed: () => of({ data: 'success' }) };
+
+    spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+    spyOn(component.unitForm, 'setValue');
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+
+    component.restoreClick();
+
+    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledWith(SettingConfirmationPopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.unitForm.setValue).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalled();
+
+  });
+  
+
+  it('should call getAllSystemUnitPreferencesUsingGET with user id', () => {
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    spyOn(unitPreferencesResourceServiceStub,'getAllSystemUnitPreferencesUsingGET').and.callThrough();
+    spyOn(component,'createDropdownOptions');
+    spyOn(component,'createUserUnitPref');
+
+
+    component.getUserAndDropdownData();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.getAllSystemUnitPreferencesUsingGET).toHaveBeenCalled();
+    expect(component.createDropdownOptions).toHaveBeenCalled();
+    expect(component.createUserUnitPref).toHaveBeenCalled();
+
+
+  });
+
+  it('should call updateUserSettings and should update data', () => {
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+    component.unitForm = unitForm;
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+
+    component.updateUserSettings();
+
+    expect(component.originalUserUnitPref).toEqual(component.unitForm.value);
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
   });
 
 
