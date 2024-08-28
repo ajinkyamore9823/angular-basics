@@ -1641,7 +1641,7 @@
         "GOOD":"BIEN",
         "BATTERY":"Batterie",
         "FUEL":"Carburant",
-        "VIEW":"Voir"
+        "VIEW_ALL":"Tout afficher"
       },
       "TRIPS": {
         "MODEL": "Modèle",

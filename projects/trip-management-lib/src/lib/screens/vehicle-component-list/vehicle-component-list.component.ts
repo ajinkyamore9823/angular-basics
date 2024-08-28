@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
 
 
@@ -53,6 +53,18 @@ export class VehicleComponentListComponent implements OnInit {
   badComponentsCount;
   okComponentsCount;
   initCounts = false;
+   // pagination
+   CURR_PAGE = 1;
+   PAGES = 0;
+   selectedPageSize = 15;
+   pageSizeOptions = [
+     { value: "5" },
+     { value: "10" },
+     { value: "15" },
+     { value: "20" },
+     { value: "25" },
+   ];
+   paginatedComponents: any[] = [];
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -81,6 +93,7 @@ export class VehicleComponentListComponent implements OnInit {
       this.activeFilterStatus ? this.activeFilterStatus : undefined,
     ).subscribe((resp: any) => {
       this.filteredComponents = resp.componentDetailsDTO;
+      this.createPagination();
       this.vin = this.filteredComponents[0].vin;
       if (!this.initCounts) {
         this.criticalComponentsCount = resp.criticalComponentsCount;
@@ -90,6 +103,27 @@ export class VehicleComponentListComponent implements OnInit {
         this.initCounts = true;
       }
     });
+  }
+
+  createPagination() {
+    if (this.filteredComponents.length) {
+      this.paginatedComponents = PaginationComponent.processPages(this.filteredComponents, this.PAGES, this.selectedPageSize);
+      this.PAGES = this.paginatedComponents.length;
+    } else {
+      this.paginatedComponents = [[]];
+      this.PAGES = this.paginatedComponents.length;
+      this.CURR_PAGE = 1;
+    }
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.CURR_PAGE = 1;
+    this.fetchComponentData(this.selectedVehicleId);
+  }
+
+  afterPageSelected(page: any) {
+    this.CURR_PAGE = page;
   }
 
   filterClickHandle(item: string): void {
