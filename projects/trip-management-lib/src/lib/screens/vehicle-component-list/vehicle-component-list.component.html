@@ -147,14 +147,14 @@
             {{'COMMON.NO_DATA_FOUND'| translate}}
           </div>
 
-          <div class="row-sb p-3 vcenter page-container-top br-none">
+          <div class="row-sb p-3 vcenter page-container-top br-none remove-right-left-padding">
             <div *ngIf="filteredComponents?.length > 5" class="page-size-container">
               <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
             </div>
-            <div class="px-3" *ngIf="PAGES > 1">
+            <div *ngIf="PAGES > 1">
               <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
                 (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
               </pagination>

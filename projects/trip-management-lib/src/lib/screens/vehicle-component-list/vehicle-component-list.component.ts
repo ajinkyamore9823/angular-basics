@@ -143,6 +143,7 @@ export class VehicleComponentListComponent implements OnInit {
   }
 
   filterByStatus(status: string): void {
+    this.CURR_PAGE = 1;
     if (this.activeFilterStatus === status) {
       this.activeFilterStatus = null;
       this.fetchComponentData(this.selectedVehicleId);
