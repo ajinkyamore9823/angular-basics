@@ -1,51 +1,114 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
 import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, PackageVersionResourceService } from 'api-lib';
 
 import { NewCampaignScreenComponent } from './new-campaign-screen.component';
 
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
+import { NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
   let fixture: ComponentFixture<NewCampaignScreenComponent>;
-  let router: Router;
-  let intercomService: IntercomService;
-
-  const deviceGroupControllerServiceSpy = jasmine.createSpyObj('deviceGroupControllerService', ['getDevicesWithFilterUsingPOST']);
-  const fakeDeviceGroups = [{ id: 1, name: 'Group 1' }, { id: 2, name: 'Group 2' }];
 
   beforeEach(() => {
+    const routerStub = () => ({ navigateByUrl: string => ({}) });
     const intercomServiceStub = () => ({
-      getISub: string => ({ subscribe: f => f({}) })
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      getISub:()=>({ subscribe: (callback) => callback({customerId:1})})
     });
-    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule']);
+    const dialogRef = () =>({
+      afterClosed: () => ({ subscribe: (callback) => callback() })
+    })
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef()
+    });
+    const deviceGroupControllerServiceStub = () => ({
+      getDevicesWithFilterUsingPOST: (filterCriteria, num1, num2) => ({
+        subscribe: (callback) => callback()
+      }),
+      getDeviceGroupSummaryUsingGET: (deviceId, num1, num2, sortType) => ({
+        subscribe: (callback) => callback()
+      }),
+    });
+    const packageVersionResourceServiceStub = ()=>({
+      getPackageVersionBySearchCriteriaUsingPOST: (filterCriteria, selectedCustomerId, param1, param2, param3, param4) => ({
+        subscribe: (callback) => callback()
+      }),
+    });
+    const deviceTypeControllerServiceStub = ()=>({
+      getDeviceTypesUsingGET: (selectedCustomerId, num1, num2) => ({
+        subscribe: (callback) => callback()
+      }),
+    });
+    const deviceControllerServiceStub = ()=>({
+      getActiveFaultsUsingGET:()=>({ subscribe: (callback) => callback() }),
+      getDeviceWithFilterUsingPOST:(filter)=>({ 
+        subscribe: (callback) => callback() 
+      }),
+      getDeviceWithBusPositionUsingPOST:(filter)=>({ 
+        subscribe: (callback) => callback() 
+      }),
+      getDeviceDetailsBySearchUsingPOST: (filter, num1, num2, sortType) => ({
+        subscribe: (callback) => callback()
+      }),
+    });
+    const localStorageStub = {
+      getItem: (key: string) => {
+        if (key === 'selectedPackageVersionId') {
+          return JSON.stringify({ data: { packageVersionId: 1 } });
+        }
+      }
+    };
 
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCampaignScreenComponent],
-      imports: [MatDialogModule, RouterTestingModule, HttpClientTestingModule],
-      providers: [DeviceTypeControllerService, DeviceControllerService,
-         DeviceGroupControllerService, PackageVersionResourceService, 
-         { provide: IntercomService, useFactory: intercomServiceStub },
-         { provide: IntercomService, useValue: intercomServiceSpy }]
+      imports: [TranslateModule.forRoot(), MatDialogModule, RouterTestingModule, HttpClientTestingModule],
+      providers: [
+        { provide: Router, useFactory: routerStub },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: DeviceGroupControllerService, useFactory: deviceGroupControllerServiceStub },
+        { provide: PackageVersionResourceService, useFactory: packageVersionResourceServiceStub },
+        { provide: DeviceTypeControllerService, useFactory: deviceTypeControllerServiceStub },
+        { provide: DeviceControllerService, useFactory: deviceControllerServiceStub },
+        { provide: localStorage, useValue: localStorageStub },
+        TranslateService
+        ]
     });
     fixture = TestBed.createComponent(NewCampaignScreenComponent);
-    intercomService = TestBed.inject(IntercomService);
     component = fixture.componentInstance;
-    
+    spyOn(localStorage, 'getItem').and.callFake(localStorageStub.getItem);
   });
 
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('ngAfterViewInit', () => {
+    component.ngAfterViewInit();
+    expect(component.packageDataCount).toBe(1);
+    expect(component.createCampaignData.packageData).toEqual({ packageVersionId: 1 });
+  });
+
+  it('ngOnInit', () => {
+    // component.ngOnInit();
+  });
+
+  it('changeView', () => {
+    component.changeView('view');
+  });
+
+  it('ngOnChanges', () => {
+    const simpleChanges = {}
+    component.ngOnChanges(simpleChanges);
+  });
 
   // it('should set packageData and packageDataCount if data is present in localStorage', () => {
   //   const testData = { data: { yourPackageData: 'yourPackageValue' } };
