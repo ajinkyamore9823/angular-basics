@@ -65,7 +65,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     vehicleType: '',
     fuelType: '',
     vehicleBrands: []
-};
+  };
+  vehicleImages = {
+    'Car': 'assets/img/vehicle_car.png',
+    'Bike': 'assets/img/Bike.png',
+    'Bus': 'assets/img/Bus.png',
+    'Passenger Vehicle': 'assets/img/Passenger_Car.png',
+  };
   selectedVehicleType: any;
   selectedFuelType: any;
   selectedVehicleBrands: string[] = [];

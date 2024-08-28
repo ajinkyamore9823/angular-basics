@@ -63,7 +63,7 @@
 
   .download-btn {
     height: 34px;
-    width: 128px;
+    width: auto;
     border-radius: 7px;
     display: flex;
     align-items: center;
@@ -305,4 +305,13 @@
 
 .selected-row {
   background-color: #2F404C !important;
+}
+
+.br-none {
+  border-top: none;
+}
+
+.remove-right-left-padding {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
