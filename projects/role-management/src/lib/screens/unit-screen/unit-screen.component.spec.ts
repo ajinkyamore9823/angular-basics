@@ -1,13 +1,13 @@
 import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
 
 import { UnitScreenComponent } from './unit-screen.component';
-import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
 import { UnitPreferencesResourceService } from 'api-lib';
 
@@ -155,9 +155,10 @@ describe('UnitScreenComponent', () => {
 
     const unitPreferencesResourceServiceStub = () => ({
       getAllSystemUnitPreferencesUsingGET: (userId) => ({ subscribe: (callback) => callback(apiResponse) }),
+      saveUserUnitPreferencesUsingPOST:() => ({ subscribe: (callback) => callback({}) })
     });
 
-
+    const errorHandlingServiceStub = () => ({});
 
 
     await TestBed.configureTestingModule({
@@ -175,6 +176,8 @@ describe('UnitScreenComponent', () => {
         },
         { provide: Location, useClass: Location },
         { provide: UnitPreferencesResourceService, useFactory: unitPreferencesResourceServiceStub },
+        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+
         FormBuilder,
       ]
     }).compileComponents();
@@ -380,6 +383,45 @@ describe('UnitScreenComponent', () => {
     flush();
   }));
 
+
+  // this UT is failing randomly
+  it('should create originalUserUnitPref from userPrefs', fakeAsync(() => {
+    component.unitForm = formBuilder.group({
+      distance: [''],
+      volume: [''],
+      temperature: ['']
+    });
+
+    apiResponse.userPrefs = [
+      {
+        "unitType": "NOT_REQUIRED_OBJ",
+        "unit": "lNOT_REQUIRED_OBJitres",
+        "displayUnit": "NOT_REQUIRED_OBJ"
+      }
+    ],
+      component.apiResponse = apiResponse;
+    component.distanceArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'DISTANCE');
+    component.volumeArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'VOLUME');
+    component.temperatureArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'TEMPERATURE');
+
+    component.createUserUnitPref();
+
+    tick(100);
+    expect(component.originalUserUnitPref).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    expect(component.unitForm.value).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    flush();
+
+  }));
+
+
   it('should check values with originals', () => {
     const originalUserUnitPref = {
       distance: 'km',
@@ -428,8 +470,8 @@ describe('UnitScreenComponent', () => {
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
       confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
       confirmButtonText: 'COMMON.CONFIRM',
-      type:TOASTER_TYPES.CONFIRMATION
-  };
+      type: TOASTER_TYPES.CONFIRMATION
+    };
     spyOn(component, 'updateUserSettings');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
@@ -440,14 +482,35 @@ describe('UnitScreenComponent', () => {
     expect(component.updateUserSettings).toHaveBeenCalled()
   });
 
+  it('should open error dialog on submitClick if form is not valid', () => {
+
+    const unitForm = new FormGroup({
+      distance: new FormControl('', Validators.required),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+
+    component.unitForm = unitForm;
+    spyOn(component.unitForm, 'markAllAsTouched');
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+
+    component.submitClick();
+
+    expect(component.unitForm.markAllAsTouched).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalled();
+
+  });
+
   it('should open confirmation dialog on cancelClick', () => {
     const mockDialogData = {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
       confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
       confirmButtonText: 'COMMON.CONFIRM',
-      type:TOASTER_TYPES.CONFIRMATION
-  }
+      type: TOASTER_TYPES.CONFIRMATION
+    }
     spyOn(component, 'manageRedirection');
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
@@ -475,8 +538,8 @@ describe('UnitScreenComponent', () => {
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
       confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
       confirmButtonText: 'COMMON.CONFIRM',
-      type:TOASTER_TYPES.CONFIRMATION
-  }
+      type: TOASTER_TYPES.CONFIRMATION
+    }
     component.distanceArr = distanceArr;
     component.volumeArr = volumeArr;
     component.temperatureArr = temperatureArr;
@@ -496,7 +559,7 @@ describe('UnitScreenComponent', () => {
     expect(intercomService1.showToaster).toHaveBeenCalled();
 
   });
-  
+
 
   it('should call getAllSystemUnitPreferencesUsingGET with user id', () => {
     const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
@@ -504,9 +567,9 @@ describe('UnitScreenComponent', () => {
     const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
       UnitPreferencesResourceService
     );
-    spyOn(unitPreferencesResourceServiceStub,'getAllSystemUnitPreferencesUsingGET').and.callThrough();
-    spyOn(component,'createDropdownOptions');
-    spyOn(component,'createUserUnitPref');
+    spyOn(unitPreferencesResourceServiceStub, 'getAllSystemUnitPreferencesUsingGET').and.callThrough();
+    spyOn(component, 'createDropdownOptions');
+    spyOn(component, 'createUserUnitPref');
 
 
     component.getUserAndDropdownData();
@@ -525,15 +588,58 @@ describe('UnitScreenComponent', () => {
       volume: new FormControl('litres'),
       temperature: new FormControl('celsius')
     });
-    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
-
     component.unitForm = unitForm;
+    component.apiResponse = apiResponse;
+    
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomService1, 'showToaster').and.callThrough();
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.callThrough();
 
     component.updateUserSettings();
 
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
     expect(component.originalUserUnitPref).toEqual(component.unitForm.value);
     expect(intercomService1.showToaster).toHaveBeenCalledWith('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+  });
+
+  it('should call updateUserSettings and on error show popup', () => {
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    component.unitForm = unitForm;
+    component.apiResponse = apiResponse;
+    
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    const errorObject = {
+      error: {
+        title: 'Error message',
+        message: 'Something went wrong'
+      },
+      status: 500
+    };
+    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.returnValue(throwError(() => errorObject));
+
+    component.updateUserSettings();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
   });
 
 
@@ -547,11 +653,6 @@ describe('UnitScreenComponent', () => {
     expect(location.back).toHaveBeenCalled();
 
   });
-
-
-
-
-
 
 
 });

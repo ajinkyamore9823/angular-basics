@@ -23,6 +23,8 @@ import { UserUnitPreferencesRespDTO } from '../model/userUnitPreferencesRespDTO'
 
 import { BASE_PATH }                     from '../variables';
 import { Configuration }                                     from '../configuration';
+import { UnitsPreferanceResquestDTO } from '../model/unitsPreferanceResquestDTO';
+import { APIResponseDTO } from '../model/aPIResponseDTO';
 
 
 @Injectable()
@@ -85,7 +87,7 @@ export class UnitPreferencesResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<UnitsPreferancesRespDTO>(`${this.basePath}/api/v1/profile/unit-preferences/default`,
+        return this.httpClient.get<UnitsPreferancesRespDTO>(`${this.basePath}/api/v1/profile/system/units/config`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
@@ -134,7 +136,7 @@ export class UnitPreferencesResourceService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.get<UserUnitPreferencesRespDTO>(`${this.basePath}/api/v1/profile/unit-preferences`,
+        return this.httpClient.get<UserUnitPreferencesRespDTO>(`${this.basePath}/api/v1/profile/user/units/preferences`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -144,5 +146,54 @@ export class UnitPreferencesResourceService {
             }
         );
     }
+
+
+        /**
+     * To save user&#39;s preferences
+     * 
+     * @param unitsPreferanceResquestDTO unitsPreferanceResquestDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+        public saveUserUnitPreferencesUsingPOST(unitsPreferanceResquestDTO: UnitsPreferanceResquestDTO, observe?: 'body', reportProgress?: boolean): Observable<APIResponseDTO>;
+        public saveUserUnitPreferencesUsingPOST(unitsPreferanceResquestDTO: UnitsPreferanceResquestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<APIResponseDTO>>;
+        public saveUserUnitPreferencesUsingPOST(unitsPreferanceResquestDTO: UnitsPreferanceResquestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<APIResponseDTO>>;
+        public saveUserUnitPreferencesUsingPOST(unitsPreferanceResquestDTO: UnitsPreferanceResquestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    
+            if (unitsPreferanceResquestDTO === null || unitsPreferanceResquestDTO === undefined) {
+                throw new Error('Required parameter unitsPreferanceResquestDTO was null or undefined when calling saveUserUnitPreferencesUsingPOST.');
+            }
+    
+            let headers = this.defaultHeaders;
+    
+            // to determine the Accept header
+            let httpHeaderAccepts: string[] = [
+                '*/*'
+            ];
+            const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+            if (httpHeaderAcceptSelected != undefined) {
+                headers = headers.set('Accept', httpHeaderAcceptSelected);
+            }
+    
+            // to determine the Content-Type header
+            const consumes: string[] = [
+                'application/json'
+            ];
+            const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+            if (httpContentTypeSelected != undefined) {
+                headers = headers.set('Content-Type', httpContentTypeSelected);
+            }
+    
+            return this.httpClient.post<APIResponseDTO>(`${this.basePath}/api/v1/profile/unit/preferances`,
+                unitsPreferanceResquestDTO,
+                {
+                    withCredentials: this.configuration.withCredentials,
+                    headers: headers,
+                    observe: observe,
+                    reportProgress: reportProgress
+                }
+            );
+        }
+    
 
 }

@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
 import { UnitPreferencesResourceService } from 'api-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -37,9 +38,13 @@ export class UnitScreenComponent implements OnInit {
     private dialog: MatDialog,
     private intercomService: IntercomService,
     private location: Location,
-    private unitPreferencesResourceService: UnitPreferencesResourceService
+    private unitPreferencesResourceService: UnitPreferencesResourceService,
+    public errorHandlingService: ErrorHandlingService,
+    private ngxSpinnerService: NgxSpinnerService,
+
   ) {
     this.createForm();
+    ngxSpinnerService.show();
   }
 
 
@@ -50,9 +55,9 @@ export class UnitScreenComponent implements OnInit {
   //create form according to screen 
   createForm() {
     this.unitForm = this.formBuilder.group({
-      distance: [''],
-      volume: [''],
-      temperature: ['']
+      distance: ['', Validators.required],
+      volume: ['', Validators.required],
+      temperature: ['', Validators.required]
     });
   }
 
@@ -63,6 +68,7 @@ export class UnitScreenComponent implements OnInit {
       this.apiResponse = res;
       this.createDropdownOptions();
       this.createUserUnitPref();
+      this.ngxSpinnerService.hide();
     });
   }
 
@@ -79,9 +85,9 @@ export class UnitScreenComponent implements OnInit {
     //if there data for user -> manipulate userPrefs.
     if (this.apiResponse.userPrefs?.length) {
       this.originalUserUnitPref = {
-        distance: this.apiResponse.userPrefs?.find(ele => ele.unitType === "DISTANCE").unit,
-        volume: this.apiResponse.userPrefs?.find(ele => ele.unitType === "VOLUME").unit,
-        temperature: this.apiResponse.userPrefs?.find(ele => ele.unitType === "TEMPERATURE").unit,
+        distance: this.apiResponse.userPrefs?.find(ele => ele.unitType === "DISTANCE")?.unit || this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+        volume: this.apiResponse.userPrefs?.find(ele => ele.unitType === "VOLUME")?.unit || this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+        temperature: this.apiResponse.userPrefs?.find(ele => ele.unitType === "TEMPERATURE")?.unit || this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
       };
       this.unitForm.setValue(this.originalUserUnitPref);
 
@@ -123,7 +129,7 @@ export class UnitScreenComponent implements OnInit {
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
         confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
         confirmButtonText: 'COMMON.CONFIRM',
-        type:TOASTER_TYPES.CONFIRMATION
+        type: TOASTER_TYPES.CONFIRMATION
       }
     });
 
@@ -142,6 +148,13 @@ export class UnitScreenComponent implements OnInit {
 
   //submit btn click.
   submitClick() {
+
+    if (this.unitForm.invalid) {
+      this.unitForm.markAllAsTouched();
+      this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
+      return;
+    }
+
     //confirmation dialog open.
     const confirmationPopup = this.dialog.open(PopupComponent, {
       data: {
@@ -149,7 +162,7 @@ export class UnitScreenComponent implements OnInit {
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
         confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
         confirmButtonText: 'COMMON.CONFIRM',
-        type:TOASTER_TYPES.CONFIRMATION
+        type: TOASTER_TYPES.CONFIRMATION
       }
     });
 
@@ -162,12 +175,25 @@ export class UnitScreenComponent implements OnInit {
   }
 
   updateUserSettings() {
-    //update API call here.
+    let userId = this.intercomService.getPersist('userData').id;
+    let arr = ['distance', 'volume', 'temperature'];
+    let userPref = [];
 
-    this.originalUserUnitPref = this.unitForm.value;
-    //success popup after API success.
-    this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
-
+    arr.forEach(element => {
+      let obj = this.apiResponse.systemUnitConfig.find(ele => ele.unit === this.unitForm.controls[element].value);
+      userPref.push(obj);
+    });
+    let requestObj: any = {
+      userId: userId,
+      userPrefs: userPref
+    }
+    this.unitPreferencesResourceService.saveUserUnitPreferencesUsingPOST(requestObj).subscribe(res => {
+      this.originalUserUnitPref = this.unitForm.value;
+      this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+    },
+      (error) => {
+        this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      });
   }
 
   //on cancel click.
@@ -178,7 +204,7 @@ export class UnitScreenComponent implements OnInit {
         description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
         confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
         confirmButtonText: 'COMMON.CONFIRM',
-        type:TOASTER_TYPES.CONFIRMATION
+        type: TOASTER_TYPES.CONFIRMATION
       }
     });
 

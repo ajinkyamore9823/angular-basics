@@ -42,7 +42,8 @@
                 </div>
                 <div class="col">
                   <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError}">
 
                       <mat-label class="material-select-placeholder">
                         {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_DISTANCE' | translate}}
@@ -71,6 +72,11 @@
                       <img *ngIf="distanceDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
 
                     </mat-form-field>
+                    <small class="form-text text-danger font-12"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError">
+                      {{
+                      errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).getErrorMsg | translate}}
+                    </small>
                   </div>
                 </div>
               </div>
@@ -81,7 +87,8 @@
                 </div>
                 <div class="col">
                   <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError}">
 
                       <mat-label class="material-select-placeholder">
                         {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_VOLUME' | translate}}
@@ -110,6 +117,11 @@
                       <img *ngIf="volumeDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
 
                     </mat-form-field>
+                    <small class="form-text text-danger font-12"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError">
+                      {{
+                      errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).getErrorMsg | translate}}
+                    </small>
                   </div>
                 </div>
               </div>
@@ -120,7 +132,8 @@
                 </div>
                 <div class="col">
                   <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError}">
 
                       <mat-label class="material-select-placeholder">
                         {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_TEMPERATURE' | translate}}
@@ -149,6 +162,11 @@
                       <img *ngIf="temperatureDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
 
                     </mat-form-field>
+                    <small class="form-text text-danger font-12"
+                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError">
+                      {{
+                      errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).getErrorMsg | translate}}
+                    </small>
                   </div>
                 </div>
               </div>
