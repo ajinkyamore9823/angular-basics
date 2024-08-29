@@ -177,31 +177,41 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
       vin: formValues.vin
     }
 
+    let popupTitle, popupDescription;
+    if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+      popupTitle = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EDIT_MSG_TITLE';
+      popupDescription = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EDIT_CONFIRM_MSG';
+    } else {
+      popupTitle = 'DATA_SCIENCE.LI_ION_BATTERY.EDIT_MSG_TITLE';
+      popupDescription = 'DATA_SCIENCE.LI_ION_BATTERY.EDIT_CONFIRM_MSG';
+    }
+
     const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Update",
-        description: `Are you sure you want to update this data?`,
+        title: popupTitle,
+        description: popupDescription,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });
 
     restoreConfirmPopup.afterClosed().subscribe(result => {
       if (result?.data === "success") {
-    this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
-      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
-        //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
-      } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
+        this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
+          if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+            //navigate to data management tab of ev range
+            this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
+          } else {
+            this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
+          }
+          const updated_success = this.translateService.instant(this.SUCCESS);
+          const updated_changes_updated_success = this.translateService.instant(this.CHANGES_UPDATED_SUCCESS);
+          this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
+        }
+        );
       }
-      const updated_success = this.translateService.instant(this.SUCCESS);
-      const updated_changes_updated_success = this.translateService.instant(this.CHANGES_UPDATED_SUCCESS);
-      this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
+    });
   }
-);
-}
-});
-}
 
   callUploadApi() {
     let dataBody = {

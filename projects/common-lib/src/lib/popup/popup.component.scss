@@ -310,8 +310,7 @@ select>option {
   position: relative;
   // max-width: 40vw;
   overflow: auto;
-  width: 550px;
-  height: 328px;
+  width: 470px;
 
   .confirmation-close-btn {
     position: absolute;
@@ -349,7 +348,6 @@ select>option {
     justify-content: flex-end;
     display: flex;
     column-gap: 16px;
-    margin-top: 27px;
   }
 
 }

@@ -2496,7 +2496,9 @@
       "FEATURE_RELEVANCE_SCORE": "Feature Relevance Score (MAE)  ",
       "KEY_FACTORS_RUL": "Key Factors for RUL",
       "BASELINE": "Baseline",
-      "CHARGE_CYCLE_NUMBER": "Charge cycle number  "
+      "CHARGE_CYCLE_NUMBER": "Charge cycle number  ",
+      "EDIT_MSG_TITLE": "Confirm Edit Li-on Battery",
+      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Li-on Battery? Once the Li-on Battery is edited the old details cannot be retrieved."
     },
     "ELECTRIC_POWER_STEERING": {
       "NEW_DATA": "NEW DATA",
@@ -2622,7 +2624,9 @@
       "DATASET_EXIST_DESC": "Dataset with below title or vehicle Id already exist.",
       "FILE_NOT_SELECTED": "File Not Selected",
       "PLEASE_SELECT_FILE": "Please select files to upload",
-      "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !"
+      "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !",
+      "EDIT_MSG_TITLE": "Confirm Edit Ev-Range Prediction",
+      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Ev-Range Predictions? Once the Ev-Range Predictions are edited the old details cannot be retrieved."
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Low",
