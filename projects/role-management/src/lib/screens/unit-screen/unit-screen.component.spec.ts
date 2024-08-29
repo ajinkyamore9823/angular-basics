@@ -155,7 +155,8 @@ describe('UnitScreenComponent', () => {
 
     const unitPreferencesResourceServiceStub = () => ({
       getAllSystemUnitPreferencesUsingGET: (userId) => ({ subscribe: (callback) => callback(apiResponse) }),
-      saveUserUnitPreferencesUsingPOST:() => ({ subscribe: (callback) => callback({}) })
+      saveUserUnitPreferencesUsingPOST:() => ({ subscribe: (callback) => callback({}) }),
+      deleteUserPreferencesUsingDELETE: (userId) => ({ subscribe: (callback) => callback({}) }),
     });
 
     const errorHandlingServiceStub = () => ({});
@@ -446,6 +447,30 @@ describe('UnitScreenComponent', () => {
 
   });
 
+  it('should check values with system defaults', () => {
+    const systemDefaults = {
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    };
+
+    component.systemDefaults = systemDefaults;
+
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+
+    component.unitForm = unitForm;
+    expect(component.checkValuesWithSystemDefaults()).toBe(true);
+
+    // modify one of the form control values
+    unitForm.get('distance').setValue('mi');
+    expect(component.checkValuesWithSystemDefaults()).toBe(false);
+
+  });
+
   it('should reset the form to the original user unit preferences', () => {
     component.originalUserUnitPref = {
       distance: 'km',
@@ -512,12 +537,24 @@ describe('UnitScreenComponent', () => {
       type: TOASTER_TYPES.CONFIRMATION
     }
     spyOn(component, 'manageRedirection');
+    spyOn(component,'checkValuesWithOriginals').and.returnValue(false);
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.cancelClick();
 
     expect(mockDialog.open).toHaveBeenCalledTimes(1);
     expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.manageRedirection).toHaveBeenCalled()
+  });
+
+
+
+  it('should not open confirmation dialog on cancelClick and redirect direct if there are no changes', () => {
+    spyOn(component, 'manageRedirection');
+    spyOn(component,'checkValuesWithOriginals').and.returnValue(true);
+
+    component.cancelClick();
+
     expect(component.manageRedirection).toHaveBeenCalled()
   });
 
@@ -560,8 +597,40 @@ describe('UnitScreenComponent', () => {
 
   });
 
+  it('should open confirmation dialog on restoreClick', () => {
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONFIRM',
+      type: TOASTER_TYPES.CONFIRMATION
+    }
+    const dialogRef = { afterClosed: () => of({ data: 'success' }) };
+    component.apiResponse.userPrefs = [{
+      "ms_type": "I",
+      "unitType": "DISTANCE",
+      "unit": "mi",
+      "displayUnit": "Miles",
+      "isSystemDefault": true
+    }];
+
+    spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+    spyOn(component,'deleteUserPrefsForRestore');
+
+    component.restoreClick();
+
+    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.deleteUserPrefsForRestore).toHaveBeenCalled();
+
+  });
+
 
   it('should call getAllSystemUnitPreferencesUsingGET with user id', () => {
+    component.distanceArr = distanceArr;
+    component.volumeArr = volumeArr;
+    component.temperatureArr = temperatureArr;
+
     const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomService1, 'getPersist').and.returnValue(72);
     const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
@@ -570,17 +639,47 @@ describe('UnitScreenComponent', () => {
     spyOn(unitPreferencesResourceServiceStub, 'getAllSystemUnitPreferencesUsingGET').and.callThrough();
     spyOn(component, 'createDropdownOptions');
     spyOn(component, 'createUserUnitPref');
+    spyOn(component, 'createSystemDefaults');
 
 
-    component.getUserAndDropdownData();
+
+    component.getUserAndDropdownData(true);
 
     expect(intercomService1.getPersist).toHaveBeenCalled();
     expect(unitPreferencesResourceServiceStub.getAllSystemUnitPreferencesUsingGET).toHaveBeenCalled();
     expect(component.createDropdownOptions).toHaveBeenCalled();
     expect(component.createUserUnitPref).toHaveBeenCalled();
+    expect(component.createSystemDefaults).toHaveBeenCalled();
+  });
 
+
+  it('should call getAllSystemUnitPreferencesUsingGET with user id and show error popup on error', () => {
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+
+    const errorObject = {
+      error: {
+        title: 'Error message',
+        message: 'Something went wrong'
+      },
+      status: 500
+    };
+    spyOn(unitPreferencesResourceServiceStub, 'getAllSystemUnitPreferencesUsingGET').and.returnValue(throwError(() => errorObject));
+
+
+    component.getUserAndDropdownData(true);
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.getAllSystemUnitPreferencesUsingGET).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
 
   });
+
+
 
   it('should call updateUserSettings and should update data', () => {
     const unitForm = new FormGroup({
@@ -652,6 +751,52 @@ describe('UnitScreenComponent', () => {
     expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
     expect(location.back).toHaveBeenCalled();
 
+  });
+
+
+  it('should call deleteUserPrefsForRestore and should delete data', () => {
+    
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+    spyOn(component,'getUserAndDropdownData');
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    spyOn(unitPreferencesResourceServiceStub, 'deleteUserPreferencesUsingDELETE').and.callThrough();
+
+    component.deleteUserPrefsForRestore();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.deleteUserPreferencesUsingDELETE).toHaveBeenCalled();
+    expect(component.getUserAndDropdownData).toHaveBeenCalledWith(true);
+  });
+
+
+  it('should call deleteUserPrefsForRestore and on error show popup', () => {
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    const errorObject = {
+      error: {
+        title: 'Error message',
+        message: 'Something went wrong'
+      },
+      status: 500
+    };
+    spyOn(unitPreferencesResourceServiceStub, 'deleteUserPreferencesUsingDELETE').and.returnValue(throwError(() => errorObject));
+
+    component.deleteUserPrefsForRestore();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.deleteUserPreferencesUsingDELETE).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
   });
 
 
