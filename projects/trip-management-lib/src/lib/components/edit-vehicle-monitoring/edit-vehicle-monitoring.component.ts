@@ -114,8 +114,9 @@ export class EditVehicleMonitoringComponent implements OnInit {
 
         const restoreConfirmPopup = this.dialog.open(PopupComponent, {
           data: {
-            title: "Confirm Vehicle Details Update",
-            description: `Are you sure you want to update the vehicle details?`,
+            title: "ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR",
+            description: `ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR_DESC`,
+            confirmationMsg: 'COMMON.CONFIRM_MSG',
             type: TOASTER_TYPES.CONFIRMATION
           }
         });

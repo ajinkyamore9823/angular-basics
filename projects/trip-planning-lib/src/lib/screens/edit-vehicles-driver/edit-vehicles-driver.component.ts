@@ -320,8 +320,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   onSaveClick() {
     const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Mapping Update",
-        description: `Are you sure you want to update the vehicle-driver mappings for this trip?`,
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE",
+        description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

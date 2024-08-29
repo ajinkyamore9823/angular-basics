@@ -1471,19 +1471,16 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_geo_updated_success = this.translateService.instant(this.GEO_UPDATED_SUCCESS);
 
-    const confirmEditPopup = this.dialog.open(PopupComponent, {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Geofence Updation",
-        description: "Are you sure you want to update this geofence configuration?",
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true,
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_EDIT_GEOFENCE",
+        description: `ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_EDIT_GEOFENCE_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
         type: TOASTER_TYPES.CONFIRMATION
-      },
-      disableClose: true,
+      }
     });
   
-    confirmEditPopup.afterClosed().subscribe(result => {
+    restoreConfirmPopup.afterClosed().subscribe(result => {
       if (result?.data === "success") {
     console.log('Selected Map Style:1', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_updating_geo_details, TOASTER_TYPES.LOADING, 20);

@@ -459,7 +459,9 @@
         "EDIT_DEVICE_GROUP": "Modifier le groupe d'appareils",
         "SAVE_GROUP": "Enregistrer le groupe",
         "ACCESS_DENIED": "Accès refusé",
-        "ARE_U_SURE_EDIT": "Êtes-vous sûr de vouloir apporter des modifications au groupe de périphériques ? Une fois le groupe de périphériques modifié, les anciens détails ne peuvent plus être récupérés. "
+        "ARE_U_SURE_EDIT": "Êtes-vous sûr de vouloir apporter des modifications au groupe de périphériques ? Une fois le groupe de périphériques modifié, les anciens détails ne peuvent plus être récupérés. ",
+        "CONFIRM_EDIT_GROUP": "Confirmer la modification du groupe de périphériques ",
+        "DO_U_WANT_CONTINUE": "Voulez-vous continuer ? Cliquez sur « Oui » pour continuer."
       }
     },
     "DEVICE_MONITORING": {
@@ -1562,8 +1564,11 @@
         "ARE_YOU_SURE_SELECTED_CAR": "Êtes-vous sûr d'avoir sélectionné une voiture supplémentaire pour le voyage.",
         "CLICK_YES": "Veuillez cliquer sur \"Oui\" pour continuer.",
         "YES": "Oui",
-        "NO_VEHICLE_DATA_AVAILABLE":"Aucune donnée sur le véhicule disponible"
-
+        "NO_VEHICLE_DATA_AVAILABLE":"Aucune donnée sur le véhicule disponible",
+        "CONFIRM_EDIT_ROUTE": "Modifier les détails de l'itinéraire",
+        "CONFIRM_EDIT_ROUTE_DESC": "Etes-vous sûr de vouloir apporter des modifications aux détails de l'itinéraire ? Une fois les détails de l'itinéraire modifiés, les anciens détails ne peuvent plus être récupérés. ",
+        "CONFIRM_EDIT_VEHICLE": "Modifier le véhicule et les conducteurs ",
+        "CONFIRM_EDIT_VEHICLE_DESC": "Êtes-vous sûr de vouloir apporter des modifications au véhicule et aux conducteurs ? Une fois le véhicule et les conducteurs modifiés, les anciens détails ne peuvent plus être récupérés. "
       }
     },
     "VEHICLE_MONITORING": {
@@ -1726,7 +1731,9 @@
         "FAILED_UPDATE_VEHICLE_DETAILS_DESC": "Le véhicule est actuellement utilisé pour des appareils embarqués.",
         "ACCESS_DENIED": "Accès refusé",
         "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur",
-        "UPDATE_VEHICLE_FAILED_DUE_TO": "Échec de la mise à jour du véhicule en raison de \"{{errorDetail}} \""
+        "UPDATE_VEHICLE_FAILED_DUE_TO": "Échec de la mise à jour du véhicule en raison de \"{{errorDetail}} \"",
+        "CONFIRM_EDIT_VEHICLE_MONITOR": "Confirmer la modification du véhicule",
+        "CONFIRM_EDIT_VEHICLE_MONITOR_DESC": "Êtes-vous sûr de vouloir apporter des modifications à la surveillance des véhicules ? Une fois la surveillance du véhicule modifiée, les anciens détails ne peuvent plus être récupérés. "
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
@@ -2082,7 +2089,9 @@
         "DAILY":"TOUS LES JOURS",
         "WEEKLY":"HEBDOMADAIRE",
         "MONTHLY":"MENSUEL",
-        "CUSTOM":"COUTUME"
+        "CUSTOM":"COUTUME",
+        "CONFIRM_EDIT_GEOFENCE": "Confirmer la modification de la barrière géographique",
+        "CONFIRM_EDIT_GEOFENCE_DESC": "Êtes-vous sûr de vouloir apporter des modifications à la barrière géographique du véhicule ? Une fois la barrière géographique du véhicule modifiée, les anciens détails ne peuvent plus être récupérés. "
       }
     }
   },
@@ -2577,7 +2586,9 @@
       "UPLOADING": "Téléchargement en cours... ",
       "INVALID_FILE_FORMAT": "Format de fichier invalide !",
       "DISCARD": "DISCARD",
-      "BROWSE_MORE": "PARCOURIR PLUS"
+      "BROWSE_MORE": "PARCOURIR PLUS",
+      "CONFIRM_EDIT_EPS": "Confirmer la modification de la direction assistée électrique",
+      "CONFIRM_EDIT_EPS_DESC": "Êtes-vous sûr de vouloir apporter des modifications à la direction assistée électrique ? Une fois la direction assistée électrique modifiée, les anciens détails ne peuvent plus être récupérés. "
     },
     "EV_RANGE_PREDECTION": {
       "DASHBOARD": {

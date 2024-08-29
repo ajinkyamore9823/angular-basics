@@ -585,8 +585,9 @@ export class EditTripDetailsComponent implements OnInit {
 
     const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm Trip Edit",
-        description: `Are you sure you want to edit the trip "${this.vehicleForm.controls.tripName.value}"?`,
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE",
+        description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });
