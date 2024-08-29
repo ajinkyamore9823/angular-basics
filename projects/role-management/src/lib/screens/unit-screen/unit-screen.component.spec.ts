@@ -1,0 +1,658 @@
+import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
+
+import { UnitScreenComponent } from './unit-screen.component';
+import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { Location } from '@angular/common';
+import { of, throwError } from 'rxjs';
+import { RouterTestingModule } from '@angular/router/testing';
+import { UnitPreferencesResourceService } from 'api-lib';
+
+
+class MockMatDialog {
+  open() {
+    return { afterClosed: () => of({ data: 'success' }) };
+  }
+}
+
+describe('UnitScreenComponent', () => {
+  let component: UnitScreenComponent;
+  let fixture: ComponentFixture<UnitScreenComponent>;
+
+  let formBuilder: FormBuilder;
+  let intercomService: jasmine.SpyObj<IntercomService>;
+  let routerEventsService: jasmine.SpyObj<RouterEventsService>;
+  let routerSpy: jasmine.SpyObj<Router>;
+  let mockDialog: MockMatDialog;
+  let location: Location;
+
+  let distanceArr = [
+    {
+      "ms_type": "I",
+      "unitType": "DISTANCE",
+      "unit": "mi",
+      "displayUnit": "Miles",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "DISTANCE",
+      "unit": "km",
+      "displayUnit": "Kilometres",
+      "isSystemDefault": false
+    }];
+
+  let volumeArr = [
+    {
+      "ms_type": "I",
+      "unitType": "VOLUME",
+      "unit": "gallons",
+      "displayUnit": "Gallons",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "VOLUME",
+      "unit": "litres",
+      "displayUnit": "Litres",
+      "isSystemDefault": false
+    }
+  ];
+
+  let temperatureArr = [
+    {
+      "ms_type": "I",
+      "unitType": "TEMPERATURE",
+      "unit": "fahrenheit",
+      "displayUnit": "ºF - Fahrenheit",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "M",
+      "unitType": "TEMPERATURE",
+      "unit": "celsius",
+      "displayUnit": "ºC - Celsius",
+      "isSystemDefault": false
+    }
+  ];
+
+  let apiResponse = {
+    "user_id": 3925,
+    "userPrefs": [
+      {
+        "unitType": "DISTANCE",
+        "unit": "km",
+        "displayUnit": "Kilometres"
+      },
+      {
+        "unitType": "VOLUME",
+        "unit": "litres",
+        "displayUnit": "Litres"
+      },
+      {
+        "unitType": "TEMPERATURE",
+        "unit": "celsius",
+        "displayUnit": "ºC - Celsius"
+      }
+    ],
+    "systemUnitConfig": [{
+      "ms_type": "I",
+      "unitType": "DISTANCE",
+      "unit": "mi",
+      "displayUnit": "Miles",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "I",
+      "unitType": "VOLUME",
+      "unit": "gallons",
+      "displayUnit": "Gallons",
+      "isSystemDefault": true
+    },
+    {
+      "ms_type": "I",
+      "unitType": "TEMPERATURE",
+      "unit": "fahrenheit",
+      "displayUnit": "ºF - Fahrenheit",
+      "isSystemDefault": true
+    }, {
+      "ms_type": "M",
+      "unitType": "DISTANCE",
+      "unit": "km",
+      "displayUnit": "Kilometres",
+      "isSystemDefault": false
+    },
+    {
+      "ms_type": "M",
+      "unitType": "VOLUME",
+      "unit": "litres",
+      "displayUnit": "Litres",
+      "isSystemDefault": false
+    },
+    {
+      "ms_type": "M",
+      "unitType": "TEMPERATURE",
+      "unit": "celsius",
+      "displayUnit": "ºC - Celsius",
+      "isSystemDefault": false
+    }
+    ]
+  };
+
+
+  beforeEach(async () => {
+    const router = jasmine.createSpyObj('Router', ['navigate']);
+
+    const routerEventsServiceStub = () => ({ getPreviousUrl: string => ({}) });
+
+    const intercomServiceStub = () => ({
+      showToaster: (string, string1, eRROR) => ({}),
+      getPersist: (string) => ({ id: 72 }),
+    });
+
+    const unitPreferencesResourceServiceStub = () => ({
+      getAllSystemUnitPreferencesUsingGET: (userId) => ({ subscribe: (callback) => callback(apiResponse) }),
+      saveUserUnitPreferencesUsingPOST:() => ({ subscribe: (callback) => callback({}) })
+    });
+
+    const errorHandlingServiceStub = () => ({});
+
+
+    await TestBed.configureTestingModule({
+      imports: [RouterTestingModule, FormsModule, ReactiveFormsModule, TranslateModule.forRoot(), MatDialogModule],
+      declarations: [UnitScreenComponent],
+      providers: [
+        { provide: MatDialog, useClass: MockMatDialog },
+        { provide: Router, useValue: router },
+        { provide: RouterEventsService, useFactory: routerEventsServiceStub },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        {
+          provide: NG_VALUE_ACCESSOR,
+          multi: true,
+          useExisting: UnitScreenComponent,
+        },
+        { provide: Location, useClass: Location },
+        { provide: UnitPreferencesResourceService, useFactory: unitPreferencesResourceServiceStub },
+        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+
+        FormBuilder,
+      ]
+    }).compileComponents();
+
+
+    fixture = TestBed.createComponent(UnitScreenComponent);
+    component = fixture.componentInstance;
+
+    mockDialog = TestBed.inject(MatDialog) as unknown as MockMatDialog;
+    formBuilder = TestBed.inject(FormBuilder);
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    routerEventsService = TestBed.inject(RouterEventsService) as jasmine.SpyObj<RouterEventsService>;
+    routerSpy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+    location = TestBed.inject(Location);
+
+    component.unitForm = formBuilder.group({
+      distance: [''],
+      volume: [''],
+      temperature: ['']
+    });
+
+    // fixture.detectChanges(); //this is giving error(https://github.com/help-me-mom/ng-mocks/issues/157)
+
+
+
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+
+  it('should initialize unitsTabEnum', () => {
+    expect(component.unitsTabEnum).toBe('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE');
+  });
+
+  it('should initialize mainContentOptions', () => {
+    expect(component.mainContentOptions).toEqual({
+      tabs: [component.unitsTabEnum]
+    });
+  });
+
+  it('should initialize activeSlide', () => {
+    expect(component.activeSlide).toBe(component.unitsTabEnum);
+  });
+
+  it('should initialize originalUserUnitPref', () => {
+    expect(component.originalUserUnitPref).toEqual({ distance: '', volume: '', temperature: '' });
+  });
+
+  it('should initialize apiResponse', () => {
+    expect(component.apiResponse).toEqual([]);
+  });
+
+  it('should initialize distanceArr', () => {
+    expect(component.distanceArr).toEqual([]);
+  });
+
+  it('should initialize volumeArr', () => {
+    expect(component.volumeArr).toEqual([]);
+  });
+
+  it('should initialize temperatureArr', () => {
+    expect(component.temperatureArr).toEqual([]);
+  });
+
+  it('should call createForm on init', () => {
+    spyOn(component, 'getUserAndDropdownData');
+    component.ngOnInit();
+    expect(component.getUserAndDropdownData).toHaveBeenCalledTimes(1);
+  });
+
+  it('should create a form with distance, volume, and temperature controls', () => {
+    component.createForm();
+    expect(component.unitForm).toBeDefined();
+  });
+
+  describe('createDropdownOptions', () => {
+
+    it('should create arrays for dropdown if apiResponse.systemUnitConfig available', () => {
+      component.apiResponse = apiResponse
+      component.createDropdownOptions();
+      let distanceArr = [
+        {
+          "ms_type": "I",
+          "unitType": "DISTANCE",
+          "unit": "mi",
+          "displayUnit": "Miles",
+          "isSystemDefault": true
+        },
+        {
+          "ms_type": "M",
+          "unitType": "DISTANCE",
+          "unit": "km",
+          "displayUnit": "Kilometres",
+          "isSystemDefault": false
+        }];
+
+      let volumeArr = [
+        {
+          "ms_type": "I",
+          "unitType": "VOLUME",
+          "unit": "gallons",
+          "displayUnit": "Gallons",
+          "isSystemDefault": true
+        },
+        {
+          "ms_type": "M",
+          "unitType": "VOLUME",
+          "unit": "litres",
+          "displayUnit": "Litres",
+          "isSystemDefault": false
+        }
+      ];
+
+      let temperatureArr = [
+        {
+          "ms_type": "I",
+          "unitType": "TEMPERATURE",
+          "unit": "fahrenheit",
+          "displayUnit": "ºF - Fahrenheit",
+          "isSystemDefault": true
+        },
+        {
+          "ms_type": "M",
+          "unitType": "TEMPERATURE",
+          "unit": "celsius",
+          "displayUnit": "ºC - Celsius",
+          "isSystemDefault": false
+        }
+      ];
+
+      expect(component.distanceArr).toEqual(distanceArr);
+      expect(component.volumeArr).toEqual(volumeArr);
+      expect(component.temperatureArr).toEqual(temperatureArr);
+
+    });
+
+    it('should handle arrays for dropdown if apiResponse.systemUnitConfig not available', () => {
+      component.apiResponse.systemUnitConfig = null;
+      component.createDropdownOptions();
+      expect(component.distanceArr).toEqual(undefined);
+      expect(component.volumeArr).toEqual(undefined);
+      expect(component.temperatureArr).toEqual(undefined);
+    });
+
+  });
+
+
+  // this UT is failing randomly
+  it('should create originalUserUnitPref from userPrefs', fakeAsync(() => {
+    component.unitForm = formBuilder.group({
+      distance: [''],
+      volume: [''],
+      temperature: ['']
+    });
+
+    component.apiResponse = apiResponse;
+    component.createUserUnitPref();
+
+    tick(100);
+    expect(component.originalUserUnitPref).toEqual({
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    });
+    expect(component.unitForm.value).toEqual({
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    });
+    flush();
+
+  }));
+
+  // this UT is failing randomly
+  it('should create originalUserUnitPref from systemUnitConfig if userPrefs is empty', fakeAsync(() => {
+    component.unitForm = formBuilder.group({
+      distance: [''],
+      volume: [''],
+      temperature: [''],
+    });
+
+    apiResponse.userPrefs = null;
+    component.apiResponse = apiResponse;
+    component.distanceArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'DISTANCE');
+    component.volumeArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'VOLUME');
+    component.temperatureArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'TEMPERATURE');
+
+    component.createUserUnitPref();
+
+    tick(100);
+    expect(component.originalUserUnitPref).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    expect(component.unitForm.value).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    flush();
+  }));
+
+
+  // this UT is failing randomly
+  it('should create originalUserUnitPref from userPrefs', fakeAsync(() => {
+    component.unitForm = formBuilder.group({
+      distance: [''],
+      volume: [''],
+      temperature: ['']
+    });
+
+    apiResponse.userPrefs = [
+      {
+        "unitType": "NOT_REQUIRED_OBJ",
+        "unit": "lNOT_REQUIRED_OBJitres",
+        "displayUnit": "NOT_REQUIRED_OBJ"
+      }
+    ],
+      component.apiResponse = apiResponse;
+    component.distanceArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'DISTANCE');
+    component.volumeArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'VOLUME');
+    component.temperatureArr = apiResponse.systemUnitConfig.filter(ele => ele.unitType === 'TEMPERATURE');
+
+    component.createUserUnitPref();
+
+    tick(100);
+    expect(component.originalUserUnitPref).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    expect(component.unitForm.value).toEqual({
+      distance: 'mi',
+      volume: 'gallons',
+      temperature: 'fahrenheit'
+    });
+    flush();
+
+  }));
+
+
+  it('should check values with originals', () => {
+    const originalUserUnitPref = {
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    };
+
+    component.originalUserUnitPref = originalUserUnitPref;
+
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+
+    component.unitForm = unitForm;
+    expect(component.checkValuesWithOriginals()).toBe(true);
+
+    // modify one of the form control values
+    unitForm.get('distance').setValue('mi');
+    expect(component.checkValuesWithOriginals()).toBe(false);
+
+  });
+
+  it('should reset the form to the original user unit preferences', () => {
+    component.originalUserUnitPref = {
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    };
+    spyOn(component.unitForm, 'setValue');
+
+    component.resetClick();
+
+    expect(component.unitForm.setValue).toHaveBeenCalledWith({
+      distance: 'km',
+      volume: 'litres',
+      temperature: 'celsius'
+    });
+  });
+
+
+  it('should open confirmation dialog on submitClick', () => {
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONFIRM',
+      type: TOASTER_TYPES.CONFIRMATION
+    };
+    spyOn(component, 'updateUserSettings');
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+
+    component.submitClick();
+
+    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.updateUserSettings).toHaveBeenCalled()
+  });
+
+  it('should open error dialog on submitClick if form is not valid', () => {
+
+    const unitForm = new FormGroup({
+      distance: new FormControl('', Validators.required),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+
+
+    component.unitForm = unitForm;
+    spyOn(component.unitForm, 'markAllAsTouched');
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+
+    component.submitClick();
+
+    expect(component.unitForm.markAllAsTouched).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalled();
+
+  });
+
+  it('should open confirmation dialog on cancelClick', () => {
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONFIRM',
+      type: TOASTER_TYPES.CONFIRMATION
+    }
+    spyOn(component, 'manageRedirection');
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+
+    component.cancelClick();
+
+    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.manageRedirection).toHaveBeenCalled()
+  });
+
+
+  it('should navigate to previous page on manageRedirection', () => {
+    spyOn(routerEventsService, 'getPreviousUrl').and.returnValue('/screens/role-mgmt/user-settings');
+
+    component.manageRedirection();
+
+    expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
+    expect(routerSpy.navigate).toHaveBeenCalled();
+
+  });
+
+  it('should open confirmation dialog on restoreClick', () => {
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
+      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+      confirmButtonText: 'COMMON.CONFIRM',
+      type: TOASTER_TYPES.CONFIRMATION
+    }
+    component.distanceArr = distanceArr;
+    component.volumeArr = volumeArr;
+    component.temperatureArr = temperatureArr;
+
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    const dialogRef = { afterClosed: () => of({ data: 'success' }) };
+
+    spyOn(mockDialog, 'open').and.returnValue(dialogRef);
+    spyOn(component.unitForm, 'setValue');
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+
+    component.restoreClick();
+
+    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+    expect(component.unitForm.setValue).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalled();
+
+  });
+
+
+  it('should call getAllSystemUnitPreferencesUsingGET with user id', () => {
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    spyOn(unitPreferencesResourceServiceStub, 'getAllSystemUnitPreferencesUsingGET').and.callThrough();
+    spyOn(component, 'createDropdownOptions');
+    spyOn(component, 'createUserUnitPref');
+
+
+    component.getUserAndDropdownData();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.getAllSystemUnitPreferencesUsingGET).toHaveBeenCalled();
+    expect(component.createDropdownOptions).toHaveBeenCalled();
+    expect(component.createUserUnitPref).toHaveBeenCalled();
+
+
+  });
+
+  it('should call updateUserSettings and should update data', () => {
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    component.unitForm = unitForm;
+    component.apiResponse = apiResponse;
+    
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.callThrough();
+
+    component.updateUserSettings();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
+    expect(component.originalUserUnitPref).toEqual(component.unitForm.value);
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+  });
+
+  it('should call updateUserSettings and on error show popup', () => {
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    component.unitForm = unitForm;
+    component.apiResponse = apiResponse;
+    
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'showToaster').and.callThrough();
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    
+    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
+      UnitPreferencesResourceService
+    );
+    const errorObject = {
+      error: {
+        title: 'Error message',
+        message: 'Something went wrong'
+      },
+      status: 500
+    };
+    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.returnValue(throwError(() => errorObject));
+
+    component.updateUserSettings();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
+  });
+
+
+  it('should navigate to previous page on manageRedirection', () => {
+    spyOn(routerEventsService, 'getPreviousUrl').and.returnValue('/screens/role-mgmt/edit-role');
+    spyOn(location, 'back');
+
+    component.manageRedirection();
+
+    expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
+    expect(location.back).toHaveBeenCalled();
+
+  });
+
+
+});
