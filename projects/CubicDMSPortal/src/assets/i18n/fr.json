@@ -117,7 +117,9 @@
       "ACCESS_DENIED": "Accès refusé",
       "DOSENT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer l'action respective, veuillez contacter l'administrateur",
       "PLEASE_WAIT": "S'il vous plaît, attendez",
-      "UPDATING_USER": "Mise à jour de l'utilisateur !"
+      "UPDATING_USER": "Mise à jour de l'utilisateur !",
+      "CONFIRM_EDIT_USER": "Confirmer la modification de l'utilisateur",
+      "CONFIRM_EDIT_DESC": "Êtes-vous sûr de vouloir modifier les informations utilisateur ? Veuillez noter que les informations précédentes ne seront pas récupérables."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -193,7 +195,9 @@
       "FAILED_TO_UPDATE_DESC": "Il y a une erreur lors de la mise à jour du rôle, veuillez réessayer plus tard.",
       "SELECT_DASHBOARD": "Sélectionnez le tableau de bord",
       "PLEASE_FILL_DETAILS": "Veuillez remplir les détails manquants",
-      "FILL_REQUIRED": "Veuillez remplir toutes les informations requises"
+      "FILL_REQUIRED": "Veuillez remplir toutes les informations requises",
+      "CONFIRM_EDIT_ROLE": "Confirmer la modification du rôle",
+      "CONFIRM_ROLE_DESC": "Êtes-vous sûr de vouloir modifier les informations sur le rôle ? Veuillez noter que les informations précédentes ne seront pas récupérables."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -278,7 +282,9 @@
         "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur",
         "FAILED_TO_UPDATE": "Échec de la mise à jour du type d'appareil",
         "FAILED_TO_UPDATE_DESC": "Le type d'appareil est actuellement utilisé pour des appareils embarqués.",
-        "UPDATE_FAILED_DUE_TO": "Échec de la mise à jour de l'appareil en raison de \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "Échec de la mise à jour de l'appareil en raison de \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirmer la modification du type de périphérique",
+        "CONFIRM_EDIT_DEVICE_DESC": "Êtes-vous sûr de vouloir apporter des modifications au type d'appareil ? Une fois le type d'appareil modifié, les anciens détails ne peuvent plus être récupérés. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": "Télécharger une pièce jointe",
@@ -452,7 +458,8 @@
         "EDIT_GROUP": "Modifier le groupe",
         "EDIT_DEVICE_GROUP": "Modifier le groupe d'appareils",
         "SAVE_GROUP": "Enregistrer le groupe",
-        "ACCESS_DENIED": "Accès refusé"
+        "ACCESS_DENIED": "Accès refusé",
+        "ARE_U_SURE_EDIT": "Êtes-vous sûr de vouloir apporter des modifications au groupe de périphériques ? Une fois le groupe de périphériques modifié, les anciens détails ne peuvent plus être récupérés. "
       }
     },
     "DEVICE_MONITORING": {
@@ -3010,7 +3017,8 @@
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUE",
     "UUIT":"UUIT",
-    "CLOSE-1": "Fermer"
+    "CLOSE-1": "Fermer",
+    "CONFIRM_MSG": "Voulez-vous continuer ? Cliquez sur « Oui » pour continuer."
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

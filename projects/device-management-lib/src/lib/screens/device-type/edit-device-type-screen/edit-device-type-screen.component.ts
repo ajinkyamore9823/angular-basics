@@ -141,19 +141,16 @@ export class EditDeviceTypeScreenComponent implements OnInit {
       return;
     }
 
-    const deviceTypeName = this.updateData.deviceTypeName;
-    const confirmEditPopup = this.dialog.open(PopupComponent, {
-        data: {
-            title: "Confirm device type update",
-            description:`Do you want to proceed with updating device type: ${deviceTypeName}?`,
-            showCompleted: false,
-            showConfirm: true,
-            type: TOASTER_TYPES.CONFIRMATION
-        },
-        disableClose: true,
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE",
+        description: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE_DESC",
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        type: TOASTER_TYPES.CONFIRMATION
+      }
     });
 
-    confirmEditPopup.afterClosed().subscribe(result => {
+    restoreConfirmPopup.afterClosed().subscribe(result => {
         if (result?.data === "success") {
             let params: UpdateDeviceTypeRequestDTO | any;
             params = {
@@ -194,9 +191,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
                     this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
                 }
             );
-        } else {
-            console.log("Edit action canceled by the user.");
-        }
+        } 
     });
 }
 

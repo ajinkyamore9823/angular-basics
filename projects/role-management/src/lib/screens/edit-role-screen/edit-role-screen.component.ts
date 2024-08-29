@@ -145,20 +145,16 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
         dashboardId: this.newRoleForm.controls['selectedDashboardForm'].value.id
       };
   
-      const roleName = this.newRoleForm.controls['roleInput'].value;
-      const confirmEditPopup = this.dialog.open(PopupComponent, {
+      const restoreConfirmPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: "Confirm role updation",
-          description: `Do you want to proceed with updation of role: ${roleName}?`,
-          showLoading: false,
-          showCompleted: false,
-          showConfirm: true,
+          title: "ROLE_MANAGEMENT.EDIT_ROLE.CONFIRM_EDIT_ROLE",
+          description: `ROLE_MANAGEMENT.EDIT_ROLE.CONFIRM_ROLE_DESC`,
+          confirmationMsg: 'COMMON.CONFIRM_MSG',
           type: TOASTER_TYPES.CONFIRMATION
-        },
-        disableClose: true,
+        }
       });
   
-      confirmEditPopup.afterClosed().subscribe((d) => {
+      restoreConfirmPopup.afterClosed().subscribe((d) => {
         if (d?.data === "success") {
           if (this.newRoleForm.value.roleInput !== null && this.newRoleForm.errors == null) {
             this.accountService.updateRoleUsingPUT(newRole).subscribe(

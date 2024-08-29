@@ -117,7 +117,9 @@
       "ACCESS_DENIED": "Access Denied",
       "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
       "PLEASE_WAIT": "Please wait",
-      "UPDATING_USER": "Updating user !"
+      "UPDATING_USER": "Updating user !",
+      "CONFIRM_EDIT_USER": "Confirm Edit User",
+      "CONFIRM_EDIT_DESC": "Are you sure you want to edit the user information? Please note that the previous information will not be recoverable."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -193,7 +195,9 @@
       "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later.",
       "SELECT_DASHBOARD":"Select Dashboard",
       "PLEASE_FILL_DETAILS": "Please fill missing details",
-      "FILL_REQUIRED": "Please fill all required information"
+      "FILL_REQUIRED": "Please fill all required information",
+      "CONFIRM_EDIT_ROLE": "Confirm Edit Role",
+      "CONFIRM_ROLE_DESC": "Are you sure you want to edit the role information? Please note that the previous information will not be recoverable."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -278,7 +282,9 @@
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
         "FAILED_TO_UPDATE": "Failed to update device type",
         "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices.",
-        "UPDATE_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirm Edit Device Type",
+        "CONFIRM_EDIT_DEVICE_DESC": "Are you sure you want to make changes to the device type? Once the device type is edited the old details cannot be retrieved. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -453,7 +459,8 @@
         "EDIT_GROUP": "Edit Group",
         "EDIT_DEVICE_GROUP": "Edit Device Group",
         "SAVE_GROUP": "Save Group",
-        "ACCESS_DENIED": "Access Denied"
+        "ACCESS_DENIED": "Access Denied",
+        "ARE_U_SURE_EDIT": "Are you sure you want to make changes to the device group? Once the device group is edited the old details cannot be retrieved. "
       }
     },
     "DEVICE_MONITORING": {
@@ -1556,7 +1563,9 @@
         "ARE_YOU_SURE_SELECTED_CAR": "Are you sure, you have selected an extra car for the trip.",
         "CLICK_YES": "Please click \"Yes\" to proceed.",
         "YES": "Yes",
-        "NO_VEHICLE_DATA_AVAILABLE":"No vehicle data available"
+        "NO_VEHICLE_DATA_AVAILABLE":"No vehicle data available",
+        "CONFIRM_EDIT_ROUTE": "Edit Route details",
+        "CONFIRM_EDIT_ROUTE_DESC": "Are you sure you want to make changes to the Route details? Once the Route details are edited the old details cannot be retrieved. "
       }
     },
     "VEHICLE_MONITORING": {
@@ -3011,7 +3020,8 @@
     "UDIT":"UDIT",
     "LANGUAGE":"LANGUAGE",
     "UUIT":"UUIT",
-    "CLOSE-1": "Close"
+    "CLOSE-1": "Close",
+    "CONFIRM_MSG": "Do you want to continue? Click “Yes” to proceed."
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

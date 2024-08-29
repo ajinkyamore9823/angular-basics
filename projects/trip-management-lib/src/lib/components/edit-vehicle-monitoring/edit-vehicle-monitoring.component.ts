@@ -112,19 +112,15 @@ export class EditVehicleMonitoringComponent implements OnInit {
           return;
         }
 
-        const confirmEditPopup = this.dialog.open(PopupComponent, {
+        const restoreConfirmPopup = this.dialog.open(PopupComponent, {
           data: {
             title: "Confirm Vehicle Details Update",
             description: `Are you sure you want to update the vehicle details?`,
-            showLoading: false,
-            showCompleted: false,
-            showConfirm: true,
             type: TOASTER_TYPES.CONFIRMATION
-          },
-          disableClose: true,
+          }
         });
       
-        confirmEditPopup.afterClosed().subscribe(result => {
+        restoreConfirmPopup.afterClosed().subscribe(result => {
           if (result?.data === "success") {
 
         if (this.getformControls()) {
@@ -162,9 +158,7 @@ export class EditVehicleMonitoringComponent implements OnInit {
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
             });
           }
-        } else {
-          console.log("Vehicle details update action was canceled by the user.");
-        }
+        } 
       });
     }
 

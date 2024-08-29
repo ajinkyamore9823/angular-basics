@@ -1445,21 +1445,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     const updated_creating_new_geo = this.translateService.instant(this.CREATING_NEW_GEO);
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_geo_created_success = this.translateService.instant(this.GEO_CREATED_SUCCESS);
-
-    const confirmEditPopup = this.dialog.open(PopupComponent, {
-      data: {
-        title: "Confirm Geofence Configuration",
-        description: "Are you sure you want to save this geofence configuration?",
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true,
-        type: TOASTER_TYPES.CONFIRMATION
-      },
-      disableClose: true,
-    });
   
-    confirmEditPopup.afterClosed().subscribe(result => {
-      if (result?.data === "success") {
     console.log('Selected Map Style:', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_creating_new_geo, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
@@ -1477,10 +1463,6 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
     });
-  } else {
-    console.log("Geofence configuration save action was canceled by the user.");
-  }
-});
 }
 
   updateGeoFenceConfigDetails(requestBody) {
@@ -1489,6 +1471,20 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_geo_updated_success = this.translateService.instant(this.GEO_UPDATED_SUCCESS);
 
+    const confirmEditPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Confirm Geofence Updation",
+        description: "Are you sure you want to update this geofence configuration?",
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: true,
+    });
+  
+    confirmEditPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     console.log('Selected Map Style:1', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_updating_geo_details, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.updateGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
@@ -1505,8 +1501,10 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
       }
       this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-    })
-  }
+    });
+  } 
+});
+}
 
   geoFenceMapSettingFormValidation() {
     const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);

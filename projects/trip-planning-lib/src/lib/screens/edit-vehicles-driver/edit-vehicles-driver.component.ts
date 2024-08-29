@@ -318,19 +318,15 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   };
 
   onSaveClick() {
-    const confirmEditPopup = this.dialog.open(PopupComponent, {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Confirm Mapping Update",
         description: `Are you sure you want to update the vehicle-driver mappings for this trip?`,
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true,
         type: TOASTER_TYPES.CONFIRMATION
-      },
-      disableClose: true,
+      }
     });
   
-    confirmEditPopup.afterClosed().subscribe(result => {
+    restoreConfirmPopup.afterClosed().subscribe(result => {
       if (result?.data === "success") {
     let obj = {
       mappingStatus: 'Mapped',
@@ -360,9 +356,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         });
       }
     });
-  } else {
-    console.log("Mapping update action was canceled by the user.");
-  }
+  } 
 });
 }
 

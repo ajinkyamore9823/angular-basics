@@ -205,20 +205,16 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       return;
     }
   
-    const userName = this.updateUserForm.controls['firstName'].value; 
-    const confirmUpdatePopup = this.dialog.open(PopupComponent, {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "Confirm user update",
-        description: `Do you want to proceed with updating user: ${userName}?`,
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true,
+        title: "USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_USER",
+        description: `USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
         type: TOASTER_TYPES.CONFIRMATION
-      },
-      disableClose: true,
+      }
     });
   
-    confirmUpdatePopup.afterClosed().subscribe((result) => {
+    restoreConfirmPopup.afterClosed().subscribe((result) => {
       if (result?.data === "success") {
         this.intercom.showToaster(updated_please_wait, updated_updating_user, TOASTER_TYPES.LOADING, 30);
         this.isBusy = true;

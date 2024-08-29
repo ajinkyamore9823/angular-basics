@@ -118,7 +118,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "PLEASE_WAIT": "Espere por favor",
-      "UPDATING_USER": "Actualizando usuario!"
+      "UPDATING_USER": "Actualizando usuario!",
+      "CONFIRM_EDIT_USER": "Confirmar Editar Usuario",
+      "CONFIRM_EDIT_DESC": "¿Está seguro de que desea editar la información del usuario? Tenga en cuenta que la información anterior no será recuperable."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -194,7 +196,9 @@
       "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
       "SELECT_DASHBOARD": "Seleccionar panel",
       "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
-      "FILL_REQUIRED": "Por favor complete toda la información requerida"
+      "FILL_REQUIRED": "Por favor complete toda la información requerida",
+      "CONFIRM_EDIT_ROLE": "Confirmar Editar rol",
+      "CONFIRM_ROLE_DESC": "¿Está seguro de que desea editar la información del rol? Tenga en cuenta que la información anterior no será recuperable."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -279,7 +283,9 @@
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador.",
         "FAILED_TO_UPDATE": "No se pudo actualizar el tipo de dispositivo",
         "FAILED_TO_UPDATE_DESC": "El tipo de dispositivo se utiliza actualmente para dispositivos integrados.",
-        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirmar Editar tipo de dispositivo",
+        "CONFIRM_EDIT_DEVICE_DESC": "¿Está seguro de que desea realizar cambios en el tipo de dispositivo? Una vez que se edita el tipo de dispositivo, los detalles antiguos no se pueden recuperar. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Subir un archivo adjunto",
@@ -451,7 +457,8 @@
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
         "SAVE_GROUP": "Guardar Grupo",
-        "ACCESS_DENIED": "Acceso denegado"
+        "ACCESS_DENIED": "Acceso denegado",
+        "ARE_U_SURE_EDIT": "¿Está seguro de que desea realizar cambios en el grupo de dispositivos? Una vez que se edita el grupo de dispositivos, los detalles antiguos no se pueden recuperar."
       }
     },
     "DEVICE_MONITORING": {
@@ -3127,7 +3134,8 @@
     "UDIT":"AUDITAR",
     "LANGUAGE":"IDIOMA",
     "UUIT":"UUIT",
-    "CLOSE-1": "Cerrar"
+    "CLOSE-1": "Cerrar",
+    "CONFIRM_MSG": "¿Quieres continuar? Haga clic en \"Sí\" para continuar."
   },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",
