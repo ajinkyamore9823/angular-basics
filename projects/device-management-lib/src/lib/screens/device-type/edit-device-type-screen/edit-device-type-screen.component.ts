@@ -146,6 +146,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
         title: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE",
         description: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE_DESC",
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

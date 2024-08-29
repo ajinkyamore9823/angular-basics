@@ -588,6 +588,7 @@ export class EditTripDetailsComponent implements OnInit {
         title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE",
         description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE_DESC`,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

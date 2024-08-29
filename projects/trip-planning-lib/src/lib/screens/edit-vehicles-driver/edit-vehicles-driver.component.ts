@@ -323,6 +323,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE",
         description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE_DESC`,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

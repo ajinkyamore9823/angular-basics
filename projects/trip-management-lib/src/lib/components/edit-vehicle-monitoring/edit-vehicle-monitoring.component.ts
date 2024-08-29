@@ -117,6 +117,7 @@ export class EditVehicleMonitoringComponent implements OnInit {
             title: "ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR",
             description: `ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR_DESC`,
             confirmationMsg: 'COMMON.CONFIRM_MSG',
+            confirmButtonText: 'COMMON.YES',  
             type: TOASTER_TYPES.CONFIRMATION
           }
         });

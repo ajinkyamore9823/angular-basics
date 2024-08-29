@@ -157,6 +157,7 @@ export class EpsUploadDataComponent implements OnInit {
         title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_EDIT_EPS",
         description: `DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_EDIT_EPS_DESC`,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',  
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

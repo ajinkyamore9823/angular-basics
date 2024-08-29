@@ -1476,6 +1476,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_EDIT_GEOFENCE",
         description: `ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.EDIT_GEOFENCE.CONFIRM_EDIT_GEOFENCE_DESC`,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

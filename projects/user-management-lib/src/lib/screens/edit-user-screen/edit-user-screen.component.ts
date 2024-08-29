@@ -210,6 +210,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
         title: "USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_USER",
         description: `USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_DESC`,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

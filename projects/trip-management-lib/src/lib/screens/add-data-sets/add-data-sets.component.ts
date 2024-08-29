@@ -191,6 +191,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
         title: popupTitle,
         description: popupDescription,
         confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',  
         type: TOASTER_TYPES.CONFIRMATION
       }
     });

@@ -150,6 +150,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
           title: "ROLE_MANAGEMENT.EDIT_ROLE.CONFIRM_EDIT_ROLE",
           description: `ROLE_MANAGEMENT.EDIT_ROLE.CONFIRM_ROLE_DESC`,
           confirmationMsg: 'COMMON.CONFIRM_MSG',
+          confirmButtonText: 'COMMON.YES',
           type: TOASTER_TYPES.CONFIRMATION
         }
       });
