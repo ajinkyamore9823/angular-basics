@@ -226,7 +226,7 @@
             <div class="field-container">
               <div class="content-1 col-md-12">
                 <div class="frame  col-md-4">
-                  <img class="img-resize friendly-name-img" src="assets/img/vehicle_car.png" alt="">
+                  <img class="friendly-name-img" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]">
                   <div class="friendly-name">
                     {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}
                   </div>
@@ -385,7 +385,7 @@
 
               <div class="card-header-left">
                 <span class="text-span count-span">
-                  {{filteredComponents?.length}}
+                  {{ filteredComponents?.length > 5 ? '5/' + filteredComponents.length : filteredComponents?.length }}
                 </span>
                 <span class="sub-text-span">
                   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.COMPONENTS'|translate}}
@@ -393,7 +393,7 @@
               </div>
               <span>
                 <button *ngIf="filteredComponents.length > 0" class="view-btn" (click)="onViewClick()">
-                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW'|translate}} </button>
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIEW_ALL'|translate}} </button>
               </span>
               <div class="card-header-right">
                 <img src="assets\img\icon\Vehicle_Health.svg" alt="" class="header-img">

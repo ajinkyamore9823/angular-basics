@@ -123,6 +123,25 @@
     }
   },
   "ROLE_MANAGEMENT": {
+    "UNIT_SCREEN": {
+      "PREFERENCES": "Préférences",
+      "UNIT_PREFERENCE": "Préférence d'unité",
+      "SELECT_UNIT_PREFERENCE": "Sélectionner les préférences d'unité",
+      "DISTANCE": "Distance",
+      "SELECT_DISTANCE": "Sélectionner la distance",
+      "VOLUME": "Volume",
+      "SELECT_VOLUME": "Sélectionner le volume",
+      "TEMPERATURE": "Température",
+      "SELECT_TEMPERATURE": "Sélectionner la température",
+      "CONFIRMATION_TITLE_MSG": "Changer de préférence d'unité",
+      "CONFIRMATION_DESCRIPTION_MSG": "Êtes-vous sûr de vouloir changer l'unité ? Le changement sera reflété dans toute l'application.",
+      "CONFIRMATION_CONTINUE_MSG": "Êtes-vous sûr de vouloir continuer ?",
+      "CHANGE_UPDATED": "Modifications mises à jour",
+      "CANCEL_TITLE": "Annuler la session",
+      "CANCEL_DESCRIPTION": "Êtes-vous sûr de vouloir annuler cette session ? L'annulation entraînera la perte de toutes les modifications non enregistrées.",
+      "RESTORE_POPUP_TITLE": "Rétablir les valeurs par défaut",
+      "RESTORE_POPUP_DESCRIPTION": "Rétablir les valeurs par défaut écrasera vos préférences actuelles et toute modification personnalisée sera perdue."
+    },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Gestion des rôles",
       "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Gestion des rôles > Privilèges des rôles",
@@ -1653,7 +1672,7 @@
         "GOOD":"BIEN",
         "BATTERY":"Batterie",
         "FUEL":"Carburant",
-        "VIEW":"Voir"
+        "VIEW_ALL":"Tout afficher"
       },
       "TRIPS": {
         "MODEL": "Modèle",
@@ -2835,6 +2854,8 @@
     "ARRAY_POSITION_NAME": "Nom de la position du tableau",
     "ARRAY_POSITION_NAME_FILTER": "Filtrer la liste des appareils par nom de la position du tableau",
     "RESET_BUTTON": "RÉINITIALISER",
+    "RESTORE_BUTTON": "Rétablir les valeurs par défaut",
+    "CONTINUE": "Continuer",
     "NO_DEVICE_FOUND": "Aucun appareil trouvé avec le filtre sélectionné ",
     "OPERATIONAL_STATUS_LABEL": " Statut opérationnel :",
     "FAULT_CODE_LABEL": "Code de défaut :",
@@ -3033,7 +3054,8 @@
     "LANGUAGE":"LANGUE",
     "UUIT":"UUIT",
     "CLOSE-1": "Fermer",
-    "CONFIRM_MSG": "Voulez-vous continuer ? Cliquez sur « Oui » pour continuer."
+    "CONFIRM_MSG": "Voulez-vous continuer ? Cliquez sur « Oui » pour continuer.",
+    "SETTINGS": "Paramètres"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
