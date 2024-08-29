@@ -8,8 +8,6 @@ stages:
   - KATAPULT
   - POSTBUILD
   - deploy
-  # - deploy-az-dev
-  # - deploy-aws-dev
 
 # Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
@@ -63,7 +61,7 @@ BUILD-LIBS:
   artifacts:
     paths:
       - dist/
-    expire_in: 2 hrs
+    expire_in: 1 day
   tags:
     - shell_fmp_04
 
@@ -81,7 +79,7 @@ BUILD-AZ-DEV:
   artifacts:
     paths:
       - dist/CubicDMSPortal/azure-dev
-    expire_in: 3 hrs
+    expire_in: 1 day
   tags:
     - shell_fmp_04
 
@@ -99,7 +97,7 @@ BUILD-AWS-DEV:
   artifacts:
     paths:
       - dist/CubicDMSPortal/aws-dev
-    expire_in: 3 hrs
+    expire_in: 1 day
   tags:
     - shell_fmp_04
 
