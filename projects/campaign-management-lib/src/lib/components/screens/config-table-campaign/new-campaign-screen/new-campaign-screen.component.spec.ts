@@ -14,22 +14,52 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
   let fixture: ComponentFixture<NewCampaignScreenComponent>;
+  const mockDeviceTypes = {
+    content:[ 
+      {deviceType: 'Type-1',deviceTypeId: 1,deviceTypeName: 'Device Type-1'},
+      {deviceType: 'Type-2',deviceTypeId: 2,deviceTypeName: 'Device Type-2'}
+    ]
+  };
+  const mockDeviceGroups = {
+    content: [
+      {
+        description: 'desc',
+        deviceCount: 1,
+        deviceGroupId: 1,
+        deviceType: 'Type-1'
+      },
+      {
+        description: 'desc',
+        deviceCount: 2,
+        deviceGroupId: 2,
+        deviceType: 'Type-2'
+      }
+    ]
+  };
+  const mockPackageVersion = {
+    content:[
+      {updatedOn:'2023-3-12',filename:'MockFile1',description:'desc',targetType:'target',activationTime:'2024-1-11',createdBy:'Abhishek Jadhav'},
+      {updatedOn:'2022-3-12',filename:'MockFile2',description:'desc',targetType:'target',activationTime:'2023-1-11',createdBy:'Abhishek Jadhav'}
+    ]
+  }
 
   beforeEach(() => {
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const intercomServiceStub = () => ({
       setSelectedModule: jasmine.createSpy('setSelectedModule'),
-      getISub:()=>({ subscribe: (callback) => callback({customerId:1})})
+      getISub:(arg)=>({ subscribe: (callback) => callback({customerId:1})}),
+      getPersist:(arg)=>({ subscribe: (callback) => callback({customerId:1})}),
+      showToaster: (string, arg, eRROR) => ({})
     });
     const dialogRef = () =>({
-      afterClosed: () => ({ subscribe: (callback) => callback() })
+      afterClosed: () => ({ subscribe: (callback) => callback({}) })
     })
     const matDialogStub = () => ({
       open: (popupComponent, object) => dialogRef()
     });
     const deviceGroupControllerServiceStub = () => ({
       getDevicesWithFilterUsingPOST: (filterCriteria, num1, num2) => ({
-        subscribe: (callback) => callback()
+        subscribe: (callback) => callback(mockDeviceGroups)
       }),
       getDeviceGroupSummaryUsingGET: (deviceId, num1, num2, sortType) => ({
         subscribe: (callback) => callback()
@@ -37,12 +67,12 @@ describe('NewCampaignScreenComponent', () => {
     });
     const packageVersionResourceServiceStub = ()=>({
       getPackageVersionBySearchCriteriaUsingPOST: (filterCriteria, selectedCustomerId, param1, param2, param3, param4) => ({
-        subscribe: (callback) => callback()
+        subscribe: (callback) => callback(mockPackageVersion)
       }),
     });
     const deviceTypeControllerServiceStub = ()=>({
       getDeviceTypesUsingGET: (selectedCustomerId, num1, num2) => ({
-        subscribe: (callback) => callback()
+        subscribe: (callback) => callback(mockDeviceTypes)
       }),
     });
     const deviceControllerServiceStub = ()=>({
@@ -84,6 +114,16 @@ describe('NewCampaignScreenComponent', () => {
     fixture = TestBed.createComponent(NewCampaignScreenComponent);
     component = fixture.componentInstance;
     spyOn(localStorage, 'getItem').and.callFake(localStorageStub.getItem);
+    component.child = {
+      selectTab: (arg)=>{}
+    };
+    component.forCampBtnValue = {
+      changeSftCampBtn: ()=>{}
+    };
+    component.elDeviceType = { resetLabel: () => { } };
+    component.elConnectionState = { resetLabel: () => { } };
+    component.elFaultSelection = { resetLabel: () => { } };
+    component.elOperationalState = { resetLabel: () => { } };
   });
 
 
@@ -98,7 +138,7 @@ describe('NewCampaignScreenComponent', () => {
   });
 
   it('ngOnInit', () => {
-    // component.ngOnInit();
+    component.ngOnInit();
   });
 
   it('changeView', () => {
@@ -109,6 +149,143 @@ describe('NewCampaignScreenComponent', () => {
     const simpleChanges = {}
     component.ngOnChanges(simpleChanges);
   });
+
+  describe('changeRadioButton',()=>{
+    it('when type is selectedConnectionStatus',()=>{
+      component.changeRadioButton('Disconnected','selectedConnectionStatus');
+      expect(component.filterCriteria.selectedConnectionStatus).toEqual('Offline');
+
+      component.changeRadioButton('Connected','selectedConnectionStatus');
+      expect(component.filterCriteria.selectedConnectionStatus).toEqual('Connected');
+    });
+
+    it('when type is selectedFaultsStatus',()=>{
+      component.changeRadioButton('Connected','selectedFaultsStatus');
+      expect(component.filterCriteria.selectedFaultsStatus).toEqual('Connected');
+    });
+
+    it('when type is selectedOperationalStatus',()=>{
+      component.changeRadioButton('Connected','selectedOperationalStatus');
+      expect(component.filterCriteria.selectedOperationalStatus).toEqual('Connected');
+    });
+  });
+
+
+  describe('clickedRadioButton',()=>{
+    it('when type is selectedConnectionStatus',()=>{
+      component.filterCriteria.selectedConnectionStatus = 'Connected';
+      component.clickedRadioButton('Connected','selectedConnectionStatus');
+      expect(component.filterCriteria.selectedConnectionStatus).toEqual('');
+      expect(component.selectedConnectionStatus).toEqual(undefined);
+    });
+
+    it('when type is selectedFaultsStatus',()=>{
+      component.filterCriteria.selectedFaultsStatus = 'Connected';
+      component.clickedRadioButton('Connected','selectedFaultsStatus');
+      expect(component.filterCriteria.selectedFaultsStatus).toEqual('');
+      expect(component.selectedFaultsStatus).toEqual(undefined);
+    });
+
+    it('when type is selectedOperationalStatus',()=>{
+      component.filterCriteria.selectedOperationalStatus = 'Connected';
+      component.clickedRadioButton('Connected','selectedOperationalStatus');
+      expect(component.filterCriteria.selectedOperationalStatus).toEqual('');
+      expect(component.selectedOperationalStatus).toEqual(undefined);
+    });
+  });
+
+  it('createCampaign when activeTab === Packages and packageDataCount is not present',()=>{
+    const interServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(interServ,'showToaster').and.callThrough();
+
+    component.activeTab='Packages';
+    component.packageDataCount=null;
+    component.createCampaign();
+    expect(interServ.showToaster).toHaveBeenCalled();
+
+    component.activeTab='Packages';
+    component.packageDataCount=0;
+    component.createCampaign();
+    expect(interServ.showToaster).toHaveBeenCalled();
+  });
+
+  it('createCampaign when activeTab === Packages and packageDataCount is not present',()=>{
+    spyOn(component,'checkPageValidation');
+    spyOn(component.forCampBtnValue,'changeSftCampBtn');
+    spyOn(component.child,'selectTab');
+
+    component.activeTab='Packages';
+    component.packageDataCount=5;
+    component.createCampaign();
+    expect(component.checkPageValidation).toHaveBeenCalled();
+    expect(component.contentOptions.createBtn).toEqual('Create Campaign');
+    expect(component.forCampBtnValue.changeSftCampBtn).toHaveBeenCalled();
+    expect(component.child.selectTab).toHaveBeenCalledWith(1);
+  });
+
+  it('createCampaign else part',()=>{
+    component.activeTab='';
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+
+    component.createCampaign();
+
+    expect(dialog.open).toHaveBeenCalled();
+  });
+
+  it('should handle goBack',()=>{
+    const router:Router = fixture.debugElement.injector.get(Router);
+    spyOn(router,'navigateByUrl');
+
+    component.goBack();
+
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/list');
+  });
+
+  it('selectedTab when tab is Devices',fakeAsync(()=>{
+    component.devices.length=5;
+    spyOn(component,'checkPageValidation');
+    component.selectedTab('Devices');
+    tick(500);
+    expect(component.checkPageValidation).toHaveBeenCalled();
+    expect(component.PAGES).toEqual(5);
+    expect(component.CURR_PAGE).toEqual(1);
+  }));
+
+  it('selectedTab when tab is not Devices',()=>{
+    component.packageDataSource.data.length=5;
+    component.selectedTab('');
+    expect(component.PAGES).toEqual(5);
+    expect(component.CURR_PAGE).toEqual(1);
+  });
+
+  it('afterSelectingDevice if part',()=>{
+    const event = {
+      device:'Not Device Groups'
+    }
+
+    component.afterSelectingDevice(event);
+
+    expect(component.selectedDeviceOption).toEqual('Not Device Groups');
+    expect(component.devices).toEqual([]);
+    expect(component.createCampaignData.deviceGroupId).toEqual(null);
+    expect(component.createCampaignData.devices).toEqual([]);
+    expect(component.showMtCheckbox).toBeTruthy();
+  });
+
+  it('afterSelectingDevice else part',()=>{
+    const event = {
+      device:'Device Groups'
+    }
+
+    component.afterSelectingDevice(event);
+
+    expect(component.selectedDeviceOption).toEqual('Device Groups');
+    expect(component.devices).toEqual([]);
+    expect(component.createCampaignData.devices).toEqual([]);
+    expect(component.showMtCheckbox).toBeFalsy();
+  });
+
 
   // it('should set packageData and packageDataCount if data is present in localStorage', () => {
   //   const testData = { data: { yourPackageData: 'yourPackageValue' } };
