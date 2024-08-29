@@ -1779,7 +1779,7 @@
         "GOOD":"Bueno",
         "BATTERY":"Batería",
         "FUEL":"Combustible",
-        "VIEW":"Vista"
+        "VIEW_ALL":"Ver todo"
       },
       "TRIPS": {
         "MODEL": "Modelo",
