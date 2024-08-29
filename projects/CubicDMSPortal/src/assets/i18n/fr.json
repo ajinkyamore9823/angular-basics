@@ -2502,7 +2502,9 @@
       "FEATURE_RELEVANCE_SCORE": "Score de pertinence des caractéristiques (MAE)  ",
       "KEY_FACTORS_RUL": "Facteurs clés pour RUL",
       "BASELINE": "Ligne de base",
-      "CHARGE_CYCLE_NUMBER": "Nombre de cycles de charge  "
+      "CHARGE_CYCLE_NUMBER": "Nombre de cycles de charge  ",
+      "EDIT_MSG_TITLE": "Confirmer la modification de la batterie Li-on",
+      "EDIT_CONFIRM_MSG": "Êtes-vous sûr de vouloir apporter des modifications à la batterie Li-on ? Une fois la batterie Li-on modifiée, les anciens détails ne peuvent plus être récupérés."
     },
     "ELECTRIC_POWER_STEERING": {
       "NEW_DATA": "NOUVELLES DONNÉES",
@@ -2630,7 +2632,9 @@
       "DATASET_EXIST_DESC": "Le jeu de données avec le titre ou l'ID de véhicule ci-dessous existe déjà.",
       "FILE_NOT_SELECTED": "Aucun fichier sélectionné",
       "PLEASE_SELECT_FILE": "Veuillez sélectionner des fichiers à télécharger",
-      "DATASET_UPLOADED_SUCCESS": "Jeu de données téléchargé avec succès !"
+      "DATASET_UPLOADED_SUCCESS": "Jeu de données téléchargé avec succès !",
+      "EDIT_MSG_TITLE": "Confirmer la modification de la prévision Ev-Range",
+      "EDIT_CONFIRM_MSG": "Êtes-vous sûr de vouloir apporter des modifications aux prévisions Ev-Range ? Une fois les prévisions Ev-Range modifiées, les anciens détails ne peuvent plus être récupérés."
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Faible",
