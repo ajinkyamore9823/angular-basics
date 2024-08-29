@@ -1,3 +1,3 @@
-<button mat-flat-button [style.width]="minimumWidth" [class]="color == 'secondary' ? 'kamp-secondary-button' : 'kamp-primary-button'" [disabled]="isDisabled"  color="{{ color }}">
+<button [style.min-width]="minimumWidth" [class]="color == 'secondary' ? 'kamp-secondary-button' : 'kamp-primary-button'" [disabled]="isDisabled">
     <ng-content></ng-content>
 </button>

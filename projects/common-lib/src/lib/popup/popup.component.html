@@ -113,12 +113,9 @@
 
 
 <div *ngIf="type === 'CONFIRMATION'" class="kamp-confirmation-popup-class">
-
-
-  <div class="confirmation-close-btn" (click)="onClose()">
+  <!-- <div class="confirmation-close-btn" (click)="onClose()">
     <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
-  </div>
-
+  </div> -->
 
   <div class="confirmation-popup-body">
     <div class="confirmation-popup-title">
@@ -131,12 +128,17 @@
       <div>
         {{description | translate}}
       </div>
+
+      <div *ngIf="data?.confirmationMsg" class="continue-msg">
+        {{data?.confirmationMsg | translate}}
+      </div>
+
     </div>
   </div>
 
   <div class="confirmation-popup-footer">
     <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL'|translate}}</button>
-    <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{'COMMON.CONFIRM'|translate}}</button>
+    <button class="kamp-primary-button" (click)="onconfirmClicked()"> {{data?.confirmButtonText || 'COMMON.CONFIRM' | translate}}</button>
   </div>
 </div>
 
