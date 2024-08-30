@@ -170,7 +170,8 @@ export class VehicleComponentListComponent implements OnInit {
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           undefined,               // fuelType
           undefined,               // search
-          this.activeFilterStatus ? this.activeFilterStatus : undefined,              // status Filter
+          this.selectedSortType ? this.selectedSortType : undefined,  //sort
+          this.activeFilterStatus ? this.activeFilterStatus : undefined,  // status Filter
           this.selectedVehicleId,  // vehicleId
         ).subscribe((resp: any) => {
           if (resp) {
